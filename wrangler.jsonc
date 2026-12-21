@@ -11,7 +11,8 @@
     }
   ],
   "durable_objects": {
-    "bindings": [{ "name": "MC", "class_name": "McServer" }]
+    "bindings": [{ "name": "MC", "class_name": "McServer" }],
+    "code_update_strategy": { "mode": "immediate" }
   },
   "exports": {
     "McServer": { "type": "durable-object", "storage": "sqlite" }

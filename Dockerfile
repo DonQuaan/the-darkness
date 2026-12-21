@@ -8,7 +8,7 @@ ENV EULA=TRUE TYPE=FABRIC VERSION=26.4.1 \
     ENABLE_QUERY=false ENABLE_JMX=false \
     DIFFICULTY=easy MODE=survival ALLOW_FLIGHT=true \
     ENABLE_WHITELIST=false ENFORCE_WHITELIST=false SPAWN_PROTECTION=0 ENFORCE_SECURE_PROFILE=false ONLINE_MODE=false \
-    REMOVE_OLD_MODS=TRUE \
+    REMOVE_OLD_MODS=TRUE PAUSE_WHEN_EMPTY_SECONDS=-1 \
     MOTD="Server ban be"
 
 # Mod tải sẵn từ Modrinth (đã kiểm sha512); itzg chép /mods vào /data/mods mỗi lần chạy.

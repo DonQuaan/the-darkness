@@ -15,12 +15,37 @@ interface Env {
 }
 
 const PART_BYTES = 8 * 1024 * 1024; // R2 multipart: mọi phần (trừ phần cuối) phải bằng nhau
-const KEEP_BACKUPS = 5;
+const KEEP_BACKUPS = 12;
+const BACKUP_KEY = /^world\/[\w-]+\.tar\.gz$/;
+
+// Cài đặt chỉnh từ trang quản trị; áp dụng ở lần bật kế tiếp
+const DEFAULTS = {
+	autosave: true, autosaveMinutes: 10, idleMinutes: 20,
+	difficulty: "easy", maxPlayers: 10, viewDistance: 8, simulationDistance: 6,
+	motd: "Server ban be", whitelist: false,
+};
+type Settings = typeof DEFAULTS;
+
+function cleanSettings(input: unknown, base: Settings): Settings {
+	const v = (input ?? {}) as Record<string, unknown>;
+	const int = (x: unknown, lo: number, hi: number, d: number) =>
+		Number.isInteger(x) && (x as number) >= lo && (x as number) <= hi ? (x as number) : d;
+	return {
+		autosave: typeof v.autosave === "boolean" ? v.autosave : base.autosave,
+		autosaveMinutes: int(v.autosaveMinutes, 5, 120, base.autosaveMinutes),
+		idleMinutes: int(v.idleMinutes, 5, 720, base.idleMinutes),
+		difficulty: ["peaceful", "easy", "normal", "hard"].includes(v.difficulty as string) ? (v.difficulty as string) : base.difficulty,
+		maxPlayers: int(v.maxPlayers, 1, 20, base.maxPlayers),
+		viewDistance: int(v.viewDistance, 4, 16, base.viewDistance),
+		simulationDistance: int(v.simulationDistance, 4, 12, base.simulationDistance),
+		motd: typeof v.motd === "string" ? v.motd.replace(/[\x00-\x1f]/g, "").slice(0, 59) : base.motd,
+		whitelist: typeof v.whitelist === "boolean" ? v.whitelist : base.whitelist,
+	};
+}
 
 const METRICS_PORT = 8080;
 const TICK_MS = 30_000; // chu kỳ kiểm tra
 const KEEPALIVE_MS = 5 * 60_000; // an toàn: DO im lặng 5 phút thì container tự tắt
-const SNAPSHOT_EVERY_MS = 15 * 60_000; // lưu định kỳ khi có người chơi
 const STARTUP_GRACE_MS = 15 * 60_000; // quá 15 phút chưa lên thì hủy để khỏi tốn tiền
 
 export default {
@@ -55,7 +80,7 @@ export class McServer extends DurableObject<Env> {
 		if (request.method === "GET" && url.pathname === "/api/status") {
 			return json(await this.status());
 		}
-		if (["/api/log", "/api/players", "/api/cmd"].includes(url.pathname)) {
+		if (["/api/log", "/api/players", "/api/cmd", "/api/stats", "/api/mods", "/api/settings", "/api/backups"].includes(url.pathname)) {
 			if (!(await this.authorized(request))) return json({ error: "sai khóa" }, 401);
 			try {
 				return await this.admin(request, url.pathname);
@@ -63,14 +88,18 @@ export class McServer extends DurableObject<Env> {
 				return json({ error: String(e instanceof Error ? e.message : e) }, 500);
 			}
 		}
-		if (request.method === "POST" && ["/api/start", "/api/stop", "/api/save"].includes(url.pathname)) {
+		if (request.method === "POST" && ["/api/start", "/api/stop", "/api/save", "/api/restart"].includes(url.pathname)) {
 			if (!(await this.authorized(request))) return json({ error: "sai khóa" }, 401);
 			if (this.busy) return json({ error: "đang xử lý, thử lại sau vài giây" }, 409);
 			this.busy = true;
 			try {
 				if (url.pathname === "/api/start") await this.start();
 				else if (url.pathname === "/api/stop") await this.shutdown("manual");
-				else await this.snapshot();
+				else if (url.pathname === "/api/restart") {
+					await this.shutdown("restart");
+					await scheduler.wait(3000);
+					await this.start();
+				} else await this.snapshot();
 			} catch (e) {
 				return json({ error: String(e instanceof Error ? e.message : e) }, 500);
 			} finally {
@@ -92,6 +121,30 @@ export class McServer extends DurableObject<Env> {
 	private async admin(request: Request, path: string): Promise<Response> {
 		if (path === "/api/log") {
 			return json({ log: await this.read(["sh", "-c", "tail -n 250 /data/logs/latest.log 2>/dev/null"]) });
+		}
+		if (path === "/api/settings") {
+			const current = await this.settings();
+			if (request.method !== "POST") return json(current);
+			const next = cleanSettings(await request.json().catch(() => null), current);
+			await this.ctx.storage.put("settings", next);
+			return json(next);
+		}
+		if (path === "/api/backups") return this.backups(request);
+		if (path === "/api/mods") {
+			return json({ mods: (await this.read(["sh", "-c", "ls /data/mods"])).split("\n").filter((n) => n.endsWith(".jar")) });
+		}
+		if (path === "/api/stats") {
+			const [sys, tick] = await Promise.all([
+				this.read(["sh", "-c", "cat /proc/loadavg; nproc; grep -E 'MemTotal|MemAvailable' /proc/meminfo"]),
+				this.read(["rcon-cli", "tick query"]),
+			]);
+			const [load, cpus] = sys.split("\n");
+			const mem = (name: string) => Number(new RegExp(name + ":\\s+(\\d+)").exec(sys)?.[1] ?? 0) / 1048576;
+			return json({
+				load: Number((load ?? "").split(" ")[0]), cpus: Number(cpus),
+				ramGB: +(mem("MemTotal") - mem("MemAvailable")).toFixed(1), ramTotalGB: +mem("MemTotal").toFixed(1),
+				tick: tick.replace(/\x1b\[[0-9;]*m|§./g, "").trim(),
+			});
 		}
 		if (path === "/api/cmd") {
 			if (request.method !== "POST") return json({ error: "chỉ POST" }, 405);
@@ -117,6 +170,37 @@ export class McServer extends DurableObject<Env> {
 		const [known, ops, banned] = files.split("\x1e");
 		const online = (list.split(":")[1] ?? "").split(",").map((n) => n.trim()).filter((n) => /^\w{1,16}$/.test(n));
 		return json({ known: names(known), ops: names(ops), banned: names(banned), online });
+	}
+
+	private async settings(): Promise<Settings> {
+		return cleanSettings(await this.ctx.storage.get("settings"), DEFAULTS);
+	}
+
+	// ---------- Sao lưu ----------
+	private async backups(request: Request): Promise<Response> {
+		const url = new URL(request.url);
+		const current = await this.ctx.storage.get<string>("backupKey2");
+		if (request.method === "GET") {
+			const key = url.searchParams.get("download");
+			if (key) {
+				const obj = BACKUP_KEY.test(key) ? await this.env.WORLD.get(key) : null;
+				if (!obj) return json({ error: "không thấy bản lưu" }, 404);
+				return new Response(obj.body, { headers: { "content-type": "application/gzip", "cache-control": "no-store" } });
+			}
+			const list = (await this.env.WORLD.list({ prefix: "world/" })).objects;
+			return json({ current, backups: list.map((o) => ({ key: o.key, size: o.size, at: o.uploaded.getTime() })).reverse() });
+		}
+		const body = (await request.json().catch(() => null)) as { action?: string; key?: string } | null;
+		const key = body?.key ?? "";
+		if (!BACKUP_KEY.test(key) || !(await this.env.WORLD.head(key))) return json({ error: "không thấy bản lưu" }, 404);
+		if (body?.action === "restore") {
+			if (this.ctx.container?.running) return json({ error: "tắt server trước khi khôi phục" }, 409);
+			await this.ctx.storage.put("backupKey2", key);
+		} else if (body?.action === "delete") {
+			if (key === current) return json({ error: "không xóa bản đang dùng" }, 409);
+			await this.env.WORLD.delete(key);
+		} else return json({ error: "thao tác không hợp lệ" }, 400);
+		return json({ ok: true });
 	}
 
 	private async authorized(request: Request): Promise<boolean> {
@@ -174,6 +258,16 @@ export class McServer extends DurableObject<Env> {
 			INIT_MEMORY: this.env.MEMORY,
 			WAIT_RESTORE: "1",
 		};
+		const set = await this.settings();
+		Object.assign(env, {
+			DIFFICULTY: set.difficulty,
+			MAX_PLAYERS: String(set.maxPlayers),
+			VIEW_DISTANCE: String(set.viewDistance),
+			SIMULATION_DISTANCE: String(set.simulationDistance),
+			MOTD: set.motd,
+			ENABLE_WHITELIST: String(set.whitelist),
+			ENFORCE_WHITELIST: String(set.whitelist),
+		});
 		if (this.env.PLAYIT_SECRET) env.PLAYIT_SECRET = this.env.PLAYIT_SECRET;
 		if (this.env.WHITELIST) env.WHITELIST = this.env.WHITELIST;
 		if (this.env.OPS) env.OPS = this.env.OPS;
@@ -266,8 +360,8 @@ export class McServer extends DurableObject<Env> {
 			);
 			await this.upload(key, p.stdout!, p.exitCode);
 			await this.ctx.storage.put({ backupKey2: key, lastSnapshotAt: Date.now() });
-			const old = (await this.env.WORLD.list({ prefix: "world/" })).objects.map((o) => o.key).sort();
-			if (old.length > KEEP_BACKUPS) await this.env.WORLD.delete(old.slice(0, -KEEP_BACKUPS));
+			const old = (await this.env.WORLD.list({ prefix: "world/" })).objects.map((o) => o.key).filter((k) => k !== key).sort();
+			if (old.length >= KEEP_BACKUPS) await this.env.WORLD.delete(old.slice(0, old.length - KEEP_BACKUPS + 1));
 		} finally {
 			await this.rcon(["save-on"]);
 		}
@@ -338,13 +432,14 @@ export class McServer extends DurableObject<Env> {
 			} else {
 				if (m.players > 0) await this.ctx.storage.put("lastActive", now);
 				const lastActive = (await this.ctx.storage.get<number>("lastActive")) ?? now;
-				const idleMs = Number(this.env.IDLE_MINUTES || 20) * 60_000;
+				const set = await this.settings();
+				const idleMs = set.idleMinutes * 60_000;
 				if (now - lastActive > idleMs) {
 					await this.shutdown("idle");
 					return;
 				}
 				const lastSnap = (await this.ctx.storage.get<number>("lastSnapshotAt")) ?? 0;
-				if (m.players > 0 && now - lastSnap > SNAPSHOT_EVERY_MS) await this.snapshot();
+				if (set.autosave && m.players > 0 && now - lastSnap > set.autosaveMinutes * 60_000) await this.snapshot();
 			}
 		} catch (e) {
 			console.error("alarm lỗi:", e);
