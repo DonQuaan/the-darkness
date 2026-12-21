@@ -1,4 +1,5 @@
 import { DurableObject } from "cloudflare:workers";
+import { PANEL_HTML } from "./panel";
 
 interface Env {
 	MC: DurableObjectNamespace<McServer>;
@@ -44,11 +45,23 @@ export class McServer extends DurableObject<Env> {
 		const url = new URL(request.url);
 		if (request.method === "GET" && url.pathname === "/") {
 			return new Response(PANEL_HTML, {
-				headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+				headers: {
+					"content-type": "text/html; charset=utf-8",
+					"cache-control": "no-store",
+					"content-security-policy": "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-ancestors 'none'",
+				},
 			});
 		}
 		if (request.method === "GET" && url.pathname === "/api/status") {
 			return json(await this.status());
+		}
+		if (["/api/log", "/api/players", "/api/cmd"].includes(url.pathname)) {
+			if (!(await this.authorized(request))) return json({ error: "sai khóa" }, 401);
+			try {
+				return await this.admin(request, url.pathname);
+			} catch (e) {
+				return json({ error: String(e instanceof Error ? e.message : e) }, 500);
+			}
 		}
 		if (request.method === "POST" && ["/api/start", "/api/stop", "/api/save"].includes(url.pathname)) {
 			if (!(await this.authorized(request))) return json({ error: "sai khóa" }, 401);
@@ -66,6 +79,44 @@ export class McServer extends DurableObject<Env> {
 			return json(await this.status());
 		}
 		return json({ error: "không tìm thấy" }, 404);
+	}
+
+	// ---------- Quản trị: nhật ký, lệnh, thành viên ----------
+	private async read(cmd: string[]): Promise<string> {
+		const c = this.ctx.container;
+		if (!c?.running) throw new Error("server chưa chạy");
+		const p = await c.exec(cmd, { stdout: "pipe", stderr: "combined", signal: AbortSignal.timeout(30_000) });
+		return new TextDecoder().decode((await p.output()).stdout);
+	}
+
+	private async admin(request: Request, path: string): Promise<Response> {
+		if (path === "/api/log") {
+			return json({ log: await this.read(["sh", "-c", "tail -n 250 /data/logs/latest.log 2>/dev/null"]) });
+		}
+		if (path === "/api/cmd") {
+			if (request.method !== "POST") return json({ error: "chỉ POST" }, 405);
+			const body = (await request.json().catch(() => null)) as { cmd?: unknown } | null;
+			const cmd = typeof body?.cmd === "string" ? body.cmd.trim() : "";
+			// lệnh đi thẳng vào rcon-cli dưới dạng một tham số, không qua shell
+			if (!cmd || cmd.length > 300 || /[\x00-\x1f]/.test(cmd) || cmd.startsWith("-")) return json({ error: "lệnh không hợp lệ" }, 400);
+			if (cmd === "stop" || cmd.startsWith("stop ")) return json({ error: "dùng nút Tắt để lưu thế giới trước" }, 400);
+			console.log("lệnh quản trị:", cmd);
+			return json({ output: (await this.read(["rcon-cli", cmd])).replace(/\x1b\[[0-9;]*m|§./g, "") });
+		}
+		const [files, list] = await Promise.all([
+			this.read(["sh", "-c", 'cd /data; for f in usercache ops banned-players; do cat $f.json 2>/dev/null || echo "[]"; printf "\\036"; done']),
+			this.read(["rcon-cli", "list"]),
+		]);
+		const names = (t: string | undefined): string[] => {
+			try {
+				return (JSON.parse(t || "[]") as { name?: string }[]).map((e) => e.name ?? "").filter((n) => /^\w{1,16}$/.test(n));
+			} catch {
+				return [];
+			}
+		};
+		const [known, ops, banned] = files.split("\x1e");
+		const online = (list.split(":")[1] ?? "").split(",").map((n) => n.trim()).filter((n) => /^\w{1,16}$/.test(n));
+		return json({ known: names(known), ops: names(ops), banned: names(banned), online });
 	}
 
 	private async authorized(request: Request): Promise<boolean> {
@@ -210,7 +261,7 @@ export class McServer extends DurableObject<Env> {
 			await this.rcon(["save-all", "flush"]);
 			const key = `world/${new Date().toISOString().replace(/[:.]/g, "-")}.tar.gz`;
 			const p = await c.exec(
-				["sh", "-c", "cd /data && tar -czf - world $(ls ops.json whitelist.json banned-players.json banned-ips.json usercache.json 2>/dev/null)"],
+				["nice", "-n", "15", "sh", "-c", "cd /data && tar -czf - world $(ls ops.json whitelist.json banned-players.json banned-ips.json usercache.json 2>/dev/null)"],
 				{ stdout: "pipe", stderr: "ignore" },
 			);
 			await this.upload(key, p.stdout!, p.exitCode);
@@ -311,31 +362,3 @@ function json(body: unknown, status = 200): Response {
 	});
 }
 
-const PANEL_HTML = `<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Server Minecraft</title>
-<style>
-:root{color-scheme:dark}body{font:16px system-ui;background:#0e1116;color:#e6edf3;max-width:520px;margin:8vh auto;padding:0 20px}
-h1{font-size:22px}.card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:18px;margin:14px 0}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#6e7681;margin-right:8px}
-.on{background:#3fb950}.wait{background:#d29922}button{font:inherit;padding:10px 18px;border-radius:8px;border:0;margin-right:8px;cursor:pointer}
-#go{background:#238636;color:#fff}#stop{background:#da3633;color:#fff}#save{background:#30363d;color:#e6edf3}small{color:#8b949e}
-</style>
-<h1>Server Minecraft</h1>
-<div class="card"><div><span class="dot" id="dot"></span><b id="state">...</b></div>
-<div style="margin-top:8px">Người chơi: <b id="players">0</b></div>
-<div>Địa chỉ vào: <b id="addr">—</b></div><small id="note"></small></div>
-<div class="card"><button id="go">Bật server</button><button id="save">Lưu ngay</button><button id="stop">Tắt</button>
-<div><small>Cần khóa quản trị. Server tự tắt khi không ai chơi, thế giới được lưu lại.</small></div></div>
-<script>
-const $=id=>document.getElementById(id);
-const key=()=>{let k=localStorage.getItem('mckey');if(!k){k=prompt('Khóa quản trị:')||'';if(k)localStorage.setItem('mckey',k)}return k};
-async function refresh(){try{const s=await (await fetch('/api/status')).json();
-$('dot').className='dot '+(s.ready?'on':s.running?'wait':'');
-$('state').textContent=s.ready?'Đang chạy':s.running?'Đang khởi động (1–3 phút)…':'Đã tắt';
-$('players').textContent=s.players;$('addr').textContent=s.address||'(chưa đặt)';
-$('note').textContent=s.hasSave?'Đã có bản lưu thế giới.':'Chưa có bản lưu: lần bật đầu sẽ tạo thế giới mới.'}catch(e){}}
-async function act(p){const r=await fetch('/api/'+p,{method:'POST',headers:{'x-admin-key':key()}});
-if(r.status===401){localStorage.removeItem('mckey');alert('Sai khóa')}else if(!r.ok){alert((await r.json()).error)}refresh()}
-$('go').onclick=()=>act('start');$('stop').onclick=()=>confirm('Tắt và lưu thế giới?')&&act('stop');$('save').onclick=()=>act('save');
-refresh();setInterval(refresh,5000);
-</script></html>`;

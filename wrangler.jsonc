@@ -17,9 +17,11 @@
     "McServer": { "type": "durable-object", "storage": "sqlite" }
   },
   "r2_buckets": [{ "binding": "WORLD", "bucket_name": "your-world-bucket" }],
+  "workers_dev": true,
+  "routes": [{ "pattern": "admin.example.com", "custom_domain": true }],
   "vars": {
-    "INSTANCE": "standard-3",
-    "MEMORY": "6G",
+    "INSTANCE": "standard-4",
+    "MEMORY": "8G",
     "IDLE_MINUTES": "20",
     "WHITELIST": "",
     "OPS": "",

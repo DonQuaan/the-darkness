@@ -25,4 +25,7 @@ if [ -n "${PLAYIT_SECRET:-}" ]; then
   /opt/playit/playit --secret "$PLAYIT_SECRET" --platform-docker &
 fi
 
+# Ghi vị trí máy chủ vào log (để biết server đang đặt ở đâu)
+(curl -s -m 10 https://www.cloudflare.com/cdn-cgi/trace | grep -E "^(colo|loc)=" | tr "\n" " " | sed "s/^/[vi-tri] /"; echo) &
+
 exec /start
