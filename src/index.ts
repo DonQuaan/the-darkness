@@ -10,7 +10,11 @@ interface Env {
 	WHITELIST: string;
 	OPS: string;
 	PUBLIC_ADDRESS: string;
+	WORLD: R2Bucket; // bản lưu thế giới (dùng lại được qua mọi lần cập nhật image)
 }
+
+const PART_BYTES = 8 * 1024 * 1024; // R2 multipart: mọi phần (trừ phần cuối) phải bằng nhau
+const KEEP_BACKUPS = 5;
 
 const METRICS_PORT = 8080;
 const TICK_MS = 30_000; // chu kỳ kiểm tra
@@ -104,7 +108,7 @@ export class McServer extends DurableObject<Env> {
 			ready: !!m?.healthy,
 			players: m?.players ?? 0,
 			startedAt: running ? startedAt : null,
-			hasSave: !!(await this.ctx.storage.get("snapshot")),
+			hasSave: !!(await this.ctx.storage.get("backupKey")),
 			lastSaveAt: (await this.ctx.storage.get<number>("lastSnapshotAt")) ?? null,
 			address: this.env.PUBLIC_ADDRESS || null,
 		};
@@ -117,26 +121,68 @@ export class McServer extends DurableObject<Env> {
 		const env: Record<string, string> = {
 			MEMORY: this.env.MEMORY,
 			INIT_MEMORY: this.env.MEMORY,
+			WAIT_RESTORE: "1",
 		};
 		if (this.env.PLAYIT_SECRET) env.PLAYIT_SECRET = this.env.PLAYIT_SECRET;
 		if (this.env.WHITELIST) env.WHITELIST = this.env.WHITELIST;
 		if (this.env.OPS) env.OPS = this.env.OPS;
 
-		const snap = await this.ctx.storage.get<any>("snapshot");
-		const base = {
+		c.start({
+			image: c.images.base,
 			entrypoint: ["/opt/entry.sh"],
 			enableInternet: true, // cần để playit.gg mở đường ra ngoài
 			instance: this.env.INSTANCE as "standard-3", // tên gói đọc từ wrangler.jsonc vars
 			env,
-		};
-		c.start((snap ? { ...base, containerSnapshot: snap } : { ...base, image: c.images.base }) as ContainerStartupOptions);
+		} as ContainerStartupOptions);
 		await c.setInactivityTimeout(KEEPALIVE_MS);
 		const now = Date.now();
-		await this.ctx.storage.put({ startedAt: now, lastActive: now, lastSnapshotAt: now });
+		await this.ctx.storage.put({ startedAt: now, lastActive: now, lastSnapshotAt: now, restored: false });
 		await this.ctx.storage.setAlarm(now + TICK_MS);
 		this.ctx.waitUntil(
 			c.monitor().catch((e: unknown) => console.error("container lỗi:", e)),
 		);
+		try {
+			await this.restore();
+			await this.ctx.storage.put("restored", true);
+		} catch (e) {
+			// Không cho server chạy với thế giới cũ rồi ghi đè bản lưu mới hơn
+			await c.destroy("restore-failed");
+			await this.ctx.storage.deleteAlarm();
+			throw e;
+		}
+	}
+
+	/** Chạy lệnh trong container, thử lại khi container còn đang được cấp phát. */
+	private async execReady(cmd: string[]): Promise<void> {
+		const c = this.ctx.container!;
+		for (let i = 0; ; i++) {
+			try {
+				const p = await c.exec(cmd, { stdout: "ignore", stderr: "ignore" });
+				if ((await p.exitCode) !== 0) throw new Error("lệnh thất bại: " + cmd[0]);
+				return;
+			} catch (e) {
+				if (i >= 30) throw e;
+				await scheduler.wait(2000);
+			}
+		}
+	}
+
+	private async restore(): Promise<void> {
+		const c = this.ctx.container!;
+		await this.execReady(["mkdir", "-p", "/data"]);
+		const key = await this.ctx.storage.get<string>("backupKey");
+		if (key) {
+			const obj = await this.env.WORLD.get(key);
+			if (!obj) throw new Error("không thấy bản lưu " + key);
+			const p = await c.exec(["tar", "-xzf", "-", "-C", "/data"], {
+				stdin: "pipe",
+				stdout: "ignore",
+				stderr: "ignore",
+			});
+			await obj.body.pipeTo(p.stdin!);
+			if ((await p.exitCode) !== 0) throw new Error("giải nén bản lưu thất bại");
+		}
+		await this.execReady(["touch", "/tmp/restore-done"]);
 	}
 
 	private async rcon(args: string[]): Promise<void> {
@@ -154,17 +200,55 @@ export class McServer extends DurableObject<Env> {
 		}
 	}
 
-	/** Lưu thế giới: tắt autosave → flush → chụp snapshot → bật lại. */
+	/** Lưu thế giới lên R2: tắt autosave → flush → tar → tải lên → bật lại. */
 	private async snapshot(): Promise<void> {
 		const c = this.ctx.container;
 		if (!c?.running) throw new Error("server chưa chạy");
+		if (!(await this.metrics())?.healthy) throw new Error("server đang khởi động, chưa lưu được");
 		await this.rcon(["save-off"]);
 		try {
 			await this.rcon(["save-all", "flush"]);
-			const snap = await c.snapshotContainer({ name: `world-${new Date().toISOString().slice(0, 16)}` });
-			await this.ctx.storage.put({ snapshot: snap, lastSnapshotAt: Date.now() });
+			const key = `world/${new Date().toISOString().replace(/[:.]/g, "-")}.tar.gz`;
+			const p = await c.exec(
+				["sh", "-c", "cd /data && tar -czf - world $(ls ops.json whitelist.json banned-players.json banned-ips.json usercache.json 2>/dev/null)"],
+				{ stdout: "pipe", stderr: "ignore" },
+			);
+			await this.upload(key, p.stdout!, p.exitCode);
+			await this.ctx.storage.put({ backupKey: key, lastSnapshotAt: Date.now() });
+			const old = (await this.env.WORLD.list({ prefix: "world/" })).objects.map((o) => o.key).sort();
+			if (old.length > KEEP_BACKUPS) await this.env.WORLD.delete(old.slice(0, -KEEP_BACKUPS));
 		} finally {
 			await this.rcon(["save-on"]);
+		}
+	}
+
+	private async upload(key: string, body: ReadableStream, exit: Promise<number>): Promise<void> {
+		const up = await this.env.WORLD.createMultipartUpload(key);
+		try {
+			const parts: R2UploadedPart[] = [];
+			const buf = new Uint8Array(PART_BYTES);
+			let used = 0;
+			const reader = body.getReader();
+			for (;;) {
+				const { done, value } = await reader.read();
+				if (done) break;
+				for (let off = 0; off < value.length; ) {
+					const n = Math.min(PART_BYTES - used, value.length - off);
+					buf.set(value.subarray(off, off + n), used);
+					used += n;
+					off += n;
+					if (used === PART_BYTES) {
+						parts.push(await up.uploadPart(parts.length + 1, buf));
+						used = 0;
+					}
+				}
+			}
+			if (used > 0 || parts.length === 0) parts.push(await up.uploadPart(parts.length + 1, buf.slice(0, used)));
+			if ((await exit) !== 0) throw new Error("nén thế giới thất bại, giữ bản lưu cũ");
+			await up.complete(parts);
+		} catch (e) {
+			await up.abort();
+			throw e;
 		}
 	}
 
@@ -172,8 +256,11 @@ export class McServer extends DurableObject<Env> {
 		const c = this.ctx.container;
 		if (!c?.running) return;
 		console.log("tắt server:", reason);
-		await this.rcon(["say", "Server sap tat de luu the gioi."]);
-		await this.snapshot(); // lỗi snapshot → ném ra, KHÔNG destroy để tránh mất thế giới
+		// Chưa lên hẳn thì chưa ai chơi: hủy luôn, giữ nguyên bản lưu cũ
+		if ((await this.metrics())?.healthy) {
+			await this.rcon(["say", "Server sap tat de luu the gioi."]);
+			await this.snapshot(); // lỗi lưu → ném ra, KHÔNG destroy để tránh mất thế giới
+		}
 		await c.destroy("shutdown:" + reason);
 		await this.ctx.storage.deleteAlarm();
 	}

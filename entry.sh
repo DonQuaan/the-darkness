@@ -2,7 +2,14 @@
 # Khởi động: (0) nạp thế giới lần đầu, (1) cổng trạng thái cho Worker, (2) playit tunnel nếu có khóa, (3) Minecraft.
 set -u
 
-# Lần chạy đầu: nạp thế giới có sẵn. Khi khôi phục snapshot, /data đã có world nên bỏ qua.
+# Chờ Worker đổ bản lưu từ R2 vào /data (nếu có) rồi mới khởi động
+if [ "${WAIT_RESTORE:-}" = "1" ]; then
+  for _ in $(seq 1 600); do [ -f /tmp/restore-done ] && break; sleep 1; done
+  [ -f /tmp/restore-done ] || { echo "khong nhan duoc ban luu, dung"; exit 1; }
+  rm -f /tmp/restore-done
+fi
+
+# Lần chạy đầu: nạp thế giới có sẵn. Khi đã khôi phục từ R2, /data đã có world nên bỏ qua.
 if [ ! -d /data/world ]; then
   mkdir -p /data && cp -a /seed/. /data/
 fi

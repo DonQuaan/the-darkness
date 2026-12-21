@@ -16,6 +16,7 @@
   "exports": {
     "McServer": { "type": "durable-object", "storage": "sqlite" }
   },
+  "r2_buckets": [{ "binding": "WORLD", "bucket_name": "your-world-bucket" }],
   "vars": {
     "INSTANCE": "standard-3",
     "MEMORY": "6G",
