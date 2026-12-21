@@ -108,7 +108,7 @@ export class McServer extends DurableObject<Env> {
 			ready: !!m?.healthy,
 			players: m?.players ?? 0,
 			startedAt: running ? startedAt : null,
-			hasSave: !!(await this.ctx.storage.get("backupKey")),
+			hasSave: !!(await this.ctx.storage.get("backupKey2")),
 			lastSaveAt: (await this.ctx.storage.get<number>("lastSnapshotAt")) ?? null,
 			address: this.env.PUBLIC_ADDRESS || null,
 		};
@@ -170,7 +170,7 @@ export class McServer extends DurableObject<Env> {
 	private async restore(): Promise<void> {
 		const c = this.ctx.container!;
 		await this.execReady(["mkdir", "-p", "/data"]);
-		const key = await this.ctx.storage.get<string>("backupKey");
+		const key = await this.ctx.storage.get<string>("backupKey2");
 		if (key) {
 			const obj = await this.env.WORLD.get(key);
 			if (!obj) throw new Error("không thấy bản lưu " + key);
@@ -214,7 +214,7 @@ export class McServer extends DurableObject<Env> {
 				{ stdout: "pipe", stderr: "ignore" },
 			);
 			await this.upload(key, p.stdout!, p.exitCode);
-			await this.ctx.storage.put({ backupKey: key, lastSnapshotAt: Date.now() });
+			await this.ctx.storage.put({ backupKey2: key, lastSnapshotAt: Date.now() });
 			const old = (await this.env.WORLD.list({ prefix: "world/" })).objects.map((o) => o.key).sort();
 			if (old.length > KEEP_BACKUPS) await this.env.WORLD.delete(old.slice(0, -KEEP_BACKUPS));
 		} finally {

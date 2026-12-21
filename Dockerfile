@@ -13,6 +13,7 @@ ENV EULA=TRUE TYPE=FABRIC VERSION=26.4.1 \
 
 # Mod tải sẵn từ Modrinth (đã kiểm sha512); itzg chép /mods vào /data/mods mỗi lần chạy.
 COPY server-mods /mods
+COPY datapacks /datapacks
 # Dữ liệu ban đầu (thế giới đang chơi). Chỉ chép vào /data ở lần chạy đầu.
 COPY seed /seed
 ADD https://github.com/playit-cloud/playit-agent/releases/latest/download/playit-linux-amd64 /opt/playit/playit

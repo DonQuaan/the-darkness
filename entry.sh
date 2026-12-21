@@ -14,6 +14,9 @@ if [ ! -d /data/world ]; then
   mkdir -p /data && cp -a /seed/. /data/
 fi
 
+# Datapack của mình luôn lấy bản mới nhất trong image
+mkdir -p /data/world/datapacks && rm -rf /data/world/datapacks/bonusloot && cp -a /datapacks/. /data/world/datapacks/
+
 # Trạng thái + số người chơi (Prometheus) tại :8080/metrics
 mc-monitor export-for-prometheus -servers localhost:25565 -port 8080 &
 
