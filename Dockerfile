@@ -1,17 +1,18 @@
 FROM itzg/minecraft-server:java25
 
-# Thế giới của bạn chạy Paper 26.4.1 (build alpha 81), nên giữ đúng bản này.
-# Không thể hạ phiên bản vì world đã lưu ở định dạng mới.
-ENV EULA=TRUE TYPE=PAPER VERSION=26.4.1 PAPER_CHANNEL=ALPHA \
+# Fabric 26.4.1: thế giới (trước chạy Paper) ở định dạng vanilla nên dùng tiếp được. Không hạ phiên bản.
+ENV EULA=TRUE TYPE=FABRIC VERSION=26.4.1 \
     USE_AIKAR_FLAGS=true \
     MAX_PLAYERS=10 VIEW_DISTANCE=8 SIMULATION_DISTANCE=6 \
     SYNC_CHUNK_WRITES=false ENABLE_RCON=true TZ=Asia/Ho_Chi_Minh \
     ENABLE_QUERY=false ENABLE_JMX=false \
     DIFFICULTY=easy MODE=survival ALLOW_FLIGHT=true \
     ENABLE_WHITELIST=true ENFORCE_WHITELIST=true ONLINE_MODE=false \
-    MODRINTH_PROJECTS="chunky" \
+    REMOVE_OLD_MODS=TRUE \
     MOTD="Server ban be"
 
+# Mod tải sẵn từ Modrinth (đã kiểm sha512); itzg chép /mods vào /data/mods mỗi lần chạy.
+COPY server-mods /mods
 # Dữ liệu ban đầu (thế giới đang chơi). Chỉ chép vào /data ở lần chạy đầu.
 COPY seed /seed
 ADD https://github.com/playit-cloud/playit-agent/releases/latest/download/playit-linux-amd64 /opt/playit/playit

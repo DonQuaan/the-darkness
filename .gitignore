@@ -4,4 +4,7 @@ node_modules/
 *.secret
 seed/
 .ai-tmp/
+server-mods/
+client-mods/
+*.zip
 .secrets/
