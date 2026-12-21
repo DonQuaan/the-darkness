@@ -1,10 +1,9 @@
 import { DurableObject } from "cloudflare:workers";
-import { PANEL_HTML } from "./panel";
+import PANEL_HTML from "./panel.html";
 
 interface Env {
 	MC: DurableObjectNamespace<McServer>;
 	ADMIN_KEY: string; // secret: khóa bật/tắt server
-	PLAYIT_SECRET?: string; // secret: khóa agent playit.gg
 	INSTANCE: string;
 	MEMORY: string;
 	IDLE_MINUTES: string;
@@ -15,7 +14,6 @@ interface Env {
 }
 
 const PART_BYTES = 8 * 1024 * 1024; // R2 multipart: mọi phần (trừ phần cuối) phải bằng nhau
-const KEEP_BACKUPS = 12;
 const BACKUP_KEY = /^world\/[\w-]+\.tar\.gz$/;
 
 // Cài đặt chỉnh từ trang quản trị; áp dụng ở lần bật kế tiếp
@@ -23,6 +21,9 @@ const DEFAULTS = {
 	autosave: true, autosaveMinutes: 10, idleMinutes: 20,
 	difficulty: "easy", maxPlayers: 10, viewDistance: 8, simulationDistance: 6,
 	motd: "Server ban be", whitelist: false,
+	gamemode: "survival", forceGamemode: false, allowFlight: true, spawnProtection: 0,
+	playerIdleTimeout: 0, entityRange: 100, compression: 256, hideOnlinePlayers: false,
+	keepBackups: 12, announce: "", announceMinutes: 30,
 };
 type Settings = typeof DEFAULTS;
 
@@ -30,19 +31,39 @@ function cleanSettings(input: unknown, base: Settings): Settings {
 	const v = (input ?? {}) as Record<string, unknown>;
 	const int = (x: unknown, lo: number, hi: number, d: number) =>
 		Number.isInteger(x) && (x as number) >= lo && (x as number) <= hi ? (x as number) : d;
+	const bool = (x: unknown, d: boolean) => (typeof x === "boolean" ? x : d);
+	const pick = (x: unknown, list: string[], d: string) => (list.includes(x as string) ? (x as string) : d);
+	const text = (x: unknown, max: number, d: string) =>
+		typeof x === "string" ? x.replace(/[\x00-\x1f]/g, " ").trim().slice(0, max) : d;
 	return {
-		autosave: typeof v.autosave === "boolean" ? v.autosave : base.autosave,
+		autosave: bool(v.autosave, base.autosave),
 		autosaveMinutes: int(v.autosaveMinutes, 5, 120, base.autosaveMinutes),
 		idleMinutes: int(v.idleMinutes, 5, 720, base.idleMinutes),
-		difficulty: ["peaceful", "easy", "normal", "hard"].includes(v.difficulty as string) ? (v.difficulty as string) : base.difficulty,
+		difficulty: pick(v.difficulty, ["peaceful", "easy", "normal", "hard"], base.difficulty),
 		maxPlayers: int(v.maxPlayers, 1, 20, base.maxPlayers),
 		viewDistance: int(v.viewDistance, 4, 16, base.viewDistance),
 		simulationDistance: int(v.simulationDistance, 4, 12, base.simulationDistance),
-		motd: typeof v.motd === "string" ? v.motd.replace(/[\x00-\x1f]/g, "").slice(0, 59) : base.motd,
-		whitelist: typeof v.whitelist === "boolean" ? v.whitelist : base.whitelist,
+		motd: text(v.motd, 59, base.motd),
+		whitelist: bool(v.whitelist, base.whitelist),
+		gamemode: pick(v.gamemode, ["survival", "creative", "adventure", "spectator"], base.gamemode),
+		forceGamemode: bool(v.forceGamemode, base.forceGamemode),
+		allowFlight: bool(v.allowFlight, base.allowFlight),
+		spawnProtection: int(v.spawnProtection, 0, 64, base.spawnProtection),
+		playerIdleTimeout: int(v.playerIdleTimeout, 0, 240, base.playerIdleTimeout),
+		entityRange: int(v.entityRange, 50, 200, base.entityRange),
+		compression: int(v.compression, -1, 4096, base.compression),
+		hideOnlinePlayers: bool(v.hideOnlinePlayers, base.hideOnlinePlayers),
+		keepBackups: int(v.keepBackups, 2, 40, base.keepBackups),
+		announce: text(v.announce, 200, base.announce),
+		announceMinutes: int(v.announceMinutes, 5, 240, base.announceMinutes),
 	};
 }
 
+const BRIDGE_PORT = 8081; // mod quantri trong server
+const GAME_PORT = 25565;
+const MAX_TUNNELS = 60;
+const HISTORY = 200;
+const ADMIN_PATHS = ["log", "logfile", "members", "member", "cmd", "check", "history", "stats", "rules", "mods", "settings", "backups"].map((n) => "/api/" + n);
 const METRICS_PORT = 8080;
 const TICK_MS = 30_000; // chu kỳ kiểm tra
 const KEEPALIVE_MS = 5 * 60_000; // an toàn: DO im lặng 5 phút thì container tự tắt
@@ -56,6 +77,7 @@ export default {
 
 export class McServer extends DurableObject<Env> {
 	private busy = false;
+	private tunnels = 0;
 
 	constructor(ctx: DurableObjectState, env: Env) {
 		super(ctx, env);
@@ -77,10 +99,11 @@ export class McServer extends DurableObject<Env> {
 				},
 			});
 		}
+		if (url.pathname === "/play") return this.play(request);
 		if (request.method === "GET" && url.pathname === "/api/status") {
 			return json(await this.status());
 		}
-		if (["/api/log", "/api/players", "/api/cmd", "/api/stats", "/api/mods", "/api/settings", "/api/backups"].includes(url.pathname)) {
+		if (ADMIN_PATHS.includes(url.pathname)) {
 			if (!(await this.authorized(request))) return json({ error: "sai khóa" }, 401);
 			try {
 				return await this.admin(request, url.pathname);
@@ -118,58 +141,147 @@ export class McServer extends DurableObject<Env> {
 		return new TextDecoder().decode((await p.output()).stdout);
 	}
 
-	private async admin(request: Request, path: string): Promise<Response> {
-		if (path === "/api/log") {
-			return json({ log: await this.read(["sh", "-c", "tail -n 250 /data/logs/latest.log 2>/dev/null"]) });
-		}
-		if (path === "/api/settings") {
-			const current = await this.settings();
-			if (request.method !== "POST") return json(current);
-			const next = cleanSettings(await request.json().catch(() => null), current);
-			await this.ctx.storage.put("settings", next);
-			return json(next);
-		}
-		if (path === "/api/backups") return this.backups(request);
-		if (path === "/api/mods") {
-			return json({ mods: (await this.read(["sh", "-c", "ls /data/mods"])).split("\n").filter((n) => n.endsWith(".jar")) });
-		}
-		if (path === "/api/stats") {
-			const [sys, tick] = await Promise.all([
-				this.read(["sh", "-c", "cat /proc/loadavg; nproc; grep -E 'MemTotal|MemAvailable' /proc/meminfo"]),
-				this.read(["rcon-cli", "tick query"]),
-			]);
-			const [load, cpus] = sys.split("\n");
-			const mem = (name: string) => Number(new RegExp(name + ":\\s+(\\d+)").exec(sys)?.[1] ?? 0) / 1048576;
-			return json({
-				load: Number((load ?? "").split(" ")[0]), cpus: Number(cpus),
-				ramGB: +(mem("MemTotal") - mem("MemAvailable")).toFixed(1), ramTotalGB: +mem("MemTotal").toFixed(1),
-				tick: tick.replace(/\x1b\[[0-9;]*m|§./g, "").trim(),
+	/** Gọi mod quản trị trong server (HTTP nội bộ, không mở ra Internet). */
+	private async bridge<T = unknown>(path: string, body: unknown = {}, timeout = 25_000): Promise<T> {
+		const c = this.ctx.container;
+		if (!c?.running) throw new Error("server chưa chạy");
+		const token = (await this.ctx.storage.get<string>("bridgeToken")) ?? "";
+		let r: Response;
+		try {
+			r = await c.getTcpPort(BRIDGE_PORT).fetch("http://container" + path, {
+				method: "POST",
+				headers: { "x-bridge-token": token, "content-type": "application/json" },
+				body: JSON.stringify(body),
+				signal: AbortSignal.timeout(timeout),
 			});
+		} catch {
+			throw new Error("server đang khởi động, thử lại sau vài giây");
 		}
-		if (path === "/api/cmd") {
-			if (request.method !== "POST") return json({ error: "chỉ POST" }, 405);
-			const body = (await request.json().catch(() => null)) as { cmd?: unknown } | null;
-			const cmd = typeof body?.cmd === "string" ? body.cmd.trim() : "";
-			// lệnh đi thẳng vào rcon-cli dưới dạng một tham số, không qua shell
-			if (!cmd || cmd.length > 300 || /[\x00-\x1f]/.test(cmd) || cmd.startsWith("-")) return json({ error: "lệnh không hợp lệ" }, 400);
-			if (cmd === "stop" || cmd.startsWith("stop ")) return json({ error: "dùng nút Tắt để lưu thế giới trước" }, 400);
-			console.log("lệnh quản trị:", cmd);
-			return json({ output: (await this.read(["rcon-cli", cmd])).replace(/\x1b\[[0-9;]*m|§./g, "") });
+		const out = (await r.json()) as T & { error?: string };
+		if (!r.ok) throw new Error(out.error ?? "lỗi mod quản trị");
+		return out;
+	}
+
+	/** Lấy từ server nếu đang chạy, nếu không thì trả bản nhớ gần nhất. */
+	private async remembered(path: string): Promise<Response> {
+		try {
+			const data = await this.bridge(path);
+			await this.ctx.storage.put("cache:" + path, data);
+			return json({ live: true, data });
+		} catch (e) {
+			const data = await this.ctx.storage.get("cache:" + path);
+			if (data === undefined) throw e;
+			return json({ live: false, data });
 		}
-		const [files, list] = await Promise.all([
-			this.read(["sh", "-c", 'cd /data; for f in usercache ops banned-players; do cat $f.json 2>/dev/null || echo "[]"; printf "\\036"; done']),
-			this.read(["rcon-cli", "list"]),
-		]);
-		const names = (t: string | undefined): string[] => {
-			try {
-				return (JSON.parse(t || "[]") as { name?: string }[]).map((e) => e.name ?? "").filter((n) => /^\w{1,16}$/.test(n));
-			} catch {
-				return [];
+	}
+
+	private async admin(request: Request, path: string): Promise<Response> {
+		const url = new URL(request.url);
+		const body = request.method === "POST" && path !== "/api/backups" && path !== "/api/settings"
+			? ((await request.json().catch(() => null)) as Record<string, unknown> | null)
+			: null;
+		const cmd = typeof body?.cmd === "string" ? body.cmd.replace(/^[\s/]+/, "") : "";
+		switch (path) {
+			case "/api/log": {
+				const from = Number(url.searchParams.get("from") ?? -1);
+				try {
+					return json(await this.bridge("/log", { from: Number.isSafeInteger(from) ? from : -1, wait: from >= 0 ? 10_000 : 0 }));
+				} catch {
+					// mod chưa lên (đang khởi động): đọc thẳng tệp
+					return json({ text: await this.read(["sh", "-c", "tail -n 250 /data/logs/latest.log 2>/dev/null"]), next: -1, reset: true });
+				}
 			}
+			case "/api/logfile":
+				return new Response(await this.read(["cat", "/data/logs/latest.log"]), {
+					headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
+				});
+			case "/api/members": return this.remembered("/members");
+			case "/api/rules": return this.remembered("/rules");
+			case "/api/mods": return this.remembered("/mods");
+			case "/api/member": return json(await this.bridge("/member", { id: url.searchParams.get("id") ?? "" }));
+			case "/api/stats": {
+				const [m, sys] = await Promise.all([
+					this.bridge<Record<string, unknown>>("/stats"),
+					this.read(["sh", "-c", "cat /proc/loadavg; grep -E 'MemTotal|MemAvailable' /proc/meminfo"]),
+				]);
+				const mem = (n: string) => Number(new RegExp(n + ":\\s+(\\d+)").exec(sys)?.[1] ?? 0) / 1048576;
+				return json({ ...m, load: Number(sys.split(" ")[0]), ramGB: +(mem("MemTotal") - mem("MemAvailable")).toFixed(1), ramTotalGB: +mem("MemTotal").toFixed(1), tunnels: this.tunnels });
+			}
+			case "/api/history": {
+				if (request.method === "DELETE") await this.ctx.storage.delete("history");
+				return json({ history: (await this.ctx.storage.get("history")) ?? [] });
+			}
+			case "/api/settings": {
+				const current = await this.settings();
+				if (request.method !== "POST") return json(current);
+				const next = cleanSettings(await request.json().catch(() => null), current);
+				await this.ctx.storage.put("settings", next);
+				const live = [
+					next.difficulty !== current.difficulty && "difficulty " + next.difficulty,
+					next.gamemode !== current.gamemode && "defaultgamemode " + next.gamemode,
+					next.whitelist !== current.whitelist && "whitelist " + (next.whitelist ? "on" : "off"),
+					next.playerIdleTimeout !== current.playerIdleTimeout && "setidletimeout " + next.playerIdleTimeout,
+				].filter((c): c is string => !!c);
+				if (this.ctx.container?.running) for (const c of live) await this.bridge("/run", { cmd: c }).catch(() => null);
+				return json(next);
+			}
+			case "/api/backups": return this.backups(request);
+			case "/api/check":
+				if (cmd.length > 2000) return json({ error: "lệnh quá dài" }, 400);
+				return json(await this.bridge("/check", { cmd, cursor: Number.isInteger(body?.cursor) ? body?.cursor : -1 }));
+		}
+		// /api/cmd
+		if (request.method !== "POST") return json({ error: "chỉ POST" }, 405);
+		if (!cmd || cmd.length > 2000 || /[\x00-\x1f]/.test(cmd)) return json({ error: "lệnh không hợp lệ" }, 400);
+		// "stop" tắt game mà không lưu lên R2
+		if (/(^|\srun\s+)(minecraft:)?stop(\s|$)/.test(cmd)) return json({ error: "dùng nút Tắt để lưu thế giới trước" }, 400);
+		const silent = body?.silent === true;
+		const out = await this.bridge<{ ok: boolean; output: string }>("/run", { cmd, silent });
+		if (!silent) {
+			const old = (await this.ctx.storage.get<unknown[]>("history")) ?? [];
+			await this.ctx.storage.put("history", [{ at: Date.now(), cmd: cmd.slice(0, 300), ok: out.ok }, ...old].slice(0, HISTORY));
+		}
+		return json(out);
+	}
+
+	// ---------- Đường vào game: WebSocket của mod "duongham" <-> cổng Minecraft trong container ----------
+	private async play(request: Request): Promise<Response> {
+		if (request.headers.get("upgrade")?.toLowerCase() !== "websocket") return json({ error: "cần websocket" }, 426);
+		const c = this.ctx.container;
+		if (!c?.running) return json({ error: "server đang tắt" }, 503);
+		if (this.tunnels >= MAX_TUNNELS) return json({ error: "quá nhiều kết nối" }, 429);
+		const socket = c.getTcpPort(GAME_PORT).connect("container:" + GAME_PORT);
+		const [client, ws] = Object.values(new WebSocketPair()) as [WebSocket, WebSocket];
+		ws.binaryType = "arraybuffer";
+		ws.accept();
+		this.tunnels++;
+		const writer = socket.writable.getWriter();
+		let open = true;
+		const close = () => {
+			if (!open) return;
+			open = false;
+			this.tunnels--;
+			try { ws.close(1000); } catch { /* đã đóng */ }
+			socket.close().catch(() => undefined);
 		};
-		const [known, ops, banned] = files.split("\x1e");
-		const online = (list.split(":")[1] ?? "").split(",").map((n) => n.trim()).filter((n) => /^\w{1,16}$/.test(n));
-		return json({ known: names(known), ops: names(ops), banned: names(banned), online });
+		ws.addEventListener("message", (e) => {
+			if (e.data instanceof ArrayBuffer) writer.write(new Uint8Array(e.data)).catch(close);
+			else close();
+		});
+		ws.addEventListener("close", close);
+		ws.addEventListener("error", close);
+		this.ctx.waitUntil((async () => {
+			try {
+				const reader = (socket.readable as ReadableStream<Uint8Array>).getReader();
+				for (;;) {
+					const { done, value } = await reader.read();
+					if (done || !open) break;
+					ws.send(value);
+				}
+			} catch { /* mất kết nối */ }
+			close();
+		})());
+		return new Response(null, { status: 101, webSocket: client });
 	}
 
 	private async settings(): Promise<Settings> {
@@ -244,7 +356,8 @@ export class McServer extends DurableObject<Env> {
 			players: m?.players ?? 0,
 			startedAt: running ? startedAt : null,
 			hasSave: !!(await this.ctx.storage.get("backupKey2")),
-			lastSaveAt: (await this.ctx.storage.get<number>("lastSnapshotAt")) ?? null,
+			lastSaveAt: (await this.ctx.storage.get<number>("savedAt")) ?? null,
+			saving: this.busy,
 			address: this.env.PUBLIC_ADDRESS || null,
 		};
 	}
@@ -257,7 +370,9 @@ export class McServer extends DurableObject<Env> {
 			MEMORY: this.env.MEMORY,
 			INIT_MEMORY: this.env.MEMORY,
 			WAIT_RESTORE: "1",
+			BRIDGE_TOKEN: crypto.randomUUID() + crypto.randomUUID(),
 		};
+		await this.ctx.storage.put("bridgeToken", env.BRIDGE_TOKEN);
 		const set = await this.settings();
 		Object.assign(env, {
 			DIFFICULTY: set.difficulty,
@@ -267,15 +382,22 @@ export class McServer extends DurableObject<Env> {
 			MOTD: set.motd,
 			ENABLE_WHITELIST: String(set.whitelist),
 			ENFORCE_WHITELIST: String(set.whitelist),
+			MODE: set.gamemode,
+			FORCE_GAMEMODE: String(set.forceGamemode),
+			ALLOW_FLIGHT: String(set.allowFlight),
+			SPAWN_PROTECTION: String(set.spawnProtection),
+			PLAYER_IDLE_TIMEOUT: String(set.playerIdleTimeout),
+			ENTITY_BROADCAST_RANGE_PERCENTAGE: String(set.entityRange),
+			NETWORK_COMPRESSION_THRESHOLD: String(set.compression),
+			HIDE_ONLINE_PLAYERS: String(set.hideOnlinePlayers),
 		});
-		if (this.env.PLAYIT_SECRET) env.PLAYIT_SECRET = this.env.PLAYIT_SECRET;
 		if (this.env.WHITELIST) env.WHITELIST = this.env.WHITELIST;
 		if (this.env.OPS) env.OPS = this.env.OPS;
 
 		c.start({
 			image: c.images.base,
 			entrypoint: ["/opt/entry.sh"],
-			enableInternet: true, // cần để playit.gg mở đường ra ngoài
+			enableInternet: true, // itzg tra phiên bản lúc khởi động
 			instance: this.env.INSTANCE as "standard-3", // tên gói đọc từ wrangler.jsonc vars
 			env,
 		} as ContainerStartupOptions);
@@ -359,9 +481,11 @@ export class McServer extends DurableObject<Env> {
 				{ stdout: "pipe", stderr: "ignore" },
 			);
 			await this.upload(key, p.stdout!, p.exitCode);
-			await this.ctx.storage.put({ backupKey2: key, lastSnapshotAt: Date.now() });
+			await this.ctx.storage.put({ backupKey2: key, lastSnapshotAt: Date.now(), savedAt: Date.now() });
+			const keep = (await this.settings()).keepBackups;
 			const old = (await this.env.WORLD.list({ prefix: "world/" })).objects.map((o) => o.key).filter((k) => k !== key).sort();
-			if (old.length >= KEEP_BACKUPS) await this.env.WORLD.delete(old.slice(0, old.length - KEEP_BACKUPS + 1));
+			if (old.length >= keep) await this.env.WORLD.delete(old.slice(0, old.length - keep + 1));
+			await this.remembered("/members").catch(() => null); // để xem được thành viên cả khi server tắt
 		} finally {
 			await this.rcon(["save-on"]);
 		}
@@ -440,6 +564,11 @@ export class McServer extends DurableObject<Env> {
 				}
 				const lastSnap = (await this.ctx.storage.get<number>("lastSnapshotAt")) ?? 0;
 				if (set.autosave && m.players > 0 && now - lastSnap > set.autosaveMinutes * 60_000) await this.snapshot();
+				const lastSay = (await this.ctx.storage.get<number>("lastAnnounce")) ?? 0;
+				if (set.announce && m.players > 0 && now - lastSay > set.announceMinutes * 60_000) {
+					await this.ctx.storage.put("lastAnnounce", now);
+					await this.bridge("/run", { cmd: "say " + set.announce, silent: true });
+				}
 			}
 		} catch (e) {
 			console.error("alarm lỗi:", e);

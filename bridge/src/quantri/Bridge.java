@@ -1,0 +1,247 @@
+package quantri;
+
+import com.google.gson.Gson;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+import java.net.InetSocketAddress;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.util.Arrays;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.function.Supplier;
+import net.fabricmc.api.DedicatedServerModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.gamerules.GameRule;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/** Cổng HTTP nội bộ (chỉ Worker gọi được, có khóa riêng mỗi lần bật) cho trang quản trị. */
+public final class Bridge implements DedicatedServerModInitializer {
+	static final Logger LOG = LoggerFactory.getLogger("QuanTri");
+	private static final int PORT = 8081;
+	private static final int LOG_CHUNK = 128 * 1024;
+	private static final Path LOG_FILE = Path.of("logs/latest.log");
+	private static final Gson GSON = new Gson();
+
+	private MinecraftServer server;
+	private HttpServer http;
+	private Members members;
+	private byte[] token;
+
+	interface Handler {
+		Object handle(JsonObject body) throws Exception;
+	}
+
+	@Override
+	public void onInitializeServer() {
+		String t = System.getenv("BRIDGE_TOKEN");
+		if (t == null || t.length() < 16) {
+			LOG.warn("Thieu BRIDGE_TOKEN, khong mo cong quan tri");
+			return;
+		}
+		token = t.getBytes(StandardCharsets.UTF_8);
+		ServerLifecycleEvents.SERVER_STARTED.register(this::open);
+		ServerLifecycleEvents.SERVER_STOPPING.register(s -> {
+			if (http != null) http.stop(0);
+			if (members != null) members.closeAll();
+		});
+		ServerPlayConnectionEvents.JOIN.register((h, sender, s) -> members.joined(h.player));
+		ServerPlayConnectionEvents.DISCONNECT.register((h, s) -> members.left(h.player));
+	}
+
+	private void open(MinecraftServer s) {
+		server = s;
+		members = new Members(s);
+		try {
+			http = HttpServer.create(new InetSocketAddress(PORT), 0);
+		} catch (IOException e) {
+			LOG.error("Khong mo duoc cong quan tri", e);
+			return;
+		}
+		http.setExecutor(Executors.newVirtualThreadPerTaskExecutor());
+		CommandDesk desk = new CommandDesk(s);
+		route("/check", b -> onServer(() -> desk.check(str(b, "cmd"), b.has("cursor") ? b.get("cursor").getAsInt() : -1)));
+		route("/run", b -> onServer(() -> desk.run(str(b, "cmd"), b.has("silent") && b.get("silent").getAsBoolean())));
+		route("/members", b -> onServer(members::list));
+		route("/member", b -> onServer(() -> members.detail(str(b, "id"))));
+		route("/stats", b -> onServer(this::stats));
+		route("/rules", b -> onServer(this::rules));
+		route("/mods", b -> mods());
+		route("/log", b -> readLog(b.has("from") ? b.get("from").getAsLong() : -1, b.has("wait") ? b.get("wait").getAsInt() : 0));
+		http.start();
+		LOG.info("Cong quan tri da mo");
+	}
+
+	/** Chạy trên luồng chính của game để không đụng dữ liệu đang tick. */
+	private <T> T onServer(Supplier<T> job) throws Exception {
+		CompletableFuture<T> f = new CompletableFuture<>();
+		server.executeIfPossible(() -> {
+			try {
+				f.complete(job.get());
+			} catch (Throwable e) {
+				f.completeExceptionally(e);
+			}
+		});
+		return f.get(20, TimeUnit.SECONDS);
+	}
+
+	private static String str(JsonObject b, String k) {
+		return b.has(k) ? b.get(k).getAsString() : "";
+	}
+
+	private void route(String path, Handler h) {
+		http.createContext(path, x -> {
+			int code = 200;
+			Object out;
+			try {
+				String given = x.getRequestHeaders().getFirst("x-bridge-token");
+				if (given == null || !MessageDigest.isEqual(given.getBytes(StandardCharsets.UTF_8), token)) {
+					code = 401;
+					out = Map.of("error", "sai khóa nội bộ");
+				} else {
+					String body = new String(x.getRequestBody().readNBytes(64 * 1024), StandardCharsets.UTF_8);
+					out = h.handle(body.isBlank() ? new JsonObject() : JsonParser.parseString(body).getAsJsonObject());
+				}
+			} catch (Exception e) {
+				code = 500;
+				Throwable c = e.getCause() != null ? e.getCause() : e;
+				out = Map.of("error", c.getClass().getSimpleName() + ": " + c.getMessage());
+			}
+			reply(x, code, GSON.toJson(out));
+		});
+	}
+
+	private static void reply(HttpExchange x, int code, String text) throws IOException {
+		byte[] b = text.getBytes(StandardCharsets.UTF_8);
+		x.getResponseHeaders().set("content-type", "application/json; charset=utf-8");
+		x.sendResponseHeaders(code, b.length);
+		try (var o = x.getResponseBody()) {
+			o.write(b);
+		}
+	}
+
+	// ---------- Số liệu ----------
+	private JsonObject stats() {
+		JsonObject o = new JsonObject();
+		long[] t = Arrays.stream(server.getTickTimesNanos()).filter(v -> v > 0).sorted().toArray();
+		double avg = server.getAverageTickTimeNanos() / 1e6;
+		double rate = server.tickRateManager().tickrate();
+		o.addProperty("mspt", round(avg));
+		o.addProperty("mspt95", t.length == 0 ? 0 : round(t[(int) ((t.length - 1) * 0.95)] / 1e6));
+		o.addProperty("msptMax", t.length == 0 ? 0 : round(t[t.length - 1] / 1e6));
+		o.addProperty("tps", round(Math.min(rate, 1000 / Math.max(avg, 0.001))));
+		Runtime r = Runtime.getRuntime();
+		o.addProperty("heapMB", (r.totalMemory() - r.freeMemory()) >> 20);
+		o.addProperty("heapMaxMB", r.maxMemory() >> 20);
+		var os = (com.sun.management.OperatingSystemMXBean) java.lang.management.ManagementFactory.getOperatingSystemMXBean();
+		o.addProperty("cpu", round(os.getProcessCpuLoad() * 100));
+		o.addProperty("cpus", r.availableProcessors());
+		o.addProperty("uptime", java.lang.management.ManagementFactory.getRuntimeMXBean().getUptime());
+		JsonArray worlds = new JsonArray();
+		for (ServerLevel l : server.getAllLevels()) {
+			JsonObject w = new JsonObject();
+			int n = 0;
+			for (var ignored : l.getAllEntities()) n++;
+			w.addProperty("id", l.dimension().identifier().toString());
+			w.addProperty("chunks", l.getChunkSource().getLoadedChunksCount());
+			w.addProperty("entities", n);
+			worlds.add(w);
+		}
+		o.add("worlds", worlds);
+		ServerLevel main = server.overworld();
+		o.addProperty("seed", Long.toString(main.getSeed()));
+		o.addProperty("time", main.getOverworldClockTime());
+		o.addProperty("weather", main.isThundering() ? "thunder" : main.isRaining() ? "rain" : "clear");
+		o.addProperty("difficulty", main.getDifficulty().getSerializedName());
+		JsonArray on = new JsonArray();
+		server.getPlayerList().getPlayers().forEach(p -> {
+			JsonObject q = new JsonObject();
+			q.addProperty("name", p.getGameProfile().name());
+			q.addProperty("ping", p.connection.latency());
+			on.add(q);
+		});
+		o.add("online", on);
+		return o;
+	}
+
+	static double round(double v) {
+		return Math.round(v * 10) / 10.0;
+	}
+
+	private JsonArray rules() {
+		JsonArray out = new JsonArray();
+		var rules = server.getGameRules();
+		rules.availableRules().sorted(java.util.Comparator.comparing(GameRule::id)).forEach(r -> {
+			JsonObject o = new JsonObject();
+			o.addProperty("id", r.getIdentifierWithFallback().toString());
+			o.addProperty("type", r.valueClass() == Boolean.class ? "bool" : "int");
+			o.addProperty("value", rules.getAsString(r));
+			o.addProperty("default", defaultOf(r));
+			out.add(o);
+		});
+		return out;
+	}
+
+	private static <T> String defaultOf(GameRule<T> r) {
+		return r.serialize(r.defaultValue());
+	}
+
+	private static JsonArray mods() {
+		JsonArray out = new JsonArray();
+		FabricLoader.getInstance().getAllMods().stream()
+			.filter(m -> m.getContainingMod().isEmpty())
+			.sorted(java.util.Comparator.comparing(m -> m.getMetadata().getName().toLowerCase()))
+			.forEach(m -> {
+				JsonObject o = new JsonObject();
+				o.addProperty("name", m.getMetadata().getName());
+				o.addProperty("id", m.getMetadata().getId());
+				o.addProperty("version", m.getMetadata().getVersion().getFriendlyString());
+				out.add(o);
+			});
+		return out;
+	}
+
+	// ---------- Nhật ký: trả phần mới kể từ vị trí `from`, chờ tối đa `wait` ms nếu chưa có gì ----------
+	private static JsonObject readLog(long from, int wait) throws Exception {
+		long until = System.currentTimeMillis() + Math.min(wait, 15_000);
+		long size = Files.size(LOG_FILE);
+		while (from >= 0 && size == from && System.currentTimeMillis() < until) {
+			Thread.sleep(100);
+			size = Files.size(LOG_FILE);
+		}
+		boolean reset = from < 0 || from > size || size - from > LOG_CHUNK;
+		long start = reset ? Math.max(0, size - LOG_CHUNK) : from;
+		byte[] b = new byte[(int) (size - start)];
+		try (var f = new RandomAccessFile(LOG_FILE.toFile(), "r")) {
+			f.seek(start);
+			f.readFully(b);
+		}
+		// chỉ trả tới hết dòng cuối cùng để không cắt đôi ký tự UTF-8
+		int end = b.length;
+		while (end > 0 && b[end - 1] != '\n') end--;
+		int begin = 0;
+		if (reset && start > 0) {
+			while (begin < end && b[begin] != '\n') begin++;
+			if (begin < end) begin++;
+		}
+		JsonObject o = new JsonObject();
+		o.addProperty("text", new String(b, begin, end - begin, StandardCharsets.UTF_8));
+		o.addProperty("next", start + end);
+		o.addProperty("reset", reset);
+		return o;
+	}
+}

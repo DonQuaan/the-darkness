@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "duongham.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["ServerNameResolverMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

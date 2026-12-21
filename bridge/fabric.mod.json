@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "quantri",
+  "version": "1.0.0",
+  "name": "Quan tri server",
+  "description": "Cổng nội bộ cho trang quản trị: kiểm tra/gợi ý lệnh bằng chính bộ phân tích của Minecraft, chạy lệnh, lịch sử thành viên.",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "environment": "server",
+  "entrypoints": { "server": ["quantri.Bridge"] },
+  "depends": { "minecraft": "26.4.1", "fabric-api": "*" }
+}

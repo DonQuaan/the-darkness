@@ -13,12 +13,12 @@ ENV EULA=TRUE TYPE=FABRIC VERSION=26.4.1 \
 
 # Mod tải sẵn từ Modrinth (đã kiểm sha512); itzg chép /mods vào /data/mods mỗi lần chạy.
 COPY server-mods /mods
+# Mod quản trị tự viết (mã nguồn: bridge/)
+COPY bridge/dist /mods
 COPY datapacks /datapacks
 # Dữ liệu ban đầu (thế giới đang chơi). Chỉ chép vào /data ở lần chạy đầu.
 COPY seed /seed
-ADD https://github.com/playit-cloud/playit-agent/releases/download/v0.15.26/playit-linux-amd64 /opt/playit/playit
-RUN chmod +x /opt/playit/playit
 COPY entry.sh /opt/entry.sh
 RUN chmod +x /opt/entry.sh
-EXPOSE 8080 25565
+EXPOSE 8080 8081 25565
 ENTRYPOINT ["/opt/entry.sh"]
