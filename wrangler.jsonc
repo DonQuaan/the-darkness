@@ -20,8 +20,8 @@
     "INSTANCE": "standard-3",
     "MEMORY": "6G",
     "IDLE_MINUTES": "20",
-    "WHITELIST": "ChuServer",
-    "OPS": "ChuServer",
+    "WHITELIST": "",
+    "OPS": "",
     "PUBLIC_ADDRESS": "example.com"
   }
 }

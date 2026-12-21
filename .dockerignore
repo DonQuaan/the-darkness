@@ -1,0 +1,6 @@
+seed-world-truoc-pregen
+node_modules
+client-mods
+*.zip
+.git
+.secrets/
