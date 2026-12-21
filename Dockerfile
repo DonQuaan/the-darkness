@@ -16,7 +16,7 @@ COPY server-mods /mods
 COPY datapacks /datapacks
 # Dữ liệu ban đầu (thế giới đang chơi). Chỉ chép vào /data ở lần chạy đầu.
 COPY seed /seed
-ADD https://github.com/playit-cloud/playit-agent/releases/latest/download/playit-linux-amd64 /opt/playit/playit
+ADD https://github.com/playit-cloud/playit-agent/releases/download/v0.15.26/playit-linux-amd64 /opt/playit/playit
 RUN chmod +x /opt/playit/playit
 COPY entry.sh /opt/entry.sh
 RUN chmod +x /opt/entry.sh

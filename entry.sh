@@ -21,14 +21,15 @@ mkdir -p /data/world/datapacks && rm -rf /data/world/datapacks/bonusloot && cp -
 mc-monitor export-for-prometheus -servers localhost:25565 -port 8080 &
 
 # Đường truyền ra ngoài có MTU hẹp hơn card mạng: gói lớn bị rơi im lặng làm người chơi "Timed out"
-echo "[mang] truoc: $(cat /sys/class/net/eth0/mtu 2>&1) $(ip -o addr show dev eth0 2>&1 | awk '{print $3}' | tr '\n' ' ')"
-ip link set dev eth0 mtu 1280 2>&1 | sed 's/^/[mang] /'
-sysctl -w net.ipv4.tcp_mtu_probing=1 net.ipv4.tcp_base_mss=1024 2>&1 | sed 's/^/[mang] /'
-echo "[mang] sau: $(cat /sys/class/net/eth0/mtu 2>&1)"
+for IF in $(ls /sys/class/net | grep -v '^lo$'); do ip link set dev "$IF" mtu 1280 2>&1 | sed 's/^/[mang] /'; done
+sysctl -w net.ipv4.tcp_mtu_probing=1 net.ipv4.tcp_base_mss=1024 >/dev/null 2>&1
+{ ip -br link; ip -br addr; ip route; ip -6 route | head -8; } 2>&1 | sed 's/^/[mang] /'
+for V in 4 6; do curl -$V -s -m 8 -o /dev/null -w "[mang] ipv$V http=%{http_code} connect=%{time_connect}s\n" https://www.cloudflare.com/cdn-cgi/trace || echo "[mang] ipv$V loi"; done
 
 if [ -n "${PLAYIT_SECRET:-}" ]; then
   # Khóa nằm trong biến môi trường của container (Worker secret), không ghi ra log/đĩa
-  /opt/playit/playit --secret "$PLAYIT_SECRET" --platform-docker &
+  ip -6 route del default 2>/dev/null   # chỉ dùng IPv4 cho đường hầm
+  PLAYIT_LOG=info /opt/playit/playit --secret "$PLAYIT_SECRET" --platform_docker --stdout &
 fi
 
 # Ghi vị trí máy chủ vào log (để biết server đang đặt ở đâu)
