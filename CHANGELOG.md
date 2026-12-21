@@ -1,0 +1,2217 @@
+# Changelog · Nhật ký thay đổi
+
+Every version of The Darkness, newest first. Each entry starts with an overview table and a short English summary; the details are in Vietnamese.
+Mọi bản của The Darkness, mới nhất ở trên. Mỗi bản mở đầu bằng bảng tổng quan; số liệu trong bảng do script tính từ lịch sử mã nguồn.
+
+| Bản | Ngày | Loại | Điểm chính | Mod của người khác |
+|---|---|---|---|---|
+| [v1.4.0](#v140--2026-12-26) | 2026-12-26 | Lớn | Một mod The Darkness thay 11 mod, thêm Lì Đòn, 10 bản vẽ, lớp máy farm. | server 172 (+0, −0) · client 219 (+0, −0) |
+| [v1.3.0](#v130--2026-12-25) | 2026-12-25 | Nhỏ | Thêm bếp nhiều khối, sao băng, món ăn, tranh và các mod hiển thị. | server 172 (+6, −0) · client 219 (+13, −0) |
+| [v1.2.3](#v123--2026-12-25) | 2026-12-25 | Nhỏ | Máy dưới 30 khung hình mỗi giây được game nhắc cách giảm tải. | server 166 (+0, −0) · client 206 (+0, −0) |
+| [v1.2.2](#v122--2026-12-25) | 2026-12-25 | Sửa lỗi | Đồ máy farm kẹt ở rìa tầm mô phỏng quá 5 phút thì tan khi có đồ cùng loại rơi chồng lên. | server 166 (+0, −0) · client 206 (+0, −0) |
+| [v1.2.1](#v121--2026-12-25) | 2026-12-25 | Sửa lỗi | Bỏ dòng báo chết khi mới gục và ghi rõ cách đỡ người dậy. | server 166 (+0, −0) · client 206 (+0, −0) |
+| [v1.2.0](#v120--2026-12-25) | 2026-12-25 | Lớn | Gục và cứu bạn, máy ảnh phim, tượng, pháo hoa giao thừa, sửa 1.554 bảng rơi đồ của mod. | server 166 (+10, −0) · client 206 (+16, −1) |
+| [v1.1.2](#v112--2026-12-25) | 2026-12-25 | Nhỏ | Lệnh /skin cho mọi người và thẻ chuông raid trong màn G. | server 156 (+0, −0) · client 191 (+0, −0) |
+| [v1.1.1](#v111--2026-12-25) | 2026-12-25 | Sửa lỗi | Raid không còn làm sập server, máy quái đủ sản lượng, trang quản trị báo lưu hỏng. | server 156 (+0, −0) · client 191 (+0, −0) |
+| [v1.1.0](#v110--2026-12-24) | 2026-12-24 | Nhỏ | 9 mod mới, hiện tên công trình khi bước vào, đỉnh heap client lúc nạp từ 3,8 còn 2,1 GB. | server 156 (+5, −0) · client 191 (+9, −0) |
+| [v1.0.4](#v104--2026-12-24) | 2026-12-24 | Nhỏ | Rương sắt, vàng, kim cương, netherite nâng tại chỗ; máy gỗ đủ 22 loại gỗ mod. | server 151 (+0, −0) · client 182 (+0, −0) |
+| [v1.0.3](#v103--2026-12-24) | 2026-12-24 | Nhỏ | Khoá tên quản trị theo máy, sửa về nhà và tới bạn, nhà sách 173 phép. | server 151 (+0, −0) · client 182 (+0, −0) |
+| [v1.0.2](#v102--2026-12-24) | 2026-12-24 | Sửa lỗi | Sửa client văng khi có người chơi thứ hai, do một mod sai phiên bản. | server 151 (+0, −0) · client 182 (+0, −0, đổi 1) |
+| [v1.0.1](#v101--2026-12-24) | 2026-12-24 | Sửa lỗi | Máy gỗ đậy hố cạnh cần gạt để không bị kẹt, thêm cách gỡ quầy sồi đen, sồi nhạt bị đứng. | server 151 (+0, −0) · client 182 (+0, −0) |
+| [v1.0.0](#v100--2026-12-24) | 2026-12-24 | Lớn | Bản đồ nhiều lớp, 9 máy farm, raid theo chuông, Bảng Dự Án, 4 mod tự viết mới, tải server nhẹ hơn. | server 151 (+26, −3) · client 182 (+54, −1) |
+| [v0.13.0](#v0130--2026-12-23) | 2026-12-23 | Lớn | 12 boss, raid 10 ngày, 30 phù phép, hạng quái, quản lý kho đồ và bản đồ công trình. | server 128 (+42, −1) · client 129 (+64, −1); thêm 7 gói hình và shader |
+| [v0.12.2](#v0122--2026-12-22) | 2026-12-22 | Sửa lỗi | Trang tải chuyển mọi yêu cầu http sang https. | server 87 (+0, −0) · client 66 (+0, −0) |
+| [v0.12.1](#v0121--2026-12-22) | 2026-12-22 | Nhỏ | Trang tải mod chạy riêng: tự cài bằng .bat hoặc .ps1, tải trọn bộ hoặc tải lẻ. | server 87 (+0, −0) · client 66 (+0, −0) |
+| [v0.12.0](#v0120--2026-12-22) | 2026-12-22 | Lớn | Giáp hên xui, độ khó theo ngày, tim boss, 87 mod server, làm mới thế giới và bộ cài một lần bấm. | server 87 · client 66; bản đầu tiên có danh sách khoá mods.lock.json (v0.11.0 khai báo 23 và 12 mod, chưa tính thư viện) |
+| [v0.11.0](#v0110--2026-12-22) | 2026-12-22 | Lớn | Thêm 4 mod công trình và True Ending, lưới công trình chung, loot theo thế giới và bậc. | server 23 (+4, −0) · client 12 (+0, −0); đếm theo tools/mods.py, chưa tính thư viện phụ thuộc |
+| [v0.10.0](#v0100--2026-12-22) | 2026-12-22 | Lớn | Sao lưu chỉ phần thay đổi có kiểm mã băm, server tự dựng lại khi sập, tự bật khi có người vào. | server 19 (+0, −0) · client 12 (+0, −0); đếm theo tools/mods.py, chưa tính thư viện phụ thuộc |
+| [v0.9.0](#v090--2026-12-22) | 2026-12-22 | Lớn | Mod quản trị trong server, trang quản trị mới và mod đường hầm thay đường hầm bên thứ ba. | server 19 (+0, −0) · client 12 (+0, −0); đếm theo danh sách khai báo trong tools/mods.py, chưa tính thư viện phụ thuộc |
+| [v0.8.1](#v081--2026-12-22) | 2026-12-22 | Sửa lỗi | Thử sửa lỗi không vào được: ghim playit 0.15.26, đường hầm chỉ dùng IPv4. | server 19 · client 12 (danh sách trong `tools/mods.py` không đổi) |
+| [v0.8.0](#v080--2026-12-22) | 2026-12-22 | Lớn | Trang quản trị thêm cài đặt, khôi phục sao lưu, thông số máy; hạ MTU để sửa lỗi rớt kết nối. | server 19 · client 12 (danh sách trong `tools/mods.py` không đổi) |
+| [v0.7.0](#v070--2026-12-22) | 2026-12-22 | Nhỏ | Trang quản trị có nhật ký, ô lệnh, quản lý người chơi; máy standard-4, RAM Java 8G. | server 19 · client 12 (danh sách trong `tools/mods.py` không đổi) |
+| [v0.6.0](#v060--2026-12-22) | 2026-12-22 | Lớn | Thêm mod nấu ăn, balo, waystone, bản đồ, công trình và loot thưởng 4 bậc trong rương. | server 19 · client 12 (số tên khai trong `tools/mods.py`, chưa tính phụ thuộc) |
+| [v0.5.0](#v050--2026-12-22) | 2026-12-22 | Lớn | Lưu thế giới lên R2, thêm lệnh /tpa, giữ đồ khi chết, mở server cho mọi người. | không đếm được (danh sách mod không nằm trong kho ở bản này) |
+| [v0.4.0](#v040--2026-12-22) | 2026-12-22 | Nhỏ | Tạo sẵn 20 chunk quanh người chơi; sửa lỗi danh sách trắng làm container thoát. | không đếm được (danh sách mod không nằm trong kho ở bản này) |
+| [v0.3.0](#v030--2026-12-22) | 2026-12-22 | Lớn | Chuyển từ Paper sang Fabric 26.4.1 với bộ mod server, giữ thế giới cũ. | server 11 (theo lời ghi của bản; tệp mod không nằm trong kho) · client không ghi |
+| [v0.2.0](#v020--2026-12-22) | 2026-12-22 | Lớn | Server Paper 26.4.1 chạy trên Cloudflare Containers, nhập thế giới đang chơi, có trang quản trị bật, tắt, lưu. | server 1 (plugin Chunky) · client 0 |
+
+## v1.4.0 · 2026-12-26
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Lớn: gộp mod tự viết thành một, chỉnh boss, raid, bản đồ. Bản mã nguồn, chưa phát hành lên server |
+| Điểm chính | Một mod The Darkness thay 11 mod, thêm Lì Đòn, 10 bản vẽ, lớp máy farm. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 172 (+0, −0) · client 219 (+0, −0) |
+| Mod tự viết | the-darkness 1.4.0 (mới), thay quantri 1.7.3, dqboss 1.1.2, dqcanbang 1.0.1, dqchung 1.0.5, dqduan 1.0.7, dqmay 1.1.4, dqquai 1.1.2, dqraid 1.1.2, dqruong 1.0.0, dqtoiuu 1.1.3, duongham 1.6.1 |
+| Mã nguồn | 302 tệp Java, 45.256 dòng (+1.132); cả bản: 474 tệp đổi, +3.307 −655 dòng |
+| Người chơi phải cài lại gói | Không: gói 1.3.0 vẫn vào được; cài lại để có mẹo trên vật phẩm và bản vẽ |
+| Thế giới | Giữ nguyên |
+
+**English summary:** Merges the eleven self-written mods into a single jar, `the-darkness`, used by both server and client. Makes bosses and raids more forgiving, adds farm schematics, a farm layer on the web map and several performance changes. This is a source milestone that has not been deployed to the server.
+
+### Thêm
+- Người chơi: "Lì Đòn". Trong một trận boss hoặc raid, chết từ lần thứ 2 thì quái của trận đánh riêng người đó nhẹ đi 8 % mỗi lần, tối đa 50 %. Hết trận là hết.
+- Người chơi: trận chỉ có một người thì đòn còn 80 %.
+- Người chơi: hồi sinh rồi quay lại sân thì quái của trận không đụng trong 5 giây, hết ngay khi người đó đánh trúng một đòn.
+- Người chơi: dòng mẹo dưới tên món làm ở bàn rèn (130 món), ghi mẫu, đồ gốc và nguyên liệu; mẹo thứ tự phôi Netherite nâng cao.
+- Người chơi: 10 bản vẽ máy farm và nhà sách cho BuildPrint, tên bắt đầu bằng `TD-`.
+- Người chơi: 5 mục hướng dẫn mới (xem công thức, nâng Netherite, thanh máu, tự xây máy farm, boss và raid khó) và 9 trang mới trong Cẩm nang.
+- Người chơi: tải riêng từng bản vẽ ở trang hướng dẫn, kèm kích thước, nơi xây và phần không tự kiếm được.
+- Server: lớp "Máy farm" trên bản đồ web: danh sách máy, toạ độ, cách tới, cách dùng. Bản công khai không cho biết máy đang chạy hay tắt.
+- Server: số lần chết Lì Đòn được lưu cùng trận, còn sau khi bật lại server.
+- Server: công tắc `bandomo`, mặc định tắt. Bật thì bản đồ công khai hiện biome và công trình cả vùng chưa ai tới; vẫn giấu người chơi, căn cứ, chỗ chết.
+- Công cụ: `tools/sinh_cach_lam.py`, `tools/maythu/nghe.py`.
+- Công cụ: giấy phép PolyForm Noncommercial 1.0.0, điều khoản thương mại và tệp ghi công cho kho công khai.
+
+### Thay đổi
+- Server: 11 jar tự viết thành một `mod/dist/the-darkness-1.4.0.jar`; mã nguồn gom vào `mod/src`.
+- Server: MOTD đổi từ "Server ban be" thành "The Darkness".
+- Server: trần số con theo loài trong raid tính cho cả phiên (con sót, con được gọi thêm, boss) và chỉnh được trong `dq-raid.json`. Con dữ còn sống khi qua đợt thì rút lui.
+- Server: Warden chỉ vào raid khi trận có từ 2 người.
+- Server: quái raid và boss của mod khác bị cất theo chunk được đợi 10 giây để nhận lại đúng con cũ.
+- Server: hàm mỗi nhịp của Fighting Styles, Furnicraft và The Ice Warrior được viết lại cho nhẹ hơn, cùng kết quả.
+- Bộ cài: tên hiển thị "The Darkness", đổi cả tên bản cài trong Prism. Máy đã cài giữ nguyên tên mục server để không mất bản đồ JourneyMap. Bộ cài chép thêm thư mục `schematics`, nhận ra gói cũ nhiều jar và cất các jar đó vào `mods-cu`.
+- Bộ cài và trang tải: trang tải viết lại, có nút bản đồ và hướng dẫn, mục lỗi hay gặp. Trang tải chuyển sang tên miền mới; tên cũ chuyển hướng và bộ cài cũ vẫn chạy.
+- Server: bản đồ web chuyển từ `/ban-do` sang `/map`; đường cũ chuyển hướng.
+- Công cụ: `mod/build.sh` dựng một jar và dừng nếu jar thiếu tệp cần thiết; `tools/phat_hanh.sh` kiểm thêm mẹo bàn rèn.
+
+### Sửa lỗi
+- Server: lỗi huỷ raid khi xoá một con slime đang chết làm nó tách con ngay giữa lúc dọn; sửa cả ở phần boss.
+- Server: đánh một mình và nằm ở màn hình chết, chunk bị gỡ nạp không còn làm cả bầy quái raid bị thay bằng con mới đầy máu.
+- Server: người chơi rớt mạng trong lúc chờ server không còn để lại một kết nối TCP không ai đóng.
+
+### Gỡ bỏ
+- Server: 10 jar riêng quantri, dqboss, dqcanbang, dqchung, dqduan, dqmay, dqquai, dqraid, dqruong, dqtoiuu (chức năng nằm trong `the-darkness`).
+- Gói người chơi: 3 jar riêng duongham, dqcanbang, dqruong (cũng nằm trong `the-darkness`).
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| the-darkness | — | 1.4.0 |
+| quantri | 1.7.3 | — |
+| dqboss | 1.1.2 | — |
+| dqcanbang | 1.0.1 | — |
+| dqchung | 1.0.5 | — |
+| dqduan | 1.0.7 | — |
+| dqmay | 1.1.4 | — |
+| dqquai | 1.1.2 | — |
+| dqraid | 1.1.2 | — |
+| dqruong | 1.0.0 | — |
+| dqtoiuu | 1.1.3 | — |
+| duongham | 1.6.1 | — |
+| Giấy phép mod tự viết | All-Rights-Reserved | PolyForm-Noncommercial-1.0.0 |
+| MOTD | Server ban be | The Darkness |
+| Minecraft · Fabric loader | 26.4.1 · 0.20.1 | 26.4.1 · 0.20.1 |
+| RAM · loại máy chứa | 8G · standard-4 | 8G · standard-4 |
+| Phiên bản gói · gói tối thiểu | 1.3.0 · 1.3.0 | 1.4.0 · 1.3.0 |
+| dq-boss.json `liDon._` (mô tả) | — | thêm |
+| dq-boss.json `liDon.tuLanChet` | — | 2 |
+| dq-boss.json `liDon.moiLanPhanTram` | — | 8 |
+| dq-boss.json `liDon.tranPhanTram` | — | 50 |
+| dq-boss.json `liDon.motMinh` | — | 0,8 |
+| dq-boss.json `liDon.motMinhSauGiay` | — | 60 |
+| dq-boss.json `liDon.cheHoiSinhGiay` | — | 5 |
+| dq-raid.json `_` (mô tả) | chưa nói về trần loài | thêm mô tả `tranLoai`, `wardenTuNguoi`, `doiNapLaiGiay` |
+| dq-raid.json `tranLoai.minecraft:warden` | — | 1 |
+| dq-raid.json `tranLoai.minecraft:ravager` | — | 2 |
+| dq-raid.json `tranLoai.minecraft:evoker` | — | 2 |
+| dq-raid.json `tranLoai.minecraft:illusioner` | — | 2 |
+| dq-raid.json `tranLoai.minecraft:guardian` | — | 2 |
+| dq-raid.json `tranLoai.minecraft:ghast` | — | 3 |
+| dq-raid.json `tranLoai.minecraft:shulker` | — | 3 |
+| dq-raid.json `tranLoai.minecraft:piglin_brute` | — | 3 |
+| dq-raid.json `tranLoai.minecraft:breeze` | — | 3 |
+| dq-raid.json `tranLoai.minecraft:phantom` | — | 6 |
+| dq-raid.json `wardenTuNguoi` | — | 2 |
+| dq-raid.json `doiNapLaiGiay` | — | 10 |
+| dq-raid.json `liDon._` (mô tả) | — | thêm |
+| dq-raid.json `liDon.tuLanChet` | — | 2 |
+| dq-raid.json `liDon.moiLanPhanTram` | — | 8 |
+| dq-raid.json `liDon.tranPhanTram` | — | 50 |
+| dq-raid.json `liDon.motMinh` | — | 0,8 |
+| dq-raid.json `liDon.motMinhSauGiay` | — | 60 |
+| dq-raid.json `liDon.cheHoiSinhGiay` | — | 5 |
+| Công tắc `bandomo` | — | tắt |
+| Worker đọc từ container mỗi lần | thường tối đa 4 KB | tới 64 KB |
+
+### Ghi chú kỹ thuật
+- `the-darkness` khai `provides` 11 mã mod cũ; cần Fabric Loader từ 0.19, Fabric API và MCEndgame. Phần chỉ chạy server, chỉ chạy client và chạy cả hai tách theo entrypoint.
+- Trần theo loài trước đây là số cố định trong mã, tính theo từng đợt; các giá trị giữ nguyên, nay đọc từ cấu hình.
+- Worker đọc khối lớn hơn: đo trong phòng thí nghiệm, 25 giây bay mở đất (8,5 MB) từ 2.630 khung WebSocket xuống 720. Chưa đo trên hạ tầng thật.
+- Hàm datapack mỗi nhịp: 2,33 ms xuống 1,33 ms trên máy thử (9 máy farm, 10 người giả). Bộ chọn thực thể của `dqtoiuu` hiểu thêm `type=#tag`.
+- `datapacks/chinhmod` ghi đè hàm `tick` của Fighting Styles và Furnicraft, `ten_tick` của The Ice Warrior; đổi phiên bản ba mod đó thì phải so lại.
+- Thư viện để biên dịch chuyển từ `bridge/lib`, `tunnel/clib` sang `mod/lib`, `mod/clib`.
+
+---
+
+## v1.3.0 · 2026-12-25
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Nhỏ: chỉ thêm mod của người khác, mã Java không đổi |
+| Điểm chính | Thêm bếp nhiều khối, sao băng, món ăn, tranh và các mod hiển thị. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 172 (+6, −0) · client 219 (+13, −0) |
+| Mod tự viết | không đổi: quantri 1.7.3; dqboss 1.1.2; dqcanbang 1.0.1; dqchung 1.0.5; dqduan 1.0.7; dqmay 1.1.4; dqquai 1.1.2; dqraid 1.1.2; dqruong 1.0.0; dqtoiuu 1.1.3; duongham 1.6.1 |
+| Mã nguồn | 297 tệp Java, 44.124 dòng (+0); cả bản: 11 tệp đổi, +294 −15 dòng |
+| Người chơi phải cài lại gói | Có: gói cũ hơn 1.3.0 không vào được server |
+| Thế giới | Giữ nguyên |
+
+**English summary:** Adds a multi-block kitchen, shared shooting stars, more food, 46 paintings and several client-side display mods. No self-written code changes. Players need to reinstall the mod pack.
+
+### Thêm
+- Người chơi: bếp nhiều khối (bàn bếp, tủ lạnh, lò nướng, bồn rửa, tủ, kệ). Bàn bếp liệt kê món nấu được từ đồ trong túi và trong dãy bếp.
+- Người chơi: sao băng đồng bộ cả server; nhìn trúng thì được May mắn 60 giây, mỗi đêm một lần.
+- Người chơi: thêm món cho Farmer's Delight (bánh mì kẹp, bánh mì nướng, món hầm), dao gỗ và dao đá; 46 bức tranh; lửa trên người đúng màu nguồn cháy.
+- Người chơi (máy mình): thanh tim, giáp gộp kèm số hàng; hiệu ứng món ăn hiện khi rê chuột; tuyết phủ kín dưới rào, bậc thang; bóng trên đường đất; cung, nỏ hiện đúng loại tên; con trỏ chuột kiểu Minecraft; tăng giới hạn số âm thanh phát cùng lúc.
+- Bộ cài và trang tải: hướng dẫn bếp chung, sao băng, món ăn mới.
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| Phiên bản gói · gói tối thiểu | 1.2.3 · 1.2.0 | 1.3.0 · 1.3.0 |
+| Minecraft · Fabric loader | 26.4.1 · 0.20.1 | 26.4.1 · 0.20.1 |
+| RAM · loại máy chứa | 8G · standard-4 | 8G · standard-4 |
+
+### Mod của người khác
+Mười hai mod mới; `delight-lib` là thư viện đi kèm More Delight.
+
+**Server: Thêm (6)**
+
+- celestia-sky: celestia-fabric-26.4.1-1.2.5.jar
+- cooking-for-blockheads: cookingforblockheads-fabric-26.4-26.4.0.1.jar
+- dark-paintings: DarkPaintings-fabric-MC26.4.1-26.4.1.1.jar
+- delight-lib: delightlib-26.12.22-26.2-fabric.jar
+- dyed-flames: dyedflames-v26.4.2-mc26.4.x+fabric.jar
+- more-delight: moredelight-26.12.22-26.3-fabric.jar
+
+**Client: Thêm (13)**
+
+- better-snow-coverage: better-snow-coverage-0.4.2+mc26.2.jar
+- celestia-sky: celestia-fabric-26.4.1-1.2.5.jar
+- cooking-for-blockheads: cookingforblockheads-fabric-26.4-26.4.0.1.jar
+- dark-paintings: DarkPaintings-fabric-MC26.4.1-26.4.1.1.jar
+- delight-lib: delightlib-26.12.22-26.2-fabric.jar
+- dyed-flames: dyedflames-v26.4.2-mc26.4.x+fabric.jar
+- foodeffecttooltips: FoodEffectTooltips-2.1.2+26.4.jar
+- minecraft-cursor: cursors_extended-fabric-4.2.1+26.4-1.jar
+- more-delight: moredelight-26.12.22-26.3-fabric.jar
+- overflowing-bars: overflowingbars-v26.4.1-mc26.4.x+fabric.jar
+- real-arrow-tip: real-arrow-tip-0.3.1+mc26.4.jar
+- rsls: rsls-1.5.0.jar
+- sodium-shadowy-path-blocks: sodium-shadowy-path-blocks-fabric-8.1.0.jar
+
+### Ghi chú kỹ thuật
+- Gỡ Cooking for Blockheads khỏi server thì mất tủ bếp đã đặt và đồ bên trong.
+- `tools/mods.py` loại thêm `perception` và `shatterbyte-lib` khỏi danh sách khoá.
+
+---
+
+## v1.2.3 · 2026-12-25
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Nhỏ: thêm lời nhắc khi máy người chơi chạy chậm |
+| Điểm chính | Máy dưới 30 khung hình mỗi giây được game nhắc cách giảm tải. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 166 (+0, −0) · client 206 (+0, −0) |
+| Mod tự viết | duongham 1.6.0 → 1.6.1; quantri 1.7.3; dqboss 1.1.2; dqcanbang 1.0.1; dqchung 1.0.5; dqduan 1.0.7; dqmay 1.1.4; dqquai 1.1.2; dqraid 1.1.2; dqruong 1.0.0; dqtoiuu 1.1.3 |
+| Mã nguồn | 297 tệp Java, 44.124 dòng (+102); cả bản: 13 tệp đổi, +118 −11 dòng |
+| Người chơi phải cài lại gói | Không: gói tối thiểu vẫn là 1.2.0; cài lại nếu muốn có lời nhắc |
+| Thế giới | Giữ nguyên |
+
+**English summary:** The client mod now measures the frame rate and, below 30 FPS, suggests in chat how to lighten the game. The message stays on that computer and can be turned off. Reinstalling is optional.
+
+### Thêm
+- Người chơi: khi khung hình dưới 30 mỗi giây, chat hiện một dòng. Đang bật shader thì nhắc bấm K; không thì nhắc để Particles Minimal, và Render Distance 6 nếu đang cao hơn 6. Mỗi cách nhắc một lần mỗi lần mở game, chỉ hiện ở máy đó.
+- Người chơi: tắt lời nhắc bằng `nhacMayCham: false` trong `config/duongham.json`.
+- Bộ cài và trang tải: sách hướng dẫn và `HUONG_DAN.txt` thêm mục game chạy chậm.
+
+### Thay đổi
+- Bộ cài: số bản của gói người chơi theo số bản dự án (1.2.3).
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| duongham | 1.6.0 | 1.6.1 |
+| `nhacMayCham` | — | true |
+| Ngưỡng nhắc · số mẫu đo (mỗi giây một mẫu, lấy trung vị) | — | 30 FPS · 60 |
+| Chờ trước khi đo · bỏ qua khi đứng yên quá | — | 90 giây · 20 giây |
+| Phiên bản gói · gói tối thiểu | 1.2.0 · 1.2.0 | 1.2.3 · 1.2.0 |
+| Minecraft · Fabric loader | 26.4.1 · 0.20.1 | 26.4.1 · 0.20.1 |
+| RAM · loại máy chứa | 8G · standard-4 | 8G · standard-4 |
+
+---
+
+## v1.2.2 · 2026-12-25
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Sửa lỗi: đồ rơi quanh máy farm tăng không có giới hạn |
+| Điểm chính | Đồ máy farm kẹt ở rìa tầm mô phỏng quá 5 phút thì tan khi có đồ cùng loại rơi chồng lên. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 166 (+0, −0) · client 206 (+0, −0) |
+| Mod tự viết | dqtoiuu 1.1.2 → 1.1.3; quantri 1.7.3; dqboss 1.1.2; dqcanbang 1.0.1; dqchung 1.0.5; dqduan 1.0.7; dqmay 1.1.4; dqquai 1.1.2; dqraid 1.1.2; dqruong 1.0.0; duongham 1.6.0 |
+| Mã nguồn | 296 tệp Java, 44.022 dòng (+66); cả bản: 13 tệp đổi, +91 −17 dòng |
+| Người chơi phải cài lại gói | Không |
+| Thế giới | Giữ nguyên |
+
+**English summary:** Caps the number of item entities that pile up in chunks where machines run but entities do not tick. Corrects the Happy Ghast speed in the guide. No reinstall needed.
+
+### Thay đổi
+- Người chơi: hướng dẫn ghi happy ghast có người cưỡi bay nhanh hơn gấp ba, thay cho câu cũ «gần gấp đôi» (đo 11,8 so với 3,6 khối/giây).
+
+### Sửa lỗi
+- Server: đồ do máy farm nhả ở vòng chunk chỉ chạy khối nằm quá 5 phút mà bị đồ cùng loại rơi chồng lên thì tan như luật game. Đồ người chơi làm rơi và chồng có phần của người chơi không bị tan.
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| dqtoiuu | 1.1.2 | 1.1.3 |
+| Hạn tan của đồ kẹt ở vòng chỉ chạy khối (`GopDo.HAN`) | — | 6.000 tick |
+| Minecraft · Fabric loader | 26.4.1 · 0.20.1 | 26.4.1 · 0.20.1 |
+| RAM · loại máy chứa | 8G · standard-4 | 8G · standard-4 |
+
+---
+
+## v1.2.1 · 2026-12-25
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Sửa lỗi: báo chết sai khi người chơi mới gục |
+| Điểm chính | Bỏ dòng báo chết khi mới gục và ghi rõ cách đỡ người dậy. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 166 (+0, −0) · client 206 (+0, −0) |
+| Mod tự viết | dqchung 1.0.4 → 1.0.5; dqduan 1.0.6 → 1.0.7; quantri 1.7.3; dqboss 1.1.2; dqcanbang 1.0.1; dqmay 1.1.4; dqquai 1.1.2; dqraid 1.1.2; dqruong 1.0.0; dqtoiuu 1.1.2; duongham 1.6.0 |
+| Mã nguồn | 295 tệp Java, 43.956 dòng (+25); cả bản: 18 tệp đổi, +48 −18 dòng |
+| Người chơi phải cài lại gói | Không |
+| Thế giới | Giữ nguyên |
+
+**English summary:** Removes the misleading death message that appeared when a player was only knocked down. In-game texts now say to look at the fallen player while holding right click. No reinstall needed.
+
+### Thay đổi
+- Người chơi: câu báo gục, cẩm nang, trang tải, trang hướng dẫn và màn "Có gì mới" ghi: tới sát, nhìn vào người nằm, giữ chuột phải 2 giây.
+- Người chơi: hướng dẫn gọi đúng tên nút "Chịu thua" để hồi sinh ngay.
+
+### Sửa lỗi
+- Người chơi: mới gục thì chat không còn hiện "X died" trước dòng "X vừa gục". Chết thật vẫn báo như thường; câu bị chặn được ghi vào log server.
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| dqchung | 1.0.4 | 1.0.5 |
+| dqduan | 1.0.6 | 1.0.7 |
+| Minecraft · Fabric loader | 26.4.1 · 0.20.1 | 26.4.1 · 0.20.1 |
+| RAM · loại máy chứa | 8G · standard-4 | 8G · standard-4 |
+
+### Ghi chú kỹ thuật
+- Thêm mixin `HardcoreRevivalManagerMixin` chặn lời báo cả server của mod Hardcore Revival lúc người chơi gục.
+
+---
+
+## v1.2.0 · 2026-12-25
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Lớn: thêm cơ chế gục và cứu bạn cùng 23 món mới |
+| Điểm chính | Gục và cứu bạn, máy ảnh phim, tượng, pháo hoa giao thừa, sửa 1.554 bảng rơi đồ của mod. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 166 (+10, −0) · client 206 (+16, −1) |
+| Mod tự viết | quantri 1.7.2 → 1.7.3; dqboss 1.1.1 → 1.1.2; dqcanbang 1.0.0 → 1.0.1; dqchung 1.0.3 → 1.0.4; dqduan 1.0.5 → 1.0.6; dqmay 1.1.3 → 1.1.4; dqquai 1.1.1 → 1.1.2; dqraid 1.1.1 → 1.1.2; dqtoiuu 1.1.1 → 1.1.2; dqruong 1.0.0; duongham 1.6.0 |
+| Mã nguồn | 294 tệp Java, 43.931 dòng (+947); cả bản: 1.691 tệp đổi, +6.652 −278 dòng |
+| Người chơi phải cài lại gói | Có: gói cũ hơn 1.2.0 không vào được server |
+| Thế giới | Giữ nguyên |
+
+**English summary:** Adds a knock-down and revive mechanic, film cameras, straw statues, New Year fireworks and 23 new mods, packs and datapack items. Fixes 1,554 mod loot tables that Minecraft 26.4.1 was silently ignoring. Players need to reinstall the mod pack.
+
+### Thêm
+- Người chơi: hết máu thì gục 60 giây thay vì chết. Người khác tới sát, giữ chuột phải 2 giây là đỡ dậy, còn 8 máu, giữ nguyên đồ. Chơi một mình, rơi vào dung nham hoặc rơi khỏi đáy thế giới thì chết luôn. Totem vẫn có tác dụng.
+- Người chơi: khi có người gục, những người khác nhận báo trong chat. Trong tầm 128 khối có khoảng cách, hướng và số giây còn lại; xa hơn hoặc khác chiều có nút [Tới cứu].
+- Người chơi: máy ảnh phim (chụp, rửa, in, treo ảnh, album), tượng rơm, thuyền gỗ 6 người, đèn lồng đeo hông, lửa trại hồi máu, tấm lát dựng đứng, rèm, dây thừng, chậu treo.
+- Người chơi: đặt tên khu nhà bằng biển, dòng đầu ghi `[Area] 12` (12 là bán kính), dòng dưới ghi tên.
+- Người chơi: rơi xuống vực ở The End thì rơi lại từ trên trời, mất 5 tim.
+- Người chơi: tượng rơm gõ tên một người đang online thì mang đúng skin người đó đang dùng.
+- Người chơi (hình và tiếng): cửa và cần gạt chuyển động mượt, dáng người chơi mới, màu nước theo vùng, hoa mọc thành khóm, lửa đuốc mới, mũi tên cắm lại trên quái, tiếng của quái tắt ngay khi nó chết.
+- Người chơi (thao tác): bấm vào biển hay khung treo trước rương là mở rương (muốn sửa biển thì ngồi rồi bấm); chém trúng quái đứng trong cỏ cao; máy cắt đá hiện nhiều công thức hơn và nhớ món vừa cắt; chú thích dài của vật phẩm tự xuống dòng.
+- Người chơi: happy ghast bay nhanh hơn khi có người cưỡi.
+- Server: pháo hoa giao thừa lúc 0 giờ ngày 1/1/2027 (giờ Việt Nam), dài một phút, phía bắc điểm hồi sinh (không ai ở gần đó thì phía bắc một người đang ở Overworld). Nhắc trước 10 phút và 1 phút; đúng giờ mà chưa có ai online thì đợi, có người vào trong 5 phút đầu là bắn.
+- Server: datapack `phaohoa` và `sualoot`.
+- Bộ cài và trang tải: chữ tiếng Việt cho Hardcore Revival; công thức máy ảnh và đồ trang trí trên trang hướng dẫn; hai trang mới «Gục, cứu bạn» và «Máy ảnh» trong Cẩm nang.
+- Công cụ: `tools/sua_loot.py` (sinh và kiểm bảng rơi đồ), `tools/maythu/kiem_loot.py`; `tools/maythu/hai_client.sh fps` đo khung hình trên máy thử.
+
+### Thay đổi
+- Người chơi: đang gục thì không gõ lệnh, không bấm nút dịch chuyển, không bay được trong vùng bay của căn cứ, không bỏ phiếu đánh tiếp raid. Đang đợi dịch chuyển mà gục thì huỷ.
+- Người chơi: tiếng gió khi bay Elytra nhỏ lại (âm lượng 0,3). Màn hình không còn nhoè theo nhịp tim khi ít máu.
+- Người chơi: màn "Có gì mới" hiện lại một lần với nội dung 1.2.0.
+- Server: boss không nhắm người đang gục; cả nhóm cùng gục thì trận boss tính như không còn ai. Người đang gục vẫn được tính công.
+- Server: raid không nhắm người đang gục; người đang gục không tính là đang giữ nhà. Bỏ phiếu đánh tiếp chỉ đếm người còn đứng.
+- Server: Carry On không bê được tượng rơm và đồ của mod máy ảnh.
+- Server: máy chiếu ảnh bị chặn công thức.
+- Bộ cài: cấu hình máy ảnh ở máy người chơi không cho nạp ảnh từ mạng hay từ ngoài thư mục game.
+- Công cụ: `tools/phat_hanh.sh` dừng nếu bảng rơi đồ lệch với bộ mod. `tools/mods.py` giữ nguyên phiên bản gói hình và datapack đã khoá khi thêm món mới.
+- Bộ cài: trang tải và tệp hướng dẫn ghi phiên bản gói tối thiểu lấy từ một chỗ (`BAN_CAN`).
+
+### Sửa lỗi
+- 1.554 bảng rơi đồ của mod viết theo mẫu cũ bị 26.4.1 bỏ qua (đập tấm đôi chỉ rơi một tấm, rương hầm ngục mất phù phép). Viết lại trong `sualoot`; sửa thêm 16 bảng trong `bonusloot`.
+- Đồ rơi ở vòng chunk chỉ chạy khối (quanh máy farm) dồn mãi: đồ mới gộp ngay vào món cùng loại sát bên, không mất món.
+- Thùng gửi hàng (Farming for Blockheads) trả 1 ngọc lục bảo cho mọi chuyến: nay trả 1 ngọc mỗi 128 điểm hàng.
+- Quầy cây 2x2 của máy gỗ đứng khi thiếu mầm: ô trống quá 5 giây thì lấy mầm trong dropper trồng bù.
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| quantri | 1.7.2 | 1.7.3 |
+| dqboss | 1.1.1 | 1.1.2 |
+| dqcanbang | 1.0.0 | 1.0.1 |
+| dqchung | 1.0.3 | 1.0.4 |
+| dqduan | 1.0.5 | 1.0.6 |
+| dqmay | 1.1.3 | 1.1.4 |
+| dqquai | 1.1.1 | 1.1.2 |
+| dqraid | 1.1.1 | 1.1.2 |
+| dqtoiuu | 1.1.1 | 1.1.2 |
+| Minecraft · Fabric loader | 26.4.1 · 0.20.1 | 26.4.1 · 0.20.1 |
+| RAM · loại máy chứa | 8G · standard-4 | 8G · standard-4 |
+| Phiên bản gói · gói tối thiểu | 1.1.1 · 1.1.0 | 1.2.0 · 1.2.0 |
+| hardcorerevival: thời gian gục (`secondsUntilDeath`) | — | 60 giây |
+| hardcorerevival: thời gian cứu (`rescueActionTicks`) · tầm cứu | — | 40 tick · 3,0 khối |
+| hardcorerevival: máu khi được cứu (`rescueRespawnHealth`) | — | 8 |
+| hardcorerevival: `allowTeleports` · `glowOnKnockout` · `disableInLonelyMultiplayer` | — | false · false · true |
+| hardcorerevival: nguồn chết ngay (`instantDeathSources`) | — | lava, out_of_world |
+| forgivingvoid: chiều áp dụng · sát thương | — | chỉ The End · 10,0 |
+| healingcampfire: bán kính · nhịp kiểm · hiệu lực | — | 5 khối · 40 tick · 10 giây |
+| healingcampfire: chờ sau khi trúng đòn | — | 15 giây |
+| bigger-boats `maxPassengers` | — | 6 |
+| exposure: cạnh ảnh (`default_frame_size`) · `projecting_enabled` | — | 320 · false |
+| carryon `forbiddenEntities` | chưa có strawstatues, exposure | thêm `strawstatues:*`, `exposure:*` |
+| hardcorerevival: `allowCommands` · `allowAcceptingFate` | — | true · true |
+| exposure: độ sáng tối thiểu để in ảnh (`lightroom_light_requirement`) | — | 13 |
+| Client: exposure `multiplayer_url_loading` · `multiplayer_file_loading_only_from_game_dir` | — | NONE · true |
+| Client: naturalwaters `water_surface_opacity` · màu nước, màu và tầm sương | — | false · true |
+| Client: areas, tầm tìm biển (`radiusAroundPlayerToCheckForSigns`) | — | 64 khối |
+| Client: âm lượng tiếng gió Elytra (`item.elytra.flying`) | âm lượng gốc của game | 0,3 |
+| Client: `heartbeatBlurIntensity` (bộ cài chỉ đổi nếu đang là 50) | 50 (mặc định của mod) | 0,0 |
+
+### Mod của người khác
+**Server: Thêm (10)**
+
+- beautify-refabricated: beautify-3.7.6-fabric+26.4.1.jar
+- bigger-boats: bigger-boats-1.3.0.jar
+- enchanted-vertical-slabs: evs-fabric-26.4.1-2.9.0.jar
+- exposure-new-port: exposure-fabric-26.4.1-26.4.1.1.jar
+- forgiving-void: forgivingvoid-fabric-26.4-26.4.0.1.jar
+- hardcore-revival: hardcorerevival-fabric-26.4-26.4.0.1.jar
+- healing-campfire: healingcampfire-26.4.1-7.2.jar
+- simple-fast-happy-ghasts: simple-fast-happy-ghasts-2.1.3.jar
+- straw-statues: strawstatues-v26.4.1-mc26.4.x+fabric.jar
+- useful-lanterns: usefullanterns-1.1.1-26.x.jar
+
+**Client: Thêm (16)**
+
+- adaptive-tooltips: AdaptiveTooltips-1.4.3+26.4-universal.jar
+- areas: areas-26.4.1-8.1.jar
+- beautify-refabricated: beautify-3.7.6-fabric+26.4.1.jar
+- bigger-boats: bigger-boats-1.3.0.jar
+- clickthrough-plus: clickthrough-plus-3.6.6+26.3-fabric.jar
+- cut-through: cutthrough-v26.4.1-mc26.4.x+fabric.jar
+- enchanted-vertical-slabs: evs-fabric-26.4.1-2.9.0.jar
+- entity-pin-cushions: entity_pin_cushions-fabric-26.3-1.2.jar
+- exposure-new-port: exposure-fabric-26.4.1-26.4.1.1.jar
+- fwa: fwa+26.4-1.3.19.jar
+- hardcore-revival: hardcorerevival-fabric-26.4-26.4.0.1.jar
+- natural-waters: naturalwaters-v26.4.1-mc26.4.x+fabric.jar
+- shut-up-dead-entities: shut-up-dead-entities-1.3.1.jar
+- stonecutting-upgrade: stonecuttingupgrade-v26.4.2-mc26.4.x+fabric.jar
+- straw-statues: strawstatues-v26.4.1-mc26.4.x+fabric.jar
+- useful-lanterns: usefullanterns-1.1.1-26.x.jar
+
+**Gói hình: Thêm (3)**
+
+- flower-clusters: Flower Clusters 1.2.1.zip
+- better-flame-particles: better_flame_particles-v3.1-mc1.21.9+-resourcepack.zip
+- fa-player-extension: FA+Player-v1.1.zip
+
+**Client: Gỡ (1)**
+
+- fancy-door-animations: fancy-door-anim-1.4.3.jar
+
+### Ghi chú kỹ thuật
+- Đòn kết liễu của Hardcore Revival khi hết giờ gục được chừa khỏi mọi hệ số sát thương của `quantri`; nhân vào thì máu người chơi thành NaN.
+- Lớp `dqchung.Guc` là chỗ duy nhất mod tự viết hỏi ai đang gục.
+- `allowCommands` của Hardcore Revival phải để `true`: bản 26.4.0.1 đặt `false` làm hỏng mọi lệnh server, kể cả RCON. Việc chặn lệnh khi gục do mod tự viết làm.
+- Gói hình nhận thêm chữ đè theo mod (`them-client/lang-mod`) và tệp tự làm (`them-client/assets`).
+
+---
+
+## v1.1.2 · 2026-12-25
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Nhỏ (một lệnh mới và một thẻ trong màn G) |
+| Điểm chính | Lệnh /skin cho mọi người và thẻ chuông raid trong màn G. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 156 (+0, −0) · client 191 (+0, −0) |
+| Mod tự viết | quantri 1.7.1 → 1.7.2; dqchung 1.0.2 → 1.0.3; dqduan 1.0.4 → 1.0.5. Không đổi: dqboss 1.1.1, dqcanbang 1.0.0, dqmay 1.1.3, dqquai 1.1.1, dqraid 1.1.1, dqruong 1.0.0, dqtoiuu 1.1.1, duongham 1.6.0 |
+| Mã nguồn | 287 tệp Java (+1), 42.984 dòng Java (+208); cả bản 24 tệp đổi, +248 / −27 dòng |
+| Người chơi phải cài lại gói | Không (đã cài từ 1.1.0 thì giữ nguyên) |
+| Thế giới | Giữ nguyên |
+
+**English summary:** Every player can now change their own skin with /skin, with replies in Vietnamese. When the raid bell is lit and the whole team has enough armor, the G screen shows a dedicated card with a button to travel to base.
+
+### Thêm
+
+- Người chơi: `/skin <tên Minecraft>`, `/skin ely <tên>`, `/skin bo` để đổi hoặc bỏ skin của chính mình; chờ 15 giây giữa hai lần; không nhận địa chỉ web. Bỏ skin xong phải vào lại mới thấy.
+- Người chơi: gợi ý lệnh khi gõ `/skin`; câu trả lời bằng tiếng Việt kể cả khi không lấy được skin.
+- Người chơi: màn G có thẻ riêng trên cùng khi chuông raid sáng và mọi người đang chơi có từ 12 điểm giáp, kèm nút tới căn cứ; chưa đủ giáp thì một dòng nhắc.
+- Server: công tắc `skin` ở trang quản trị.
+
+### Thay đổi
+
+- Server: SkinRestorer dùng tiếng Việt.
+- Người chơi: cẩm nang và trang hướng dẫn thêm `/skin`.
+- Người chơi: gợi ý "Cùng nhau" không còn bị thẻ chuông raid thay chỗ.
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| Minecraft | 26.4.1 | 26.4.1 |
+| Fabric Loader | 0.20.1 | 0.20.1 |
+| RAM cho server (MEMORY) | 8G | 8G |
+| Loại máy chứa (INSTANCE) | standard-4 | standard-4 |
+| Mod quantri | 1.7.1 | 1.7.2 |
+| Mod dqboss | 1.1.1 | 1.1.1 |
+| Mod dqcanbang | 1.0.0 | 1.0.0 |
+| Mod dqchung | 1.0.2 | 1.0.3 |
+| Mod dqduan | 1.0.4 | 1.0.5 |
+| Mod dqmay | 1.1.3 | 1.1.3 |
+| Mod dqquai | 1.1.1 | 1.1.1 |
+| Mod dqraid | 1.1.1 | 1.1.1 |
+| Mod dqruong | 1.0.0 | 1.0.0 |
+| Mod dqtoiuu | 1.1.1 | 1.1.1 |
+| Mod duongham | 1.6.0 | 1.6.0 |
+| Số phiên bản gói client | 1.1.1 | 1.1.1 |
+| SkinRestorer: language | — | vi_vn |
+| Thời gian chờ giữa hai lần /skin (giây) | — | 15 |
+| Giáp tối thiểu để hiện thẻ raid | — | 12 |
+| Công tắc skin | — | bật |
+
+---
+
+## v1.1.1 · 2026-12-25
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Sửa lỗi (sập server khi raid, sản lượng máy quái) |
+| Điểm chính | Raid không còn làm sập server, máy quái đủ sản lượng, trang quản trị báo lưu hỏng. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 156 (+0, −0) · client 191 (+0, −0) |
+| Mod tự viết | quantri 1.7.0 → 1.7.1; dqboss 1.1.0 → 1.1.1; dqduan 1.0.3 → 1.0.4; dqmay 1.1.2 → 1.1.3; dqraid 1.1.0 → 1.1.1; dqtoiuu 1.1.0 → 1.1.1. Không đổi: dqcanbang 1.0.0, dqchung 1.0.2, dqquai 1.1.1, dqruong 1.0.0, duongham 1.6.0 |
+| Mã nguồn | 286 tệp Java (+4), 42.776 dòng Java (+895); cả bản 71 tệp đổi, +1.631 / −182 dòng |
+| Người chơi phải cài lại gói | Không (đã cài từ 1.1.0 thì giữ nguyên) |
+| Thế giới | Giữ nguyên |
+
+**English summary:** Fixes a server crash during raids and adds a guard that stops only the faulty entity or block instead of the whole server. The mob farm returns to full output, and the admin page now reports failed saves and restarts.
+
+### Thêm
+
+- Server: lưới chặn sập. Thực thể hoặc khối ném lỗi giữa tick thì chỉ nó dừng: quái hoang, quái raid, thân boss bị bỏ; thú nuôi, dân làng, rương, máy nghỉ 10 giây rồi thử lại, lỗi đủ 5 lần thì đứng yên tới khi nạp lại chunk hoặc bật lại server. Người đang cưỡi được thả xuống. Xem bằng `/toiuu` và dòng log `[ChanSap]`.
+- Server: trang quản trị hiện dòng đỏ khi lưu hoặc bật lại đang hỏng; bản lưu trước khi lên bản có nhãn; tải thế giới được khi đang có người chơi; đọc sổ đo.
+- Công cụ: `tools/so_do.py`, `tools/sinh_dat.py`, `tools/maythu/tu_kiem.py`, `tools/maythu/do_kham_pha.py`.
+- Bộ cài và trang tải: mục "Chuẩn bị trước" và "Mới ở bản 1.1".
+
+### Thay đổi
+
+- Server: số quái raid sống cùng lúc từ 45 xuống 30; trung bình tick trên 38 ms chỉ còn 4/5, trên 42 ms còn 3/5. Tổng quái mỗi đợt không đổi.
+- Server: phù thuỷ và quái ném, bắn không tìm đường lại ở mọi tick.
+- Người chơi: người mới (chơi dưới 10 phút) vào là thấy màn việc nên làm.
+- Người chơi: gợi ý công trình theo giáp người yếu nhất (cấp 4 trở lên cần từ 19 điểm giáp) và ghi độ sâu khi nằm dưới Y 45.
+- Người chơi: Sổ Tay Săn Boss và cây hành trình ghi thêm tên tiếng Anh của món khó tìm.
+- Server: thẻ luật chơi của trang quản trị khoá các luật bị server đặt lại mỗi lần bật.
+- Server: bấm Tắt khi server vừa sập và đang chờ bật lại thì server dừng hẳn; người đang đợi vào thấy lời báo.
+- Server: lưu cài đặt lúc game chưa trả lời thì trang quản trị báo sẽ áp dụng chậm hoặc từ lần bật sau.
+- Người chơi: Cẩm nang DQ ghi vị trí cột dịch chuyển gần căn cứ nhất và nhắc chết không mất đồ.
+- Trang tải: ghi số bản của gói.
+
+### Sửa lỗi
+
+- Server: quái Mutant Monsters của raid bị con vật khác đánh không còn làm sập server.
+- Server: quái raid bị lỗi được tính là đã hạ.
+- Người chơi: máy quái lấy lại sản lượng (từ khoảng 1/5 về đủ).
+- Người chơi: `/nha` và tới căn cứ không còn ghi đè chỗ vừa chết.
+- Người chơi: độ cao công trình dưới biển bị ghi sai được tính lại.
+- Bộ cài: nhận launcher chính thức bản Microsoft Store; báo rõ khi chép mod xong mà chưa thêm được vào launcher.
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| Minecraft | 26.4.1 | 26.4.1 |
+| Fabric Loader | 0.20.1 | 0.20.1 |
+| RAM cho server (MEMORY) | 8G | 8G |
+| Loại máy chứa (INSTANCE) | standard-4 | standard-4 |
+| Mod quantri | 1.7.0 | 1.7.1 |
+| Mod dqboss | 1.1.0 | 1.1.1 |
+| Mod dqcanbang | 1.0.0 | 1.0.0 |
+| Mod dqchung | 1.0.2 | 1.0.2 |
+| Mod dqduan | 1.0.3 | 1.0.4 |
+| Mod dqmay | 1.1.2 | 1.1.3 |
+| Mod dqquai | 1.1.1 | 1.1.1 |
+| Mod dqraid | 1.1.0 | 1.1.1 |
+| Mod dqruong | 1.0.0 | 1.0.0 |
+| Mod dqtoiuu | 1.1.0 | 1.1.1 |
+| Mod duongham | 1.6.0 | 1.6.0 |
+| dq-raid.json: _ (đoạn chú thích) | bản cũ | viết lại |
+| dq-raid.json: tranQuaiSong | 45 | 30 |
+| Số phiên bản gói client | 1.1.0 | 1.1.1 |
+| dq-may, máy quái: canQuai | — | true |
+| Ngưỡng tick giảm quái raid còn 4/5 và 3/5 (ms) | — | 38 và 42 |
+| Giáp tối thiểu để gợi ý công trình cấp 4 trở lên | — | 19 |
+| Lưới chặn sập: nghỉ sau lỗi / số lỗi thì đứng yên | — | 10 giây / 5 lần |
+| Dung lượng sổ đo tải về tối đa | — | 8 MB cuối |
+
+### Ghi chú kỹ thuật
+
+- Trạng thái sự cố lưu và bật lại được giữ riêng từng việc.
+- Tải thế giới đang chạy cần đĩa trống hơn gấp đôi dung lượng thế giới; chép tối đa 5 lượt cho tới khi không còn tệp đổi.
+- Mod trong gói client không đổi so với v1.1.0.
+
+---
+
+## v1.1.0 · 2026-12-24
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Nhỏ (thêm mod và tối ưu bộ nhớ client) |
+| Điểm chính | 9 mod mới, hiện tên công trình khi bước vào, đỉnh heap client lúc nạp từ 3,8 còn 2,1 GB. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 156 (+5, −0) · client 191 (+9, −0) |
+| Mod tự viết | quantri 1.6.2 → 1.7.0; dqchung 1.0.1 → 1.0.2; dqduan 1.0.2 → 1.0.3; dqquai 1.1.0 → 1.1.1; duongham 1.5.0 → 1.6.0. Không đổi: dqboss 1.1.0, dqcanbang 1.0.0, dqmay 1.1.2, dqraid 1.1.0, dqruong 1.0.0, dqtoiuu 1.1.0 |
+| Mã nguồn | 282 tệp Java (+3), 41.881 dòng Java (+504); cả bản 57 tệp đổi, +3.104 / −92 dòng |
+| Người chơi phải cài lại gói | Có (thêm mod và gói hình phía client, mod duongham lên 1.6.0) |
+| Thế giới | Giữ nguyên |
+
+**English summary:** Nine third-party mods and two resource packs are added, and entering a structure now shows its name, difficulty and recommended armor. A client fix lowers peak heap during loading from 3.8 GB to 2.1 GB, and large backups are split into 4 GB packs.
+
+### Thêm
+
+- Người chơi: Clutter's Bestiary (hơn 20 loài thú), Seamless Sleep, Sit, Shutter Up, Blåhaj Replushed, Imprint (dấu chân), Enchantment Effects, Chest Tracker (phím Y), Leave My Bars Alone.
+- Người chơi: datapack Banner Flags (cờ treo ngang); gói hình Fresh Moon, Fresh Sun.
+- Người chơi: bước vào công trình thì hiện tên tiếng Việt, độ khó, giáp nên có; cùng công trình hiện lại sau tối thiểu 5 phút; đang đánh nhau thì đợi. Công tắc `tencongtrinh`.
+- Công cụ: `tools/maythu/hai_client.sh` cho hai client thật vào một server thử.
+
+### Thay đổi
+
+- Client: mod duongham bỏ một model 409 MB không dùng của Relics and Artifacts; đỉnh heap lúc nạp từ 3,8 GB còn 2,1 GB.
+- Bộ cài: RAM game máy 8 GB còn 3,5 GB, máy 12 GB còn 4,5 GB, máy từ 16 GB giữ 6 GB.
+- Server: bản lưu cắt thành gói tối đa 4 GB.
+- Server: thời gian chờ khôi phục thế giới lúc bật từ 10 phút lên 50 phút.
+- Công cụ: `npm run deploy` bị chặn; lên bản bằng `tools/phat_hanh.sh`.
+
+### Sửa lỗi
+
+- Server: lưu hỏng giữa chừng thì xoá gói dở trên đĩa và trên kho lưu.
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| Minecraft | 26.4.1 | 26.4.1 |
+| Fabric Loader | 0.20.1 | 0.20.1 |
+| RAM cho server (MEMORY) | 8G | 8G |
+| Loại máy chứa (INSTANCE) | standard-4 | standard-4 |
+| Mod quantri | 1.6.2 | 1.7.0 |
+| Mod dqboss | 1.1.0 | 1.1.0 |
+| Mod dqcanbang | 1.0.0 | 1.0.0 |
+| Mod dqchung | 1.0.1 | 1.0.2 |
+| Mod dqduan | 1.0.2 | 1.0.3 |
+| Mod dqmay | 1.1.2 | 1.1.2 |
+| Mod dqquai | 1.1.0 | 1.1.1 |
+| Mod dqraid | 1.1.0 | 1.1.0 |
+| Mod dqruong | 1.0.0 | 1.0.0 |
+| Mod dqtoiuu | 1.1.0 | 1.1.0 |
+| Mod duongham | 1.5.0 | 1.6.0 |
+| Số phiên bản gói client | 1.0.4 | 1.1.0 |
+| RAM game, máy 8 GB | 4 GB (4.096 MiB) | 3,5 GB (3.584 MiB) |
+| RAM game, máy 12 GB | 5 GB (5.120 MiB) | 4,5 GB (4.608 MiB) |
+| RAM game, máy từ 16 GB | 6 GB | 6 GB |
+| Cỡ tối đa một gói bản lưu (byte) | — | 4.000.000.000 |
+| Chờ khôi phục lúc bật (giây) | 600 | 3.000 |
+| Chờ chuẩn bị bản lưu (giây) | 300 | 900 |
+| Sit: block_reach_distance | — | 3 |
+| Seamless Sleep: sleepCameraTiltDegrees | — | 0,0 |
+| Công tắc tencongtrinh | — | bật |
+| Hiện lại tên cùng một công trình sau (phút) | — | 5 |
+
+### Mod của người khác
+
+**Server · Thêm (5)**
+
+- bl4cks-sit: sit-fabric-26.4.1-1.5.3.jar
+- blaha-replushed: blahaj-replushed-4.0.0+26.4.jar
+- clutterbestiary: clutterbestiary-1.2.4-fabric-26.4-26.4.1.jar
+- seamless-sleep: seamlesssleep-fabric-26.4-2.6.3.jar
+- shutter-up: shutterup-fabric-26.4-2.0.0.jar
+
+**Client · Thêm (9)**
+
+- bl4cks-sit: sit-fabric-26.4.1-1.5.3.jar
+- blaha-replushed: blahaj-replushed-4.0.0+26.4.jar
+- chest-tracker-port: chesttracker-2.8.4+26.4.1.jar
+- clutterbestiary: clutterbestiary-1.2.4-fabric-26.4-26.4.1.jar
+- imprint: imprint-fabric-2.0.0+26.4.jar
+- leave-my-bars-alone: leavemybarsalone-v26.4.1-mc26.4.x+fabric.jar
+- sb-enchantment-effects: enchantment-effects-1.1.0+26.4.jar
+- seamless-sleep: seamlesssleep-fabric-26.4-2.6.3.jar
+- shutter-up: shutterup-fabric-26.4-2.0.0.jar
+
+**Gói hình và shader · Thêm (2)**
+
+- fresh-moon: Fresh Moon.zip
+- fresh-sun: Fresh Sun.zip
+
+### Ghi chú kỹ thuật
+
+- Thêm cấu hình cho Clutter's Bestiary, Sit, Imprint, Seamless Sleep.
+- `modmenu` và `placeholder-api` không được đưa vào danh sách mod server dù Seamless Sleep khai cần.
+- Banner Flags nằm trong nhóm `datapack` của `mods.lock.json` (2 → 3 mục).
+- Talk Balloons không được đưa vào vì làm client văng khi người bên cạnh chat.
+
+---
+
+## v1.0.4 · 2026-12-24
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Nhỏ (thêm mod rương tự viết) |
+| Điểm chính | Rương sắt, vàng, kim cương, netherite nâng tại chỗ; máy gỗ đủ 22 loại gỗ mod. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 151 (+0, −0) · client 182 (+0, −0) |
+| Mod tự viết | quantri 1.6.1 → 1.6.2; dqduan 1.0.1 → 1.0.2; dqmay 1.1.1 → 1.1.2; dqruong 1.0.0 (mới). Không đổi: dqboss 1.1.0, dqcanbang 1.0.0, dqchung 1.0.1, dqquai 1.1.0, dqraid 1.1.0, dqtoiuu 1.1.0, duongham 1.5.0 |
+| Mã nguồn | 279 tệp Java (+9), 41.377 dòng Java (+1.381); cả bản 92 tệp đổi, +2.874 / −83 dòng |
+| Người chơi phải cài lại gói | Có (mod dqruong mới phải có ở cả server và client) |
+| Thế giới | Giữ nguyên |
+
+**English summary:** Adds four larger chest tiers from a new in-house mod, with in-place upgrades that keep contents and names. The wood farm now trades for all 22 modded wood types.
+
+### Thêm
+
+- Người chơi: rương sắt 54 ô, vàng 72, kim cương 90, netherite 108.
+- Người chơi: công thức: sắt = 8 thỏi sắt quanh 1 rương; vàng = 8 thỏi vàng quanh rương sắt; kim cương = 4 khối kính không màu, 4 kim cương quanh rương vàng; netherite = 1 thỏi netherite và 7 obsidian quanh rương kim cương.
+- Người chơi: ngồi (Shift) và chuột phải rương mới vào rương hoặc thùng cũ để nâng cấp tại chỗ, giữ đồ và tên, rương cũ trả về túi. Bị từ chối khi đang có người mở, bị khoá, chưa sinh đồ, thuộc máy farm, hoặc mod khác đang gắn dữ liệu.
+- Người chơi: bản đồ có hướng dẫn riêng cho xác tàu mắc cạn.
+
+### Thay đổi
+
+- Người chơi: máy gỗ đổi đủ 22 loại gỗ mod (thêm sappy maple, legacy).
+- Bộ cài: gói client và tệp cài kèm mod dqruong; trang tải nhắc cài lại nếu cài trước tối 24/12/2026.
+- Công cụ: bỏ cấu hình máy thử thứ nhất, còn hai cấu hình; `tools/maythu.sh` mặc định dùng cấu hình số 3.
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| Minecraft | 26.4.1 | 26.4.1 |
+| Fabric Loader | 0.20.1 | 0.20.1 |
+| RAM cho server (MEMORY) | 8G | 8G |
+| Loại máy chứa (INSTANCE) | standard-4 | standard-4 |
+| Mod quantri | 1.6.1 | 1.6.2 |
+| Mod dqboss | 1.1.0 | 1.1.0 |
+| Mod dqcanbang | 1.0.0 | 1.0.0 |
+| Mod dqchung | 1.0.1 | 1.0.1 |
+| Mod dqduan | 1.0.1 | 1.0.2 |
+| Mod dqmay | 1.1.1 | 1.1.2 |
+| Mod dqquai | 1.1.0 | 1.1.0 |
+| Mod dqraid | 1.1.0 | 1.1.0 |
+| Mod dqruong | — | 1.0.0 |
+| Mod dqtoiuu | 1.1.0 | 1.1.0 |
+| Mod duongham | 1.5.0 | 1.5.0 |
+| Số phiên bản gói client | 1.0.3 | 1.0.4 |
+| Số ô rương (sắt / vàng / kim cương / netherite) | — | 54 / 72 / 90 / 108 |
+| Độ chống nổ của rương (sắt, vàng, kim cương / netherite) | — | 6 / 1.200 |
+| Loại gỗ mod máy gỗ đổi được | 20 | 22 |
+
+### Ghi chú kỹ thuật
+
+- `mod/ruong` không dùng mixin và không đổi rương có sẵn.
+- Rương netherite không cháy khi rơi vào lửa (`fireResistant`).
+
+---
+
+## v1.0.3 · 2026-12-24
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Nhỏ (khoá tên quản trị và nhiều chỉnh cho người chơi) |
+| Điểm chính | Khoá tên quản trị theo máy, sửa về nhà và tới bạn, nhà sách 173 phép. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 151 (+0, −0) · client 182 (+0, −0) |
+| Mod tự viết | quantri 1.6.0 → 1.6.1; dqchung 1.0.0 → 1.0.1; dqduan 1.0.0 → 1.0.1; dqmay 1.1.0 → 1.1.1; duongham 1.4.0 → 1.5.0. Không đổi: dqboss 1.1.0, dqcanbang 1.0.0, dqquai 1.1.0, dqraid 1.1.0, dqtoiuu 1.1.0 |
+| Mã nguồn | 270 tệp Java (+8), 39.996 dòng Java (+1.041); cả bản 72 tệp đổi, +2.074 / −166 dòng |
+| Người chơi phải cài lại gói | Có (mod duongham lên 1.5.0) |
+| Thế giới | Giữ nguyên |
+
+**English summary:** Operator names are now locked to approved machines, so a player cannot gain operator rights just by using an operator's name. Teleporting home and to friends is fixed, the enchantment library sells 173 enchantments, and the admin page has a key screen.
+
+### Thêm
+
+- Server: khoá tên quản trị. Lúc đăng nhập, client ký một thử thách bằng khoá Ed25519 của máy; quyền op chỉ bật trên máy đã được duyệt từ console hoặc trang quản trị. Lệnh `/khoaten ds`, `/khoaten duyet <tên> [mã]`, `/khoaten go <tên>` chỉ chạy từ console hoặc trang quản trị; công tắc `khoaten`.
+- Server: tên op đã gắn máy thì máy khác không vào được; kẻ mạo danh không đá được chủ tên.
+- Server: thẻ Thành viên của trang quản trị có nút Xác nhận máy, Đổi máy và dòng nhắc khi quản trị đang chơi ở máy chưa xác nhận.
+- Người chơi: nhà sách phép bán 173 phù phép ở cấp cao nhất (trước là 151), đủ mọi phép trừ phép boss; cuối hai dãy có thêm đồ hiếm và vũ khí hiếm.
+- Người chơi: máy gỗ thêm 2 thợ đổi gỗ (16 gỗ sồi lấy 16 gỗ của mod), 20 loại.
+- Người chơi: bấm Rủ thì bạn đang chơi nghe tiếng chuông và thấy chữ trên thanh đồ; không có ai và không có Discord thì báo chưa rủ được.
+- Bộ cài và trang tải: trang hướng dẫn có mục Chín máy farm và Nhà sách phép; cẩm nang trong game thêm trang máy farm.
+- Bộ cài và trang tải: ô tìm của trang hướng dẫn tính cả tiêu đề mục, có nút về đầu trang; trang tải có trang báo lỗi 404.
+- Server: thẻ Công tắc báo khi chưa đặt webhook Discord.
+- Công cụ: `tools/maythu/dong_bo.sh` đồng bộ mod lên máy thử, chỉ gửi jar khác.
+- Server: favicon; bản đồ có nút hiện lại cảnh trang trí đang ẩn và liên kết tới trang tải, hướng dẫn.
+
+### Thay đổi
+
+- Người chơi: tới bạn thì đứng cạnh bạn (cách 1 đến 2 khối), quay mặt về phía bạn; bạn đang ở trên cao thì đứng ở sàn bên dưới.
+- Server: trang quản trị chỉ hiện màn nhập khoá khi chưa có khoá.
+- Bộ cài: trang tải nhắc người cài trước chiều 24/12/2026 phải cài lại.
+
+### Sửa lỗi
+
+- Người chơi: `/nha` khi chưa có giường về một chỗ cố định ở căn cứ.
+- Người chơi: dùng được Quay lại sau khi tới bạn; nếu vừa chết thì Quay lại vẫn đưa về chỗ chết.
+- Server: `/op` và `/deop` xử lý đúng tên viết hoa thường khác nhau.
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| Minecraft | 26.4.1 | 26.4.1 |
+| Fabric Loader | 0.20.1 | 0.20.1 |
+| RAM cho server (MEMORY) | 8G | 8G |
+| Loại máy chứa (INSTANCE) | standard-4 | standard-4 |
+| Mod quantri | 1.6.0 | 1.6.1 |
+| Mod dqboss | 1.1.0 | 1.1.0 |
+| Mod dqcanbang | 1.0.0 | 1.0.0 |
+| Mod dqchung | 1.0.0 | 1.0.1 |
+| Mod dqduan | 1.0.0 | 1.0.1 |
+| Mod dqmay | 1.1.0 | 1.1.1 |
+| Mod dqquai | 1.1.0 | 1.1.0 |
+| Mod dqraid | 1.1.0 | 1.1.0 |
+| Mod dqtoiuu | 1.1.0 | 1.1.0 |
+| Mod duongham | 1.4.0 | 1.5.0 |
+| Số phiên bản gói client | 1.0.0 | 1.0.3 |
+| dq-may, máy quái: canQuai | true | — |
+| Nhà sách phép: kích thước (khối) | 77 x 8 x 17 | 86 x 8 x 17 |
+| Loại gỗ mod máy gỗ đổi được | — | 20 |
+| Công tắc khoaten | — | bật |
+| Số phù phép nhà sách bán | 151 | 173 |
+
+### Ghi chú kỹ thuật
+
+- Khoá riêng của máy nằm trong thư mục người dùng và không gửi đi; server khác hỏi thì client trả lời "không hiểu".
+- Sổ khoá lưu ở `world/quantri/khoa-ten.json`; tệp hỏng được đổi đuôi `.hong` và quyền op treo tới khi duyệt lại.
+- Người chơi chưa có gói mod mới không xác nhận được máy quản trị.
+- Mẫu máy quái mất khoá `canQuai` ở bản này nên máy bị coi là máy không cần quái và quanh máy quái ra ít; v1.1.1 trả lại khoá.
+
+---
+
+## v1.0.2 · 2026-12-24
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Sửa lỗi (chỉ gói client) |
+| Điểm chính | Sửa client văng khi có người chơi thứ hai, do một mod sai phiên bản. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 151 (+0, −0) · client 182 (+0, −0, đổi 1) |
+| Mod tự viết | Không đổi phiên bản: quantri 1.6.0, dqboss 1.1.0, dqcanbang 1.0.0, dqchung 1.0.0, dqduan 1.0.0, dqmay 1.1.0, dqquai 1.1.0, dqraid 1.1.0, dqtoiuu 1.1.0, duongham 1.4.0 |
+| Mã nguồn | 262 tệp Java (+1), 38.955 dòng Java (+52); cả bản 14 tệp đổi, +1.111 / −61 dòng |
+| Người chơi phải cài lại gói | Có (đổi một mod phía client) |
+| Thế giới | Giữ nguyên |
+
+**English summary:** A client-only patch: the game no longer crashes when a second player is online. The cause was an Immersive Overlays build made for 26.3, now replaced with the 26.4.1 build.
+
+### Thêm
+
+- Công cụ: `tools/mods.py` dừng khi một mod không dành cho dòng 26.4.
+- Công cụ: `tools/maythu/soatmixin` ép nạp mọi lớp có mixin (client 1.315 lớp, server 963 lớp, 0 lỗi).
+
+### Sửa lỗi
+
+- Người chơi: client không còn văng khi có người chơi khác trong thế giới (immersive-overlays bản +26.3 thay bằng bản +26.4.1).
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| Minecraft | 26.4.1 | 26.4.1 |
+| Fabric Loader | 0.20.1 | 0.20.1 |
+| RAM cho server (MEMORY) | 8G | 8G |
+| Loại máy chứa (INSTANCE) | standard-4 | standard-4 |
+| Mod quantri | 1.6.0 | 1.6.0 |
+| Mod dqboss | 1.1.0 | 1.1.0 |
+| Mod dqcanbang | 1.0.0 | 1.0.0 |
+| Mod dqchung | 1.0.0 | 1.0.0 |
+| Mod dqduan | 1.0.0 | 1.0.0 |
+| Mod dqmay | 1.1.0 | 1.1.0 |
+| Mod dqquai | 1.1.0 | 1.1.0 |
+| Mod dqraid | 1.1.0 | 1.1.0 |
+| Mod dqtoiuu | 1.1.0 | 1.1.0 |
+| Mod duongham | 1.4.0 | 1.4.0 |
+| Số phiên bản gói client | 1.0.0 | 1.0.0 |
+
+### Mod của người khác
+
+**Client · Đổi phiên bản (1)**
+
+- immersive-overlays: immersiveoverlays-1.8.10+26.3-fabric.jar → immersiveoverlays-1.8.10+26.4.1-fabric.jar
+
+### Ghi chú kỹ thuật
+
+- Mixin của bản mod sai chỉ được nạp khi thanh định vị hiện, tức là khi có người chơi khác, nên thử một mình không thấy lỗi.
+- Server game không đổi so với v1.0.1.
+- Gói client đổi nội dung nhưng số ghi trong gói vẫn là 1.0.0.
+- `.gitattributes` giữ nguyên dấu xuống dòng của `them-client/config` và `cai-dat/*.ps1`, vì mã băm của gói tính theo từng byte.
+
+---
+
+## v1.0.1 · 2026-12-24
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Sửa lỗi (chỉ sửa máy gỗ và hướng dẫn) |
+| Điểm chính | Máy gỗ đậy hố cạnh cần gạt để không bị kẹt, thêm cách gỡ quầy sồi đen, sồi nhạt bị đứng. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 151 (+0, −0) · client 182 (+0, −0) |
+| Mod tự viết | Không đổi phiên bản: quantri 1.6.0, dqboss 1.1.0, dqcanbang 1.0.0, dqchung 1.0.0, dqduan 1.0.0, dqmay 1.1.0, dqquai 1.1.0, dqraid 1.1.0, dqtoiuu 1.1.0, duongham 1.4.0 |
+| Mã nguồn | 261 tệp Java (+0), 38.903 dòng Java (+0); cả bản 10 tệp đổi, +92 / −6 dòng |
+| Người chơi phải cài lại gói | Không (gói client không đổi) |
+| Thế giới | Giữ nguyên |
+
+**English summary:** This patch covers a hole next to the lever of the wood farm where players could get stuck. It also adds instructions for unsticking the dark oak and pale oak stalls and a test that looks for such holes in all nine machines.
+
+### Thêm
+
+- Công cụ: `tools/litematic/kiem_hoc.py` kiểm hố làm người chơi kẹt ở cả 9 máy farm.
+- Người chơi: hướng dẫn gỡ quầy sồi đen, sồi nhạt của máy gỗ khi bị đứng: chặt sạch cây dở, xem rương mầm, trồng lại 4 mầm.
+
+### Sửa lỗi
+
+- Người chơi: máy gỗ đậy hố đuốc sâu 2 khối cạnh cần gạt bằng thảm xám nhạt; trước đó rơi xuống là kẹt.
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| Minecraft | 26.4.1 | 26.4.1 |
+| Fabric Loader | 0.20.1 | 0.20.1 |
+| RAM cho server (MEMORY) | 8G | 8G |
+| Loại máy chứa (INSTANCE) | standard-4 | standard-4 |
+| Mod quantri | 1.6.0 | 1.6.0 |
+| Mod dqboss | 1.1.0 | 1.1.0 |
+| Mod dqcanbang | 1.0.0 | 1.0.0 |
+| Mod dqchung | 1.0.0 | 1.0.0 |
+| Mod dqduan | 1.0.0 | 1.0.0 |
+| Mod dqmay | 1.1.0 | 1.1.0 |
+| Mod dqquai | 1.1.0 | 1.1.0 |
+| Mod dqraid | 1.1.0 | 1.1.0 |
+| Mod dqtoiuu | 1.1.0 | 1.1.0 |
+| Mod duongham | 1.4.0 | 1.4.0 |
+| Số phiên bản gói client | 1.0.0 | 1.0.0 |
+
+### Ghi chú kỹ thuật
+
+- Mod dqmay giữ số phiên bản 1.1.0 nhưng tệp jar và mẫu máy gỗ đã đổi.
+
+---
+
+## v1.0.0 · 2026-12-24
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Lớn (bản 1.0 đầu tiên, thêm nhiều cơ chế và mod) |
+| Điểm chính | Bản đồ nhiều lớp, 9 máy farm, raid theo chuông, Bảng Dự Án, 4 mod tự viết mới, tải server nhẹ hơn. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 151 (+26, −3) · client 182 (+54, −1) |
+| Mod tự viết | quantri 1.4.0 → 1.6.0; dqboss 1.0.0 → 1.1.0; dqquai 1.0.0 → 1.1.0; dqraid 1.0.0 → 1.1.0; duongham 1.3.0 → 1.4.0; dqchung 1.0.0 (mới); dqduan 1.0.0 (mới); dqmay 1.1.0 (mới); dqtoiuu 1.1.0 (mới). Không đổi: dqcanbang 1.0.0 |
+| Mã nguồn | 261 tệp Java (+122), 38.903 dòng Java (+18.486); cả bản 512 tệp đổi, +64.435 / −1.186 dòng |
+| Người chơi phải cài lại gói | Có (thêm và gỡ mod phía client, mod duongham lên 1.4.0) |
+| Thế giới | Giữ nguyên |
+
+**English summary:** Version 1.0 adds a layered web map, nine shared farm machines, bell-triggered raids, a community project board and a single "What now?" screen. It brings many new third-party mods and four new in-house mods, and lowers the server tick time under load.
+
+### Thêm
+
+- Người chơi: phím G mở màn "Giờ làm gì?" (việc nên làm, rủ bạn, tới bạn, về nhà, quay lại, thẻ Của tôi); không có mod client thì gõ `/viec`.
+- Người chơi: `/nha` về nhà sau khi đứng yên 3 giây; nút Quay lại đưa về chỗ vừa rời hoặc vừa chết, một lần, trong 15 phút.
+- Người chơi: cột dịch chuyển đặt mới hoặc mới chạm thì mọi người dùng chung.
+- Người chơi: Bảng Dự Án Chung ở căn cứ, góp đá, gỗ, cát, kính, khối slime, ngọc, xương vào thùng (không lấy lại được). Thêm ba thanh tìm công trình, chiến tích, khánh thành công trình. Đầy 3 thanh thì qua chương và có thưởng (bay trong căn cứ, thêm vùng nhà, tên Kỳ Quan trên bản đồ).
+- Người chơi: 9 máy farm dựng sẵn (đá cuội, cát, gỗ, bột xương, que quỷ lửa, quái, slime, ngọc lục bảo, nhà sách phép). Người chơi không đập được khối của máy; Carry On, dây và vòng nhốt không bắt được dân làng, golem của máy.
+- Người chơi: quà đủ của mỗi boss 10 ngày game một lần, chọn 1 trong 3 sách (`/dq sach`).
+- Người chơi: giáp mới chế có sẵn một dòng tốt, đổi miễn phí một lần; sách Đổi Mệnh dùng ở đe để chọn lại dòng.
+- Người chơi: túi nhập hội (bộ giáp và dụng cụ sắt, balo, thịt bò, Warp Stone) cho người chơi dưới 1 giờ, một lần; chỉ phát khi nhóm đã xong chương 1 của Bảng Dự Án hoặc bản này chạy đủ 21 ngày.
+- Người chơi: đào cả mạch quặng khi giữ Shift (tối đa 32 khối); đũa xây đặt 16 đến 128 khối mỗi lần; thang máy; nội thất; chuột giữa sắp xếp túi.
+- Người chơi: xoa đầu thú (PatPat) bằng Alt + chuột phải, tay không.
+- Server: datapack tự viết mới `mayfarm`; bản đồ có hướng dẫn cho 744 công trình; bảng đồ trong rương cho công trình của 4 bộ mod mới (Hopo, Missing Villages, Soaring Structures, Temples Reimagined).
+- Server: `/dokho datlai <số ngày>` đặt lại mốc độ khó; gõ không kèm số thì chỉ xem đề nghị.
+- Server: bản đồ nhiều lớp (địa hình, biome, công trình có cấp và hướng dẫn, mật độ quái). Trang bản đồ công khai chỉ hiện vùng đã khám phá, trễ 30 phút trở lên.
+- Server: mod dqmay đặt, gỡ máy farm có hoàn tác, tự tắt máy khi server nặng; mod dqtoiuu (van số quái, chạy thưa thú ở xa, chỉ mục entity).
+- Server: công tắc bật tắt từng tính năng (`/congtac`), đồng hồ ngày đứng khi vắng người hoặc cả đội treo máy ban ngày, sổ đo, tin Discord tuỳ chọn.
+- Server: trang quản trị có thẻ Máy farm, Công tắc và điều khiển bản đồ.
+- Công cụ: máy thử trên nền tảng container, bộ dựng và kiểm máy farm (`tools/litematic`), `tools/tao_congtrinh.py`, `tools/kiem_bo_mod.py`.
+
+### Thay đổi
+
+- Người chơi: raid không tự tới nữa. Khoảng 10 ngày game sau trận trước, chuông ở căn cứ sáng và đợi người rung. Quái tới sau 2 phút, trụ 20 phút là thắng, được đánh tiếp tối đa hai lần.
+- Người chơi: hết giờ raid mà boss còn thì được thêm tối đa 5 phút; không hạ kịp chỉ mất quà boss.
+- Người chơi: độ khó tính riêng theo số ngày game mỗi người có mặt, không vượt bậc thế giới.
+- Người chơi: đánh quái lâu một chỗ thì chỗ đó tạm không ra kim cương và sách.
+- Người chơi: cây "Hành trình DQ" chia boss thành 4 nhóm theo sức; cẩm nang và trang hướng dẫn viết lại cho bản 1.0.0.
+- Người chơi: phím trùng của cả bộ mod được dời một lần trên mỗi máy; hai chiêu khi cưỡi rồng sang phím `;` và `'`.
+- Server: tự lưu không bắt luồng game chờ ổ đĩa.
+- Server: đo với 9 máy farm và 10 người, mỗi nhịp từ 51,9 ms còn 31,4 ms.
+- Người chơi: đội có người từng hạ boss thì mỗi bạn chưa hạ chỉ làm boss thêm 0,15 lần máu gốc.
+- Bộ cài: RAM game theo máy (8 GB: 4 GB; 12 GB: 5 GB; từ 16 GB: 6 GB), trước đây 6 GB là mức khuyên chung; thêm cờ `-XX:+UseCompactObjectHeaders`.
+- Bộ cài: tầm nhìn mặc định 8 chunk; gói Faithful 64x tắt sẵn, chỉ bật trên máy từ 16 GB; shader chỉ bật sẵn trên máy có card rời.
+
+### Sửa lỗi
+
+- Server: vụ nổ của quái raid và boss không hất giá treo, dân làng, thú trong nhà, không làm rơi khung, tranh.
+- Người chơi: vòng Arcana không nhốt được boss.
+
+### Gỡ bỏ
+
+- Người chơi: trò Bingo; lệnh xin dịch chuyển `/tpa` (dùng `/tp <tên>`).
+- Người chơi: nhiệm vụ hằng ngày của mod Daily Quests (mod vẫn cài, tính năng tắt).
+- Client: hiệu ứng Punchy (client 4 GB hết bộ nhớ khi có mod này); gói hình WRF 64x (game 26.4.1 tự gỡ vì khai sai thông tin).
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| Minecraft | 26.4.1 | 26.4.1 |
+| Fabric Loader | 0.20.1 | 0.20.1 |
+| RAM cho server (MEMORY) | 8G | 8G |
+| Loại máy chứa (INSTANCE) | standard-4 | standard-4 |
+| Mod quantri | 1.4.0 | 1.6.0 |
+| Mod dqboss | 1.0.0 | 1.1.0 |
+| Mod dqcanbang | 1.0.0 | 1.0.0 |
+| Mod dqchung | — | 1.0.0 |
+| Mod dqduan | — | 1.0.0 |
+| Mod dqmay | — | 1.1.0 |
+| Mod dqquai | 1.0.0 | 1.1.0 |
+| Mod dqraid | 1.0.0 | 1.1.0 |
+| Mod dqtoiuu | — | 1.1.0 |
+| Mod duongham | 1.3.0 | 1.4.0 |
+| dq-may.json: msptNgat | — | 48 |
+| dq-may.json: giayQuaTai | — | 45 |
+| dq-may.json: giayGiuaHaiMay | — | 10 |
+| dq-may.json: msptBatLai | — | 45 |
+| dq-may.json: msptNgatHet | — | 62 |
+| dq-may.json: giayNgatHet | — | 20 |
+| dq-may.json: giayOnDinh | — | 180 |
+| dq-may.json: banKinhBao | — | 128 |
+| dq-may.json: msMoiTick | — | 40 |
+| dq-may.json: toiDaKhoi | — | 4000000 |
+| dq-boss.json: _ (đoạn chú thích) | bản cũ | viết lại |
+| dq-boss.json: thuong._ (đoạn chú thích) | bản cũ | viết lại |
+| dq-raid.json: _ (đoạn chú thích) | bản cũ | viết lại |
+| Số phiên bản gói client | 0.13.0 | 1.0.0 |
+| RAM game, máy 8 GB | 6 GB (một mức chung) | 4 GB |
+| RAM game, máy 12 GB | 6 GB | 5 GB |
+| RAM game, máy từ 16 GB | 6 GB | 6 GB |
+| Cờ Java phía client | — | -XX:+UseCompactObjectHeaders |
+| Tầm nhìn client mặc định (renderDistance) | — | 8 |
+| dq-boss.json: mauMoiBanMoi (mặc định) | — | 0,15 |
+| dq-boss.json: thuong.quaDuSauNgay (mặc định, ngày game) | — | 10 |
+| Đào mạch quặng: maxChain | — | 32 |
+| Đào mạch quặng: cooldown (tick) | — | 20 |
+| Báo trước khi quái raid tới | 6 phút | 2 phút |
+| Thời gian một trận raid | 1 đến 3 ngày game | 20 phút, đánh tiếp tối đa 2 lần |
+| Thêm giờ khi boss raid còn sống | — | tối đa 5 phút |
+| Đũa xây, số khối mỗi lần: gỗ / đá, đồng / sắt / vàng, kim cương, netherite | — | 16 / 32 / 64 / 128 |
+| Thang máy: range (khối) | — | 384 |
+| Trăng máu: daysUntilBloodMoon | — | 13 |
+| Trăng máu: monsterMultiplier | — | 2 |
+| Trăng máu: aggroBlockRange (khối) | — | 48 |
+| Waystones: defaultVisibility | — | global |
+| Công trình Moog: per_mod mss | — | 0,5 |
+| Công trình Moog: disabled_structures | rỗng | mtr:stronghold |
+| Daily Quests: Enable Daily Quests | true | false |
+| Shader trong gói client: enableShaders | true | false |
+| Datapack tự viết | 6 | 7 |
+
+### Mod của người khác
+
+**Server · Thêm (26)**
+
+- blockus: blockus-2.19.0+26.4.jar
+- building-wands: BuildingWands_3.3.5_release_fabric_26.4.jar
+- companion: Companion-mc26.4-Fabric-26.4.1.jar
+- elevatormod: elevatorid-fabric-26.4-1.16.8.jar
+- emotecraft: emotecraft-for-MC26.1-26.4-3.6.0-b.build.182.jar
+- extended-drawers: ExtendedDrawers-5.3.0+mc.26.4.1.jar
+- hopo-better-mineshaft: HopoBetterMineshaft-[26.4]-1.3.9.jar
+- hopo-better-underwater-ruins: HopoBetterUnderwaterRuins-[26.4]-1.2.10.jar
+- inventory-essentials: inventoryessentials-fabric-26.4-26.4.0.1.jar
+- joy-of-painting: xercapaint-26.4.1-1.0.0.jar
+- ketkets-furnicraft: furnicraft-v7.8+mod.jar
+- kiwi: Kiwi-mc26.4-Fabric-26.4.2.jar
+- mmv-moogs-missing-villages: MoogsMissingVillages-universal-1.21-2.3.1.jar
+- mob-lassos: moblassos-v26.4.1-mc26.4.x+fabric.jar
+- mss-moogs-soaring-structures: MoogsSoaringStructures-universal-1.21-2.3.1.jar
+- mtr-moogs-temples-reimagined: MoogsTemplesReimagined-universal-1.21-2.1.1.jar
+- netherite-compass: netherite-compass-1.18.0.jar
+- patpat: PatPat-1.3.3+26.4+fabric.jar
+- player-animation-library: PlayerAnimationLibMerged-1.3.1+mc.26.x.jar
+- stack-refill: stackrefill-26.4.1-6.2.jar
+- superb-steeds: superb-steeds-fabric-26.4-r1.jar
+- trading-post: tradingpost-v26.4.1-mc26.4.x+fabric.jar
+- untitled-duck-mod: untitledduckmod-2.0.0-fabric+26.4.1.jar
+- vehicle-upgrade: vehicleupgrade-v26.4.1-mc26.4.x+fabric.jar
+- veinminer: veinminer-fabric-2.14.1.jar
+- wits: wits-1.4.3+26.4-fabric.jar
+
+**Server · Gỡ (3)**
+
+- blossomlib: blossom-lib-2.7.0+26.4.jar
+- blossomtpa: blossom-tpa-2.3.0+26.4.jar
+- yet-another-minecraft-bingo: bingo-3.0.0+mc26.4.jar
+
+**Client · Thêm (54)**
+
+3dskinlayers: skinlayers3d-fabric-1.12.0-mc26.4.jar; armor-hud: armor_hud-fabric-3.5.2+26.4.1.jar; better-end-sky: better_end_sky-0.3.2+26.4.jar; blockus: blockus-2.19.0+26.4.jar; building-wands: BuildingWands_3.3.5_release_fabric_26.4.jar; chat-heads: chat_heads-1.3.5-fabric-26.4.jar; chatanimation: chatanimation-fabric-1.3.7+mc26.4.jar; chunks-fade-in: chunksfadein-fabric-3.0.31-26.4.jar; companion: Companion-mc26.4-Fabric-26.4.1.jar; controlling: Controlling-fabric-26.4.1-26.4.1.jar; crash-assistant: CrashAssistant-fabric-26.4-1.11.15.jar; dark-loading-screen: dark-loading-screen-1.6.21.jar; debugify: debugify-26.4.1.0.jar; dripsounds: Drip Sounds-0.6.4+26.4-Fabric.jar; drop-confirm: drop_confirm-6.2.0.jar; effect-insights: effectinsights-v26.4.1-mc26.4.x+fabric.jar; elevatormod: elevatorid-fabric-26.4-1.16.8.jar; emotecraft: emotecraft-for-MC26.1-26.4-3.6.0-b.build.182.jar; extended-drawers: ExtendedDrawers-5.3.0+mc.26.4.1.jar; fancy-door-animations: fancy-door-anim-1.4.3.jar; fancy-toasts: fancytoasts-1.5.1-fabric-26.4.jar; horsestatsvanilla: horse-stats-vanilla-fabric-4.8.0+26.4.jar; immersive-hotbar: immersive-hotbar-1.3.0+26.4.jar; immersive-overlays: immersiveoverlays-1.8.10+26.3-fabric.jar; inventory-essentials: inventoryessentials-fabric-26.4-26.4.0.1.jar; itemphysic-lite: ItemPhysicLite_FABRIC_v1.6.13_mc26.4.jar; joy-of-painting: xercapaint-26.4.1-1.0.0.jar; ketkets-furnicraft: furnicraft-v7.8+mod.jar; kiwi: Kiwi-mc26.4-Fabric-26.4.2.jar; lambdabettergrass: lambdabettergrass-2.10.0+26.4.jar; locator-heads: locator-heads-2.6.0.jar; make_bubbles_pop: make_bubbles_pop-0.4.0-beta.4-fabric-mc26.3+.jar; mob-lassos: moblassos-v26.4.1-mc26.4.x+fabric.jar; moreculling: moreculling-fabric-26.4-1.10.0-beta.1.jar; music-notification: musicnotification-fabric-3.5.0+mc26.4.jar; netherite-compass: netherite-compass-1.18.0.jar; not-enough-animations: notenoughanimations-fabric-1.12.8-mc26.4.jar; ok-zoomer: ok_zoomer-20.0.0-beta.1.jar; particle-effects: ParticleEffects-2.0.1+26.4+fabric.jar; particle-interactions: eg_particle_interactions-0.11.0+26.4-fabric.jar; patpat: PatPat-1.3.3+26.4+fabric.jar; pick-up-notifier: pickupnotifier-v26.4.1-mc26.4.x+fabric.jar; player-animation-library: PlayerAnimationLibMerged-1.3.1+mc.26.x.jar; renice-shot: renice-shot-1.4.1+mc26.4.1.jar; searchables: Searchables-fabric-26.4.1-1.0.1.jar; smooth-gui: smoothgui-fabric-2.1.2+mc26.4.jar; smooth-scroll: smoothscroll-3.1.3.jar; sound-controller: soundcontroller-1.4.1-mc26.4-fabric-neoforge.jar; status-effect-bars: status-effect-bars-1.0.13.jar; superb-steeds: superb-steeds-fabric-26.4-r1.jar; trading-post: tradingpost-v26.4.1-mc26.4.x+fabric.jar; untitled-duck-mod: untitledduckmod-2.0.0-fabric+26.4.1.jar; vehicle-upgrade: vehicleupgrade-v26.4.1-mc26.4.x+fabric.jar; wavey-capes: waveycapes-fabric-1.11.4-mc26.4.jar
+
+**Client · Gỡ (1)**
+
+- punchy-fpa: punchy-3.2d-fabric-26.4-26.4.1.jar
+
+**Gói hình và shader · Thêm (10)**
+
+- faithful-32x: Faithful 32x - 26.4.zip
+- fresh-animations-extensions: FA+All_Extensions-v1.10.3.zip
+- low-on-fire: LowOnFire v26.2§8.zip
+- 3d-ladders: §l3D§f Ladders v1.2.3 - 26.4.zip
+- better-lanterns: Better Lanterns v1.4.1 - 26.4.zip
+- enchanted-books-re-covered: Re-covered.zip
+- gentler-weather-sounds: Gentler Weather Sounds 2.3.0.zip
+- dungeons-crit-sound: MC_Dungeons_Crit_26.4.zip
+- vvi: §a§lVocal Villagers §r§71.5.zip
+- no-cave-ambience: NoCaveAmbience-Legacy.zip
+
+**Gói hình và shader · Gỡ (1)**
+
+- wrf: WRF 64x 21_12_2026.zip
+
+### Ghi chú kỹ thuật
+
+- Mod `dqduan` dựng lại tệp vùng nhà từ sổ dự án mỗi khi mở thế giới.
+- Mod `dqchung` là thư viện chung của các mod tự viết; thiếu nó Fabric không bật server.
+- Mã mod mới nằm ở `mod/chung`, `mod/duan`, `mod/may`, `mod/toiuu`.
+- Màn hình chung đi qua ba kênh `dq:man`, `dq:bam`, `dq:mo`; client không có mod nhận cùng nội dung trong chat.
+- Tin Discord cần secret `DISCORD_WEBHOOK`; thiếu thì bỏ qua.
+
+---
+
+## v0.13.0 · 2026-12-23
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Lớn (4 mod tự viết mới, 76 mod mới tính gộp hai phía, công cụ quản trị mới) |
+| Điểm chính | 12 boss, raid 10 ngày, 30 phù phép, hạng quái, quản lý kho đồ và bản đồ công trình. |
+| Minecraft · Loader | 26.4.1 · Fabric Loader 0.20.1 |
+| Mod của người khác | server 128 (+42, −1) · client 129 (+64, −1); thêm 7 gói hình và shader |
+| Mod tự viết | quantri 1.3.0 → 1.4.0 · duongham 1.2.1 → 1.3.0 · dqboss: mới 1.0.0 · dqraid: mới 1.0.0 · dqquai: mới 1.0.0 · dqcanbang: mới 1.0.0 |
+| Mã nguồn | 139 tệp Java, 20.417 dòng (+15.934); cả bản: 561 tệp đổi, +45.654 / −827 dòng |
+| Người chơi phải cài lại gói | Có (thêm mod phía client, dqcanbang và duongham mới) |
+| Thế giới | Giữ nguyên; quặng và công trình mới chỉ có ở vùng chưa sinh |
+
+**English summary:** Adds four in-house mods: twelve ritual bosses, a ten-day raid, ranked natural mobs and gear rebalancing, plus 30 custom enchantments. The admin page gains inventory transfer with undo, raid controls and a structure map.
+
+### Thêm
+- **Người chơi:** 12 boss gọi bằng nghi thức trên Obsidian Khóc, máu 300 tới 1.500, tăng theo số người (tối đa 6); góp từ 3 % sát thương được thưởng; lần đầu hạ chắc chắn có món huyền thoại, các lần sau 50 %; mỗi lần hạ được 800 tới 5.000 điểm kinh nghiệm và sách phù phép. Boss tự tìm tới người có giáp từ 15 điểm. Người chơi nhận Sổ Tay Săn Boss khi vào.
+- **Người chơi:** raid mỗi 10 ngày game, đếm ngược 6 phút, nhiều đợt, cứ 3 đợt có boss, tối đa 45 quái cùng lúc; raid không phá khối; túi tiếp tế mỗi 3 đợt; quà thắng theo đóng góp, tối đa 8.000 điểm kinh nghiệm.
+- **Người chơi:** 30 phù phép mới chia 3 bậc (datapack `phuphep`); tên và mô tả đọc được trên món đồ và trong JEI.
+- **Người chơi:** quái tự nhiên có 5 hạng (yếu, thường, khoẻ, tinh nhuệ, hung thần); hạng cao cho thêm kinh nghiệm và đồ.
+- **Người chơi:** xác sống người chơi mặc bản sao đồ của chủ, đồ thật không mất; tự tan sau 10 phút.
+- **Người chơi:** sách Cẩm nang DQ và tab thành tựu "Hành trình DQ" (72 nút trong 9 nhóm); trang hướng dẫn chơi `/huong-dan` có ô tìm kiếm.
+- **Người chơi:** cảm giác bay Elytra: camera nghiêng tối đa 35 độ, góc nhìn nở tối đa 12 %, trợ lướt khi bay ngang, khí nóng từ lửa hoặc dung nham nâng lên; tắt được trong `config/duongham.json`. Pháo hoa đẩy lâu gấp đôi.
+- **Người chơi:** enderman sinh thêm trên bệ farm ở The End (tối đa 48 quanh một người đứng yên từ 20 giây).
+- **Người chơi:** 4 bộ shader (Complementary Unbound, Solas, Reverie, LIGHT) và 3 gói hình (Faithful 64x, WRF 64x, Fresh Animations); hang glider, Carry On, Tom's Storage, Ping Wheel, thêm vũ khí, giáp, quặng.
+- **Server:** vùng bảo vệ căn cứ: quái không phá, không đổi khối trong vùng khai báo.
+- **Trang quản trị:** xem kho đồ từng người (tay, túi, giáp, tay phụ, ender, trinkets), chuyển đồ và XP giữa hai người, hoàn tác (giữ 20 lần gần nhất). Chuyển kho, hoàn tác và việc thả hoặc xoá raid đều ghi vào lịch sử lệnh.
+- **Trang quản trị:** tab Raid (thả raid ngay, xoá raid) và tab Bản đồ công trình (bán kính tối đa 8.000 khối, tìm theo tên, lọc nơi có boss).
+- **Bộ cài và trang tải:** cài cả shader, gói hình từ Modrinth và cấu hình mặc định phía client; không ghi đè cài đặt người chơi đã chỉnh; chỉ bật shader sẵn khi máy có card đồ hoạ rời.
+- **Công cụ:** `tools/phat_hanh.sh` (chuan-bi, len, kiem, lui); `tools/mods.py --thu` thử bộ mod mới mà không đụng bộ đang chạy.
+
+### Thay đổi
+- Người chơi không phải op chỉ dùng được `/tp <tên người chơi>`; lệnh khác bị từ chối, trừ lệnh do hộp thoại và nút của mod gửi.
+- Độ khó lên bậc sau 4 tới 6 ngày game (trước 7), độ dài từng bậc cố định theo seed.
+- Danh sách tim boss tăng từ 29 lên 63 mục, tổng từ 27 lên 57,5 tim; hạ boss không thuộc mod dqboss còn được kinh nghiệm mỗi lần.
+- Cân bằng đồ mod (`dqcanbang`): đặt lại chỉ số gốc giáp và vũ khí; cuốc, xẻng, rìu đá quý chế ra có Efficiency V thay cho XX; kiếm moonstone nhấc mục tiêu 1 giây cấp I (trước 2,5 giây cấp II); nhẫn Sức mạnh II và Kháng III xuống cấp I; kiếm dịch chuyển không xuyên tường; mảnh creeper đột biến không phá khối; `/meteors` chỉ quản trị viên dùng.
+- Phần thưởng rương: thêm sách phù phép riêng (bậc 1 và 2 ở đồ hiếm, bậc 2 ở sử thi, bậc 3 ở huyền thoại); tỷ trọng đồ mod tăng; thêm lâu đài Elkonia với lưới công trình riêng.
+- Khi tắt server: mời người chơi ra rồi mới lưu; có đếm 10 giây nếu bật báo trước; không nhận người vào trong lúc đó.
+- Bản lưu ngay trước hai lần lên bản gần nhất được giữ riêng.
+- Image chép mod Modrinth thành 4 lớp.
+- Cấu hình mod mới: rương của Nether Chested chồng đồ gấp 4 mỗi ô (mặc định của mod là 8); mỗi loại quái đột biến có trọng số sinh 0,01 (mặc định 0,05).
+
+### Sửa lỗi
+- Hồi sinh đúng điểm đã đặt, không bị đưa lên nóc công trình; nạp chunk điểm hồi sinh trước khi tìm mặt đất.
+
+### Gỡ bỏ
+- Mod From the Fog (cả server và client).
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| Mod quantri | 1.3.0 | 1.4.0 |
+| Mod dqboss | — | 1.0.0 |
+| Mod dqcanbang | — | 1.0.0 |
+| Mod dqquai | — | 1.0.0 |
+| Mod dqraid | — | 1.0.0 |
+| Mod duongham | 1.2.1 | 1.3.0 |
+| Minecraft | 26.4.1 | 26.4.1 |
+| Fabric Loader (server) | 0.20.1 | 0.20.1 |
+| RAM game (MEMORY) | 8G | 8G |
+| Loại máy chứa (INSTANCE) | standard-4 | standard-4 |
+| Độ khó: ngày mỗi bậc | 7 | 4 tới 6 theo seed |
+| Huyền thoại bậc 4, bản mới gồm cả sách phù phép bậc 3: Overworld / Nether / End (%) | 1,6 / 2 / 3,3 | 2,6 / 3,2 / 5 |
+| Trọng số bảng đồ mod: khá / hiếm / sử thi | 8 / 24 / 14 | 10 / 40 / 24 |
+| Lưới lâu đài băng Elkonia (spacing / separation) | — | 60 / 32 |
+| Lưới pillagers_conclave | — | 40 / 20 |
+| Gói .mrpack | 0.12.1 | 0.13.0 |
+| Lớp image chứa mod Modrinth | 1 | 4 |
+| Tổng tim cộng vĩnh viễn từ boss | 27 | 57,5 |
+| `config/duongham.json`: nghiengCamera / fov / dongLuc | — | true / true / true |
+| `config/duongham.json`: nghiengToiDa | — | 35 độ |
+
+**Cấu hình `dq-boss.json`**
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| heSoMau | — | 1,0 |
+| heSoSatThuong | — | 1,0 |
+| mauMoiNguoi | — | 0,45 |
+| nguoiToiDa | — | 6 |
+| toiDaTran | — | 3 |
+| banKinhSan | — | 48 |
+| tamDanhXa | — | 36 |
+| hoiMauSauGiay | — | 10 |
+| bienMatSauGiay | — | 300 |
+| tranMoiDonPhanTram | — | 12 |
+| tuNhien.bat | — | true |
+| tuNhien.nghiPhut | — | 60 |
+| tuNhien.tyLeMoiPhutPhanTram | — | 5 |
+| tuNhien.giapToiThieu | — | 15 |
+| tuNhien.baoTruocGiay | — | 20 |
+| tuNhien.tranhBanKinh | — | 96 |
+| tuNhien.nhieuKhoi | — | 12 |
+| tuNhien.nhieuDanLang | — | 3 |
+| nghiThuc.tranhBanKinh | — | 40 |
+| thuong.doLanSauPhanTram | — | 50 |
+| boss.moc_tinh.bat | — | true |
+| boss.moc_tinh.mau | — | 300 |
+| boss.moc_tinh.satThuong | — | 1,0 |
+| boss.tho_mo.bat | — | true |
+| boss.tho_mo.mau | — | 350 |
+| boss.tho_mo.satThuong | — | 1,0 |
+| boss.pharaoh.bat | — | true |
+| boss.pharaoh.mau | — | 450 |
+| boss.pharaoh.satThuong | — | 1,0 |
+| boss.tuong_quan.bat | — | true |
+| boss.tuong_quan.mau | — | 500 |
+| boss.tuong_quan.satThuong | — | 1,0 |
+| boss.heo_vuong.bat | — | true |
+| boss.heo_vuong.mau | — | 650 |
+| boss.heo_vuong.satThuong | — | 1,0 |
+| boss.bang_vuong.bat | — | true |
+| boss.bang_vuong.mau | — | 700 |
+| boss.bang_vuong.satThuong | — | 1,0 |
+| boss.loi_dieu.bat | — | true |
+| boss.loi_dieu.mau | — | 750 |
+| boss.loi_dieu.satThuong | — | 1,0 |
+| boss.hai_vuong.bat | — | true |
+| boss.hai_vuong.mau | — | 850 |
+| boss.hai_vuong.satThuong | — | 1,0 |
+| boss.thach_ve.bat | — | true |
+| boss.thach_ve.mau | — | 1000 |
+| boss.thach_ve.satThuong | — | 1,2 |
+| boss.nuot_sang.bat | — | true |
+| boss.nuot_sang.mau | — | 1200 |
+| boss.nuot_sang.satThuong | — | 1,2 |
+| boss.diem_vuong.bat | — | true |
+| boss.diem_vuong.mau | — | 1300 |
+| boss.diem_vuong.satThuong | — | 1,2 |
+| boss.hu_khong.bat | — | true |
+| boss.hu_khong.mau | — | 1500 |
+| boss.hu_khong.satThuong | — | 1,2 |
+
+**Cấu hình `dq-quai.json`**
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| tyLe.1 | — | 20, 75, 5, 0, 0 |
+| tyLe.35 | — | 20, 42, 25, 11, 2 |
+| tyLe.70 | — | 20, 28, 28, 18, 6 |
+| hang.yeu.mau | — | 0,65 |
+| hang.yeu.satThuong | — | 0,7 |
+| hang.yeu.tocDo | — | 0,88 |
+| hang.yeu.co | — | 0,86 |
+| hang.yeu.xpHeSo | — | 1 |
+| hang.yeu.xpSan | — | 0 |
+| hang.yeu.rot | — | 0 |
+| hang.yeu.qua | — | 0 |
+| hang.khoe.mau | — | 1,2 |
+| hang.khoe.satThuong | — | 1,1 |
+| hang.khoe.tocDo | — | 1,04 |
+| hang.khoe.co | — | 1,04 |
+| hang.khoe.xpHeSo | — | 2 |
+| hang.khoe.xpSan | — | 3 |
+| hang.khoe.rot | — | 0,25 |
+| hang.khoe.qua | — | 0 |
+| hang.tinhnhue.mau | — | 1,45 |
+| hang.tinhnhue.satThuong | — | 1,2 |
+| hang.tinhnhue.tocDo | — | 1,08 |
+| hang.tinhnhue.co | — | 1,08 |
+| hang.tinhnhue.xpHeSo | — | 4 |
+| hang.tinhnhue.xpSan | — | 12 |
+| hang.tinhnhue.rot | — | 1 |
+| hang.tinhnhue.qua | — | 0,15 |
+| hang.tinhnhue.kimCuong | — | 0,03 |
+| hang.tinhnhue.sach | — | 0,03 |
+| hang.tinhnhue.sachBang | — | dq:sach/bac1 |
+| hang.hungthan.mau | — | 1,8 |
+| hang.hungthan.satThuong | — | 1,35 |
+| hang.hungthan.tocDo | — | 1,12 |
+| hang.hungthan.co | — | 1,15 |
+| hang.hungthan.xpHeSo | — | 8 |
+| hang.hungthan.xpSan | — | 30 |
+| hang.hungthan.rot | — | 2 |
+| hang.hungthan.qua | — | 0,6 |
+| hang.hungthan.kimCuong | — | 0,1 |
+| hang.hungthan.sach | — | 0,1 |
+| hang.hungthan.sachBang | — | dq:sach/bac2 |
+| qua | — | minecraft:emerald, minecraft:gold_ingot, minecraft:iron_ingot, minecraft:experience_bottle, minecraft:golden_carrot |
+| tyLeDocDon.tinhnhue | — | 0,3 |
+| tyLeDocDon.hungthan | — | 0,5 |
+| chiManh[] | — | 36 mục |
+| boQua | — | (trống) |
+| hiemNghiGiay | — | 180 |
+| theEnd.nhip | — | 5 |
+| theEnd.thu | — | 40 |
+| theEnd.moiNhip | — | 4 |
+| theEnd.tran | — | 48 |
+| theEnd.tam | — | 48 |
+| theEnd.dungYen | — | 20 |
+| xacSong.toiDaMoiNguoi | — | 1 |
+| xacSong.phut | — | 10 |
+| xacSong.thoiGianHa | — | 7 |
+| xacSong.san | — | 0,13 |
+| xacSong.tran | — | 0,195 |
+| xacSong.tocDo | — | 1,3 |
+| xacSong.li | — | 0,6 |
+| xacSong.thuong.xp | — | 25 |
+| xacSong.thuong.nghiPhut | — | 20 |
+| xacSong.thuong.do.minecraft:emerald | — | 2 |
+| xacSong.thuong.do.minecraft:golden_carrot | — | 3 |
+| phaoHoa.heSo | — | 2,0 |
+
+**Cấu hình `dq-raid.json`**
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| chuKyNgay | — | 10 |
+| tranQuaiSong | — | 45 |
+| heSoMau | — | 1,0 |
+| heSoSatThuong | — | 1,0 |
+| boQua | — | minecraft:elder_guardian, minecraft:wither, minecraft:ender_dragon, minecraft:giant |
+
+**Cấu hình `quantri-canbang.json`**
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| dan.knightarmorweapons:projectile_throwable_axe | — | 0,6 |
+| dan.vikingarmorweapons:projectile_throwable_axe | — | 0,8 |
+
+**Cấu hình `quantri-boss.json`**
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| boss[] | 29 mục | 63 mục |
+
+### Mod của người khác
+
+**Thêm (64) · client**
+
+advanced-netherite (advancednetherite-fabric-2.4.5-26.4.1.jar); advancements-fullscreen (advancements-fullscreen-2.0.1.jar); advancements-search (advancements-search-1.3.1.jar); ambientsounds (AmbientSounds_FABRIC_v6.4.1_mc26.4.jar); architectury-api (architectury-fabric-23.3.5.jar); armor-statues (armorstatues-v26.4.3-mc26.4.x+fabric.jar); asphodel-api (asphodel_api-1.5.0+26.4.1-fabric.jar); badoptimizations (BadOptimizations-3.0.2-26.1-4.jar); baguettelib (baguettelib-26.4-Fabric-2.0.9.jar); balkons-weaponmod-legacy (weaponmod-fabric-26.4-1.26.1.jar); better-biome-blend (betterbiomeblend-fabric-26.4-1.4.2.jar); bow-infinity-fix (BowInfinityFix-26.4-fabric-3.5.0.jar); carry-on (carryon-fabric-26.4-2.13.1.jar); cloth-config (cloth-config-fabric-26.4.173.jar); continuity (continuity-3.0.1+26.3.jar); coolrain (coolrain-1.4.0-26.4.jar); creativecore (CreativeCore_FABRIC_v2.14.28_mc26.4.jar); dynamic-fps (dynamic-fps-3.11.11+minecraft-26.4.0-fabric.jar); easy-shulker-boxes (easyshulkerboxes-v26.4.2-mc26.4.x+fabric.jar); elytra-contrails-mod (elytratrails-1.6.11-26.4.jar); elytra-physics (elytra_physics-fabric-2.6.4_mc26.4.jar); enhancedvisuals (EnhancedVisuals_FABRIC_v1.8.37_mc26.4.jar); entity-model-features (entity_model_features-3.3.16-26.4-fabric.jar); entityculling (entityculling-fabric-1.12.3-mc26.4.jar); entitytexturefeatures (entity_texture_features-7.2.10-26.4-fabric.jar); euphoria-patches (EuphoriaPatcher-1.11.8-r5.10.1-fabric.jar); explosive-enhancement (explosive-enhancement-1.4.2-26.4.jar); fallingleaves (fallingleaves-2.0.9+26.4.jar); fzzy-config (fzzy_config-0.7.7+26.4.jar); hang-glider (hangglider-v26.4.2-mc26.4.x+fabric.jar); immediatelyfast (ImmediatelyFast-Fabric-1.18.0+26.4.jar); knight-armor-and-weapons (KnightArmorWeapons-1.1.3-Fabric-mc26.4.jar); lambdynamiclights (lambdynamiclights-4.14.1+26.4.jar); medieval-glass (medievalglass-fabric-26.4-1.1.4.jar); modernfix-mvus (modernfix-5.27.21-build.3.jar); modmenu (modmenu-22.0.0-rc.3.jar); music-maker-mod (xercamusic-26.4.1-1.0.0.jar); mutant-monsters (mutantmonsters-v26.4.2-mc26.4.x+fabric.jar); nether-chested (netherchested-v26.4.1-mc26.4.x+fabric.jar); new-health-bars (healthbars-v26.4.2-mc26.4.x+fabric.jar); neworesandarmors (NewOresAndArmors-fabric-26.4-7.0.0.jar); obe (obe+26.4-1.3.3.jar); particle-core (particle_core-0.3.3+26.4.jar); particle-rain (particlerain-4.0.5+26.4-fabric.jar); particular-reforged (particular-26.4-Fabric-1.6.3.jar); ping-wheel (Ping-Wheel-1.13.1-fabric-26.4.1.jar); placeholder-api (placeholder-api-3.3.0+26.4.jar); presence-footsteps (PresenceFootsteps-1.15.0+26.4.jar); punchy-fpa (punchy-3.2d-fabric-26.4-26.4.1.jar); reeses-sodium-options (reeses-sodium-options-fabric-2.2.9+mc26.4.jar); respawnable-pets (respawnable-pets-fabric-26.4-r1.jar); ruins-and-towers (ruins-and-towers-0.4.1.jar); server-side-blood-moon (ssbm-1.5.1.jar); sharpenedswords (sharpened_swords-2.0+26.4.jar); sodium-extra (sodium-extra-fabric-0.9.10+mc26.4.1.jar); sound (sounds-2.7.1+26.4-fabric.jar); sound-physics-remastered (sound-physics-remastered-fabric-1.5.5+26.4.1.jar); toil-and-trouble (toil_and_trouble-1.6.4+26.4-rc-1-fabric.jar); toms-storage (toms_storage_fabric-26.4-2.13.0.jar); viking-armor-and-weapons (VikingArmorWeapons-1.1.1-Fabric-mc26.4.jar); visible-traders (Visible Traders-2.6.0-universal.jar); visuality (visuality-0.8.0+26.4.jar); wavify (wavify-1.5.0.jar); zombified-player (ZombifiedPlayer-2.0.0-Fabric-mc26.4.jar)
+
+**Gỡ (1) · client**
+
+- from-the-fog (From-The-Fog-Forge-Fabric-26.4-v1.11.4.jar)
+
+**Thêm (7) · gói hình và shader**
+
+- faithful-64x (Faithful 64x - Release 16.zip)
+- wrf (WRF 64x 21_12_2026.zip)
+- fresh-animations (FreshAnimations_v1.11.2_26.1+.zip)
+- complementary-unbound (ComplementaryUnbound_r5.10.1.zip)
+- solas-shader (Solas Shader V3.10.zip)
+- reverie_shader (Reverie v1.1.zip)
+- light-shaders (LIGHT-Shaders-1.9.2.zip)
+
+**Thêm (42) · server**
+
+advanced-netherite (advancednetherite-fabric-2.4.5-26.4.1.jar); architectury-api (architectury-fabric-23.3.5.jar); armor-statues (armorstatues-v26.4.3-mc26.4.x+fabric.jar); asphodel-api (asphodel_api-1.5.0+26.4.1-fabric.jar); balkons-weaponmod-legacy (weaponmod-fabric-26.4-1.26.1.jar); bow-infinity-fix (BowInfinityFix-26.4-fabric-3.5.0.jar); c2me-fabric (c2me-fabric-mc26.4.1-0.4.2-alpha.0.175.jar); carry-on (carryon-fabric-26.4-2.13.1.jar); catenary (catenary-0.9.0.jar); cloth-config (cloth-config-fabric-26.4.173.jar); creativecore (CreativeCore_FABRIC_v2.14.28_mc26.4.jar); double-doors (doubledoors-26.4.1-7.6.jar); easy-elytra-takeoff (easyelytratakeoff-26.4.1-5.0.jar); easy-shulker-boxes (easyshulkerboxes-v26.4.2-mc26.4.x+fabric.jar); elytra-contrails-mod (elytratrails-1.6.11-26.4.jar); enhancedvisuals (EnhancedVisuals_FABRIC_v1.8.37_mc26.4.jar); followers-teleport-too (followersteleporttoo-26.4.1-3.3.jar); fzzy-config (fzzy_config-0.7.7+26.4.jar); hang-glider (hangglider-v26.4.2-mc26.4.x+fabric.jar); jamlib (jamlib-fabric-2.3.3-26.4.x.jar); knight-armor-and-weapons (KnightArmorWeapons-1.1.3-Fabric-mc26.4.jar); medieval-glass (medievalglass-fabric-26.4-1.1.4.jar); music-maker-mod (xercamusic-26.4.1-1.0.0.jar); mutant-monsters (mutantmonsters-v26.4.2-mc26.4.x+fabric.jar); nether-chested (netherchested-v26.4.1-mc26.4.x+fabric.jar); netherportalfix (netherportalfix-fabric-26.4-26.4.0.1.jar); neworesandarmors (NewOresAndArmors-fabric-26.4-7.0.0.jar); ping-wheel (Ping-Wheel-1.13.1-fabric-26.4.1.jar); resourceful-config (ResourcefulConfig-7.0.0.jar); respawnable-pets (respawnable-pets-fabric-26.4-r1.jar); rightclickharvest (rightclickharvest-fabric-4.7.2-26.4.x.jar); ruins-and-towers (ruins-and-towers-0.4.1.jar); server-side-blood-moon (ssbm-1.5.1.jar); sharpenedswords (sharpened_swords-2.0+26.4.jar); skinrestorer (skinrestorer-2.11.1+26.4-fabric.jar); spark (spark-1.10.201-fabric.jar); structure-layout-optimizer (structure_layout_optimizer-1.1.7+26.4.1-fabric.jar); toil-and-trouble (toil_and_trouble-1.6.4+26.4-rc-1-fabric.jar); toms-storage (toms_storage_fabric-26.4-2.13.0.jar); viking-armor-and-weapons (VikingArmorWeapons-1.1.1-Fabric-mc26.4.jar); visible-traders (Visible Traders-2.6.0-universal.jar); zombified-player (ZombifiedPlayer-2.0.0-Fabric-mc26.4.jar)
+
+**Gỡ (1) · server**
+
+- from-the-fog (From-The-Fog-Forge-Fabric-26.4-v1.11.4.jar)
+
+**Datapack của người khác (2) · server**
+
+- elkonia-frosts-curse (Elkonia_Frosts_Curse_26.4.1.0.0.zip, kèm gói hình)
+- elkonia-pillagers-conclave (Elkonia_Pillagers_Conclave_26.4.1.0.2.zip)
+
+### Ghi chú kỹ thuật
+
+Thư mục mới `mod/` (boss, raid, quai, canbang), dựng bằng `mod/build.sh`. Datapack mới: `huongdan`, `phuphep`. Hai datapack Elkonia tải từ Modrinth được bọc thành mod `dq-<slug>.jar` để datapack của dự án đè được. `goi.json` thêm các trường `cauHinh`, `goiHinh`, `goiLech`.
+
+---
+
+## v0.12.2 · 2026-12-22
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Sửa lỗi (chỉ đổi trang tải) |
+| Điểm chính | Trang tải chuyển mọi yêu cầu http sang https. |
+| Minecraft · Loader | 26.4.1 · Fabric Loader 0.20.1 |
+| Mod của người khác | server 87 (+0, −0) · client 66 (+0, −0) |
+| Mod tự viết | quantri 1.3.0 · duongham 1.2.1 |
+| Mã nguồn | 48 tệp Java, 4.483 dòng (+0); cả bản: 3 tệp đổi, +9 / −4 dòng |
+| Người chơi phải cài lại gói | Không (gói client và mod không đổi) |
+| Thế giới | Giữ nguyên |
+
+**English summary:** The download page now redirects plain HTTP requests to HTTPS so installer files cannot be swapped in transit.
+
+### Sửa lỗi
+- **Trang tải:** yêu cầu `http` tới tên miền riêng được chuyển hướng 301 sang `https`, để tệp cài không đi qua đường không mã hoá.
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| Mod quantri | 1.3.0 | 1.3.0 |
+| Mod duongham | 1.2.1 | 1.2.1 |
+| Minecraft | 26.4.1 | 26.4.1 |
+| Fabric Loader (server) | 0.20.1 | 0.20.1 |
+| RAM game (MEMORY) | 8G | 8G |
+| Loại máy chứa (INSTANCE) | standard-4 | standard-4 |
+| Trang tải nhận http | phục vụ thẳng | chuyển hướng 301 sang https |
+
+---
+
+## v0.12.1 · 2026-12-22
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Nhỏ (trang tải mod mới và thêm bộ cài .ps1) |
+| Điểm chính | Trang tải mod chạy riêng: tự cài bằng .bat hoặc .ps1, tải trọn bộ hoặc tải lẻ. |
+| Minecraft · Loader | 26.4.1 · Fabric Loader 0.20.1 |
+| Mod của người khác | server 87 (+0, −0) · client 66 (+0, −0) |
+| Mod tự viết | quantri 1.3.0 · duongham 1.2.0 → 1.2.1 |
+| Mã nguồn | 48 tệp Java, 4.483 dòng (+2); cả bản: 19 tệp đổi, +232 / −89 dòng |
+| Người chơi phải cài lại gói | Có (duongham trỏ về trang tải mới) |
+| Thế giới | Giữ nguyên |
+
+**English summary:** The mod download page moves to its own Worker and offers a .bat or .ps1 installer, a full zip, a Prism .mrpack and single files. The client tunnel mod is updated to point at the new page.
+
+### Thêm
+- **Bộ cài và trang tải:** bản PowerShell `.ps1` của bộ cài, cùng nội dung với `.bat`.
+- **Bộ cài và trang tải:** trang tải có 3 phần: tự cài, tải trọn bộ (`.zip`, `.mrpack`), tải lẻ từng gói hình và mod; hiện dung lượng và ngày cập nhật.
+- **Bộ cài và trang tải:** tệp `.zip` kèm sẵn `.mrpack`, `.bat`, `.ps1`.
+- **Bộ cài và trang tải:** tải tiếp được tệp `.zip` khi mạng rớt giữa chừng (hỗ trợ Range).
+- **Công cụ:** lệnh `npm run deploy:tai` đóng gói và đưa trang tải lên.
+- **Bộ cài và trang tải:** hướng dẫn riêng cho máy Mac và Linux qua tệp `.mrpack`.
+
+### Thay đổi
+- Trang tải là một Worker riêng (`wrangler.tai.jsonc`), tệp `.zip` lớn nằm trên R2; deploy server game không còn kéo theo trang tải.
+- Trang tải không cho công cụ tìm kiếm lập chỉ mục; chỉ tự tải tệp cài khi mở từ nút trong game.
+- Lời báo mod cũ và mod đường hầm trỏ về địa chỉ trang tải mới.
+- Thư viện biên dịch mod tự viết chuyển vào `bridge/lib`.
+
+### Gỡ bỏ
+- Trang cài mod cũ gắn trong Worker server game, cùng phần `assets` và địa chỉ riêng của nó.
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| Mod quantri | 1.3.0 | 1.3.0 |
+| Mod duongham | 1.2.0 | 1.2.1 |
+| Minecraft | 26.4.1 | 26.4.1 |
+| Fabric Loader (server) | 0.20.1 | 0.20.1 |
+| RAM game (MEMORY) | 8G | 8G |
+| Loại máy chứa (INSTANCE) | standard-4 | standard-4 |
+| Assets gắn vào Worker server game (./tai) | có | — |
+| Worker trang tải | — | riêng |
+| Phiên bản gói .mrpack | 0.12.0 | 0.12.1 |
+
+### Ghi chú kỹ thuật
+
+Trần mỗi tệp của static assets là 25 MB nên tệp `.zip` trọn bộ được phục vụ từ R2.
+
+---
+
+## v0.12.0 · 2026-12-22
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Lớn (nhiều mod mới, luật chơi mới, làm mới thế giới, bộ cài mới) |
+| Điểm chính | Giáp hên xui, độ khó theo ngày, tim boss, 87 mod server, làm mới thế giới và bộ cài một lần bấm. |
+| Minecraft · Loader | 26.4.1 · Fabric Loader 0.20.1 |
+| Mod của người khác | server 87 · client 66; bản đầu tiên có danh sách khoá mods.lock.json (v0.11.0 khai báo 23 và 12 mod, chưa tính thư viện) |
+| Mod tự viết | quantri 1.2.0 → 1.3.0 · duongham 1.1.0 → 1.2.0 |
+| Mã nguồn | 48 tệp Java, 4.481 dòng (+2.938); cả bản: 955 tệp đổi, +120.657 / −826 dòng |
+| Người chơi phải cài lại gói | Có |
+| Thế giới | Làm mới một lần: giữ vùng Overworld quanh người chơi và nhà chung, xoá Nether và End |
+
+**English summary:** A large content release with a locked mod list, random armour affixes, day-based difficulty and permanent hearts from bosses. The world is pruned once, and a one-click Windows installer sets up the client pack.
+
+### Thêm
+- **Người chơi:** giáp hên xui: mỗi món giáp chế tạo được quay 3 dòng tốt hoặc xấu (14 loại: máu, tốc độ chạy, độ cứng, sát thương, tốc độ đánh, may mắn, chống đẩy lùi, tốc độ đào, sát thương rơi, hồi máu, kháng lửa, nhìn đêm, tốn độ no, phát sáng).
+- **Người chơi:** 4 loại sách dùng ở đe: Thanh Tẩy, Đổi Mệnh, Khoá, Cường Hoá (tối đa +5; dùng được cho vũ khí, mỗi cấp +4 % sát thương).
+- **Người chơi:** độ khó theo ngày: cứ 7 ngày game lên 1 bậc, tối đa 10; mỗi bậc quái đánh đau thêm 4 %, người chơi đánh quái yếu đi 2,5 %. Quái từ lồng sinh quái được miễn. Lệnh `/dokho`; `/dokho datlai` chỉ dành cho quản trị viên.
+- **Người chơi:** hạ boss lần đầu được cộng tim vĩnh viễn: 29 boss, tổng 27 tim. Lệnh `/timboss`.
+- **Người chơi:** 17 thành tựu tiếng Việt theo lộ trình trang bị; công thức liên kết giữa các mod; bán nông sản qua thùng giao hàng của Farming for Blockheads.
+- **Người chơi:** màn hình báo thiếu mod trước khi vào, nút "Cài tự động" và nút sửa ở màn hình bị ngắt kết nối.
+- **Server:** công cụ làm mới thế giới một lần qua biến `RESET_WORLD` (có chế độ chạy thử `RESET_DRY=1`); đặt điểm hồi sinh mới, bán kính hồi sinh 0.
+- **Server:** 196 tệp cấu hình mod, đè lên cấu hình tự sinh mỗi lần bật.
+- **Bộ cài và trang tải:** trang cài mod riêng và tệp `.bat` cho Windows 10/11 64-bit: tự tìm Prism, Legacy, TLauncher hoặc launcher chính thức, tải mod kiểm SHA-512 (6 tệp cùng lúc, thử lại 4 lần), cất mod cũ vào `mods-cu`, thêm server vào danh sách, cấp RAM 4 tới 6 GB, tạo biểu tượng vào thẳng server cho Prism.
+- **Bộ cài và trang tải:** gói hình cho các mod datapack để máy người chơi không phải cài phần dữ liệu.
+- **Công cụ:** server thử `tools/thu.sh`, thử farm `tools/thu_farm.py`, thử client không cửa sổ `tools/thu_client.py`.
+
+### Thay đổi
+- **Làm mới thế giới:** giữ 10 chunk quanh vị trí cuối của người đã chơi từ 5 phút, 5 chunk quanh giường, khu nhà chung và quanh điểm hồi sinh mới; xoá Nether, End; rồng Ender đánh lại từ đầu. Bản lưu ngay trước đó được ghim, không bị dọn.
+- Lưới công trình chia lại cho Overworld, Nether, End theo nhóm mod; công trình khó hiếm hơn; giữ pháo đài Nether gốc.
+- Huyền thoại chỉ còn ở rương bậc 4; rương có thể ra sách giáp; thêm đồ của mod vào bảng thưởng.
+- Dân làng không còn bán giáp, vũ khí, công cụ kim cương; Mending giá 48 tới 64 ngọc lục bảo, tối đa 3 lần mỗi trao đổi.
+- Rồng True Ending 1.000 máu; wildfire máu x4, sát thương x1,25; katana x0,89; dao xercatools x0,7 tới x0,8.
+- Ice Warrior đặt 600 máu, dạng bậc thầy 900 máu.
+- Gói client gồm 66 mod (v0.11.0 khai báo 12), không kèm mod chỉ có tác dụng ở server.
+- Server được chờ 10 phút trước khi dựng lại; thời gian tải bản lưu không tính vào hạn.
+
+### Sửa lỗi
+- Server treo 60 giây khi sinh công trình song song.
+- R2 lỗi tạm thời: thử lại đúng bản đó 3 lần trước khi lùi; không tự lùi qua bản ghim.
+- Tắt server lúc đang lag vẫn lưu thế giới.
+- Cân bằng cho farm: From the Fog không động vào khối và đồ; rồng của Useless Reptile không phá khối; Fighting Styles không phá khối; Runeforged không sinh quái khổng lồ và không cộng máu theo cấp cho quái thường; golem đá đỏ theo ravager còn 8 % (Monstrosity) và 30 % (Golem), không ra thêm khi đã có một con trong 128 khối, không giết dân làng.
+
+### Gỡ bỏ
+- Mod `clumps` khỏi gói client (vẫn chạy ở server).
+- Tệp `mods-cho-ban-be.zip` kiểu cũ với hướng dẫn cài tay ngắn, thay bằng bộ đóng gói mới (`tools/goi_client.py`).
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| Mod quantri | 1.2.0 | 1.3.0 |
+| Mod duongham | 1.1.0 | 1.2.0 |
+| Minecraft | 26.4.1 | 26.4.1 |
+| Fabric Loader (server) | 0.20.1 | 0.20.1 |
+| RAM game (MEMORY) | 8G | 8G |
+| Loại máy chứa (INSTANCE) | standard-4 | standard-4 |
+| wrangler vars.RESET_WORLD | — | v0.12.0 |
+| Giáp: tỷ lệ một dòng tốt (da / xích / sắt / kim cương / netherite) | — | 70 / 60 / 55 / 40 / 28 % |
+| Giáp: hệ số trị số theo cùng thứ tự | — | 0,6 / 0,7 / 0,8 / 1,0 / 1,3 |
+| Giáp: số dòng / cấp Cường Hoá tối đa | — | 3 / 5 |
+| Độ khó: ngày mỗi bậc / bậc tối đa | — | 7 / 10 |
+| Overworld bậc 1 đến 4: hiếm | 6 / 16 / 35 / 70 % | 4 / 10 / 24 / 48 % |
+| Overworld: sử thi | 0,6 / 2 / 6 / 14 % | 0,4 / 1,2 / 4 / 10 % |
+| Overworld: huyền thoại | 0,05 / 0,2 / 0,8 / 2 % | 0 / 0 / 0 / 1,6 % |
+| Nether: hiếm | 10 / 24 / 45 / 85 % | 7 / 16 / 30 / 60 % |
+| Nether: sử thi | 1 / 4 / 9 / 20 % | 0,6 / 2,4 / 6 / 14 % |
+| Nether: huyền thoại | 0,1 / 0,4 / 1,2 / 3 % | 0 / 0 / 0 / 2 % |
+| End: hiếm | 14 / 32 / 60 / 100 % | 10 / 22 / 40 / 72 % |
+| End: sử thi | 2 / 6 / 14 / 30 % | 1,2 / 4 / 9 / 20 % |
+| End: huyền thoại | 0,2 / 0,6 / 2 / 5 % | 0 / 0 / 0 / 3,3 % |
+| Sách giáp mỗi rương, bậc 1 đến 4 | — | 1 / 4 / 7 / 15 % |
+| Trọng số pháo đài Nether / bastion trong lưới | 30 / 45 | 70 / 65 |
+| Lưới End lớn (spacing / separation, chunk) | 9 / 6 | 11 / 7 |
+| Lưới End nhỏ | 10 / 6 | 13 / 7 |
+| Lưới Nether lớn | 20 / 11 | 24 / 13 |
+| Lưới Nether nhỏ | 11 / 6 | 14 / 7 |
+| Lưới Overworld lớn (trước là Moog's Voyager lớn) | 20 / 10 | 32 / 16 |
+| Lưới Overworld nhỏ (trước là Moog's Voyager nhỏ) | 13 / 7 | 18 / 9 |
+| Lưới dưới biển | — | 26 / 13 |
+| Máu rồng True Ending | 300 | 1.000 |
+| Phiên bản gói .mrpack | — | 0.12.0 |
+| Hạn không phản hồi trước khi dựng lại | 6 phút | 10 phút |
+
+**Cấu hình `quantri-boss.json`**
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| boss[] | — | 29 mục |
+
+**Cấu hình `quantri-canbang.json`**
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| vuKhi.weaponsexpanded:wooden_katana | — | 0,89 |
+| vuKhi.weaponsexpanded:golden_katana | — | 0,89 |
+| vuKhi.weaponsexpanded:stone_katana | — | 0,89 |
+| vuKhi.weaponsexpanded:copper_katana | — | 0,89 |
+| vuKhi.weaponsexpanded:iron_katana | — | 0,89 |
+| vuKhi.weaponsexpanded:diamond_katana | — | 0,89 |
+| vuKhi.weaponsexpanded:netherite_katana | — | 0,89 |
+| vuKhi.xercatools:knife | — | 0,8 |
+| vuKhi.xercatools:diamond_knife | — | 0,7 |
+| vuKhi.xercatools:netherite_knife | — | 0,75 |
+| quai.friendsandfoes:wildfire.mau | — | 4,0 |
+| quai.friendsandfoes:wildfire.satThuong | — | 1,25 |
+
+### Mod của người khác
+
+**Thêm (66) · client**
+
+appleskin (appleskin-fabric-mc26.4-3.0.10.jar); balm (balm-fabric-26.4-26.4.0.3.jar); biomes-o-plenty (BiomesOPlenty-fabric-26.4.1-26.3.0.0.33.jar); buildprint (buildprint-fabric-0.4.1+26.4.jar); collective (collective-26.4.1-9.7.jar); daily-quests (dailyquests-26.4.1-5.1.jar); easy-anvils (easyanvils-v26.4.1-mc26.4.x+fabric.jar); ecologics (Ecologics-NeoFab-26.4.1-2.8.2.jar); enchantable-staffs (enchantable_staffs-fabric-26.4.1-3.3.0.jar); enchantment-descriptions (EnchantmentDescriptions-fabric-MC26.4.1-26.4.1.1.jar); enchantments-plus (enchantments-plus-fabric-1.2.6+26.4.1.jar); ender-zoology (enderzoology-v26.4.1-mc26.4.x+fabric.jar); fabric-api (fabric-api-0.170.0+26.4.1.jar); fabric-language-kotlin (fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar); farmers-delight-refabricated (FarmersDelight-26.4-3.6.32+refabricated.jar); farming-for-blockheads (farmingforblockheads-fabric-26.4-26.4.0.1.jar); ferrite-core (ferritecore-9.0.0-fabric.jar); fighting-styles (fighting-styles-1.6.jar); forge-config-api-port (forgeconfigapiport-v26.4.4-mc26.4.x+fabric.jar); four-elemental-swords (ElementalSwords-fabric-26.4.1-2.10.4.jar); friends-and-foes (friendsandfoes-fabric-5.0.9+mc26.4.jar); from-the-fog (From-The-Fog-Forge-Fabric-26.4-v1.11.4.jar); fusion-connected-textures (fusion-1.3.18-fabric-mc26.4.jar); geckolib (geckolib-fabric-26.4.1-5.6.jar); glitchcore (GlitchCore-fabric-26.4.1-26.3.0.0.7.jar); illager-arena (illager_arena-1.0.0-fabric-26.4.jar); ingeniumapi (ingeniumapi-1.1-FABRIC-MC-26.X.jar); iris (iris-fabric-1.12.5+mc26.4.1.jar); jade (Jade-mc26.4-Fabric-26.4.3.jar); jei (jei-26.4.1-fabric-32.5.0.18.jar); journeymap (journeymap-fabric-26.4.1-6.0.12.jar); little-joys (littlejoys-fabric-26.4-26.4.0.1.jar); lootr (lootr-fabric-26.4-1.26.43.126.jar); lost-relics (lost-relics-fabric-26.4-r1.jar); magical-scepter (magicalscepter-1.2.2+26.4.jar); mcendgame (MCEndgame-1.9.0+26.4.jar); mezzconfig (mezz_config-26.4.1-fabric-0.7.6.jar); mouse-tweaks (MouseTweaks-fabric-mc26.4-2.32.jar); mru (mru-1.0.47+26.4-fabric.jar); nycto (nycto-fabric-26.4-b1.jar); prickle (PrickleMC-fabric-MC26.4.1-26.4.1.1.jar); pumpkillagers-quest (pumpkillagersquest-26.4.1-5.8.jar); puzzles-lib (puzzleslib-v26.4.6-mc26.4.x+fabric.jar); rechiseled (rechiseled-1.3.0-fabric-mc26.4.jar); redstone-golem (redstone-golem-1.0.3.jar); relics-artifacts (Relics-and-Artifacts-MC26.4.1-Fabric-v1.0.6.jar); roguelikedungeons (roguelike-dungeons-fabric-2.1.5+mc26.4.jar); runeforged (runeforged-fabric-26.4-0.2.5.jar); shields (shields-1.5.1+26.4-fabric.jar); shippy-ships (shippy-ships-1.0.28.3.2-FABRIC-MC-26.4.jar); sodium (sodium-fabric-0.9.4+mc26.4.jar); strawberrylib (strawberrylib-fabric-26.4-r2.jar); supermartijn642s-config-lib (supermartijn642configlib-1.1.8-fabric-mc26.4.jar); supermartijn642s-core-lib (supermartijn642corelib-1.1.29-fabric-mc26.4.jar); terrablender (TerraBlender-fabric-26.4.1-26.3.0.0.11.jar); trade-cycling (trade-cycling-fabric-1.0.24+26.4.1.jar); travelersbackpack (travelersbackpack-fabric-26.4.1-11.5.3.jar); trims-overhaul (trims_overhaul-MOD-v4.1.1.jar); trinkets-updated (trinkets-4.3.1+26.4.jar); true-ending (tru.e-ending-1.1.4d.jar); useless-reptile (useless-reptile-0.15.1+26.4.jar); variants-and-ventures (variantsandventures-fabric-1.0.31+mc26.4.jar); waystones (waystones-fabric-26.4-26.4.0.1.jar); weaponsexpanded (weaponsexpanded_26.4_2.1.4.1_fabric.jar); xercas-tools (xercatools-26.4.1-1.0.0.jar); yacl (yet_another_config_lib_v3-3.9.12+26.4-fabric.jar)
+
+**Thêm (87) · server**
+
+appleskin (appleskin-fabric-mc26.4-3.0.10.jar); arcana-novum (arcananovum-4.0.15+26.4.jar); balm (balm-fabric-26.4-26.4.0.3.jar); biomes-o-plenty (BiomesOPlenty-fabric-26.4.1-26.3.0.0.33.jar); blossomlib (blossom-lib-2.7.0+26.4.jar); blossomtpa (blossom-tpa-2.3.0+26.4.jar); chunky (Chunky-Fabric-1.5.123.jar); clumps (Clumps-fabric-26.4.1-26.4.1.1.jar); collective (collective-26.4.1-9.7.jar); daily-quests (dailyquests-26.4.1-5.1.jar); deadly-deadly-dungeon (deadly-deadly-dungeon-1.0.6.jar); dungeons-and-taverns (dungeons-and-taverns-6.2.0.jar); easy-anvils (easyanvils-v26.4.1-mc26.4.x+fabric.jar); ecologics (Ecologics-NeoFab-26.4.1-2.8.2.jar); enchantable-staffs (enchantable_staffs-fabric-26.4.1-3.3.0.jar); enchantment-descriptions (EnchantmentDescriptions-fabric-MC26.4.1-26.4.1.1.jar); enchantments-plus (enchantments-plus-fabric-1.2.6+26.4.1.jar); ender-zoology (enderzoology-v26.4.1-mc26.4.x+fabric.jar); fabric-api (fabric-api-0.170.0+26.4.1.jar); fabric-language-kotlin (fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar); farmers-delight-refabricated (FarmersDelight-26.4-3.6.32+refabricated.jar); farming-for-blockheads (farmingforblockheads-fabric-26.4-26.4.0.1.jar); ferrite-core (ferritecore-9.0.0-fabric.jar); fighting-styles (fighting-styles-1.6.jar); forge-config-api-port (forgeconfigapiport-v26.4.4-mc26.4.x+fabric.jar); formations (formations-1.0.4-fabric-mc26.4.jar); formations-nether (formationsnether-1.0.5b-mc1.21+.jar); four-elemental-swords (ElementalSwords-fabric-26.4.1-2.10.4.jar); friends-and-foes (friendsandfoes-fabric-5.0.9+mc26.4.jar); from-the-fog (From-The-Fog-Forge-Fabric-26.4-v1.11.4.jar); fusion-connected-textures (fusion-1.3.18-fabric-mc26.4.jar); geckolib (geckolib-fabric-26.4.1-5.6.jar); glitchcore (GlitchCore-fabric-26.4.1-26.3.0.0.7.jar); illager-arena (illager_arena-1.0.0-fabric-26.4.jar); infinite-trading (infinitetrading-26.4.1-6.1.jar); ingeniumapi (ingeniumapi-1.1-FABRIC-MC-26.X.jar); jade (Jade-mc26.4-Fabric-26.4.3.jar); jei (jei-26.4.1-fabric-32.5.0.18.jar); launch-command (launch-command-r1.4.1-26.4.1[fabric].jar); lithium (lithium-fabric-0.27.1+mc26.4.jar); little-joys (littlejoys-fabric-26.4-26.4.0.1.jar); lootr (lootr-fabric-26.4-1.26.43.126.jar); lost-relics (lost-relics-fabric-26.4-r1.jar); magical-scepter (magicalscepter-1.2.2+26.4.jar); mcendgame (MCEndgame-1.9.0+26.4.jar); mes-moogs-end-structures (MoogsEndStructures-universal-1.21-2.2.1.jar); mezzconfig (mezz_config-26.4.1-fabric-0.7.6.jar); midnightlib (midnightlib-fabric-1.10.1+26.4.jar); mns-moogs-nether-structures (MoogsNetherStructures-universal-1.21-3.2.2.jar); moogs-structure-lib (MoogsStructureLib-fabric-26.4-4.1.1.jar); moogs-voyager-structures (MoogsVoyagerStructures-universal-1.21-5.2.1.jar); mos-moogs-ocean-structures (MoogsOceanStructures-universal-1.21-1.2.1.jar); mru (mru-1.0.47+26.4-fabric.jar); nullscape (Nullscape_26.4_v2.0.1+26.4.jar); nycto (nycto-fabric-26.4-b1.jar); prickle (PrickleMC-fabric-MC26.4.1-26.4.1.1.jar); pumpkillagers-quest (pumpkillagersquest-26.4.1-5.8.jar); puzzles-lib (puzzleslib-v26.4.6-mc26.4.x+fabric.jar); quickleafdecay (quickleafdecay-mc26.4.1-1.1.1.jar); rechiseled (rechiseled-1.3.0-fabric-mc26.4.jar); redstone-golem (redstone-golem-1.0.3.jar); relics-artifacts (Relics-and-Artifacts-MC26.4.1-Fabric-v1.0.6.jar); repurposed-structures-fabric (repurposed_structures-7.9.2+26.4-fabric.jar); roguelikedungeons (roguelike-dungeons-fabric-2.1.5+mc26.4.jar); runeforged (runeforged-fabric-26.4-0.2.5.jar); shields (shields-1.5.1+26.4-fabric.jar); shippy-ships (shippy-ships-1.0.28.3.2-FABRIC-MC-26.4.jar); strawberrylib (strawberrylib-fabric-26.4-r2.jar); structory (Structory_26.4_v1.3.18+26.4.jar); structory-towers (Structory_Towers_26.4_v1.0.20+26.4.jar); supermartijn642s-config-lib (supermartijn642configlib-1.1.8-fabric-mc26.4.jar); supermartijn642s-core-lib (supermartijn642corelib-1.1.29-fabric-mc26.4.jar); terrablender (TerraBlender-fabric-26.4.1-26.3.0.0.11.jar); the-ice-warrior (the-ice-warrior-beta4-1-mc26.4.1.jar); trade-cycling (trade-cycling-fabric-1.0.24+26.4.1.jar); travelersbackpack (travelersbackpack-fabric-26.4.1-11.5.3.jar); tree-harvester (treeharvester-26.4.1-11.2.jar); trims-overhaul (trims_overhaul-MOD-v4.1.1.jar); trinkets-updated (trinkets-4.3.1+26.4.jar); true-ending (tru.e-ending-1.1.4d.jar); useless-reptile (useless-reptile-0.15.1+26.4.jar); variants-and-ventures (variantsandventures-fabric-1.0.31+mc26.4.jar); waystones (waystones-fabric-26.4-26.4.0.1.jar); weaponsexpanded (weaponsexpanded_26.4_2.1.4.1_fabric.jar); xercas-tools (xercatools-26.4.1-1.0.0.jar); yacl (yet_another_config_lib_v3-3.9.12+26.4-fabric.jar); yet-another-minecraft-bingo (bingo-3.0.0+mc26.4.jar)
+
+### Ghi chú kỹ thuật
+
+`mods.lock.json` khoá tên tệp, địa chỉ, cỡ và mã băm của từng mod; `python tools/mods.py --moi` mới lấy bản mới. Trạng thái mới trong thư mục thế giới: `quantri/dokho.json`, `quantri/timboss.json`. Mod đường hầm gửi mã tình trạng bộ mod khi nối; bản đường hầm cũ nhận lời báo cần cập nhật.
+
+---
+
+## v0.11.0 · 2026-12-22
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Lớn (thêm 4 mod, sinh lại lưới công trình và toàn bộ phần thưởng rương) |
+| Điểm chính | Thêm 4 mod công trình và True Ending, lưới công trình chung, loot theo thế giới và bậc. |
+| Minecraft · Loader | 26.4.1 · Fabric Loader 0.20.1 |
+| Mod của người khác | server 23 (+4, −0) · client 12 (+0, −0); đếm theo tools/mods.py, chưa tính thư viện phụ thuộc |
+| Mod tự viết | quantri 1.1.0 → 1.2.0 · duongham 1.1.0 |
+| Mã nguồn | 15 tệp Java, 1.543 dòng (+32); cả bản: 584 tệp đổi, +20.368 / −546 dòng |
+| Người chơi phải cài lại gói | Không (chỉ đổi phía server) |
+| Thế giới | Giữ nguyên |
+
+**English summary:** Adds Formations Nether, two Moog's structure mods and True Ending. Structures now share common placement grids, chest loot scales with dimension and difficulty, and a Nether generation crash is fixed.
+
+### Thêm
+- **Server:** datapack `congtrinh` gộp công trình của nhiều mod vào lưới chung cho End, Nether và Overworld, mỗi ô chỉ một công trình.
+- **Server:** phần thưởng rương theo thế giới (Overworld, Nether, End) và 4 bậc, gồm các hạng đồ khá, hiếm, sử thi, huyền thoại.
+- **Người chơi:** 16 món huyền thoại có tên riêng và chỉ số cộng thêm (Overworld 5, Nether 5, End 6), ví dụ Kiếm Cổ Thành, Rìu Địa Ngục, Cánh Rồng Cổ.
+- **Công cụ:** `tools/congtrinh.py` sinh lưới công trình; `tools/quet_cong_trinh.py` đo mật độ, khoảng cách, chồng lấn và rương trong thế giới đã sinh.
+
+### Thay đổi
+- Công trình End cách đảo chính tối thiểu 1.000 khối.
+- Rương của mod mới được xếp bậc theo loại rương; loot gốc của vanilla và mod vẫn giữ, phần thưởng được nối thêm.
+- Nới điều kiện độ dốc địa hình (24 khối) để công trình Moog's End mọc được trên địa hình Nullscape.
+
+### Sửa lỗi
+- Server sập khi sinh Nether do mod công trình viết cho bản cũ đọc cột địa hình.
+- Bảng loot viết theo cú pháp cũ (khoảng số, trường `functions`) được chuyển sang cú pháp 26.4: server khởi động được và đồ giữ đúng số lượng, phù phép.
+
+### Gỡ bỏ
+- Bốn bảng thưởng `bonus:tier1` tới `tier4`.
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| Mod quantri | 1.1.0 | 1.2.0 |
+| Mod duongham | 1.1.0 | 1.1.0 |
+| Minecraft | 26.4.1 | 26.4.1 |
+| Fabric Loader (server) | 0.20.1 | 0.20.1 |
+| RAM game (MEMORY) | 8G | 8G |
+| Loại máy chứa (INSTANCE) | standard-4 | standard-4 |
+| Lưới End lớn (spacing / separation, chunk) | theo từng mod | 9 / 6 |
+| Lưới End nhỏ | theo từng mod | 10 / 6 |
+| Lưới Nether lớn | theo từng mod | 20 / 11 |
+| Lưới Nether nhỏ | theo từng mod | 11 / 6 |
+| Lưới ore_shards (Formations Nether) | — | 7 / 3 |
+| Lưới Moog's Voyager lớn / nhỏ | theo từng mod | 20 / 10 và 13 / 7 |
+| Khoảng cách tối thiểu từ đảo chính End | theo từng mod | 1.000 khối |
+| Chênh độ cao địa hình cho phép của công trình Moog's End | theo từng công trình | 24 khối |
+| Số lượt đồ khá, bậc 1 đến 4: Overworld | — | 1 / 1 / 2 / 2 |
+| Số lượt đồ khá: Nether | — | 1 / 2 / 2 / 2 |
+| Số lượt đồ khá: End | — | 1 / 2 / 2 / 3 |
+| Tỷ lệ Overworld bậc 1 đến 4: hiếm | — | 6 / 16 / 35 / 70 % |
+| Overworld: sử thi | — | 0,6 / 2 / 6 / 14 % |
+| Overworld: huyền thoại | — | 0,05 / 0,2 / 0,8 / 2 % |
+| Nether: hiếm | — | 10 / 24 / 45 / 85 % |
+| Nether: sử thi | — | 1 / 4 / 9 / 20 % |
+| Nether: huyền thoại | — | 0,1 / 0,4 / 1,2 / 3 % |
+| End: hiếm | — | 14 / 32 / 60 / 100 % |
+| End: sử thi | — | 2 / 6 / 14 / 30 % |
+| End: huyền thoại | — | 0,2 / 0,6 / 2 / 5 % |
+
+### Mod của người khác
+
+**Thêm (4) · server**
+
+- formations-nether
+- mes-moogs-end-structures
+- moogs-voyager-structures
+- true-ending
+
+### Ghi chú kỹ thuật
+
+Lưới cũ của các mod được để rỗng chứ không xoá, vì công trình khác còn khai báo tránh các lưới đó. `entry.sh` thay cả hai datapack `bonusloot` và `congtrinh` mỗi lần bật; bản sao lưu bỏ qua hai datapack này.
+
+---
+
+## v0.10.0 · 2026-12-22
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Lớn (đổi cách sao lưu, vòng đời server và khung chat) |
+| Điểm chính | Sao lưu chỉ phần thay đổi có kiểm mã băm, server tự dựng lại khi sập, tự bật khi có người vào. |
+| Minecraft · Loader | 26.4.1 · Fabric Loader 0.20.1 |
+| Mod của người khác | server 19 (+0, −0) · client 12 (+0, −0); đếm theo tools/mods.py, chưa tính thư viện phụ thuộc |
+| Mod tự viết | quantri 1.0.0 → 1.1.0 · duongham 1.0.0 → 1.1.0 |
+| Mã nguồn | 14 tệp Java, 1.511 dòng (+593); cả bản: 31 tệp đổi, +1.143 / −128 dòng |
+| Người chơi phải cài lại gói | Có (duongham đổi phiên bản) |
+| Thế giới | Giữ nguyên (cài đặt nhịp lưu và độ khó được đặt lại về mặc định mới một lần) |
+
+**English summary:** Backups now upload only changed 64 KB blocks and are verified by SHA-256. The server restarts itself after a crash or host move and wakes when a player joins, and game chat shows only what you enable.
+
+### Thêm
+- **Người chơi:** bấm vào chơi khi server đang ngủ thì server tự bật và giữ người chơi ở màn hình đăng nhập (tối đa 240 giây); danh sách server hiện dòng trạng thái.
+- **Người chơi:** mod đường hầm đưa thông báo hệ thống ra khỏi khung chat, hiện thoáng phía trên thanh đồ.
+- **Server:** sao lưu tăng dần: tệp đổi được cắt khối 64 KB, chỉ khối có mã băm mới được tải lên; khôi phục kiểm mã băm từng khối.
+- **Server:** bản lưu mới nhất đọc lỗi thì lùi tối đa 3 bản trước và ghi chú ở trang quản trị.
+- **Server:** game sập thì bật lại tại chỗ; sập 3 lần liền thì dựng máy mới từ bản lưu.
+- **Server:** khi nền tảng báo sắp dời máy, server lưu rồi bật ở máy mới.
+- **Trang quản trị:** chọn loại thông báo được hiện trong khung chat (vào/ra, chết, thành tựu, quản trị, trả lời lệnh, mod phía máy, khác).
+- **Trang quản trị:** các công tắc giữ túi đồ, tự bật khi có người vào, báo trước khi tắt, lời nhắn lặp lại.
+- **Trang quản trị:** nút "Tải thế giới hiện tại"; hiện tổng dung lượng bản lưu, dung lượng thêm và thời gian game dừng ở lần lưu cuối.
+- **Bộ cài:** gói mod cho bạn bè có kèm mod đường hầm.
+
+### Thay đổi
+- Nhịp tự lưu mặc định 10 → 3 phút (chỉnh từ 1 phút); vắng người thì lưu mỗi giờ.
+- Tự tắt khi vắng người: 20 phút → 48 giờ (0 = không bao giờ).
+- Độ khó mặc định easy → normal.
+- Giữ bản lưu theo ngày thay cho theo số bản: mọi bản trong 1 giờ, mỗi giờ một bản trong 24 giờ, mỗi ngày một bản trong 7 ngày, luôn giữ 5 bản mới nhất.
+- Khung chat mặc định chỉ còn lời người chơi nói.
+- Lời báo trước khi tắt server mặc định tắt (trước luôn gửi).
+- Bản lưu kiểu mới chỉ khôi phục được từ trang quản trị, không tải riêng từng bản; muốn tải thì dùng nút "Tải thế giới hiện tại".
+- Cài đặt lưu ngay khi đổi từng mục, không còn nút "Lưu cài đặt".
+- Minecraft và Fabric được tải sẵn vào image nên lúc bật không phải tải.
+- Server không phản hồi quá 6 phút thì được dựng lại (trước: huỷ sau 15 phút lúc khởi động).
+
+### Gỡ bỏ
+- Biến `IDLE_MINUTES`.
+- Sao lưu nén cả thế giới thành `.tar.gz` (bản cũ vẫn khôi phục và tải được).
+- Hai nút nhanh "Giữ đồ: bật/tắt", thay bằng công tắc trong Cài đặt.
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| Mod quantri | 1.0.0 | 1.1.0 |
+| Mod duongham | 1.0.0 | 1.1.0 |
+| Minecraft | 26.4.1 | 26.4.1 |
+| Fabric Loader (server) | không ghim | 0.20.1 |
+| RAM game (MEMORY) | 8G | 8G |
+| Loại máy chứa (INSTANCE) | standard-4 | standard-4 |
+| env FABRIC_LAUNCHER | — | /opt/fabric.jar |
+| wrangler vars.IDLE_MINUTES | 20 | — |
+| autosaveMinutes | 10 (5 tới 120) | 3 (1 tới 120) |
+| idleMinutes | 20 phút | — |
+| idleHours | — | 48 giờ (0 tới 720) |
+| autoWake | — | true |
+| difficulty | easy | normal |
+| keepBackups | 12 | — |
+| keepDays | — | 7 (1 tới 60) |
+| keepInventory | — | true |
+| notifyStop | luôn báo (cố định) | false |
+| announceOn | — | false |
+| 7 loại tin trong khung chat | — | tắt hết |
+| Cỡ khối sao lưu | — | 64 KB |
+| Hạn không phản hồi trước khi dựng lại | 15 phút | 6 phút |
+| Số lần tự bật lại tối đa mỗi giờ | — | 4, sau đó chờ 10 phút |
+| BROADCAST_RCON_TO_OPS / BROADCAST_CONSOLE_TO_OPS | — | false |
+| Fabric installer | — | 1.1.2 |
+
+### Ghi chú kỹ thuật
+
+Mục lục bản lưu là tệp chữ nén gzip (định dạng `quantri 1`): danh sách gói, tệp và khối. Thứ tự tải lên: gói khối mới, mục lục, rồi mới đổi con trỏ bản hiện hành.
+
+---
+
+## v0.9.0 · 2026-12-22
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Lớn (trang quản trị mới, 2 mod tự viết đầu tiên, đổi đường vào game) |
+| Điểm chính | Mod quản trị trong server, trang quản trị mới và mod đường hầm thay đường hầm bên thứ ba. |
+| Minecraft · Loader | 26.4.1 · Fabric |
+| Mod của người khác | server 19 (+0, −0) · client 12 (+0, −0); đếm theo danh sách khai báo trong tools/mods.py, chưa tính thư viện phụ thuộc |
+| Mod tự viết | quantri: mới 1.0.0 · duongham: mới 1.0.0 |
+| Mã nguồn | 6 tệp Java, 918 dòng (+918); cả bản: 22 tệp đổi, +1.631 / −198 dòng |
+| Người chơi phải cài lại gói | Có (cần mod đường hầm duongham trên máy người chơi) |
+| Thế giới | Giữ nguyên |
+
+**English summary:** This release adds a server-side admin mod and a rebuilt admin page with command checking, suggestions and a member history. Players now connect through a small client tunnel mod that replaces the third-party tunnel agent.
+
+### Thêm
+- **Người chơi:** mod đường hầm `duongham` chuyển kết nối vào server qua WebSocket tới điểm Cloudflare gần nhất. Mod chỉ tác động khi vào đúng địa chỉ của server này.
+- **Server:** mod `quantri` mở cổng HTTP nội bộ 8081, khoá bằng mã ngẫu nhiên tạo lại mỗi lần bật.
+- **Server:** sổ thành viên lưu trong thư mục thế giới: lần vào đầu, lần cuối, tên cũ, tối đa 100 phiên mỗi người; nạp lại ngày vào từ dữ liệu người chơi cũ.
+- **Trang quản trị:** kiểm tra và gợi ý lệnh bằng bộ phân tích của Minecraft trước khi gửi, đề xuất sửa từ gõ sai.
+- **Trang quản trị:** chạy lệnh ở chế độ "Lưu log" hoặc "Không lưu log"; lịch sử lệnh 200 dòng, có nút dùng lại và xoá.
+- **Trang quản trị:** tab Thành viên thay tab Người chơi: liệt kê mọi người từng vào, tìm, sắp xếp, thời gian chơi, số lần chết, số quái hạ; thêm hoặc bỏ khỏi danh sách trắng.
+- **Trang quản trị:** xem chi tiết một thành viên (vị trí, máu, độ no, cấp, túi đồ, số thành tựu).
+- **Trang quản trị:** tab Thế giới có hạt giống, ngày giờ, thời tiết, số chunk và thực thể từng chiều, cùng bảng luật chơi đổi có hiệu lực ngay.
+- **Trang quản trị:** nhật ký cập nhật theo phần mới, lọc và tải về được; tab Mod hiện tên và phiên bản.
+- **Trang quản trị:** cài đặt mới: chế độ chơi, ép chế độ, cho phép bay, vùng bảo vệ hồi sinh, mời người đứng yên, tầm thấy sinh vật, ngưỡng nén, ẩn tên người chơi, số bản lưu giữ, lời nhắn lặp lại.
+
+### Thay đổi
+- Độ khó, chế độ mặc định, danh sách trắng và thời gian đứng yên đổi có hiệu lực ngay khi server đang chạy.
+- Số bản sao lưu giữ lại chỉnh được từ 2 tới 40 (trước cố định 12).
+- Trang quản trị giữ bản nhớ danh sách thành viên, luật chơi và mod để xem khi server tắt.
+- Lệnh dài tối đa 2.000 ký tự (trước 300).
+- Dòng trạng thái có thêm TPS, tick 95 % và cao nhất, bộ nhớ game, ping từng người (trước chỉ có CPU, RAM và tick trung bình).
+- Lệnh `stop` bị chặn cả khi nằm sau `execute ... run`; tắt server bằng nút Tắt để thế giới được lưu.
+
+### Gỡ bỏ
+- Đường hầm playit.gg (tác nhân v0.15.26), biến `PLAYIT_SECRET` và đoạn chỉnh MTU mạng trong `entry.sh`.
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| Mod quantri | — | 1.0.0 |
+| Mod duongham | — | 1.0.0 |
+| Minecraft | 26.4.1 | 26.4.1 |
+| Fabric Loader (server) | không ghim | không ghim |
+| RAM game (MEMORY) | 8G | 8G |
+| Loại máy chứa (INSTANCE) | standard-4 | standard-4 |
+| Cổng container mở | 8080, 25565 | 8080, 8081, 25565 |
+| Kết nối đường hầm cùng lúc tối đa | — | 60 |
+| Độ dài lệnh tối đa ở trang quản trị | 300 ký tự | 2.000 ký tự |
+| Lịch sử lệnh | — | 200 dòng |
+| Cài đặt gamemode | — | survival |
+| forceGamemode | — | false |
+| allowFlight | true (Dockerfile) | true (chỉnh được) |
+| spawnProtection | 0 (Dockerfile) | 0 (chỉnh 0 tới 64) |
+| playerIdleTimeout | — | 0 phút |
+| entityRange | — | 100 % |
+| compression | — | 256 byte |
+| hideOnlinePlayers | — | false |
+| keepBackups | 12 (cố định) | 12 (chỉnh 2 tới 40) |
+| announce / announceMinutes | — | trống / 30 phút |
+
+### Ghi chú kỹ thuật
+
+Đường vào game đi qua đường dẫn `/play` của Worker, nối WebSocket của mod với cổng 25565 trong container. Mã nguồn mod nằm ở `bridge/` và `tunnel/`.
+
+---
+
+## v0.8.1 · 2026-12-22
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Sửa lỗi (người chơi không vào được server) |
+| Điểm chính | Thử sửa lỗi không vào được: ghim playit 0.15.26, đường hầm chỉ dùng IPv4. |
+| Minecraft · Loader | 26.4.1 · Fabric |
+| Mod của người khác | server 19 · client 12 (danh sách trong `tools/mods.py` không đổi) |
+| Mod tự viết | Chưa có |
+| Mã nguồn | 0 tệp Java, 0 dòng Java · 5 tệp, +11 −9 dòng |
+| Người chơi phải cài lại gói | Không (danh sách mod không đổi) |
+| Thế giới | Giữ nguyên |
+
+**English summary:** An attempted fix for players being unable to connect: the tunnel agent is pinned to 0.15.26 and uses IPv4 only. The fix was not yet confirmed at release time.
+
+### Thay đổi
+- Server: agent playit ghim ở bản 0.15.26 thay vì luôn lấy bản mới nhất.
+- Server: nhật ký của agent playit (mức info) in ra nhật ký container.
+- Server: lúc khởi động ghi thông tin card mạng, địa chỉ, bảng định tuyến và thời gian kết nối IPv4, IPv6.
+
+### Sửa lỗi
+- Server: thử sửa lỗi không vào được server (chưa kiểm chứng ở thời điểm phát hành): bỏ tuyến mặc định IPv6 khi bật đường hầm.
+- Server: đặt MTU 1280 cho mọi giao diện mạng trừ `lo`, không chỉ `eth0`.
+
+### Thông số kỹ thuật
+| Thông số | Trước | Sau |
+|---|---|---|
+| Agent playit | bản mới nhất | v0.15.26 |
+| Cờ chạy agent | --platform-docker | --platform_docker --stdout |
+| PLAYIT_LOG | — | info |
+| Giao thức đường hầm | IPv4 và IPv6 | chỉ IPv4 |
+| Giao diện đặt MTU 1280 | eth0 | mọi giao diện trừ lo |
+
+### Ghi chú kỹ thuật
+- Lỗi đã biết: script của trang quản trị sai cú pháp (ký tự xuống dòng chưa thoát trong `src/panel.ts`), nên trình duyệt không chạy được các nút và thẻ trên trang. Lỗi có từ v0.8.0, bản này chưa sửa.
+
+---
+
+## v0.8.0 · 2026-12-22
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Lớn (trang quản trị có cài đặt, sao lưu, thông số) |
+| Điểm chính | Trang quản trị thêm cài đặt, khôi phục sao lưu, thông số máy; hạ MTU để sửa lỗi rớt kết nối. |
+| Minecraft · Loader | 26.4.1 · Fabric |
+| Mod của người khác | server 19 · client 12 (danh sách trong `tools/mods.py` không đổi) |
+| Mod tự viết | Chưa có |
+| Mã nguồn | 0 tệp Java, 0 dòng Java · 6 tệp, +167 −14 dòng |
+| Người chơi phải cài lại gói | Không (danh sách mod không đổi) |
+| Thế giới | Giữ nguyên |
+
+**English summary:** The panel now manages settings, backups (download, restore, delete), machine stats and a restart button, but a script syntax error keeps the page itself from working in this release; the API is unaffected. The network MTU is lowered to address "Timed out" disconnects.
+
+### Thêm
+- Trang quản trị: 5 thẻ Điều khiển, Người chơi, Cài đặt, Sao lưu, Mod.
+- Trang quản trị: nút "Khởi động lại", lưu thế giới rồi bật lại.
+- Trang quản trị: nút nhanh Trời sáng, Hết mưa, Giữ đồ bật, Giữ đồ tắt, Ai đang chơi, TPS.
+- Trang quản trị: cài đặt tự lưu, chu kỳ lưu, phút tự tắt, độ khó, số người tối đa, tầm nhìn, tầm mô phỏng, dòng giới thiệu, danh sách trắng; áp dụng ở lần bật sau (tự lưu và phút tự tắt có hiệu lực ngay).
+- Trang quản trị: danh sách bản lưu kèm dung lượng; tải về, khôi phục (khi server tắt), xóa (trừ bản đang dùng).
+- Trang quản trị: dòng thông số tải CPU, RAM và thời gian mỗi tick, làm mới mỗi 5 giây.
+- Trang quản trị: danh sách mod đang chạy.
+- Trang quản trị: API `/api/stats`, `/api/mods`, `/api/settings`, `/api/backups`, `/api/restart`.
+
+### Thay đổi
+- Server: giữ 12 bản lưu thay vì 5.
+- Server: chu kỳ tự lưu mặc định 10 phút thay vì 15.
+- Server: không tạm dừng khi vắng người (`PAUSE_WHEN_EMPTY_SECONDS=-1`).
+- Server: bản triển khai mới được bộ điều khiển nhận ngay.
+- Trang quản trị: nhật ký làm mới mỗi 1 giây.
+
+### Sửa lỗi
+- Server: hạ MTU xuống 1280 và bật dò MTU của TCP nhằm tránh người chơi bị "Timed out".
+- Server: xoay vòng bản lưu không bao giờ xóa bản vừa ghi.
+
+### Thông số kỹ thuật
+| Thông số | Trước | Sau |
+|---|---|---|
+| PAUSE_WHEN_EMPTY_SECONDS | — | -1 |
+| code_update_strategy | — | immediate |
+| MTU eth0 | mặc định | 1280 |
+| net.ipv4.tcp_mtu_probing | mặc định | 1 |
+| net.ipv4.tcp_base_mss | mặc định | 1024 |
+| Số bản lưu giữ lại | 5 | 12 |
+| Tự lưu (mặc định) | luôn bật | bật, chỉnh được |
+| Chu kỳ tự lưu | 15 phút | 10 phút (5 đến 120) |
+| Tự tắt khi vắng | 20 phút | 20 phút (5 đến 720) |
+| Độ khó | easy | easy (peaceful, easy, normal, hard) |
+| Số người tối đa | 10 | 10 (1 đến 20) |
+| Tầm nhìn | 8 | 8 (4 đến 16) |
+| Tầm mô phỏng | 6 | 6 (4 đến 12) |
+| Dòng giới thiệu (MOTD) | Server ban be | Server ban be (tối đa 59 ký tự) |
+| Danh sách trắng | tắt | tắt, bật được |
+| Chu kỳ làm mới nhật ký | 2 giây | 1 giây |
+
+### Ghi chú kỹ thuật
+- Lỗi đã biết: script của trang quản trị sai cú pháp (ký tự xuống dòng chưa thoát trong `src/panel.ts`), nên trình duyệt không chạy được các nút và thẻ trên trang. Các API vẫn dùng được.
+- Cài đặt lưu trong Durable Object và ghi đè biến môi trường của image khi bật server.
+- Thời gian tự tắt lấy từ cài đặt này, không còn đọc `IDLE_MINUTES`.
+
+---
+
+## v0.7.0 · 2026-12-22
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Nhỏ (mở rộng trang quản trị, tăng cỡ máy) |
+| Điểm chính | Trang quản trị có nhật ký, ô lệnh, quản lý người chơi; máy standard-4, RAM Java 8G. |
+| Minecraft · Loader | 26.4.1 · Fabric |
+| Mod của người khác | server 19 · client 12 (danh sách trong `tools/mods.py` không đổi) |
+| Mod tự viết | Chưa có |
+| Mã nguồn | 0 tệp Java, 0 dòng Java · 5 tệp, +129 −33 dòng |
+| Người chơi phải cài lại gói | Không (danh sách mod không đổi) |
+| Thế giới | Giữ nguyên |
+
+**English summary:** The web panel gains a live log, a command box and player management, served on its own domain. The server moves to a larger instance with an 8 GB Java heap.
+
+### Thêm
+- Trang quản trị: xem 250 dòng cuối của nhật ký server, làm mới mỗi 2 giây.
+- Trang quản trị: ô gửi lệnh server, ví dụ `list`, `say`, `time set day`; tối đa 300 ký tự.
+- Trang quản trị: bảng người chơi với nút trao hoặc bỏ quyền quản trị, mời ra, cấm, bỏ cấm; thêm được tên chưa từng vào server.
+- Trang quản trị: hiện giờ lưu gần nhất.
+- Trang quản trị: dùng tên miền riêng.
+- Trang quản trị: API `/api/log`, `/api/players`, `/api/cmd`, đều cần khóa quản trị.
+- Trang quản trị: ô lệnh từ chối `stop`, buộc dùng nút Tắt để lưu thế giới trước.
+- Trang quản trị: tiêu đề `Content-Security-Policy`, không cho nhúng trang vào khung.
+- Server: ghi mã trung tâm dữ liệu và quốc gia nơi server đang đặt vào nhật ký.
+
+### Thay đổi
+- Trang quản trị: giao diện đen trắng mới, tách sang `src/panel.ts`.
+- Server: nén thế giới khi lưu chạy ở mức ưu tiên thấp (`nice -n 15`).
+
+### Thông số kỹ thuật
+| Thông số | Trước | Sau |
+|---|---|---|
+| Loại máy chứa (INSTANCE) | standard-3 | standard-4 |
+| RAM cấp cho Java (MEMORY, INIT_MEMORY) | 6G | 8G |
+| workers_dev | — | true |
+| Tuyến tên miền riêng cho trang quản trị | — | 1 |
+| Chu kỳ làm mới trạng thái | 5 giây | 4 giây |
+| Chu kỳ làm mới nhật ký | — | 2 giây |
+| Chu kỳ làm mới bảng người chơi | — | 10 giây |
+
+---
+
+## v0.6.0 · 2026-12-22
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Lớn (thêm mod nội dung và datapack loot) |
+| Điểm chính | Thêm mod nấu ăn, balo, waystone, bản đồ, công trình và loot thưởng 4 bậc trong rương. |
+| Minecraft · Loader | 26.4.1 · Fabric |
+| Mod của người khác | server 19 · client 12 (số tên khai trong `tools/mods.py`, chưa tính phụ thuộc) |
+| Mod tự viết | Chưa có |
+| Mã nguồn | 0 tệp Java, 0 dòng Java · 279 tệp, +84.554 −4 dòng |
+| Người chơi phải cài lại gói | Có (thêm mod cần có ở cả server và client) |
+| Thế giới | Làm mới một lần (khởi động từ thế giới tạo sẵn lại; bản lưu trước không tự nạp) |
+
+**English summary:** Adds cooking, backpack, waystone, map and structure mods, plus a datapack that appends a four-tier bonus pool to chest loot. The world is pre-generated again.
+
+### Thêm
+- Người chơi: Farmer's Delight (nấu ăn), Traveler's Backpack (balo), Waystones, JourneyMap (bản đồ, phía client), các mod công trình Repurposed Structures, Structory, Structory Towers, Nullscape.
+- Người chơi: datapack `bonusloot` nối thêm 1 pool thưởng vào 265 bảng loot rương, giữ nguyên loot gốc. Bậc 1: 81 bảng, bậc 2: 100, bậc 3: 48, bậc 4: 36.
+- Người chơi: bậc 1 có bánh mì, sắt, đuốc, tên, ngọc lục bảo, kim cương. Bậc 2 có sắt, vàng, ngọc lục bảo, kim cương, táo vàng, bình kinh nghiệm, sách phù phép, thẻ tên, yên.
+- Người chơi: bậc 3 có kim cương, sách phù phép, táo vàng, ngọc ender, bình kinh nghiệm, mảnh netherite, totem, táo vàng phù phép. Bậc 4 có kim cương, sách phù phép, mảnh netherite, totem, táo vàng phù phép, khuôn nâng cấp netherite, khối kim cương, thỏi netherite, đinh ba, elytra.
+- Bộ cài và trang tải: `tools/mods.py` tải mod server và client kèm phụ thuộc, kiểm sha512, đóng gói zip mod cho người chơi kèm hướng dẫn cài Fabric, cài mod và bật shader Complementary Reimagined (shader tự tải riêng).
+- Công cụ: `tools/loot.py` sinh datapack từ jar server của Mojang và các jar mod.
+- Công cụ: `tools/test_loot.py` chạy thử từng bảng loot trên server thử bằng Docker.
+
+### Thay đổi
+- Server: thế giới được tạo sẵn lại.
+- Server: datapack trong image được chép đè vào thế giới mỗi lần khởi động.
+
+### Thông số kỹ thuật
+| Thông số | Trước | Sau |
+|---|---|---|
+| Khóa trỏ tới bản lưu đang dùng | backupKey | backupKey2 |
+| Định dạng datapack (pack format) | — | 129.0 |
+| Số lượt quay pool thưởng, bậc 1 đến 3 | — | 1 |
+| Số lượt quay pool thưởng, bậc 4 | — | 2 |
+
+### Mod của người khác
+Đây là danh sách mod đầu tiên có trong kho (`tools/mods.py`), nên không so được thêm bớt với bản trước.
+
+**Server (19):**
+fabric-api; collective; tree-harvester; quickleafdecay; clumps; appleskin; lithium; ferrite-core; chunky; trade-cycling; infinite-trading; blossomtpa; farmers-delight-refabricated; travelersbackpack; waystones; repurposed-structures-fabric; structory; structory-towers; nullscape
+
+**Client (12):**
+fabric-api; sodium; iris; mouse-tweaks; appleskin; clumps; buildprint; trade-cycling; journeymap; farmers-delight-refabricated; travelersbackpack; waystones
+
+### Ghi chú kỹ thuật
+- Bậc của bảng loot chọn theo từ khóa trong tên bảng. Bỏ qua bảng của máy phóng, bình gốm, rương thưởng lúc tạo thế giới, lồng sinh quái và lối vào trial chamber, cùng các bảng được bảng khác gọi tới.
+- `tools/mods.py` không ghim phiên bản mod: lấy bản phát hành mới nhất cho 26.4.1, không có thì lấy bản của 26.4.
+
+---
+
+## v0.5.0 · 2026-12-22
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Lớn (đổi cách lưu thế giới) |
+| Điểm chính | Lưu thế giới lên R2, thêm lệnh /tpa, giữ đồ khi chết, mở server cho mọi người. |
+| Minecraft · Loader | 26.4.1 · Fabric |
+| Mod của người khác | không đếm được (danh sách mod không nằm trong kho ở bản này) |
+| Mod tự viết | Chưa có |
+| Mã nguồn | 0 tệp Java, 0 dòng Java · 5 tệp, +109 −14 dòng |
+| Người chơi phải cài lại gói | Không rõ (danh sách mod không nằm trong kho) |
+| Thế giới | Dùng tiếp thế giới đóng trong image; snapshot container của bản trước không tự nạp |
+
+**English summary:** World backups move to R2 so they survive image updates. Players get `/tpa` and keep their inventory on death, and the whitelist is turned off.
+
+### Thêm
+- Người chơi: lệnh `/tpa <tên>` để xin dịch chuyển tới người khác.
+- Người chơi: giữ đồ khi chết (keepInventory).
+- Server: lưu thế giới lên R2 thành tệp `.tar.gz`, giữ 5 bản gần nhất; gồm thư mục `world` và danh sách quản trị, danh sách trắng, danh sách cấm, bộ đệm tên người chơi.
+- Server: khi bật, nạp bản lưu từ R2 vào `/data` rồi mới khởi động Minecraft (chờ tối đa 600 giây).
+
+### Thay đổi
+- Server: tắt danh sách trắng, ai cũng vào được.
+- Server: bỏ vùng bảo vệ quanh điểm hồi sinh; không yêu cầu hồ sơ chat có chữ ký.
+- Server: cách lưu đổi từ snapshot container sang R2.
+- Server: tắt khi server chưa khởi động xong thì không lưu, giữ bản lưu cũ.
+- Server: nạp bản lưu thất bại thì hủy container, không để thế giới cũ ghi đè bản mới.
+- Server: từ chối lệnh lưu khi server đang khởi động.
+- Server: nén thế giới lỗi thì bỏ bản tải lên, giữ bản cũ.
+
+### Thông số kỹ thuật
+| Thông số | Trước | Sau |
+|---|---|---|
+| ENABLE_WHITELIST | true | false |
+| ENFORCE_WHITELIST | true | false |
+| SPAWN_PROTECTION | — | 0 |
+| ENFORCE_SECURE_PROFILE | — | false |
+| WAIT_RESTORE (biến môi trường của container) | — | 1 |
+| Binding R2 | — | WORLD |
+| Nơi lưu thế giới | snapshot container | R2 |
+| Số bản lưu giữ lại | — | 5 |
+| Kích thước mỗi phần tải lên | — | 8 MB |
+| Thời gian chờ bản lưu | — | 600 giây |
+| Số lần thử lại lệnh trong container | — | 30 lần, cách 2 giây |
+
+### Ghi chú kỹ thuật
+- `wrangler.jsonc` thêm một binding R2 tên `WORLD`; người tự dựng phải tạo bucket trước.
+- Container luôn khởi động từ image; chưa có bản lưu trên R2 thì dùng thế giới trong thư mục `seed`.
+- `/tpa` và giữ đồ khi chết ghi theo lời ghi của bản; mod và dữ liệu thế giới tương ứng không nằm trong kho.
+
+---
+
+## v0.4.0 · 2026-12-22
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Nhỏ (tạo sẵn địa hình và sửa lỗi danh sách trắng) |
+| Điểm chính | Tạo sẵn 20 chunk quanh người chơi; sửa lỗi danh sách trắng làm container thoát. |
+| Minecraft · Loader | 26.4.1 · Fabric |
+| Mod của người khác | không đếm được (danh sách mod không nằm trong kho ở bản này) |
+| Mod tự viết | Chưa có |
+| Mã nguồn | 0 tệp Java, 0 dòng Java · 4 tệp, +9 −3 dòng |
+| Người chơi phải cài lại gói | Không rõ (danh sách mod không nằm trong kho) |
+| Thế giới | Giữ nguyên |
+
+**English summary:** Terrain is pre-generated around the players, and a crash caused by whitelisting offline-mode names is fixed.
+
+### Thêm
+- Server: thế giới được tạo sẵn (pregen) 20 chunk quanh người chơi.
+
+### Sửa lỗi
+- Server: sửa lỗi danh sách trắng với tên chơi offline làm container thoát; `WHITELIST` và `OPS` để trống, danh sách lấy từ dữ liệu người chơi có sẵn.
+
+### Thông số kỹ thuật
+| Thông số | Trước | Sau |
+|---|---|---|
+| WHITELIST | một người chơi | trống |
+| OPS | một người chơi | trống |
+| Vùng tạo sẵn quanh người chơi (theo lời ghi của bản) | — | 20 chunk |
+
+### Ghi chú kỹ thuật
+- Thêm `.dockerignore`: loại `node_modules`, `client-mods`, `*.zip`, `.git` và bản sao thế giới trước khi tạo sẵn khỏi image.
+
+---
+
+## v0.3.0 · 2026-12-22
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Lớn (đổi nền server từ Paper sang Fabric) |
+| Điểm chính | Chuyển từ Paper sang Fabric 26.4.1 với bộ mod server, giữ thế giới cũ. |
+| Minecraft · Loader | 26.4.1 · Fabric |
+| Mod của người khác | server 11 (theo lời ghi của bản; tệp mod không nằm trong kho) · client không ghi |
+| Mod tự viết | Chưa có |
+| Mã nguồn | 0 tệp Java, 0 dòng Java · 3 tệp, +9 −5 dòng |
+| Người chơi phải cài lại gói | Không rõ (danh sách mod của bản này không nằm trong kho) |
+| Thế giới | Giữ nguyên |
+
+**English summary:** The server moves from Paper to Fabric 26.4.1 and keeps the existing world. Server mods are now baked into the container image.
+
+### Thêm
+- Server: 11 mod server, tải sẵn từ Modrinth, kiểm sha512, đóng trong image và chép vào `/data/mods` mỗi lần chạy.
+
+### Thay đổi
+- Server: loại server đổi từ Paper sang Fabric; thế giới dùng tiếp.
+
+### Gỡ bỏ
+- Server: kênh Paper ALPHA và việc tải plugin Chunky lúc chạy qua `MODRINTH_PROJECTS`.
+
+### Thông số kỹ thuật
+| Thông số | Trước | Sau |
+|---|---|---|
+| TYPE | PAPER | FABRIC |
+| PAPER_CHANNEL | ALPHA | — |
+| MODRINTH_PROJECTS | chunky | — |
+| REMOVE_OLD_MODS | — | TRUE |
+| Minecraft | 26.4.1 | 26.4.1 |
+
+### Mod của người khác
+**Gỡ (1):**
+- Chunky (bản plugin Paper, khai trong `MODRINTH_PROJECTS`)
+
+Tên 11 mod server thêm vào không có trong kho ở bản này.
+
+### Ghi chú kỹ thuật
+- Dockerfile thêm `COPY server-mods /mods`. Thư mục `server-mods`, `client-mods` và các tệp `.zip` bị loại khỏi git.
+
+---
+
+## v0.2.0 · 2026-12-22
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Lớn (bản đầu tiên) |
+| Điểm chính | Server Paper 26.4.1 chạy trên Cloudflare Containers, nhập thế giới đang chơi, có trang quản trị bật, tắt, lưu. |
+| Minecraft · Loader | 26.4.1 · Paper (kênh ALPHA) |
+| Mod của người khác | server 1 (plugin Chunky) · client 0 |
+| Mod tự viết | Chưa có |
+| Mã nguồn | 0 tệp Java, 0 dòng Java · 8 tệp, +2.854 dòng |
+| Người chơi phải cài lại gói | Không (bản này không phát hành gói client) |
+| Thế giới | Nhập thế giới cũ đang chơi |
+
+**English summary:** First release. A Paper 26.4.1 server runs on Cloudflare Containers, imports the existing world, and is started, stopped and saved from a small web panel. It shuts itself down when idle.
+
+### Thêm
+- Server: Paper 26.4.1 trên image `itzg/minecraft-server:java25`, tải plugin Chunky từ Modrinth.
+- Server: lần chạy đầu chép thế giới có sẵn từ thư mục `seed` vào `/data`.
+- Server: đường hầm playit.gg khi có secret `PLAYIT_SECRET`.
+- Server: danh sách trắng bật và bắt buộc; một người chơi có quyền quản trị.
+- Server: tự tắt sau 20 phút không có người chơi; lưu định kỳ 15 phút khi có người chơi.
+- Server: hủy container nếu quá 15 phút chưa khởi động xong.
+- Trang quản trị: hiện trạng thái, số người chơi, địa chỉ vào; nút "Bật server", "Lưu ngay", "Tắt"; làm mới mỗi 5 giây.
+- Trang quản trị: API `GET /api/status`, `POST /api/start`, `/api/stop`, `/api/save`; ba lệnh POST cần khóa quản trị (`ADMIN_KEY`).
+- Công cụ: lệnh `npm run deploy`, `dev`, `typecheck`.
+
+### Thông số kỹ thuật
+| Thông số | Trước | Sau |
+|---|---|---|
+| Image nền | — | itzg/minecraft-server:java25 |
+| EULA | — | TRUE |
+| TYPE | — | PAPER |
+| VERSION (Minecraft) | — | 26.4.1 |
+| PAPER_CHANNEL | — | ALPHA |
+| USE_AIKAR_FLAGS | — | true |
+| MAX_PLAYERS | — | 10 |
+| VIEW_DISTANCE | — | 8 |
+| SIMULATION_DISTANCE | — | 6 |
+| SYNC_CHUNK_WRITES | — | false |
+| ENABLE_RCON | — | true |
+| TZ | — | Asia/Ho_Chi_Minh |
+| ENABLE_QUERY | — | false |
+| ENABLE_JMX | — | false |
+| DIFFICULTY | — | easy |
+| MODE | — | survival |
+| ALLOW_FLIGHT | — | true |
+| ENABLE_WHITELIST | — | true |
+| ENFORCE_WHITELIST | — | true |
+| ONLINE_MODE | — | false |
+| MODRINTH_PROJECTS | — | chunky |
+| MOTD | — | Server ban be |
+| compatibility_date | — | 2026-12-21 |
+| observability | — | bật |
+| Số định nghĩa container | — | 1 |
+| Loại máy chứa (INSTANCE) | — | standard-3 |
+| RAM cấp cho Java (MEMORY, INIT_MEMORY) | — | 6G |
+| IDLE_MINUTES | — | 20 |
+| WHITELIST | — | một người chơi |
+| OPS | — | một người chơi |
+| Chu kỳ kiểm tra | — | 30 giây |
+| Container tự tắt khi bộ điều khiển im lặng | — | 5 phút |
+| Chu kỳ lưu khi có người chơi | — | 15 phút |
+| Hạn khởi động | — | 15 phút |
+| Cổng | — | 8080 (trạng thái), 25565 (game) |
+| Agent playit | — | bản mới nhất |
+
+### Mod của người khác
+**Thêm (1):**
+- Chunky (khai trong `MODRINTH_PROJECTS` của Dockerfile, không ghim phiên bản)
+
+### Ghi chú kỹ thuật
+- Bộ điều khiển là một Worker với Durable Object (SQLite). Thế giới được giữ bằng snapshot của container: tắt autosave, `save-all flush`, chụp, bật lại. Snapshot lỗi thì không hủy container.
+- Trạng thái lấy từ `mc-monitor` (Prometheus) tại `:8080/metrics`.
+- Thư mục `seed` không nằm trong kho; muốn tự dựng phải tự cung cấp.

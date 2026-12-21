@@ -1,0 +1,27 @@
+{
+  "name": "your-game-worker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-21",
+  "observability": { "enabled": true },
+  "containers": [
+    {
+      "class_name": "McServer",
+      "scheduling_policy": "durable_object",
+      "images": { "base": { "dockerfile": "./Dockerfile" } }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "MC", "class_name": "McServer" }]
+  },
+  "exports": {
+    "McServer": { "type": "durable-object", "storage": "sqlite" }
+  },
+  "vars": {
+    "INSTANCE": "standard-3",
+    "MEMORY": "6G",
+    "IDLE_MINUTES": "20",
+    "WHITELIST": "ChuServer",
+    "OPS": "ChuServer",
+    "PUBLIC_ADDRESS": "example.com"
+  }
+}
