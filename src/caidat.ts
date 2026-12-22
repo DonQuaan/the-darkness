@@ -1,22 +1,6 @@
-/** Trang cài mod một lần bấm (setup.example.com) và lời báo cho người vào bằng bộ mod cũ. */
-export const CAI_HOST = "setup.example.com";
+/** Lời báo cho người vào bằng bộ mod cũ. Trang tải mod là Worker riêng: src/tai-ve.ts. */
+const CAI_HOST = "files.example.com";
 const LINK = `https://${CAI_HOST}`;
-
-/** Trả về null khi yêu cầu không thuộc trang cài mod. */
-export async function trangCai(request: Request, tai: Fetcher): Promise<Response | null> {
-	const url = new URL(request.url);
-	if (url.hostname !== CAI_HOST) return null;
-	if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405 });
-	const res = await tai.fetch(request);
-	const out = new Response(res.body, res);
-	out.headers.set("cache-control", "no-cache"); // luôn lấy danh sách mod mới nhất
-	out.headers.set("x-content-type-options", "nosniff");
-	if (url.pathname.endsWith(".bat")) {
-		out.headers.set("content-type", "application/octet-stream");
-		out.headers.set("content-disposition", 'attachment; filename="CaiMod-DQ.bat"');
-	}
-	return out;
-}
 
 // ---------- Trả lời bằng giao thức Minecraft ----------
 function varint(n: number): number[] {

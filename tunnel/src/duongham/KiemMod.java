@@ -18,8 +18,10 @@ import net.fabricmc.loader.api.FabricLoader;
 
 /** So thư mục mods với danh sách mới nhất của server; thiếu gì thì mời chạy bộ cài trước khi vào. */
 public final class KiemMod implements ClientModInitializer {
-	public static final URI TRANG = URI.create("https://setup.example.com");
-	private static final URI DANH_SACH = URI.create(System.getProperty("duongham.goi", TRANG + "/goi.json"));
+	private static final String GOC = "https://files.example.com";
+	/** ?cai: trang tự tải bộ cài về ngay. */
+	public static final URI TRANG = URI.create(GOC + "/?cai");
+	private static final URI DANH_SACH = URI.create(System.getProperty("duongham.goi", GOC + "/goi.json"));
 	private static final long CU = 5 * 60_000;
 
 	/** null = chưa biết (mất mạng, chưa tải xong): cứ cho vào. */

@@ -1,0 +1,11 @@
+// Trang tải mod files.example.com. Worker riêng để cập nhật mod không phải tắt server game.
+{
+  "name": "your-download-worker",
+  "main": "src/tai-ve.ts",
+  "compatibility_date": "2026-12-21",
+  "observability": { "enabled": true },
+  "assets": { "directory": "./tai", "binding": "TAI", "run_worker_first": true },
+  "r2_buckets": [{ "binding": "KHO", "bucket_name": "your-download-bucket" }], // file lớn hơn 25 MB; tách khỏi your-world-bucket (bản lưu, riêng tư)
+  "workers_dev": false,
+  "routes": [{ "pattern": "files.example.com", "custom_domain": true }]
+}

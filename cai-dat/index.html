@@ -2,31 +2,74 @@
 <html lang="vi">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cài mod vào server example.com</title>
+<meta name="robots" content="noindex">
+<title>Tải mod vào server example.com</title>
 <style>
-body{margin:0;background:#fff;color:#111;font:17px/1.6 system-ui,"Segoe UI",sans-serif}
-main{max-width:34rem;margin:0 auto;padding:12vh 1.25rem 4rem}
-h1{font-size:1.75rem;line-height:1.25;margin:0 0 1rem}
-a.tai{display:inline-block;background:#111;color:#fff;text-decoration:none;padding:.8rem 1.4rem;margin:.5rem 0 1.5rem}
-a.tai:focus-visible{outline:3px solid #888;outline-offset:3px}
-li{margin:.5rem 0}
-p.nho{color:#555;font-size:.95rem}
-@media (prefers-color-scheme:dark){body{background:#111;color:#eee}a.tai{background:#eee;color:#111}p.nho{color:#aaa}}
+:root{--nen:#fff;--chu:#111;--nho:#595959;--vach:#ddd}
+@media (prefers-color-scheme:dark){:root{--nen:#111;--chu:#eee;--nho:#a6a6a6;--vach:#333}}
+body{margin:0;background:var(--nen);color:var(--chu);font:17px/1.6 system-ui,"Segoe UI",sans-serif}
+main{max-width:36rem;margin:0 auto;padding:9vh 1.25rem 4rem}
+h1{font-size:1.75rem;line-height:1.25;margin:0 0 .4rem}
+h2{font-size:1.2rem;line-height:1.35;margin:2.75rem 0 .5rem;padding-top:1.5rem;border-top:1px solid var(--vach)}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:3px solid #888;outline-offset:3px}
+a.tai{display:inline-block;background:var(--chu);color:var(--nen);text-decoration:none;padding:.8rem 1.4rem;margin:.5rem 1rem .5rem 0}
+ol{padding-left:1.3rem}
+li{margin:.45rem 0}
+ul{list-style:none;padding:0;margin:.75rem 0}
+ul li{display:flex;justify-content:space-between;gap:1rem;margin:0;padding:.55rem 0;border-bottom:1px solid var(--vach)}
+ul li>:first-child{min-width:0;overflow-wrap:anywhere}
+ul span,.nho{color:var(--nho);font-size:.95rem}
+ul span{white-space:nowrap}
+ul small{display:block;color:var(--nho);font-size:.9rem}
+summary{cursor:pointer;margin-top:1rem}
+details ul{font-size:.92rem}
 </style>
 <main>
-<h1>Cài mod vào server example.com</h1>
-<p id="trang-thai">File cài sẽ tự tải về. Mở nó lên là xong, không cần làm gì trong thư mục game.</p>
-<a class="tai" href="CaiMod-DQ.bat" download>Tải file cài (Windows)</a>
+<h1>Tải mod vào server example.com</h1>
+<p class="nho">Minecraft @@MC@@, Fabric @@FABRIC@@. Cập nhật @@NGAY@@.</p>
+
+<h2>Cách 1: tự cài trên Windows</h2>
+<p id="trang-thai">Tải về, mở lên là xong. File tự tìm launcher, tải đủ mod và gói hình rồi đặt đúng chỗ.</p>
+<p><a class="tai" href="CaiMod-DQ.bat" download>Tải file cài (.bat)</a> <a href="CaiMod-DQ.ps1" download style="display:inline-block">Bản PowerShell (.ps1)</a></p>
 <ol>
-<li>Mở <b>CaiMod-DQ.bat</b> trong mục Tải xuống.</li>
-<li>Windows hiện bảng xanh "Windows protected your PC" thì bấm <b>More info</b>, rồi <b>Run anyway</b>.</li>
-<li>Windows hỏi quyền quản trị thì bấm <b>Yes</b>. Lưu game trước nhé, vì file sẽ tắt Minecraft.</li>
+<li>Lưu game trước, vì file sẽ tắt Minecraft.</li>
+<li>Mở <b>CaiMod-DQ.bat</b>. Nếu dùng bản .ps1 thì chuột phải, chọn <b>Run with PowerShell</b>.</li>
+<li>Windows hiện bảng xanh "Windows protected your PC" thì bấm <b>More info</b>, rồi <b>Run anyway</b>. Hỏi quyền quản trị thì bấm <b>Yes</b>.</li>
 <li>Đợi chữ <b>XONG!</b> rồi vào chơi.</li>
 </ol>
-<p class="nho">Dùng được với Prism Launcher, Legacy Launcher, TLauncher và launcher chính thức trên Windows 10 và 11. Mod cũ được cất vào thư mục mods-cu, không bị xoá. Server cập nhật mod thì mở lại trang này và làm y như vậy.</p>
+<p class="nho">Dùng được với Prism, Legacy, TLauncher và launcher chính thức trên Windows 10, 11. Mod cũ được cất vào thư mục mods-cu, không bị xoá.</p>
+
+<h2>Cách 2: tải về tự chép</h2>
+<ul>
+<li><div><a href="mods-cho-ban-be.zip" download>Trọn bộ mod và gói hình (.zip)</a><small>Có sẵn hướng dẫn và file cài bên trong</small></div><span>@@ZIP@@</span></li>
+<li><div><a href="mods-cho-ban-be.mrpack" download>File nhập cho Prism (.mrpack)</a><small>Prism tự tải mod. Dùng được cả trên Mac và Linux</small></div><span>@@MRPACK@@</span></li>
+</ul>
+<p>Với file .zip:</p>
+<ol>
+<li>Cài Fabric @@FABRIC@@ cho Minecraft @@MC@@ từ <a href="https://fabricmc.net/use/installer/">fabricmc.net</a>.</li>
+<li>Mở thư mục game, xoá hoặc đổi tên thư mục <b>mods</b> cũ.</li>
+<li>Giải nén, chép hai thư mục <b>mods</b> và <b>resourcepacks</b> vào đó.</li>
+<li>Trong game, mở Options, Resource Packs rồi bật các gói hình.</li>
+</ol>
+<p>Với file .mrpack: mở Prism, chọn Add Instance, Import, rồi chọn file vừa tải.</p>
+
+<h2>Tải lẻ</h2>
+<p>Gói hình (resource pack):</p>
+<ul>
+@@HINH@@
+</ul>
+<details>
+<summary>Xem @@SO_MOD@@ mod</summary>
+<ul>
+@@MODS@@
+</ul>
+</details>
+
+<p class="nho">Vào server: Multiplayer, Add Server, địa chỉ <b>example.com</b>. Server đổi mod thì mở lại trang này và làm như trên.</p>
 </main>
 <script>
-if (/Windows/.test(navigator.userAgent)) setTimeout(() => { location.href = "CaiMod-DQ.bat"; }, 600);
-else document.getElementById("trang-thai").textContent = "Mở trang này trên máy tính Windows bạn dùng để chơi.";
+if (!/Windows/.test(navigator.userAgent)) document.getElementById("trang-thai").textContent = "Cách này chỉ dùng trên máy tính Windows. Máy Mac hoặc Linux xem cách 2.";
+else if (location.search === "?cai") setTimeout(() => { location.href = "CaiMod-DQ.bat"; }, 600); // mở từ nút trong game
 </script>
 </html>

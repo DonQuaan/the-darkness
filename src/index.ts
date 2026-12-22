@@ -1,9 +1,8 @@
 import { DurableObject } from "cloudflare:workers";
-import { baoCapNhat, trangCai } from "./caidat";
+import { baoCapNhat } from "./caidat";
 import PANEL_HTML from "./panel.html";
 
 interface Env {
-	TAI: Fetcher; // trang cài mod (thư mục tai/, dựng bằng tools/goi_cai.py)
 	MC: DurableObjectNamespace<McServer>;
 	ADMIN_KEY: string; // secret: khóa bật/tắt server
 	INSTANCE: string;
@@ -105,8 +104,6 @@ const STARTUP_GRACE_MS = 10 * 60_000; // quá 10 phút không phản hồi thì 
 
 export default {
 	async fetch(request: Request, env: Env): Promise<Response> {
-		const cai = await trangCai(request, env.TAI);
-		if (cai) return cai;
 		return env.MC.getByName("main").fetch(request);
 	},
 } satisfies ExportedHandler<Env>;

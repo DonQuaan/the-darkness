@@ -1,0 +1,55 @@
+/** Trang tải mod files.example.com: trang web và file nhỏ lấy từ tai/ (tools/goi_cai.py), file zip lớn lấy từ R2. */
+interface EnvTai {
+	TAI: Fetcher;
+	KHO: R2Bucket;
+}
+
+const ZIP = "mods-cho-ban-be.zip";
+const TAI_XUONG = /\/([\w.+-]+\.(?:bat|ps1|mrpack|zip|jar))$/;
+
+export default {
+	async fetch(request: Request, env: EnvTai): Promise<Response> {
+		if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405, headers: { allow: "GET, HEAD" } });
+		const duong = new URL(request.url).pathname;
+		const res = duong === `/${ZIP}` ? await tuKho(request, env.KHO) : await env.TAI.fetch(request);
+		const out = new Response(res.body, res);
+		out.headers.set("cache-control", "no-cache"); // luôn hỏi lại để có bộ mod mới nhất
+		out.headers.set("x-content-type-options", "nosniff");
+		out.headers.set("x-robots-tag", "noindex");
+		const ten = TAI_XUONG.exec(duong)?.[1];
+		if (ten && res.ok) {
+			out.headers.set("content-type", "application/octet-stream");
+			out.headers.set("content-disposition", `attachment; filename="${ten}"`);
+		}
+		return out;
+	},
+} satisfies ExportedHandler<EnvTai>;
+
+/** Có Range để mạng rớt giữa chừng vẫn tải tiếp được. */
+async function tuKho(request: Request, kho: R2Bucket): Promise<Response> {
+	const co = await kho.head(ZIP);
+	if (!co) return new Response("Chưa có file này.", { status: 404 });
+	const dau = new Headers({ etag: co.httpEtag, "accept-ranges": "bytes" });
+	if (request.headers.get("if-none-match")?.includes(co.httpEtag)) return new Response(null, { status: 304, headers: dau });
+	const neu = request.headers.get("if-range");
+	const khuc = request.method === "GET" && (!neu || neu === co.httpEtag) ? docKhuc(request.headers.get("range"), co.size) : null;
+	if (khuc === "sai") {
+		dau.set("content-range", `bytes */${co.size}`);
+		return new Response(null, { status: 416, headers: dau });
+	}
+	dau.set("content-length", String(khuc ? khuc.length : co.size));
+	if (request.method === "HEAD") return new Response(null, { headers: dau });
+	const tep = await kho.get(ZIP, { onlyIf: { etagMatches: co.etag }, ...(khuc && { range: khuc }) });
+	if (!tep || !("body" in tep)) return new Response("File vừa được cập nhật, tải lại nhé.", { status: 503, headers: { "retry-after": "2" } });
+	if (khuc) dau.set("content-range", `bytes ${khuc.offset}-${khuc.offset + khuc.length - 1}/${co.size}`);
+	return new Response(tep.body, { status: khuc ? 206 : 200, headers: dau });
+}
+
+/** null = trả cả file (không có Range, hoặc dạng nhiều khúc không hỗ trợ); "sai" = ngoài phạm vi file. */
+export function docKhuc(range: string | null, size: number): { offset: number; length: number } | "sai" | null {
+	const m = /^bytes=(\d*)-(\d*)$/.exec(range ?? "");
+	if (!m || (!m[1] && !m[2])) return null;
+	const dau = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]));
+	const cuoi = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+	return dau > cuoi ? "sai" : { offset: dau, length: cuoi - dau + 1 };
+}

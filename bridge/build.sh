@@ -1,9 +1,9 @@
 #!/bin/bash
-# Biên dịch mod quản trị (cần JDK 25). Thư viện để biên dịch nằm trong .ai-tmp/lib:
+# Biên dịch mod quản trị (cần JDK 25). Thư viện để biên dịch nằm trong bridge/lib (không commit):
 # các jar bên trong server-26.4.1.jar, fabric-loader và các module của fabric-api.
 set -e
 cd "$(dirname "$0")"
-LIB=${LIB:-../.ai-tmp/lib}
+LIB=${LIB:-lib}
 CP=$(ls "$LIB"/*.jar | tr '\n' ';')
 OUT=$(mktemp -d)
 javac -proc:none -encoding UTF-8 --release 25 -Xlint:deprecation -cp "$CP" -d "$OUT" $(find src -name '*.java')

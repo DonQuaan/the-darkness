@@ -13,9 +13,10 @@ def moi(ten):
     d=T/ten
     for x in('Roaming','Local','Desktop'):(d/x).mkdir(parents=True)
     return d
-def chay(d):
+def chay(d,ps1=False):
     e=dict(os.environ,APPDATA=str(d/'Roaming'),LOCALAPPDATA=str(d/'Local'),USERPROFILE=str(d),DQ_THU='1',DQ_GOC=f'http://127.0.0.1:{s.server_port}')
-    p=subprocess.run([str(W/'CaiMod-DQ.bat')],env=e,capture_output=True,timeout=300)
+    lenh=['powershell.exe','-Command',f"if((Get-ExecutionPolicy) -ne 'AllSigned'){{Set-ExecutionPolicy -Scope Process Bypass}}; & '{str(W/'CaiMod-DQ.ps1').replace(chr(39),chr(39)*2)}'"] if ps1 else [str(W/'CaiMod-DQ.bat')] # đúng lệnh của mục Run with PowerShell
+    p=subprocess.run(lenh,env=e,capture_output=True,timeout=300)
     print('--',d.name,'exit',p.returncode); print('\n'.join('   '+l for l in p.stdout.decode('utf8','replace').splitlines() if l.strip())); return p.returncode
 def la(d,jar='sodium-khac.jar'):
     m=d/'Roaming/.minecraft/mods'; m.mkdir(parents=True); (m/jar).write_bytes(b'x'); (m.parent/'versions').mkdir(); return m
@@ -29,4 +30,5 @@ b=moi('b chỉ minecraft'); m=la(b); assert chay(b)==0
 assert len(list(m.iterdir()))==n and len(list((m.parent/'mods-cu').rglob('*.jar')))==1
 c=moi('c prism + đã cài'); prism(c); m=la(c,'duongham-1.0.0.jar'); assert chay(c)==0 and len(list(m.iterdir()))==n
 d=moi('d không có gì'); assert chay(d)==1
+e=moi('e bản ps1'); prism(e); m=la(e); assert chay(e,True)==0 and len(list((e/'Roaming/PrismLauncher/instances/dq-server/minecraft/mods').iterdir()))==n
 print('TAT CA DAT')

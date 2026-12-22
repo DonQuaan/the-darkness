@@ -1,14 +1,15 @@
-"""Dựng thư mục tai/ cho trang cài mod setup.example.com: danh sách mod, file .bat, mod đường hầm. Chạy lại mỗi khi đổi mod, trước khi deploy.
+"""Dựng thư mục tai/ cho trang tải mod files.example.com: danh sách mod, bộ cài .bat/.ps1, mod đường hầm, .mrpack.
+Chạy lại mỗi khi đổi mod, sau tools/mods.py --chi-client; hoặc chạy cả chuỗi: npm run deploy:tai
 
-Dùng: python -I tools/goi_cai.py
+Dùng: python -X utf8 tools/goi_cai.py
 Gói hình/shader đi kèm (nếu có): đặt vào them-client/resourcepacks hoặc them-client/shaderpacks.
 """
-import hashlib, json, pathlib, shutil, urllib.request
+import datetime, hashlib, html, json, pathlib, shutil, urllib.request
+
+from goi_client import MC, LOADER as FABRIC, bo_cai
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT, SRC = ROOT / "tai", ROOT / "cai-dat"
-GOC = "https://setup.example.com"
-MC, FABRIC = "26.4.1", "0.20.1"
 GIOI_HAN = 25 * 1024 * 1024  # trần mỗi tệp của Workers static assets
 
 shutil.rmtree(OUT, ignore_errors=True)
@@ -39,16 +40,33 @@ files.sort(key=lambda f: f["path"])
 ma = hashlib.sha256("".join(f["path"] + f["sha512"] for f in files).encode()).hexdigest()[:12]
 (OUT / "goi.json").write_text(json.dumps({"id": ma, "minecraft": MC, "fabric": FABRIC, "files": files, "fabricJson": fabric}), encoding="utf-8")
 
-ps = (SRC / "cai-dat.ps1").read_text(encoding="utf-8").replace("@@GOC@@", GOC)
-bat = """@echo off
-chcp 65001 >nul
-title Cai mod vao server example.com
-set "DQ_FILE=%~f0"
-powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "iex (([IO.File]::ReadAllText($env:DQ_FILE) -split '#--PS--#',3)[2])"
-if errorlevel 1 if not defined DQ_THU pause
-exit /b %errorlevel%
-#--PS--#
-""" + ps
-(OUT / "CaiMod-DQ.bat").write_bytes(bat.replace("\r\n", "\n").replace("\n", "\r\n").encode("utf-8"))
-shutil.copy(SRC / "index.html", OUT / "index.html")
+for ten, data in bo_cai().items():
+    (OUT / ten).write_bytes(data)
+
+# Trang tải: điền dung lượng thật và danh sách mod
+goi_zip, goi_mr = ROOT / "mods-cho-ban-be.zip", ROOT / "mods-cho-ban-be.mrpack"
+for t in (goi_zip, goi_mr):
+    if not t.is_file():
+        raise SystemExit(f"thieu {t.name}: chay tools/mods.py --chi-client truoc")
+shutil.copy(goi_mr, OUT / goi_mr.name)
+
+
+def mb(n):
+    return f"{n / 1e6:.0f} MB" if n >= 1e6 else f"{max(1, round(n / 1e3))} KB"
+
+
+def muc(f):
+    ten = f["path"].split("/")[1]
+    return f'<li><a href="{html.escape(f["url"], quote=True)}">{html.escape(ten)}</a> <span>{mb(f["size"])}</span></li>'
+
+
+mods = [f for f in files if f["path"].startswith("mods/")]
+hinh = [f for f in files if not f["path"].startswith("mods/")]
+trang = (SRC / "index.html").read_text(encoding="utf-8")
+for k, v in {"MC": MC, "FABRIC": FABRIC, "NGAY": datetime.date.today().strftime("%d/%m/%Y"), "ZIP": mb(goi_zip.stat().st_size), "MRPACK": mb(goi_mr.stat().st_size),
+             "SO_MOD": str(len(mods)), "MODS": "\n".join(map(muc, sorted(mods, key=lambda f: f["path"].lower()))), "HINH": "\n".join(map(muc, hinh))}.items():
+    trang = trang.replace(f"@@{k}@@", v)
+if "@@" in trang:
+    raise SystemExit("index.html con cho chua dien")
+(OUT / "index.html").write_text(trang, encoding="utf-8")
 print(f"goi {ma}: {len(files)} tep, {sum(f['size'] for f in files) / 1e6:.0f} MB")

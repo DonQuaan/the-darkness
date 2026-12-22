@@ -13,4 +13,6 @@ __pycache__/
 tai/
 them-client/
 *.mrpack
+bridge/lib/
+tunnel/clib/
 .secrets/

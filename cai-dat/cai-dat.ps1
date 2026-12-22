@@ -1,5 +1,5 @@
 # Bộ cài mod một lần bấm cho server bạn bè. Chạy trên Windows PowerShell 5.1 (có sẵn trong Windows 10/11).
-# Được nhúng vào CaiMod-DQ.bat bởi tools/goi_cai.py. Biến môi trường: DQ_FILE = file .bat đang chạy; DQ_THU=1 = chạy thử, không hỏi gì.
+# Được nhúng vào CaiMod-DQ.bat và .ps1 bởi bo_cai() trong tools/goi_client.py. Biến môi trường: DQ_FILE = file đang chạy; DQ_THU=1 = chạy thử, không hỏi gì.
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 [Console]::OutputEncoding = New-Object Text.UTF8Encoding $false

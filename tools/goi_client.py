@@ -5,10 +5,11 @@ Gọi từ tools/mods.py. Chạy riêng để kiểm file đã đóng:  python t
 import hashlib, io, json, pathlib, random, struct, sys, urllib.request, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PACK_VERSION = "0.12.0"
+PACK_VERSION = "0.12.1"
 MC, LOADER = "26.4.1", "0.20.1"
 DATA_VERSION = 5141  # world_version của 26.4.1 (version.json trong client.jar)
 DIA_CHI = "example.com"
+TRANG = "https://files.example.com"
 TEN_SERVER = "Server bạn bè"
 RAM_GB = 6  # mức khuyên dùng
 TONG_MB = 0  # tổng dung lượng tải, tính lúc đóng gói
@@ -79,15 +80,22 @@ def huong_dan(so_mod, tunnel, packs):
     ds = ", ".join(packs)
     return f"""HƯỚNG DẪN VÀO SERVER BẠN BÈ  (Minecraft {MC}, Fabric {LOADER}, Java 25)
 Địa chỉ server: {DIA_CHI}
-Gói này có {so_mod} mod. Dùng ĐÚNG một trong hai cách dưới đây (A hoặc B), không trộn.
+Gói này có {so_mod} mod. Dùng ĐÚNG một trong ba cách dưới đây, không trộn. Bản mới nhất luôn ở {TRANG}
 Máy nên có từ 8 GB RAM trở lên. Cấp cho game {ram} GB (ít nhất 4 GB; thử thực tế: dữ liệu game chiếm khoảng 1,3 GB, còn lại là đệm).
+
+======================================================================
+CÁCH NHANH NHẤT - TỰ CÀI (Windows, dùng được với Prism, Legacy, TLauncher, launcher chính thức)
+======================================================================
+1. Giải nén file zip này ra một thư mục, mở CaiMod-DQ.bat.
+2. Windows hiện bảng xanh thì bấm "More info" > "Run anyway"; hỏi quyền quản trị thì bấm "Yes". Nhớ lưu game trước, vì file sẽ tắt Minecraft.
+3. Đợi chữ "XONG!" rồi vào chơi. Mod cũ được cất vào thư mục mods-cu, không bị xoá.
 
 ======================================================================
 CÁCH A - PRISM LAUNCHER (dễ nhất: tự tải mod, tự cài Fabric)
 ======================================================================
 1. Cài Prism Launcher: https://prismlauncher.org/download/  rồi đăng nhập theo hướng dẫn của launcher.
 2. Bật tự tải Java: Settings (thanh trên cùng) > Java > tick "Autodetect Java version" và "Auto-download Mojang Java". Prism sẽ tự tải Java 25 lúc chạy game. (Muốn cài tay: Temurin 25 tại https://adoptium.net)
-3. Bấm "Add Instance" > cột trái chọn "Import" > chọn file mods-cho-ban-be.mrpack > OK. Chờ launcher tải mod (khoảng {TONG_MB} MB, cần mạng).
+3. Bấm "Add Instance" > cột trái chọn "Import" > chọn file mods-cho-ban-be.mrpack (có sẵn trong file zip này) > OK. Chờ launcher tải mod (khoảng {TONG_MB} MB, cần mạng).
    Prism tự dùng Minecraft {MC} + Fabric Loader {LOADER}, có sẵn mục server "{TEN_SERVER}" ({DIA_CHI}) và bật sẵn gói hình.
 4. Cấp RAM: chuột phải instance > Edit > Settings > tick "Java" > "Memory" > "Maximum memory allocation" = {ram * 1024} MiB ({ram} GB). Đừng đặt quá nửa RAM máy.
 5. Bấm Launch. Vào Multiplayer > {TEN_SERVER}.
@@ -102,7 +110,7 @@ CÁCH B - LEGACY LAUNCHER (hoặc launcher thường khác)
    - "Location" phải trỏ đúng thư mục game của launcher (Legacy Launcher: nút hình thư mục ở màn hình chính, hoặc Preferences > Minecraft > Game folder). Bấm Install.
    - LƯU Ý: mục "Fabric" có sẵn trong danh sách của Legacy Launcher có thể mới chỉ có bản 26.4, KHÔNG dùng được. Phải là {MC}.
 3. Mở lại launcher, chọn phiên bản fabric-loader-{LOADER}-{MC} (không thấy thì vào Preferences > Minecraft > Version list, tick "Modified" và bỏ tick "Only installed").
-4. Mở thư mục game (nút hình thư mục). Nếu launcher đang bật Subfolders thì dùng thư mục của phiên bản đó. Xoá hoặc đổi tên thư mục "mods" cũ, rồi giải nén file zip này vào đó: sẽ có thư mục "mods" (chỉ chứa file .jar) và thư mục "resourcepacks".
+4. Mở thư mục game (nút hình thư mục). Nếu launcher đang bật Subfolders thì dùng thư mục của phiên bản đó. Xoá hoặc đổi tên thư mục "mods" cũ, rồi chép hai thư mục "mods" và "resourcepacks" trong file zip này vào đó.
 5. Cấp RAM: Preferences > Launcher & game preferences > Minecraft > "Memory (RAM)" = {ram} GB (gõ {ram * 1024}). Mục Java để "Recommended".
 6. Mở game > Options > Resource Packs: chuyển các gói {ds} sang cột bên phải (Selected), bấm Done.
 7. Multiplayer > Add Server > Server Address: {DIA_CHI} > Done > chọn server.
@@ -122,6 +130,25 @@ LỖI HAY GẶP
 
 Lệnh trong game: /tpa <tên bạn> để xin dịch chuyển.
 """
+
+
+def bo_cai():
+    """Bộ cài tự động dạng .bat và .ps1 (cùng một nội dung cai-dat/cai-dat.ps1). Khi xin quyền admin, script tự đọc lại phần sau dấu #--PS--# thứ hai."""
+    ps = (ROOT / "cai-dat" / "cai-dat.ps1").read_text(encoding="utf-8").replace("@@GOC@@", TRANG)
+    bat = """@echo off
+chcp 65001 >nul
+title Cai mod vao server example.com
+set "DQ_FILE=%~f0"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "iex (([IO.File]::ReadAllText($env:DQ_FILE) -split '#--PS--#',3)[2])"
+if errorlevel 1 if not defined DQ_THU pause
+exit /b %errorlevel%
+#--PS--#
+""" + ps
+    ps1 = "# Chuột phải vào file này, chọn Run with PowerShell. #--PS--#\n$env:DQ_FILE = $PSCommandPath\n#--PS--#\n" + ps
+
+    def crlf(s, bom=b""):
+        return bom + s.replace("\r\n", "\n").replace("\n", "\r\n").encode("utf-8")
+    return {"CaiMod-DQ.bat": crlf(bat), "CaiMod-DQ.ps1": crlf(ps1, b"\xef\xbb\xbf")}  # PowerShell 5.1 cần BOM để đọc đúng tiếng Việt
 
 
 def dong_goi(client_dir, client_lock, tunnel_dir, them_client):
@@ -151,14 +178,6 @@ def dong_goi(client_dir, client_lock, tunnel_dir, them_client):
     TONG_MB = int(tong + 0.5)
     text = huong_dan(so_mod, tunnel[0].name, packs).replace("\n", "\r\n").encode("utf-8-sig")
 
-    zip_path = ROOT / "mods-cho-ban-be.zip"
-    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_STORED) as z:
-        for name, p in jars.items():
-            z.write(p, "mods/" + name)
-        for path, p in them.items():
-            z.write(p, path)
-        z.writestr("HUONG_DAN.txt", text, compress_type=zipfile.ZIP_DEFLATED)
-
     index = {"formatVersion": 1, "game": "minecraft", "versionId": PACK_VERSION, "name": "Server bạn bè",
              "summary": f"Mod cho server {DIA_CHI} (Minecraft {MC}, Fabric {LOADER}, Java 25)",
              "files": index_files, "dependencies": {"minecraft": MC, "fabric-loader": LOADER}}
@@ -171,6 +190,17 @@ def dong_goi(client_dir, client_lock, tunnel_dir, them_client):
         opt = options_mrpack(packs)
         if opt:
             z.writestr("overrides/options.txt", opt)
+
+    zip_path = ROOT / "mods-cho-ban-be.zip"
+    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_STORED) as z:
+        for name, p in jars.items():
+            z.write(p, "mods/" + name)
+        for path, p in them.items():
+            z.write(p, path)
+        z.writestr("HUONG_DAN.txt", text, compress_type=zipfile.ZIP_DEFLATED)
+        z.write(mr_path, mr_path.name)
+        for ten, data in bo_cai().items():
+            z.writestr(ten, data, compress_type=zipfile.ZIP_DEFLATED)
     print(f"zip {zip_path.stat().st_size/1e6:.1f} MB, mrpack {mr_path.stat().st_size/1e6:.1f} MB, {so_mod} mod, goi hinh: {packs}")
 
 
