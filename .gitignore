@@ -9,4 +9,5 @@ client-mods/
 *.zip
 seed-world-truoc-pregen/
 mods-cho-ban-be/
+__pycache__/
 .secrets/

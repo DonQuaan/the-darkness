@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "quantri",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "name": "Quan tri server",
   "description": "Cổng nội bộ cho trang quản trị: kiểm tra/gợi ý lệnh bằng chính bộ phân tích của Minecraft, chạy lệnh, lịch sử thành viên.",
   "license": "PolyForm-Noncommercial-1.0.0",

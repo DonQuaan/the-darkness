@@ -5,7 +5,8 @@ VERSION = "26.4.1"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SERVER = ["fabric-api", "collective", "tree-harvester", "quickleafdecay", "clumps", "appleskin", "lithium",
           "ferrite-core", "chunky", "trade-cycling", "infinite-trading", "blossomtpa", "farmers-delight-refabricated",
-          "travelersbackpack", "waystones", "repurposed-structures-fabric", "structory", "structory-towers", "nullscape"]
+          "travelersbackpack", "waystones", "repurposed-structures-fabric", "structory", "structory-towers", "nullscape",
+          "formations-nether", "mes-moogs-end-structures", "moogs-voyager-structures", "true-ending"]
 CLIENT = ["fabric-api", "sodium", "iris", "mouse-tweaks", "appleskin", "clumps", "buildprint", "trade-cycling",
           "journeymap", "farmers-delight-refabricated", "travelersbackpack", "waystones"]
 GUIDE = """CACH VAO SERVER (lam 1 lan)

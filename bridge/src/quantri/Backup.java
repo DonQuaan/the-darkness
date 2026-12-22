@@ -176,7 +176,7 @@ final class Backup {
 		try (Stream<Path> s = Files.walk(Path.of("world"))) {
 			s.filter(p -> {
 				String n = p.toString().replace('\\', '/');
-				return !n.endsWith("session.lock") && !n.endsWith(".tmp") && !n.startsWith("world/datapacks/bonusloot") && Files.isRegularFile(p);
+				return !n.endsWith("session.lock") && !n.endsWith(".tmp") && !n.startsWith("world/datapacks/bonusloot") && !n.startsWith("world/datapacks/congtrinh") && Files.isRegularFile(p);
 			}).forEach(out::add);
 		}
 		for (String n : EXTRA) if (Files.isRegularFile(Path.of(n))) out.add(Path.of(n));
