@@ -1,0 +1,45 @@
+{
+  "parent": "chinhmod:bac2_kim_cuong",
+  "display": {
+    "icon": {
+      "id": "elementalswords:fire_sword"
+    },
+    "title": {
+      "text": "Kiếm của nguyên tố"
+    },
+    "description": {
+      "text": "Bậc 2: chế một thanh kiếm nguyên tố (cần nguyên liệu từ mod khác)."
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "elementalswords:fire_sword",
+              "elementalswords:water_sword",
+              "elementalswords:air_sword",
+              "elementalswords:earth_sword"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 150,
+    "loot": [
+      "giap:sach/ngau_nhien"
+    ]
+  }
+}

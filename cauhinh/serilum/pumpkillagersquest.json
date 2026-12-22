@@ -1,0 +1,27 @@
+{
+	"//": "These settings are easier to change in-game! Mod List -> Pumpkillager's Quest -> Config",
+	"Enable Pumpkillager's Quest": {
+		"//": "Whether Pumpkillager's Quest is enabled. When disabled, none of its features run and its other settings are hidden. Takes effect after a restart.",
+		"value": true
+	},
+	"pumpkillagerSpawnChance": {
+		"//": "The chance a Pumpkillager will spawn when a player breaks a pumpkin block. min: 0.001, max: 1",
+		"value": 0.001
+	},
+	"enablePumpkillagerSpawnDuringCreative": {
+		"//": "Whether the Pumpkillager should spawn when pumpkins are broken while the player is in creative mode.",
+		"value": false
+	},
+	"finalBossMaxHealth": {
+		"//": "The amount of health the final boss should have. min: 1, max: 10,000",
+		"value": 900.0
+	},
+	"experienceAmountRewardFinalBoss": {
+		"//": "How much experience the final boss should drop on death. min: 0, max: 10,000",
+		"value": 150
+	},
+	"chanceForPumpkinBlockToSpawnOnPigSpawn": {
+		"//": "This is a feature to add more pumpkins to the world, to make people come across the Pumpkillager in a more natural way. Whenever a pig spawns, it has a chance to spawn on top of a pumpkin block. This will make them be sprinkled around the world. To turn it off, set the config chance value to 0. min: 0, max: 1",
+		"value": 0.0
+	}
+}

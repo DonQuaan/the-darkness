@@ -1,0 +1,40 @@
+{
+  "parent": "chinhmod:bac6_tro_ve",
+  "display": {
+    "icon": {
+      "id": "minecraft:beacon"
+    },
+    "title": {
+      "text": "Đỉnh thế giới"
+    },
+    "description": {
+      "text": "Bậc 6: đặt được một ngọn hải đăng, tức là đã đi hết chặng đường."
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:beacon"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 200,
+    "loot": [
+      "giap:sach/ngau_nhien"
+    ]
+  }
+}

@@ -9,6 +9,6 @@ OUT=$(mktemp -d)
 javac -proc:none -encoding UTF-8 --release 25 -Xlint:deprecation -cp "$CP" -d "$OUT" $(find src -name '*.java')
 cp fabric.mod.json quantri.mixins.json "$OUT/"
 rm -f dist/*.jar
-jar --create --file dist/quantri-1.2.0.jar -C "$OUT" .
+jar --create --file dist/quantri-1.3.0.jar -C "$OUT" .
 rm -rf "$OUT"
 ls -l dist

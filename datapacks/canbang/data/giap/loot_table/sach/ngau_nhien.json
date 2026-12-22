@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:generic",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "giap:sach/thanh_tay",
+     "weight": 35
+    },
+    {
+     "type": "minecraft:loot_table",
+     "value": "giap:sach/doi_menh",
+     "weight": 35
+    },
+    {
+     "type": "minecraft:loot_table",
+     "value": "giap:sach/khoa",
+     "weight": 10
+    },
+    {
+     "type": "minecraft:loot_table",
+     "value": "giap:sach/cuong_hoa",
+     "weight": 20
+    }
+   ]
+  }
+ ]
+}

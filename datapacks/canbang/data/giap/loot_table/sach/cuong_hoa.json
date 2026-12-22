@@ -1,0 +1,44 @@
+{
+ "type": "minecraft:generic",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:enchanted_book",
+     "modifier": {
+      "type": "minecraft:set_components",
+      "components": {
+       "minecraft:item_name": {
+        "text": "Sách Cường Hoá",
+        "color": "green"
+       },
+       "minecraft:lore": [
+        {
+         "text": "Giáp hên xui: dòng tốt mạnh nhất thêm 20 % trị số.",
+         "color": "gray",
+         "italic": false
+        },
+        {
+         "text": "Vũ khí: thêm 4 % sát thương.",
+         "color": "gray",
+         "italic": false
+        },
+        {
+         "text": "Tối đa +5. Lên cấp n tốn n cuốn và 3 × n cấp kinh nghiệm.",
+         "color": "gray",
+         "italic": false
+        }
+       ],
+       "minecraft:max_stack_size": 16,
+       "minecraft:custom_data": {
+        "giap_sach": "cuong_hoa"
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

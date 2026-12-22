@@ -1,0 +1,44 @@
+{
+ "type": "minecraft:generic",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:enchanted_book",
+     "modifier": {
+      "type": "minecraft:set_components",
+      "components": {
+       "minecraft:item_name": {
+        "text": "Sách Khoá",
+        "color": "gold"
+       },
+       "minecraft:lore": [
+        {
+         "text": "Khoá dòng tốt nhất chưa khoá:",
+         "color": "gray",
+         "italic": false
+        },
+        {
+         "text": "đổi mệnh hay lên netherite cũng không mất.",
+         "color": "gray",
+         "italic": false
+        },
+        {
+         "text": "Ở đe: 1 cuốn, 8 cấp kinh nghiệm.",
+         "color": "gray",
+         "italic": false
+        }
+       ],
+       "minecraft:max_stack_size": 16,
+       "minecraft:custom_data": {
+        "giap_sach": "khoa"
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

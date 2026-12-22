@@ -1,7 +1,9 @@
 import { DurableObject } from "cloudflare:workers";
+import { baoCapNhat, trangCai } from "./caidat";
 import PANEL_HTML from "./panel.html";
 
 interface Env {
+	TAI: Fetcher; // trang cài mod (thư mục tai/, dựng bằng tools/goi_cai.py)
 	MC: DurableObjectNamespace<McServer>;
 	ADMIN_KEY: string; // secret: khóa bật/tắt server
 	INSTANCE: string;
@@ -9,13 +11,14 @@ interface Env {
 	WHITELIST: string;
 	OPS: string;
 	PUBLIC_ADDRESS: string;
+	RESET_WORLD?: string; // mã làm mới thế giới, mỗi mã chỉ chạy một lần (xem mod/src/quantri/DonTheGioi.java)
 	WORLD: R2Bucket; // bản lưu thế giới (dùng lại được qua mọi lần cập nhật image)
 }
 
 const BACKUP_KEY = /^(world\/[\w-]+\.tar\.gz|inc\/man\/[\w-]+\.gz)$/; // kiểu cũ (nén cả thế giới) | kiểu mới (chỉ phần đổi)
 const packKey = (name: string) => `inc/pack/${name}.bin`;
 const manKey = (id: string) => `inc/man/${id}.gz`;
-interface Saved { id: string; at: number; size: number; added: number; packs: string[] }
+interface Saved { id: string; at: number; size: number; added: number; packs: string[]; pin?: boolean }
 interface Prepared { id: string; packBytes: number; packSha256: string; manifestBytes: number; manifestSha256: string; changed: number; size: number; full: boolean; stallMs: number; ms: number; packs: string[] }
 
 /** Giữ dày ở gần, thưa dần về xa: mọi bản trong 1 giờ, mỗi giờ một bản trong 24 giờ, mỗi ngày một bản trong `days` ngày. */
@@ -23,7 +26,7 @@ function keepSaved(list: Saved[], days: number, now: number): Saved[] {
 	const seen = new Set<string>();
 	return [...list].sort((a, b) => b.at - a.at).filter((s, i) => {
 		const age = now - s.at;
-		if (i < 5 || age < 3_600_000) return true;
+		if (i < 5 || s.pin || age < 3_600_000) return true;
 		const slot = age < 86_400_000 ? "h" + Math.floor(s.at / 3_600_000) : age < days * 86_400_000 ? "d" + Math.floor(s.at / 86_400_000) : "";
 		if (!slot || seen.has(slot)) return false;
 		seen.add(slot);
@@ -98,10 +101,12 @@ const ADMIN_PATHS = ["log", "logfile", "members", "member", "cmd", "check", "his
 const METRICS_PORT = 8080;
 const TICK_MS = 30_000; // chu kỳ kiểm tra
 const KEEPALIVE_MS = 5 * 60_000; // an toàn: DO im lặng 5 phút thì container tự tắt
-const STARTUP_GRACE_MS = 6 * 60_000; // quá 6 phút không phản hồi thì dựng lại từ bản lưu
+const STARTUP_GRACE_MS = 10 * 60_000; // quá 10 phút không phản hồi thì dựng lại từ bản lưu
 
 export default {
 	async fetch(request: Request, env: Env): Promise<Response> {
+		const cai = await trangCai(request, env.TAI);
+		if (cai) return cai;
 		return env.MC.getByName("main").fetch(request);
 	},
 } satisfies ExportedHandler<Env>;
@@ -291,6 +296,9 @@ export class McServer extends DurableObject<Env> {
 	// ---------- Đường vào game: WebSocket của mod "duongham" <-> cổng Minecraft trong container ----------
 	private async play(request: Request): Promise<Response> {
 		if (request.headers.get("upgrade")?.toLowerCase() !== "websocket") return json({ error: "cần websocket" }, 426);
+		const goi = new URL(request.url).searchParams.get("goi");
+		if (goi === null) return baoCapNhat();
+		if (goi !== "du") console.log("nguoi vao thieu mod:", goi.slice(0, 80));
 		const c = this.ctx.container;
 		if (!c) return json({ error: "không có container" }, 503);
 		if (this.tunnels >= MAX_TUNNELS) return json({ error: "quá nhiều kết nối" }, 429);
@@ -546,6 +554,16 @@ export class McServer extends DurableObject<Env> {
 		});
 		if (this.env.WHITELIST) env.WHITELIST = this.env.WHITELIST;
 		if (this.env.OPS) env.OPS = this.env.OPS;
+		const reset = this.env.RESET_WORLD;
+		await this.ctx.storage.delete("resetSent");
+		if (reset && (await this.ctx.storage.get("resetDone")) !== reset) {
+			// giữ mãi bản ngay trước khi làm mới, để lùi lại được dù đã quá hạn dọn
+			const current = await this.ctx.storage.get<string>("backupKey2");
+			const saved = (await this.ctx.storage.get<Saved[]>("saved")) ?? [];
+			for (const x of saved) if (manKey(x.id) === current) x.pin = true;
+			await this.ctx.storage.put({ saved, resetSent: reset });
+			env.RESET_WORLD = reset;
+		}
 
 		c.start({
 			image: c.images.base,
@@ -566,7 +584,8 @@ export class McServer extends DurableObject<Env> {
 		);
 		try {
 			await this.restore();
-			await this.ctx.storage.put("restored", true);
+			// tính giờ khởi động từ lúc có thế giới, thời gian tải bản lưu không tính vào hạn chờ
+			await this.ctx.storage.put({ restored: true, startedAt: Date.now() });
 		} catch (e) {
 			// Không cho server chạy với thế giới cũ rồi ghi đè bản lưu mới hơn
 			await c.destroy("restore-failed");
@@ -597,11 +616,19 @@ export class McServer extends DurableObject<Env> {
 			// Bản mới nhất hỏng thì lùi dần về bản trước đó, có ghi lại để hiện ở trang quản trị
 			const list = ((await this.ctx.storage.get<Saved[]>("saved")) ?? []).sort((a, b) => b.at - a.at);
 			const from = list.findIndex((x) => manKey(x.id) === key);
-			const tries = [key, ...list.slice(from + 1, from + 4).map((x) => manKey(x.id))];
+			// R2 chập chờn thì thử lại đúng bản đó trước. Không tự lùi qua mốc ghim (bản trước khi làm mới thế giới).
+			const older: string[] = [];
+			if (!list[from]?.pin) {
+				for (const x of list.slice(from + 1, from + 4)) {
+					if (x.pin) break;
+					older.push(manKey(x.id));
+				}
+			}
+			const tries = [key, key, key, ...older];
 			for (let i = 0; ; i++) {
 				try {
 					await this.restoreIncremental(tries[i]!);
-					if (i > 0) {
+					if (tries[i] !== key) {
 						await this.ctx.storage.put({ backupKey2: tries[i]!, restoreNote: `Bản lưu mới nhất đọc lỗi, đã dùng bản trước đó (${tries[i]})` });
 					}
 					break;
@@ -609,6 +636,7 @@ export class McServer extends DurableObject<Env> {
 					console.error("khôi phục lỗi:", tries[i], e);
 					if (i + 1 >= tries.length) throw e;
 					await this.execReady(["rm", "-rf", "/data/world"]);
+					await scheduler.wait(3000);
 				}
 			}
 		} else if (key) {
@@ -693,6 +721,9 @@ export class McServer extends DurableObject<Env> {
 				const saved = (await this.ctx.storage.get<Saved[]>("saved")) ?? [];
 				saved.push({ id, at: now, size: p.size, added: p.packBytes + p.manifestBytes, packs: p.packs });
 				await this.ctx.storage.put({ saved, backupKey2: manKey(id), savedAt: now, lastSaveInfo: { changed: p.changed, added: p.packBytes, stallMs: p.stallMs, ms: p.ms, full: p.full } });
+				// đã lưu được thế giới mới thì mã này không chạy lại, kể cả khi khôi phục bản cũ
+				const sent = await this.ctx.storage.get<string>("resetSent");
+				if (sent) await this.ctx.storage.put("resetDone", sent);
 				ok = true;
 			}
 		} finally {
@@ -722,8 +753,11 @@ export class McServer extends DurableObject<Env> {
 		const c = this.ctx.container;
 		if (!c?.running) return;
 		console.log("tắt server:", reason);
-		// Chưa lên hẳn thì chưa ai chơi: hủy luôn, giữ nguyên bản lưu cũ
-		if ((await this.metrics())?.healthy) {
+		// Chưa lên hẳn lần nào thì chưa ai chơi: hủy luôn, giữ nguyên bản lưu cũ.
+		// Đã từng lên mà lúc này không trả lời (đang lag) thì vẫn phải lưu.
+		const startedAt = (await this.ctx.storage.get<number>("startedAt")) ?? 0;
+		const wasUp = ((await this.ctx.storage.get<number>("lastHealthy")) ?? 0) > startedAt;
+		if (wasUp || (await this.metrics())?.healthy) {
 			if ((await this.settings()).notifyStop) await this.game("say Server sap tat de luu the gioi.");
 			await this.snapshot(true); // lỗi lưu → ném ra, KHÔNG destroy để tránh mất thế giới
 		}

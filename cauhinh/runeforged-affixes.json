@@ -1,0 +1,2154 @@
+{
+  "_comment": [
+    "Affix pool.",
+    "Set migrate_with_version to true to replace this file with new defaults when this config version changes.",
+    "category is for readability only.",
+    "Common switches live in runeforged-general.json."
+  ],
+  "config_version": "0.2.1",
+  "migrate_with_version": false,
+  "affixes": [
+    {
+      "id": "physical_damage",
+      "type": "flat",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Core",
+      "tiers": {
+        "t1": {
+          "min": 1.5,
+          "max": 2.4
+        },
+        "t2": {
+          "min": 0.9,
+          "max": 1.5
+        },
+        "t3": {
+          "min": 0.6,
+          "max": 0.9
+        },
+        "t4": {
+          "min": 0.3,
+          "max": 0.6
+        }
+      }
+    },
+    {
+      "id": "physical_damage_compound",
+      "type": "flat",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Core",
+      "tiers": {
+        "t2": {
+          "min": 0.6,
+          "max": 0.9
+        },
+        "t3": {
+          "min": 0.3,
+          "max": 0.6
+        },
+        "t1": {
+          "min": 0.9,
+          "max": 1.5
+        }
+      }
+    },
+    {
+      "id": "physical_damage_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Core",
+      "tiers": {
+        "t2": {
+          "min": 12.0,
+          "max": 18.0
+        },
+        "t3": {
+          "min": 6.0,
+          "max": 12.0
+        },
+        "t1": {
+          "min": 18.0,
+          "max": 30.0
+        }
+      }
+    },
+    {
+      "id": "gem_critical",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Core",
+      "tiers": {
+        "t1": {
+          "min": 12.0,
+          "max": 15.0
+        },
+        "t2": {
+          "min": 9.0,
+          "max": 12.0
+        }
+      }
+    },
+    {
+      "id": "gem_life_on_hit",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Core",
+      "tiers": {
+        "t1": {
+          "min": 100.0,
+          "max": 150.0
+        },
+        "t2": {
+          "min": 50.0,
+          "max": 100.0
+        }
+      }
+    },
+    {
+      "id": "gem_damage_after_hit",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Core",
+      "tiers": {
+        "t1": {
+          "min": 15.0,
+          "max": 24.0
+        },
+        "t2": {
+          "min": 9.0,
+          "max": 15.0
+        }
+      }
+    },
+    {
+      "id": "gem_damage_over_time",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Core",
+      "tiers": {
+        "t1": {
+          "min": 60.0,
+          "max": 90.0
+        },
+        "t2": {
+          "min": 45.0,
+          "max": 60.0
+        }
+      }
+    },
+    {
+      "id": "gem_first_affix",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Core",
+      "tiers": {
+        "t1": {
+          "min": 75.0,
+          "max": 100.0
+        },
+        "t2": {
+          "min": 50.0,
+          "max": 75.0
+        }
+      }
+    },
+    {
+      "id": "critical_strike_chance",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Core",
+      "tiers": {
+        "t2": {
+          "min": 15.0,
+          "max": 21.0
+        },
+        "t3": {
+          "min": 9.0,
+          "max": 15.0
+        },
+        "t1": {
+          "min": 21.0,
+          "max": 30.0
+        }
+      }
+    },
+    {
+      "id": "attack_speed",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_melee_weapons",
+      "category": "Weapons - Melee",
+      "tiers": {
+        "t1": {
+          "min": 12.0,
+          "max": 18.0
+        },
+        "t2": {
+          "min": 9.0,
+          "max": 12.0
+        },
+        "t3": {
+          "min": 6.0,
+          "max": 9.0
+        },
+        "t4": {
+          "min": 3.0,
+          "max": 6.0
+        }
+      }
+    },
+    {
+      "id": "attack_range",
+      "type": "flat",
+      "precision": 2,
+      "item_tag": "runeforged:affixable_melee_weapons",
+      "category": "Weapons - Melee",
+      "tiers": {
+        "t2": {
+          "min": 0.3,
+          "max": 0.5
+        },
+        "t3": {
+          "min": 0.15,
+          "max": 0.3
+        },
+        "t1": {
+          "min": 0.5,
+          "max": 0.75
+        }
+      }
+    },
+    {
+      "id": "fire_damage",
+      "type": "flat",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Elemental",
+      "tiers": {
+        "t1": {
+          "min": 1.5,
+          "max": 2.4
+        },
+        "t2": {
+          "min": 0.9,
+          "max": 1.5
+        },
+        "t3": {
+          "min": 0.6,
+          "max": 0.9
+        },
+        "t4": {
+          "min": 0.3,
+          "max": 0.6
+        }
+      }
+    },
+    {
+      "id": "fire_damage_compound",
+      "type": "flat",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Elemental",
+      "tiers": {
+        "t2": {
+          "min": 0.6,
+          "max": 0.9
+        },
+        "t3": {
+          "min": 0.3,
+          "max": 0.6
+        },
+        "t1": {
+          "min": 0.9,
+          "max": 1.5
+        }
+      }
+    },
+    {
+      "id": "ice_damage",
+      "type": "flat",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Elemental",
+      "tiers": {
+        "t1": {
+          "min": 1.5,
+          "max": 2.4
+        },
+        "t2": {
+          "min": 0.9,
+          "max": 1.5
+        },
+        "t3": {
+          "min": 0.6,
+          "max": 0.9
+        },
+        "t4": {
+          "min": 0.3,
+          "max": 0.6
+        }
+      }
+    },
+    {
+      "id": "ice_damage_compound",
+      "type": "flat",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Elemental",
+      "tiers": {
+        "t2": {
+          "min": 0.6,
+          "max": 0.9
+        },
+        "t3": {
+          "min": 0.3,
+          "max": 0.6
+        },
+        "t1": {
+          "min": 0.9,
+          "max": 1.5
+        }
+      }
+    },
+    {
+      "id": "lightning_damage",
+      "type": "flat",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Elemental",
+      "tiers": {
+        "t1": {
+          "min": 1.5,
+          "max": 2.4
+        },
+        "t2": {
+          "min": 0.9,
+          "max": 1.5
+        },
+        "t3": {
+          "min": 0.6,
+          "max": 0.9
+        },
+        "t4": {
+          "min": 0.3,
+          "max": 0.6
+        }
+      }
+    },
+    {
+      "id": "lightning_damage_compound",
+      "type": "flat",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Elemental",
+      "tiers": {
+        "t2": {
+          "min": 0.6,
+          "max": 0.9
+        },
+        "t3": {
+          "min": 0.3,
+          "max": 0.6
+        },
+        "t1": {
+          "min": 0.9,
+          "max": 1.5
+        }
+      }
+    },
+    {
+      "id": "holy_damage",
+      "type": "flat",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Elemental",
+      "tiers": {
+        "t1": {
+          "min": 1.5,
+          "max": 2.4
+        },
+        "t2": {
+          "min": 0.9,
+          "max": 1.5
+        },
+        "t3": {
+          "min": 0.6,
+          "max": 0.9
+        },
+        "t4": {
+          "min": 0.3,
+          "max": 0.6
+        }
+      }
+    },
+    {
+      "id": "holy_damage_compound",
+      "type": "flat",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Elemental",
+      "tiers": {
+        "t2": {
+          "min": 0.6,
+          "max": 0.9
+        },
+        "t3": {
+          "min": 0.3,
+          "max": 0.6
+        },
+        "t1": {
+          "min": 0.9,
+          "max": 1.5
+        }
+      }
+    },
+    {
+      "id": "physical_as_fire_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Elemental",
+      "tiers": {
+        "t2": {
+          "min": 30.0,
+          "max": 45.0
+        },
+        "t3": {
+          "min": 15.0,
+          "max": 30.0
+        },
+        "t1": {
+          "min": 45.0,
+          "max": 60.0
+        }
+      }
+    },
+    {
+      "id": "physical_as_ice_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Elemental",
+      "tiers": {
+        "t2": {
+          "min": 30.0,
+          "max": 45.0
+        },
+        "t3": {
+          "min": 15.0,
+          "max": 30.0
+        },
+        "t1": {
+          "min": 45.0,
+          "max": 60.0
+        }
+      }
+    },
+    {
+      "id": "physical_as_lightning_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Elemental",
+      "tiers": {
+        "t2": {
+          "min": 30.0,
+          "max": 45.0
+        },
+        "t3": {
+          "min": 15.0,
+          "max": 30.0
+        },
+        "t1": {
+          "min": 45.0,
+          "max": 60.0
+        }
+      }
+    },
+    {
+      "id": "physical_as_holy_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Elemental",
+      "tiers": {
+        "t2": {
+          "min": 30.0,
+          "max": 45.0
+        },
+        "t3": {
+          "min": 15.0,
+          "max": 30.0
+        },
+        "t1": {
+          "min": 45.0,
+          "max": 60.0
+        }
+      }
+    },
+    {
+      "id": "physical_as_extra_fire_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Elemental",
+      "tiers": {
+        "t2": {
+          "min": 14.4,
+          "max": 19.2
+        },
+        "t3": {
+          "min": 9.6,
+          "max": 14.4
+        },
+        "t1": {
+          "min": 19.2,
+          "max": 24.0
+        }
+      }
+    },
+    {
+      "id": "physical_as_extra_ice_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Elemental",
+      "tiers": {
+        "t2": {
+          "min": 14.4,
+          "max": 19.2
+        },
+        "t3": {
+          "min": 9.6,
+          "max": 14.4
+        },
+        "t1": {
+          "min": 19.2,
+          "max": 24.0
+        }
+      }
+    },
+    {
+      "id": "physical_as_extra_lightning_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Elemental",
+      "tiers": {
+        "t2": {
+          "min": 14.4,
+          "max": 19.2
+        },
+        "t3": {
+          "min": 9.6,
+          "max": 14.4
+        },
+        "t1": {
+          "min": 19.2,
+          "max": 24.0
+        }
+      }
+    },
+    {
+      "id": "physical_as_extra_holy_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Elemental",
+      "tiers": {
+        "t2": {
+          "min": 14.4,
+          "max": 19.2
+        },
+        "t3": {
+          "min": 9.6,
+          "max": 14.4
+        },
+        "t1": {
+          "min": 19.2,
+          "max": 24.0
+        }
+      }
+    },
+    {
+      "id": "elemental_as_physical_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Elemental",
+      "tiers": {
+        "t1": {
+          "min": 125.0,
+          "max": 150.0
+        },
+        "t2": {
+          "min": 100.0,
+          "max": 125.0
+        }
+      }
+    },
+    {
+      "id": "leap_attack_damage",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_melee_weapons",
+      "category": "Weapons - Melee",
+      "tiers": {
+        "t2": {
+          "min": 12.0,
+          "max": 18.0
+        },
+        "t3": {
+          "min": 6.0,
+          "max": 12.0
+        },
+        "t1": {
+          "min": 18.0,
+          "max": 24.0
+        }
+      }
+    },
+    {
+      "id": "dash_attack_damage",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_melee_weapons",
+      "category": "Weapons - Melee",
+      "tiers": {
+        "t2": {
+          "min": 12.0,
+          "max": 18.0
+        },
+        "t3": {
+          "min": 6.0,
+          "max": 12.0
+        },
+        "t1": {
+          "min": 18.0,
+          "max": 24.0
+        }
+      }
+    },
+    {
+      "id": "weapon_skill_damage",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_melee_weapons",
+      "category": "Weapons - Melee",
+      "tiers": {
+        "t2": {
+          "min": 12.0,
+          "max": 18.0
+        },
+        "t3": {
+          "min": 6.0,
+          "max": 12.0
+        },
+        "t1": {
+          "min": 18.0,
+          "max": 24.0
+        }
+      }
+    },
+    {
+      "id": "single_wield_damage",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_melee_weapons",
+      "category": "Weapons - Melee",
+      "tiers": {
+        "t2": {
+          "min": 9.0,
+          "max": 12.0
+        },
+        "t3": {
+          "min": 6.0,
+          "max": 9.0
+        },
+        "t1": {
+          "min": 12.0,
+          "max": 18.0
+        }
+      }
+    },
+    {
+      "id": "elemental_resistance_penetration",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Elemental",
+      "tiers": {
+        "t2": {
+          "min": 20.0,
+          "max": 30.0
+        },
+        "t3": {
+          "min": 15.0,
+          "max": 20.0
+        },
+        "t1": {
+          "min": 30.0,
+          "max": 45.0
+        }
+      }
+    },
+    {
+      "id": "ignore_armor_percent",
+      "type": "flat",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Core",
+      "tiers": {
+        "t2": {
+          "min": 2.4,
+          "max": 3.6
+        },
+        "t3": {
+          "min": 1.2,
+          "max": 2.4
+        },
+        "t1": {
+          "min": 3.6,
+          "max": 6.0
+        }
+      }
+    },
+    {
+      "id": "undead_damage",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons_no_bows",
+      "category": "Weapons - Slayer",
+      "tiers": {
+        "t1": {
+          "min": 24.0,
+          "max": 48.0
+        },
+        "t2": {
+          "min": 18.0,
+          "max": 24.0
+        },
+        "t3": {
+          "min": 12.0,
+          "max": 18.0
+        },
+        "t4": {
+          "min": 9.0,
+          "max": 12.0
+        }
+      }
+    },
+    {
+      "id": "human_damage",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons_no_bows",
+      "category": "Weapons - Slayer",
+      "tiers": {
+        "t1": {
+          "min": 36.0,
+          "max": 60.0
+        },
+        "t2": {
+          "min": 24.0,
+          "max": 36.0
+        },
+        "t3": {
+          "min": 15.0,
+          "max": 24.0
+        },
+        "t4": {
+          "min": 9.0,
+          "max": 15.0
+        }
+      }
+    },
+    {
+      "id": "giant_damage",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons_no_bows",
+      "category": "Weapons - Slayer",
+      "tiers": {
+        "t1": {
+          "min": 36.0,
+          "max": 60.0
+        },
+        "t2": {
+          "min": 24.0,
+          "max": 36.0
+        },
+        "t3": {
+          "min": 15.0,
+          "max": 24.0
+        },
+        "t4": {
+          "min": 9.0,
+          "max": 15.0
+        }
+      }
+    },
+    {
+      "id": "sun_blessing_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Elemental",
+      "tiers": {
+        "t1": {
+          "min": 24.0,
+          "max": 48.0
+        },
+        "t2": {
+          "min": 18.0,
+          "max": 24.0
+        },
+        "t3": {
+          "min": 12.0,
+          "max": 18.0
+        },
+        "t4": {
+          "min": 9.0,
+          "max": 12.0
+        }
+      }
+    },
+    {
+      "id": "shadow_blessing_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Elemental",
+      "tiers": {
+        "t1": {
+          "min": 24.0,
+          "max": 48.0
+        },
+        "t2": {
+          "min": 18.0,
+          "max": 24.0
+        },
+        "t3": {
+          "min": 12.0,
+          "max": 18.0
+        },
+        "t4": {
+          "min": 9.0,
+          "max": 12.0
+        }
+      }
+    },
+    {
+      "id": "storm_blessing_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Elemental",
+      "tiers": {
+        "t1": {
+          "min": 36.0,
+          "max": 60.0
+        },
+        "t2": {
+          "min": 24.0,
+          "max": 36.0
+        },
+        "t3": {
+          "min": 15.0,
+          "max": 24.0
+        },
+        "t4": {
+          "min": 9.0,
+          "max": 15.0
+        }
+      }
+    },
+    {
+      "id": "otherworld_blessing_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Elemental",
+      "tiers": {
+        "t1": {
+          "min": 36.0,
+          "max": 60.0
+        },
+        "t2": {
+          "min": 24.0,
+          "max": 36.0
+        },
+        "t3": {
+          "min": 15.0,
+          "max": 24.0
+        },
+        "t4": {
+          "min": 9.0,
+          "max": 15.0
+        }
+      }
+    },
+    {
+      "id": "sweeping_damage",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_melee_weapons",
+      "category": "Weapons - Melee",
+      "tiers": {
+        "t1": {
+          "min": 36.0,
+          "max": 60.0
+        },
+        "t2": {
+          "min": 24.0,
+          "max": 36.0
+        }
+      }
+    },
+    {
+      "id": "elemental_damage_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Elemental",
+      "tiers": {
+        "t2": {
+          "min": 24.0,
+          "max": 36.0
+        },
+        "t3": {
+          "min": 12.0,
+          "max": 24.0
+        },
+        "t1": {
+          "min": 36.0,
+          "max": 48.0
+        }
+      }
+    },
+    {
+      "id": "knockback_distance",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_melee_weapons",
+      "category": "Weapons - Melee",
+      "tiers": {
+        "t2": {
+          "min": 75.0,
+          "max": 150.0
+        },
+        "t3": {
+          "min": 50.0,
+          "max": 75.0
+        },
+        "t4": {
+          "min": 25.0,
+          "max": 50.0
+        }
+      }
+    },
+    {
+      "id": "durability_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_equipment",
+      "category": "Armor - General",
+      "tiers": {
+        "t2": {
+          "min": 200.0,
+          "max": 500.0
+        },
+        "t3": {
+          "min": 100.0,
+          "max": 200.0
+        },
+        "t4": {
+          "min": 50.0,
+          "max": 100.0
+        }
+      }
+    },
+    {
+      "id": "max_health",
+      "type": "flat",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_armor",
+      "category": "Armor - General",
+      "tiers": {
+        "t1": {
+          "min": 2.5,
+          "max": 4.0
+        },
+        "t2": {
+          "min": 2.0,
+          "max": 2.5
+        },
+        "t3": {
+          "min": 1.5,
+          "max": 2.0
+        },
+        "t4": {
+          "min": 1.0,
+          "max": 1.5
+        }
+      }
+    },
+    {
+      "id": "armor",
+      "type": "flat",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_armor",
+      "category": "Armor - General",
+      "tiers": {
+        "t1": {
+          "min": 2.0,
+          "max": 3.0
+        },
+        "t2": {
+          "min": 1.5,
+          "max": 2.0
+        },
+        "t3": {
+          "min": 1.0,
+          "max": 1.5
+        },
+        "t4": {
+          "min": 0.5,
+          "max": 1.0
+        }
+      }
+    },
+    {
+      "id": "armor_toughness",
+      "type": "flat",
+      "precision": 2,
+      "item_tag": "runeforged:affixable_armor",
+      "category": "Armor - General",
+      "tiers": {
+        "t2": {
+          "min": 0.75,
+          "max": 1.25
+        },
+        "t3": {
+          "min": 0.5,
+          "max": 0.75
+        },
+        "t1": {
+          "min": 1.25,
+          "max": 2.0
+        }
+      }
+    },
+    {
+      "id": "melee_damage_reduction_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_armor",
+      "category": "Armor - General",
+      "tiers": {
+        "t1": {
+          "min": 12.0,
+          "max": 16.0
+        },
+        "t2": {
+          "min": 10.0,
+          "max": 12.0
+        },
+        "t3": {
+          "min": 8.0,
+          "max": 10.0
+        },
+        "t4": {
+          "min": 6.0,
+          "max": 8.0
+        }
+      }
+    },
+    {
+      "id": "projectile_damage_reduction_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_armor",
+      "category": "Armor - General",
+      "tiers": {
+        "t1": {
+          "min": 24.0,
+          "max": 32.0
+        },
+        "t2": {
+          "min": 16.0,
+          "max": 24.0
+        },
+        "t3": {
+          "min": 12.0,
+          "max": 16.0
+        },
+        "t4": {
+          "min": 8.0,
+          "max": 12.0
+        }
+      }
+    },
+    {
+      "id": "explosion_damage_reduction_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_armor",
+      "category": "Armor - General",
+      "tiers": {
+        "t1": {
+          "min": 24.0,
+          "max": 32.0
+        },
+        "t2": {
+          "min": 16.0,
+          "max": 24.0
+        },
+        "t3": {
+          "min": 12.0,
+          "max": 16.0
+        },
+        "t4": {
+          "min": 8.0,
+          "max": 12.0
+        }
+      }
+    },
+    {
+      "id": "fire_damage_reduction_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_armor",
+      "category": "Armor - General",
+      "tiers": {
+        "t1": {
+          "min": 24.0,
+          "max": 32.0
+        },
+        "t2": {
+          "min": 16.0,
+          "max": 24.0
+        },
+        "t3": {
+          "min": 12.0,
+          "max": 16.0
+        },
+        "t4": {
+          "min": 8.0,
+          "max": 12.0
+        }
+      }
+    },
+    {
+      "id": "sun_shelter_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_armor",
+      "category": "Armor - General",
+      "tiers": {
+        "t2": {
+          "min": 10.0,
+          "max": 14.0
+        },
+        "t3": {
+          "min": 6.0,
+          "max": 10.0
+        },
+        "t1": {
+          "min": 14.0,
+          "max": 20.0
+        }
+      }
+    },
+    {
+      "id": "shadow_shelter_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_armor",
+      "category": "Armor - General",
+      "tiers": {
+        "t2": {
+          "min": 10.0,
+          "max": 14.0
+        },
+        "t3": {
+          "min": 6.0,
+          "max": 10.0
+        },
+        "t1": {
+          "min": 14.0,
+          "max": 20.0
+        }
+      }
+    },
+    {
+      "id": "storm_shelter_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_armor",
+      "category": "Armor - General",
+      "tiers": {
+        "t2": {
+          "min": 12.0,
+          "max": 16.0
+        },
+        "t3": {
+          "min": 8.0,
+          "max": 12.0
+        },
+        "t1": {
+          "min": 16.0,
+          "max": 24.0
+        }
+      }
+    },
+    {
+      "id": "otherworld_shelter_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_armor",
+      "category": "Armor - General",
+      "tiers": {
+        "t2": {
+          "min": 12.0,
+          "max": 16.0
+        },
+        "t3": {
+          "min": 8.0,
+          "max": 12.0
+        },
+        "t1": {
+          "min": 16.0,
+          "max": 24.0
+        }
+      }
+    },
+    {
+      "id": "knockback_resistance_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_armor",
+      "category": "Armor - General",
+      "tiers": {
+        "t1": {
+          "min": 36.0,
+          "max": 50.0
+        },
+        "t2": {
+          "min": 24.0,
+          "max": 36.0
+        },
+        "t3": {
+          "min": 18.0,
+          "max": 24.0
+        },
+        "t4": {
+          "min": 12.0,
+          "max": 18.0
+        }
+      }
+    },
+    {
+      "id": "helmet_elemental_damage_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_helmets",
+      "category": "Armor - Helmet",
+      "tiers": {
+        "t2": {
+          "min": 16.0,
+          "max": 24.0
+        },
+        "t3": {
+          "min": 8.0,
+          "max": 16.0
+        },
+        "t1": {
+          "min": 24.0,
+          "max": 32.0
+        }
+      }
+    },
+    {
+      "id": "helmet_physical_damage_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_helmets",
+      "category": "Armor - Helmet",
+      "tiers": {
+        "t2": {
+          "min": 10.0,
+          "max": 14.0
+        },
+        "t3": {
+          "min": 6.0,
+          "max": 10.0
+        },
+        "t1": {
+          "min": 14.0,
+          "max": 20.0
+        }
+      }
+    },
+    {
+      "id": "helmet_suffocation_damage_reduction_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_helmets",
+      "category": "Armor - Helmet",
+      "tiers": {
+        "t2": {
+          "min": 24.0,
+          "max": 36.0
+        },
+        "t3": {
+          "min": 18.0,
+          "max": 24.0
+        },
+        "t1": {
+          "min": 36.0,
+          "max": 54.0
+        }
+      }
+    },
+    {
+      "id": "chest_physical_damage_reduction_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_chestplates",
+      "category": "Armor - Chestplate",
+      "tiers": {
+        "t2": {
+          "min": 7.5,
+          "max": 10.0
+        },
+        "t3": {
+          "min": 5.0,
+          "max": 7.5
+        },
+        "t1": {
+          "min": 10.0,
+          "max": 15.0
+        }
+      }
+    },
+    {
+      "id": "chest_elemental_damage_reduction_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_chestplates",
+      "category": "Armor - Chestplate",
+      "tiers": {
+        "t2": {
+          "min": 7.5,
+          "max": 10.0
+        },
+        "t3": {
+          "min": 5.0,
+          "max": 7.5
+        },
+        "t1": {
+          "min": 10.0,
+          "max": 15.0
+        }
+      }
+    },
+    {
+      "id": "chest_debuff_resistance_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_chestplates",
+      "category": "Armor - Chestplate",
+      "tiers": {
+        "t1": {
+          "min": 24.0,
+          "max": 40.0
+        },
+        "t2": {
+          "min": 16.0,
+          "max": 24.0
+        },
+        "t3": {
+          "min": 12.0,
+          "max": 16.0
+        },
+        "t4": {
+          "min": 8.0,
+          "max": 12.0
+        }
+      }
+    },
+    {
+      "id": "dodge_chance",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_leggings",
+      "category": "Armor - Leggings",
+      "tiers": {
+        "t1": {
+          "min": 8.0,
+          "max": 12.0
+        },
+        "t2": {
+          "min": 6.0,
+          "max": 8.0
+        }
+      }
+    },
+    {
+      "id": "leggings_slow_resistance_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_leggings",
+      "category": "Armor - Leggings",
+      "tiers": {
+        "t2": {
+          "min": 25.0,
+          "max": 35.0
+        },
+        "t3": {
+          "min": 15.0,
+          "max": 25.0
+        },
+        "t1": {
+          "min": 35.0,
+          "max": 50.0
+        }
+      }
+    },
+    {
+      "id": "movement_speed_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_boots",
+      "category": "Armor - Boots",
+      "tiers": {
+        "t1": {
+          "min": 12.0,
+          "max": 20.0
+        },
+        "t2": {
+          "min": 8.0,
+          "max": 12.0
+        },
+        "t3": {
+          "min": 6.0,
+          "max": 8.0
+        },
+        "t4": {
+          "min": 4.0,
+          "max": 6.0
+        }
+      }
+    },
+    {
+      "id": "projectile_speed",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:ranged_weapons",
+      "category": "Weapons - Ranged",
+      "tiers": {
+        "t1": {
+          "min": 80.0,
+          "max": 120.0
+        },
+        "t2": {
+          "min": 50.0,
+          "max": 80.0
+        },
+        "t3": {
+          "min": 30.0,
+          "max": 50.0
+        },
+        "t4": {
+          "min": 20.0,
+          "max": 30.0
+        }
+      }
+    },
+    {
+      "id": "extra_projectile_chance",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:ranged_weapons",
+      "category": "Weapons - Ranged",
+      "tiers": {
+        "t2": {
+          "min": 12.0,
+          "max": 18.0
+        },
+        "t3": {
+          "min": 8.0,
+          "max": 12.0
+        },
+        "t1": {
+          "min": 18.0,
+          "max": 25.0
+        }
+      }
+    },
+    {
+      "id": "infinite_ammo_chance",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:ranged_weapons",
+      "category": "Weapons - Ranged",
+      "tiers": {
+        "t2": {
+          "min": 50.0,
+          "max": 70.0
+        },
+        "t3": {
+          "min": 40.0,
+          "max": 50.0
+        },
+        "t1": {
+          "min": 70.0,
+          "max": 100.0
+        }
+      }
+    },
+    {
+      "id": "distance_damage_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:ranged_weapons",
+      "category": "Weapons - Ranged",
+      "tiers": {
+        "t1": {
+          "min": 18.0,
+          "max": 30.0
+        },
+        "t2": {
+          "min": 12.0,
+          "max": 18.0
+        },
+        "t3": {
+          "min": 9.0,
+          "max": 12.0
+        },
+        "t4": {
+          "min": 7.2,
+          "max": 9.0
+        }
+      }
+    },
+    {
+      "id": "bow_draw_speed",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:bows",
+      "category": "Weapons - Ranged",
+      "tiers": {
+        "t1": {
+          "min": 26.0,
+          "max": 40.0
+        },
+        "t2": {
+          "min": 18.0,
+          "max": 26.0
+        },
+        "t3": {
+          "min": 12.0,
+          "max": 18.0
+        },
+        "t4": {
+          "min": 8.0,
+          "max": 12.0
+        }
+      }
+    },
+    {
+      "id": "crossbow_charge_speed",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:crossbows",
+      "category": "Weapons - Ranged",
+      "tiers": {
+        "t1": {
+          "min": 30.0,
+          "max": 45.0
+        },
+        "t2": {
+          "min": 22.0,
+          "max": 30.0
+        },
+        "t3": {
+          "min": 15.0,
+          "max": 22.0
+        },
+        "t4": {
+          "min": 10.0,
+          "max": 15.0
+        }
+      }
+    },
+    {
+      "id": "cursed_durability_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_equipment",
+      "category": "Cursed",
+      "tiers": {
+        "t1": {
+          "min": -75.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "id": "cursed_attack_range",
+      "type": "flat",
+      "precision": 2,
+      "item_tag": "runeforged:affixable_melee_weapons",
+      "category": "Cursed",
+      "tiers": {
+        "t1": {
+          "min": -1.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "id": "cursed_attack_speed",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_melee_weapons",
+      "category": "Cursed",
+      "tiers": {
+        "t1": {
+          "min": -25.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "id": "cursed_knockback_distance",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_melee_weapons",
+      "category": "Cursed",
+      "tiers": {
+        "t1": {
+          "min": -100.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "id": "cursed_physical_damage_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Cursed",
+      "tiers": {
+        "t1": {
+          "min": -50.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "id": "cursed_elemental_damage_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Cursed",
+      "tiers": {
+        "t1": {
+          "min": -75.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "id": "cursed_gluttony",
+      "type": "flat",
+      "precision": 2,
+      "item_tag": "runeforged:affixable_equipment",
+      "category": "Cursed",
+      "tiers": {
+        "t1": {
+          "min": -0.5,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "id": "cursed_natural_regen_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_equipment",
+      "category": "Cursed",
+      "tiers": {
+        "t1": {
+          "min": -50.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "id": "cursed_max_health",
+      "type": "flat",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_armor",
+      "category": "Cursed",
+      "tiers": {
+        "t1": {
+          "min": -4.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "id": "cursed_armor_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_armor",
+      "category": "Cursed",
+      "tiers": {
+        "t1": {
+          "min": -20.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "id": "cursed_armor_toughness_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_armor",
+      "category": "Cursed",
+      "tiers": {
+        "t1": {
+          "min": -50.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "id": "cursed_movement_speed_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_armor",
+      "category": "Cursed",
+      "tiers": {
+        "t1": {
+          "min": -12.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "id": "cursed_elemental_vulnerability_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_armor",
+      "category": "Cursed",
+      "tiers": {
+        "t1": {
+          "min": 0.0,
+          "max": 40.0
+        }
+      }
+    },
+    {
+      "id": "cursed_debuff_duration_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_armor",
+      "category": "Cursed",
+      "tiers": {
+        "t1": {
+          "min": 0.0,
+          "max": 40.0
+        }
+      }
+    },
+    {
+      "id": "cursed_projectile_speed",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:ranged_weapons",
+      "category": "Cursed",
+      "tiers": {
+        "t1": {
+          "min": -50.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "id": "cursed_bow_draw_speed",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:bows",
+      "category": "Cursed",
+      "tiers": {
+        "t1": {
+          "min": -25.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "id": "cursed_crossbow_charge_speed",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:crossbows",
+      "category": "Cursed",
+      "tiers": {
+        "t1": {
+          "min": -25.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "id": "unique_unbreakable",
+      "type": "flat",
+      "precision": 0,
+      "item_tag": "runeforged:affixable_equipment",
+      "category": "Rune / Unique",
+      "tiers": {
+        "t0": {
+          "min": 1.0,
+          "max": 1.0
+        }
+      }
+    },
+    {
+      "id": "rune_nature_attack_range",
+      "type": "flat",
+      "precision": 2,
+      "item_tag": "runeforged:affixable_melee_weapons",
+      "category": "Rune / Unique",
+      "tiers": {
+        "t3": {
+          "min": 0.15,
+          "max": 0.3
+        },
+        "t2": {
+          "min": 0.3,
+          "max": 0.5
+        }
+      }
+    },
+    {
+      "id": "rune_resonance_conversion_percent",
+      "type": "percent",
+      "precision": 0,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Rune / Unique",
+      "tiers": {
+        "t3": {
+          "min": 20.0,
+          "max": 20.0
+        }
+      }
+    },
+    {
+      "id": "rune_ancient_conversion_percent",
+      "type": "percent",
+      "precision": 0,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Rune / Unique",
+      "tiers": {
+        "t3": {
+          "min": 50.0,
+          "max": 50.0
+        }
+      }
+    },
+    {
+      "id": "rune_ancient_damage_percent",
+      "type": "percent",
+      "precision": 0,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Rune / Unique",
+      "tiers": {
+        "t3": {
+          "min": 20.0,
+          "max": 20.0
+        }
+      }
+    },
+    {
+      "id": "rune_ancient_ice_damage_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Rune / Unique",
+      "tiers": {
+        "t3": {
+          "min": 20.0,
+          "max": 20.0
+        }
+      }
+    },
+    {
+      "id": "rune_ancient_lightning_damage_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Rune / Unique",
+      "tiers": {
+        "t3": {
+          "min": 20.0,
+          "max": 20.0
+        }
+      }
+    },
+    {
+      "id": "rune_military_all_damage_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Rune / Unique",
+      "tiers": {
+        "t3": {
+          "min": 15.0,
+          "max": 15.0
+        }
+      }
+    },
+    {
+      "id": "rune_purification_on_kill_heal",
+      "type": "flat",
+      "precision": 0,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Rune / Unique",
+      "tiers": {
+        "t3": {
+          "min": 2.0,
+          "max": 2.0
+        }
+      }
+    },
+    {
+      "id": "rune_resonance_random_conversion_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Rune / Unique",
+      "tiers": {
+        "t3": {
+          "min": 25.0,
+          "max": 25.0
+        }
+      }
+    },
+    {
+      "id": "rune_nature_random_conversion_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Rune / Unique",
+      "tiers": {
+        "t3": {
+          "min": 50.0,
+          "max": 50.0
+        }
+      }
+    },
+    {
+      "id": "preview_rune_ancient_conversion_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Rune / Unique",
+      "tiers": {
+        "t3": {
+          "min": 0.0,
+          "max": 100.0
+        }
+      }
+    },
+    {
+      "id": "preview_rune_ancient_damage_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Rune / Unique",
+      "tiers": {
+        "t3": {
+          "min": 0.0,
+          "max": 100.0
+        }
+      }
+    },
+    {
+      "id": "preview_rune_resonance_conversion_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Rune / Unique",
+      "tiers": {
+        "t3": {
+          "min": 0.0,
+          "max": 100.0
+        }
+      }
+    },
+    {
+      "id": "rune_bloodthirst_critical_strike_chance_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Rune / Unique",
+      "tiers": {
+        "t3": {
+          "min": 25.0,
+          "max": 25.0
+        }
+      }
+    },
+    {
+      "id": "rune_bloodthirst_critical_strike_damage_percent",
+      "type": "percent",
+      "precision": 1,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Rune / Unique",
+      "tiers": {
+        "t3": {
+          "min": 50.0,
+          "max": 50.0
+        }
+      }
+    },
+    {
+      "id": "legendary_all_damage_percent",
+      "type": "percent",
+      "precision": 0,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Weapons - Core",
+      "tiers": {
+        "t0": {
+          "min": 9.0,
+          "max": 9.0
+        },
+        "t1": {
+          "min": 6.0,
+          "max": 6.0
+        }
+      }
+    },
+    {
+      "id": "unique_all_damage_percent",
+      "type": "percent",
+      "precision": 0,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Rune / Unique",
+      "tiers": {
+        "t0": {
+          "min": 25.0,
+          "max": 25.0
+        }
+      }
+    },
+    {
+      "id": "legendary_all_damage_reduction_percent",
+      "type": "percent",
+      "precision": 0,
+      "item_tag": "runeforged:affixable_armor",
+      "category": "Armor - General",
+      "tiers": {
+        "t0": {
+          "min": 15.0,
+          "max": 15.0
+        },
+        "t1": {
+          "min": 10.0,
+          "max": 10.0
+        }
+      }
+    },
+    {
+      "id": "unique_all_damage_reduction_percent",
+      "type": "percent",
+      "precision": 0,
+      "item_tag": "runeforged:affixable_armor",
+      "category": "Rune / Unique",
+      "tiers": {
+        "t0": {
+          "min": 20.0,
+          "max": 20.0
+        }
+      }
+    },
+    {
+      "id": "unique_regen_per_5s",
+      "type": "flat",
+      "precision": 0,
+      "item_tag": "runeforged:affixable_armor",
+      "category": "Rune / Unique",
+      "tiers": {
+        "t0": {
+          "min": 1.0,
+          "max": 1.0
+        }
+      }
+    },
+    {
+      "id": "unique_lightning_on_hit",
+      "type": "flat",
+      "precision": 0,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Rune / Unique",
+      "tiers": {
+        "t0": {
+          "min": 1.0,
+          "max": 1.0
+        }
+      }
+    },
+    {
+      "id": "unique_explosion_on_hit",
+      "type": "flat",
+      "precision": 0,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Rune / Unique",
+      "tiers": {
+        "t0": {
+          "min": 1.0,
+          "max": 1.0
+        }
+      }
+    },
+    {
+      "id": "unique_ignore_armor",
+      "type": "flat",
+      "precision": 0,
+      "item_tag": "runeforged:affixable_weapons",
+      "category": "Rune / Unique",
+      "tiers": {
+        "t0": {
+          "min": 1.0,
+          "max": 1.0
+        }
+      }
+    },
+    {
+      "id": "unique_keep_on_death",
+      "type": "flat",
+      "precision": 0,
+      "item_tag": "runeforged:affixable_equipment",
+      "category": "Rune / Unique",
+      "tiers": {
+        "t0": {
+          "min": 1.0,
+          "max": 1.0
+        }
+      }
+    }
+  ]
+}

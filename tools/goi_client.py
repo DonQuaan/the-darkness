@@ -1,0 +1,226 @@
+"""Đóng gói mod cho người chơi: .zip (Legacy Launcher, launcher thường) và .mrpack (Prism, Modrinth App).
+
+Gọi từ tools/mods.py. Chạy riêng để kiểm file đã đóng:  python tools/goi_client.py kiem [file.mrpack]  |  so-sanh (zip và mrpack cùng một bộ tệp)
+"""
+import hashlib, io, json, pathlib, random, struct, sys, urllib.request, zipfile
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PACK_VERSION = "0.12.0"
+MC, LOADER = "26.4.1", "0.20.1"
+DATA_VERSION = 5141  # world_version của 26.4.1 (version.json trong client.jar)
+DIA_CHI = "example.com"
+TEN_SERVER = "Server bạn bè"
+RAM_GB = 6  # mức khuyên dùng
+TONG_MB = 0  # tổng dung lượng tải, tính lúc đóng gói
+
+
+def sha(data, algo):
+    return hashlib.new(algo, data).hexdigest()
+
+
+def goi_hinh(thu_muc, nhom, server_dir, server_lock):
+    """Gói hình (resource pack) cho mod datapack: chỉ lấy assets/ của jar server đã khoá, bỏ data/ và code.
+    nhom = {tên-file: [slug, ...]}; slug đứng sau bị slug đứng trước đè khi trùng đường dẫn (trừ định nghĩa vật phẩm: ghép lại)."""
+    server = {slug: f for slug, f in server_lock}
+    thu_muc.mkdir(parents=True, exist_ok=True)
+    ra = []
+    for ten, slugs in nhom.items():
+        goi = {}
+        for slug in slugs:
+            f = server[slug]
+            nguon = pathlib.Path(server_dir) / f["filename"]
+            if sha(nguon.read_bytes(), "sha512") != f["hashes"]["sha512"]:
+                raise SystemExit(f"sai ma bam: {nguon.name}")
+            with zipfile.ZipFile(nguon) as z:
+                for n in sorted(z.namelist()):
+                    if not n.startswith("assets/") or n.endswith("/"):
+                        continue
+                    data = z.read(n)
+                    if n in goi and goi[n] != data:
+                        data = gop(n, goi[n], data)
+                    goi[n] = data
+        if not goi:
+            raise SystemExit(f"khong co assets: {slugs}")
+        meta = {"pack": {"description": "Hình ảnh cho server example.com: " + ", ".join(slugs), "min_format": 104, "max_format": 104}}
+        dst = thu_muc / f"{ten}.zip"
+        with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as z:  # ngày cố định để lần nào cũng ra cùng byte
+            z.writestr(zipfile.ZipInfo("pack.mcmeta", (2026, 1, 1, 0, 0, 0)), json.dumps(meta, ensure_ascii=False, indent=1), compress_type=zipfile.ZIP_DEFLATED)
+            for n in sorted(goi):
+                z.writestr(zipfile.ZipInfo(n, (2026, 1, 1, 0, 0, 0)), goi[n], compress_type=zipfile.ZIP_DEFLATED)
+        if dst.stat().st_size > 25 * 1024 * 1024:
+            raise SystemExit(f"{dst.name} lon hon 25 MB")
+        ra.append(dst)
+    return ra
+
+
+def gop(duong_dan, cu, moi):
+    """Hai mod cùng định nghĩa một tệp assets. Định nghĩa vật phẩm (select): cái đến sau đứng ngoài, cái trước thành fallback."""
+    if duong_dan.startswith("assets/minecraft/items/"):
+        a, b = json.loads(cu), json.loads(moi)
+        b["model"]["fallback"] = a["model"]
+        return json.dumps(b, ensure_ascii=False, indent=1).encode("utf-8")
+    if duong_dan.startswith("assets/minecraft/models/item/"):  # mẫu gốc của vật phẩm nền: giữ bản đầu (bản sau chỉ thêm predicate cũ)
+        return cu
+    raise SystemExit(f"hai mod trung {duong_dan}, can xu ly tay")
+
+
+def servers_dat():
+    """NBT không nén: {servers:[{name, ip}]}. Chỉ đưa vào .mrpack (instance mới), không đưa vào zip để khỏi đè danh sách server của người ta."""
+    def s(tag, name, val):
+        n, v = name.encode(), val.encode()
+        return struct.pack(">bH", tag, len(n)) + n + struct.pack(">H", len(v)) + v
+    item = s(8, "ip", DIA_CHI) + s(8, "name", TEN_SERVER) + b"\x00"
+    lst = struct.pack(">bH", 9, 7) + b"servers" + struct.pack(">bi", 10, 1) + item
+    return struct.pack(">bH", 10, 0) + lst + b"\x00"
+
+
+def huong_dan(so_mod, tunnel, packs):
+    ram = RAM_GB
+    ds = ", ".join(packs)
+    return f"""HƯỚNG DẪN VÀO SERVER BẠN BÈ  (Minecraft {MC}, Fabric {LOADER}, Java 25)
+Địa chỉ server: {DIA_CHI}
+Gói này có {so_mod} mod. Dùng ĐÚNG một trong hai cách dưới đây (A hoặc B), không trộn.
+Máy nên có từ 8 GB RAM trở lên. Cấp cho game {ram} GB (ít nhất 4 GB; thử thực tế: dữ liệu game chiếm khoảng 1,3 GB, còn lại là đệm).
+
+======================================================================
+CÁCH A - PRISM LAUNCHER (dễ nhất: tự tải mod, tự cài Fabric)
+======================================================================
+1. Cài Prism Launcher: https://prismlauncher.org/download/  rồi đăng nhập theo hướng dẫn của launcher.
+2. Bật tự tải Java: Settings (thanh trên cùng) > Java > tick "Autodetect Java version" và "Auto-download Mojang Java". Prism sẽ tự tải Java 25 lúc chạy game. (Muốn cài tay: Temurin 25 tại https://adoptium.net)
+3. Bấm "Add Instance" > cột trái chọn "Import" > chọn file mods-cho-ban-be.mrpack > OK. Chờ launcher tải mod (khoảng {TONG_MB} MB, cần mạng).
+   Prism tự dùng Minecraft {MC} + Fabric Loader {LOADER}, có sẵn mục server "{TEN_SERVER}" ({DIA_CHI}) và bật sẵn gói hình.
+4. Cấp RAM: chuột phải instance > Edit > Settings > tick "Java" > "Memory" > "Maximum memory allocation" = {ram * 1024} MiB ({ram} GB). Đừng đặt quá nửa RAM máy.
+5. Bấm Launch. Vào Multiplayer > {TEN_SERVER}.
+
+======================================================================
+CÁCH B - LEGACY LAUNCHER (hoặc launcher thường khác)
+======================================================================
+1. Cài Legacy Launcher: https://llaun.ch . Launcher tự tải đúng Java (Java 25) cho Minecraft {MC}; chỉ cần cài Java riêng khi Fabric Installer ở bước 2 báo thiếu Java (Temurin 25: https://adoptium.net).
+2. Cài Fabric cho Minecraft {MC}:
+   - Tải Fabric Installer: https://fabricmc.net/use/installer/ rồi mở lên, chọn tab "Client".
+   - Minecraft Version = {MC}, Loader Version = {LOADER}.
+   - "Location" phải trỏ đúng thư mục game của launcher (Legacy Launcher: nút hình thư mục ở màn hình chính, hoặc Preferences > Minecraft > Game folder). Bấm Install.
+   - LƯU Ý: mục "Fabric" có sẵn trong danh sách của Legacy Launcher có thể mới chỉ có bản 26.4, KHÔNG dùng được. Phải là {MC}.
+3. Mở lại launcher, chọn phiên bản fabric-loader-{LOADER}-{MC} (không thấy thì vào Preferences > Minecraft > Version list, tick "Modified" và bỏ tick "Only installed").
+4. Mở thư mục game (nút hình thư mục). Nếu launcher đang bật Subfolders thì dùng thư mục của phiên bản đó. Xoá hoặc đổi tên thư mục "mods" cũ, rồi giải nén file zip này vào đó: sẽ có thư mục "mods" (chỉ chứa file .jar) và thư mục "resourcepacks".
+5. Cấp RAM: Preferences > Launcher & game preferences > Minecraft > "Memory (RAM)" = {ram} GB (gõ {ram * 1024}). Mục Java để "Recommended".
+6. Mở game > Options > Resource Packs: chuyển các gói {ds} sang cột bên phải (Selected), bấm Done.
+7. Multiplayer > Add Server > Server Address: {DIA_CHI} > Done > chọn server.
+
+======================================================================
+LỖI HAY GẶP
+======================================================================
+* Không vào được {DIA_CHI}: thiếu file {tunnel} trong thư mục mods (đây là đường vào server). Kiểm tra file còn đó, và địa chỉ gõ đúng {DIA_CHI} (không thêm cổng).
+* Game hiện "Thiếu N mod để vào server" khi bấm vào server: bấm "Cài tự động" (mở trang cài đặt) hoặc chép đủ file vào thư mục mods rồi mở lại game.
+* Màn hình lỗi "Incompatible mods" / sai phiên bản: phải đúng Minecraft {MC} và Fabric Loader {LOADER}.
+* Game đóng ngay khi mở và báo trùng hoặc thiếu mod: trong thư mục mods còn mod cũ. Xoá hết file trong mods rồi chép lại từ đầu. Với Prism, tạo instance mới bằng file .mrpack, đừng chép chồng.
+* Bị đá khỏi server với chữ "registry" hoặc "missing": thiếu một mod trong gói. Chép đủ thư mục mods, đừng bỏ bớt file nào.
+* "Out of memory", giật lag, game tự tắt: tăng RAM theo bước cấp RAM (tối đa nửa RAM máy), đóng bớt chương trình khác.
+* Game báo cần Java mới hơn (Java 25): chọn Java "Recommended" (tự tải) trong launcher, hoặc cài Temurin 25.
+* Hình ảnh vỡ, đen hoặc game văng khi bật shader: tắt shader (Options > Video Settings > Shader Packs > Off), cập nhật driver card đồ hoạ. Shader nên dùng: Complementary Reimagined (https://modrinth.com/shader/complementary-reimagined), bỏ vào thư mục shaderpacks.
+* Vật phẩm của mod hiện ô vuông tím đen hoặc sai hình: chưa bật gói hình ({ds}) trong Options > Resource Packs.
+
+Lệnh trong game: /tpa <tên bạn> để xin dịch chuyển.
+"""
+
+
+def dong_goi(client_dir, client_lock, tunnel_dir, them_client):
+    """client_lock: [[slug, file]] đã lọc. Mọi tệp có cùng đường dẫn/kích thước với tai/goi.json của bộ cài (tools/goi_cai.py)."""
+    jars, index_files = {}, []
+    for slug, f in sorted(client_lock, key=lambda x: x[1]["filename"].lower()):
+        p = pathlib.Path(client_dir) / f["filename"]
+        data = p.read_bytes()
+        if sha(data, "sha512") != f["hashes"]["sha512"] or sha(data, "sha1") != f["hashes"]["sha1"]:
+            raise SystemExit(f"sai ma bam: {p.name}")
+        jars[f["filename"]] = p
+        index_files.append({"path": "mods/" + f["filename"], "hashes": {"sha1": f["hashes"]["sha1"], "sha512": f["hashes"]["sha512"]},
+                            "env": {"client": "required", "server": "unsupported"}, "downloads": [f["url"]], "fileSize": f["size"]})
+    tunnel = sorted(pathlib.Path(tunnel_dir).glob("duongham-*.jar"))
+    if len(tunnel) != 1:
+        raise SystemExit("tunnel/dist phai co dung 1 jar duongham")
+    them = {"mods/" + tunnel[0].name: tunnel[0]}  # jar không có trên Modrinth: nằm trong overrides
+    packs = []
+    for loai in ("resourcepacks", "shaderpacks"):
+        for t in sorted((pathlib.Path(them_client) / loai).glob("*.zip")):
+            them[f"{loai}/{t.name}"] = t
+            if loai == "resourcepacks":
+                packs.append(t.name)
+    so_mod = len(jars) + 1
+    tong = (sum(f["fileSize"] for f in index_files) + sum(p.stat().st_size for p in them.values())) / 1e6
+    global TONG_MB
+    TONG_MB = int(tong + 0.5)
+    text = huong_dan(so_mod, tunnel[0].name, packs).replace("\n", "\r\n").encode("utf-8-sig")
+
+    zip_path = ROOT / "mods-cho-ban-be.zip"
+    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_STORED) as z:
+        for name, p in jars.items():
+            z.write(p, "mods/" + name)
+        for path, p in them.items():
+            z.write(p, path)
+        z.writestr("HUONG_DAN.txt", text, compress_type=zipfile.ZIP_DEFLATED)
+
+    index = {"formatVersion": 1, "game": "minecraft", "versionId": PACK_VERSION, "name": "Server bạn bè",
+             "summary": f"Mod cho server {DIA_CHI} (Minecraft {MC}, Fabric {LOADER}, Java 25)",
+             "files": index_files, "dependencies": {"minecraft": MC, "fabric-loader": LOADER}}
+    mr_path = ROOT / "mods-cho-ban-be.mrpack"
+    with zipfile.ZipFile(mr_path, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("modrinth.index.json", json.dumps(index, ensure_ascii=False, indent=1))
+        for path, p in them.items():
+            z.write(p, "overrides/" + path)
+        z.writestr("overrides/servers.dat", servers_dat())
+        opt = options_mrpack(packs)
+        if opt:
+            z.writestr("overrides/options.txt", opt)
+    print(f"zip {zip_path.stat().st_size/1e6:.1f} MB, mrpack {mr_path.stat().st_size/1e6:.1f} MB, {so_mod} mod, goi hinh: {packs}")
+
+
+def options_mrpack(packs):
+    """options.txt cho instance MỚI của Prism (không có trong zip: không đè cài đặt của người ta): bật sẵn gói hình, bỏ màn hình trợ năng lần đầu."""
+    ds = ",".join(json.dumps(f"file/{p}") for p in packs)
+    return f'version:{DATA_VERSION}\nresourcePacks:["vanilla",{ds}]\nonboardAccessibility:false\nskipMultiplayerWarning:true\n'
+
+
+def kiem(mr_path, mau=6):
+    """Kiểm .mrpack: cấu trúc, hash sha1+sha512 của vài file tải lại từ CDN, và nội dung overrides."""
+    z = zipfile.ZipFile(mr_path)
+    idx = json.loads(z.read("modrinth.index.json"))
+    assert idx["formatVersion"] == 1 and idx["game"] == "minecraft", "index sai"
+    assert idx["dependencies"] == {"minecraft": MC, "fabric-loader": LOADER}, idx["dependencies"]
+    paths = [f["path"] for f in idx["files"]]
+    assert len(paths) == len(set(paths)), "path trung"
+    over = [n for n in z.namelist() if n.startswith("overrides/") and not n.endswith("/")]
+    assert not set(paths) & {n[len("overrides/"):] for n in over}, "file vua co url vua o overrides"
+    for f in idx["files"]:
+        assert set(f["hashes"]) >= {"sha1", "sha512"} and f["fileSize"] > 0 and f["env"]["client"] == "required"
+        assert f["path"].startswith("mods/") and ".." not in f["path"] and "\\" not in f["path"], f["path"]
+        for u in f["downloads"]:
+            assert u.startswith("https://cdn.modrinth.com/"), u
+    chon = random.Random(1).sample(idx["files"], min(mau, len(idx["files"])))
+    for f in chon:
+        data = urllib.request.urlopen(urllib.request.Request(f["downloads"][0], headers={"User-Agent": "your-game-worker-setup/0.12"}), timeout=120).read()
+        assert len(data) == f["fileSize"], f"{f['path']}: kich thuoc {len(data)} != {f['fileSize']}"
+        assert sha(data, "sha1") == f["hashes"]["sha1"] and sha(data, "sha512") == f["hashes"]["sha512"], f"{f['path']}: sai hash"
+        print("tai lai + hash khop:", f["path"], len(data))
+    print(f"OK: {len(paths)} file co url, {len(over)} file overrides:", [n[len('overrides/'):] for n in over])
+
+
+def so_sanh(mr_path, zip_path):
+    """Giải nén mô phỏng .mrpack (file có url lấy theo mã băm đã khai, overrides giải nén) rồi so với thư mục mods/resourcepacks/shaderpacks của .zip."""
+    z, mr = zipfile.ZipFile(zip_path), zipfile.ZipFile(mr_path)
+    ben_zip = {i.filename: sha(z.read(i), "sha512") for i in z.infolist() if i.filename.split("/")[0] in ("mods", "resourcepacks", "shaderpacks") and not i.is_dir()}
+    ben_mr = {f["path"]: f["hashes"]["sha512"] for f in json.loads(mr.read("modrinth.index.json"))["files"]}
+    for i in mr.infolist():
+        if i.filename.startswith("overrides/") and not i.is_dir() and i.filename.split("/")[1] in ("mods", "resourcepacks", "shaderpacks"):
+            ben_mr[i.filename[len("overrides/"):]] = sha(mr.read(i), "sha512")
+    khac = {k for k in ben_zip.keys() | ben_mr.keys() if ben_zip.get(k) != ben_mr.get(k)}
+    assert not khac, f"khac nhau: {sorted(khac)[:5]}"
+    print(f"OK: zip va mrpack cho cung {len(ben_zip)} tep (mods/resourcepacks/shaderpacks), ma bam sha512 trung khop")
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["so-sanh"]:
+        so_sanh(ROOT / "mods-cho-ban-be.mrpack", ROOT / "mods-cho-ban-be.zip")
+    elif sys.argv[1:2] == ["kiem"]:
+        kiem(sys.argv[2] if len(sys.argv) > 2 else ROOT / "mods-cho-ban-be.mrpack")
+    else:
+        raise SystemExit(__doc__)

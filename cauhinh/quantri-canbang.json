@@ -1,0 +1,20 @@
+{
+  "vuKhi": {
+    "weaponsexpanded:wooden_katana": 0.89,
+    "weaponsexpanded:golden_katana": 0.89,
+    "weaponsexpanded:stone_katana": 0.89,
+    "weaponsexpanded:copper_katana": 0.89,
+    "weaponsexpanded:iron_katana": 0.89,
+    "weaponsexpanded:diamond_katana": 0.89,
+    "weaponsexpanded:netherite_katana": 0.89,
+    "xercatools:knife": 0.8,
+    "xercatools:diamond_knife": 0.7,
+    "xercatools:netherite_knife": 0.75
+  },
+  "quai": {
+    "friendsandfoes:wildfire": {
+      "mau": 4.0,
+      "satThuong": 1.25
+    }
+  }
+}

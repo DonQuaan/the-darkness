@@ -1,0 +1,45 @@
+#Air Sword Parameters
+[air_sword_parameters]
+	#Damage of Air Sword
+	air_sword_damage = 4
+	#Attack Speed of Air Sword
+	air_sword_attack_speed = -1.5
+	#Durability of Air Sword
+	durability_air_sword = 1700
+
+#Earth Sword Parameters
+[earth_sword_parameters]
+	#Damage of Earth Sword
+	earth_sword_damage = 7
+	#Attack Speed of Earth Sword
+	earth_sword_attack_speed = -2.4
+	#Durability of Earth Sword
+	durability_earth_sword = 3000
+
+#Fire Sword Parameters
+[fire_sword_parameters]
+	#Damage of Fire Sword
+	fire_sword_damage = 5
+	#Attack Speed of Fire Sword
+	fire_sword_attack_speed = -1.8
+	#Durability of Fire Sword
+	durability_fire_sword = 2500
+
+#Fusion Sword Parameters
+[fusion_sword_parameters]
+	#Damage of Fusion Sword
+	fusion_sword_damage = 12
+	#Attack Speed of Fusion Sword
+	fusion_sword_attack_speed = -2.2
+	#Durability of Fusion Sword
+	durability_fusion_sword = 5000
+
+#Water Sword Parameters
+[water_sword_parameters]
+	#Damage of Water Sword
+	water_sword_damage = 4
+	#Attack Speed of Water Sword
+	water_sword_attack_speed = -1.4
+	#Durability of Water Sword
+	durability_water_sword = 2000
+

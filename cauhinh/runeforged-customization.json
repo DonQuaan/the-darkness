@@ -1,0 +1,343 @@
+{
+  "format": 1,
+  "trades": {
+    "villagers_enabled": false,
+    "wandering_enabled": false,
+    "equipment_enabled": true,
+    "cursed_chance_percent": 20.0,
+    "magic_weight": 50.0,
+    "rare_weight": 27.0,
+    "legendary_weight": 3.0,
+    "villagers": [
+      {
+        "id": "weaponsmith_1",
+        "profession": "minecraft:weaponsmith",
+        "level": 1,
+        "pool": {
+          "chance_percent": 50.0,
+          "entries": [
+            {
+              "item": "shaping_stone",
+              "weight": 50.0,
+              "count": 1,
+              "price": 4,
+              "max_uses": 12,
+              "xp": 1
+            },
+            {
+              "item": "reinforcement_stone",
+              "weight": 30.0,
+              "count": 1,
+              "price": 4,
+              "max_uses": 12,
+              "xp": 1
+            },
+            {
+              "item": "reforging_stone",
+              "weight": 20.0,
+              "count": 1,
+              "price": 6,
+              "max_uses": 12,
+              "xp": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "fletcher_2",
+        "profession": "minecraft:fletcher",
+        "level": 2,
+        "pool": {
+          "chance_percent": 50.0,
+          "entries": [
+            {
+              "item": "shaping_stone",
+              "weight": 40.0,
+              "count": 1,
+              "price": 4,
+              "max_uses": 12,
+              "xp": 1
+            },
+            {
+              "item": "reinforcement_stone",
+              "weight": 40.0,
+              "count": 1,
+              "price": 4,
+              "max_uses": 12,
+              "xp": 1
+            },
+            {
+              "item": "reforging_stone",
+              "weight": 20.0,
+              "count": 1,
+              "price": 6,
+              "max_uses": 12,
+              "xp": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "toolsmith_3_v2",
+        "profession": "minecraft:toolsmith",
+        "level": 3,
+        "pool": {
+          "chance_percent": 32.0,
+          "entries": [
+            {
+              "item": "reinforcement_stone",
+              "weight": 40.0,
+              "count": 1,
+              "price": 4,
+              "max_uses": 12,
+              "xp": 1
+            },
+            {
+              "item": "tempering_stone",
+              "weight": 25.0,
+              "count": 1,
+              "price": 8,
+              "max_uses": 3,
+              "xp": 5
+            },
+            {
+              "item": "stripping_stone",
+              "weight": 15.0,
+              "count": 1,
+              "price": 8,
+              "max_uses": 3,
+              "xp": 5
+            },
+            {
+              "item": "reforging_stone",
+              "weight": 20.0,
+              "count": 1,
+              "price": 6,
+              "max_uses": 12,
+              "xp": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "toolsmith_5_v1",
+        "profession": "minecraft:toolsmith",
+        "level": 5,
+        "pool": {
+          "chance_percent": 18.0,
+          "entries": [
+            {
+              "item": "alien_orb",
+              "weight": 34.0,
+              "count": 1,
+              "price": 8,
+              "max_uses": 3,
+              "xp": 5
+            },
+            {
+              "item": "sealed_gem",
+              "weight": 33.0,
+              "count": 1,
+              "price": 32,
+              "max_uses": 3,
+              "xp": 10
+            },
+            {
+              "item": "infusion_gem",
+              "weight": 33.0,
+              "count": 1,
+              "price": 32,
+              "max_uses": 3,
+              "xp": 10
+            }
+          ]
+        }
+      },
+      {
+        "id": "armorer_4_v2",
+        "profession": "minecraft:armorer",
+        "level": 4,
+        "pool": {
+          "chance_percent": 30.0,
+          "entries": [
+            {
+              "item": "tempering_stone",
+              "weight": 60.0,
+              "count": 1,
+              "price": 8,
+              "max_uses": 3,
+              "xp": 5
+            },
+            {
+              "item": "stripping_stone",
+              "weight": 40.0,
+              "count": 1,
+              "price": 8,
+              "max_uses": 3,
+              "xp": 5
+            }
+          ]
+        }
+      },
+      {
+        "id": "cleric_5",
+        "profession": "minecraft:cleric",
+        "level": 5,
+        "pool": {
+          "chance_percent": 18.0,
+          "entries": [
+            {
+              "item": "penance_stone",
+              "weight": 50.0,
+              "count": 1,
+              "price": 32,
+              "max_uses": 3,
+              "xp": 10
+            },
+            {
+              "item": "edict_stone",
+              "weight": 50.0,
+              "count": 1,
+              "price": 32,
+              "max_uses": 3,
+              "xp": 10
+            }
+          ]
+        }
+      }
+    ],
+    "wandering": [
+      {
+        "chance_percent": 100.0,
+        "entries": [
+          {
+            "item": "shaping_stone",
+            "weight": 50.0,
+            "count": 2,
+            "price": 6,
+            "max_uses": 12,
+            "xp": 1
+          },
+          {
+            "item": "reinforcement_stone",
+            "weight": 50.0,
+            "count": 2,
+            "price": 6,
+            "max_uses": 12,
+            "xp": 1
+          }
+        ]
+      },
+      {
+        "chance_percent": 32.0,
+        "entries": [
+          {
+            "item": "tempering_stone",
+            "weight": 62.5,
+            "count": 1,
+            "price": 8,
+            "max_uses": 3,
+            "xp": 5
+          },
+          {
+            "item": "stripping_stone",
+            "weight": 37.5,
+            "count": 1,
+            "price": 8,
+            "max_uses": 3,
+            "xp": 5
+          }
+        ]
+      },
+      {
+        "chance_percent": 8.0,
+        "entries": [
+          {
+            "item": "alien_orb",
+            "weight": 34.0,
+            "count": 1,
+            "price": 8,
+            "max_uses": 3,
+            "xp": 5
+          },
+          {
+            "item": "sealed_gem",
+            "weight": 33.0,
+            "count": 1,
+            "price": 32,
+            "max_uses": 3,
+            "xp": 10
+          },
+          {
+            "item": "infusion_gem",
+            "weight": 33.0,
+            "count": 1,
+            "price": 32,
+            "max_uses": 3,
+            "xp": 10
+          }
+        ]
+      },
+      {
+        "chance_percent": 4.0,
+        "entries": [
+          {
+            "item": "penance_stone",
+            "weight": 40.0,
+            "count": 1,
+            "price": 32,
+            "max_uses": 3,
+            "xp": 10
+          },
+          {
+            "item": "edict_stone",
+            "weight": 40.0,
+            "count": 1,
+            "price": 32,
+            "max_uses": 3,
+            "xp": 10
+          },
+          {
+            "item": "celestial_fragment",
+            "weight": 20.0,
+            "count": 1,
+            "price": 64,
+            "max_uses": 1,
+            "xp": 20
+          }
+        ]
+      }
+    ]
+  },
+  "equipment": {
+    "weapon_replacement": true,
+    "weapon_quality": true,
+    "weapon_affixes": true,
+    "weapon_variants": true,
+    "exceptional_weapons": true,
+    "rune_weapons": true,
+    "infused_gems": true,
+    "transmutation": true,
+    "special_affixes": true,
+    "armor_scaling": true,
+    "armor_quality": true,
+    "armor_affixes": true,
+    "elite_fallback_weapons": true,
+    "elite_fallback_armor": true,
+    "unarmed_drops": false
+  },
+  "infused_gem_weight": -1.0,
+  "weapon_skills": {
+    "sword": true,
+    "rapier": true,
+    "scythe": true,
+    "greatsword": true,
+    "spear": true,
+    "dagger": true,
+    "axe": true
+  },
+  "disabled_affixes": [],
+  "affix_allowlist": {},
+  "dimensions": {},
+  "source_pools": {}
+}

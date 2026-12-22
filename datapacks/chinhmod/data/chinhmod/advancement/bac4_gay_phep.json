@@ -1,0 +1,37 @@
+{
+  "parent": "chinhmod:bac4_netherite",
+  "display": {
+    "icon": {
+      "id": "enchantable_staffs:plated_netherite_staff"
+    },
+    "title": {
+      "text": "Gậy phép mạ vàng"
+    },
+    "description": {
+      "text": "Bậc 4: chế gậy netherite mạ vàng (cần mảnh vọng)."
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "enchantable_staffs:plated_netherite_staff"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

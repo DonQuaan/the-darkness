@@ -15,7 +15,13 @@ if [ ! -d /data/world ]; then
 fi
 
 # Datapack của mình luôn lấy bản mới nhất trong image
-mkdir -p /data/world/datapacks && rm -rf /data/world/datapacks/bonusloot /data/world/datapacks/congtrinh && cp -a /datapacks/. /data/world/datapacks/
+mkdir -p /data/world/datapacks && for d in /datapacks/*/; do rm -rf "/data/world/datapacks/$(basename "$d")"; done && cp -a /datapacks/. /data/world/datapacks/
+
+# Thống kê bingo nằm cùng thế giới để được lưu theo (SQLite không tự tạo thư mục)
+mkdir -p /data/world/quantri
+
+# Cấu hình mod của mình (cân bằng, an toàn cho farm) luôn đè lên bản mod tự sinh
+[ -d /cauhinh ] && mkdir -p /data/config && cp -a /cauhinh/. /data/config/
 
 # Minecraft và Fabric có sẵn trong image
 cp -an /opt/san/. /data/

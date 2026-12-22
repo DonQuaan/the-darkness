@@ -1,0 +1,937 @@
+{
+  "config_version": "0.2.1",
+  "_comment": [
+    "Monster scaling and loot tables.",
+    "Set migrate_with_version to true to replace this file with new defaults when this config version changes.",
+    "Distance grants +1 level per full distance_divisor, up to distance_level_cap.",
+    "Depth (outside Nether and End): +1 per 10 blocks below 50, then per 5 below 0, capped at 15 before dragon bonuses.",
+    "Above Y=100: +1 per 20 blocks, capped at 15.",
+    "Common switches live in runeforged-general.json."
+  ],
+  "migrate_with_version": false,
+  "level_formula": {
+    "local_difficulty_multiplier": 2.0,
+    "distance_divisor": 1000.0,
+    "distance_level_cap": 10.0,
+    "minimum_level": 0,
+    "dimension_bonuses": {
+      "minecraft:the_nether": 10.0,
+      "minecraft:the_end": 10.0
+    }
+  },
+  "stat_scaling": {
+    "health_per_level_percent": 0.0,
+    "attack_per_level_percent": 0.5,
+    "armor_per_level": 0.0
+  },
+  "currency_drops": [
+    {
+      "item_id": "runeforged:shaping_stone",
+      "start_level": 0,
+      "start_chance_percent": 1.2,
+      "cap_level": 50,
+      "cap_chance_percent": 2.0
+    },
+    {
+      "item_id": "runeforged:reinforcement_stone",
+      "start_level": 0,
+      "start_chance_percent": 0.8,
+      "cap_level": 50,
+      "cap_chance_percent": 2.4
+    },
+    {
+      "item_id": "runeforged:tempering_stone",
+      "start_level": 5,
+      "start_chance_percent": 0.6,
+      "cap_level": 50,
+      "cap_chance_percent": 1.2
+    },
+    {
+      "item_id": "runeforged:reforging_stone",
+      "start_level": 10,
+      "start_chance_percent": 0.6,
+      "cap_level": 50,
+      "cap_chance_percent": 0.8
+    },
+    {
+      "item_id": "runeforged:stripping_stone",
+      "start_level": 15,
+      "start_chance_percent": 0.4,
+      "cap_level": 50,
+      "cap_chance_percent": 0.8
+    },
+    {
+      "item_id": "runeforged:alien_orb",
+      "start_level": 5,
+      "start_chance_percent": 0.12,
+      "cap_level": 50,
+      "cap_chance_percent": 0.2
+    },
+    {
+      "item_id": "runeforged:penance_stone",
+      "start_level": 20,
+      "start_chance_percent": 0.08,
+      "cap_level": 50,
+      "cap_chance_percent": 0.12
+    },
+    {
+      "item_id": "runeforged:celestial_fragment",
+      "start_level": 20,
+      "start_chance_percent": 0.08,
+      "cap_level": 50,
+      "cap_chance_percent": 0.12
+    },
+    {
+      "item_id": "runeforged:edict_stone",
+      "start_level": 25,
+      "start_chance_percent": 0.08,
+      "cap_level": 50,
+      "cap_chance_percent": 0.15
+    },
+    {
+      "item_id": "runeforged:sealed_gem",
+      "start_level": 20,
+      "start_chance_percent": 0.12,
+      "cap_level": 50,
+      "cap_chance_percent": 0.2
+    },
+    {
+      "item_id": "runeforged:infusion_gem",
+      "start_level": 20,
+      "start_chance_percent": 0.12,
+      "cap_level": 50,
+      "cap_chance_percent": 0.2
+    },
+    {
+      "item_id": "runeforged:infused_gem_pool",
+      "start_level": 20,
+      "start_chance_percent": 0.12,
+      "cap_level": 50,
+      "cap_chance_percent": 0.2
+    },
+    {
+      "item_id": "runeforged:ascension_stone",
+      "start_level": 30,
+      "start_chance_percent": 0.04,
+      "cap_level": 50,
+      "cap_chance_percent": 0.08
+    }
+  ],
+  "weapon_quality_brackets": [
+    {
+      "min_level": 0,
+      "max_level": 15,
+      "common_weight_percent": 60.0,
+      "magic_weight_percent": 30.0,
+      "rare_weight_percent": 10.0
+    },
+    {
+      "min_level": 16,
+      "max_level": 35,
+      "common_weight_percent": 30.0,
+      "magic_weight_percent": 50.0,
+      "rare_weight_percent": 20.0
+    },
+    {
+      "min_level": 36,
+      "max_level": -1,
+      "common_weight_percent": 0.0,
+      "magic_weight_percent": 60.0,
+      "rare_weight_percent": 40.0
+    }
+  ],
+  "chest_tiers": [
+    {
+      "id": "t3",
+      "label": "T3"
+    },
+    {
+      "id": "t2",
+      "label": "T2"
+    },
+    {
+      "id": "t1",
+      "label": "T1"
+    }
+  ],
+  "chest_loot_tables": [
+    {
+      "loot_table": "minecraft:chests/abandoned_mineshaft",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/ancient_city",
+      "tier_id": "t1"
+    },
+    {
+      "loot_table": "minecraft:chests/ancient_city_ice_box",
+      "tier_id": "t2"
+    },
+    {
+      "loot_table": "minecraft:chests/bastion_bridge",
+      "tier_id": "t2"
+    },
+    {
+      "loot_table": "minecraft:chests/bastion_hoglin_stable",
+      "tier_id": "t2"
+    },
+    {
+      "loot_table": "minecraft:chests/bastion_other",
+      "tier_id": "t2"
+    },
+    {
+      "loot_table": "minecraft:chests/bastion_treasure",
+      "tier_id": "t1"
+    },
+    {
+      "loot_table": "minecraft:chests/buried_treasure",
+      "tier_id": "t2"
+    },
+    {
+      "loot_table": "minecraft:chests/desert_pyramid",
+      "tier_id": "t2"
+    },
+    {
+      "loot_table": "minecraft:chests/end_city_treasure",
+      "tier_id": "t1"
+    },
+    {
+      "loot_table": "minecraft:chests/igloo_chest",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/jungle_temple",
+      "tier_id": "t2"
+    },
+    {
+      "loot_table": "minecraft:chests/jungle_temple_dispenser",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/nether_bridge",
+      "tier_id": "t2"
+    },
+    {
+      "loot_table": "minecraft:chests/pillager_outpost",
+      "tier_id": "t2"
+    },
+    {
+      "loot_table": "minecraft:chests/ruined_portal",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/shipwreck_map",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/shipwreck_supply",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/shipwreck_treasure",
+      "tier_id": "t2"
+    },
+    {
+      "loot_table": "minecraft:chests/simple_dungeon",
+      "tier_id": "t2"
+    },
+    {
+      "loot_table": "minecraft:chests/spawn_bonus_chest",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/stronghold_corridor",
+      "tier_id": "t2"
+    },
+    {
+      "loot_table": "minecraft:chests/stronghold_crossing",
+      "tier_id": "t2"
+    },
+    {
+      "loot_table": "minecraft:chests/stronghold_library",
+      "tier_id": "t2"
+    },
+    {
+      "loot_table": "minecraft:chests/trial_chambers/corridor",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/trial_chambers/entrance",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/trial_chambers/intersection",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/trial_chambers/intersection_barrel",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/trial_chambers/reward",
+      "tier_id": "t2"
+    },
+    {
+      "loot_table": "minecraft:chests/trial_chambers/reward_common",
+      "tier_id": "t2"
+    },
+    {
+      "loot_table": "minecraft:chests/trial_chambers/reward_ominous",
+      "tier_id": "t1"
+    },
+    {
+      "loot_table": "minecraft:chests/trial_chambers/reward_ominous_common",
+      "tier_id": "t2"
+    },
+    {
+      "loot_table": "minecraft:chests/trial_chambers/reward_ominous_rare",
+      "tier_id": "t1"
+    },
+    {
+      "loot_table": "minecraft:chests/trial_chambers/reward_ominous_unique",
+      "tier_id": "t1"
+    },
+    {
+      "loot_table": "minecraft:chests/trial_chambers/reward_rare",
+      "tier_id": "t2"
+    },
+    {
+      "loot_table": "minecraft:chests/trial_chambers/reward_unique",
+      "tier_id": "t1"
+    },
+    {
+      "loot_table": "minecraft:chests/trial_chambers/supply",
+      "tier_id": "t2"
+    },
+    {
+      "loot_table": "minecraft:chests/underwater_ruin_big",
+      "tier_id": "t2"
+    },
+    {
+      "loot_table": "minecraft:chests/underwater_ruin_small",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/village/village_armorer",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/village/village_butcher",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/village/village_cartographer",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/village/village_desert_house",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/village/village_fisher",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/village/village_fletcher",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/village/village_mason",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/village/village_plains_house",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/village/village_savanna_house",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/village/village_shepherd",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/village/village_snowy_house",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/village/village_taiga_house",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/village/village_tannery",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/village/village_temple",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/village/village_toolsmith",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/village/village_weaponsmith",
+      "tier_id": "t3"
+    },
+    {
+      "loot_table": "minecraft:chests/woodland_mansion",
+      "tier_id": "t2"
+    }
+  ],
+  "chest_tier_rewards": [
+    {
+      "tier_id": "t3",
+      "guaranteed_sets": [],
+      "extra_rolls": [
+        {
+          "chance_percent": 12.0,
+          "entry": {
+            "item_id": "runeforged:shaping_stone",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 12.0,
+          "entry": {
+            "item_id": "runeforged:reinforcement_stone",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 3.0,
+          "entry": {
+            "item_id": "runeforged:tempering_stone",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 1.0,
+          "entry": {
+            "item_id": "runeforged:reforging_stone",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 1.0,
+          "entry": {
+            "item_id": "runeforged:stripping_stone",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 2.0,
+          "entry": {
+            "item_id": "runeforged:alien_orb",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        }
+      ],
+      "ultra_rare_reward_group": {
+        "chance_percent": 0.15,
+        "entries": [
+          {
+            "entry": {
+              "item_id": "runeforged:penance_stone",
+              "min_count": 1,
+              "max_count": 1,
+              "weight": 1.0
+            },
+            "weight": 40.0
+          },
+          {
+            "entry": {
+              "item_id": "runeforged:celestial_fragment",
+              "min_count": 1,
+              "max_count": 1,
+              "weight": 1.0
+            },
+            "weight": 40.0
+          },
+          {
+            "entry": {
+              "item_id": "runeforged:edict_stone",
+              "min_count": 1,
+              "max_count": 1,
+              "weight": 1.0
+            },
+            "weight": 40.0
+          },
+          {
+            "entry": {
+              "item_id": "runeforged:sealed_gem",
+              "min_count": 1,
+              "max_count": 1,
+              "weight": 1.0
+            },
+            "weight": 40.0
+          },
+          {
+            "entry": {
+              "item_id": "runeforged:infusion_gem",
+              "min_count": 1,
+              "max_count": 1,
+              "weight": 1.0
+            },
+            "weight": 40.0
+          },
+          {
+            "entry": {
+              "item_id": "runeforged:infused_gem_pool",
+              "min_count": 1,
+              "max_count": 1,
+              "weight": 1.0
+            },
+            "weight": 40.0
+          },
+          {
+            "entry": {
+              "item_id": "runeforged:ascension_stone",
+              "min_count": 1,
+              "max_count": 1,
+              "weight": 1.0
+            },
+            "weight": 20.0
+          }
+        ]
+      },
+      "equipment_reward": {
+        "chance_percent": 10.0,
+        "cursed_chance_percent": 20.0,
+        "magic_weight_percent": 80.0,
+        "rare_weight_percent": 20.0,
+        "legendary_weight_percent": 0.0
+      }
+    },
+    {
+      "tier_id": "t2",
+      "guaranteed_sets": [
+        {
+          "picks": 1,
+          "entries": [
+            {
+              "item_id": "runeforged:shaping_stone",
+              "min_count": 2,
+              "max_count": 4,
+              "weight": 1.0
+            },
+            {
+              "item_id": "runeforged:reinforcement_stone",
+              "min_count": 2,
+              "max_count": 4,
+              "weight": 1.0
+            }
+          ]
+        }
+      ],
+      "extra_rolls": [
+        {
+          "chance_percent": 24.0,
+          "entry": {
+            "item_id": "runeforged:shaping_stone",
+            "min_count": 1,
+            "max_count": 2,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 24.0,
+          "entry": {
+            "item_id": "runeforged:reinforcement_stone",
+            "min_count": 1,
+            "max_count": 2,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 12.0,
+          "entry": {
+            "item_id": "runeforged:tempering_stone",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 6.0,
+          "entry": {
+            "item_id": "runeforged:reforging_stone",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 6.0,
+          "entry": {
+            "item_id": "runeforged:stripping_stone",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 12.0,
+          "entry": {
+            "item_id": "runeforged:alien_orb",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 0.5,
+          "entry": {
+            "item_id": "runeforged:penance_stone",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 0.5,
+          "entry": {
+            "item_id": "runeforged:celestial_fragment",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 0.5,
+          "entry": {
+            "item_id": "runeforged:edict_stone",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 0.5,
+          "entry": {
+            "item_id": "runeforged:sealed_gem",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 0.5,
+          "entry": {
+            "item_id": "runeforged:infusion_gem",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 0.5,
+          "entry": {
+            "item_id": "runeforged:infused_gem_pool",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        }
+      ],
+      "ultra_rare_reward_group": {
+        "chance_percent": 0.3,
+        "entries": [
+          {
+            "entry": {
+              "item_id": "runeforged:penance_stone",
+              "min_count": 1,
+              "max_count": 1,
+              "weight": 1.0
+            },
+            "weight": 40.0
+          },
+          {
+            "entry": {
+              "item_id": "runeforged:celestial_fragment",
+              "min_count": 1,
+              "max_count": 1,
+              "weight": 1.0
+            },
+            "weight": 40.0
+          },
+          {
+            "entry": {
+              "item_id": "runeforged:edict_stone",
+              "min_count": 1,
+              "max_count": 1,
+              "weight": 1.0
+            },
+            "weight": 40.0
+          },
+          {
+            "entry": {
+              "item_id": "runeforged:sealed_gem",
+              "min_count": 1,
+              "max_count": 1,
+              "weight": 1.0
+            },
+            "weight": 40.0
+          },
+          {
+            "entry": {
+              "item_id": "runeforged:infusion_gem",
+              "min_count": 1,
+              "max_count": 1,
+              "weight": 1.0
+            },
+            "weight": 40.0
+          },
+          {
+            "entry": {
+              "item_id": "runeforged:infused_gem_pool",
+              "min_count": 1,
+              "max_count": 1,
+              "weight": 1.0
+            },
+            "weight": 40.0
+          },
+          {
+            "entry": {
+              "item_id": "runeforged:ascension_stone",
+              "min_count": 1,
+              "max_count": 1,
+              "weight": 1.0
+            },
+            "weight": 20.0
+          }
+        ]
+      },
+      "equipment_reward": {
+        "chance_percent": 20.0,
+        "cursed_chance_percent": 20.0,
+        "magic_weight_percent": 50.0,
+        "rare_weight_percent": 50.0,
+        "legendary_weight_percent": 0.0
+      }
+    },
+    {
+      "tier_id": "t1",
+      "guaranteed_sets": [
+        {
+          "picks": 1,
+          "entries": [
+            {
+              "item_id": "runeforged:tempering_stone",
+              "min_count": 1,
+              "max_count": 1,
+              "weight": 1.0
+            }
+          ]
+        }
+      ],
+      "extra_rolls": [
+        {
+          "chance_percent": 48.0,
+          "entry": {
+            "item_id": "runeforged:shaping_stone",
+            "min_count": 2,
+            "max_count": 4,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 48.0,
+          "entry": {
+            "item_id": "runeforged:reinforcement_stone",
+            "min_count": 2,
+            "max_count": 4,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 32.0,
+          "entry": {
+            "item_id": "runeforged:tempering_stone",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 12.0,
+          "entry": {
+            "item_id": "runeforged:reforging_stone",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 12.0,
+          "entry": {
+            "item_id": "runeforged:stripping_stone",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 24.0,
+          "entry": {
+            "item_id": "runeforged:alien_orb",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 1.5,
+          "entry": {
+            "item_id": "runeforged:penance_stone",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 1.5,
+          "entry": {
+            "item_id": "runeforged:celestial_fragment",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 1.5,
+          "entry": {
+            "item_id": "runeforged:edict_stone",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 1.5,
+          "entry": {
+            "item_id": "runeforged:sealed_gem",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 1.5,
+          "entry": {
+            "item_id": "runeforged:infusion_gem",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 1.5,
+          "entry": {
+            "item_id": "runeforged:infused_gem_pool",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        },
+        {
+          "chance_percent": 0.5,
+          "entry": {
+            "item_id": "runeforged:ascension_stone",
+            "min_count": 1,
+            "max_count": 1,
+            "weight": 1.0
+          }
+        }
+      ],
+      "ultra_rare_reward_group": {
+        "chance_percent": 0.3,
+        "entries": [
+          {
+            "entry": {
+              "item_id": "runeforged:penance_stone",
+              "min_count": 1,
+              "max_count": 1,
+              "weight": 1.0
+            },
+            "weight": 40.0
+          },
+          {
+            "entry": {
+              "item_id": "runeforged:celestial_fragment",
+              "min_count": 1,
+              "max_count": 1,
+              "weight": 1.0
+            },
+            "weight": 40.0
+          },
+          {
+            "entry": {
+              "item_id": "runeforged:edict_stone",
+              "min_count": 1,
+              "max_count": 1,
+              "weight": 1.0
+            },
+            "weight": 40.0
+          },
+          {
+            "entry": {
+              "item_id": "runeforged:sealed_gem",
+              "min_count": 1,
+              "max_count": 1,
+              "weight": 1.0
+            },
+            "weight": 40.0
+          },
+          {
+            "entry": {
+              "item_id": "runeforged:infusion_gem",
+              "min_count": 1,
+              "max_count": 1,
+              "weight": 1.0
+            },
+            "weight": 40.0
+          },
+          {
+            "entry": {
+              "item_id": "runeforged:infused_gem_pool",
+              "min_count": 1,
+              "max_count": 1,
+              "weight": 1.0
+            },
+            "weight": 40.0
+          },
+          {
+            "entry": {
+              "item_id": "runeforged:ascension_stone",
+              "min_count": 1,
+              "max_count": 1,
+              "weight": 1.0
+            },
+            "weight": 20.0
+          }
+        ]
+      },
+      "equipment_reward": {
+        "chance_percent": 35.0,
+        "cursed_chance_percent": 20.0,
+        "magic_weight_percent": 0.0,
+        "rare_weight_percent": 95.0,
+        "legendary_weight_percent": 5.0
+      }
+    }
+  ]
+}

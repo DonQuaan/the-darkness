@@ -1,0 +1,40 @@
+{
+  "parent": "chinhmod:bac5_cuoi_cung",
+  "display": {
+    "icon": {
+      "id": "elementalswords:fusion_sword"
+    },
+    "title": {
+      "text": "Hợp nhất bốn hành"
+    },
+    "description": {
+      "text": "Bậc 5: chế Kiếm Hợp Nhất từ bốn kiếm nguyên tố và một ngôi sao Nether."
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "elementalswords:fusion_sword"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 250,
+    "loot": [
+      "giap:sach/ngau_nhien"
+    ]
+  }
+}

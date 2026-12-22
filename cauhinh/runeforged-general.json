@@ -1,0 +1,217 @@
+{
+  "config_version": "0.2.1",
+  "_comment": [
+    "Core toggles and rates.",
+    "Set migrate_with_version to true to replace this file with new defaults when this config version changes.",
+    "Detailed tables stay in the other config files."
+  ],
+  "migrate_with_version": false,
+  "display": {
+    "_comment": [
+      "These four display switches allow personal feedback. Players may hide permitted displays.",
+      "welcome_message_mode: first_join_once (default), every_join, or disabled."
+    ],
+    "welcome_message_mode": "disabled",
+    "damage_popups_enabled": false,
+    "normal_monster_nameplates_enabled": false,
+    "elite_monster_nameplates_enabled": true,
+    "elite_boss_bars_enabled": true
+  },
+  "monster_progression": {
+    "_comment": [
+      "Monster scaling. random_bonus_levels_max applies before the dragon kill. Afterwards the maximum is 10."
+    ],
+    "levels_enabled": true,
+    "death_level_down_enabled": true,
+    "death_level_down": {
+      "_comment": [
+        "Death level down after monster damage.",
+        "trigger_window_seconds is the time after monster damage where death still lowers the player's level adjustment.",
+        "first_step is used with no current death level down.",
+        "low_repeat_target is the total reduction after dying again while reduced by first_step or less.",
+        "high_repeat_target is the total reduction after dying again while reduced by more than first_step.",
+        "min_adjustment is the lowest total death level adjustment.",
+        "recovery_levels_per_half_day controls how many levels recover every half game day."
+      ],
+      "trigger_window_seconds": 10,
+      "first_step": 2,
+      "low_repeat_target": 5,
+      "high_repeat_target": 10,
+      "min_adjustment": -10,
+      "recovery_levels_per_half_day": 1
+    },
+    "random_bonus_levels_max": 3,
+    "experience_bonus_per_monster_level_percent": 0.0,
+    "world_progression": {
+      "_comment": [
+        "World day and boss progression.",
+        "days_per_level controls how many overworld days grant +1 level.",
+        "day_level_cap applies to both normal day progression and post-dragon day progression.",
+        "World progression caps at 50 before the dragon kill, or global_level_cap if lower. Afterwards global_level_cap applies.",
+        "Manual overrides use global_level_cap. /rf level extra adds levels above the base cap. Elite drops still respect elite.max_drop_level."
+      ],
+      "days_per_level": 10,
+      "day_level_cap": 10,
+      "dragon_killed_level_bonus": 0,
+      "global_level_cap": 24
+    }
+  },
+  "elite": {
+    "_comment": [
+      "Random elites only. Guaranteed elites can still spawn. max_drop_level limits elite drops, not infusion or experience."
+    ],
+    "random_elites_enabled": false,
+    "random_elite_chunk_cap_enabled": true,
+    "base_spawn_chance_percent": 1.0,
+    "spawn_chance_per_level_percent": 0.02,
+    "max_random_elites_per_chunk": 1,
+    "max_extra_persistent_elites_per_chunk": 1,
+    "bonus_levels_per_affix": 10,
+    "max_drop_level": 100,
+    "currency_rolls_per_affix": 5,
+    "extra_base_loot_rolls": 4,
+    "experience_multiplier": 5.0,
+    "armor_drop_base_percent": 5.0,
+    "armor_drop_per_affix_percent": 5.0
+  },
+  "monster_equipment": {
+    "_comment": [
+      "Monster weapon and armor upgrades."
+    ],
+    "weapon_upgrades_enabled": false,
+    "armor_upgrades_enabled": false
+  },
+  "loot": {
+    "_comment": [
+      "Global loot multipliers."
+    ],
+    "monster_currency": {
+      "_comment": [
+        "Scales currency_drops chance."
+      ],
+      "enabled": true,
+      "chance_multiplier": 0.5
+    },
+    "elite_bonus": {
+      "_comment": [
+        "Extra elite-only rewards."
+      ],
+      "enabled": true,
+      "chance_multiplier": 0.5,
+      "count_multiplier": 1.0
+    },
+    "fishing": {
+      "_comment": [
+        "Fishing replacement pool."
+      ],
+      "enabled": true,
+      "replacement_chance_multiplier": 0.5,
+      "weights": {
+        "_comment": [
+          "Relative weights. 0 disables an entry. infusion_gem_weight also applies to the infused gem pool.",
+          "By default advanced_currency.fishing_weight follows half of ascension_stone_weight."
+        ],
+        "rare_iron_weapon_weight": 40.0,
+        "alien_cursed_iron_weapon_weight": 10.0,
+        "shaping_stone_weight": 10.0,
+        "reinforcement_stone_weight": 10.0,
+        "reforging_stone_weight": 10.0,
+        "tempering_stone_weight": 4.0,
+        "stripping_stone_weight": 5.0,
+        "alien_orb_weight": 5.0,
+        "edict_stone_weight": 2.5,
+        "penance_stone_weight": 2.5,
+        "celestial_fragment_weight": 2.5,
+        "sealed_gem_weight": 2.5,
+        "infusion_gem_weight": 2.5,
+        "ascension_stone_weight": 1.0
+      }
+    },
+    "chests": {
+      "_comment": [
+        "Runeforged chest bonus rolls."
+      ],
+      "enabled": true,
+      "extra_roll_chance_multiplier": 0.5,
+      "reward_count_multiplier": 1.0,
+      "ultra_rare_rewards_enabled": true,
+      "extra_weapon_rewards_enabled": true
+    },
+    "advanced_currency": {
+      "_comment": [
+        "Monster and elite multipliers are relative to the corresponding Ascension Stone chance. Minimum drop level remains 30.",
+        "Fishing weight, T1 extra chance (%) and T1 ultra-rare weight: -1 follows half of Ascension Stone, 0 disables, positive values override.",
+        "Explicit runeforged:advanced_currency_pool entries in a chest group replace that group's automatic roll.",
+        "Pool and rune weights are nonnegative integers. Pick a category first, then a rune if applicable."
+      ],
+      "monster_multiplier": 0.5,
+      "elite_multiplier": 0.5,
+      "fishing_weight": -1.0,
+      "t1_extra_chance_percent": -1.0,
+      "t1_rare_weight": -1.0,
+      "pool": {
+        "rune_gems": 75,
+        "sanctification_gem": 14,
+        "omen_of_fate": 10,
+        "celestial_mirror": 1,
+        "rune_weights": {
+          "rune_gem_foundation": 1,
+          "rune_gem_military": 1,
+          "rune_gem_molten": 1,
+          "rune_gem_purification": 1,
+          "rune_gem_resonance": 1,
+          "rune_gem_bloodthirst": 1,
+          "rune_gem_ancient": 1,
+          "rune_gem_nature": 1
+        }
+      }
+    }
+  },
+  "combat": {
+    "_comment": [
+      "Combat tuning.",
+      "weapon_skills_enabled toggles all right-click weapon skills.",
+      "infusion_enabled keeps existing infusion effects, but when false it hides infusion and stops new progress."
+    ],
+    "weapon_skills_enabled": true,
+    "infusion_enabled": true,
+    "monster_damage_soft_cap": {
+      "_comment": [
+        "Monster damage falloff.",
+        "Thresholds are cumulative total damage.",
+        "Hard / monster-level threshold bonus percents add together before special multipliers apply."
+      ],
+      "enabled": true,
+      "hard_difficulty_threshold_bonus_percent": 25.0,
+      "threshold_bonus_per_monster_level_percent": 0.5,
+      "segments": [
+        {
+          "up_to_total_damage": 12.0,
+          "multiplier": 1.0
+        },
+        {
+          "up_to_total_damage": 18.0,
+          "multiplier": 0.6
+        },
+        {
+          "up_to_total_damage": 24.0,
+          "multiplier": 0.4
+        },
+        {
+          "up_to_total_damage": 32.0,
+          "multiplier": 0.3
+        },
+        {
+          "up_to_total_damage": -1.0,
+          "multiplier": 0.2
+        }
+      ]
+    },
+    "resistance": {
+      "_comment": [
+        "Weakness popup threshold."
+      ],
+      "weakness_display_threshold_percent": -20.0
+    }
+  }
+}

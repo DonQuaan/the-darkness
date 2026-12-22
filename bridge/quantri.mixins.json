@@ -2,6 +2,9 @@
   "required": true,
   "package": "quantri.mixin",
   "compatibilityLevel": "JAVA_25",
-  "server": ["NoiseColumnMixin", "PlayerListMixin", "ServerPlayerMixin"],
+  "server": [
+    "AbstractVillagerAccessor", "AnvilMenuMixin", "BaseSpawnerMixin", "ContainerMenuMixin", "CrafterBlockMixin", "GrindstoneMenuMixin", "ItemCombinerMenuMixin", "ItemMixin",
+    "LivingEntityMixin", "McEndgameDamageMixin", "NoiseColumnMixin", "PlayerListMixin", "RepairItemRecipeMixin", "ResultSlotAccessor", "RuneforgedGiantMixin", "RuneforgedHealthMixin", "ServerPlayerMixin", "StructureSetMixin", "StructureTemplateManagerMixin", "SurfaceExtensionsMixin", "TrialSpawnerMixin"
+  ],
   "injectors": { "defaultRequire": 1 }
 }

@@ -1,0 +1,39 @@
+{
+ "type": "minecraft:generic",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:enchanted_book",
+     "modifier": {
+      "type": "minecraft:set_components",
+      "components": {
+       "minecraft:item_name": {
+        "text": "Sách Thanh Tẩy",
+        "color": "aqua"
+       },
+       "minecraft:lore": [
+        {
+         "text": "Xoá 1 dòng xấu nặng nhất của giáp hên xui.",
+         "color": "gray",
+         "italic": false
+        },
+        {
+         "text": "Ở đe: 1 cuốn, 5 cấp kinh nghiệm.",
+         "color": "gray",
+         "italic": false
+        }
+       ],
+       "minecraft:max_stack_size": 16,
+       "minecraft:custom_data": {
+        "giap_sach": "thanh_tay"
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

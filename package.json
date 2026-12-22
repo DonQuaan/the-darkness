@@ -1,9 +1,9 @@
 {
   "name": "the-darkness",
   "private": true,
-  "version": "0.11.0",
+  "version": "0.12.0",
   "scripts": {
-    "deploy": "wrangler deploy",
+    "deploy": "python -I tools/goi_cai.py && wrangler deploy",
     "dev": "wrangler dev",
     "typecheck": "tsc --noEmit"
   },

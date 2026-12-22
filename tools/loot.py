@@ -1,16 +1,25 @@
-"""Sinh datapack thưởng "bonusloot": giữ NGUYÊN loot gốc (vanilla + mod công trình), nối thêm phần thưởng theo thế giới và độ khó.
+"""Sinh datapack thưởng "bonusloot": giữ loot gốc (vanilla + mod công trình), nối thêm phần thưởng theo thế giới và độ khó.
 
-Mỗi rương thuộc một thế giới (o = Overworld, n = Nether, e = End) và một bậc 1-4 (nhỏ/yếu -> lớn/khó). Rương bậc nào cũng có thể ra
-đồ hiếm, sử thi, huyền thoại; bậc và thế giới chỉ đổi tỷ lệ (bảng ODDS).
-Dùng: python -I tools/loot.py
+Mỗi rương thuộc một thế giới (o = Overworld, n = Nether, e = End) và một bậc 1-4 (nhỏ/yếu -> lớn/khó). Bậc nào cũng có thể ra đồ khá;
+đồ hiếm, sử thi tăng theo bậc; huyền thoại CHỈ ở bậc 4. Lootr cho mỗi người một phần rương riêng nên tỷ lệ tính theo đầu người (--uoc-tinh).
+Loot gốc của mod mới (NEW) bị gọt ở rương dễ: bậc 1-2 bỏ đồ quá hào phóng (netherite, giáp/đồ kim cương, táo phép, elytra, totem...),
+bậc 3 bỏ nhóm netherite/táo phép/elytra/totem và giảm nửa đồ kim cương.
+Dùng: python -I tools/loot.py [thư mục ra]
+      python -I tools/loot.py --uoc-tinh quet_o.json [quet_n.json quet_e.json]   ước số rương một người cần (kết quả của quet_cong_trinh.py)
 """
-import io, json, pathlib, re, shutil, urllib.request, zipfile
+import collections, io, itertools, json, pathlib, re, shutil, sys, urllib.request, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PACK = ROOT / "datapacks" / "bonusloot"
 MANIFEST = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"
-SKIP = ("dispenser", "pot", "spawn_bonus_chest", "trial_chambers/spawner", "trial_chambers/entrance", "archaeology", "mvs:empty",
-        "barrel_empty")
+SKIP = ("dispenser", "pot", "spawn_bonus_chest", "trial_chambers/spawner", "trial_chambers/entrance", "archaeology", "archaelogy",
+        "mvs:empty", "barrel_empty")
+# bảng chức năng của mod hỗ trợ (Lootr: cánh End ship, cúp; rương trong làng của Arcana Novum...): không đụng
+SKIP_NS = {"lootr", "farmingforblockheads", "arcananovum"}
+# mod mới: bảng không phải rương (chìa khoá, bản đồ, đạn spawner, phần thưởng spawner thử thách có thể cày lặp)
+NOT_CHEST = re.compile(r"keys/|special_items|charts?/|maps?/|villagers/|spawner|trial_reward|gameplay|entities|blocks/|vault|gift")
+NEW = {"nova_structures", "ddd", "mns", "mos", "structory_towers", "structory", "friendsandfoes", "icewarrior", "magicalscepter",
+       "relics_artifacts", "lunareclipse.watching", "ecologics", "illager_arena", "roguelike"}
 TIERS = {
     4: ("ancient_city", "ancient_cities", "end_city", "treasure", "ominous", "reward_rare", "reward_unique", "mansion"),
     3: ("bastion", "stronghold", "nether", "fortress", "trial_chambers", "reward", "end", "cities"),
@@ -28,13 +37,34 @@ FIXED = {
             3: "cathedral_rare crystal rare large_floating_island/geode_cache",
             2: "ocean_tower/uncommon red_tower/uncommon jungle_tower cartographer_tower pillager floating_islands large_carts "
                "large_carts_2 houses_rare swamps large_floating_island/study"},
+    # rương Roguelike do mã của mod điền (cấu hình roguelike_loot=false để chỉ còn bảng này); bảng gốc rỗng, "2" là độ khó cao
+    "roguelike": {3: "chests/armor2 chests/weapon2 chests/tool2 chests/ore2", 2: "chests/armor1 chests/weapon1 chests/tool1 chests/ore1 chests/brewing"},
 }
+# công trình khó (theo tên trong đường dẫn bảng loot) của mod mới: bậc nền; cộng/trừ theo từ khoá của rương
+BASE4 = ("end_castle", "lone_citadel", "trident_trial", "dungeon_liv4", "dungeon_7", "large_arena", "dragon_hoard", "royalty", "boss")
+BASE3 = ("stray_fort", "catacomb", "creeping_crypt", "illager_manor", "witch_villa", "toxic_lair", "nether_keep",
+         "piglin_donjon", "sealing_halls", "shrine_tower", "bunker", "monolithic", "wizard", "dungeon_liv3", "dungeon_5", "dungeon_6",
+         "ocean_temple", "atlantis", "church", "tomb", "illager_hideout", "mega_", "citadel", "castle", "fortress")
+BASE2 = ("crypt", "shrine", "tower", "nether_port", "piglin", "cave_chamber", "ruin", "badland", "dungeon", "temple", "hideout", "outpost",
+         "barracks", "manor", "residence", "lair", "villa", "arena", "wreck", "ship", "fort", "stray", "witch", "spider", "library", "forge")
+UP = re.compile(r"treasure|tresure|hoard|ominous|heart|greater|reliquary|boss|altar|master|legend|royal|unique|inner|sacristy")
+DOWN = re.compile(r"lesser|supply|food|trash|junk|kitchen|barrel|stock|common|basic|farm|meat|veg|water|mining|pantry|cargo|plunder|"
+                  r"brew|raw|utility|small|minor|camp|generic|bar$|liv1")
+# bảng bị bảng khác gọi nhưng thật ra cũng gắn thẳng vào rương trong thế giới (đo bằng quet_cong_trinh.py): vẫn thêm thưởng cho chúng;
+# bảng gọi chúng thì khỏi thêm lần nữa
+DIRECT = {"mes:mega_ship_crate", "minecraft:chests/end_city_treasure", "minecraft:chests/ruined_portal", "minecraft:chests/shipwreck_supply",
+          "minecraft:chests/simple_dungeon", "minecraft:chests/underwater_ruin_big", "minecraft:chests/underwater_ruin_small",
+          *(f"nova_structures:chests/dungeon_{i}" for i in range(1, 8)), "nova_structures:chests/ruin_loot_master",
+          "structory:mood/farmer", "structory:mood/fisherman", "structory:mood/grassy"}
 NUMBERS = {"count", "rolls", "bonus_rolls", "levels", "damage", "amount", "min", "max"}
-NETHER = {"nether", "bastion", "crimson", "warped", "basalt", "soul", "wasteland", "hoglin"}
-# phần trăm mỗi rương ra thêm: đồ khá (số lượt), hiếm, sử thi, huyền thoại
-ODDS = {"o": {1: (1, 6, 0.6, 0.05), 2: (1, 16, 2, 0.2), 3: (2, 35, 6, 0.8), 4: (2, 70, 14, 2)},
-        "n": {1: (1, 10, 1, 0.1), 2: (2, 24, 4, 0.4), 3: (2, 45, 9, 1.2), 4: (2, 85, 20, 3)},
-        "e": {1: (1, 14, 2, 0.2), 2: (2, 32, 6, 0.6), 3: (2, 60, 14, 2), 4: (3, 100, 30, 5)}}
+NETHER = {"nether", "bastion", "crimson", "warped", "basalt", "soul", "wasteland", "hoglin", "piglin", "keep", "port"}
+# phần trăm mỗi rương ra thêm: (số lượt đồ khá, hiếm, sử thi, huyền thoại, sách giáp). Huyền thoại chỉ có ở bậc 4. Chỉnh bằng --uoc-tinh
+# theo số rương đo được: đủ bộ giáp kim cương+ khoảng 90 rương/người, một món huyền thoại khoảng 450 rương/người (đo thật 266 khi huyền thoại bậc 4 là 2,6/3,3/5,5 %; đã hạ ×0,6, chưa đo lại).
+ODDS = {"o": {1: (1, 4, 0.4, 0, 1), 2: (1, 10, 1.2, 0, 4), 3: (2, 24, 4, 0, 7), 4: (2, 48, 10, 1.6, 15)},
+        "n": {1: (1, 7, 0.6, 0, 1), 2: (2, 16, 2.4, 0, 4), 3: (2, 30, 6, 0, 7), 4: (2, 60, 14, 2, 15)},
+        "e": {1: (1, 10, 1.2, 0, 1), 2: (2, 22, 4, 0, 4), 3: (2, 40, 9, 0, 7), 4: (3, 72, 20, 3.3, 15)}}
+BOOK = "giap:sach/ngau_nhien"  # bảng của mod quantri (datapack canbang)
+DIM_SHARE = {"o": 0.6, "n": 0.25, "e": 0.15}  # giả định: phần rương một người mở ở mỗi chiều (--uoc-tinh)
 
 
 def get(url):
@@ -57,9 +87,15 @@ def chest_tables(z):
         parts = name.split("/")
         if len(parts) > 3 and parts[0] == "data" and parts[2] == "loot_table" and name.endswith(".json"):
             table = json.loads(z.read(name))
-            kind = table.get("type", "" if parts[1] not in FIXED else "chest")
-            if kind.removeprefix("minecraft:") == "chest":
-                yield f"{parts[1]}:{'/'.join(parts[3:])[:-5]}", name, table
+            path = "/".join(parts[3:])[:-5]
+            ns = parts[1]
+            if ns in SKIP_NS:
+                continue
+            kind = (table.get("type") or "").removeprefix("minecraft:")
+            # bảng không ghi "type" hoặc "generic" của mod mới thường là rương; lọc bằng tên
+            chest = kind == "chest" or (kind in ("", "generic") and (ns in FIXED or ns in NEW) and not NOT_CHEST.search(path))
+            if chest and not (ns in NEW and NOT_CHEST.search(path)):
+                yield f"{ns}:{path}", name, table
 
 
 def modernize(node, key=""):
@@ -95,9 +131,14 @@ def place_of(table_id):
     """(thế giới, bậc) của một bảng loot."""
     ns, path = table_id.split(":", 1)
     words = set(re.split(r"[/_]", path))
-    dim = "e" if ns == "mes" or "end" in words else "n" if ns == "formationsnether" or (words & NETHER and ns != "mvs") else "o"
+    dim = "e" if ns == "mes" or "end" in words else "n" if ns in ("formationsnether", "mns") or (words & NETHER and ns != "mvs") else "o"
     if ns in FIXED:
         return dim, next((t for t, names in FIXED[ns].items() if path in names.split()), 1)
+    if ns in NEW:
+        base = 4 if any(k in path for k in BASE4) else 3 if any(k in path for k in BASE3) else 2 if any(k in path for k in BASE2) else 1
+        liv = re.search(r"liv([1-4])", path)  # Deadly Deadly Dungeon tự đánh số bậc
+        base = int(liv[1]) if liv else base
+        return dim, max(1, min(4, base + bool(UP.search(path)) - bool(DOWN.search(path)) * (base > 1)))
     tier = next((t for t, keys in TIERS.items() if any(k in path for k in keys)), 1)
     if ns == "repurposed_structures" and dim == "n" and ("ruins/" in path or "strongholds" in path and "library" not in path):
         return dim, 1 if "ruins/" in path else 2  # phế tích mọc dày, hầm ngầm có hơn 30 rương: mỗi rương ít đồ xịn hơn
@@ -106,6 +147,29 @@ def place_of(table_id):
     if ns == "repurposed_structures" and dim != "o" and "village" not in path and "camp" not in path:
         tier = max(tier, 3 if dim == "e" else 2)
     return dim, tier
+
+
+TOP = re.compile(r"minecraft:(netherite_|enchanted_golden_apple|elytra|totem_of_undying|nether_star|beacon|heavy_core|dragon_head|mace$|trident$)")
+GEAR = re.compile(r"minecraft:diamond_(helmet|chestplate|leggings|boots|sword|axe|pickaxe|shovel|hoe)$")
+
+
+def trim(node, tier):
+    """Gọt loot gốc quá hào phóng: bậc 1-2 bỏ netherite/táo phép/elytra/totem... và đồ kim cương; bậc 3 bỏ nhóm đầu, đồ kim cương giảm nửa
+    trọng số; bậc 4 giữ."""
+    if isinstance(node, list):
+        out = []
+        for e in node:
+            if isinstance(e, dict) and e.get("type", "").removeprefix("minecraft:") == "item":
+                name = e.get("name", "")
+                if (TOP.match(name) and tier <= 3) or (GEAR.match(name) and tier <= 2):
+                    continue
+                if GEAR.match(name) and tier == 3:
+                    e = {**e, "weight": max(1, e.get("weight", 1) // 2)}
+            out.append(trim(e, tier))
+        return out
+    if isinstance(node, dict):
+        return {k: trim(v, tier) if k in ("pools", "entries", "children", "value") else v for k, v in node.items()}
+    return node
 
 
 def fn(kind, **args):
@@ -118,7 +182,7 @@ def uniform(low, high):
 
 def item(name, weight, low=1, high=1, functions=()):
     fns = list(functions) + ([fn("set_count", count=uniform(low, high))] if high > 1 else [])
-    return {"type": "minecraft:item", "name": "minecraft:" + name, "weight": weight, **({"modifier": fns} if fns else {})}
+    return {"type": "minecraft:item", "name": name if ":" in name else "minecraft:" + name, "weight": weight, **({"modifier": fns} if fns else {})}
 
 
 def magic(low, high):
@@ -129,7 +193,24 @@ def gear(material, weight, low, high, kinds):
     return [item(f"{material}_{k}", weight, functions=magic(low, high)) for k in kinds.split()]
 
 
+def mod(names, weight=1, enchant=None):
+    """Món của mod khác: names là 'mod:ten mod:ten ...'; enchant = (thấp, cao) nếu cho phù phép."""
+    return [item(n, weight, functions=magic(*enchant) if enchant else ()) for n in names.split()]
+
+
 ARMOR, TOOLS = "helmet chestplate leggings boots", "sword pickaxe axe shovel"
+WE = "battleaxe broadsword glaive greatsword halberd hammer hatchet katana longsword morningstar rapier scythe sickle warhammer"
+RF = "ruby emerald lapis_lazuli obsidian amethyst"
+
+
+def we(material):
+    return " ".join(f"weaponsexpanded:{material}_{k}" for k in WE.split())
+
+
+def rf(kinds, lesser=""):
+    return " ".join(f"runeforged:{lesser}{m}_{k}" for m in RF.split() for k in kinds.split())
+
+
 GOOD = {
     "o": [item("bread", 14, 3, 7), item("iron_ingot", 20, 2, 7), item("gold_ingot", 14, 2, 6), item("emerald", 14, 2, 6),
           item("arrow", 8, 8, 20), item("experience_bottle", 10, 2, 6), item("diamond", 5, 1, 2), item("name_tag", 3),
@@ -141,31 +222,61 @@ GOOD = {
           item("ender_pearl", 14, 4, 10), item("shulker_shell", 9, 1, 2), item("golden_carrot", 10, 8, 16),
           item("end_crystal", 6), item("firework_rocket", 14, 12, 32)],
 }
+# Đồ của mod vũ khí/phép/di vật, mỗi bảng con chiếm một phần nhỏ của bảng cha (số "w" trong RARE/EPIC/GOOD)
+MOD_GOOD = (mod(we("stone") + " " + we("copper") + " " + rf("sword axe dagger", "lesser_") + " shields:copper_shield "
+                "xercatools:stone_knife xercatools:copper_knife enchantable_staffs:iron_staff", 1)
+            + mod("relics_artifacts:torch_charm relics_artifacts:wind_charm", 2))
+MOD_RARE = (mod(we("iron"), 1, (15, 28)) + mod(we("diamond"), 1, (12, 25))
+            + mod("elementalswords:air_sword elementalswords:earth_sword elementalswords:fire_sword elementalswords:water_sword", 3)
+            + mod(rf("sword axe spear"), 1, (15, 25))
+            + mod("enchantable_staffs:iron_staff enchantable_staffs:gold_staff magicalscepter:magical_scepter", 3, (10, 20))
+            + mod("relics_artifacts:feather_pendant relics_artifacts:ring_of_recall relics_artifacts:travelers_ring "
+                  "relics_artifacts:spider_talisman relics_artifacts:magnet_core relics_artifacts:chrono_watch", 2)
+            + mod("xercatools:diamond_knife xercatools:diamond_scythe xercatools:diamond_warhammer xercatools:ender_bow "
+                  "xercatools:grab_hook", 2, (10, 20))
+            + mod("shields:diamond_shield shields:gold_shield", 3, (10, 20))
+            + mod("nycto:vampiric_dagger nycto:halberd", 2, (10, 20))
+            + mod("uselessreptile:dragon_chestplate_iron uselessreptile:dragon_helmet_iron uselessreptile:dragon_chestplate_gold "
+                  "uselessreptile:dragon_helmet_gold uselessreptile:dragon_tail_armor_iron", 1))
+MOD_EPIC = (mod(we("netherite"), 1, (20, 35))
+            + mod("elementalswords:fusion_sword", 3, (20, 30))
+            + mod("enchantable_staffs:reinforced_iron_staff enchantable_staffs:reinforced_gold_staff enchantable_staffs:netherite_staff "
+                  "enchantable_staffs:plated_netherite_staff magicalscepter:arcane_scepter magicalscepter:charged_arcane_scepter", 2, (20, 30))
+            + mod("shields:netherite_shield shields:plated_diamond_shield shields:plated_netherite_shield", 2, (20, 30))
+            + mod("lost_relics:cursed_amulet lost_relics:smoking_mirror lost_relics:triple_toothed_snake lost_relics:turquoise_eye "
+                  "relics_artifacts:ashen_idol relics_artifacts:void_crystal relics_artifacts:ghast_mantle", 2)
+            + mod("xercatools:netherite_knife xercatools:netherite_scythe xercatools:netherite_warhammer", 2, (20, 30))
+            + mod("nycto:vampire_hunter_helmet nycto:vampire_hunter_chestplate nycto:vampire_hunter_leggings nycto:vampire_hunter_boots",
+                  1, (15, 25))
+            + mod("uselessreptile:dragon_chestplate_diamond uselessreptile:dragon_helmet_diamond uselessreptile:dragon_tail_armor_diamond "
+                  "uselessreptile:dragon_chestplate_netherite uselessreptile:dragon_helmet_netherite", 1))
 RARE = {
-    "o": gear("iron", 3, 20, 30, ARMOR + " " + TOOLS) + gear("diamond", 3, 12, 25, ARMOR + " " + TOOLS) + [
+    "o": gear("iron", 3, 20, 30, ARMOR + " " + TOOLS) + gear("diamond", 18, 12, 25, ARMOR) + gear("diamond", 3, 12, 25, TOOLS) + [
         item("book", 22, functions=magic(20, 30)), item("diamond", 16, 2, 5), item("golden_apple", 14, 1, 3),
         item("bow", 5, functions=magic(20, 30)), item("crossbow", 5, functions=magic(20, 30)), item("lapis_block", 5, 1, 3),
         item("spyglass", 2), item("netherite_scrap", 2)],
-    "n": gear("diamond", 4, 18, 30, ARMOR + " " + TOOLS) + [
+    "n": gear("diamond", 24, 18, 30, ARMOR) + gear("diamond", 4, 18, 30, TOOLS) + [
         item("book", 20, functions=magic(25, 35)), item("netherite_scrap", 16, 1, 2), item("golden_apple", 16, 2, 4),
         item("diamond", 14, 3, 6), item("wither_skeleton_skull", 6), item("ancient_debris", 8),
         item("crossbow", 6, functions=magic(25, 35)), item("netherite_upgrade_smithing_template", 5)],
-    "e": gear("diamond", 5, 25, 39, ARMOR + " " + TOOLS) + [
+    "e": gear("diamond", 30, 25, 39, ARMOR) + gear("diamond", 5, 25, 39, TOOLS) + [
         item("book", 24, functions=magic(30, 45)), item("diamond", 14, 5, 10), item("shulker_shell", 14, 2, 4),
         item("netherite_scrap", 12, 1, 3), item("golden_apple", 10, 3, 6), item("shulker_box", 6), item("ghast_tear", 5, 2, 5),
         item("spire_armor_trim_smithing_template", 5), item("netherite_upgrade_smithing_template", 5)],
 }
 EPIC = {
-    "o": gear("netherite", 1, 15, 25, ARMOR + " " + TOOLS) + [
+    "o": gear("netherite", 6, 15, 25, ARMOR) + gear("netherite", 1, 15, 25, TOOLS) + [
         item("totem_of_undying", 10), item("enchanted_golden_apple", 9), item("netherite_ingot", 7), item("diamond_block", 10, 1, 2),
         item("trident", 5, functions=magic(20, 30)), item("heart_of_the_sea", 3), item("netherite_upgrade_smithing_template", 8)],
-    "n": gear("netherite", 2, 20, 30, ARMOR + " " + TOOLS) + [
+    "n": gear("netherite", 12, 20, 30, ARMOR) + gear("netherite", 2, 20, 30, TOOLS) + [
         item("netherite_ingot", 14, 1, 2), item("enchanted_golden_apple", 10, 1, 2), item("totem_of_undying", 8),
         item("wither_skeleton_skull", 8, 1, 2), item("heavy_core", 3), item("diamond_block", 9, 1, 3), item("beacon", 1)],
-    "e": gear("netherite", 3, 25, 39, ARMOR + " " + TOOLS) + [
-        item("elytra", 14), item("netherite_ingot", 14, 1, 3), item("enchanted_golden_apple", 11, 1, 3), item("totem_of_undying", 9, 1, 2),
+    # không còn elytra: cánh chỉ từ tàu End và món huyền thoại
+    "e": gear("netherite", 18, 25, 39, ARMOR) + gear("netherite", 3, 25, 39, TOOLS) + [
+        item("netherite_ingot", 14, 1, 3), item("enchanted_golden_apple", 11, 1, 3), item("totem_of_undying", 9, 1, 2),
         item("diamond_block", 9, 2, 4), item("dragon_head", 4), item("nether_star", 3), item("mace", 2, functions=magic(20, 30))],
 }
+MOD_SHARE = {"kha": 8, "hiem": 24, "su_thi": 14}  # trọng số bảng đồ mod trong bảng cha (bảng cha tổng khoảng 100-140 => 6-15 %)
 
 
 def legend(name, title, lore, enchants, *bonus):
@@ -173,7 +284,8 @@ def legend(name, title, lore, enchants, *bonus):
     fns = [fn("set_name", target="custom_name", name={"text": title, "color": "gold", "bold": True, "italic": False}),
            fn("set_lore", mode="replace_all", lore=[{"text": lore, "color": "gray", "italic": True},
                                                    {"text": "Huyền thoại", "color": "light_purple", "italic": False}]),
-           fn("set_enchantments", enchantments={"minecraft:" + k: v for k, v in enchants.items()})]
+           fn("set_enchantments", enchantments={"minecraft:" + k: v for k, v in enchants.items()}),
+           fn("set_custom_data", tag="{huyen_thoai:1b}")]  # dấu để phân biệt món huyền thoại (test_loot.py đếm theo dấu này)
     if bonus:
         fns.append(fn("set_attributes", replace=False, modifiers=[
             {"attribute": "minecraft:" + a, "id": f"bonus:{a}_{slot}", "operation": op, "amount": n, "slot": slot}
@@ -220,56 +332,218 @@ LEGEND = {
 }
 
 
-def dump(rel, data):
-    p = PACK / rel
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(data, indent=1), encoding="utf-8")
-
-
 def chance(table, percent):
     w = round(percent * 100)
     return {"rolls": 1, "entries": [{"type": "minecraft:loot_table", "value": table, "weight": w}]
             + ([{"type": "minecraft:empty", "weight": 10000 - w}] if w < 10000 else [])}
 
 
-def main():
+def bonus_tables():
+    """Mọi bảng thưởng: {đường dẫn trong gói (không có data/bonus/loot_table/): bảng}."""
+    chest = lambda *pools: {"type": "minecraft:chest", "pools": list(pools)}
+    out = {}
+    for dim, tiers in ODDS.items():
+        mods = {"kha": MOD_GOOD, "hiem": MOD_RARE, "su_thi": MOD_EPIC}
+        for kind, rows in mods.items():
+            out[f"{dim}/mod_{kind}"] = chest({"rolls": 1, "entries": rows})
+        pools = {"kha": GOOD[dim], "hiem": RARE[dim], "su_thi": EPIC[dim]}
+        for kind, rows in pools.items():  # đồ mod chiếm phần nhỏ trong bảng cha
+            out[f"{dim}/{kind}"] = chest({"rolls": 1, "entries": rows + [
+                {"type": "minecraft:loot_table", "value": f"bonus:{dim}/mod_{kind}", "weight": MOD_SHARE[kind]}]})
+        out[f"{dim}/huyen_thoai"] = chest({"rolls": 1, "entries": LEGEND[dim]})
+        for tier, (rolls, rare, epic, leg, book) in tiers.items():
+            out[f"{dim}/bac{tier}"] = chest(
+                {"rolls": rolls, "entries": GOOD[dim] + [{"type": "minecraft:loot_table", "value": f"bonus:{dim}/mod_kha", "weight": MOD_SHARE["kha"]}]},
+                chance(f"bonus:{dim}/hiem", rare), chance(f"bonus:{dim}/su_thi", epic),
+                *([chance(f"bonus:{dim}/huyen_thoai", leg)] if leg else []), *([chance(BOOK, book)] if book else []))
+    return out
+
+
+def chance_of(node):
+    """Xác suất của điều kiện random_chance trên entry/pool (điều kiện khác coi như đạt)."""
+    p = 1.0
+    conds = node.get("conditions", []) + ([node["condition"]] if "condition" in node else [])
+    for c in conds:
+        if isinstance(c, dict) and c.get("condition", c.get("type", "")).removeprefix("minecraft:") == "random_chance" and isinstance(c.get("chance"), (int, float)):
+            p *= c["chance"]
+    return p
+
+
+def mean(v):
+    """Giá trị trung bình của số lượt: số, constant, uniform (min/max hoặc min_inclusive/max_inclusive), binomial."""
+    if not isinstance(v, dict):
+        return v
+    kind = v.get("type", "").removeprefix("minecraft:")
+    if kind == "binomial":
+        return mean(v["n"]) * mean(v["p"])
+    if kind == "constant" or "value" in v:
+        return mean(v["value"])
+    return (mean(v.get("min", v.get("min_inclusive", 1))) + mean(v.get("max", v.get("max_inclusive", 1)))) / 2
+
+
+def expect(table, lib, items=None, refs=None):
+    """Số lần kỳ vọng trong một lần mở rương: món có tên khớp `items`, hoặc dòng gọi bảng khớp `refs` (mỗi lần trúng tính 1)."""
+    total = 0.0
+    for pool in table.get("pools", []):
+        rolls = mean(pool.get("rolls", 1))
+        entries = pool.get("entries", [])
+        weight = sum(e.get("weight", 1) for e in entries) or 1
+        for e in entries:
+            kind = e["type"].removeprefix("minecraft:")
+            share = rolls * chance_of(pool) * chance_of(e) * e.get("weight", 1) / weight
+            if kind == "item" and items and items.search(e["name"]):
+                total += share
+            elif kind == "loot_table":
+                ref = e.get("value") or e.get("name") or ""
+                if not isinstance(ref, str):  # bảng viết thẳng trong entry (dict, hoặc danh sách pool)
+                    if isinstance(ref, dict) or (ref and not isinstance(ref[0], str)):
+                        total += share * expect(ref if isinstance(ref, dict) else {"pools": ref}, lib, items, refs)
+                    continue
+                ref = ref if ":" in ref else "minecraft:" + ref
+                if refs and refs.search(ref):
+                    total += share
+                elif ref in lib:
+                    total += share * expect(lib[ref], lib, items, refs)
+    return total
+
+
+def mixes(paths):
+    """Số rương theo bảng loot ở mỗi thế giới, từ kết quả quet_cong_trinh.py: {thế giới: Counter(bảng -> số rương)}."""
+    mix = {}
+    known = set((ROOT / ".ai-tmp" / "loot-tables.txt").read_text(encoding="utf-8").split()[1::2])
+    for path in paths:
+        counts = collections.Counter()
+        for struct in json.loads(pathlib.Path(path).read_text(encoding="utf-8"))["chests"].values():
+            counts.update({t: n for t, n in struct.items() if t in known})  # bỏ bình, máy bắn tên, khảo cổ...
+        dim = max("one", key=lambda d: sum(n for t, n in counts.items() if place_of(t)[0] == d))
+        mix[dim] = counts
+        print(f"{path}: {sum(counts.values())} rương, thế giới {dim}")
+    return mix
+
+
+def solve(rate, mix):
+    """rate(thế giới, bảng) -> ({mảnh giáp: xác suất mỗi rương}, xác suất huyền thoại) cho từng bảng; trung bình theo số rương đo được và
+    DIM_SHARE. Trả (số rương đủ 4 mảnh, số rương ra 1 huyền thoại, xác suất từng mảnh)."""
+    total = sum(DIM_SHARE[d] for d in mix)
+    q, leg = dict.fromkeys(ARMOR.split(), 0.0), 0.0
+    for dim, counts in mix.items():
+        n = sum(counts.values())
+        for table, c in counts.items():
+            pieces, l = rate(dim, table)
+            w = DIM_SHARE[dim] / total * c / n
+            leg += w * l
+            for k in q:
+                q[k] += w * pieces[k]
+    ps = list(q.values())  # thời gian chờ đủ 4 mảnh = bao hàm-loại trừ của các phân phối hình học
+    need = sum((-1) ** (len(c) + 1) / sum(c) for r in range(1, 5) for c in itertools.combinations(ps, r) if sum(c))
+    return need, 1 / leg if leg else float("inf"), q
+
+
+def estimate(paths):
+    """Ước theo công thức trên bảng đã vá (loot gốc + thưởng thêm): số rương một người cần để đủ giáp kim cương+ và để có huyền thoại."""
+    _, patched, _, _ = build()
+    lib = {tid: t for tid, (_, t) in patched.items()} | {f"bonus:{k}": v for k, v in bonus_tables().items()}
+    pat = {k: re.compile(rf"(diamond|netherite)_{k}$") for k in ARMOR.split()}
+    legend_ref = re.compile(r"huyen_thoai$")
+    cache = {}
+
+    def rate(dim, table):
+        if table not in cache:
+            t = lib.get(table)
+            cache[table] = ({k: expect(t, lib, p) for k, p in pat.items()}, expect(t, lib, refs=legend_ref)) if t else ({k: 0.0 for k in pat}, 0.0)
+        return cache[table]
+
+    need, leg, q = solve(rate, mixes(paths))
+    print("xác suất mỗi rương ra từng mảnh giáp kim cương+:", {k: f"{v * 100:.2f}%" for k, v in q.items()})
+    print(f"(công thức, gồm loot gốc) đủ 4 mảnh giáp kim cương+: {need:.0f} rương/người; 1 món huyền thoại: {leg:.0f} rương/người")
+
+
+def boss_drops():
+    """Rơi từ boss giữ nguyên, trừ thứ quá lố: Redstone Golem/Monstrosity rơi netherite ingot gần như chắc chắn (2-5 thỏi) mỗi lần hạ.
+    Hạ còn 25 % cho golem, 1-2 thỏi cho Monstrosity. Trả {tên tệp: bảng}."""
+    out = {}
+    for jar in sorted((ROOT / "server-mods").glob("redstone-golem*.jar")):
+        with zipfile.ZipFile(jar) as z:
+            for name in z.namelist():
+                if re.fullmatch(r"data/srg/loot_table/entities/redstone_(golem|monstrosity)\.json", name):
+                    table = json.loads(z.read(name))
+                    for pool in table["pools"]:
+                        if any(e.get("name") == "minecraft:netherite_ingot" for e in pool["entries"]):
+                            if isinstance(pool.get("condition"), dict):
+                                pool["condition"]["chance"] = min(pool["condition"]["chance"], 0.25)
+                            else:
+                                pool["rolls"] = uniform(1, 2)
+                    out[name] = table
+    return out
+
+
+def build():
+    """Đọc loot gốc (vanilla + mod), vá: trả (vanilla zip, {id: (tên tệp, bảng đã vá)}, danh sách 'bậc id' đã thêm thưởng, số bảng bị gọt)."""
     vanilla = mojang_jar(ROOT / ".ai-tmp" / "server-26.4.1.jar")
     tables = {tid: (name, t) for tid, name, t in chest_tables(vanilla)}
     for jar in sorted((ROOT / "server-mods").glob("*.jar")):
         with zipfile.ZipFile(jar) as z:
             for tid, name, table in chest_tables(z):
                 tables.setdefault(tid, (name, table))
+    inner = {r for _, t in tables.values() for r in referenced(t)}
+    outer = {tid for tid in tables if (tid not in inner or tid in DIRECT) and not any(s in tid for s in SKIP)}
+    tier_of = {tid: place_of(tid)[1] for tid in outer}
+    # bảng con (được bảng khác gọi) lấy bậc dễ nhất trong các bảng gọi nó để gọt đúng mức
+    sub, todo = {}, list(outer)
+    while todo:
+        tid = todo.pop()
+        for ref in referenced(tables[tid][1]):
+            if ref in tables and ref not in outer and sub.get(ref, 9) > (t := sub.get(tid, tier_of.get(tid, 9))):
+                sub[ref] = t
+                todo.append(ref)
+    patched_all, done, trimmed = {}, [], 0
+    for tid, (name, table) in sorted(tables.items()):
+        ns = tid.split(":")[0]
+        patched = modernize(table)
+        if ns in NEW:
+            before = json.dumps(patched, sort_keys=True)
+            patched = trim(patched, tier_of.get(tid, sub.get(tid, 1)))
+            trimmed += tid in outer and json.dumps(patched, sort_keys=True) != before
+        if tid in outer:
+            dim, tier = place_of(tid)
+            if not set(referenced(table)) & DIRECT:
+                patched["pools"] = patched.get("pools", []) + [
+                    {"rolls": 1, "entries": [{"type": "minecraft:loot_table", "value": f"bonus:{dim}/bac{tier}"}]}]
+            done.append(f"{dim}{tier} {tid}")
+        elif not (ns in NEW and tid in sub):  # bảng con của mod mới thì ghi bản đã gọt, còn lại không đụng
+            continue
+        patched_all[tid] = (name, patched)
+    for ns, tiers in FIXED.items():  # tên viết sai thì báo ngay
+        assert not (bad := {n for t in tiers.values() for n in t.split()} - {d.split(":", 1)[1] for d in done if f" {ns}:" in d}), (ns, bad)
+    return vanilla, patched_all, done, trimmed
 
-    shutil.rmtree(PACK, ignore_errors=True)
+
+def main():
+    out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else PACK
+    vanilla, patched, done, trimmed = build()
+
+    def dump(rel, data):
+        p = out / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(data, indent=1), encoding="utf-8")
+
+    shutil.rmtree(out, ignore_errors=True)
     fmt = json.loads(vanilla.read("version.json"))["pack_version"]
     major, minor = fmt.get("data_major", fmt.get("data")), fmt.get("data_minor", 0)
     dump("pack.mcmeta", {"pack": {"description": "Loot thuong theo the gioi va do kho", "min_format": [major, minor],
                                   "max_format": [major, minor]}})
-    chest = lambda *pools: {"type": "minecraft:chest", "pools": list(pools)}
-    for dim, tiers in ODDS.items():
-        for kind, rows in (("kha", GOOD), ("hiem", RARE), ("su_thi", EPIC), ("huyen_thoai", LEGEND)):
-            dump(f"data/bonus/loot_table/{dim}/{kind}.json", chest({"rolls": 1, "entries": rows[dim]}))
-        for tier, (rolls, rare, epic, leg) in tiers.items():
-            dump(f"data/bonus/loot_table/{dim}/bac{tier}.json", chest(
-                {"rolls": rolls, "entries": GOOD[dim]}, chance(f"bonus:{dim}/hiem", rare), chance(f"bonus:{dim}/su_thi", epic),
-                chance(f"bonus:{dim}/huyen_thoai", leg)))
-
-    inner = {r for _, t in tables.values() for r in referenced(t)}
-    done = []
-    for tid, (name, table) in sorted(tables.items()):
-        if tid in inner or any(s in tid for s in SKIP):
-            continue
-        dim, tier = place_of(tid)
-        patched = modernize(table)
-        patched["pools"] = patched.get("pools", []) + [
-            {"rolls": 1, "entries": [{"type": "minecraft:loot_table", "value": f"bonus:{dim}/bac{tier}"}]}]
-        dump(name, patched)
-        done.append(f"{dim}{tier} {tid}")
-    for ns, tiers in FIXED.items():  # tên viết sai thì báo ngay
-        assert not (bad := {n for t in tiers.values() for n in t.split()} - {d.split(":", 1)[1] for d in done if f" {ns}:" in d}), (ns, bad)
+    for rel, table in bonus_tables().items():
+        dump(f"data/bonus/loot_table/{rel}.json", table)
+    for name, table in patched.values():
+        dump(name, table)
+    for name, table in boss_drops().items():
+        dump(name, table)
     (ROOT / ".ai-tmp" / "loot-tables.txt").write_text("\n".join(done) + "\n", encoding="utf-8", newline="\n")
-    print("tables:", len(done), {k: sum(d.startswith(k) for d in done) for k in sorted({d[:2] for d in done})})
+    print("tables:", len(done), {k: sum(d.startswith(k) for d in done) for k in sorted({d[:2] for d in done})}, "gọt:", trimmed)
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "--uoc-tinh":
+        estimate(sys.argv[2:])
+    else:
+        main()

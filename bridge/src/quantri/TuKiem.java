@@ -1,0 +1,891 @@
+package quantri;
+
+import com.mojang.authlib.GameProfile;
+import com.mojang.brigadier.CommandDispatcher;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
+import java.util.function.Supplier;
+import java.util.function.ToDoubleFunction;
+import net.fabricmc.fabric.api.entity.FakePlayer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.commands.CommandPermissionLevels;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.world.entity.npc.villager.VillagerData;
+import net.minecraft.world.entity.projectile.arrow.Arrow;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.AnvilMenu;
+import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.CraftingMenu;
+import net.minecraft.world.inventory.SmithingMenu;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.trading.ItemCost;
+import net.minecraft.world.item.trading.MerchantOffer;
+import net.minecraft.world.item.trading.MerchantOffers;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.CrafterBlockEntity;
+import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
+import net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.level.storage.TagValueOutput;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.phys.AABB;
+import quantri.GiapHenXui.Bac;
+import quantri.GiapHenXui.Dong;
+import quantri.GiapHenXui.Loai;
+
+/** Bộ tự kiểm luật chơi, chạy trong server thử (tools/thu.sh) bằng lệnh console /quantri-tukiem; kết quả ở log, dòng [TuKiem]. Server thật không có lệnh này. */
+final class TuKiem {
+	private static final boolean BAT = "local-test-token-000000".equals(System.getenv("BRIDGE_TOKEN"));
+	private static final BlockPos CHO = new BlockPos(8, 250, 8);
+	private static boolean dangCho;
+	private static int dat;
+	private static int hong;
+
+	private final ServerLevel w;
+
+	private TuKiem(ServerLevel w) {
+		this.w = w;
+	}
+
+	static void lenh(CommandDispatcher<CommandSourceStack> d) {
+		if (!BAT) return;
+		d.register(Commands.literal("quantri-tukiem")
+			.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_OWNERS))
+			.executes(c -> {
+				if (c.getSource().getEntity() != null) return 0; // chỉ console và rcon
+				c.getSource().getServer().overworld().setChunkForced(CHO.getX() >> 4, CHO.getZ() >> 4, true);
+				dangCho = true;
+				c.getSource().sendSuccess(() -> Component.literal("da hen gio, xem log [TuKiem]"), false);
+				return 1;
+			}));
+		ServerTickEvents.END_SERVER_TICK.register(s -> {
+			if (!dangCho || !s.overworld().isPositionEntityTicking(CHO)) return;
+			dangCho = false;
+			new TuKiem(s.overworld()).chay();
+		});
+	}
+
+	// ---------- Khung ----------
+	interface Bai {
+		void chay() throws Exception;
+	}
+
+	private void chay() {
+		dat = 0;
+		hong = 0;
+		bai("ty le quay", this::tyLe);
+		bai("che tao", this::cheTao);
+		bai("may crafter", this::crafter);
+		bai("ban ren", this::banRen);
+		bai("sach (datapack)", this::sachDatapack);
+		bai("de Easy Anvils", () -> de(true));
+		bai("de Minecraft", () -> de(false));
+		bai("de dung chung", this::deChung);
+		bai("hieu luc giap", this::hieuLuc);
+		bai("do kho", this::doKho);
+		bai("spawner", this::spawner);
+		bai("mau quai thuong", this::mauQuai);
+		bai("file can bang", this::canBang);
+		bai("dan lang", this::danLang);
+		bai("tim boss", this::timBoss);
+		w.getEntities((Entity) null, new AABB(CHO).inflate(30), e -> !(e instanceof net.minecraft.world.entity.player.Player)).forEach(Entity::discard);
+		w.setBlock(CHO, Blocks.AIR.defaultBlockState(), 2);
+		w.setChunkForced(CHO.getX() >> 4, CHO.getZ() >> 4, false);
+		Bridge.LOG.info("[TuKiem] XONG: {} dat, {} HONG", dat, hong);
+	}
+
+	private void bai(String ten, Bai b) {
+		Bridge.LOG.info("[TuKiem] == {}", ten);
+		try {
+			b.chay();
+		} catch (Throwable e) {
+			hong++;
+			Bridge.LOG.error("[TuKiem] HONG {}: nem loi", ten, e);
+		}
+	}
+
+	private static void kiem(String ten, boolean ok, Object thay) {
+		if (ok) dat++;
+		else hong++;
+		Bridge.LOG.info("[TuKiem] {} {}: {}", ok ? "DAT " : "HONG", ten, thay);
+	}
+
+	private static boolean gan(double a, double b, double sai) {
+		return Math.abs(a - b) <= sai;
+	}
+
+	/** FakePlayer nhưng nhận sát thương. */
+	private static final class Nguoi extends FakePlayer {
+		Nguoi(ServerLevel w) {
+			super(w, new GameProfile(UUID.randomUUID(), "TuKiem"));
+			setPos(CHO.getX() + 0.5, CHO.getY() + 1, CHO.getZ() + 2.5);
+			attackStrengthTicker = 1000; // đòn đánh đã hồi đủ
+			getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(8);
+		}
+
+		@Override
+		public boolean isInvulnerableTo(ServerLevel level, DamageSource source) {
+			return false;
+		}
+	}
+
+	private Nguoi nguoi(int xp) {
+		Nguoi p = new Nguoi(w);
+		p.experienceLevel = xp;
+		return p;
+	}
+
+	private static void bam(AbstractContainerMenu m, int o, ContainerInput kieu, Nguoi p) {
+		m.clicked(o, 0, kieu, p);
+	}
+
+	private static int dem(Nguoi p, java.util.function.Predicate<ItemStack> t) {
+		int n = 0;
+		for (int i = 0; i < p.getInventory().getContainerSize(); i++) if (t.test(p.getInventory().getItem(i))) n += p.getInventory().getItem(i).getCount();
+		return n;
+	}
+
+	private static void doDay(Nguoi p) {
+		for (int i = 0; i < 36; i++) p.getInventory().setItem(i, new ItemStack(Items.DIRT, 64));
+	}
+
+	private static ItemStack giap(Item i, Dong... d) {
+		ItemStack s = new ItemStack(i);
+		GiapHenXui.ghi(s, List.of(d));
+		return s;
+	}
+
+	private static Dong dong(Loai l, boolean tot, double luc) {
+		return new Dong(l, tot, luc, 0, false);
+	}
+
+	private ItemStack sach(String ten, int n) {
+		var key = ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath("giap", "sach/" + ten));
+		var ra = w.getServer().reloadableRegistries().getLootTable(key).getRandomItems(new LootParams.Builder(w).create(LootContextParamSets.EMPTY));
+		return ra.isEmpty() ? ItemStack.EMPTY : ra.getFirst().copyWithCount(n);
+	}
+
+	// ---------- 1. Giáp ----------
+	private void tyLe() {
+		Map<Bac, Item> mon = new EnumMap<>(Map.of(Bac.DA, Items.LEATHER_BOOTS, Bac.XICH, Items.CHAINMAIL_HELMET, Bac.SAT, Items.IRON_CHESTPLATE, Bac.KIM_CUONG, Items.DIAMOND_LEGGINGS, Bac.NETHERITE, Items.NETHERITE_HELMET));
+		mon.forEach((b, i) -> {
+			int n = 5000;
+			int tot = 0;
+			int caTot = 0;
+			int caXau = 0;
+			boolean trung = false;
+			for (int k = 0; k < n; k++) {
+				ItemStack s = new ItemStack(i);
+				GiapHenXui.quay(s);
+				var ds = GiapHenXui.doc(s);
+				int t = (int) ds.stream().filter(Dong::tot).count();
+				tot += t;
+				if (t == 3) caTot++;
+				if (t == 0) caXau++;
+				trung |= ds.stream().map(Dong::loai).distinct().count() != 3;
+			}
+			double p = tot / (3.0 * n);
+			kiem("ty le " + b, Bac.cua(new ItemStack(i)) == b && gan(p, b.tyLe, 0.02) && !trung,
+				String.format(Locale.ROOT, "tot %.1f%% (dat %.0f%%), ca 3 tot %.1f%%, ca 3 xau %.1f%%, %d mon", p * 100, b.tyLe * 100, caTot * 100.0 / n, caXau * 100.0 / n, n));
+		});
+		for (Item i : List.of(Items.COPPER_CHESTPLATE, Items.GOLDEN_BOOTS, Items.TURTLE_HELMET)) kiem("bac " + i, Bac.cua(new ItemStack(i)) == Bac.XICH, Bac.cua(new ItemStack(i)));
+		for (Item i : List.of(Items.ELYTRA, Items.PLAYER_HEAD, Items.CARVED_PUMPKIN, Items.DIAMOND_HORSE_ARMOR, Items.IRON_SWORD)) kiem("khong phai giap " + i, !GiapHenXui.laGiap(new ItemStack(i)), "");
+		Map<Bac, List<String>> mod = new EnumMap<>(Bac.class);
+		for (Item i : BuiltInRegistries.ITEM) {
+			var id = BuiltInRegistries.ITEM.getKey(i);
+			if (!id.getNamespace().equals("minecraft") && GiapHenXui.laGiap(new ItemStack(i))) mod.computeIfAbsent(Bac.cua(new ItemStack(i)), k -> new ArrayList<>()).add(id.toString());
+		}
+		mod.forEach((b, l) -> Bridge.LOG.info("[TuKiem] giap mod bac {}: {}", b, l));
+	}
+
+	private CraftingMenu banCheTao(Nguoi p) {
+		w.setBlock(CHO, Blocks.CRAFTING_TABLE.defaultBlockState(), 2);
+		CraftingMenu m = new CraftingMenu(1, p.getInventory(), ContainerLevelAccess.create(w, CHO));
+		p.containerMenu = m;
+		return m;
+	}
+
+	private void cheTao() {
+		Nguoi p = nguoi(0);
+		CraftingMenu m = banCheTao(p);
+		for (int o : new int[] {1, 3, 4, 5, 6, 7, 8, 9}) m.getSlot(o).set(new ItemStack(Items.IRON_INGOT, 6));
+		kiem("ban che tao: xem truoc chua co dong", m.getSlot(0).getItem().is(Items.IRON_CHESTPLATE) && !GiapHenXui.coDong(m.getSlot(0).getItem()), m.getSlot(0).getItem());
+		bam(m, 0, ContainerInput.PICKUP, p);
+		kiem("nhat 1 cai: co 3 dong", GiapHenXui.doc(m.getCarried()).size() == 3 && !GiapHenXui.coDongAn(m.getCarried()), GiapHenXui.doc(m.getCarried()));
+		m.setCarried(ItemStack.EMPTY);
+		bam(m, 0, ContainerInput.QUICK_MOVE, p);
+		var khac = new HashSet<String>();
+		int duDong = 0;
+		for (int i = 0; i < 36; i++) {
+			ItemStack s = p.getInventory().getItem(i);
+			if (!s.is(Items.IRON_CHESTPLATE)) continue;
+			if (GiapHenXui.doc(s).size() == 3) duDong++;
+			khac.add(GiapHenXui.doc(s).toString());
+		}
+		kiem("shift-click 5 cai: moi cai quay rieng", duDong == 5 && khac.size() == 5, duDong + " cai du dong, " + khac.size() + " bo khac nhau");
+
+		doDay(p);
+		for (int o : new int[] {1, 3, 4, 5, 6, 7, 8, 9}) m.getSlot(o).set(new ItemStack(Items.DIAMOND, 1));
+		bam(m, 0, ContainerInput.QUICK_MOVE, p);
+		kiem("day tui: khong lo ket qua, khong mat nguyen lieu", m.getSlot(0).getItem().is(Items.DIAMOND_CHESTPLATE) && !GiapHenXui.coDong(m.getSlot(0).getItem()) && m.getSlot(1).getItem().getCount() == 1, m.getSlot(0).getItem());
+
+		p = nguoi(0);
+		m = banCheTao(p);
+		ItemStack a = giap(Items.IRON_BOOTS, dong(Loai.CHAY, false, 1));
+		a.setDamageValue(100);
+		ItemStack b = new ItemStack(Items.IRON_BOOTS);
+		b.setDamageValue(100);
+		var dongCu = GiapHenXui.doc(a);
+		m.getSlot(1).set(a);
+		m.getSlot(2).set(b);
+		bam(m, 0, ContainerInput.PICKUP, p);
+		kiem("ghep sua do: giu dong cu, khong quay", GiapHenXui.doc(m.getCarried()).equals(dongCu), GiapHenXui.doc(m.getCarried()));
+
+		p = nguoi(0);
+		m = banCheTao(p);
+		m.getSlot(1).set(new ItemStack(Items.LEATHER_BOOTS));
+		m.getSlot(2).set(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace("red_dye"))));
+		bam(m, 0, ContainerInput.PICKUP, p);
+		kiem("nhuom giap khong dong: khong quay", m.getCarried().is(Items.LEATHER_BOOTS) && !GiapHenXui.coDong(m.getCarried()), m.getCarried());
+	}
+
+	private void crafter() {
+		w.setBlock(CHO, Blocks.CRAFTER.defaultBlockState(), 3);
+		var be = (CrafterBlockEntity) w.getBlockEntity(CHO);
+		for (int o : new int[] {0, 2, 3, 5}) be.setItem(o, new ItemStack(Items.LEATHER));
+		w.getBlockState(CHO).tick(w, CHO, w.getRandom());
+		var ra = w.getEntitiesOfClass(ItemEntity.class, new AABB(CHO).inflate(4), e -> e.getItem().is(Items.LEATHER_BOOTS));
+		kiem("crafter: giay da co 3 dong", ra.size() == 1 && GiapHenXui.doc(ra.getFirst().getItem()).size() == 3, ra.size() + " mon");
+		ra.forEach(Entity::discard);
+	}
+
+	private void banRen() {
+		w.setBlock(CHO, Blocks.SMITHING_TABLE.defaultBlockState(), 2);
+		Nguoi p = nguoi(0);
+		var m = new SmithingMenu(1, p.getInventory(), ContainerLevelAccess.create(w, CHO));
+		p.containerMenu = m;
+		Dong khoa = new Dong(Loai.MAU, true, 1, 2, true);
+		m.getSlot(0).set(new ItemStack(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE, 2));
+		m.getSlot(1).set(giap(Items.DIAMOND_CHESTPLATE, dong(Loai.CHAY, false, 1), khoa, dong(Loai.DAO, true, 1)));
+		m.getSlot(2).set(new ItemStack(Items.NETHERITE_INGOT, 2));
+		var xem = GiapHenXui.doc(m.getSlot(3).getItem());
+		kiem("ban ren: xem truoc chi thay dong khoa", m.getSlot(3).getItem().is(Items.NETHERITE_CHESTPLATE) && xem.equals(List.of(khoa, Dong.AN, Dong.AN)), xem);
+		doDay(p);
+		bam(m, 3, ContainerInput.QUICK_MOVE, p);
+		kiem("ban ren day tui: van che", GiapHenXui.doc(m.getSlot(3).getItem()).equals(xem) && m.getSlot(1).hasItem(), GiapHenXui.doc(m.getSlot(3).getItem()));
+		p.getInventory().clearContent();
+		bam(m, 3, ContainerInput.QUICK_MOVE, p);
+		ItemStack ra = p.getInventory().getItem(8);
+		for (int i = 0; i < 36; i++) if (p.getInventory().getItem(i).is(Items.NETHERITE_CHESTPLATE)) ra = p.getInventory().getItem(i);
+		var ds = GiapHenXui.doc(ra);
+		kiem("ban ren: quay lai, giu dong khoa", ds.size() == 3 && ds.contains(khoa) && !ds.contains(Dong.AN) && !m.getSlot(1).hasItem() && m.getSlot(0).getItem().getCount() == 1, ds);
+		m.getSlot(0).set(new ItemStack(Items.COAST_ARMOR_TRIM_SMITHING_TEMPLATE));
+		m.getSlot(1).set(ra.copy());
+		m.getSlot(2).set(new ItemStack(Items.EMERALD));
+		kiem("gan hoa van: khong quay lai", GiapHenXui.doc(m.getSlot(3).getItem()).equals(ds), m.getSlot(3).getItem());
+	}
+
+	// ---------- 2. Sách ----------
+	private void sachDatapack() {
+		for (Sach s : Sach.values()) {
+			ItemStack i = sach(s.name().toLowerCase(Locale.ROOT), 1);
+			kiem("loot giap:sach/" + s.name().toLowerCase(Locale.ROOT), Sach.cua(i) == s && i.getMaxStackSize() == 16 && i.hasFoil(), i.getHoverName().getString());
+		}
+		Map<Sach, Integer> n = new EnumMap<>(Sach.class);
+		for (int i = 0; i < 4000; i++) n.merge(Sach.cua(sach("ngau_nhien", 1)), 1, Integer::sum);
+		kiem("loot giap:sach/ngau_nhien 35/35/10/20", gan(n.get(Sach.THANH_TAY), 1400, 130) && gan(n.get(Sach.KHOA), 400, 90) && gan(n.get(Sach.CUONG_HOA), 800, 110), n);
+	}
+
+	private boolean deSapVo;
+
+	private Block khoiDe(boolean easy) {
+		if (!easy) return deSapVo ? Blocks.DAMAGED_ANVIL : Blocks.ANVIL;
+		return BuiltInRegistries.BLOCK.getOptional(Identifier.fromNamespaceAndPath("easyanvils", deSapVo ? "minecraft/damaged_anvil" : "minecraft/anvil")).orElseThrow();
+	}
+
+	private AnvilMenu moDe(boolean easy, Nguoi p) {
+		var khoi = khoiDe(easy);
+		if (!w.getBlockState(CHO).is(khoi)) w.setBlock(CHO, khoi.defaultBlockState(), 2);
+		AnvilMenu m = easy ? (AnvilMenu) w.getBlockState(CHO).getMenuProvider(w, CHO).createMenu(1, p.getInventory(), p) : new AnvilMenu(1, p.getInventory(), ContainerLevelAccess.create(w, CHO));
+		p.containerMenu = m;
+		return m;
+	}
+
+	private AnvilMenu datDe(boolean easy, Nguoi p, ItemStack mon, ItemStack sach) {
+		AnvilMenu m = moDe(easy, p);
+		m.getSlot(0).set(mon);
+		m.getSlot(1).set(sach);
+		return m;
+	}
+
+	private void de(boolean easy) {
+		w.setBlock(CHO, Blocks.AIR.defaultBlockState(), 2);
+		// đe sứt (12 % mỗi lần dùng) không được làm mất sách còn lại
+		int sut = 0;
+		int mat = 0;
+		for (int i = 0; i < 80; i++) {
+			Nguoi x = nguoi(30);
+			w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(CHO).inflate(4)).forEach(r -> r.discard());
+			AnvilMenu n = datDe(easy, x, giap(Items.DIAMOND_CHESTPLATE, dong(Loai.MAY, false, 0.8), dong(Loai.MAU, true, 1)), sach("thanh_tay", 3));
+			bam(n, 2, ContainerInput.PICKUP, x);
+			if (w.getBlockState(CHO).is(khoiDe(easy))) continue;
+			sut++;
+			var roi = w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(CHO).inflate(4));
+			int nam = roi.stream().mapToInt(r -> r.getItem().getCount()).sum();
+			if (n.getSlot(1).getItem().getCount() + nam != 2) mat++;
+		}
+		kiem("de sut khong mat sach (" + (easy ? "Easy Anvils" : "thuong") + ")", mat == 0, mat + "/" + sut);
+		w.setBlock(CHO, Blocks.AIR.defaultBlockState(), 2);
+		Dong xauNhe = dong(Loai.MAY, false, 0.8);
+		Dong xauNang = dong(Loai.CHAY, false, 1.2);
+		Dong tot = dong(Loai.MAU, true, 1);
+		Supplier<ItemStack> ao = () -> giap(Items.DIAMOND_CHESTPLATE, xauNhe, xauNang, tot);
+
+		Nguoi p = nguoi(30);
+		AnvilMenu m = datDe(easy, p, ao.get(), sach("thanh_tay", 3));
+		Bridge.LOG.info("[TuKiem] menu {}", m.getClass().getName());
+		bam(m, 2, ContainerInput.PICKUP, p);
+		kiem("Thanh Tay xoa dong xau nang nhat", GiapHenXui.doc(m.getCarried()).equals(List.of(xauNhe, tot)) && m.getSlot(1).getItem().getCount() == 2 && !m.getSlot(0).hasItem() && p.experienceLevel == 25,
+			GiapHenXui.doc(m.getCarried()) + " con " + m.getSlot(1).getItem().getCount() + " sach, xp " + p.experienceLevel);
+
+		p = nguoi(30);
+		m = datDe(easy, p, ao.get(), sach("khoa", 1));
+		bam(m, 2, ContainerInput.QUICK_MOVE, p);
+		int coKhoa = dem(p, s -> GiapHenXui.doc(s).stream().anyMatch(d -> d.khoa() && d.loai() == Loai.MAU));
+		kiem("Khoa (shift-click)", coKhoa == 1 && !m.getSlot(0).hasItem() && !m.getSlot(1).hasItem() && !m.getSlot(2).hasItem() && p.experienceLevel == 22, coKhoa + " mon, xp " + p.experienceLevel);
+
+		p = nguoi(60);
+		m = datDe(easy, p, ao.get(), sach("cuong_hoa", 15));
+		for (int cap = 1; cap <= 5; cap++) {
+			if (cap > 1) m.getSlot(0).set(m.getCarried());
+			m.setCarried(ItemStack.EMPTY);
+			bam(m, 2, ContainerInput.PICKUP, p);
+		}
+		var d5 = GiapHenXui.doc(m.getCarried()).get(2);
+		kiem("Cuong Hoa +5 ton 1+2+3+4+5 cuon", d5.cap() == 5 && gan(d5.gia(), 4, 1e-6) && !m.getSlot(1).hasItem() && p.experienceLevel == 15, d5 + " xp " + p.experienceLevel);
+		m = datDe(easy, p, m.getCarried().copy(), sach("cuong_hoa", 16));
+		kiem("Cuong Hoa qua +5 bi chan", !m.getSlot(2).hasItem(), m.getSlot(2).getItem());
+
+		p = nguoi(30);
+		m = datDe(easy, p, giap(Items.DIAMOND_CHESTPLATE, new Dong(Loai.MAU, true, 1, 2, false)), sach("cuong_hoa", 2));
+		kiem("thieu sach thi khong ra", !m.getSlot(2).hasItem(), m.getSlot(2).getItem());
+
+		p = nguoi(30);
+		m = datDe(easy, p, new ItemStack(Items.IRON_SWORD), sach("cuong_hoa", 1));
+		bam(m, 2, ContainerInput.PICKUP, p);
+		ItemStack kiemCao = m.getCarried().copy();
+		ItemStack kiemThuong = new ItemStack(kiemCao.getItem());
+		ItemStack kiemGhep = new net.minecraft.world.item.crafting.RepairItemRecipe().assemble(net.minecraft.world.item.crafting.CraftingInput.of(2, 1, List.of(kiemThuong, kiemCao)));
+		kiem("ghep sua vu khi: giu cap Cuong Hoa", Sach.capVuKhi(kiemGhep) == 1, kiemGhep);
+		kiem("Cuong Hoa vu khi", Sach.capVuKhi(m.getCarried()) == 1, m.getCarried().get(DataComponents.LORE).lines());
+
+		// Đổi Mệnh: che, đầy túi vẫn che và không mất gì, lấy ra mới quay; bỏ vào lấy ra không quay lại
+		p = nguoi(30);
+		m = datDe(easy, p, ao.get(), sach("doi_menh", 2));
+		var che = List.of(xauNhe, Dong.AN, tot);
+		kiem("Doi Menh: xem truoc la ???", GiapHenXui.doc(m.getSlot(2).getItem()).equals(che), m.getSlot(2).getItem().get(DataComponents.LORE).lines().get(1).getString());
+		doDay(p);
+		bam(m, 2, ContainerInput.QUICK_MOVE, p);
+		kiem("Doi Menh day tui: van che, khong mat sach/xp", GiapHenXui.doc(m.getSlot(2).getItem()).equals(che) && m.getSlot(1).getItem().getCount() == 2 && p.experienceLevel == 30, GiapHenXui.doc(m.getSlot(2).getItem()));
+		bam(m, 2, ContainerInput.PICKUP, p);
+		var moi = GiapHenXui.doc(m.getCarried());
+		kiem("Doi Menh lay ra: quay that", moi.size() == 3 && !moi.contains(Dong.AN) && moi.contains(xauNhe) && moi.contains(tot) && m.getSlot(1).getItem().getCount() == 1 && !m.getSlot(2).hasItem(), moi);
+
+		p = nguoi(3);
+		m = datDe(easy, p, ao.get(), sach("doi_menh", 1));
+		bam(m, 2, ContainerInput.PICKUP, p);
+		kiem("thieu xp: khong lay duoc, van che", m.getCarried().isEmpty() && GiapHenXui.doc(m.getSlot(2).getItem()).equals(che), p.experienceLevel);
+
+		p = nguoi(30);
+		p.getInventory().setItem(0, ItemStack.EMPTY);
+		m = datDe(easy, p, ao.get(), sach("doi_menh", 1));
+		bam(m, 2, ContainerInput.SWAP, p);
+		kiem("phim so 1", GiapHenXui.doc(p.getInventory().getItem(0)).size() == 3 && !GiapHenXui.coDongAn(p.getInventory().getItem(0)) && !m.getSlot(0).hasItem(), GiapHenXui.doc(p.getInventory().getItem(0)));
+
+		p = nguoi(30);
+		m = datDe(easy, p, giap(Items.DIAMOND_CHESTPLATE, new Dong(Loai.MAU, true, 1, 0, true)), sach("doi_menh", 1));
+		kiem("Doi Menh: tat ca da khoa thi khong ra", !m.getSlot(2).hasItem(), "");
+		for (ItemStack sai : List.of(new ItemStack(Items.DIAMOND_CHESTPLATE), new ItemStack(Items.DIRT), new ItemStack(Items.DIAMOND_PICKAXE), sach("khoa", 1), new ItemStack(Items.ELYTRA))) {
+			for (String s : List.of("thanh_tay", "doi_menh", "khoa", "cuong_hoa")) {
+				m = datDe(easy, p, sai.copy(), sach(s, 16));
+				if (m.getSlot(2).hasItem()) kiem("dung sai mon " + sai + " + " + s, false, m.getSlot(2).getItem());
+			}
+		}
+		m = datDe(easy, p, new ItemStack(Items.DIRT), sach("khoa", 5));
+		m.setItemName("Dat xin");
+		bam(m, 2, ContainerInput.PICKUP, p);
+		kiem("dat ten kem sach sai mon: khong mat sach", m.getSlot(1).getItem().getCount() == 5, m.getCarried() + " / " + m.getSlot(1).getItem());
+		m.setCarried(ItemStack.EMPTY);
+
+		// Đồ thường vẫn chạy như cũ
+		ItemStack kiem = new ItemStack(Items.IRON_SWORD);
+		kiem.setDamageValue(200);
+		m = datDe(easy, p, kiem, new ItemStack(Items.IRON_INGOT, 4));
+		kiem("sua do thuong van duoc", m.getSlot(2).hasItem(), m.getSlot(2).getItem());
+
+		// Đe vỡ khi đang dùng: phần sách thừa phải còn
+		int lan = 0;
+		deSapVo = true;
+		while (lan < 1000) {
+			lan++;
+			p = nguoi(30);
+			m = datDe(easy, p, ao.get(), sach("khoa", 3));
+			bam(m, 2, ContainerInput.PICKUP, p);
+			if (w.getBlockState(CHO).isAir()) break;
+		}
+		deSapVo = false;
+		m.removed(p);
+		int roi = dem(p, s -> Sach.cua(s) == Sach.KHOA);
+		int giapCon = dem(p, GiapHenXui::laGiap);
+		for (var e : w.getEntitiesOfClass(ItemEntity.class, new AABB(CHO).inflate(6))) {
+			if (Sach.cua(e.getItem()) == Sach.KHOA) roi += e.getItem().getCount();
+			if (GiapHenXui.laGiap(e.getItem())) giapCon += e.getItem().getCount();
+			e.discard();
+		}
+		kiem("de vo o lan " + lan + ": con dung 2 sach, 1 giap", roi == 2 && giapCon == 1, roi + " sach, " + giapCon + " giap");
+	}
+
+	/** Hai người mở chung một đe Easy Anvils: người kia bấm lấy với số liệu cũ vẫn phải trả đủ sách và xp. */
+	private void deChung() {
+		w.setBlock(CHO, Blocks.AIR.defaultBlockState(), 2);
+		Nguoi a = nguoi(30);
+		Nguoi b = nguoi(30);
+		AnvilMenu mb = moDe(true, b);
+		AnvilMenu ma = moDe(true, a);
+		ItemStack kiemSat = new ItemStack(Items.IRON_SWORD);
+		ma.getSlot(0).set(kiemSat);
+		ma.getSlot(1).set(sach("cuong_hoa", 16));
+		bam(ma, 2, ContainerInput.PICKUP, a);
+		ma.getSlot(0).set(ma.getCarried());
+		ma.setCarried(ItemStack.EMPTY);
+		bam(mb, 2, ContainerInput.PICKUP, b);
+		kiem("nguoi thu hai tra du", Sach.capVuKhi(mb.getCarried()) == 2 && mb.getSlot(1).getItem().getCount() == 13 && b.experienceLevel == 24, "cap " + Sach.capVuKhi(mb.getCarried()) + ", con " + mb.getSlot(1).getItem().getCount() + " sach, xp " + b.experienceLevel);
+		bam(ma, 2, ContainerInput.PICKUP, a);
+		kiem("nguoi thu nhat khong lay them duoc", ma.getCarried().isEmpty(), ma.getCarried());
+		w.setBlock(CHO, Blocks.AIR.defaultBlockState(), 2);
+		w.getEntitiesOfClass(ItemEntity.class, new AABB(CHO).inflate(6)).forEach(Entity::discard);
+	}
+
+	// ---------- Hiệu lực ----------
+	private void hieuLuc() {
+		Nguoi p = nguoi(0);
+		double mau = p.getMaxHealth();
+		double chay = p.getAttributeValue(Attributes.MOVEMENT_SPEED);
+		Dong[] xau = {dong(Loai.MAU, false, 1.6), dong(Loai.CHAY, false, 1.6), dong(Loai.SANG, false, 1)};
+		Dong[] tot = {new Dong(Loai.MAU, true, 1.6, 5, false), new Dong(Loai.CHAY, true, 1.6, 5, false), dong(Loai.DEM, true, 1)};
+		Item[] bo = {Items.NETHERITE_HELMET, Items.NETHERITE_CHESTPLATE, Items.NETHERITE_LEGGINGS, Items.NETHERITE_BOOTS};
+		EquipmentSlot[] o = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+		for (int i = 0; i < 4; i++) p.setItemSlot(o[i], giap(bo[i], xau));
+		HieuUngGiap.moiGiay(p);
+		kiem("4 mon toan xau: mau >= 8, chay >= 70%", gan(p.getMaxHealth(), 8, 0.01) && gan(p.getAttributeValue(Attributes.MOVEMENT_SPEED) / chay, 0.7, 0.001) && p.hasEffect(MobEffects.GLOWING),
+			"mau " + p.getMaxHealth() + ", chay " + p.getAttributeValue(Attributes.MOVEMENT_SPEED) / chay);
+		for (int i = 0; i < 4; i++) p.setItemSlot(o[i], giap(bo[i], tot));
+		HieuUngGiap.moiGiay(p);
+		kiem("4 mon toan tot cham tran +10 mau, +20% chay", gan(p.getMaxHealth(), mau + 10, 0.01) && gan(p.getAttributeValue(Attributes.MOVEMENT_SPEED) / chay, 1.2, 0.001) && p.hasEffect(MobEffects.NIGHT_VISION) && !p.hasEffect(MobEffects.GLOWING),
+			"mau " + p.getMaxHealth() + ", chay " + p.getAttributeValue(Attributes.MOVEMENT_SPEED) / chay);
+		java.util.function.Predicate<net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute>> luu = t -> p.getAttribute(t).getPermanentModifiers().stream().anyMatch(x -> x.id().getNamespace().equals("quantri"));
+		kiem("chi mau toi da duoc luu cung nguoi choi", luu.test(Attributes.MAX_HEALTH) && !luu.test(Attributes.MOVEMENT_SPEED), "");
+		for (EquipmentSlot x : o) p.setItemSlot(x, ItemStack.EMPTY);
+		HieuUngGiap.capNhat(p);
+		kiem("coi ra la het", gan(p.getMaxHealth(), mau, 0.001) && gan(p.getAttributeValue(Attributes.MOVEMENT_SPEED), chay, 1e-9) && !p.hasEffect(MobEffects.NIGHT_VISION), "mau " + p.getMaxHealth());
+
+		p.setItemSlot(EquipmentSlot.CHEST, giap(Items.NETHERITE_CHESTPLATE, new Dong(Loai.HOI, true, 1.6, 5, false), dong(Loai.DOI, false, 1.6), dong(Loai.LUA, true, 1)));
+		p.setHealth(10);
+		p.setRemainingFireTicks(100);
+		for (int i = 0; i < 60; i++) HieuUngGiap.moiGiay(p);
+		kiem("hoi mau 1 phut", gan(p.getHealth(), 10 + 9, 1.01), p.getHealth());
+		kiem("khang lua ngan", p.hasEffect(MobEffects.FIRE_RESISTANCE) && p.getEffect(MobEffects.FIRE_RESISTANCE).getDuration() == 60, p.getEffect(MobEffects.FIRE_RESISTANCE));
+
+		// Trung bình thực tế: 1.000 bộ netherite quay ngẫu nhiên không vượt trần
+		double thap = 99;
+		double cao = 0;
+		for (int k = 0; k < 1000; k++) {
+			for (int i = 0; i < 4; i++) {
+				ItemStack s = new ItemStack(bo[i]);
+				GiapHenXui.quay(s);
+				p.setItemSlot(o[i], s);
+			}
+			HieuUngGiap.capNhat(p);
+			thap = Math.min(thap, p.getMaxHealth());
+			cao = Math.max(cao, p.getMaxHealth());
+		}
+		kiem("1000 bo netherite ngau nhien: mau trong 8..30", thap >= 8 && cao <= 30, thap + " .. " + cao);
+	}
+
+	// ---------- 3. Độ khó ----------
+	private <T extends LivingEntity> T sinh(EntityType<T> t) {
+		T e = t.create(w, EntitySpawnReason.COMMAND);
+		e.setPos(CHO.getX() + 0.5, CHO.getY() + 3, CHO.getZ() + 0.5);
+		return e;
+	}
+
+	private double matMau(LivingEntity nan, DamageSource s, float d) {
+		float truoc = nan.getHealth();
+		nan.hurtServer(w, s, d);
+		return truoc - nan.getHealth();
+	}
+
+	private Arrow ten(Nguoi p, ItemStack cung) {
+		Arrow a = new Arrow(w, p, new ItemStack(Items.ARROW), cung);
+		a.setDeltaMovement(3, 0, 0);
+		return a;
+	}
+
+	private void doKho() {
+		kiem("tinh bac", DoKho.tinhBac(6, 0) == 0 && DoKho.tinhBac(7, 0) == 1 && DoKho.tinhBac(35, 0) == 5 && DoKho.tinhBac(70, 0) == 10 && DoKho.tinhBac(999, 0) == 10 && DoKho.tinhBac(3, 50) == 0, "");
+		var nguon = w.damageSources();
+		Map<String, ToDoubleFunction<Integer>> thu = new java.util.LinkedHashMap<>();
+		thu.put("nguoi danh quai", b -> matMau(sinh(EntityTypes.CREEPER), nguon.playerAttack(nguoi(0)), 8));
+		thu.put("nguoi chem that (Player.attack)", b -> {
+			var c = sinh(EntityTypes.CREEPER);
+			nguoi(0).attack(c);
+			return 20 - c.getHealth();
+		});
+		thu.put("ten cua nguoi ban quai", b -> {
+			Nguoi p = nguoi(0);
+			return matMau(sinh(EntityTypes.CREEPER), nguon.arrow(ten(p, new ItemStack(Items.BOW)), p), 8);
+		});
+		thu.put("quai danh nguoi", b -> matMau(nguoi(0), nguon.mobAttack(sinh(EntityTypes.CREEPER)), 5));
+		thu.put("quai no nguoi", b -> {
+			var c = sinh(EntityTypes.CREEPER);
+			return matMau(nguoi(0), nguon.explosion(c, c), 5);
+		});
+		thu.put("nguoi roi", b -> matMau(nguoi(0), nguon.fall(), 5));
+		thu.put("quai roi", b -> matMau(sinh(EntityTypes.CREEPER), nguon.fall(), 8));
+		thu.put("quai cham magma", b -> matMau(sinh(EntityTypes.CREEPER), nguon.hotFloor(), 8));
+		thu.put("golem danh quai", b -> matMau(sinh(EntityTypes.CREEPER), nguon.mobAttack(sinh(EntityTypes.IRON_GOLEM)), 8));
+		thu.put("quai danh golem", b -> matMau(sinh(EntityTypes.IRON_GOLEM), nguon.mobAttack(sinh(EntityTypes.CREEPER)), 8));
+		thu.put("nguoi danh bo", b -> matMau(sinh(EntityTypes.COW), nguon.playerAttack(nguoi(0)), 4));
+		Map<String, double[]> dung = Map.of("nguoi danh quai", new double[] {0.875, 0.75}, "nguoi chem that (Player.attack)", new double[] {0.875, 0.75}, "ten cua nguoi ban quai", new double[] {0.875, 0.75}, "quai danh nguoi", new double[] {1.2, 1.4}, "quai no nguoi", new double[] {1.2, 1.4});
+		thu.forEach((ten, f) -> {
+			double[] v = new double[3];
+			for (int i = 0; i < 3; i++) {
+				DoKho.epBac(i * 5);
+				v[i] = f.applyAsDouble(i * 5);
+			}
+			double[] ky = dung.getOrDefault(ten, new double[] {1, 1});
+			kiem(ten + " bac 0/5/10", v[0] > 0 && gan(v[1] / v[0], ky[0], 0.01) && gan(v[2] / v[0], ky[1], 0.01), java.util.Arrays.toString(v));
+		});
+		DoKho.epBac(10);
+		var gan2 = sinh(EntityTypes.CREEPER);
+		gan2.setHealth(2);
+		Nguoi yeu = nguoi(0);
+		yeu.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(2);
+		yeu.attack(gan2);
+		kiem("quai con 2 mau chet 1 don o bac 10", gan2.isDeadOrDying(), gan2.getHealth());
+		DoKho.epBac(0);
+		Nguoi p = nguoi(0);
+		ItemStack cung = new ItemStack(Items.BOW);
+		net.minecraft.world.item.component.CustomData.update(DataComponents.CUSTOM_DATA, cung, t -> t.putInt("giap_vk", 5));
+		double thuong = matMau(sinh(EntityTypes.CREEPER), nguon.arrow(ten(p, new ItemStack(Items.BOW)), p), 8);
+		double manh = matMau(sinh(EntityTypes.CREEPER), nguon.arrow(ten(p, cung), p), 8);
+		kiem("cung +5 ban dau hon 20%", thuong > 0 && gan(manh / thuong, 1.2, 0.01), thuong + " -> " + manh);
+	}
+
+	private void spawner() {
+		Nguoi p = nguoi(0);
+		w.players().add(p); // lồng chỉ chạy khi có người ở gần
+		List<LivingEntity> ra = new ArrayList<>();
+		try {
+			w.setBlock(CHO, Blocks.SPAWNER.defaultBlockState(), 2);
+			var be = (SpawnerBlockEntity) w.getBlockEntity(CHO);
+			be.setEntityId(EntityTypes.MAGMA_CUBE, w.getRandom());
+			for (int i = 0; i < 2000 && ra.isEmpty(); i++) {
+				be.getSpawner().serverTick(w, CHO);
+				ra.addAll(w.getEntitiesOfClass(net.minecraft.world.entity.monster.cubemob.MagmaCube.class, new AABB(CHO).inflate(12)));
+			}
+			kiem("long sinh quai: co dau", !ra.isEmpty() && ra.getFirst().entityTags().contains(SatThuong.TU_SPAWNER), ra.size() + " con");
+			int long1 = ra.size();
+			w.setBlock(CHO, Blocks.TRIAL_SPAWNER.defaultBlockState(), 2);
+			var tb = (TrialSpawnerBlockEntity) w.getBlockEntity(CHO);
+			tb.setEntityId(EntityTypes.HUSK, w.getRandom());
+			for (int i = 0; i < 200 && ra.size() == long1; i++) {
+				tb.getTrialSpawner().spawnMob(w, CHO);
+				ra.addAll(w.getEntitiesOfClass(net.minecraft.world.entity.monster.zombie.Husk.class, new AABB(CHO).inflate(12)));
+			}
+			kiem("long thu thach: co dau", ra.size() > long1 && ra.getLast().entityTags().contains(SatThuong.TU_SPAWNER), (ra.size() - long1) + " con");
+		} finally {
+			w.players().remove(p);
+		}
+		LivingEntity q = ra.getLast(); // husk từ lồng thử thách
+		DoKho.epBac(0);
+		double nguoiGoc = matMau(nguoi(0), w.damageSources().mobAttack(q), 5);
+		q.damageCooldownTime = 0;
+		double goc = matMau(q, w.damageSources().playerAttack(nguoi(0)), 8);
+		q.setHealth(q.getMaxHealth());
+		q.damageCooldownTime = 0;
+		DoKho.epBac(10);
+		double danhNguoi = matMau(nguoi(0), w.damageSources().mobAttack(q), 5);
+		double biDanh = matMau(q, w.damageSources().playerAttack(nguoi(0)), 8);
+		DoKho.epBac(0);
+		kiem("quai tu long khong doi o bac 10", goc > 0 && gan(danhNguoi, nguoiGoc, 0.01) && gan(biDanh, goc, 0.01), danhNguoi + " / " + biDanh + " (goc " + nguoiGoc + " / " + goc + ")");
+		ra.forEach(Entity::discard);
+	}
+
+	/** Runeforged không được đổi máu hay kích thước quái thường; modifier của Minecraft (xác sống đầu đàn...) thì giữ. */
+	private void mauQuai() throws Exception {
+		List<Mob> ds = new ArrayList<>();
+		for (EntityType<? extends Mob> t : List.of(EntityTypes.ZOMBIE, EntityTypes.SPIDER, EntityTypes.CREEPER)) {
+			for (int i = 0; i < 400; i++) {
+				Mob e = sinh(t);
+				e.finalizeSpawn(w, w.getCurrentDifficultyAt(CHO), i % 2 == 0 ? EntitySpawnReason.NATURAL : EntitySpawnReason.SPAWNER, null);
+				w.addFreshEntity(e);
+				ds.add(e);
+			}
+		}
+		kiem("1200 zombie/nhen/creeper: khong con nao bi mod doi mau", ds.stream().noneMatch(TuKiem::biDoiMau), ds.stream().filter(TuKiem::biDoiMau).count() + " con");
+		ds.forEach(Entity::discard);
+
+		Mob cu = sinh(EntityTypes.ZOMBIE); // con khổng lồ có sẵn trong thế giới
+		Class.forName("com.ultimatearpg.monster.ArpgMonsterLevelAccess").getMethod("ultimatearpg$setGiantVariant", boolean.class).invoke(cu, true);
+		cu.getAttribute(Attributes.MAX_HEALTH).addPermanentModifier(new AttributeModifier(Identifier.fromNamespaceAndPath("runeforged", "giant_variant_max_health"), 20, AttributeModifier.Operation.ADD_VALUE));
+		cu.setHealth(40);
+		w.addFreshEntity(cu);
+		kiem("khong lo cu nap lai ve mau thuong", !biDoiMau(cu) && cu.getHealth() <= 20, cu.getHealth() + "/" + cu.getMaxHealth());
+		var tinhCap = Class.forName("com.ultimatearpg.monster.ArpgMonsterService").getDeclaredMethod("applyLevelScaling", LivingEntity.class, int.class, boolean.class);
+		tinhCap.setAccessible(true);
+		tinhCap.invoke(null, cu, 60, true);
+		kiem("quai cap 60 khong them mau", !biDoiMau(cu), cu.getMaxHealth());
+		cu.discard();
+	}
+
+	private static boolean biDoiMau(LivingEntity e) {
+		return java.util.stream.Stream.of(Attributes.MAX_HEALTH, Attributes.SCALE).flatMap(a -> e.getAttribute(a).getModifiers().stream()).anyMatch(m -> !m.id().getNamespace().equals("minecraft"));
+	}
+
+	// ---------- 4. File cân bằng ----------
+	private void canBang() throws Exception {
+		Path f = Files.createTempFile("canbang", ".json");
+		try {
+			Files.writeString(f, "{\"vuKhi\": {\"minecraft:iron_sword\": 0.5, \"sai:item\": 1, \"minecraft:bow\": \"abc\"}, \"quai\": {\"minecraft:husk\": {\"mau\": 1.5, \"satThuong\": 1.2}, \"minecraft:zombie\": 5}}");
+			Nguoi p = nguoi(0);
+			p.getInventory().setItem(p.getInventory().getSelectedSlot(), new ItemStack(Items.IRON_SWORD));
+			double donGoc = matMau(sinh(EntityTypes.CREEPER), w.damageSources().playerAttack(p), 8);
+			CanBang.doc(f);
+			double don = matMau(sinh(EntityTypes.CREEPER), w.damageSources().playerAttack(p), 8);
+			kiem("vuKhi 0.5", gan(don / donGoc, 0.5, 0.01), donGoc + " -> " + don);
+			var h = sinh(EntityTypes.HUSK);
+			w.addFreshEntity(h);
+			double lan1 = h.getMaxHealth();
+			double mau1 = h.getHealth();
+			var out = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, w.registryAccess());
+			h.save(out);
+			h.getAttribute(Attributes.MAX_HEALTH).removeModifier(Identifier.fromNamespaceAndPath("quantri", "canbang/mau"));
+			double goc = h.getMaxHealth(); // các mod khác cũng đổi máu lúc sinh ra
+			h.discard();
+			var h2 = (LivingEntity) EntityType.loadEntityRecursive(TagValueInput.create(ProblemReporter.DISCARDING, w.registryAccess(), out.buildResult()), w, EntitySpawnReason.LOAD, e -> e);
+			h2.setUUID(UUID.randomUUID());
+			w.addFreshEntity(h2);
+			kiem("quai.mau 1.5, nap lai khong cong don", gan(lan1 / goc, 1.5, 0.001) && gan(mau1, lan1, 0.01) && gan(h2.getMaxHealth(), lan1, 0.001), goc + " -> " + lan1 + " -> nap lai " + h2.getMaxHealth());
+			double satThuong = matMau(nguoi(0), w.damageSources().mobAttack(h2), 5);
+			Files.writeString(f, "{}");
+			CanBang.doc(f);
+			double nguoiGoc = matMau(nguoi(0), w.damageSources().mobAttack(h2), 5);
+			kiem("quai.satThuong 1.2", gan(satThuong / nguoiGoc, 1.2, 0.02), nguoiGoc + " -> " + satThuong);
+			h2.discard();
+			Files.writeString(f, "{hong");
+			CanBang.doc(f);
+			kiem("file hong: bo qua, khong sap", CanBang.vuKhi(new ItemStack(Items.IRON_SWORD)) == 1, "");
+		} finally {
+			Files.delete(f);
+			CanBang.doc();
+		}
+	}
+
+	// ---------- 5. Dân làng ----------
+	/** Sinh quái bằng NBT như datapack sinh, có thể kèm người đánh rồi giết bằng đòn của người chơi. */
+	private LivingEntity quai(String nbt) throws Exception {
+		var tag = net.minecraft.nbt.TagParser.parseCompoundFully(nbt);
+		var e = (LivingEntity) EntityType.loadEntityRecursive(tag, w, new net.minecraft.world.entity.EntitySpawnRequest(net.minecraft.world.entity.EntitySpawnReason.COMMAND, false), x -> {
+			x.snapTo(CHO.getX() + 0.5, CHO.getY() + 1, CHO.getZ() + 0.5, 0, 0);
+			return x;
+		});
+		w.addFreshEntity(e);
+		return e;
+	}
+
+	/** MCEndgame tính sát thương từ chỉ số của người đánh, bỏ qua con số truyền vào hurtServer. */
+	private void giet(LivingEntity e, Nguoi p) {
+		p.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(100000);
+		var nguon = w.damageSources().playerAttack(p);
+		int lan = 0;
+		StringBuilder ke = new StringBuilder();
+		while (!e.isDeadOrDying() && !e.isRemoved() && lan++ < 20) { // vài quái né hoặc miễn đòn lúc mới xuất hiện
+			e.setHealth(1);
+			e.damageCooldownTime = 0;
+			boolean trung = e.hurtServer(w, nguon, 100000);
+			if (lan < 4) ke.append(trung).append(' ').append(e.getHealth()).append("; ");
+		}
+		if (lan > 1 || !e.isDeadOrDying()) Bridge.LOG.info("[TuKiem] {} trung sau {} don: {} chet {}, mat {}, mien {}, nguoi song {}", e.getType(), lan, ke, e.isDeadOrDying(), e.getRemovalReason(), e.isInvulnerableTo(w, nguon), p.isAlive());
+		p.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(8);
+		e.discard();
+	}
+
+	private void timBoss() throws Exception {
+		kiem("doc du 29 boss", TimBoss.soBoss() == 29, TimBoss.soBoss());
+		Map<String, String> mau = new java.util.LinkedHashMap<>();
+		mau.put("rong_ender", "{id:'minecraft:ender_dragon',NoAI:1b}");
+		mau.put("enderia", "{id:'minecraft:ender_dragon',NoAI:1b,CustomName:'Enderia'}");
+		mau.put("wither", "{id:'minecraft:wither',NoAI:1b}");
+		mau.put("warden", "{id:'minecraft:warden',NoAI:1b}");
+		mau.put("nul_construct", "{id:'arcananovum:nul_construct',NoAI:1b}");
+		mau.put("wildfire", "{id:'friendsandfoes:wildfire',NoAI:1b}");
+		mau.put("ho_ve_co_dai", "{id:'minecraft:elder_guardian',NoAI:1b}");
+		mau.put("doppelganger", "{id:'lost_relics:doppelganger',NoAI:1b,MirrorDemon:1b}");
+		mau.put("golem_da_do", "{id:'minecraft:iron_golem',NoAI:1b,Tags:['SRG.RedstoneGolem']}");
+		mau.put("quai_da_do", "{id:'minecraft:iron_golem',NoAI:1b,Tags:['SRG.RedstoneMonstrosity']}");
+		mau.put("bang_chien_binh", "{id:'minecraft:stray',NoAI:1b,Tags:['icew.hitbox'],Health:600f,attributes:[{id:'minecraft:max_health',base:600}]}");
+		mau.put("bang_chien_binh_bac_thay", "{id:'minecraft:stray',NoAI:1b,Tags:['icew.hitbox'],Health:900f,attributes:[{id:'minecraft:max_health',base:900}]}");
+		mau.put("pumpkillager", "{id:'minecraft:villager',NoAI:1b,Tags:['pumpkillagersquest.finalform']}");
+		mau.put("octavia", "{id:'minecraft:spider',NoAI:1b,CustomName:{text:'Mater Octavia',color:'red'},attributes:[{id:'minecraft:max_health',base:600}]}");
+		mau.put("fidelis", "{id:'minecraft:cave_spider',NoAI:1b,CustomName:{text:'Pater Fidelis',color:'red'},attributes:[{id:'minecraft:max_health',base:400}]}");
+		mau.put("giam_muc", "{id:'minecraft:illusioner',NoAI:1b,CustomName:'Magister Occultus ',attributes:[{id:'minecraft:max_health',base:100}]}");
+		mau.put("ve_binh_thap", "{id:'minecraft:wither_skeleton',NoAI:1b,CustomName:'Tower Guardian',attributes:[{id:'minecraft:max_health',base:200}]}");
+		mau.put("trum_phantom", "{id:'minecraft:phantom',NoAI:1b,Tags:['dnt_phantom_boss_ominous']}");
+		mau.put("trum_shulker", "{id:'minecraft:shulker',NoAI:1b,Tags:['dnt_shulker_boss']}");
+		mau.put("trum_breeze", "{id:'minecraft:breeze',NoAI:1b,Tags:['dnt_breeze_boss']}");
+		mau.put("trum_ghast", "{id:'minecraft:ghast',NoAI:1b,Tags:['dnt_ghast_boss']}");
+		mau.put("trum_nhen_doc", "{id:'minecraft:cave_spider',NoAI:1b,Tags:['dnt_cave_spider_boss']}");
+		for (String t : List.of("thar_zul", "thal_veyra", "beastweaver", "arachne", "bonecrusher", "elf_duelist", "beakburn")) mau.put(t, "{id:'mcendgame:" + t + "',NoAI:1b}");
+		Nguoi p = nguoi(0);
+		double goc = p.getMaxHealth();
+		int tong = 0;
+		for (var m : mau.entrySet()) {
+			try {
+				LivingEntity e = quai(m.getValue());
+				var b = TimBoss.tim(e);
+				double truoc = p.getMaxHealth();
+				giet(e, p);
+				boolean dung = b != null && b.ma().equals(m.getKey()) && gan(p.getMaxHealth() - truoc, b.mau(), 1e-6);
+				if (b != null) tong += b.mau();
+				kiem("ha " + m.getKey(), dung, (b == null ? "khong nhan ra" : b.ma()) + ", mau " + truoc + " -> " + p.getMaxHealth());
+			} catch (Exception | LinkageError x) {
+				kiem("ha " + m.getKey(), false, x.toString());
+			}
+		}
+		double du = p.getMaxHealth();
+		kiem("tong mau dung", gan(du, goc + tong, 1e-6), goc + " + " + tong + " = " + du);
+		giet(quai(mau.get("wither")), p);
+		kiem("ha lai boss cu khong cong nua", gan(p.getMaxHealth(), du, 1e-6), p.getMaxHealth());
+		Nguoi q = nguoi(0);
+		for (String t : List.of("{id:'minecraft:iron_golem'}", "{id:'minecraft:iron_golem',PlayerCreated:1b,Tags:['SRG.RedstoneGolem']}", "{id:'lost_relics:doppelganger',NoAI:1b}", "{id:'minecraft:zombie'}", "{id:'minecraft:stray'}", "{id:'minecraft:wither_skeleton',CustomName:'Tower Guardian'}", "{id:'minecraft:ghast',Tags:['dnt_ghast_boss_child']}", "{id:'minecraft:cave_spider',attributes:[{id:'minecraft:max_health',base:500}]}")) giet(quai(t), q);
+		kiem("quai thuong khong cong", gan(q.getMaxHealth(), goc, 1e-6), q.getMaxHealth());
+		// Hai người cùng đánh: người góp nhiều được, người góp không đáng kể thì không
+		Nguoi a = nguoi(0);
+		Nguoi it = nguoi(0);
+		LivingEntity e = quai("{id:'minecraft:iron_golem',NoAI:1b,Tags:['SRG.RedstoneMonstrosity'],Health:1500f,attributes:[{id:'minecraft:max_health',base:1500}]}");
+		a.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(1000);
+		e.hurtServer(w, w.damageSources().playerAttack(a), 200);
+		kiem("nguoi gop danh trung", e.getHealth() < 1455 && e.getHealth() > 1, e.getHealth());
+		e.damageCooldownTime = 0;
+		e.hurtServer(w, w.damageSources().playerAttack(it), 5);
+		giet(e, q);
+		TimBoss.apDung(a);
+		TimBoss.apDung(it);
+		kiem("cung danh thi cung duoc", gan(a.getMaxHealth(), goc + 2, 1e-6) && gan(q.getMaxHealth(), goc + 2, 1e-6) && gan(it.getMaxHealth(), goc, 1e-6), a.getMaxHealth() + " / " + q.getMaxHealth() + " / " + it.getMaxHealth());
+		// Mặc giáp cộng máu chồng lên, cởi ra còn nguyên phần boss
+		p.setItemSlot(EquipmentSlot.CHEST, giap(Items.NETHERITE_CHESTPLATE, dong(Loai.MAU, true, 1)));
+		HieuUngGiap.capNhat(p);
+		boolean chong = p.getMaxHealth() > du;
+		p.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
+		HieuUngGiap.capNhat(p);
+		kiem("giap cong rieng, coi ra con mau boss", chong && gan(p.getMaxHealth(), du, 1e-6) && p.getAttribute(Attributes.MAX_HEALTH).getPermanentModifiers().stream().anyMatch(x -> x.id().equals(TimBoss.MA)), p.getMaxHealth());
+		for (Nguoi x : List.of(p, q, a, it)) TimBoss.quen(x.getUUID());
+	}
+
+	private void danLang() {
+		int tong = 0;
+		int mendingThuong = 0;
+		int mendingBac5 = 0;
+		int thuThu5 = 0;
+		int giaThap = 99;
+		int giaCao = 0;
+		int trongRong = 0;
+		var kimCuong = new HashSet<String>();
+		for (var nghe : BuiltInRegistries.VILLAGER_PROFESSION.listElements().toList()) {
+			String ten = nghe.key().identifier().getPath();
+			boolean thuThu = ten.equals("librarian");
+			for (int bac = 1; bac <= 5; bac++) {
+				if (nghe.value().getTrades(bac) == null) continue;
+				for (int k = 0; k < (thuThu ? 400 : ten.equals("cartographer") ? 2 : 200); k++) {
+					Villager v = sinh(EntityTypes.VILLAGER);
+					v.setVillagerData(new VillagerData(v.getVillagerData().type(), nghe, bac));
+					MerchantOffers ds = v.getOffers();
+					if (ds.isEmpty()) trongRong++;
+					boolean co = false;
+					for (MerchantOffer of : ds) {
+						tong++;
+						if (DanLang.laDoKimCuong(of.getResult())) kimCuong.add(nghe.key().identifier() + "/" + bac + " " + of.getResult());
+						if (!DanLang.coMending(of.getResult())) continue;
+						co = true;
+						if (!thuThu || bac < 5) mendingThuong++;
+						giaThap = Math.min(giaThap, of.getBaseCostA().getCount());
+						giaCao = Math.max(giaCao, of.getBaseCostA().getCount());
+					}
+					if (thuThu && bac == 5) {
+						thuThu5++;
+						if (co) mendingBac5++;
+					}
+				}
+			}
+		}
+		kiem("trao doi moi: khong do kim cuong", kimCuong.isEmpty() && trongRong == 0, tong + " trao doi, " + trongRong + " danh sach rong, " + kimCuong);
+		kiem("Mending chi o thu thu bac 5, 48-64 emerald", mendingThuong == 0 && mendingBac5 > 0 && giaThap >= 48 && giaCao <= 64, mendingBac5 + "/" + thuThu5 + " thu thu bac 5, gia " + giaThap + ".." + giaCao + ", bac duoi " + mendingThuong);
+
+		// Dân làng cũ
+		Villager v = sinh(EntityTypes.VILLAGER);
+		var librarian = BuiltInRegistries.VILLAGER_PROFESSION.listElements().filter(x -> x.key().identifier().getPath().equals("librarian")).findFirst().orElseThrow();
+		v.setVillagerData(new VillagerData(v.getVillagerData().type(), librarian, 2));
+		ItemStack mending = new ItemStack(Items.ENCHANTED_BOOK);
+		net.minecraft.world.item.enchantment.EnchantmentHelper.updateEnchantments(mending, e -> e.set(w.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(net.minecraft.world.item.enchantment.Enchantments.MENDING), 1));
+		MerchantOffers cu = new MerchantOffers();
+		cu.add(new MerchantOffer(new ItemCost(Items.EMERALD, 10), java.util.Optional.of(new ItemCost(Items.BOOK)), mending, 3, 12, 5, 0.2F));
+		cu.add(new MerchantOffer(new ItemCost(Items.EMERALD, 20), new ItemStack(Items.DIAMOND_PICKAXE), 3, 5, 0.2F));
+		cu.add(new MerchantOffer(new ItemCost(Items.DIAMOND, 1), new ItemStack(Items.EMERALD), 12, 5, 0.05F));
+		v.setOffers(cu);
+		w.addFreshEntity(v);
+		var ds = v.getOffers();
+		int gia = ds.getFirst().getBaseCostA().getCount();
+		kiem("dan lang cu: bo cuoc kim cuong, nang gia Mending, giu mua kim cuong", ds.size() == 2 && gia >= 48 && gia <= 64 && ds.getFirst().getCostB().is(Items.BOOK) && ds.get(1).getResult().is(Items.EMERALD), ds.size() + " trao doi, Mending " + gia);
+		for (int i = 0; i < 40; i++) ds.getFirst().increaseUses();
+		kiem("infinitetrading van ban khong gioi han", !ds.getFirst().isOutOfStock(), ds.getFirst().getUses() + "/" + ds.getFirst().getMaxUses());
+		v.setOffers(null);
+		kiem("trade-cycling (xoa roi sinh lai) van ra trao doi", !v.getOffers().isEmpty(), v.getOffers().size());
+		v.discard();
+	}
+}

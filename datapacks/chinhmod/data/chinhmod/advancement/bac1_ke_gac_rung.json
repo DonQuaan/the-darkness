@@ -1,0 +1,42 @@
+{
+  "parent": "chinhmod:bac1_manh_co",
+  "display": {
+    "icon": {
+      "id": "lost_relics:triple_toothed_snake"
+    },
+    "title": {
+      "text": "Kẻ gác rừng rậm"
+    },
+    "description": {
+      "text": "Bậc 1: hạ Doppelganger ở bàn thờ rừng rậm."
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "lost_relics:doppelganger"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 100,
+    "loot": [
+      "giap:sach/ngau_nhien"
+    ]
+  }
+}

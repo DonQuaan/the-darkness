@@ -1,0 +1,44 @@
+{
+ "type": "minecraft:generic",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:enchanted_book",
+     "modifier": {
+      "type": "minecraft:set_components",
+      "components": {
+       "minecraft:item_name": {
+        "text": "Sách Đổi Mệnh",
+        "color": "light_purple"
+       },
+       "minecraft:lore": [
+        {
+         "text": "Quay lại 1 dòng chưa khoá, ưu tiên dòng xấu.",
+         "color": "gray",
+         "italic": false
+        },
+        {
+         "text": "Lấy ra khỏi đe mới biết được gì.",
+         "color": "gray",
+         "italic": false
+        },
+        {
+         "text": "Ở đe: 1 cuốn, 5 cấp kinh nghiệm.",
+         "color": "gray",
+         "italic": false
+        }
+       ],
+       "minecraft:max_stack_size": 16,
+       "minecraft:custom_data": {
+        "giap_sach": "doi_menh"
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

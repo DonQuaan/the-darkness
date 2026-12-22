@@ -1,0 +1,37 @@
+{
+  "parent": "chinhmod:bac1_giap_sat",
+  "display": {
+    "icon": {
+      "id": "relics_artifacts:ancient_fragment"
+    },
+    "title": {
+      "text": "Mảnh ghép cổ xưa"
+    },
+    "description": {
+      "text": "Bậc 1: tìm một mảnh vỡ cổ trong công trình của Relics & Artifacts."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "relics_artifacts:ancient_fragment"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

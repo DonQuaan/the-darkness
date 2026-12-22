@@ -22,6 +22,7 @@ public final class Tunnel {
 	private static final URI REMOTE = URI.create(System.getProperty("duongham.url", "wss://your-game-worker.your-subdomain.workers.dev.invalid/play"));
 	private static final HttpClient HTTP = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofSeconds(10)).build();
 	private static ServerSocket listener;
+	private static boolean chayRieng;
 
 	private Tunnel() {}
 
@@ -54,7 +55,7 @@ public final class Tunnel {
 		WebSocket ws = null;
 		try (c) {
 			c.setTcpNoDelay(true);
-			ws = HTTP.newWebSocketBuilder().connectTimeout(Duration.ofSeconds(10)).buildAsync(REMOTE, new Down(c)).get(15, TimeUnit.SECONDS);
+			ws = HTTP.newWebSocketBuilder().connectTimeout(Duration.ofSeconds(10)).buildAsync(URI.create(REMOTE + "?goi=" + (chayRieng ? "du" : KiemMod.ma())), new Down(c)).get(15, TimeUnit.SECONDS);
 			InputStream in = c.getInputStream();
 			byte[] buf = new byte[32 * 1024];
 			for (int n; (n = in.read(buf)) >= 0; ) {
@@ -110,6 +111,7 @@ public final class Tunnel {
 
 	/** Chạy riêng để đo thử: java -Dduongham.port=25599 -cp duongham.jar duongham.Tunnel */
 	public static void main(String[] a) throws InterruptedException {
+		chayRieng = true;
 		System.out.println(localAddress());
 		Thread.currentThread().join();
 	}

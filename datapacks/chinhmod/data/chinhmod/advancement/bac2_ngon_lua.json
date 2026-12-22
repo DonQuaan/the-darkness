@@ -1,0 +1,42 @@
+{
+  "parent": "chinhmod:bac2_kiem_nguyen_to",
+  "display": {
+    "icon": {
+      "id": "minecraft:blaze_powder"
+    },
+    "title": {
+      "text": "Ngọn lửa phản bội"
+    },
+    "description": {
+      "text": "Bậc 2-3: hạ Wildfire."
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "friendsandfoes:wildfire"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 200,
+    "loot": [
+      "giap:sach/ngau_nhien"
+    ]
+  }
+}

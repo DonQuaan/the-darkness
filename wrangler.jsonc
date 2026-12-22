@@ -19,12 +19,17 @@
   },
   "r2_buckets": [{ "binding": "WORLD", "bucket_name": "your-world-bucket" }],
   "workers_dev": true,
-  "routes": [{ "pattern": "admin.example.com", "custom_domain": true }],
+  "assets": { "directory": "./tai", "binding": "TAI", "run_worker_first": true },
+  "routes": [
+    { "pattern": "admin.example.com", "custom_domain": true },
+    { "pattern": "setup.example.com", "custom_domain": true }
+  ],
   "vars": {
     "INSTANCE": "standard-4",
     "MEMORY": "8G",
     "WHITELIST": "",
     "OPS": "",
-    "PUBLIC_ADDRESS": "example.com"
+    "PUBLIC_ADDRESS": "example.com",
+    "RESET_WORLD": "" // đặt một mã bất kỳ để làm mới thế giới MỘT lần (xem mod/src/quantri/DonTheGioi.java)
   }
 }

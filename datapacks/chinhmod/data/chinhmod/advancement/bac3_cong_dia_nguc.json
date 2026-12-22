@@ -1,0 +1,33 @@
+{
+  "parent": "chinhmod:bac2_kim_cuong",
+  "display": {
+    "icon": {
+      "id": "minecraft:obsidian"
+    },
+    "title": {
+      "text": "Qua cổng địa ngục"
+    },
+    "description": {
+      "text": "Bậc 3: bước vào Nether."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "minecraft:the_nether"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 80
+  }
+}

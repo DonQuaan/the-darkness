@@ -23,6 +23,8 @@ COPY server-mods /mods
 # Mod quản trị tự viết (mã nguồn: bridge/)
 COPY bridge/dist /mods
 COPY datapacks /datapacks
+# Cấu hình mod của mình, đè lên /data/config mỗi lần bật
+COPY cauhinh /cauhinh
 # Dữ liệu ban đầu (thế giới đang chơi). Chỉ chép vào /data ở lần chạy đầu.
 COPY seed /seed
 COPY entry.sh /opt/entry.sh
