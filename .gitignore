@@ -8,4 +8,5 @@ server-mods/
 client-mods/
 *.zip
 seed-world-truoc-pregen/
+mods-cho-ban-be/
 .secrets/

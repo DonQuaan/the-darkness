@@ -15,6 +15,7 @@ abstract class ServerNameResolverMixin {
 	@Inject(method = "resolveAddress", at = @At("HEAD"), cancellable = true)
 	private void duongham$viaTunnel(ServerAddress address, CallbackInfoReturnable<Optional<ResolvedServerAddress>> cir) {
 		if (Tunnel.HOST.equalsIgnoreCase(address.getHost())) {
+			duongham.CleanChat.reset();
 			cir.setReturnValue(Tunnel.localAddress().map(ResolvedServerAddress::from));
 		}
 	}

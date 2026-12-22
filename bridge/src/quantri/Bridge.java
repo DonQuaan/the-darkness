@@ -26,6 +26,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.gamerules.GameRule;
+import net.minecraft.world.level.gamerules.GameRules;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -59,13 +60,23 @@ public final class Bridge implements DedicatedServerModInitializer {
 			if (http != null) http.stop(0);
 			if (members != null) members.closeAll();
 		});
-		ServerPlayConnectionEvents.JOIN.register((h, sender, s) -> members.joined(h.player));
+		CleanChat.configure(System.getenv("CHAT_SHOW"));
+		ServerPlayConnectionEvents.JOIN.register((h, sender, s) -> {
+			members.joined(h.player);
+			if (CleanChat.isOn("client")) CleanChat.tellClient(h.player);
+		});
 		ServerPlayConnectionEvents.DISCONNECT.register((h, s) -> members.left(h.player));
 	}
 
 	private void open(MinecraftServer s) {
 		server = s;
 		members = new Members(s);
+		var rules = s.getGameRules();
+		rules.set(GameRules.KEEP_INVENTORY, !"false".equals(System.getenv("KEEP_INVENTORY")), s);
+		// để nhật ký ở trang quản trị vẫn đủ và BuildPrint đọc được trả lời lệnh; khung chat đã có CleanChat lo
+		rules.set(GameRules.SHOW_DEATH_MESSAGES, true, s);
+		rules.set(GameRules.SHOW_ADVANCEMENT_MESSAGES, true, s);
+		rules.set(GameRules.SEND_COMMAND_FEEDBACK, true, s);
 		try {
 			http = HttpServer.create(new InetSocketAddress(PORT), 0);
 		} catch (IOException e) {
@@ -76,6 +87,21 @@ public final class Bridge implements DedicatedServerModInitializer {
 		CommandDesk desk = new CommandDesk(s);
 		route("/check", b -> onServer(() -> desk.check(str(b, "cmd"), b.has("cursor") ? b.get("cursor").getAsInt() : -1)));
 		route("/run", b -> onServer(() -> desk.run(str(b, "cmd"), b.has("silent") && b.get("silent").getAsBoolean())));
+		Backup backup = new Backup(s);
+		route("/backup/prepare", b -> {
+			var stored = new java.util.HashSet<String>();
+			if (b.has("stored")) b.getAsJsonArray("stored").forEach(e -> stored.add(e.getAsString()));
+			return backup.prepare(str(b, "id"), stored);
+		});
+		route("/backup/commit", b -> backup.commit(str(b, "id"), b.has("ok") && b.get("ok").getAsBoolean()));
+		route("/backup/file", b -> backup.file(str(b, "what")));
+		route("/health", b -> Map.of("players", s.getPlayerCount(), "draining", Files.exists(Path.of("/tmp/draining"))));
+		route("/chat", b -> onServer(() -> {
+			boolean before = CleanChat.isOn("client");
+			CleanChat.configure(str(b, "show"));
+			if (before != CleanChat.isOn("client")) s.getPlayerList().getPlayers().forEach(CleanChat::tellClient);
+			return Map.of("ok", true);
+		}));
 		route("/members", b -> onServer(members::list));
 		route("/member", b -> onServer(() -> members.detail(str(b, "id"))));
 		route("/stats", b -> onServer(this::stats));
@@ -96,7 +122,7 @@ public final class Bridge implements DedicatedServerModInitializer {
 				f.completeExceptionally(e);
 			}
 		});
-		return f.get(20, TimeUnit.SECONDS);
+		return f.get(120, TimeUnit.SECONDS); // save-all flush có thể lâu
 	}
 
 	private static String str(JsonObject b, String k) {
@@ -120,6 +146,14 @@ public final class Bridge implements DedicatedServerModInitializer {
 				code = 500;
 				Throwable c = e.getCause() != null ? e.getCause() : e;
 				out = Map.of("error", c.getClass().getSimpleName() + ": " + c.getMessage());
+			}
+			if (out instanceof Path p) {
+				x.getResponseHeaders().set("content-type", "application/octet-stream");
+				x.sendResponseHeaders(200, Files.size(p));
+				try (var o = x.getResponseBody()) {
+					Files.copy(p, o);
+				}
+				return;
 			}
 			reply(x, code, GSON.toJson(out));
 		});

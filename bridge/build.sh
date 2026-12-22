@@ -6,8 +6,9 @@ cd "$(dirname "$0")"
 LIB=${LIB:-../.ai-tmp/lib}
 CP=$(ls "$LIB"/*.jar | tr '\n' ';')
 OUT=$(mktemp -d)
-javac -proc:none -encoding UTF-8 --release 25 -Xlint:deprecation -cp "$CP" -d "$OUT" src/quantri/*.java
-cp fabric.mod.json "$OUT/"
-jar --create --file dist/quantri-1.0.0.jar -C "$OUT" .
+javac -proc:none -encoding UTF-8 --release 25 -Xlint:deprecation -cp "$CP" -d "$OUT" $(find src -name '*.java')
+cp fabric.mod.json quantri.mixins.json "$OUT/"
+rm -f dist/*.jar
+jar --create --file dist/quantri-1.1.0.jar -C "$OUT" .
 rm -rf "$OUT"
 ls -l dist

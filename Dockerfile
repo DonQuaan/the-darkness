@@ -11,6 +11,13 @@ ENV EULA=TRUE TYPE=FABRIC VERSION=26.4.1 \
     REMOVE_OLD_MODS=TRUE PAUSE_WHEN_EMPTY_SECONDS=-1 \
     MOTD="Server ban be"
 
+# Tải sẵn Minecraft + Fabric vào image: lúc bật không phụ thuộc mạng ngoài. Chạy thử một lần với eula=false để launcher tải đủ rồi tự thoát.
+RUN mkdir -p /opt/san && cd /opt/san \
+ && curl -fsSL -o /opt/fabric.jar https://meta.fabricmc.net/v2/versions/loader/26.4.1/0.20.1/1.1.2/server/jar \
+ && echo "eula=false" > eula.txt && java -Xmx1G -jar /opt/fabric.jar nogui \
+ && ls -d .fabric libraries versions && rm -rf eula.txt logs server.properties mods
+ENV FABRIC_LAUNCHER=/opt/fabric.jar
+
 # Mod tải sẵn từ Modrinth (đã kiểm sha512); itzg chép /mods vào /data/mods mỗi lần chạy.
 COPY server-mods /mods
 # Mod quản trị tự viết (mã nguồn: bridge/)

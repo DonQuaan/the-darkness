@@ -23,7 +23,6 @@
   "vars": {
     "INSTANCE": "standard-4",
     "MEMORY": "8G",
-    "IDLE_MINUTES": "20",
     "WHITELIST": "",
     "OPS": "",
     "PUBLIC_ADDRESS": "example.com"

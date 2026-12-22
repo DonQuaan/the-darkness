@@ -33,7 +33,8 @@ td,th{border-bottom:1px solid var(--line);padding:4px 10px 4px 0;vertical-align:
 td .name{border:0;padding:0;text-decoration:underline}td .name:hover{background:#000;color:#fff}
 form.grid{max-width:680px}form.grid label{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:4px 0}
 form.grid label>input:not([type=checkbox]),form.grid label>select{flex:0 0 280px;min-width:0}
-input[type=checkbox]{width:18px;height:18px;accent-color:#fff}
+input[type=checkbox]{appearance:none;flex:none;width:64px;height:28px;padding:0;cursor:pointer;display:inline-grid;place-items:center;font-size:12px}
+input[type=checkbox]::before{content:"TẮT"}input[type=checkbox]:checked{background:#fff;color:#000}input[type=checkbox]:checked::before{content:"BẬT"}input:disabled{opacity:.4}
 @media(max-width:600px){form.grid label{flex-wrap:wrap}form.grid label>input:not([type=checkbox]),form.grid label>select{flex:1 1 100%}}
 </style></head><body>
 <div class="row" style="justify-content:space-between"><h1>QUẢN TRỊ SERVER</h1><span id="st">…</span></div>
@@ -80,9 +81,10 @@ input[type=checkbox]{width:18px;height:18px;accent-color:#fff}
 <section data-tab="Cài đặt"><form id="sf" class="grid">
 <h2>Lưu và tắt</h2>
 <label>Tự động lưu khi có người chơi <input type="checkbox" name="autosave"></label>
-<label>Lưu mỗi (phút) <input type="number" name="autosaveMinutes" min="5" max="120"></label>
-<label>Số bản lưu giữ lại <input type="number" name="keepBackups" min="2" max="40"></label>
-<label>Tự tắt khi không còn ai (phút) <input type="number" name="idleMinutes" min="5" max="720"></label>
+<label>Lưu mỗi (phút) <input type="number" name="autosaveMinutes" min="1" max="120"></label>
+<label>Giữ bản lưu trong (ngày) <input type="number" name="keepDays" min="1" max="60"></label>
+<label>Tự tắt khi vắng người (giờ, 0 = không bao giờ) <input type="number" name="idleHours" min="0" max="720"></label>
+<label>Tự bật khi có người vào <input type="checkbox" name="autoWake"></label>
 <h2>Người chơi</h2>
 <label>Số người tối đa * <input type="number" name="maxPlayers" min="1" max="20"></label>
 <label>Chỉ cho người trong danh sách <input type="checkbox" name="whitelist"></label>
@@ -90,6 +92,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:#fff}
 <label>Ẩn tên người chơi ở danh sách server * <input type="checkbox" name="hideOnlinePlayers"></label>
 <h2>Lối chơi</h2>
 <label>Độ khó <select name="difficulty"><option value="peaceful">Yên bình</option><option value="easy">Dễ</option><option value="normal">Thường</option><option value="hard">Khó</option></select></label>
+<label>Giữ túi đồ sau khi chết <input type="checkbox" name="keepInventory"></label>
 <label>Chế độ cho người mới <select name="gamemode"><option value="survival">Sinh tồn</option><option value="creative">Sáng tạo</option><option value="adventure">Phiêu lưu</option><option value="spectator">Khán giả</option></select></label>
 <label>Ép về chế độ trên mỗi lần vào * <input type="checkbox" name="forceGamemode"></label>
 <label>Cho phép bay (tránh bị đá nhầm) * <input type="checkbox" name="allowFlight"></label>
@@ -99,14 +102,24 @@ input[type=checkbox]{width:18px;height:18px;accent-color:#fff}
 <label>Tầm mô phỏng (chunk) * <input type="number" name="simulationDistance" min="4" max="12"></label>
 <label>Tầm thấy sinh vật (%) * <input type="number" name="entityRange" min="50" max="200"></label>
 <label>Nén gói từ (byte, -1 = tắt) * <input type="number" name="compression" min="-1" max="4096"></label>
-<h2>Thông báo</h2>
-<label>Dòng giới thiệu * <input type="text" name="motd" maxlength="59"></label>
-<label>Lời nhắn lặp lại (trống = tắt) <input type="text" name="announce" maxlength="200"></label>
+<h2>Hiện trong khung chat của game</h2>
+<p class="dim">Tắt hết thì khung chat chỉ có người chơi nói chuyện. Nhật ký ở trang này vẫn ghi đủ.</p>
+<label>Ai vào / ra server <input type="checkbox" name="chatJoin"></label>
+<label>Ai đó chết <input type="checkbox" name="chatDeath"></label>
+<label>Ai đó đạt thành tựu <input type="checkbox" name="chatAdvancement"></label>
+<label>Cấp quyền và lệnh của quản trị viên <input type="checkbox" name="chatAdmin"></label>
+<label>Kết quả lệnh người chơi tự gõ <input type="checkbox" name="chatReply"></label>
+<label>Thông báo của mod trên máy người chơi (BuildPrint…) <input type="checkbox" name="chatClient"></label>
+<label>Thông báo khác của server và mod <input type="checkbox" name="chatOther"></label>
+<label>Báo trước khi tắt server <input type="checkbox" name="notifyStop"></label>
+<label>Lời nhắn lặp lại <input type="checkbox" name="announceOn"></label>
+<label>Nội dung lời nhắn <input type="text" name="announce" maxlength="200"></label>
 <label>Lặp mỗi (phút) <input type="number" name="announceMinutes" min="5" max="240"></label>
-<p class="dim">* cần khởi động lại server mới có hiệu lực.</p>
-<div class="row" style="margin-top:8px"><button>Lưu cài đặt</button></div></form></section>
+<h2>Giới thiệu</h2>
+<label>Dòng giới thiệu * <input type="text" name="motd" maxlength="59"></label>
+<p class="dim">Đổi mục nào lưu ngay mục đó. Mục có dấu * cần khởi động lại server.</p></form></section>
 
-<section data-tab="Sao lưu"><h2>Các bản lưu thế giới</h2><div class="wrap"><table><tbody id="backups"></tbody></table></div></section>
+<section data-tab="Sao lưu"><h2>Các bản lưu thế giới</h2><p id="bnote" class="dim"></p><div class="row" style="margin:6px 0"><button id="dlnow">Tải thế giới hiện tại</button></div><div class="wrap"><table><tbody id="backups"></tbody></table></div></section>
 <section data-tab="Lịch sử lệnh"><h2>Lệnh đã chạy từ trang này</h2><div class="row"><button id="hclear">Xóa lịch sử</button></div><div class="wrap"><table><tbody id="history"></tbody></table></div></section>
 <section data-tab="Mod"><h2>Mod đang chạy <span id="modn" class="dim"></span></h2><div class="wrap"><table><tbody id="mods"></tbody></table></div></section>
 
@@ -281,7 +294,7 @@ $('f').onsubmit = async e => {
   pastAt = -1; cmd.value = ''; last = { text: '', state: 'empty', suggestions: [] }; seq++; paint(); hint(); list();
   await command(c, quiet);
 };
-const QUICK = [['Ai đang chơi', 'list'], ['Trời sáng', 'time set day'], ['Ban đêm', 'time set night'], ['Hết mưa', 'weather clear'], ['Giữ đồ: bật', 'gamerule keep_inventory true'], ['Giữ đồ: tắt', 'gamerule keep_inventory false']];
+const QUICK = [['Ai đang chơi', 'list'], ['Trời sáng', 'time set day'], ['Ban đêm', 'time set night'], ['Hết mưa', 'weather clear']];
 for (const id of ['quick', 'wquick']) QUICK.slice(id === 'wquick' ? 1 : 0, id === 'wquick' ? 4 : 9).forEach(q => $(id).append(btn(q[0], () => command(q[1], silent))));
 
 // ---------- Thành viên ----------
@@ -352,20 +365,28 @@ $('rfind').oninput = drawRules;
 // ---------- Cài đặt, sao lưu, lịch sử, mod ----------
 const fields = () => [...$('sf').elements].filter(e => e.name);
 async function settings() { const s = await api('settings'); for (const e of fields()) if (e.type === 'checkbox') e.checked = s[e.name]; else e.value = s[e.name]; }
-$('sf').onsubmit = guard(async e => {
-  e.preventDefault(); const s = {};
-  for (const x of fields()) s[x.name] = x.type === 'checkbox' ? x.checked : x.type === 'number' ? Number(x.value) : x.value;
-  await api('settings', s); say('Đã lưu. Mục có dấu * cần khởi động lại.');
-});
+$('sf').onsubmit = e => e.preventDefault();
+$('sf').onchange = async e => {
+  const x = e.target; if (!x.name) return;
+  if (!x.checkValidity()) { x.reportValidity(); return; }
+  try {
+    const s = await api('settings', { [x.name]: x.type === 'checkbox' ? x.checked : x.type === 'number' ? Number(x.value) : x.value });
+    if (x.type === 'checkbox') x.checked = s[x.name]; else x.value = s[x.name];
+    say('Đã lưu' + (x.parentNode.textContent.includes('*') ? ', có hiệu lực sau khi khởi động lại' : ''));
+  } catch (err) { say(err.message); settings().catch(() => {}); }
+};
 async function backups() {
   const j = await api('backups'), t = $('backups'); t.textContent = '';
+  const mb = n => n < 1048576 ? Math.ceil(n / 1024) + ' KB' : (n / 1048576).toFixed(n < 1e7 ? 1 : 0) + ' MB', l = j.last;
+  $('bnote').textContent = 'Mỗi lần chỉ lưu phần thay đổi. Tổng dung lượng đang dùng: ' + mb(j.stored) + (l ? '. Lần gần nhất: thêm ' + mb(l.added) + ', game dừng ' + l.stallMs + ' ms' : '') + (j.note ? '. ' + j.note : '');
   for (const x of j.backups) {
-    const r = t.insertRow(), c = (r.insertCell().textContent = (x.key === j.current ? '● đang dùng  ' : '○ ') + when(x.at) + '  ' + Math.round(x.size / 1048576) + ' MB', r.insertCell());
+    const r = t.insertRow(), c = (r.insertCell().textContent = (x.key === j.current ? '● đang dùng  ' : '○ ') + when(x.at) + '  thế giới ' + mb(x.size) + (x.full ? ' (bản kiểu cũ)' : ', thêm ' + mb(x.added)), r.insertCell());
     const go = (action, ask) => guard(async () => { if (!confirm(ask)) return; await api('backups', { action, key: x.key }); say('Xong'); await backups(); });
-    c.append(btn('Tải về', guard(async () => { say('Đang tải…'); const f = await call('backups?download=' + encodeURIComponent(x.key)); if (!f.ok) throw new Error('Lỗi tải'); saveAs(await f.blob(), x.key.split('/')[1]); say('Xong'); })));
+    if (x.full) c.append(btn('Tải về', guard(async () => { say('Đang tải…'); const f = await call('backups?download=' + encodeURIComponent(x.key)); if (!f.ok) throw new Error('Lỗi tải'); saveAs(await f.blob(), x.key.split('/')[1]); say('Xong'); })));
     if (x.key !== j.current) c.append(btn('Khôi phục', go('restore', 'Lần bật sau sẽ dùng thế giới của bản này. Tiếp tục?')), btn('Xóa', go('delete', 'Xóa hẳn bản lưu này? Không lấy lại được.')));
   }
 }
+$('dlnow').onclick = guard(async () => { say('Đang đóng gói…'); const f = await call('backups?download=now'); if (!f.ok) throw new Error((await f.json()).error); saveAs(await f.blob(), 'the-gioi.tar.gz'); say('Xong'); });
 async function history() {
   const t = $('history'); t.textContent = '';
   for (const h of (await api('history')).history) { const r = t.insertRow(); r.insertCell().textContent = when(h.at); r.insertCell().append(el('span', (h.ok ? '' : '✕ ') + h.cmd, h.ok ? '' : 'bad')); r.insertCell().append(btn('Dùng lại', () => { show(0); put(h.cmd); })); }

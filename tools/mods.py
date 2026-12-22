@@ -13,6 +13,7 @@ GUIDE = """CACH VAO SERVER (lam 1 lan)
 2. Mo thu muc .minecraft (Win+R, go %appdata%\\.minecraft). Xoa/doi ten thu muc "mods" cu neu co.
 3. Giai nen file zip nay vao do (se co thu muc "mods").
 4. Mo game bang profile Fabric 26.4.1, Multiplayer, them dia chi: example.com
+   (File duongham-1.1.0.jar la duong vao server, thieu no se khong ket noi duoc.)
 Shader: tai Complementary Reimagined tai https://modrinth.com/shader/complementary-reimagined
 roi bo vao thu muc "shaderpacks", bat trong Options > Video Settings > Shader Packs.
 Lenh: /tpa <ten ban> de xin dich chuyen.
@@ -70,5 +71,7 @@ if __name__ == "__main__":
     client = fetch(CLIENT, "client-mods")
     with zipfile.ZipFile(ROOT / "mods-cho-ban-be.zip", "w") as z:
         for jar in sorted(client.glob("*.jar")):
+            z.write(jar, "mods/" + jar.name)
+        for jar in (ROOT / "tunnel" / "dist").glob("*.jar"):  # đường hầm vào example.com, bắt buộc phải có
             z.write(jar, "mods/" + jar.name)
         z.writestr("HUONG_DAN.txt", GUIDE)

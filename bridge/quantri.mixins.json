@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "quantri.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "server": ["PlayerListMixin", "ServerPlayerMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

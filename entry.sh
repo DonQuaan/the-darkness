@@ -17,10 +17,30 @@ fi
 # Datapack của mình luôn lấy bản mới nhất trong image
 mkdir -p /data/world/datapacks && rm -rf /data/world/datapacks/bonusloot && cp -a /datapacks/. /data/world/datapacks/
 
+# Minecraft và Fabric có sẵn trong image
+cp -an /opt/san/. /data/
+
+# Tệp vừa khôi phục thuộc root; game chạy bằng tài khoản minecraft nên phải trao quyền
+chown -R minecraft:minecraft /data
+
 # Trạng thái + số người chơi (Prometheus) tại :8080/metrics
 mc-monitor export-for-prometheus -servers localhost:25565 -port 8080 &
 
 # Ghi vị trí máy chủ vào log (để biết server đang đặt ở đâu)
 (curl -s -m 10 https://www.cloudflare.com/cdn-cgi/trace | grep -E "^(colo|loc)=" | tr "\n" " " | sed "s/^/[vi-tri] /"; echo) &
 
-exec /start
+# Cloudflare báo trước khi dời máy (SIGTERM, còn khoảng 15 phút): không tắt ngay, đánh dấu để Worker lưu rồi bật ở máy mới
+trap 'touch /tmp/draining; echo "[he-thong] may chu sap duoc doi, cho luu"' TERM
+
+# Game sập: đĩa vẫn còn nên bật lại tại chỗ, không mất gì. Sập 3 lần liền thì thoát để Worker dựng máy mới từ bản lưu.
+FAILS=0
+while :; do
+  T=$(date +%s)
+  setsid /start & PID=$!
+  while kill -0 "$PID" 2>/dev/null; do wait "$PID"; CODE=$?; done
+  [ $(( $(date +%s) - T )) -gt 600 ] && FAILS=0
+  FAILS=$((FAILS + 1))
+  echo "[he-thong] game dung (ma $CODE), lan $FAILS"
+  [ "$FAILS" -ge 3 ] && exit 1
+  sleep 3
+done

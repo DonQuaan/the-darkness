@@ -175,9 +175,11 @@ final class CommandDesk {
 		GameRules rules = server.getGameRules();
 		boolean mute = silent && !cmd.contains("send_command_feedback") && rules.get(GameRules.SEND_COMMAND_FEEDBACK);
 		if (mute) rules.set(GameRules.SEND_COMMAND_FEEDBACK, false, server);
+		CleanChat.explicit = cmd.matches("(minecraft:)?tellraw\\s.*");
 		try {
 			server.getCommands().performPrefixedCommand(src, cmd);
 		} finally {
+			CleanChat.explicit = false;
 			if (mute) rules.set(GameRules.SEND_COMMAND_FEEDBACK, true, server);
 		}
 		JsonObject o = new JsonObject();
