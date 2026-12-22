@@ -1,7 +1,7 @@
 {
   "name": "the-darkness",
   "private": true,
-  "version": "0.12.1",
+  "version": "0.12.2",
   "scripts": {
     "deploy": "wrangler deploy",
     "deploy:tai": "python -X utf8 tools/mods.py --chi-client && python -X utf8 tools/goi_cai.py && wrangler r2 object put your-download-bucket/mods-cho-ban-be.zip --file mods-cho-ban-be.zip --remote && wrangler deploy -c wrangler.tai.jsonc",

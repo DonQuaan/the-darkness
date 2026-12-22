@@ -10,7 +10,12 @@ const TAI_XUONG = /\/([\w.+-]+\.(?:bat|ps1|mrpack|zip|jar))$/;
 export default {
 	async fetch(request: Request, env: EnvTai): Promise<Response> {
 		if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405, headers: { allow: "GET, HEAD" } });
-		const duong = new URL(request.url).pathname;
+		const url = new URL(request.url);
+		if (url.protocol === "http:" && url.hostname.endsWith(".example.com")) { // file cài phải đi qua https để không bị tráo giữa đường
+			url.protocol = "https:";
+			return Response.redirect(url.href, 301);
+		}
+		const duong = url.pathname;
 		const res = duong === `/${ZIP}` ? await tuKho(request, env.KHO) : await env.TAI.fetch(request);
 		const out = new Response(res.body, res);
 		out.headers.set("cache-control", "no-cache"); // luôn hỏi lại để có bộ mod mới nhất
