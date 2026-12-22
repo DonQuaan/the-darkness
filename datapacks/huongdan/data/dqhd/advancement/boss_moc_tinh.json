@@ -1,0 +1,55 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:golden_apple"
+  },
+  "title": "Mộc Tinh Cổ Thụ",
+  "description": "Nơi: trong rừng, rừng nhiệt đới hoặc rừng taiga, trên mặt đất. Đặt Obsidian Khóc, cầm Táo Vàng, túi có 32 Bột Xương, 8 Quả Mọng Phát Sáng; ngồi (Shift) và chuột phải 2 lần. +1 tim lần đầu.",
+  "announce_to_chat": false,
+  "frame": "goal"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": {
+     "type": "minecraft:entity_properties",
+     "entity": "this",
+     "predicate": {
+      "minecraft:entity_type": "minecraft:bogged",
+      "minecraft:entity_tags": {
+       "any_of": [
+        "dqboss.moc_tinh"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "c1": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{dq_boss:\"moc_tinh\"}"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0",
+   "c1"
+  ]
+ ],
+ "parent": "dqhd:root",
+ "rewards": {
+  "experience": 100,
+  "loot": [
+   "dqhd:thuong/boss_moc_tinh"
+  ]
+ }
+}

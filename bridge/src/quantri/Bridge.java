@@ -37,9 +37,14 @@ public final class Bridge implements DedicatedServerModInitializer {
 	private static final int LOG_CHUNK = 128 * 1024;
 	private static final Path LOG_FILE = Path.of("logs/latest.log");
 	private static final Gson GSON = new Gson();
+	private static final Gson GSON_NULL = new com.google.gson.GsonBuilder().serializeNulls().create();
+
+	/** Câu trả lời cần giữ các trường null (hợp đồng với trang quản trị ghi rõ "|null"). */
+	private record CoNull(Object o) {}
 
 	private MinecraftServer server;
 	private HttpServer http;
+	private BanDo banDo;
 	private Members members;
 	private byte[] token;
 
@@ -58,6 +63,7 @@ public final class Bridge implements DedicatedServerModInitializer {
 		ServerLifecycleEvents.SERVER_STARTED.register(this::open);
 		ServerLifecycleEvents.SERVER_STOPPING.register(s -> {
 			if (http != null) http.stop(0);
+			if (banDo != null) banDo.dong();
 			if (members != null) members.closeAll();
 		});
 		CleanChat.configure(System.getenv("CHAT_SHOW"));
@@ -95,6 +101,18 @@ public final class Bridge implements DedicatedServerModInitializer {
 		});
 		route("/backup/commit", b -> backup.commit(str(b, "id"), b.has("ok") && b.get("ok").getAsBoolean()));
 		route("/backup/file", b -> backup.file(str(b, "what")));
+		KhoDo kho = new KhoDo(s);
+		banDo = new BanDo(s);
+		route("/kho", b -> new CoNull(onServer(io(() -> kho.xem(kho.mo(str(b, "id")))))));
+		route("/kho/chuyen", b -> onServer(io(() -> {
+			java.util.List<String> o = null;
+			if (b.has("o") && !b.get("o").isJsonNull()) o = b.getAsJsonArray("o").asList().stream().map(x -> x.getAsString()).toList();
+			return kho.chuyen(str(b, "tu"), str(b, "den"), o, b.has("xp") && b.get("xp").getAsBoolean());
+		})));
+		route("/kho/banluu", b -> onServer(io(kho::banLuu)));
+		route("/kho/hoantac", b -> onServer(io(() -> kho.hoanTac(str(b, "id")))));
+		route("/dotkich", b -> new CoNull(onServer(() -> DotKich.chay(s, b.has("viec") ? str(b, "viec") : "trangthai"))));
+		route("/bando", b -> onServer(() -> banDo.xem(str(b, "chieu").isEmpty() ? "minecraft:overworld" : str(b, "chieu"), so(b, "x", 0), so(b, "z", 0), so(b, "r", 3000))));
 		route("/health", b -> Map.of("players", s.getPlayerCount(), "draining", Files.exists(Path.of("/tmp/draining"))));
 		route("/chat", b -> onServer(() -> {
 			boolean before = CleanChat.isOn("client");
@@ -123,6 +141,23 @@ public final class Bridge implements DedicatedServerModInitializer {
 			}
 		});
 		return f.get(120, TimeUnit.SECONDS); // save-all flush có thể lâu
+	}
+
+	private static int so(JsonObject b, String k, int macDinh) {
+		return b.has(k) && !b.get(k).isJsonNull() && !b.get(k).getAsString().isEmpty() ? (int) b.get(k).getAsDouble() : macDinh;
+	}
+
+	/** Việc đọc ghi tệp chạy trên luồng chính. */
+	private static <T> Supplier<T> io(java.util.concurrent.Callable<T> viec) {
+		return () -> {
+			try {
+				return viec.call();
+			} catch (RuntimeException e) {
+				throw e;
+			} catch (Exception e) {
+				throw new java.util.concurrent.CompletionException(e);
+			}
+		};
 	}
 
 	private static String str(JsonObject b, String k) {
@@ -155,7 +190,7 @@ public final class Bridge implements DedicatedServerModInitializer {
 				}
 				return;
 			}
-			reply(x, code, GSON.toJson(out));
+			reply(x, code, out instanceof CoNull(Object o) ? GSON_NULL.toJson(o) : GSON.toJson(out));
 		});
 	}
 

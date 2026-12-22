@@ -1,0 +1,41 @@
+{
+ "display": {
+  "icon": {
+   "id": "farmersdelight:beef_stew"
+  },
+  "title": "Bữa ăn tử tế",
+  "description": "Nấu Bò hầm trong nồi (thịt bò, cà rốt, khoai) hoặc làm Hamburger. Món Farmer's Delight cho hiệu ứng no lâu.",
+  "announce_to_chat": false,
+  "frame": "goal"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "farmersdelight:beef_stew",
+       "farmersdelight:hamburger",
+       "farmersdelight:chicken_soup",
+       "farmersdelight:vegetable_soup",
+       "farmersdelight:fried_rice"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:noi",
+ "rewards": {
+  "experience": 30,
+  "loot": [
+   "dqhd:thuong/bo_ham"
+  ]
+ }
+}

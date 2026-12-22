@@ -1,0 +1,42 @@
+{
+ "description": {
+  "translate": "enchantment.dq.niet_ban",
+  "fallback": "Niết Bàn",
+  "color": "#FFB13B"
+ },
+ "supported_items": "#minecraft:enchantable/chest_armor",
+ "weight": 1,
+ "max_level": 1,
+ "min_cost": {
+  "base": 200,
+  "per_level_above_first": 0
+ },
+ "max_cost": {
+  "base": 300,
+  "per_level_above_first": 0
+ },
+ "anvil_cost": 8,
+ "slots": [
+  "chest"
+ ],
+ "effects": {
+  "minecraft:post_attack": [
+   {
+    "affected": "victim",
+    "enchanted": "victim",
+    "effect": {
+     "type": "minecraft:run_function",
+     "function": "dq:phep/niet_ban"
+    },
+    "requirements": {
+     "type": "minecraft:entity_properties",
+     "entity": "this",
+     "predicate": {
+      "minecraft:type_specific/player": {}
+     }
+    }
+   }
+  ]
+ },
+ "exclusive_set": "#dq:loai_tru/ao"
+}

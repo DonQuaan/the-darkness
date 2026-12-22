@@ -1,0 +1,44 @@
+{
+ "display": {
+  "icon": {
+   "id": "runeforged:shaping_stone"
+  },
+  "title": "Đá Rune",
+  "description": "Đánh quái, câu cá, buôn bán sẽ ra Rune Stone. Đặt Shaping Stone cùng trang bị vào bàn chế tạo để thêm dòng chỉ số.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "runeforged:shaping_stone",
+       "runeforged:reinforcement_stone",
+       "runeforged:tempering_stone",
+       "runeforged:reforging_stone",
+       "runeforged:rune_fragment",
+       "runeforged:edict_stone",
+       "runeforged:infusion_gem",
+       "runeforged:ascension_stone"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:vu_khi",
+ "rewards": {
+  "experience": 25,
+  "loot": [
+   "dqhd:thuong/rune"
+  ]
+ }
+}

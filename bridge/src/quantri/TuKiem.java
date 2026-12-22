@@ -123,6 +123,14 @@ final class TuKiem {
 		bai("file can bang", this::canBang);
 		bai("dan lang", this::danLang);
 		bai("tim boss", this::timBoss);
+		bai("vung bao ve", this::vungBaoVe);
+		bai("diem hoi sinh", this::hoiSinh);
+		TuKiemMoi moi = new TuKiemMoi(w);
+		bai("lenh nguoi choi", moi::lenhNguoiChoi);
+		bai("kho do", moi::khoDo);
+		bai("xp boss", moi::xpBoss);
+		bai("quai pha can cu", moi::quaiPha);
+		bai("ban do, dot kich", moi::khac);
 		w.getEntities((Entity) null, new AABB(CHO).inflate(30), e -> !(e instanceof net.minecraft.world.entity.player.Player)).forEach(Entity::discard);
 		w.setBlock(CHO, Blocks.AIR.defaultBlockState(), 2);
 		w.setChunkForced(CHO.getX() >> 4, CHO.getZ() >> 4, false);
@@ -139,7 +147,7 @@ final class TuKiem {
 		}
 	}
 
-	private static void kiem(String ten, boolean ok, Object thay) {
+	static void kiem(String ten, boolean ok, Object thay) {
 		if (ok) dat++;
 		else hong++;
 		Bridge.LOG.info("[TuKiem] {} {}: {}", ok ? "DAT " : "HONG", ten, thay);
@@ -567,7 +575,7 @@ final class TuKiem {
 	}
 
 	private void doKho() {
-		kiem("tinh bac", DoKho.tinhBac(6, 0) == 0 && DoKho.tinhBac(7, 0) == 1 && DoKho.tinhBac(35, 0) == 5 && DoKho.tinhBac(70, 0) == 10 && DoKho.tinhBac(999, 0) == 10 && DoKho.tinhBac(3, 50) == 0, "");
+		TuKiemMoi.doKho(w);
 		var nguon = w.damageSources();
 		Map<String, ToDoubleFunction<Integer>> thu = new java.util.LinkedHashMap<>();
 		thu.put("nguoi danh quai", b -> matMau(sinh(EntityTypes.CREEPER), nguon.playerAttack(nguoi(0)), 8));
@@ -727,6 +735,195 @@ final class TuKiem {
 		}
 	}
 
+	// ---------- Vùng bảo vệ ----------
+	private static final BlockPos NGOAI = new BlockPos(8, 250, 170); // ngoài căn cứ 79 khối (enderman bị cấm nhấc cả trong vành 48 khối)
+
+	private void dat(BlockPos o, net.minecraft.world.level.block.state.BlockState s) {
+		w.setBlock(o, s, 2);
+	}
+
+	/** Chạy một việc như thể con này đang tick. */
+	private static void nhu(Entity e, Runnable viec) {
+		Entity cu = VungBaoVe.tac(e);
+		try {
+			viec.run();
+		} finally {
+			VungBaoVe.xong(cu);
+		}
+	}
+
+	private int noVo(BlockPos o, Entity ai) {
+		return noVo(o, ai, null);
+	}
+
+	/** Xếp 25 khối đất, cho nổ (trong lúc con "dangTick" đang tick, nếu có), đếm khối vỡ. */
+	private int noVo(BlockPos o, Entity ai, Entity dangTick) {
+		for (BlockPos p : BlockPos.betweenClosed(o.offset(-2, -1, -2), o.offset(2, -1, 2))) dat(p, Blocks.DIRT.defaultBlockState());
+		Runnable no = () -> w.explode(ai, o.getX() + 0.5, o.getY() + 0.5, o.getZ() + 0.5, 4, true, ai instanceof Mob ? net.minecraft.world.level.Level.ExplosionInteraction.MOB : net.minecraft.world.level.Level.ExplosionInteraction.TNT);
+		if (dangTick != null) nhu(dangTick, no);
+		else no.run();
+		int con = 0;
+		for (BlockPos p : BlockPos.betweenClosed(o.offset(-2, -1, -2), o.offset(2, -1, 2))) if (w.getBlockState(p).is(Blocks.DIRT)) con++;
+		for (BlockPos p : BlockPos.betweenClosed(o.offset(-2, -1, -2), o.offset(2, 1, 2))) dat(p, Blocks.AIR.defaultBlockState());
+		return 25 - con;
+	}
+
+	private <T extends Entity> T o(T e, BlockPos p) {
+		e.setPos(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
+		return e;
+	}
+
+	/** Điểm hồi sinh nằm dưới mái: phải ra đúng chỗ, không lên nóc. */
+	private void hoiSinh() throws Exception {
+		BlockPos p = CHO.offset(4, 0, 4);
+		var luat = net.minecraft.world.level.gamerules.GameRules.RESPAWN_RADIUS;
+		int cu = w.getGameRules().get(luat);
+		dat(p.below(), Blocks.STONE.defaultBlockState());
+		dat(p.above(5), Blocks.STONE.defaultBlockState());
+		w.getGameRules().set(luat, 0, w.getServer());
+		var v = net.minecraft.server.level.PlayerSpawnFinder.findSpawn(w, p).get();
+		w.getGameRules().set(luat, cu, w.getServer());
+		dat(p.below(), Blocks.AIR.defaultBlockState());
+		dat(p.above(5), Blocks.AIR.defaultBlockState());
+		kiem("hoi sinh dung diem, khong len noc", v.distanceTo(net.minecraft.world.phys.Vec3.atBottomCenterOf(p)) < 0.01, v);
+	}
+
+	private void donDo(BlockPos p) {
+		w.getEntitiesOfClass(ItemEntity.class, new AABB(p).inflate(12)).forEach(Entity::discard);
+	}
+
+	private boolean coDo(BlockPos p) {
+		return !w.getEntitiesOfClass(ItemEntity.class, new AABB(p).inflate(4)).isEmpty();
+	}
+
+	private void vungBaoVe() throws Exception {
+		w.setChunkForced(NGOAI.getX() >> 4, NGOAI.getZ() >> 4, true);
+		w.getChunk(NGOAI);
+		var khi = Blocks.AIR.defaultBlockState();
+		var da = Blocks.STONE.defaultBlockState();
+		BlockPos b = CHO.offset(0, 6, 0);
+		int trong = noVo(b, o(sinh(EntityTypes.CREEPER), b)), ngoai = noVo(NGOAI, o(sinh(EntityTypes.CREEPER), NGOAI)), nguoi = noVo(b, nguoi(0));
+		kiem("creeper no trong vung: 0 khoi vo", trong == 0, trong);
+		kiem("creeper no ngoai vung: vo nhu thuong", ngoai > 0, ngoai);
+		kiem("nguoi choi no trong vung: vo nhu thuong", nguoi > 0, nguoi);
+		var tnt = new net.minecraft.world.entity.item.PrimedTnt(w, b.getX(), b.getY(), b.getZ(), nguoi(0));
+		kiem("TNT nguoi choi cham: vo nhu thuong", noVo(b, tnt) > 0, "");
+		var tntQuai = new net.minecraft.world.entity.item.PrimedTnt(w, b.getX(), b.getY(), b.getZ(), o(sinh(EntityTypes.SKELETON), b));
+		int tq = noVo(b, tntQuai);
+		kiem("TNT do quai cham: 0 khoi vo", tq == 0, tq);
+
+		// mũi tên của skeleton kích nổ pha lê (nguồn nổ là pha lê): không vỡ, không rơi đồ nhân đôi
+		var xuong = o(sinh(EntityTypes.SKELETON), b);
+		var phaLe = o(new net.minecraft.world.entity.boss.enderdragon.EndCrystal(w, b.getX(), b.getY(), b.getZ()), b);
+		donDo(b);
+		int pl = noVo(b, phaLe, xuong);
+		kiem("pha le no do quai ban: 0 khoi vo, khong roi do", pl == 0 && !coDo(b), pl + " " + coDo(b));
+		kiem("pha le no khong do quai: vo nhu thuong", noVo(b, phaLe) > 0, "");
+		// TNT do quái châm, quái mất trước khi nổ
+		var tntMoCoi = new net.minecraft.world.entity.item.PrimedTnt(w, b.getX(), b.getY(), b.getZ(), xuong);
+		VungBaoVe.khiVaoTheGioi(tntMoCoi);
+		xuong.discard();
+		int mc = noVo(b, tntMoCoi);
+		kiem("TNT do quai cham, quai da mat: 0 khoi vo", mc == 0, mc);
+		// đạn vô chủ từ máy bắn: như thường
+		var dan = o(EntityTypes.SMALL_FIREBALL.create(w, EntitySpawnReason.COMMAND), b);
+		VungBaoVe.khiVaoTheGioi(dan);
+		nhu(dan, () -> w.setBlock(b, Blocks.STONE.defaultBlockState(), 2));
+		kiem("dan tu may ban: nhu thuong", w.getBlockState(b).is(Blocks.STONE), w.getBlockState(b));
+		dat(b, khi);
+
+		var wither = o(sinh(EntityTypes.WITHER), b);
+		donDo(b);
+		dat(b, da);
+		boolean[] kq = new boolean[1];
+		nhu(wither, () -> kq[0] = w.destroyBlock(b, true, wither));
+		boolean roi = coDo(b);
+		kiem("wither pha: con nguyen, khong roi do", !kq[0] && !roi && w.getBlockState(b).is(Blocks.STONE), w.getBlockState(b));
+		dat(NGOAI, da);
+		nhu(wither, () -> w.destroyBlock(NGOAI, false, wither));
+		kiem("wither pha ngoai vung: vo", w.getBlockState(NGOAI).isAir(), w.getBlockState(NGOAI));
+		kiem("nguoi choi pha", w.destroyBlock(b, false, nguoi(0)) && w.getBlockState(b).isAir(), "");
+		nhu(nguoi(0), () -> w.setBlock(b, da, 3));
+		kiem("nguoi choi dat", w.getBlockState(b).is(Blocks.STONE), "");
+
+		var ender = o(sinh(EntityTypes.ENDERMAN), b);
+		var gr = net.minecraft.world.level.gamerules.GameRules.MOB_GRIEFING;
+		nhu(ender, () -> kq[0] = w.getGameRules().get(gr));
+		boolean n = kq[0];
+		nhu(o(sinh(EntityTypes.ZOMBIE), b), () -> kq[0] = w.getGameRules().get(gr));
+		kiem("enderman thay cam pha, zombie va khi khong tick thi khong", !n && kq[0] && w.getGameRules().get(gr), n + " " + kq[0]);
+		// chạy thật mục tiêu nhấc khối của enderman, có và không có vùng bảo vệ
+		kiem("enderman nhac khoi: trong vung khong, ngoai vung co", !nhacKhoi(b) && nhacKhoi(NGOAI), "");
+
+		var ruong = Blocks.FARMLAND.defaultBlockState();
+		dat(b, ruong);
+		nhu(sinh(EntityTypes.COW), () -> w.setBlock(b, Blocks.DIRT.defaultBlockState(), 3));
+		kiem("bo giam ruong: con ruong", w.getBlockState(b).is(Blocks.FARMLAND), w.getBlockState(b));
+		dat(b, Blocks.GRASS_BLOCK.defaultBlockState());
+		nhu(sinh(EntityTypes.SHEEP), () -> w.setBlock(b, Blocks.DIRT.defaultBlockState(), 2));
+		kiem("cuu an co: thanh dat", w.getBlockState(b).is(Blocks.DIRT), w.getBlockState(b));
+		dat(b, khi);
+		nhu(sinh(EntityTypes.BLAZE), () -> w.setBlock(b, Blocks.FIRE.defaultBlockState(), 2));
+		kiem("blaze phong lua: khong chay", w.getBlockState(b).isAir(), w.getBlockState(b));
+		nhu(sinh(EntityTypes.SNOW_GOLEM), () -> w.setBlock(b, Blocks.SNOW.defaultBlockState(), 2));
+		kiem("nguoi tuyet rai tuyet: duoc", w.getBlockState(b).is(Blocks.SNOW), w.getBlockState(b));
+		var lua = Blocks.WHEAT.defaultBlockState();
+		dat(b, lua);
+		nhu(sinh(EntityTypes.VILLAGER), () -> w.destroyBlock(b, false));
+		kiem("dan lang gat lua: duoc", w.getBlockState(b).isAir(), w.getBlockState(b));
+		dat(b, lua);
+		nhu(sinh(EntityTypes.RAVAGER), () -> w.destroyBlock(b, false));
+		kiem("ravager pha lua: khong", w.getBlockState(b).is(Blocks.WHEAT), w.getBlockState(b));
+		var tam = Blocks.STONE_PRESSURE_PLATE.defaultBlockState();
+		dat(b, tam);
+		nhu(sinh(EntityTypes.ZOMBIE), () -> w.setBlock(b, tam.setValue(net.minecraft.world.level.block.PressurePlateBlock.POWERED, true), 2));
+		kiem("zombie dam tam ap suat: van nhan", w.getBlockState(b).getValue(net.minecraft.world.level.block.PressurePlateBlock.POWERED), "");
+		var trung = Blocks.TURTLE_EGG.defaultBlockState().setValue(net.minecraft.world.level.block.TurtleEggBlock.EGGS, 3);
+		dat(b, trung);
+		nhu(sinh(EntityTypes.ZOMBIE), () -> w.setBlock(b, trung.setValue(net.minecraft.world.level.block.TurtleEggBlock.EGGS, 2), 2));
+		kiem("zombie dam trung rua: con du 3", w.getBlockState(b).getValue(net.minecraft.world.level.block.TurtleEggBlock.EGGS) == 3, "");
+		// creeper thật, tick thật qua ServerLevel
+		dat(b, khi);
+		for (BlockPos p : BlockPos.betweenClosed(b.offset(-2, -1, -2), b.offset(2, -1, 2))) dat(p, da);
+		var c = o(sinh(EntityTypes.CREEPER), b);
+		w.addFreshEntity(c);
+		c.ignite();
+		for (int i = 0; i < 60 && !c.isRemoved(); i++) w.tickNonPassenger(c);
+		int con = 0;
+		for (BlockPos p : BlockPos.betweenClosed(b.offset(-2, -1, -2), b.offset(2, -1, 2))) if (w.getBlockState(p).is(Blocks.STONE)) con++;
+		kiem("creeper that tu no trong vung: 25/25 khoi con", c.isRemoved() && con == 25, c.isRemoved() + " " + con);
+		for (BlockPos p : BlockPos.betweenClosed(b.offset(-2, -1, -2), b.offset(2, 1, 2))) dat(p, khi);
+		w.setChunkForced(NGOAI.getX() >> 4, NGOAI.getZ() >> 4, false);
+	}
+
+	/** Enderman đứng giữa đất thử nhấc khối tối đa 4000 lần. */
+	private boolean nhacKhoi(BlockPos b) throws Exception {
+		dat(b.below(), Blocks.STONE.defaultBlockState());
+		for (BlockPos p : BlockPos.betweenClosed(b.offset(-2, 0, -2), b.offset(2, 0, 2))) if (!p.equals(b)) dat(p, Blocks.DIRT.defaultBlockState()); // enderman nhấc khối từ ngang chân trở lên
+		var e = o(sinh(EntityTypes.ENDERMAN), b);
+		boolean co = false;
+		// chạy thẳng mục tiêu nhấc khối của trò chơi; tick cả con thì nó dịch chuyển đi chỗ khác
+		var f = Mob.class.getDeclaredField("goalSelector");
+		f.setAccessible(true);
+		var nhac = ((net.minecraft.world.entity.ai.goal.GoalSelector) f.get(e)).getAvailableGoals().stream().map(g -> g.getGoal())
+			.filter(g -> g.getClass().getSimpleName().equals("EndermanTakeBlockGoal")).findFirst().orElseThrow();
+		for (int i = 0; i < 4000 && !co; i++) {
+			nhu(e, () -> {
+				if (nhac.canUse()) nhac.tick();
+			});
+			co = e.getCarriedBlock() != null;
+		}
+		e.discard();
+		int con = 0;
+		dat(b.below(), Blocks.AIR.defaultBlockState());
+		for (BlockPos p : BlockPos.betweenClosed(b.offset(-2, 0, -2), b.offset(2, 0, 2))) {
+			if (w.getBlockState(p).is(Blocks.DIRT)) con++;
+			dat(p, Blocks.AIR.defaultBlockState());
+		}
+		Bridge.LOG.info("[TuKiem] enderman {}: nhac {}, con {}/24 dat", b, co, con);
+		return co;
+	}
+
 	// ---------- 5. Dân làng ----------
 	/** Sinh quái bằng NBT như datapack sinh, có thể kèm người đánh rồi giết bằng đòn của người chơi. */
 	private LivingEntity quai(String nbt) throws Exception {
@@ -757,7 +954,8 @@ final class TuKiem {
 	}
 
 	private void timBoss() throws Exception {
-		kiem("doc du 29 boss", TimBoss.soBoss() == 29, TimBoss.soBoss());
+		int coTrongFile = com.google.gson.JsonParser.parseString(Files.readString(net.fabricmc.loader.api.FabricLoader.getInstance().getConfigDir().resolve("quantri-boss.json"))).getAsJsonObject().getAsJsonArray("boss").size();
+		kiem("doc du boss trong quantri-boss.json", TimBoss.soBoss() == coTrongFile && coTrongFile > 0, TimBoss.soBoss() + "/" + coTrongFile);
 		Map<String, String> mau = new java.util.LinkedHashMap<>();
 		mau.put("rong_ender", "{id:'minecraft:ender_dragon',NoAI:1b}");
 		mau.put("enderia", "{id:'minecraft:ender_dragon',NoAI:1b,CustomName:'Enderia'}");

@@ -1,0 +1,46 @@
+{
+ "display": {
+  "icon": {
+   "id": "waystones:andesite_waystone"
+  },
+  "title": "Cột mốc Waystone",
+  "description": "Warp Stone + gạch đá. Đặt ở nhà, chuột phải để ghi nhớ. Waystone ở làng cũng kích hoạt được.",
+  "announce_to_chat": false,
+  "frame": "goal"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "waystones:andesite_waystone",
+       "waystones:blackstone_waystone",
+       "waystones:deepslate_waystone",
+       "waystones:end_stone_waystone",
+       "waystones:mossy_andesite_waystone",
+       "waystones:mud_bricks_waystone",
+       "waystones:prismarine_waystone",
+       "waystones:purpur_waystone",
+       "waystones:red_nether_bricks_waystone",
+       "waystones:sandstone_waystone"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:da_dich_chuyen",
+ "rewards": {
+  "experience": 30,
+  "loot": [
+   "dqhd:thuong/cot_moc"
+  ]
+ }
+}

@@ -1,4 +1,5 @@
 import { DurableObject } from "cloudflare:workers";
+import { version as BAN } from "../package.json";
 import { baoCapNhat } from "./caidat";
 import PANEL_HTML from "./panel.html";
 
@@ -17,7 +18,7 @@ interface Env {
 const BACKUP_KEY = /^(world\/[\w-]+\.tar\.gz|inc\/man\/[\w-]+\.gz)$/; // kiểu cũ (nén cả thế giới) | kiểu mới (chỉ phần đổi)
 const packKey = (name: string) => `inc/pack/${name}.bin`;
 const manKey = (id: string) => `inc/man/${id}.gz`;
-interface Saved { id: string; at: number; size: number; added: number; packs: string[]; pin?: boolean }
+interface Saved { id: string; at: number; size: number; added: number; packs: string[]; pin?: boolean; ban?: string } // ban: bản lưu ngay trước khi lên bản này
 interface Prepared { id: string; packBytes: number; packSha256: string; manifestBytes: number; manifestSha256: string; changed: number; size: number; full: boolean; stallMs: number; ms: number; packs: string[] }
 
 /** Giữ dày ở gần, thưa dần về xa: mọi bản trong 1 giờ, mỗi giờ một bản trong 24 giờ, mỗi ngày một bản trong `days` ngày. */
@@ -25,7 +26,7 @@ function keepSaved(list: Saved[], days: number, now: number): Saved[] {
 	const seen = new Set<string>();
 	return [...list].sort((a, b) => b.at - a.at).filter((s, i) => {
 		const age = now - s.at;
-		if (i < 5 || s.pin || age < 3_600_000) return true;
+		if (i < 5 || s.pin || s.ban || age < 3_600_000) return true;
 		const slot = age < 86_400_000 ? "h" + Math.floor(s.at / 3_600_000) : age < days * 86_400_000 ? "d" + Math.floor(s.at / 86_400_000) : "";
 		if (!slot || seen.has(slot)) return false;
 		seen.add(slot);
@@ -96,7 +97,18 @@ const BRIDGE_PORT = 8081; // mod quantri trong server
 const GAME_PORT = 25565;
 const MAX_TUNNELS = 60;
 const HISTORY = 200;
-const ADMIN_PATHS = ["log", "logfile", "members", "member", "cmd", "check", "history", "stats", "rules", "mods", "settings", "backups"].map((n) => "/api/" + n);
+const ADMIN_PATHS = ["log", "logfile", "members", "member", "cmd", "check", "history", "stats", "rules", "mods", "settings", "backups", "kho", "kho/chuyen", "kho/banluu", "kho/hoantac", "dotkich", "bando"].map((n) => "/api/" + n);
+// kiểm đầu vào của kho đồ, raid và bản đồ
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const CHIEU = /^[a-z0-9_.-]{1,64}:[a-z0-9_./-]{1,64}$/;
+const O_KHO = /^(tay|tui|giap|phu|ender|trinkets)\.[\w./:#-]{1,64}$/;
+const DANG_LUU = "Đang lưu hoặc tắt server, chờ một chút rồi bấm lại."; // đồ đổi chủ giữa lúc chụp thì bản lưu bị nhân đôi hoặc mất đồ
+const MA_BAN = /^[\w.:-]{1,80}$/;
+function soNguyen(s: string | null, lo: number, hi: number): number | null {
+	if (s === null || !/^-?\d{1,9}$/.test(s)) return null;
+	const n = Number(s);
+	return n >= lo && n <= hi ? n : null;
+}
 const METRICS_PORT = 8080;
 const TICK_MS = 30_000; // chu kỳ kiểm tra
 const KEEPALIVE_MS = 5 * 60_000; // an toàn: DO im lặng 5 phút thì container tự tắt
@@ -111,6 +123,7 @@ export default {
 export class McServer extends DurableObject<Env> {
 	private busy = false;
 	private tunnels = 0;
+	private closing = false; // đang lưu để tắt: không nhận thêm người vào
 
 	constructor(ctx: DurableObjectState, env: Env) {
 		super(ctx, env);
@@ -272,6 +285,48 @@ export class McServer extends DurableObject<Env> {
 				return json(next);
 			}
 			case "/api/backups": return this.backups(request);
+			case "/api/kho": {
+				if (request.method !== "GET") return json({ error: "chỉ GET" }, 405);
+				const id = url.searchParams.get("id") ?? "";
+				if (!UUID.test(id)) return json({ error: "mã người chơi không hợp lệ" }, 400);
+				return json(await this.bridge("/kho", { id }));
+			}
+			case "/api/kho/chuyen": {
+				if (request.method !== "POST") return json({ error: "chỉ POST" }, 405);
+				if (this.busy || this.closing) return json({ ok: false, loi: DANG_LUU });
+				const { tu, den, o, xp } = body ?? {};
+				if (typeof tu !== "string" || typeof den !== "string" || !UUID.test(tu) || !UUID.test(den) || tu.toLowerCase() === den.toLowerCase()) return json({ error: "người cho và người nhận không hợp lệ" }, 400);
+				if (typeof xp !== "boolean") return json({ error: "thiếu lựa chọn XP" }, 400);
+				// o = null: mọi ngăn; danh sách rỗng chỉ có nghĩa khi chuyển riêng XP
+				const ds = o === null ? null : Array.isArray(o) && o.length <= 80 && (o.length > 0 || xp) && o.every((x) => typeof x === "string" && O_KHO.test(x)) ? (o as string[]) : undefined;
+				if (ds === undefined) return json({ error: "danh sách ô không hợp lệ" }, 400);
+				const ten = await this.tenNguoi();
+				return this.viecGhiSo(`chuyển kho ${ten(tu)} → ${ten(den)} (${ds ? ds.length + " ô" : "tất cả"}${xp ? ", kèm XP" : ""})`, "/kho/chuyen", { tu, den, o: ds, xp }, 60_000);
+			}
+			case "/api/kho/banluu":
+				if (request.method !== "GET") return json({ error: "chỉ GET" }, 405);
+				return json(await this.bridge("/kho/banluu"));
+			case "/api/kho/hoantac": {
+				if (request.method !== "POST") return json({ error: "chỉ POST" }, 405);
+				if (this.busy || this.closing) return json({ ok: false, loi: DANG_LUU });
+				const id = body?.id;
+				if (typeof id !== "string" || !MA_BAN.test(id)) return json({ error: "mã lần chuyển không hợp lệ" }, 400);
+				return this.viecGhiSo("hoàn tác chuyển kho " + id, "/kho/hoantac", { id }, 60_000);
+			}
+			case "/api/dotkich": {
+				if (request.method === "GET") return json(await this.bridge("/dotkich", { viec: "trangthai" }));
+				if (request.method !== "POST") return json({ error: "chỉ GET hoặc POST" }, 405);
+				const viec = body?.viec;
+				if (viec !== "batdau" && viec !== "xoa") return json({ error: "việc không hợp lệ" }, 400);
+				return this.viecGhiSo(viec === "batdau" ? "thả raid" : "xoá raid", "/dotkich", { viec });
+			}
+			case "/api/bando": {
+				if (request.method !== "GET") return json({ error: "chỉ GET" }, 405);
+				const q = url.searchParams, chieu = q.get("chieu") ?? "";
+				const x = soNguyen(q.get("x"), -30_000_000, 30_000_000), z = soNguyen(q.get("z"), -30_000_000, 30_000_000), r = soNguyen(q.get("r"), 1, 8000);
+				if (!CHIEU.test(chieu) || x === null || z === null || r === null) return json({ error: "vùng quét không hợp lệ (bán kính tối đa 8000)" }, 400);
+				return json(await this.bridge("/bando", { chieu, x, z, r }));
+			}
 			case "/api/check":
 				if (cmd.length > 2000) return json({ error: "lệnh quá dài" }, 400);
 				return json(await this.bridge("/check", { cmd, cursor: Number.isInteger(body?.cursor) ? body?.cursor : -1 }));
@@ -283,11 +338,26 @@ export class McServer extends DurableObject<Env> {
 		if (/(^|\srun\s+)(minecraft:)?stop(\s|$)/.test(cmd)) return json({ error: "dùng nút Tắt để lưu thế giới trước" }, 400);
 		const silent = body?.silent === true;
 		const out = await this.bridge<{ ok: boolean; output: string }>("/run", { cmd, silent });
-		if (!silent) {
-			const old = (await this.ctx.storage.get<unknown[]>("history")) ?? [];
-			await this.ctx.storage.put("history", [{ at: Date.now(), cmd: cmd.slice(0, 300), ok: out.ok }, ...old].slice(0, HISTORY));
-		}
+		if (!silent) await this.ghiLichSu({ cmd: cmd.slice(0, 300), ok: out.ok });
 		return json(out);
+	}
+
+	private async ghiLichSu(muc: { cmd: string; ok: boolean; trang?: boolean }): Promise<void> {
+		const old = (await this.ctx.storage.get<unknown[]>("history")) ?? [];
+		await this.ctx.storage.put("history", [{ at: Date.now(), ...muc }, ...old].slice(0, HISTORY));
+	}
+
+	/** Việc đổi dữ liệu game bằng nút trên trang (không phải lệnh gõ): gọi mod rồi ghi vào lịch sử. */
+	private async viecGhiSo(nhan: string, path: string, body: unknown, timeout?: number): Promise<Response> {
+		const out = await this.bridge<{ ok: boolean }>(path, body, timeout);
+		await this.ghiLichSu({ cmd: nhan, ok: out.ok, trang: true });
+		return json(out);
+	}
+
+	/** Đổi UUID ra tên để lịch sử dễ đọc (lấy từ danh sách thành viên đã nhớ). */
+	private async tenNguoi(): Promise<(id: string) => string> {
+		const nho = await this.ctx.storage.get<{ members?: { id: string; name?: string }[] }>("cache:/members");
+		return (id) => nho?.members?.find((m) => m.id === id)?.name ?? id.slice(0, 8);
 	}
 
 	// ---------- Đường vào game: WebSocket của mod "duongham" <-> cổng Minecraft trong container ----------
@@ -298,6 +368,7 @@ export class McServer extends DurableObject<Env> {
 		if (goi !== "du") console.log("nguoi vao thieu mod:", goi.slice(0, 80));
 		const c = this.ctx.container;
 		if (!c) return json({ error: "không có container" }, 503);
+		if (this.closing) return json({ error: "server đang tắt" }, 503);
 		if (this.tunnels >= MAX_TUNNELS) return json({ error: "quá nhiều kết nối" }, 429);
 		const [client, ws] = Object.values(new WebSocketPair()) as [WebSocket, WebSocket];
 		ws.binaryType = "arraybuffer";
@@ -508,6 +579,7 @@ export class McServer extends DurableObject<Env> {
 			lastSaveAt: (await this.ctx.storage.get<number>("savedAt")) ?? null,
 			saving: this.busy,
 			address: this.env.PUBLIC_ADDRESS || null,
+			ban: BAN,
 		};
 	}
 
@@ -551,6 +623,17 @@ export class McServer extends DurableObject<Env> {
 		});
 		if (this.env.WHITELIST) env.WHITELIST = this.env.WHITELIST;
 		if (this.env.OPS) env.OPS = this.env.OPS;
+		if ((await this.ctx.storage.get("ban")) !== BAN) {
+			// lần bật đầu của một bản mới: giữ riêng bản lưu của hai lần lên bản gần nhất để còn lùi lại được
+			const current = await this.ctx.storage.get<string>("backupKey2");
+			const saved = (await this.ctx.storage.get<Saved[]>("saved")) ?? [];
+			const old = saved.filter((x) => x.ban).sort((a, b) => b.at - a.at)[0];
+			for (const x of saved) {
+				if (manKey(x.id) === current) x.ban = BAN;
+				else if (x !== old) delete x.ban;
+			}
+			await this.ctx.storage.put({ saved, ban: BAN });
+		}
 		const reset = this.env.RESET_WORLD;
 		await this.ctx.storage.delete("resetSent");
 		if (reset && (await this.ctx.storage.get("resetDone")) !== reset) {
@@ -754,12 +837,23 @@ export class McServer extends DurableObject<Env> {
 		// Đã từng lên mà lúc này không trả lời (đang lag) thì vẫn phải lưu.
 		const startedAt = (await this.ctx.storage.get<number>("startedAt")) ?? 0;
 		const wasUp = ((await this.ctx.storage.get<number>("lastHealthy")) ?? 0) > startedAt;
-		if (wasUp || (await this.metrics())?.healthy) {
-			if ((await this.settings()).notifyStop) await this.game("say Server sap tat de luu the gioi.");
-			await this.snapshot(true); // lỗi lưu → ném ra, KHÔNG destroy để tránh mất thế giới
+		this.closing = true;
+		try {
+			if (wasUp || (await this.metrics())?.healthy) {
+				// Mời mọi người ra trước rồi mới lưu, nếu không phần chơi sau lúc chụp sẽ mất
+				if ((await this.settings()).notifyStop) {
+					await this.game("say Server sắp tắt sau 10 giây để lưu thế giới.");
+					await scheduler.wait(10_000);
+				}
+				const back = reason === "drain" || reason === "restart";
+				await this.game("kick @a " + (back ? "Server khởi động lại, vào lại sau khoảng 1 phút." : "Server đã lưu và tắt."));
+				await this.snapshot(true); // lỗi lưu → ném ra, KHÔNG destroy để tránh mất thế giới
+			}
+			if (reason !== "drain") await this.ctx.storage.put("wanted", false);
+			await c.destroy("shutdown:" + reason);
+		} finally {
+			this.closing = false;
 		}
-		if (reason !== "drain") await this.ctx.storage.put("wanted", false);
-		await c.destroy("shutdown:" + reason);
 		await this.ctx.storage.deleteAlarm();
 	}
 

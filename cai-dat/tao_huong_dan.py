@@ -1,0 +1,476 @@
+"""Sinh hướng dẫn chơi từ một nguồn dữ liệu: datapack datapacks/huongdan (cây thành tựu "Hành trình DQ",
+quyển "Cẩm nang DQ", công thức ghép sách) và trang cai-dat/huong-dan.html (files.example.com/huong-dan).
+Công thức, boss, phù phép đọc thẳng từ jar mod, mã mod boss và cấu hình nên không chép tay.
+
+Dùng: python -X utf8 cai-dat/tao_huong_dan.py   (cần server-mods/ và bridge/lib/server-*.jar)
+"""
+import html, io, json, pathlib, re, shutil, zipfile
+
+GOC = pathlib.Path(__file__).resolve().parent.parent
+GOI = GOC / "datapacks" / "huongdan"
+TRANG = GOC / "cai-dat" / "huong-dan.html"
+LINK = "https://files.example.com/huong-dan"
+
+# ---------- Đọc công thức, tag, tên món trong jar ----------
+CT, THE, TEN_EN, MON_MOD = {}, {}, {}, set()
+
+
+def doc_zip(z):
+    for n in z.namelist():
+        p = n.split("/")
+        if n.startswith("META-INF/") and n.endswith(".jar"):
+            doc_zip(zipfile.ZipFile(io.BytesIO(z.read(n))))
+        elif n.endswith(".json") and len(p) > 3:
+            if p[0] == "data" and p[2] == "recipe":
+                CT[f"{p[1]}:{'/'.join(p[3:])[:-5]}"] = json.loads(z.read(n).decode("utf-8-sig"), strict=False)
+            elif p[0] == "data" and p[2] == "tags" and p[3] == "item":
+                THE.setdefault(f"{p[1]}:{'/'.join(p[4:])[:-5]}", []).extend(json.loads(z.read(n).decode("utf-8-sig"), strict=False)["values"])
+            elif p[0] == "assets" and p[2] == "lang" and p[3] == "en_us.json":
+                TEN_EN.update(json.loads(z.read(n).decode("utf-8-sig"), strict=False))
+            elif p[0] == "assets" and p[2] == "items":
+                MON_MOD.add(f"{p[1]}:{'/'.join(p[3:])[:-5]}")
+
+
+for jar in [*(GOC / "bridge" / "lib").glob("server-*.jar"), *sorted((GOC / "server-mods").glob("*.jar"))]:
+    doc_zip(zipfile.ZipFile(jar))
+
+# Tên tiếng Việt cho món hay nhắc; món khác giữ tên tiếng Anh như JEI hiển thị
+VI = {
+    "stick": "Que gỗ", "planks": "Ván gỗ", "#planks": "Ván gỗ", "#logs": "Gỗ tròn", "paper": "Giấy", "feather": "Lông vũ", "ink_sac": "Túi mực", "amethyst_shard": "Mảnh thạch anh tím",
+    "ender_pearl": "Ngọc Ender", "gold_ingot": "Thỏi vàng", "gold_nugget": "Hạt vàng", "iron_ingot": "Thỏi sắt", "copper_ingot": "Thỏi đồng", "diamond": "Kim cương", "leather": "Da",
+    "string": "Tơ", "chest": "Rương", "stone_bricks": "Gạch đá", "stone_brick_slab": "Phiến gạch đá", "brick": "Viên gạch", "bricks": "Khối gạch", "campfire": "Lửa trại",
+    "wooden_shovel": "Xẻng gỗ", "water_bucket": "Xô nước", "nether_bricks": "Gạch Nether", "netherite_scrap": "Netherite Scrap", "netherite_ingot": "Thỏi Netherite",
+    "crafting_table": "Bàn chế tạo", "comparator": "Bộ so sánh redstone", "glowstone_dust": "Bụi đá phát sáng", "redstone": "Bụi đá đỏ", "compass": "La bàn", "glass": "Kính",
+    "iron_boots": "Ủng sắt", "iron_chestplate": "Áo giáp sắt", "iron_helmet": "Mũ sắt", "iron_leggings": "Quần sắt", "iron_block": "Khối sắt", "obsidian": "Obsidian", "nether_star": "Sao Nether",
+    "cobblestone": "Đá cuội", "iron_nugget": "Hạt sắt", "lapis_lazuli": "Ngọc lưu ly", "arrow": "Mũi tên", "book": "Sách", "wheat_seeds": "Hạt lúa mì", "rotten_flesh": "Thịt thối",
+    "#c:ingots/iron": "Thỏi sắt", "#c:ingots/gold": "Thỏi vàng", "#c:ingots/copper": "Thỏi đồng", "#c:ingots/netherite": "Thỏi Netherite", "#c:gems/diamond": "Kim cương",
+    "#c:gems/quartz": "Thạch anh Nether", "#c:nuggets/gold": "Hạt vàng", "#c:chests": "Rương", "#c:chests/wooden": "Rương gỗ", "#c:leathers": "Da", "#c:strings": "Tơ",
+    "#c:rods/wooden": "Que gỗ", "#trapdoors": "Cửa sập", "#c:ender_pearls": "Ngọc Ender", "#c:dusts/glowstone": "Bụi phát sáng", "#c:glass_blocks/colorless": "Kính",
+    "#c:buckets/water": "Xô nước", "#travelersbackpack:sleeping_bags": "Túi ngủ", "#c:foods/bread": "Bánh mì", "#c:foods/leafy_green": "Rau lá", "#c:crops/tomato": "Cà chua",
+    "#c:crops/onion": "Hành tây", "#c:foods/raw_beef": "Thịt bò sống", "#c:crops/carrot": "Cà rốt", "#c:crops/potato": "Khoai tây", "#iron_tool_materials": "Thỏi sắt",
+}
+
+
+def ten(x):
+    """Tên để hiển thị cho một nguyên liệu: chuỗi id, #tag hoặc danh sách."""
+    if isinstance(x, dict):
+        x = x.get("item") or x.get("id") or "#" + x.get("tag", "?")
+    if isinstance(x, list):
+        return " hoặc ".join(dict.fromkeys(map(ten, x)))
+    tho = x.replace("minecraft:", "")
+    if tho in VI:
+        return VI[tho]
+    ns, _, p = x.lstrip("#").partition(":")
+    if not p:
+        ns, p = "minecraft", ns
+    t_ = TEN_EN.get(f"item.{ns}.{p}") or TEN_EN.get(f"block.{ns}.{p}") or p.split("/")[-1].replace("_", " ").title()
+    return re.sub("§.", "", t_)  # tên trong jar có khi kèm mã màu
+
+
+# ---------- Cây thành tựu ----------
+def co(*ids, **them):
+    """Tiêu chí: có một trong các món này trong người (người chơi cũ đã có đồ thì tự hoàn thành)."""
+    return {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": list(ids) if len(ids) > 1 else ids[0], **them}]}}
+
+
+def giet(loai, the=None):
+    p = {"minecraft:entity_type": loai}
+    if the:
+        p["minecraft:entity_tags"] = {"any_of": [the] if isinstance(the, str) else list(the)}
+    return {"trigger": "minecraft:player_killed_entity", "conditions": {"entity": {"type": "minecraft:entity_properties", "entity": "this", "predicate": p}}}
+
+
+def o_dau(**dk):
+    return {"trigger": "minecraft:location", "conditions": {"player": {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"minecraft:location": dk}}}}
+
+
+def chi(loai, **dk):
+    return {"trigger": "minecraft:" + loai, **({"conditions": dk} if dk else {})}
+
+
+NUT = []  # (mã, cha, tên, biểu tượng, mô tả, tiêu chí, xp, quà, khung)
+
+
+def nut(ma, cha, tieu_de, icon, mo_ta, tieu_chi, xp=10, qua=(), khung="task"):
+    NUT.append((ma, cha, tieu_de, icon, mo_ta, tieu_chi if isinstance(tieu_chi, list) else [tieu_chi], xp, qua, khung))
+
+
+def bo(ns, *ids):
+    return [f"{ns}:{i}" for i in ids]
+
+
+nut("root", None, "Hành trình DQ", "minecraft:filled_map", "Bấm L để xem việc tiếp theo. Nút nào đủ đồ sẽ tự sáng. Quyển Cẩm nang DQ đã nằm trong túi bạn.", chi("tick"), 0)
+
+# -- Nhánh sinh tồn và bếp
+nut("go", "root", "Cây gỗ đầu tiên", "minecraft:crafting_table", "Đấm cây lấy gỗ rồi ghép Bàn chế tạo (4 ván gỗ).", co("minecraft:crafting_table"), 10, [("minecraft:bread", 8)])
+nut("cup_da", "go", "Đồ nghề bằng đá", "minecraft:stone_pickaxe", "Ghép cuốc đá: 3 đá cuội + 2 que. Đá ở ngay dưới lớp đất.", co("minecraft:stone_pickaxe"), 10, [("minecraft:torch", 16)])
+nut("giuong", "go", "Chỗ ngủ an toàn", "minecraft:red_bed", "Ngủ một giấc (3 len + 3 ván). Giường cũng là điểm hồi sinh.", [co("#minecraft:beds"), chi("slept_in_bed")], 15, [("minecraft:cooked_beef", 8)])
+nut("sat", "cup_da", "Thời đồ sắt", "minecraft:iron_ingot", "Đào quặng sắt rồi nung. Sắt là chìa khoá cho balo, dao, giáp hiệp sĩ.", co("minecraft:iron_ingot"), 15, [("minecraft:bread", 8)])
+nut("khien", "sat", "Giơ khiên lên", "minecraft:shield", "1 thỏi sắt + 6 ván gỗ. Khiên chặn được tên, sao của boss và nhiều đòn chiêu.", co("minecraft:shield", *bo("shields", "copper_shield", "gold_shield", "diamond_shield", "netherite_shield")), 15, [("minecraft:arrow", 32)])
+nut("dao", "giuong", "Dao bếp", "farmersdelight:iron_knife", "Dao Farmer's Delight: 1 đá lửa / sắt / kim cương đặt trên 1 que. Dùng cắt cỏ lấy rơm, thái thịt.", co(*bo("farmersdelight", "flint_knife", "copper_knife", "iron_knife", "golden_knife", "diamond_knife", "netherite_knife")), 10, [("farmersdelight:tomato_seeds", 4), ("farmersdelight:onion", 4)])
+nut("thot", "dao", "Thớt gỗ", "farmersdelight:cutting_board", "Ghép từ que và ván gỗ. Đặt đồ lên thớt rồi chuột phải bằng dao để thái.", co("farmersdelight:cutting_board"), 10, [("farmersdelight:rice", 4)])
+nut("noi", "thot", "Nồi hầm", "farmersdelight:cooking_pot", "5 sắt, 2 gạch, 1 xẻng gỗ, 1 xô nước. Đặt nồi trên lửa trại hoặc bếp lò rồi mới nấu được.", co("farmersdelight:cooking_pot"), 20, [("farmersdelight:cabbage_seeds", 4), ("minecraft:bowl", 8)])
+nut("bo_ham", "noi", "Bữa ăn tử tế", "farmersdelight:beef_stew", "Nấu Bò hầm trong nồi (thịt bò, cà rốt, khoai) hoặc làm Hamburger. Món Farmer's Delight cho hiệu ứng no lâu.", co("farmersdelight:beef_stew", "farmersdelight:hamburger", "farmersdelight:chicken_soup", "farmersdelight:vegetable_soup", "farmersdelight:fried_rice"), 30, [("minecraft:golden_carrot", 8)], "goal")
+nut("cho", "thot", "Chợ nông trại", "farmingforblockheads:market", "1 len đỏ, ván và gỗ tròn. Đặt Market rồi mua hạt giống, cây non bằng emerald.", co("farmingforblockheads:market"), 20, [("minecraft:emerald", 4)])
+
+# -- Nhánh đi lại và kho đồ
+WAYSTONE = THE["waystones:waystones"]
+nut("da_dich_chuyen", "root", "Đá dịch chuyển", "waystones:warp_stone", "Warp Stone: 4 thạch anh tím ở góc, 4 ngọc Ender ở cạnh, 1 thỏi vàng ở giữa.", co("waystones:warp_stone"), 20, [("minecraft:stone_bricks", 8)])
+nut("cot_moc", "da_dich_chuyen", "Cột mốc Waystone", "waystones:andesite_waystone", "Warp Stone + gạch đá. Đặt ở nhà, chuột phải để ghi nhớ. Waystone ở làng cũng kích hoạt được.", co(*WAYSTONE), 30, [("waystones:warp_scroll", 3)], "goal")
+nut("cuon_giay", "cot_moc", "Cuộn giấy về nhà", "waystones:warp_scroll", "Warp Scroll / Return Scroll: giấy, hạt vàng, túi mực. Giữ chuột phải để bay về Waystone.", co("waystones:warp_scroll", "waystones:return_scroll", "waystones:bound_scroll"), 10, [("minecraft:ender_pearl", 2)])
+BALO = bo("travelersbackpack", "standard", "iron", "gold", "diamond", "netherite")
+nut("balo", "root", "Balo du hành", "travelersbackpack:standard", "Da, tơ, rương gỗ (thêm bình chứa và túi ngủ nếu muốn). Đeo lên lưng, bấm B để mở.", co(*BALO), 25, [("travelersbackpack:blank_upgrade", 2)])
+nut("balo_len_cap", "balo", "Balo to hơn", "travelersbackpack:iron_tier_upgrade", "Ghép Tier Upgrade (8 sắt quanh Blank Upgrade) rồi ép vào balo ở bàn rèn, dùng 1 tấm da làm khuôn.", co(*BALO[1:], *bo("travelersbackpack", "iron_tier_upgrade", "gold_tier_upgrade", "diamond_tier_upgrade")), 25, [("minecraft:leather", 6)])
+nut("kho", "balo", "Kho thông minh", "toms_storage:storage_terminal", "Tom's Storage: Inventory Connector áp vào dãy rương, gắn Storage Terminal để tìm mọi món trong một màn hình.", co("toms_storage:storage_terminal", "toms_storage:crafting_terminal"), 30, [("minecraft:chest", 8)])
+nut("kho_xa", "kho", "Kho bỏ túi", "toms_storage:wireless_terminal", "Wireless Terminal: ván, ống nhòm, so sánh, ngọc Ender, bụi phát sáng, kính. Mở kho từ xa.", co("toms_storage:wireless_terminal", "toms_storage:adv_wireless_terminal"), 40, [("minecraft:ender_pearl", 4)], "goal")
+
+# -- Nhánh vũ khí, giáp, phép
+VK = [i for i in sorted(MON_MOD) if i.startswith(("weaponsexpanded:", "runeforged:")) and re.search(r"(katana|greatsword|rapier|halberd|glaive|longsword|battleaxe|morningstar|warhammer|scythe|dagger|broadsword|longbow)$", i)]
+nut("vu_khi", "root", "Vũ khí mới", "weaponsexpanded:iron_katana", "Thử katana, đại kiếm, thương, lưỡi hái... Gõ tên trong JEI (bấm R) để xem công thức.", co(*VK, "knightarmorweapons:knight_long_sword", "vikingarmorweapons:viking_battle_axe", "vikingarmorweapons:viking_hammer"), 20, [("minecraft:iron_ingot", 6)])
+nut("hiep_si", "vu_khi", "Hiệp sĩ hay Viking", "knightarmorweapons:knight_helmet", "Nâng giáp sắt: Knight = giáp sắt + sắt + da. Viking = giáp sắt + 1 tấm da.", co(*bo("knightarmorweapons", "knight_helmet", "knight_chestplate", "knight_leggings", "knight_boots"), *bo("vikingarmorweapons", "viking_helmet", "viking_chestplate", "viking_leggings", "viking_boots")), 20, [("minecraft:leather", 8)])
+nut("phu_phep", "vu_khi", "Bàn phù phép", "minecraft:enchanting_table", "1 sách, 2 kim cương, 4 obsidian. Kê kệ sách xung quanh. 12 phép mới bậc 1 ra ngay ở bàn này.", [co("minecraft:enchanting_table"), chi("enchanted_item")], 25, [("minecraft:lapis_lazuli", 16)])
+nut("phep_moi", "phu_phep", "Phép của DQ", "minecraft:enchanted_book", "Kiếm một món mang phép mới (bậc 1: bàn phù phép, thủ thư bậc 5; bậc cao hơn: rương hiếm, boss). Danh sách 30 phép ở trang web.", [co("minecraft:enchanted_book", predicates={"minecraft:stored_enchantments": [{"enchantments": f"#dq:bac{b}"}]}) for b in (1, 2, 3)] + [{"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"predicates": {"minecraft:enchantments": [{"enchantments": f"#dq:bac{b}"}]}}]}} for b in (1, 2, 3)], 40, [("minecraft:experience_bottle", 8)], "goal")
+DA_RUNE = bo("runeforged", "shaping_stone", "reinforcement_stone", "tempering_stone", "reforging_stone", "rune_fragment", "edict_stone", "infusion_gem", "ascension_stone")
+nut("rune", "vu_khi", "Đá Rune", "runeforged:shaping_stone", "Đánh quái, câu cá, buôn bán sẽ ra Rune Stone. Đặt Shaping Stone cùng trang bị vào bàn chế tạo để thêm dòng chỉ số.", co(*DA_RUNE), 25, [("minecraft:experience_bottle", 4)])
+nut("rune_cao", "rune", "Thợ rèn Rune", "runeforged:infusion_gem", "Ghép Infusion Gem (lưu ly, kim cương, vàng) hoặc Edict Stone (đá cuội, kim cương, vàng).", co("runeforged:infusion_gem", "runeforged:edict_stone", "runeforged:ascension_stone"), 40, [("minecraft:diamond", 2)], "goal")
+nut("di_vat", "rune", "Di vật cổ", "relics_artifacts:ancient_fragment", "Nhặt Ancient Fragment rồi ghép bùa (nam châm, lông vũ, nhẫn...). Món để trong túi là có tác dụng.", co(*sorted(i for i in MON_MOD if i.startswith("relics_artifacts:") and not i.endswith(("stone", "cobblestone")))), 25, [("minecraft:ender_pearl", 2)])
+nut("tho_san", "vu_khi", "Thợ săn đêm", "nycto:wooden_stake", "Ma cà rồng ra đêm không trăng ở rừng. Ghép Cọc Gỗ (4 mũi tên + 1 gỗ tròn) để hạ chúng.", co("nycto:wooden_stake", "nycto:garlic", "nycto:vampiric_dagger", "nycto:aconite"), 20, [("minecraft:arrow", 16)])
+
+# -- Nhánh khai khoáng
+NEO = "new_ores_26_3_neo"
+nut("dong_thau", "root", "Quặng mới", f"{NEO}:bronze_ingot", "Đào Bronze (như đồng), Silver và Steel (như sắt). Quặng thô đem nung.", co(*bo(NEO, "raw_bronze", "bronze_ingot", "raw_silver", "silver_ingot", "raw_steel", "steel_ingot")), 15, [("minecraft:torch", 32)])
+nut("kim_cuong", "dong_thau", "Kim cương!", "minecraft:diamond", "Đào sâu quanh Y -58. Nhớ mang xô nước.", co("minecraft:diamond"), 30, [("minecraft:cooked_beef", 16)])
+DA_QUY = ["ruby", "sapphire", "topaz", "angelite", "turmaline", "tanzanite"]
+nut("da_quy", "kim_cuong", "Đá quý lạ", f"{NEO}:ruby", "Ruby, Sapphire, Topaz (hiếm hơn kim cương), Angelite, Turmaline, Tanzanite (như kim cương). Đủ bộ giáp có thưởng riêng.", co(*bo(NEO, *DA_QUY)), 40, [("minecraft:experience_bottle", 8)])
+nut("nhan", "da_quy", "Chiếc nhẫn", f"{NEO}:ring", "4 thỏi vàng ghép Ring, rồi bọc 8 viên đá cùng loại. Đeo ở tay phụ nhận hiệu ứng.", co(*bo(NEO, *[g + "_ring" for g in DA_QUY + ["onyx", "moonstone", "sunstone"]])), 40, [("minecraft:gold_ingot", 4)])
+nut("thien_thach", "da_quy", "Sao rơi", f"{NEO}:core_fragment", "Vài đêm lại có thiên thạch rơi, khung chat báo chỗ. Hạ lũ canh hố lấy Core Fragment, đào Moonstone và Sunstone.", co(*bo(NEO, "core_fragment", "moonstone", "sunstone")), 40, [("minecraft:golden_apple", 2)])
+nut("star_guardian", "thien_thach", "Star Guardian", f"{NEO}:star_signal", "Ghép Star Signal (Core Fragment, Moonstone, Sunstone, kim cương), dùng ban đêm trong hố thiên thạch. Khiên đỡ được sao.", giet(f"{NEO}:star_guardian"), 300, [("minecraft:diamond", 6)], "challenge")
+
+# -- Nhánh khám phá
+nut("kham_pha", "root", "Lên đường", "minecraft:compass", "Ghép La bàn hoặc Bản đồ. Bấm J mở bản đồ JourneyMap, đặt điểm đánh dấu nhà.", co("minecraft:compass", "minecraft:map", "minecraft:filled_map"), 10, [("minecraft:map", 1), ("minecraft:bread", 8)])
+nut("lang", "kham_pha", "Tới làng", "minecraft:emerald", "Tìm một ngôi làng rồi đổi đồ với dân làng. Thủ thư bậc 5 bán phép mới.", [o_dau(structures="#minecraft:village"), chi("villager_trade")], 20, [("minecraft:emerald", 5)])
+nut("hop_ham", "kham_pha", "Hầm thử thách", "minecraft:trial_key", "Trial Chambers: đánh lồng thử thách lấy chìa, mở Vault.", [o_dau(structures="minecraft:trial_chambers"), co("minecraft:trial_key")], 40, [("minecraft:golden_apple", 2)])
+nut("den_bien", "kham_pha", "Đền dưới biển", "minecraft:prismarine_shard", "Tìm Đền Biển (Ocean Monument). Mang thuốc thở nước.", [o_dau(structures="minecraft:monument"), giet("minecraft:elder_guardian")], 40, [("minecraft:sponge", 2)])
+nut("thap_bang", "kham_pha", "Tháp băng", "minecraft:blue_ice", "Tìm Ice Guard Tower ở vùng tuyết. Cầm xô dung nham làm tan băng trong phòng để gọi Ice Warrior.", [o_dau(structures="#icewarrior:ice_guard_tower"), giet("minecraft:stray", "icew.hitbox")], 60, [("minecraft:golden_carrot", 8)])
+nut("toi_tam", "hop_ham", "Thành phố cổ", "minecraft:echo_shard", "Ancient City dưới Deep Dark. Đi khom, đừng đánh thức Warden.", [o_dau(structures="minecraft:ancient_city"), co("minecraft:echo_shard")], 60, [("minecraft:experience_bottle", 8)], "goal")
+
+# -- Nhánh Nether
+nut("nether", "root", "Cổng Nether", "minecraft:flint_and_steel", "Khung obsidian 4x5 rồi châm lửa. Mặc một món vàng cho Piglin đỡ gây sự.", [chi("changed_dimension", to="minecraft:the_nether"), o_dau(dimension="minecraft:the_nether"), co("minecraft:blaze_rod")], 30, [("minecraft:golden_helmet", 1)])
+nut("que_lua", "nether", "Que quỷ lửa", "minecraft:blaze_rod", "Tìm Pháo đài Nether, hạ Blaze. Cần cho Mắt Ender và pha thuốc.", co("minecraft:blaze_rod", "minecraft:blaze_powder"), 30, [("minecraft:nether_wart", 4)])
+nut("ruong_nether", "nether", "Rương Nether", "netherchested:nether_chest", "Gạch Nether ở cạnh, Netherite Scrap ở góc, rương ở giữa. Mọi rương Nether chung một kho.", co("netherchested:nether_chest"), 40, [("minecraft:netherite_scrap", 1)])
+nut("netherite", "que_lua", "Netherite", "minecraft:netherite_ingot", "Đào Ancient Debris quanh Y 15 (nổ bằng giường hoặc TNT), 4 mảnh + 4 vàng = 1 thỏi.", co("minecraft:netherite_ingot"), 80, [("minecraft:golden_apple", 3)], "goal")
+MAU = "minecraft:netherite_upgrade_smithing_template"
+nut("khuon", "netherite", "Nhân bản khuôn rèn", MAU, "Khuôn Netherite lấy ở Bastion. Nhân đôi: 7 kim cương + 1 netherrack + khuôn.", co(MAU), 30, [("minecraft:netherrack", 8)])
+ADV = "advancednetherite"
+nut("nether_sat", "khuon", "Netherite Sắt", f"{ADV}:netherite_iron_ingot", "1 thỏi Netherite + 4 thỏi sắt, rồi rèn lên đồ Netherite ở bàn rèn (cần khuôn).", co(f"{ADV}:netherite_iron_ingot"), 60, [("minecraft:iron_ingot", 8)])
+nut("nether_vang", "nether_sat", "Netherite Vàng", f"{ADV}:netherite_gold_ingot", "1 thỏi Netherite Sắt + 4 vàng.", co(f"{ADV}:netherite_gold_ingot"), 80, [("minecraft:gold_ingot", 8)])
+nut("nether_ngoc", "nether_vang", "Netherite Lục Bảo", f"{ADV}:netherite_emerald_ingot", "1 thỏi Netherite Vàng + 4 emerald.", co(f"{ADV}:netherite_emerald_ingot"), 100, [("minecraft:emerald", 8)])
+nut("nether_kim", "nether_ngoc", "Netherite Kim Cương", f"{ADV}:netherite_diamond_ingot", "1 thỏi Netherite Lục Bảo + 4 kim cương. Đỉnh của trang bị.", co(f"{ADV}:netherite_diamond_ingot"), 200, [("minecraft:diamond", 4)], "challenge")
+
+# -- Boss gọi bằng Obsidian Khóc (thứ tự dễ tới khó): đọc thẳng từ mod boss
+ma_java = (GOC / "mod" / "boss" / "src" / "dqboss" / "LoaiBoss.java").read_text(encoding="utf-8")
+dia = (GOC / "mod" / "boss" / "src" / "dqboss" / "DiaDiem.java").read_text(encoding="utf-8")
+sach_java = (GOC / "mod" / "boss" / "src" / "dqboss" / "SachBoss.java").read_text(encoding="utf-8")
+NOI = dict(re.findall(r'^\t\t([A-Z_]+)\("([^"]+)"', dia, re.M))
+TEN_LE = {m: t for m, t in re.findall(r'Map\.entry\(Items\.([A-Z_]+)[^"]*?, "([^"]+)"\)', sach_java)}
+CH_BOSS = json.loads((GOC / "cauhinh" / "dq-boss.json").read_text(encoding="utf-8"))["boss"]
+QT_BOSS = json.loads((GOC / "cauhinh" / "quantri-boss.json").read_text(encoding="utf-8"))["boss"]
+TIM = {b["ma"]: b["mau"] for b in QT_BOSS}
+BOSS = []
+for khoi in re.split(r"^\t[A-Z_]+\(", ma_java, flags=re.M)[1:]:
+    ma, ten_b = re.match(r'"(\w+)", "([^"]+)"', khoi).groups()
+    if not CH_BOSS.get(ma, {}).get("bat", True):
+        continue
+    cam = re.search(r"b\.camTay = Items\.([A-Z_]+)", khoi).group(1)
+    le = [(int(n), m) for m, n in re.findall(r"new LeVat\(Items\.([A-Z_]+)[\w.()]*, (\d+)\)", khoi)]
+    BOSS.append(dict(ma=ma, ten=ten_b, mau=int(CH_BOSS[ma]["mau"]), noi=NOI[re.search(r"DiaDiem\.Noi\.(\w+)", khoi).group(1)],
+                     cam=(cam.lower(), TEN_LE[cam]), le=[(n, m.lower(), TEN_LE[m]) for n, m in le],
+                     meo=re.search(r'b\.meo = "((?:[^"\\]|\\.)*)"', khoi).group(1), tim=TIM.get(ma, 0) / 2,
+                     than=re.search(r"EntityTypes\.(\w+)", khoi).group(1).lower()))
+assert len(BOSS) == 12, len(BOSS)
+
+cha = "root"
+for i, b in enumerate(BOSS):
+    ma, ten_b = b["ma"], b["ten"]
+    le = ", ".join(f"{n} {t}" for n, _, t in b["le"])
+    nut("boss_" + ma, cha, ten_b, "minecraft:" + b["cam"][0],
+        f"Nơi: {b['noi']}. Đặt Obsidian Khóc, cầm {b['cam'][1]}, túi có {le}; ngồi (Shift) và chuột phải 2 lần. +{b['tim']:g} tim lần đầu.",
+        [giet("minecraft:" + b["than"], "dqboss." + ma), {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"predicates": {"minecraft:custom_data": '{dq_boss:"%s"}' % ma}}]}}],  # góp công mà không ra đòn cuối: có món huyền thoại cũng tính
+        min(100 + i * 25, 400), [("minecraft:golden_apple", 2 + i // 4)], "challenge" if i >= 8 else "goal")
+    cha = "boss_" + ma
+
+# -- Raid mỗi 10 ngày (quái raid mang tag "dqraid" do mod raid gắn)
+nut("raid_chuan_bi", "root", "Chuẩn bị đón raid", "minecraft:bell", "Cứ 10 ngày game có một raid quái đánh úp vào nhà. Dựng tường, thủ sẵn khiên, đồ ăn, mũi tên.", co("minecraft:bell", "minecraft:crossbow", "minecraft:totem_of_undying"), 20, [("minecraft:arrow", 64), ("minecraft:cooked_beef", 16)])
+RAID = {"trigger": "minecraft:player_killed_entity", "conditions": {"entity": {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"minecraft:entity_tags": {"any_of": ["dqraid"]}}}}}
+nut("raid_dau", "raid_chuan_bi", "Lính gác nhà", "minecraft:iron_sword", "Hạ một con quái trong raid. Diệt 80% đợt là qua đợt sau; cứ 3 đợt có 1 boss.", RAID, 150, [("minecraft:golden_apple", 4)], "goal")
+nut("totem", "raid_chuan_bi", "Lá bùa hộ mệnh", "minecraft:totem_of_undying", "Totem of Undying rơi từ Evoker (dinh thự rừng, đột kích làng). Cầm tay phụ để thoát chết.", co("minecraft:totem_of_undying"), 50, [("minecraft:golden_apple", 2)])
+
+# -- Nhánh The End và hậu kỳ
+nut("mat_ender", "que_lua", "Mắt Ender", "minecraft:ender_eye", "Ngọc Ender + bụi quỷ lửa. Ném lên trời để tìm Stronghold.", co("minecraft:ender_eye"), 40, [("minecraft:ender_pearl", 4)])
+nut("the_end", "mat_ender", "Bước vào The End", "minecraft:end_stone", "Lắp 12 mắt vào cổng ở Stronghold rồi nhảy vào. Mang giường hoặc nước và đủ tên.", [chi("changed_dimension", to="minecraft:the_end"), o_dau(dimension="minecraft:the_end"), co("minecraft:end_stone", "minecraft:dragon_breath")], 100, [("minecraft:arrow", 64)], "goal")
+nut("rong", "the_end", "Rồng Enderia", "minecraft:dragon_head", "Rồng của True Ending mạnh hơn rồng thường: phá pha lê trước, rủ đủ bạn bè.", [giet("minecraft:ender_dragon"), co("minecraft:dragon_egg", "minecraft:dragon_head")], 400, [("minecraft:diamond", 8)], "challenge")
+nut("cuoi_the_gioi", "rong", "Đảo End ngoài", "minecraft:chorus_fruit", "Ném ngọc vào cổng nhỏ sau khi hạ rồng, tìm End City.", [o_dau(structures="minecraft:end_city"), co("minecraft:elytra", "minecraft:shulker_shell")], 60, [("minecraft:ender_pearl", 8)])
+nut("elytra", "cuoi_the_gioi", "Đôi cánh", "minecraft:elytra", "Elytra ở tàu cạnh End City. Mặc vào chỗ áo giáp.", co("minecraft:elytra"), 100, [("minecraft:firework_rocket", 32)], "goal")
+nut("phao_hoa", "elytra", "Nhiên liệu bay", "minecraft:firework_rocket", "1 giấy + 1 thuốc súng. Đang lượn thì chuột phải để phóng.", co("minecraft:firework_rocket"), 20, [("minecraft:gunpowder", 16)])
+nut("hop_shulker", "cuoi_the_gioi", "Hộp Shulker", "minecraft:shulker_box", "2 vỏ Shulker + 1 rương. Chuột phải trên hộp trong túi để xem nhanh.", co("#minecraft:shulker_boxes"), 60, [("minecraft:chest", 4)])
+nut("hoi_sinh_rong", "rong", "Gọi lại Rồng", "minecraft:end_crystal", "Đặt 4 End Crystal quanh cổng bedrock để đấu lại (và lấy thêm Elytra).", co("minecraft:end_crystal"), 50, [("minecraft:experience_bottle", 16)])
+nut("wither", "que_lua", "Wither", "minecraft:wither_skeleton_skull", "4 cát linh hồn hình chữ T + 3 đầu lâu Wither. Rơi Sao Nether.", [giet("minecraft:wither"), co("minecraft:nether_star")], 300, [("minecraft:golden_apple", 8)], "challenge")
+nut("hau_ky", "wither", "Hầm ngục MCEndgame", "mcendgame:dungeon_device", "Dungeon Device: 4 thỏi Netherite, 4 obsidian, 1 Sao Nether. Cửa vào hầm ngục nhiều cấp.", co("mcendgame:dungeon_device"), 150, [("minecraft:diamond", 6)], "goal")
+nut("tuyet_dinh", "hau_ky", "Chúa tể hầm ngục", "mcendgame:crystal_forge", "Hạ boss trong hầm ngục, mang Crystal về ghép Crystal Forge để độ trang bị.", [co("mcendgame:crystal_forge")], 250, [("minecraft:netherite_scrap", 3)], "challenge")
+
+# ---------- Cẩm nang (written_book) ----------
+def t(s, **kieu):
+    return {"text": s, **kieu}
+
+
+def nhay(nhan, trang):
+    return t(nhan + "\n", color="dark_blue", click_event={"action": "change_page", "page": trang}, hover_event={"action": "show_text", "value": "Sang trang " + str(trang)})
+
+
+def mo_web(nhan, duoi=""):
+    return t(nhan, color="blue", underlined=True, click_event={"action": "open_url", "url": LINK + duoi}, hover_event={"action": "show_text", "value": LINK})
+
+
+CHU_DE = [
+    ("Bắt đầu", "Lấy gỗ, ghép bàn, làm cuốc đá, giường. Bấm L xem cây \"Hành trình DQ\": làm theo từng nút là không lạc."),
+    ("Ăn uống", "Dao + thớt + nồi (nồi đặt trên lửa). Món Farmer's Delight no lâu, có hiệu ứng."),
+    ("Waystone, balo", "Warp Stone + gạch đá = cột mốc về nhà. Balo: da, tơ, rương; bấm B để mở."),
+    ("Kho đồ", "Inventory Connector áp dãy rương, thêm Storage Terminal: tìm mọi món một chỗ."),
+    ("Vũ khí, giáp", "Katana, thương, lưỡi hái... Giáp Knight/Viking nâng từ giáp sắt. Rune Stone thêm dòng chỉ số."),
+    ("Quặng mới", "Bronze, Silver, Steel nung ra thỏi. Đá quý ở sâu. Thiên thạch rơi ban đêm có Moonstone."),
+    ("Phù phép mới", "30 phép. Bậc 1: bàn phù phép, thủ thư bậc 5. Bậc 2, 3: rương hiếm, boss."),
+    ("Boss", "12 boss gọi bằng Obsidian Khóc, xem Sổ Tay Săn Boss. Hạ lần đầu được thêm tim vĩnh viễn."),
+    ("Quái mạnh yếu", "Quái có hạng: yếu, thường, khoẻ, tinh nhuệ, hung thần. Càng mạnh càng nhiều XP và đồ."),
+    ("Độ khó", "Cứ 4-6 ngày game, độ khó tăng một bậc. Giáp xịn và đồ ăn ngon giúp bạn theo kịp."),
+    ("Raid", "Ngày 10, 20, 30... quái đánh úp nhà. Nhiều đợt, đợt sau mạnh hơn. Diệt 80% đợt là qua."),
+    ("Raid (tiếp)", "Kéo dài 1-3 ngày. Cứ 3 đợt có 1 boss; boss để quá 1 ngày là raid thất bại, không có đồ."),
+    ("Nether, End", "Netherite nâng tiếp: sắt, vàng, lục bảo, kim cương. End: rồng Enderia rồi lấy Elytra."),
+    ("Phím tắt", "L: hành trình\nJ: bản đồ\nB: balo\nR: công thức món\nU: món dùng làm gì\nK: tắt shader"),
+    ("Dịch chuyển", "Gõ /tp <tên bạn> để tới chỗ bạn đó. Ví dụ: /tp Nam"),
+]
+TRANG_SACH = []
+muc_luc = [t("CẨM NANG DQ\n", bold=True, color="dark_red")]
+for i, (tieu, _) in enumerate(CHU_DE):
+    if i not in (11,):  # trang nối không lên mục lục
+        muc_luc.append(nhay(tieu, i + 2))
+TRANG_SACH.append(["", *muc_luc])
+for i, (tieu, chu) in enumerate(CHU_DE):
+    duoi = [t("\n\n"), nhay("« Mục lục", 1)]
+    if tieu in ("Bắt đầu", "Phù phép mới", "Boss", "Dịch chuyển"):
+        duoi = [t("\n\n"), mo_web("Mở trang hướng dẫn"), t("\n"), nhay("« Mục lục", 1)]
+    TRANG_SACH.append(["", t(tieu + "\n\n", bold=True, color="dark_red"), t(chu), *duoi])
+
+QUYEN = {
+    "minecraft:written_book_content": {"title": "Cẩm nang DQ", "author": "Máy chủ DQ", "pages": TRANG_SACH, "resolved": True},
+    "minecraft:custom_data": {"dq_cam_nang": True},
+}
+SACH_BOSS = {
+    "minecraft:custom_data": {"dq_sach": "boss"},
+    "minecraft:item_name": {"text": "Sổ Tay Săn Boss", "color": "gold"},
+    "minecraft:lore": [{"text": "Chuột phải để mở", "color": "gray", "italic": False}],
+    "minecraft:enchantment_glint_override": True,
+}
+
+
+# ---------- Ghi datapack ----------
+def ghi(duong, noi_dung):
+    f = GOI / duong
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(noi_dung, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+# Mọi món của mod nêu trong tiêu chí, biểu tượng, quà phải có thật: thiếu một cái là server không nạp được datapack
+NEU = set(re.findall(r'"((?!minecraft:|dqhd:|#)[a-z0-9_-]+:[a-z0-9_./-]+)"', json.dumps([[n[3], [c.get("conditions", {}).get("items") for c in n[5]], [q[0] for q in n[7]]] for n in NUT])))
+assert not NEU - MON_MOD, f"món không tồn tại: {sorted(NEU - MON_MOD)}"
+shutil.rmtree(GOI, ignore_errors=True)
+ghi("pack.mcmeta", {"pack": {"description": "Huong dan choi DQ (sinh boi cai-dat/tao_huong_dan.py)", "min_format": [129, 0], "max_format": [129, 0]}})
+MA = {n[0] for n in NUT}
+assert len(MA) == len(NUT), "trùng mã nút"
+for ma, cha_, tieu_de, icon, mo_ta, tieu_chi, xp, qua, khung in NUT:
+    hien = {"icon": {"id": icon}, "title": tieu_de, "description": mo_ta, "announce_to_chat": False, "frame": khung}
+    adv = {"display": hien, "criteria": {f"c{i}": c for i, c in enumerate(tieu_chi)}, "requirements": [[f"c{i}" for i in range(len(tieu_chi))]]}
+    if cha_:
+        assert cha_ in MA, cha_
+        adv["parent"] = "dqhd:" + cha_
+    else:
+        hien.update(background="minecraft:gui/advancements/backgrounds/adventure", show_toast=False)
+    thuong = {"experience": xp} if xp else {}
+    if qua:
+        ghi(f"data/dqhd/loot_table/thuong/{ma}.json", {"type": "minecraft:advancement_reward", "pools": [
+            {"rolls": 1, "entries": [{"type": "minecraft:item", "name": m, "modifier": [{"type": "minecraft:set_count", "count": n}]}]} for m, n in qua]})
+        thuong["loot"] = [f"dqhd:thuong/{ma}"]
+    if ma == "root":  # quà lần đầu vào: quyển cẩm nang (túi đầy thì rơi dưới chân)
+        ghi("data/dqhd/loot_table/thuong/root.json", {"type": "minecraft:advancement_reward", "pools": [
+            {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:written_book", "modifier": [{"type": "minecraft:set_components", "components": QUYEN}]}]}]})
+        thuong = {"loot": ["dqhd:thuong/root"], "recipes": ["dqhd:cam_nang", "dqhd:sach_boss"]}
+    if thuong:
+        adv["rewards"] = thuong
+    ghi(f"data/dqhd/advancement/{ma}.json", adv)
+
+ghi("data/dqhd/recipe/cam_nang.json", {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": ["minecraft:book", "minecraft:wheat_seeds"],
+                                       "result": {"id": "minecraft:written_book", "components": QUYEN}})
+ghi("data/dqhd/recipe/sach_boss.json", {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": ["minecraft:book", "minecraft:rotten_flesh"],
+                                        "result": {"id": "minecraft:book", "components": SACH_BOSS}})
+
+# ---------- Trang web ----------
+e = html.escape
+
+
+def cong_thuc(ma, ghi_chu="", ten_ra=None):
+    r = CT[ma]
+    ra = r["result"]
+    ra = ra if isinstance(ra, dict) else {"id": ra}
+    ten_ra = ten_ra or ten(ra["id"])
+    so = ra.get("count", 1)
+    loai = r["type"].split(":")[1]
+    if "pattern" in r:
+        hang = [h.ljust(3) for h in r["pattern"]] + ["   "] * (3 - len(r["pattern"]))
+        o = "".join(f'<i>{e(ten(r["key"][c])) if c != " " else ""}</i>' for h in hang for c in h)
+        than = f'<div class="luoi" role="img" aria-label="Lưới chế tạo {e(ten_ra)}">{o}</div>'
+    elif "smithing" in loai:
+        than = f'<p>Bàn rèn: {e(ten(r["template"]))} + {e(ten(r["base"]))} + {e(ten(r["addition"]))}</p>'
+    else:
+        dem = {}
+        for x in r["ingredients"]:
+            dem[ten(x)] = dem.get(ten(x), 0) + 1
+        noi = "Nồi hầm" if loai == "cooking" else "Xếp tự do"
+        than = f'<p>{noi}: {e(", ".join(f"{n} {k}" for k, n in dem.items()))}</p>'
+    return f'<div class="ct muc"><h4>{e(ten_ra)}{f" x{so}" if so > 1 else ""}</h4>{than}{f"<small>{e(ghi_chu)}</small>" if ghi_chu else ""}</div>'
+
+
+CT["dqhd:cam_nang"] = {"type": "minecraft:crafting_shapeless", "ingredients": ["minecraft:book", "minecraft:wheat_seeds"], "result": "minecraft:written_book"}
+CT["dqhd:sach_boss"] = {"type": "minecraft:crafting_shapeless", "ingredients": ["minecraft:book", "minecraft:rotten_flesh"], "result": "minecraft:book"}
+W, F, TB, TS = "waystones:", "farmersdelight:", "travelersbackpack:", "toms_storage:"
+BANG = [
+    ("Sách của máy chủ", [cong_thuc("dqhd:cam_nang", "Lỡ mất thì ghép lại", "Cẩm nang DQ"), cong_thuc("dqhd:sach_boss", "Chuột phải để mở", "Sổ Tay Săn Boss")]),
+    ("Đi lại", [cong_thuc(W + "warp_stone"), cong_thuc(W + "andesite_waystone", "Đổi loại đá để đổi kiểu dáng"), cong_thuc(W + "warp_scroll"), cong_thuc("hangglider:glider_wing"), cong_thuc("hangglider:glider_framework"), cong_thuc("hangglider:hang_glider", "Lượn từ chỗ cao")]),
+    ("Bếp", [cong_thuc(F + "iron_knife"), cong_thuc(F + "cutting_board"), cong_thuc(F + "cooking_pot"), cong_thuc(F + "stove"), cong_thuc(F + "cooking/beef_stew"), cong_thuc(F + "hamburger")]),
+    ("Balo và kho", [cong_thuc(TB + "standard_no_tanks_sleeping_bag", "Bản đơn giản nhất"), cong_thuc(TB + "blank_upgrade"), cong_thuc(TB + "iron_tier_upgrade"), cong_thuc(TS + "inventory_connector"), cong_thuc(TS + "storage_terminal"), cong_thuc(TS + "inventory_cable"), cong_thuc("netherchested:nether_chest")]),
+    ("Trang bị", [cong_thuc("knightarmorweapons:knight_chestplate"), cong_thuc("weaponsexpanded:iron_katana"), cong_thuc("runeforged:infusion_gem"), cong_thuc("runeforged:edict_stone"), cong_thuc("new_ores_26_3_neo:ring_recipe"), cong_thuc("relics_artifacts:magnet_core_r", "Hút đồ xung quanh"), cong_thuc("nycto:wooden_stake")]),
+    ("Hậu kỳ", [cong_thuc("new_ores_26_3_neo:star_signal_recipe"), cong_thuc("minecraft:netherite_upgrade_smithing_template"), cong_thuc("advancednetherite:netherite_iron_ingot"), cong_thuc("mcendgame:dungeon_device"), cong_thuc("mcendgame:crystal_forge")]),
+]
+
+lang = json.loads((GOC / "them-client" / "lang-phuphep" / "vi_vn.json").read_text(encoding="utf-8"))
+PP = GOC / "datapacks" / "phuphep" / "data" / "dq"
+BAC = {m.split(":")[1]: b for b in (1, 2, 3) for m in json.loads((PP / "tags" / "enchantment" / f"bac{b}.json").read_text(encoding="utf-8"))["values"]}
+CHO_DO = {"crossbow": "Nỏ", "foot_armor": "Ủng", "canh": "Cánh / áo", "fishing": "Cần câu", "cung_no": "Cung, nỏ", "axes": "Rìu", "kiem": "Kiếm", "trident": "Đinh ba", "sharp_weapon": "Kiếm, rìu",
+          "chest_armor": "Áo giáp", "lunge": "Thương", "head_armor": "Mũ", "weapon": "Vũ khí", "bow": "Cung", "mining_loot": "Đồ đào", "leg_armor": "Quần", "mace": "Chuỳ", "pickaxes": "Cuốc"}
+PHEP = []
+for f in sorted((PP / "enchantment").glob("*.json"), key=lambda f: (BAC[f.stem], f.stem)):
+    d = json.loads(f.read_text(encoding="utf-8"))
+    PHEP.append((BAC[f.stem], lang[f"enchantment.dq.{f.stem}"], d["max_level"], CHO_DO[d["supported_items"].split("/")[-1].split(":")[-1]], lang[f"enchantment.dq.{f.stem}.desc"]))
+assert len(PHEP) == 30, len(PHEP)
+
+
+def bang(dau, hang):
+    return '<div class="cuon"><table><thead><tr>' + "".join(f"<th>{e(x)}</th>" for x in dau) + "</tr></thead><tbody>" + "".join(
+        '<tr class="muc">' + "".join(f'<td data-ten="{e(d)}">{e(str(x))}</td>' for d, x in zip(dau, h)) + "</tr>" for h in hang) + "</tbody></table></div>"
+
+
+def ds(*muc):
+    return "<ul>" + "".join(f'<li class="muc">{x}</li>' for x in muc) + "</ul>"
+
+
+khac = [b for b in QT_BOSS if not b.get("the", "") or not str(b.get("the")).startswith("dqboss.")]
+cha_nut = {}
+for n in NUT[1:]:
+    goc = n[0]
+    while next(x for x in NUT if x[0] == goc)[1] != "root":
+        goc = next(x for x in NUT if x[0] == goc)[1]
+    cha_nut.setdefault(goc, []).append(n)
+TEN_NHANH = {"go": "Sinh tồn", "giuong": "Bếp", "da_dich_chuyen": "Dịch chuyển", "balo": "Balo và kho", "vu_khi": "Vũ khí, giáp, phép", "dong_thau": "Khai khoáng", "kham_pha": "Khám phá",
+             "nether": "Nether và The End", "boss_moc_tinh": "Chuỗi boss", "raid_chuan_bi": "Raid"}
+lo_trinh = "".join(f'<details class="nhom"><summary>{e(TEN_NHANH.get(g, n[0][2]))} ({len(n)} bước)</summary><ol>' +
+                   "".join(f'<li class="muc"><b>{e(x[2])}</b>: {e(x[4])}</li>' for x in n) + "</ol></details>" for g, n in cha_nut.items())
+
+PHAN = [
+    ("bat-dau", "Bắt đầu thế nào", ds(
+        "Vào server lần đầu bạn nhận quyển <b>Cẩm nang DQ</b> và Sổ Tay Săn Boss.",
+        "Bấm <b>L</b>, chọn tab <b>Hành trình DQ</b>. Làm xong một nút thì nút tiếp theo hiện ra, có thưởng XP và đồ.",
+        "Không biết món này ghép sao? Mở túi, rê chuột vào món trong danh sách JEI rồi bấm <b>R</b> (công thức) hoặc <b>U</b> (dùng làm gì).",
+        "Đồ bạn đã có từ trước: nút tương ứng tự sáng khi món còn trong người. Cất trong rương thì cầm ra lại.")),
+    ("lo-trinh", "Lộ trình", lo_trinh),
+    ("cong-thuc", "Công thức đáng chú ý", "".join(f'<div class="nhom"><h3>{e(t_)}</h3><div class="ds-ct">{"".join(o)}</div></div>' for t_, o in BANG)),
+    ("boss", "Boss gọi bằng Obsidian Khóc", '<p class="muc">Tới đúng nơi, đặt một khối Obsidian Khóc, để lễ vật trong túi, tay cầm vật dẫn, ngồi (Shift) và chuột phải vào khối đó hai lần. Máu tăng theo số người; góp từ 3% sát thương là có phần thưởng. Xếp từ dễ tới khó.</p>' +
+        bang(("Boss", "Máu", "Nơi gặp", "Cầm", "Lễ vật trong túi", "Mẹo", "Thêm tim"), [(b["ten"], b["mau"], b["noi"], b["cam"][1], ", ".join(f"{n} {t_}" for n, _, t_ in b["le"]), b["meo"], f"+{b['tim']:g}") for b in BOSS]) +
+        "<h3>Boss khác được thêm tim lần đầu hạ</h3>" + bang(("Boss", "Thêm tim"), [(b["hien"], f"+{b['mau'] / 2:g}") for b in khac])),
+    ("phu-phep", "30 phù phép mới", '<p class="muc">Bậc 1 có ở bàn phù phép và thủ thư bậc 5. Bậc 2 và 3 là đồ quý: rương hiếm trong công trình và boss.</p>' + bang(("Bậc", "Phép", "Cấp tối đa", "Dùng cho", "Tác dụng"), PHEP)),
+    ("quai", "Quái mạnh yếu", ds(
+        "Quái ngoài tự nhiên có hạng: yếu, thường, khoẻ, tinh nhuệ, hung thần. Ngày càng dài thì quái hạng cao càng nhiều.",
+        "Càng mạnh càng nhiều XP; tinh nhuệ và hung thần còn hay rơi thêm đồ.",
+        "Enderman, Zombified Piglin, Creeper và các loài hay làm farm chỉ có thể mạnh hơn chứ không yếu đi, farm vẫn chạy.",
+        "Quái không phá được khối trong căn cứ của bạn.")),
+    ("do-kho", "Độ khó và raid", ds(
+        "Độ khó tăng một bậc sau mỗi <b>4-6 ngày</b> trong game.",
+        "Mỗi <b>10 ngày</b> (ngày 10, 20, 30...) có một raid quái cực mạnh đánh úp vào nhà. Raid không phá nhà nhưng rất thử thách, đủ loại quái Overworld, Nether, End và quái của mod.",
+        "Raid kéo dài tối thiểu 1 ngày, tối đa 3 ngày (tính lúc có người trên mạng, ngủ không tua được), không giới hạn số đợt. Đợt sau mạnh hơn đợt trước.",
+        "Diệt được 80% quái của đợt là qua đợt kế. Quái sót mất 75% máu và bị suy yếu, rồi đợt mới đầy máu ra ngay, có thể kèm boss.",
+        "Cứ 3 đợt chắc chắn có 1 boss. Boss ra mà sau 1 ngày chưa hạ được thì nó tự chết, không rơi đồ và raid tính là thất bại.",
+        "Raid 1 và 2 vừa sức. Sau đó sức mạnh tăng theo tốc độ diệt quái. Diệt quá nhanh thì boss ra sớm, nhưng boss đó chậm hoặc yếu hơn một chút.")),
+    ("phim", "Phím tắt", bang(("Phím", "Việc"), [("L", "Thành tựu, tab Hành trình DQ"), ("J", "Bản đồ JourneyMap"), ("R / U", "Công thức của món / món dùng làm gì (JEI)"), ("B", "Mở balo đang đeo"),
+                                                ("K / O", "Tắt bật shader / đổi shader"), ("E", "Túi đồ (JEI hiện bên phải)")]) + '<p class="muc">Phím nào không ăn: Options, Controls để xem hoặc đổi.</p>'),
+    ("tp", "Lệnh /tp", ds("Người chơi dùng được đúng một kiểu: <code>/tp &lt;tên người chơi&gt;</code> để tới chỗ bạn đó.", "Không dùng được @a, @s, toạ độ hay kéo người khác tới mình.")),
+]
+
+mau = (GOC / "cai-dat" / "index.html").read_text(encoding="utf-8")
+css = mau[mau.index("<style>") + 7:mau.index("</style>")].strip()
+css += """
+main{max-width:52rem}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.95rem}
+input{box-sizing:border-box;width:100%;font:inherit;color:inherit;background:var(--nen);border:1px solid var(--vach);padding:.6rem .8rem;margin:1rem 0 .5rem}
+input:focus-visible{outline:3px solid #888;outline-offset:2px}
+section ul{list-style:disc;padding-left:1.3rem}
+section ul li{display:list-item;border:0;padding:0;margin:.45rem 0}
+h3{font-size:1.05rem;margin:1.5rem 0 .5rem}
+h4{margin:0 0 .4rem;font-size:.95rem}
+.ds-ct{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.75rem}
+.ct{border:1px solid var(--vach);padding:.7rem;min-width:0}
+.ct p{margin:0;font-size:.92rem}
+.ct small{display:block;margin-top:.4rem;color:var(--nho)}
+.luoi{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;max-width:14rem}
+.luoi i{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border:1px solid var(--vach);font-style:normal;font-size:.7rem;line-height:1.2;text-align:center;overflow-wrap:anywhere;padding:1px}
+.cuon{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem;line-height:1.4}
+th,td{border-bottom:1px solid var(--vach);padding:.45rem .5rem;text-align:left;vertical-align:top}
+td:first-child{font-weight:600}
+code{font-family:ui-monospace,monospace}
+[hidden]{display:none!important}
+@media (max-width:40rem){thead{position:absolute;clip:rect(0 0 0 0)}table,tbody,tr,td{display:block;width:100%;box-sizing:border-box}tr{border:1px solid var(--vach);margin:.5rem 0;padding:.3rem .5rem}td{border:0;padding:.15rem 0}td::before{content:attr(data-ten) ": ";color:var(--nho);font-weight:400}}"""
+
+JS = """
+const o = document.getElementById("tim"), rong = document.getElementById("khong-thay");
+const bo = s => s.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/đ/g, "d");
+o.addEventListener("input", () => {
+	const q = bo(o.value.trim());
+	for (const m of document.querySelectorAll(".muc")) m.hidden = q !== "" && !bo(m.textContent).includes(q);
+	for (const n of document.querySelectorAll(".nhom")) {
+		n.hidden = q !== "" && !n.querySelector(".muc:not([hidden])");
+		if (n.tagName === "DETAILS") n.open = q !== "";
+	}
+	for (const s of document.querySelectorAll("section")) s.hidden = q !== "" && !s.querySelector(".muc:not([hidden])");
+	rong.hidden = q === "" || !!document.querySelector("section:not([hidden])");
+});
+"""
+
+TRANG.write_text(f"""<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hướng dẫn chơi server example.com</title>
+<style>
+{css}
+</style>
+<main>
+<p class="nho"><a href="/">« Trang tải mod</a></p>
+<h1>Hướng dẫn chơi server example.com</h1>
+<p class="nho">Đi từ ngày đầu tới True Ending. Gõ vào ô dưới để tìm món, boss hay phép (không cần dấu).</p>
+<nav aria-label="Mục lục">{"".join(f'<a href="#{i}">{e(t_)}</a>' for i, t_, _ in PHAN)}</nav>
+<input id="tim" type="search" placeholder="Tìm: balo, waystone, raid..." aria-label="Tìm trong trang">
+<p id="khong-thay" hidden>Không thấy gì. Thử từ ngắn hơn nhé.</p>
+{"".join(f'<section id="{i}"><h2>{e(t_)}</h2>{n}</section>' for i, t_, n in PHAN)}
+</main>
+<script>{JS}</script>
+</html>
+""", encoding="utf-8", newline="\n")
+print(f"{len(NUT)} nut thanh tuu, {len(TRANG_SACH)} trang sach, {sum(len(o) for _, o in BANG)} cong thuc, {len(BOSS)} boss, {len(PHEP)} phep")

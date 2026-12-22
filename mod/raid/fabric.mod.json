@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "dqraid",
+  "version": "1.0.0",
+  "name": "Raid moi 10 ngay",
+  "description": "Cứ 10 ngày trong game có một đợt raid quái đánh vào nhà, nhiều đợt, có boss. Không phá khối nào. Chỉ chạy ở server.",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "environment": "server",
+  "mixins": ["dqraid.mixins.json"],
+  "entrypoints": { "server": ["dqraid.DqRaid"] },
+  "depends": { "minecraft": "26.4.1", "fabric-api": "*", "dqboss": "*" }
+}

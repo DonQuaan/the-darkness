@@ -1,0 +1,40 @@
+{
+ "display": {
+  "icon": {
+   "id": "nycto:wooden_stake"
+  },
+  "title": "Thợ săn đêm",
+  "description": "Ma cà rồng ra đêm không trăng ở rừng. Ghép Cọc Gỗ (4 mũi tên + 1 gỗ tròn) để hạ chúng.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "nycto:wooden_stake",
+       "nycto:garlic",
+       "nycto:vampiric_dagger",
+       "nycto:aconite"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:vu_khi",
+ "rewards": {
+  "experience": 20,
+  "loot": [
+   "dqhd:thuong/tho_san"
+  ]
+ }
+}

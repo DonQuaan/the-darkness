@@ -1,0 +1,55 @@
+{
+ "description": {
+  "translate": "enchantment.dq.linh_giac",
+  "fallback": "Linh Giác",
+  "color": "#C792EA"
+ },
+ "supported_items": "#minecraft:enchantable/head_armor",
+ "weight": 1,
+ "max_level": 1,
+ "min_cost": {
+  "base": 150,
+  "per_level_above_first": 10
+ },
+ "max_cost": {
+  "base": 200,
+  "per_level_above_first": 10
+ },
+ "anvil_cost": 5,
+ "slots": [
+  "head"
+ ],
+ "effects": {
+  "minecraft:tick": [
+   {
+    "effect": {
+     "type": "minecraft:run_function",
+     "function": "dq:phep/linh_giac"
+    },
+    "requirements": {
+     "type": "minecraft:all_of",
+     "terms": [
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "this",
+       "predicate": {
+        "minecraft:periodic_tick": 40
+       }
+      },
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "this",
+       "predicate": {
+        "minecraft:type_specific/player": {
+         "input": {
+          "sneak": true
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

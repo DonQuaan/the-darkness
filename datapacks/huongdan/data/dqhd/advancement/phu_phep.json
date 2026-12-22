@@ -1,0 +1,39 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:enchanting_table"
+  },
+  "title": "Bàn phù phép",
+  "description": "1 sách, 2 kim cương, 4 obsidian. Kê kệ sách xung quanh. 12 phép mới bậc 1 ra ngay ở bàn này.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "minecraft:enchanting_table"
+     }
+    ]
+   }
+  },
+  "c1": {
+   "trigger": "minecraft:enchanted_item"
+  }
+ },
+ "requirements": [
+  [
+   "c0",
+   "c1"
+  ]
+ ],
+ "parent": "dqhd:vu_khi",
+ "rewards": {
+  "experience": 25,
+  "loot": [
+   "dqhd:thuong/phu_phep"
+  ]
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "description": {
+  "translate": "enchantment.dq.xe_giap",
+  "fallback": "Xé Giáp",
+  "color": "#7FDBCA"
+ },
+ "supported_items": "#minecraft:axes",
+ "weight": 1,
+ "max_level": 3,
+ "min_cost": {
+  "base": 33,
+  "per_level_above_first": 2
+ },
+ "max_cost": {
+  "base": 53,
+  "per_level_above_first": 2
+ },
+ "anvil_cost": 2,
+ "slots": [
+  "mainhand"
+ ],
+ "effects": {
+  "minecraft:armor_effectiveness": [
+   {
+    "effect": {
+     "type": "minecraft:add",
+     "value": {
+      "type": "minecraft:linear",
+      "base": -0.03,
+      "per_level_above_first": -0.03
+     }
+    }
+   }
+  ],
+  "minecraft:post_attack": [
+   {
+    "affected": "victim",
+    "enchanted": "attacker",
+    "effect": {
+     "type": "minecraft:run_function",
+     "function": "dq:phep/xe_giap"
+    },
+    "requirements": {
+     "type": "minecraft:damage_source_properties",
+     "predicate": {
+      "is_direct": true
+     }
+    }
+   }
+  ]
+ }
+}

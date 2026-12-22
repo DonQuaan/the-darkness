@@ -1,0 +1,85 @@
+{
+ "description": {
+  "translate": "enchantment.dq.cau_mua",
+  "fallback": "Câu Mưa",
+  "color": "#7FDBCA"
+ },
+ "supported_items": "#minecraft:enchantable/fishing",
+ "weight": 1,
+ "max_level": 3,
+ "min_cost": {
+  "base": 33,
+  "per_level_above_first": 2
+ },
+ "max_cost": {
+  "base": 53,
+  "per_level_above_first": 2
+ },
+ "anvil_cost": 2,
+ "slots": [
+  "mainhand"
+ ],
+ "effects": {
+  "minecraft:fishing_time_reduction": [
+   {
+    "effect": {
+     "type": "minecraft:add",
+     "value": {
+      "type": "minecraft:linear",
+      "base": 2.0,
+      "per_level_above_first": 2.0
+     }
+    },
+    "requirements": {
+     "type": "minecraft:weather_check",
+     "raining": true
+    }
+   }
+  ],
+  "minecraft:fishing_luck_bonus": [
+   {
+    "effect": {
+     "type": "minecraft:add",
+     "value": 1.0
+    },
+    "requirements": {
+     "type": "minecraft:weather_check",
+     "raining": true
+    }
+   }
+  ],
+  "minecraft:tick": [
+   {
+    "effect": {
+     "type": "minecraft:run_function",
+     "function": "dq:phep/cau_mua"
+    },
+    "requirements": {
+     "type": "minecraft:all_of",
+     "terms": [
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "this",
+       "predicate": {
+        "minecraft:periodic_tick": 30
+       }
+      },
+      {
+       "type": "minecraft:weather_check",
+       "raining": true
+      },
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "this",
+       "predicate": {
+        "minecraft:location": {
+         "can_see_sky": true
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

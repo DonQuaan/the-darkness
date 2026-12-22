@@ -1,0 +1,149 @@
+{
+ "description": {
+  "translate": "enchantment.dq.bang_lan",
+  "fallback": "Băng Lan",
+  "color": "#C792EA"
+ },
+ "supported_items": "#minecraft:enchantable/crossbow",
+ "weight": 1,
+ "max_level": 1,
+ "min_cost": {
+  "base": 150,
+  "per_level_above_first": 10
+ },
+ "max_cost": {
+  "base": 200,
+  "per_level_above_first": 10
+ },
+ "anvil_cost": 5,
+ "slots": [
+  "mainhand"
+ ],
+ "effects": {
+  "minecraft:damage": [
+   {
+    "effect": {
+     "type": "minecraft:add",
+     "value": 0.5
+    },
+    "requirements": {
+     "type": "minecraft:all_of",
+     "terms": [
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "direct_attacker",
+       "predicate": {
+        "minecraft:entity_type": "#minecraft:arrows"
+       }
+      },
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "attacker",
+       "predicate": {
+        "minecraft:type_specific/player": {}
+       }
+      },
+      {
+       "type": "minecraft:int_value_check",
+       "value": {
+        "type": "minecraft:score",
+        "target": {
+         "type": "minecraft:fixed",
+         "name": "#gio"
+        },
+        "score": "dq.t"
+       },
+       "test": {
+        "min": {
+         "type": "minecraft:score",
+         "target": "attacker",
+         "score": "dq.hoi.bang"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "effect": {
+     "type": "minecraft:add",
+     "value": 2.0
+    },
+    "requirements": {
+     "type": "minecraft:all_of",
+     "terms": [
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "direct_attacker",
+       "predicate": {
+        "minecraft:entity_type": "#minecraft:arrows"
+       }
+      },
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "attacker",
+       "predicate": {
+        "minecraft:type_specific/player": {}
+       }
+      },
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "this",
+       "predicate": {
+        "minecraft:entity_type": "#minecraft:freeze_hurts_extra_types"
+       }
+      },
+      {
+       "type": "minecraft:int_value_check",
+       "value": {
+        "type": "minecraft:score",
+        "target": {
+         "type": "minecraft:fixed",
+         "name": "#gio"
+        },
+        "score": "dq.t"
+       },
+       "test": {
+        "min": {
+         "type": "minecraft:score",
+         "target": "attacker",
+         "score": "dq.hoi.bang"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "minecraft:post_attack": [
+   {
+    "affected": "victim",
+    "enchanted": "attacker",
+    "effect": {
+     "type": "minecraft:run_function",
+     "function": "dq:phep/bang_lan"
+    },
+    "requirements": {
+     "type": "minecraft:all_of",
+     "terms": [
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "direct_attacker",
+       "predicate": {
+        "minecraft:entity_type": "#minecraft:arrows"
+       }
+      },
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "attacker",
+       "predicate": {
+        "minecraft:type_specific/player": {}
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "exclusive_set": "#dq:loai_tru/ten"
+}

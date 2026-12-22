@@ -46,6 +46,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * Hạ boss lần đầu thì được cộng máu tối đa vĩnh viễn, boss càng mạnh càng nhiều. Danh sách ở config/quantri-boss.json.
  * Ai đã hạ boss nào lưu ở world/quantri/timboss.json; máu tính lại từ đó nên không cộng trùng và không mất khi chết.
+ * Boss không thuộc mod dqboss (mod đó tự thưởng) còn cho thêm kinh nghiệm mỗi lần hạ, mạnh càng nhiều.
  */
 final class TimBoss {
 	static final Identifier MA = Identifier.fromNamespaceAndPath("quantri", "boss/tim");
@@ -69,6 +70,13 @@ final class TimBoss {
 	private static final Map<UUID, Map<UUID, Float>> gop = new LinkedHashMap<>(64, 0.75f, true) {
 		@Override
 		protected boolean removeEldestEntry(Map.Entry<UUID, Map<UUID, Float>> e) {
+			return size() > 64;
+		}
+	};
+	/** Con đã phát kinh nghiệm: boss có "som" có thể đi qua đây nhiều lần. */
+	private static final Map<UUID, Boolean> daThuong = new LinkedHashMap<>() {
+		@Override
+		protected boolean removeEldestEntry(Map.Entry<UUID, Boolean> e) {
 			return size() > 64;
 		}
 	};
@@ -212,6 +220,17 @@ final class TimBoss {
 		});
 		MinecraftServer s = e.level().getServer();
 		if (s == null || duoc.isEmpty()) return;
+		// bị /kill dọn đi thì không phải ai hạ được
+		if (!nguon.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL) && b.the.stream().noneMatch(t -> t.startsWith("dqboss.")) && daThuong.put(e.getUUID(), true) == null) {
+			int xp = kinhNghiem(b.mau, e.getMaxHealth());
+			for (UUID id : duoc) {
+				ServerPlayer p = s.getPlayerList().getPlayer(id);
+				if (p == null && nguon.getEntity() instanceof ServerPlayer q && q.getUUID().equals(id)) p = q;
+				if (p == null) continue;
+				p.giveExperiencePoints(xp);
+				p.sendSystemMessage(DoKho.hien("✦ Hạ " + b.hien + ": +" + xp + " điểm kinh nghiệm!", ChatFormatting.AQUA));
+			}
+		}
 		List<String> ten = new ArrayList<>();
 		boolean moi = false;
 		for (UUID id : duoc) {
@@ -230,6 +249,11 @@ final class TimBoss {
 		if (!ten.isEmpty()) {
 			s.getPlayerList().broadcastSystemMessage(DoKho.hien("❤ " + String.join(", ", ten) + " hạ " + b.hien + " lần đầu: +" + soTim(b.mau) + " tim vĩnh viễn!", ChatFormatting.LIGHT_PURPLE), false);
 		}
+	}
+
+	/** Điểm kinh nghiệm mỗi người tham gia: theo số tim thưởng và máu tối đa của con boss. */
+	static int kinhNghiem(int mau, float mauToiDa) {
+		return 250 * mau + 2 * (int) Math.min(mauToiDa, 2000);
 	}
 
 	private static int cong(UUID id) {

@@ -1,0 +1,55 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:echo_shard"
+  },
+  "title": "Kẻ Nuốt Ánh Sáng",
+  "description": "Nơi: trong hang sâu dưới Y 0. Đặt Obsidian Khóc, cầm Mảnh Vang Vọng, túi có 8 Khối Sculk, 4 Kim Cương; ngồi (Shift) và chuột phải 2 lần. +2 tim lần đầu.",
+  "announce_to_chat": false,
+  "frame": "challenge"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": {
+     "type": "minecraft:entity_properties",
+     "entity": "this",
+     "predicate": {
+      "minecraft:entity_type": "minecraft:warden",
+      "minecraft:entity_tags": {
+       "any_of": [
+        "dqboss.nuot_sang"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "c1": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{dq_boss:\"nuot_sang\"}"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0",
+   "c1"
+  ]
+ ],
+ "parent": "dqhd:boss_thach_ve",
+ "rewards": {
+  "experience": 325,
+  "loot": [
+   "dqhd:thuong/boss_nuot_sang"
+  ]
+ }
+}

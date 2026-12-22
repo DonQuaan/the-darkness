@@ -1,0 +1,39 @@
+{
+ "display": {
+  "icon": {
+   "id": "new_ores_26_3_neo:core_fragment"
+  },
+  "title": "Sao rơi",
+  "description": "Vài đêm lại có thiên thạch rơi, khung chat báo chỗ. Hạ lũ canh hố lấy Core Fragment, đào Moonstone và Sunstone.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "new_ores_26_3_neo:core_fragment",
+       "new_ores_26_3_neo:moonstone",
+       "new_ores_26_3_neo:sunstone"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:da_quy",
+ "rewards": {
+  "experience": 40,
+  "loot": [
+   "dqhd:thuong/thien_thach"
+  ]
+ }
+}

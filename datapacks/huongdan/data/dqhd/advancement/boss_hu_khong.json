@@ -1,0 +1,55 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:ender_eye"
+  },
+  "title": "Chúa Tể Hư Không",
+  "description": "Nơi: ở đảo ngoài của The End, cách đảo Rồng hơn 700 khối. Đặt Obsidian Khóc, cầm Mắt Ender, túi có 4 Vỏ Shulker, 1 Pha Lê End; ngồi (Shift) và chuột phải 2 lần. +2 tim lần đầu.",
+  "announce_to_chat": false,
+  "frame": "challenge"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": {
+     "type": "minecraft:entity_properties",
+     "entity": "this",
+     "predicate": {
+      "minecraft:entity_type": "minecraft:enderman",
+      "minecraft:entity_tags": {
+       "any_of": [
+        "dqboss.hu_khong"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "c1": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{dq_boss:\"hu_khong\"}"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0",
+   "c1"
+  ]
+ ],
+ "parent": "dqhd:boss_diem_vuong",
+ "rewards": {
+  "experience": 375,
+  "loot": [
+   "dqhd:thuong/boss_hu_khong"
+  ]
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "display": {
+  "icon": {
+   "id": "travelersbackpack:iron_tier_upgrade"
+  },
+  "title": "Balo to hơn",
+  "description": "Ghép Tier Upgrade (8 sắt quanh Blank Upgrade) rồi ép vào balo ở bàn rèn, dùng 1 tấm da làm khuôn.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "travelersbackpack:iron",
+       "travelersbackpack:gold",
+       "travelersbackpack:diamond",
+       "travelersbackpack:netherite",
+       "travelersbackpack:iron_tier_upgrade",
+       "travelersbackpack:gold_tier_upgrade",
+       "travelersbackpack:diamond_tier_upgrade"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:balo",
+ "rewards": {
+  "experience": 25,
+  "loot": [
+   "dqhd:thuong/balo_len_cap"
+  ]
+ }
+}

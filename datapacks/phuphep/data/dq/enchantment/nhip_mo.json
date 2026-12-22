@@ -1,0 +1,64 @@
+{
+ "description": {
+  "translate": "enchantment.dq.nhip_mo",
+  "fallback": "Nhịp Mỏ",
+  "color": "#7FDBCA"
+ },
+ "supported_items": "#minecraft:enchantable/mining_loot",
+ "weight": 1,
+ "max_level": 3,
+ "min_cost": {
+  "base": 33,
+  "per_level_above_first": 2
+ },
+ "max_cost": {
+  "base": 53,
+  "per_level_above_first": 2
+ },
+ "anvil_cost": 2,
+ "slots": [
+  "mainhand"
+ ],
+ "effects": {
+  "minecraft:hit_block": [
+   {
+    "effect": {
+     "type": "minecraft:all_of",
+     "effects": [
+      {
+       "type": "minecraft:apply_mob_effect",
+       "to_apply": "minecraft:haste",
+       "min_duration": 3.0,
+       "max_duration": 3.0,
+       "min_amplifier": {
+        "type": "minecraft:linear",
+        "base": 0.0,
+        "per_level_above_first": 0.5
+       },
+       "max_amplifier": {
+        "type": "minecraft:linear",
+        "base": 0.0,
+        "per_level_above_first": 0.5
+       }
+      },
+      {
+       "type": "minecraft:run_function",
+       "function": "dq:phep/nhip_mo"
+      }
+     ]
+    },
+    "requirements": {
+     "type": "minecraft:random_chance",
+     "chance": {
+      "type": "minecraft:enchantment_level",
+      "amount": {
+       "type": "minecraft:linear",
+       "base": 0.08,
+       "per_level_above_first": 0.06
+      }
+     }
+    }
+   }
+  ]
+ }
+}

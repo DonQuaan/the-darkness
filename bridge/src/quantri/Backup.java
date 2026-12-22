@@ -37,6 +37,9 @@ final class Backup {
 	private Manifest next;
 	private String nextId;
 
+	/** Đang chép thế giới: chuyển đồ lúc này thì bản lưu có thể ghi đồ ở cả hai người, hoặc không ở ai. */
+	static volatile boolean dangLuu;
+
 	Backup(MinecraftServer server) {
 		this.server = server;
 		try {
@@ -55,10 +58,12 @@ final class Backup {
 		if (!id.matches("[\\w-]{8,40}")) throw new IllegalArgumentException("mã bản lưu lạ");
 		Files.createDirectories(DIR);
 		if (!last.packs.stream().allMatch(p -> stored.contains(p.name()))) last = new Manifest();
+		dangLuu = true;
 		try {
 			long stall = pauseSaving();
 			return build(id, stall, System.nanoTime());
 		} finally {
+			dangLuu = false;
 			server.executeIfPossible(() -> server.getAllLevels().forEach(l -> l.noSave = false));
 		}
 	}

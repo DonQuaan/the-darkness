@@ -1,0 +1,38 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:blaze_rod"
+  },
+  "title": "Que quỷ lửa",
+  "description": "Tìm Pháo đài Nether, hạ Blaze. Cần cho Mắt Ender và pha thuốc.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "minecraft:blaze_rod",
+       "minecraft:blaze_powder"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:nether",
+ "rewards": {
+  "experience": 30,
+  "loot": [
+   "dqhd:thuong/que_lua"
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "display": {
+  "icon": {
+   "id": "toms_storage:wireless_terminal"
+  },
+  "title": "Kho bỏ túi",
+  "description": "Wireless Terminal: ván, ống nhòm, so sánh, ngọc Ender, bụi phát sáng, kính. Mở kho từ xa.",
+  "announce_to_chat": false,
+  "frame": "goal"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "toms_storage:wireless_terminal",
+       "toms_storage:adv_wireless_terminal"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:kho",
+ "rewards": {
+  "experience": 40,
+  "loot": [
+   "dqhd:thuong/kho_xa"
+  ]
+ }
+}

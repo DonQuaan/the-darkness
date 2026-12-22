@@ -1,0 +1,60 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:end_stone"
+  },
+  "title": "Bước vào The End",
+  "description": "Lắp 12 mắt vào cổng ở Stronghold rồi nhảy vào. Mang giường hoặc nước và đủ tên.",
+  "announce_to_chat": false,
+  "frame": "goal"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:changed_dimension",
+   "conditions": {
+    "to": "minecraft:the_end"
+   }
+  },
+  "c1": {
+   "trigger": "minecraft:location",
+   "conditions": {
+    "player": {
+     "type": "minecraft:entity_properties",
+     "entity": "this",
+     "predicate": {
+      "minecraft:location": {
+       "dimension": "minecraft:the_end"
+      }
+     }
+    }
+   }
+  },
+  "c2": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "minecraft:end_stone",
+       "minecraft:dragon_breath"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0",
+   "c1",
+   "c2"
+  ]
+ ],
+ "parent": "dqhd:mat_ender",
+ "rewards": {
+  "experience": 100,
+  "loot": [
+   "dqhd:thuong/the_end"
+  ]
+ }
+}

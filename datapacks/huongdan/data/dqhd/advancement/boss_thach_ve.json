@@ -1,0 +1,55 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:popped_chorus_fruit"
+  },
+  "title": "Thạch Vệ Tháp Cổ",
+  "description": "Nơi: ở đảo ngoài của The End, cách đảo Rồng hơn 700 khối. Đặt Obsidian Khóc, cầm Quả Chorus Nung, túi có 32 Khối Purpur, 4 Ngọc Ender; ngồi (Shift) và chuột phải 2 lần. +1.5 tim lần đầu.",
+  "announce_to_chat": false,
+  "frame": "challenge"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": {
+     "type": "minecraft:entity_properties",
+     "entity": "this",
+     "predicate": {
+      "minecraft:entity_type": "minecraft:iron_golem",
+      "minecraft:entity_tags": {
+       "any_of": [
+        "dqboss.thach_ve"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "c1": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{dq_boss:\"thach_ve\"}"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0",
+   "c1"
+  ]
+ ],
+ "parent": "dqhd:boss_hai_vuong",
+ "rewards": {
+  "experience": 300,
+  "loot": [
+   "dqhd:thuong/boss_thach_ve"
+  ]
+ }
+}

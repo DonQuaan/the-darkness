@@ -5,9 +5,10 @@ Gọi từ tools/mods.py. Chạy riêng để kiểm file đã đóng:  python t
 import hashlib, io, json, pathlib, random, struct, sys, urllib.request, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PACK_VERSION = "0.12.1"
+PACK_VERSION = "0.13.0"
 MC, LOADER = "26.4.1", "0.20.1"
 DATA_VERSION = 5141  # world_version của 26.4.1 (version.json trong client.jar)
+RP_FORMAT = (104, 0)  # pack_version.resource của 26.4.1
 DIA_CHI = "example.com"
 TRANG = "https://files.example.com"
 TEN_SERVER = "Server bạn bè"
@@ -19,9 +20,10 @@ def sha(data, algo):
     return hashlib.new(algo, data).hexdigest()
 
 
-def goi_hinh(thu_muc, nhom, server_dir, server_lock):
+def goi_hinh(thu_muc, nhom, server_dir, server_lock, chu=()):
     """Gói hình (resource pack) cho mod datapack: chỉ lấy assets/ của jar server đã khoá, bỏ data/ và code.
-    nhom = {tên-file: [slug, ...]}; slug đứng sau bị slug đứng trước đè khi trùng đường dẫn (trừ định nghĩa vật phẩm: ghép lại)."""
+    nhom = {tên-file: [slug, ...]}; slug đứng sau bị slug đứng trước đè khi trùng đường dẫn (trừ định nghĩa vật phẩm: ghép lại).
+    chu: các thư mục chứa <ngôn ngữ>.json (tên phù phép, boss... của mod tự viết), gom vào assets/dq/lang của gói đầu tiên."""
     server = {slug: f for slug, f in server_lock}
     thu_muc.mkdir(parents=True, exist_ok=True)
     ra = []
@@ -42,6 +44,15 @@ def goi_hinh(thu_muc, nhom, server_dir, server_lock):
                     goi[n] = data
         if not goi:
             raise SystemExit(f"khong co assets: {slugs}")
+        if not ra:
+            lang = {}
+            for d in chu:
+                for t in sorted(pathlib.Path(d).glob("*.json")):
+                    moi = json.loads(t.read_text(encoding="utf-8"))
+                    if trung := lang.setdefault(t.name, {}).keys() & moi.keys():
+                        raise SystemExit(f"trung khoa ngon ngu {t}: {sorted(trung)[:3]}")
+                    lang[t.name] |= moi
+            goi |= {f"assets/dq/lang/{n}": json.dumps(v, ensure_ascii=False, indent=1).encode("utf-8") for n, v in lang.items()}
         meta = {"pack": {"description": "Hình ảnh cho server example.com: " + ", ".join(slugs), "min_format": 104, "max_format": 104}}
         dst = thu_muc / f"{ten}.zip"
         with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as z:  # ngày cố định để lần nào cũng ra cùng byte
@@ -110,10 +121,22 @@ CÁCH B - LEGACY LAUNCHER (hoặc launcher thường khác)
    - "Location" phải trỏ đúng thư mục game của launcher (Legacy Launcher: nút hình thư mục ở màn hình chính, hoặc Preferences > Minecraft > Game folder). Bấm Install.
    - LƯU Ý: mục "Fabric" có sẵn trong danh sách của Legacy Launcher có thể mới chỉ có bản 26.4, KHÔNG dùng được. Phải là {MC}.
 3. Mở lại launcher, chọn phiên bản fabric-loader-{LOADER}-{MC} (không thấy thì vào Preferences > Minecraft > Version list, tick "Modified" và bỏ tick "Only installed").
-4. Mở thư mục game (nút hình thư mục). Nếu launcher đang bật Subfolders thì dùng thư mục của phiên bản đó. Xoá hoặc đổi tên thư mục "mods" cũ, rồi chép hai thư mục "mods" và "resourcepacks" trong file zip này vào đó.
+4. Mở thư mục game (nút hình thư mục). Nếu launcher đang bật Subfolders thì dùng thư mục của phiên bản đó. Xoá hoặc đổi tên thư mục "mods" cũ, rồi chép các thư mục "mods", "resourcepacks", "shaderpacks" và "config" trong file zip này vào đó.
 5. Cấp RAM: Preferences > Launcher & game preferences > Minecraft > "Memory (RAM)" = {ram} GB (gõ {ram * 1024}). Mục Java để "Recommended".
-6. Mở game > Options > Resource Packs: chuyển các gói {ds} sang cột bên phải (Selected), bấm Done.
+6. Mở game > Options > Resource Packs: bấm lần lượt từng gói theo đúng thứ tự này để chuyển sang cột bên phải (gói bấm sau nằm trên): {ds}. Gói nào báo "made for another version" cứ bấm Yes. Bấm Done.
 7. Multiplayer > Add Server > Server Address: {DIA_CHI} > Done > chọn server.
+
+======================================================================
+MỚI Ở BẢN NÀY
+======================================================================
+* Boss riêng: gõ /boss để nhận sách hướng dẫn 12 boss (nơi ở, lễ vật, cách gọi). Hạ boss lần đầu được cộng tim vĩnh viễn, có món huyền thoại và sách phù phép.
+* 30 phù phép mới, trong rương, từ boss và thủ thư bậc cao. Đọc tác dụng ngay trên món đồ hoặc trong JEI.
+* Quái tự nhiên có con yếu, có con mạnh. Càng nhiều ngày càng dễ gặp con mạnh: hạt xanh là tinh nhuệ, hạt đỏ là hung thần.
+* Chết vì zombie thì một xác sống mặc đồ y hệt bạn xuất hiện. Đồ thật vẫn còn trong túi bạn.
+* Elytra: pháo hoa đẩy lâu gấp đôi, camera nghiêng khi rẽ, bay ngang lửa hoặc dung nham được khí nóng nâng lên. Chưa có Elytra thì chế Hang Glider (tàu lượn) để lượn từ trên cao.
+* Bê đồ (Carry On): tay không, giữ Shift trái rồi chuột phải vào rương, lò hoặc con vật. Ping chỉ chỗ cho bạn bè: phím nằm trong Options > Controls, mục Ping Wheel.
+* Bùn, máu, bụi trên màn hình khi trúng đòn là hiệu ứng. Khó chịu thì tắt trong Mods > EnhancedVisuals.
+* Quặng mới (ruby, sapphire, onyx...) và công trình mới chỉ có ở vùng chưa ai tới. Thiên thạch rơi ban đêm mang đá mặt trời, mặt trăng.
 
 ======================================================================
 LỖI HAY GẶP
@@ -125,7 +148,8 @@ LỖI HAY GẶP
 * Bị đá khỏi server với chữ "registry" hoặc "missing": thiếu một mod trong gói. Chép đủ thư mục mods, đừng bỏ bớt file nào.
 * "Out of memory", giật lag, game tự tắt: tăng RAM theo bước cấp RAM (tối đa nửa RAM máy), đóng bớt chương trình khác.
 * Game báo cần Java mới hơn (Java 25): chọn Java "Recommended" (tự tải) trong launcher, hoặc cài Temurin 25.
-* Hình ảnh vỡ, đen hoặc game văng khi bật shader: tắt shader (Options > Video Settings > Shader Packs > Off), cập nhật driver card đồ hoạ. Shader nên dùng: Complementary Reimagined (https://modrinth.com/shader/complementary-reimagined), bỏ vào thư mục shaderpacks.
+* Máy yếu, giật vì đồ hoạ: bấm phím K trong game để tắt/bật shader, phím O để chọn shader khác. Có sẵn 4 bộ: Complementary Unbound (đẹp và cân bằng, mặc định), Solas (fantasy), Reverie (rất đẹp, cần card mạnh), Light (nhẹ nhất). Cách khác: tắt bớt gói hình 64x trong Options > Resource Packs.
+* Hình ảnh vỡ, đen hoặc game văng khi bật shader: bấm K để tắt, cập nhật driver card đồ hoạ.
 * Vật phẩm của mod hiện ô vuông tím đen hoặc sai hình: chưa bật gói hình ({ds}) trong Options > Resource Packs.
 
 Lệnh trong game: /tpa <tên bạn> để xin dịch chuyển.
@@ -151,7 +175,7 @@ exit /b %errorlevel%
     return {"CaiMod-DQ.bat": crlf(bat), "CaiMod-DQ.ps1": crlf(ps1, b"\xef\xbb\xbf")}  # PowerShell 5.1 cần BOM để đọc đúng tiếng Việt
 
 
-def dong_goi(client_dir, client_lock, tunnel_dir, them_client):
+def dong_goi(client_dir, client_lock, tunnel_dir, them_client, goi_dir, goi_lock):
     """client_lock: [[slug, file]] đã lọc. Mọi tệp có cùng đường dẫn/kích thước với tai/goi.json của bộ cài (tools/goi_cai.py)."""
     jars, index_files = {}, []
     for slug, f in sorted(client_lock, key=lambda x: x[1]["filename"].lower()):
@@ -162,17 +186,33 @@ def dong_goi(client_dir, client_lock, tunnel_dir, them_client):
         jars[f["filename"]] = p
         index_files.append({"path": "mods/" + f["filename"], "hashes": {"sha1": f["hashes"]["sha1"], "sha512": f["hashes"]["sha512"]},
                             "env": {"client": "required", "server": "unsupported"}, "downloads": [f["url"]], "fileSize": f["size"]})
+    packs, ngoai = [], {}
+    for loai, _, f in goi_lock:
+        p = pathlib.Path(goi_dir) / f["filename"]
+        data = p.read_bytes()
+        if sha(data, "sha512") != f["hashes"]["sha512"] or sha(data, "sha1") != f["hashes"]["sha1"]:
+            raise SystemExit(f"sai ma bam: {p.name}")
+        ngoai[f"{loai}/{p.name}"] = p
+        index_files.append({"path": f"{loai}/{p.name}", "hashes": {"sha1": f["hashes"]["sha1"], "sha512": f["hashes"]["sha512"]},
+                            "env": {"client": "required", "server": "unsupported"}, "downloads": [f["url"]], "fileSize": f["size"]})
+        if loai == "resourcepacks":
+            packs.append(p.name)
     tunnel = sorted(pathlib.Path(tunnel_dir).glob("duongham-*.jar"))
     if len(tunnel) != 1:
         raise SystemExit("tunnel/dist phai co dung 1 jar duongham")
     them = {"mods/" + tunnel[0].name: tunnel[0]}  # jar không có trên Modrinth: nằm trong overrides
-    packs = []
+    for t in sorted((ROOT / "mod" / "canbang" / "dist").glob("*.jar")):  # chỉ số đồ đã chỉnh: hai phía phải cùng bản để dòng chữ trên món đồ đúng
+        them["mods/" + t.name] = t
     for loai in ("resourcepacks", "shaderpacks"):
         for t in sorted((pathlib.Path(them_client) / loai).glob("*.zip")):
             them[f"{loai}/{t.name}"] = t
             if loai == "resourcepacks":
                 packs.append(t.name)
-    so_mod = len(jars) + 1
+    cau_hinh = pathlib.Path(them_client) / "config"  # cấu hình mặc định của mod phía người chơi
+    for t in sorted(cau_hinh.rglob("*")):
+        if t.is_file():
+            them["config/" + t.relative_to(cau_hinh).as_posix()] = t
+    so_mod = len(jars) + sum(k.startswith("mods/") for k in them)
     tong = (sum(f["fileSize"] for f in index_files) + sum(p.stat().st_size for p in them.values())) / 1e6
     global TONG_MB
     TONG_MB = int(tong + 0.5)
@@ -187,7 +227,7 @@ def dong_goi(client_dir, client_lock, tunnel_dir, them_client):
         for path, p in them.items():
             z.write(p, "overrides/" + path)
         z.writestr("overrides/servers.dat", servers_dat())
-        opt = options_mrpack(packs)
+        opt = options_mrpack(packs, [p for p in packs if goi_lech((ngoai | them)[f"resourcepacks/{p}"])])
         if opt:
             z.writestr("overrides/options.txt", opt)
 
@@ -195,7 +235,7 @@ def dong_goi(client_dir, client_lock, tunnel_dir, them_client):
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_STORED) as z:
         for name, p in jars.items():
             z.write(p, "mods/" + name)
-        for path, p in them.items():
+        for path, p in (ngoai | them).items():
             z.write(p, path)
         z.writestr("HUONG_DAN.txt", text, compress_type=zipfile.ZIP_DEFLATED)
         z.write(mr_path, mr_path.name)
@@ -204,10 +244,23 @@ def dong_goi(client_dir, client_lock, tunnel_dir, them_client):
     print(f"zip {zip_path.stat().st_size/1e6:.1f} MB, mrpack {mr_path.stat().st_size/1e6:.1f} MB, {so_mod} mod, goi hinh: {packs}")
 
 
-def options_mrpack(packs):
+def goi_lech(p):
+    """Gói hình không khai hỗ trợ đúng số phiên bản của game: Minecraft tự tắt nếu không ghi vào incompatibleResourcePacks."""
+    def so(x):
+        return (x, 0) if isinstance(x, int) else (x[0], x[1] if len(x) > 1 else 0)
+    with zipfile.ZipFile(p) as z:
+        pack = json.loads(z.read("pack.mcmeta").decode("utf-8-sig"), strict=False)["pack"]
+    if "min_format" in pack:
+        return not so(pack["min_format"]) <= RP_FORMAT <= (so(pack["max_format"])[0], so(pack["max_format"])[1] if not isinstance(pack["max_format"], int) else 10**9)
+    sp = pack.get("supported_formats", pack.get("pack_format"))
+    lo, hi = (sp, sp) if isinstance(sp, int) else (sp[0], sp[1]) if isinstance(sp, list) else (sp["min_inclusive"], sp["max_inclusive"])
+    return not lo <= RP_FORMAT[0] <= hi
+
+
+def options_mrpack(packs, lech):
     """options.txt cho instance MỚI của Prism (không có trong zip: không đè cài đặt của người ta): bật sẵn gói hình, bỏ màn hình trợ năng lần đầu."""
     ds = ",".join(json.dumps(f"file/{p}") for p in packs)
-    return f'version:{DATA_VERSION}\nresourcePacks:["vanilla",{ds}]\nonboardAccessibility:false\nskipMultiplayerWarning:true\n'
+    return f'version:{DATA_VERSION}\nresourcePacks:["vanilla","fabric",{ds}]\nincompatibleResourcePacks:[{",".join(json.dumps(f"file/{p}") for p in lech)}]\nonboardAccessibility:false\nskipMultiplayerWarning:true\n'
 
 
 def kiem(mr_path, mau=6):
@@ -222,7 +275,7 @@ def kiem(mr_path, mau=6):
     assert not set(paths) & {n[len("overrides/"):] for n in over}, "file vua co url vua o overrides"
     for f in idx["files"]:
         assert set(f["hashes"]) >= {"sha1", "sha512"} and f["fileSize"] > 0 and f["env"]["client"] == "required"
-        assert f["path"].startswith("mods/") and ".." not in f["path"] and "\\" not in f["path"], f["path"]
+        assert f["path"].split("/")[0] in ("mods", "resourcepacks", "shaderpacks") and ".." not in f["path"] and "\\" not in f["path"], f["path"]
         for u in f["downloads"]:
             assert u.startswith("https://cdn.modrinth.com/"), u
     chon = random.Random(1).sample(idx["files"], min(mau, len(idx["files"])))
@@ -237,10 +290,10 @@ def kiem(mr_path, mau=6):
 def so_sanh(mr_path, zip_path):
     """Giải nén mô phỏng .mrpack (file có url lấy theo mã băm đã khai, overrides giải nén) rồi so với thư mục mods/resourcepacks/shaderpacks của .zip."""
     z, mr = zipfile.ZipFile(zip_path), zipfile.ZipFile(mr_path)
-    ben_zip = {i.filename: sha(z.read(i), "sha512") for i in z.infolist() if i.filename.split("/")[0] in ("mods", "resourcepacks", "shaderpacks") and not i.is_dir()}
+    ben_zip = {i.filename: sha(z.read(i), "sha512") for i in z.infolist() if i.filename.split("/")[0] in ("mods", "resourcepacks", "shaderpacks", "config") and not i.is_dir()}
     ben_mr = {f["path"]: f["hashes"]["sha512"] for f in json.loads(mr.read("modrinth.index.json"))["files"]}
     for i in mr.infolist():
-        if i.filename.startswith("overrides/") and not i.is_dir() and i.filename.split("/")[1] in ("mods", "resourcepacks", "shaderpacks"):
+        if i.filename.startswith("overrides/") and not i.is_dir() and i.filename.split("/")[1] in ("mods", "resourcepacks", "shaderpacks", "config"):
             ben_mr[i.filename[len("overrides/"):]] = sha(mr.read(i), "sha512")
     khac = {k for k in ben_zip.keys() | ben_mr.keys() if ben_zip.get(k) != ben_mr.get(k)}
     assert not khac, f"khac nhau: {sorted(khac)[:5]}"

@@ -1,0 +1,42 @@
+{
+ "display": {
+  "icon": {
+   "id": "new_ores_26_3_neo:bronze_ingot"
+  },
+  "title": "Quặng mới",
+  "description": "Đào Bronze (như đồng), Silver và Steel (như sắt). Quặng thô đem nung.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "new_ores_26_3_neo:raw_bronze",
+       "new_ores_26_3_neo:bronze_ingot",
+       "new_ores_26_3_neo:raw_silver",
+       "new_ores_26_3_neo:silver_ingot",
+       "new_ores_26_3_neo:raw_steel",
+       "new_ores_26_3_neo:steel_ingot"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:root",
+ "rewards": {
+  "experience": 15,
+  "loot": [
+   "dqhd:thuong/dong_thau"
+  ]
+ }
+}

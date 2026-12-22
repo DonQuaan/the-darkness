@@ -1,0 +1,35 @@
+{
+ "display": {
+  "icon": {
+   "id": "mcendgame:crystal_forge"
+  },
+  "title": "Chúa tể hầm ngục",
+  "description": "Hạ boss trong hầm ngục, mang Crystal về ghép Crystal Forge để độ trang bị.",
+  "announce_to_chat": false,
+  "frame": "challenge"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "mcendgame:crystal_forge"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:hau_ky",
+ "rewards": {
+  "experience": 250,
+  "loot": [
+   "dqhd:thuong/tuyet_dinh"
+  ]
+ }
+}

@@ -25,6 +25,7 @@ public final class SatThuong {
 		if (ke instanceof Player) {
 			ItemStack vk = nguon.getWeaponItem();
 			if (vk != null && !vk.isEmpty()) he *= CanBang.vuKhi(vk) * (1 + 0.04 * Sach.capVuKhi(vk));
+			he *= CanBang.dan(nguon.getDirectEntity());
 			if (nan instanceof Enemy) {
 				if (!nan.entityTags().contains(TU_SPAWNER)) he *= 1 - 0.025 * DoKho.bac();
 				if (nan.getHealth() <= MAU_FARM) he = Math.max(he, 1);

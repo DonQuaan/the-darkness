@@ -1,0 +1,14 @@
+{
+  "handlers": {
+    "damage": {
+      "opacity": 0.85,
+      "bloodDuration": { "min": 100, "max": 260 },
+      "fireDuration": { "min": 40, "max": 120 }
+    },
+    "explosion": {
+      "dustDuration": { "min": 60, "max": 160 },
+      "maxExplosionVolume": 0.3,
+      "explosionSoundTime": { "min": 0, "minValue": 20, "max": 20, "maxValue": 80 }
+    }
+  }
+}

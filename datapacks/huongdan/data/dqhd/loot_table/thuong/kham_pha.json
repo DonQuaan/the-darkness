@@ -1,0 +1,35 @@
+{
+ "type": "minecraft:advancement_reward",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:map",
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "count": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:bread",
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "count": 8
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

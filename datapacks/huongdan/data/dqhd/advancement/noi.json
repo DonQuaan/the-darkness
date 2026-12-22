@@ -1,0 +1,35 @@
+{
+ "display": {
+  "icon": {
+   "id": "farmersdelight:cooking_pot"
+  },
+  "title": "Nồi hầm",
+  "description": "5 sắt, 2 gạch, 1 xẻng gỗ, 1 xô nước. Đặt nồi trên lửa trại hoặc bếp lò rồi mới nấu được.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "farmersdelight:cooking_pot"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:thot",
+ "rewards": {
+  "experience": 20,
+  "loot": [
+   "dqhd:thuong/noi"
+  ]
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "description": {
+  "translate": "enchantment.dq.tinh_thach",
+  "fallback": "Tinh Thạch",
+  "color": "#7FDBCA"
+ },
+ "supported_items": "#minecraft:pickaxes",
+ "weight": 1,
+ "max_level": 3,
+ "min_cost": {
+  "base": 33,
+  "per_level_above_first": 2
+ },
+ "max_cost": {
+  "base": 53,
+  "per_level_above_first": 2
+ },
+ "anvil_cost": 2,
+ "slots": [
+  "mainhand"
+ ],
+ "effects": {
+  "minecraft:block_experience": [
+   {
+    "effect": {
+     "type": "minecraft:multiply",
+     "factor": {
+      "type": "minecraft:linear",
+      "base": 1.25,
+      "per_level_above_first": 0.25
+     }
+    }
+   }
+  ],
+  "minecraft:hit_block": [
+   {
+    "effect": {
+     "type": "minecraft:run_function",
+     "function": "dq:phep/tinh_thach"
+    },
+    "requirements": {
+     "type": "minecraft:location_check",
+     "predicate": {
+      "block": {
+       "blocks": "#dq:phep/quang"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "exclusive_set": "#dq:loai_tru/quang"
+}

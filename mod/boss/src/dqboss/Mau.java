@@ -1,0 +1,550 @@
+package dqboss;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+
+/** Khuôn chiêu dùng chung. Mọi khuôn đều báo trước ít nhất BAO_IT_NHAT tick rồi mới gây sát thương. */
+final class Mau {
+	static final int BAO_IT_NHAT = 16;
+
+	private Mau() {}
+
+	private static int bao(int b) {
+		return Math.max(BAO_IT_NHAT, b);
+	}
+
+	private static void tieng(Tran t, Vec3 c, int i, int bao) {
+		if (i % 5 == 0) Ve.am(t.w, c, SoundEvents.NOTE_BLOCK_BIT, 0.9, 0.6 + 1.1 * i / bao);
+	}
+
+	// ---------- Vị trí ----------
+	/** Dưới chân từng người, kèm n chỗ ngẫu nhiên quanh mỗi người. */
+	static List<Vec3> chan(Tran t, int n, double xa) {
+		List<Vec3> ra = new ArrayList<>();
+		for (ServerPlayer p : t.gan) {
+			ra.add(nen(t, p.position()));
+			for (int i = 0; i < n; i++) ra.add(nen(t, quanh(t, p.position(), 2.5, xa)));
+		}
+		return ra;
+	}
+
+	static Vec3 quanh(Tran t, Vec3 c, double tu, double den) {
+		double g = t.rnd.nextDouble() * Math.PI * 2;
+		double r = tu + t.rnd.nextDouble() * (den - tu);
+		return c.add(Math.cos(g) * r, 0, Math.sin(g) * r);
+	}
+
+	/** Mặt sàn; dưới nước thì giữ nguyên độ cao. */
+	static Vec3 nen(Tran t, Vec3 c) {
+		return t.loai.kieu == LoaiBoss.Kieu.BOI ? c : Ve.tren(t.w, c);
+	}
+
+	static Vec3 huong(Vec3 a, Vec3 b) {
+		Vec3 v = b.subtract(a).horizontal();
+		return v.lengthSqr() < 1e-4 ? new Vec3(0, 0, 1) : v.normalize();
+	}
+
+	static Vec3 xoayNgang(Vec3 v, double doGoc) {
+		return v.yRot((float) Math.toRadians(doGoc));
+	}
+
+	// ---------- Ghép ----------
+	/** Các phần nối nhau, phần thứ i bắt đầu ở tick i x cach. */
+	static Chieu.Dien noi(List<Chieu.Dien> ds, int cach) {
+		boolean[] het = new boolean[ds.size()];
+		return new Chieu.Dien() {
+			@Override
+			public boolean tick(int t) {
+				boolean con = false;
+				for (int i = 0; i < het.length; i++) {
+					if (het[i]) continue;
+					if (t < i * cach || ds.get(i).tick(t - i * cach)) con = true;
+					else het[i] = true;
+				}
+				return con;
+			}
+
+			@Override
+			public void dut() {
+				ds.forEach(Chieu.Dien::dut);
+			}
+		};
+	}
+
+	/** Cho d chạy nền, boss chỉ bận giu tick. */
+	static Chieu.Dien nenRoi(Tran tr, Chieu.Dien d, int giu) {
+		return t -> {
+			if (t == 0) tr.nen(d);
+			return t < giu;
+		};
+	}
+
+	// ---------- Vòng nổ ----------
+	static Chieu.Dien vongNo(Tran tr, List<Vec3> tam, double r, int baoTruoc, int rgb, Consumer<Vec3> no, Consumer<ServerPlayer> trung) {
+		int bao = bao(baoTruoc);
+		Set<UUID> da = new HashSet<>();
+		return t -> {
+			if (t < bao) {
+				for (Vec3 c : tam) {
+					if (t == 0) Ve.tranPhap(tr, c, r, rgb, bao + 1);
+					if (t % 5 == 0) Ve.vong(tr.w, Ve.bui(rgb, 1.3), c, r * (1 - 0.75 * t / bao));
+				}
+				if (!tam.isEmpty()) tieng(tr, tam.getFirst(), t, bao);
+				return true;
+			}
+			for (Vec3 c : tam) {
+				no.accept(c);
+				for (ServerPlayer p : tr.trong(c, r)) if (da.add(p.getUUID())) trung.accept(p);
+			}
+			return false;
+		};
+	}
+
+	/** Hàng vòng nổ chạy dọc theo một hướng từ a. */
+	static Chieu.Dien hangNo(Tran tr, Vec3 a, Vec3 huong, int so, double cachO, double r, int bao, int cachTick, int rgb, Consumer<Vec3> no, Consumer<ServerPlayer> trung) {
+		List<Chieu.Dien> ds = new ArrayList<>();
+		for (int i = 1; i <= so; i++) ds.add(vongNo(tr, List.of(nen(tr, a.add(huong.scale(cachO * i)))), r, bao, rgb, no, trung));
+		return noi(ds, cachTick);
+	}
+
+	// ---------- Vùng ở lại ----------
+	/** Vùng độc, lửa...: báo trước, rồi cứ nhip tick lại cham người đứng trong. Nên chạy bằng nenRoi. */
+	static Chieu.Dien vung(Tran tr, List<Vec3> tam, double r, int baoTruoc, int lau, int nhip, int rgb, ParticleOptions hat, Consumer<ServerPlayer> cham) {
+		int bao = bao(baoTruoc);
+		return t -> {
+			for (Vec3 c : tam) {
+				if (t == 0) Ve.tranPhap(tr, c, r, rgb, bao + lau);
+				if (t < bao) {
+					if (t % 5 == 0) Ve.vong(tr.w, Ve.bui(rgb, 1.2), c, r);
+					continue;
+				}
+				if (t % 4 == 0) Ve.hat(tr.w, hat, c.add(0, 0.5, 0), (int) (r * 5), r * 0.5, 0.35, r * 0.5, 0.01);
+				if ((t - bao) % nhip == 0) for (ServerPlayer p : tr.trong(c, r)) cham.accept(p);
+			}
+			if (t < bao && !tam.isEmpty()) tieng(tr, tam.getFirst(), t, bao);
+			return t < bao + lau;
+		};
+	}
+
+	// ---------- Sóng lan ----------
+	/** Vòng sóng lan trên mặt đất, nhảy lên là né được. */
+	static Chieu.Dien song(Tran tr, Supplier<Vec3> goc, double rMax, int baoTruoc, double toc, int rgb, ParticleOptions hat, Consumer<ServerPlayer> trung) {
+		int bao = bao(baoTruoc);
+		Set<UUID> da = new HashSet<>();
+		Vec3[] c = new Vec3[1];
+		return t -> {
+			if (t == 0) {
+				c[0] = goc.get();
+				Ve.tranPhap(tr, c[0], 2.2, rgb, bao);
+			}
+			if (t < bao) {
+				if (t % 4 == 0) Ve.vong(tr.w, Ve.bui(rgb, 1.8), c[0], 2.4 - 1.6 * t / bao);
+				tieng(tr, c[0], t, bao);
+				return true;
+			}
+			if (t == bao) {
+				tr.vungTay();
+				Ve.am(tr.w, c[0], SoundEvents.MACE_SMASH_GROUND_HEAVY, 2, 0.6);
+			}
+			double r = 1 + (t - bao) * toc;
+			Ve.vong(tr.w, hat, c[0], r);
+			if (t % 2 == 0) Ve.vong(tr.w, Ve.bui(rgb, 1.8), c[0].add(0, 0.25, 0), r);
+			for (ServerPlayer p : tr.trong(c[0], r + 0.5)) {
+				double xa = Math.hypot(p.getX() - c[0].x, p.getZ() - c[0].z);
+				double cao = p.getY() - Ve.san(tr.w, p.getX(), p.getY(), p.getZ());
+				if (xa > r - 0.9 && cao < 0.45 && da.add(p.getUUID())) trung.accept(p);
+			}
+			return r < rMax;
+		};
+	}
+
+	// ---------- Lao ----------
+	/** Lao theo đường kẻ sẵn, lặp soLan. tuong chạy khi đâm vào tường (true = dừng chuỗi). */
+	static Chieu.Dien lao(Tran tr, int soLan, double dai, double rong, int baoTruoc, double toc, int rgb, @Nullable ParticleOptions vet, Consumer<ServerPlayer> trung, @Nullable Runnable tuong) {
+		int bao = bao(baoTruoc);
+		int di = (int) Math.ceil(dai / toc);
+		int vongMot = bao + di + 6;
+		return new Chieu.Dien() {
+			private Vec3 h = Vec3.ZERO;
+			private final Set<UUID> da = new HashSet<>();
+			private boolean dung;
+
+			@Override
+			public boolean tick(int t) {
+				int k = t % vongMot;
+				if (t >= vongMot * soLan || tr.muc == null && k == 0) return false;
+				if (k == 0) {
+					da.clear();
+					dung = false;
+					Vec3 a = tr.boss.position();
+					h = tr.loai.kieu == LoaiBoss.Kieu.BO ? huong(a, tr.muc.position()) : tr.muc.position().add(0, tr.loai.kieu == LoaiBoss.Kieu.BOI ? 0 : 0.2, 0).subtract(a).normalize();
+					if (tr.loai.kieu == LoaiBoss.Kieu.BO) tr.vat(Ve.dai(tr.w, a, Ve.yaw(h), dai, rong * 2, rgb), bao + di);
+					Ve.am(tr.w, a, SoundEvents.WARDEN_ANGRY, 1.2, 1.4);
+				}
+				Vec3 a = tr.boss.position();
+				tr.nhinVe(a.add(h));
+				if (k < bao) {
+					if (k % 4 == 0) Ve.duong(tr.w, Ve.bui(rgb, 1.5), a.add(0, 0.6, 0), a.add(h.scale(dai)).add(0, 0.6, 0), 1);
+					tieng(tr, a, k, bao);
+					return true;
+				}
+				if (dung || k >= bao + di) return true;
+				if (k == bao) {
+					tr.vungTay();
+					Ve.am(tr.w, a, SoundEvents.RAVAGER_ROAR, 1.3, 1.2);
+				}
+				tr.boss.move(MoverType.SELF, h.scale(toc).add(0, tr.loai.kieu == LoaiBoss.Kieu.BO ? -0.08 : 0, 0));
+				Vec3 b = tr.boss.position();
+				if (vet != null) Ve.hat(tr.w, vet, b.add(0, 0.5, 0), 8, rong * 0.5, 0.4, rong * 0.5, 0.03);
+				for (ServerPlayer p : tr.gan) {
+					double cao = p.getY() - b.y;
+					if (p.position().subtract(b).horizontal().length() < rong + 0.5 && cao > -2.5 && cao < tr.boss.getBbHeight() + 0.5 && da.add(p.getUUID())) {
+						trung.accept(p);
+						Tran.day(p, h.horizontal().scale(0.9).add(0, 0.45, 0));
+					}
+				}
+				if (b.subtract(a).horizontal().length() < toc * 0.35 && k > bao + 1) {
+					dung = true;
+					if (tuong != null) {
+						tuong.run();
+						return false;
+					}
+				}
+				return true;
+			}
+		};
+	}
+
+	// ---------- Tia thẳng ----------
+	/** Các vệt cắt thẳng: goc[i] đi theo yaw[i], báo trước bằng dải màu rồi chém cả vệt trong một tick. */
+	static Chieu.Dien tiaThang(Tran tr, Supplier<List<Vec3[]>> vet, double dai, double rong, int baoTruoc, int rgb, ParticleOptions hat, Runnable tieng, Consumer<ServerPlayer> trung) {
+		int bao = bao(baoTruoc);
+		List<Vec3[]> v = new ArrayList<>();
+		return t -> {
+			if (t == 0) {
+				v.addAll(vet.get());
+				for (Vec3[] x : v) tr.vat(Ve.dai(tr.w, x[0], Ve.yaw(x[1]), dai, rong * 2, rgb), bao + 3);
+			}
+			if (t < bao) {
+				if (t % 5 == 0) for (Vec3[] x : v) Ve.duong(tr.w, Ve.bui(rgb, 1.2), x[0].add(0, 0.5, 0), x[0].add(x[1].scale(dai)).add(0, 0.5, 0), 1.6);
+				if (!v.isEmpty()) tieng(tr, v.getFirst()[0], t, bao);
+				return true;
+			}
+			tieng.run();
+			tr.vungTay();
+			Set<UUID> da = new HashSet<>();
+			for (Vec3[] x : v) {
+				Ve.duong(tr.w, hat, x[0].add(0, 1.1, 0), x[0].add(x[1].scale(dai)).add(0, 1.1, 0), 1);
+				for (ServerPlayer p : tr.gan) {
+					Vec3 q = p.position().subtract(x[0]);
+					double doc = q.x * x[1].x + q.z * x[1].z;
+					double ngang = Math.abs(q.x * x[1].z - q.z * x[1].x);
+					if (doc > -0.5 && doc < dai && ngang < rong + 0.3 && Math.abs(q.y) < 5 && da.add(p.getUUID())) trung.accept(p);
+				}
+			}
+			return false;
+		};
+	}
+
+	// ---------- Tia xoay ----------
+	/** Chùm tia quét quanh boss như kim đồng hồ. */
+	static Chieu.Dien tiaXoay(Tran tr, int soTia, double dai, int baoTruoc, int lau, double doMoiTick, int rgb, ParticleOptions hat, Consumer<ServerPlayer> trung) {
+		int bao = bao(baoTruoc);
+		List<Entity> v = new ArrayList<>();
+		Map<UUID, Integer> da = new HashMap<>();
+		double[] g = {tr.rnd.nextDouble() * 360};
+		int chieu = tr.rnd.nextBoolean() ? 1 : -1;
+		return new Chieu.Dien() {
+			@Override
+			public boolean tick(int t) {
+				Vec3 c = tr.boss.position();
+				if (t == 0) for (int i = 0; i < soTia; i++) v.add(tr.vat(Ve.dai(tr.w, c, (float) (g[0] + i * 360.0 / soTia), dai, 1, rgb), bao + lau + 1));
+				if (t >= bao) g[0] += doMoiTick * chieu * Math.min(1, (t - bao + 1) / 15.0);
+				else tieng(tr, c, t, bao);
+				for (int i = 0; i < soTia; i++) {
+					double y = g[0] + i * 360.0 / soTia;
+					Vec3 h = Vec3.directionFromRotation(0, (float) y);
+					Entity e = v.get(i);
+					e.setPos(c.x, c.y + 0.1, c.z);
+					e.setYRot((float) Mth.wrapDegrees(y + 180));
+					if (t < bao) continue;
+					if (t % 2 == 0) for (double d = 1.5; d < dai; d += 1.3) Ve.hat(tr.w, hat, c.add(h.scale(d)).add(0, 0.7, 0), 1, 0.08, 0);
+					for (ServerPlayer p : tr.gan) {
+						Vec3 q = p.position().subtract(c);
+						double doc = q.x * h.x + q.z * h.z;
+						double ngang = Math.abs(q.x * h.z - q.z * h.x);
+						if (doc > 0.5 && doc < dai && ngang < 0.75 && q.y > -2 && q.y < 2.2 && t - da.getOrDefault(p.getUUID(), -99) >= 15) {
+							da.put(p.getUUID(), t);
+							trung.accept(p);
+						}
+					}
+				}
+				if (t == bao) Ve.am(tr.w, c, SoundEvents.BEACON_ACTIVATE, 2, 1.5);
+				return t < bao + lau;
+			}
+
+			@Override
+			public void dut() {
+				v.forEach(tr::boVat);
+			}
+		};
+	}
+
+	// ---------- Hút ----------
+	/** Hút mọi người về tâm rồi nổ. Chạy ngược ra ngoài là thoát. */
+	static Chieu.Dien hut(Tran tr, Supplier<Vec3> tam, double r, int baoTruoc, int lau, double luc, double rNo, int rgb, ParticleOptions hat, Consumer<Vec3> no, Consumer<ServerPlayer> trung) {
+		int bao = bao(baoTruoc);
+		Vec3[] c = new Vec3[1];
+		return t -> {
+			if (t == 0) {
+				c[0] = tam.get();
+				Ve.tranPhap(tr, c[0], rNo, rgb, bao + lau);
+			}
+			if (t < bao) {
+				if (t % 4 == 0) Ve.vong(tr.w, Ve.bui(rgb, 1.6), c[0], r);
+				tieng(tr, c[0], t, bao);
+				return true;
+			}
+			if (t < bao + lau) {
+				if (t % 3 == 0) {
+					for (int i = 0; i < 10; i++) {
+						Vec3 a = quanh(tr, c[0], r * 0.5, r).add(0, 0.3 + tr.rnd.nextDouble() * 1.5, 0);
+						Vec3 v = c[0].add(0, 1, 0).subtract(a).scale(0.12);
+						tr.w.sendParticles(hat, true, true, a.x, a.y, a.z, 0, v.x, v.y, v.z, 1);
+					}
+					Ve.vong(tr.w, Ve.bui(rgb, 1.5), c[0], rNo);
+				}
+				if (t % 10 == 0) Ve.am(tr.w, c[0], SoundEvents.BEACON_AMBIENT, 2, 0.5 + 0.02 * (t - bao));
+				if (t % 4 == 0) for (ServerPlayer p : tr.trong(c[0], r)) {
+					Vec3 v = c[0].subtract(p.position());
+					if (v.length() > 1) Tran.day(p, p.getKnownMovement().scale(0.5).add(v.normalize().multiply(luc, luc * 0.4, luc)).add(0, p.onGround() ? 0.06 : 0, 0));
+				}
+				return true;
+			}
+			no.accept(c[0]);
+			for (ServerPlayer p : tr.trong(c[0], rNo)) trung.accept(p);
+			return false;
+		};
+	}
+
+	// ---------- Vòng an toàn ----------
+	/** Cả sân sắp ăn đòn, chỉ vòng sáng là chỗ trốn. diChuyen: vòng trôi dần (tick -> độ dời). */
+	static Chieu.Dien anToan(Tran tr, int soVong, double r, int baoTruoc, int lau, int nhip, int rgbVong, String loi, ParticleOptions nen, @Nullable Vec3 troi, Consumer<ServerPlayer> trung, Consumer<ServerPlayer> an) {
+		int bao = Math.max(40, baoTruoc);
+		List<Vec3> c = new ArrayList<>();
+		List<Vec3> h = new ArrayList<>(); // hướng trôi riêng của từng vòng
+		return t -> {
+			if (t == 0) {
+				for (int i = 0; i < soVong; i++) {
+					ServerPlayer p = tr.gan.get(i % tr.gan.size());
+					Vec3 v = p.position();
+					// chỗ trốn cách người từ 4 đến 8 khối, thử vài lần để không rơi vào vách hay vực
+					for (int k = 0; k < 12; k++) {
+						Vec3 x = nen(tr, quanh(tr, p.position(), 4, 8));
+						if (Math.abs(x.y - p.getY()) < 3 && (tr.loai.kieu == LoaiBoss.Kieu.BOI ? Ve.nuoc(tr.w, x) && Ve.nuoc(tr.w, x.add(0, 1, 0)) : Ve.dungDuoc(tr.w, x))) {
+							v = x;
+							break;
+						}
+					}
+					c.add(v);
+					if (troi != null) h.add(xoayNgang(troi, i * 120));
+				}
+				for (Vec3 v : c) Ve.tranPhap(tr, v, r, rgbVong, troi == null ? bao + lau : bao);
+				for (ServerPlayer p : tr.gan) p.sendOverlayMessage(Component.literal(loi).withStyle(ChatFormatting.BOLD, ChatFormatting.RED));
+				Ve.am(tr.w, tr.boss.position(), SoundEvents.BELL_RESONATE, 3, 0.6);
+			}
+			if (t >= bao && troi != null) {
+				for (int i = 0; i < c.size(); i++) {
+					Vec3 a = c.get(i);
+					Vec3 x = nen(tr, a.add(h.get(i)));
+					Vec3 truoc = nen(tr, x.add(h.get(i).normalize().scale(1.5)));
+					// sắp ra mép vực, vách đá hay dung nham thì đứng lại, đổi hướng: chỗ trốn duy nhất phải đứng được
+					if (Ve.dungDuoc(tr.w, x) && Ve.dungDuoc(tr.w, truoc) && Math.abs(truoc.y - a.y) < 3) c.set(i, x);
+					else h.set(i, xoayNgang(h.get(i), 120 + tr.rnd.nextInt(120)));
+				}
+				if ((t - bao) % 10 == 0) for (Vec3 v : c) Ve.tranPhap(tr, v, r, rgbVong, 11);
+			}
+			if (t % 4 == 0) {
+				for (Vec3 v : c) {
+					Ve.vong(tr.w, Ve.bui(rgbVong, 1.7), v, r);
+					Ve.hat(tr.w, ParticleTypes.END_ROD, v.add(0, 1.2, 0), 2, r * 0.3, 0.8, r * 0.3, 0.01);
+				}
+				for (ServerPlayer p : tr.gan) Ve.hat(tr.w, nen, p.position().add(0, 2, 0), 6, 4, 1.5, 4, 0.02);
+			}
+			for (ServerPlayer p : tr.gan) if (t % 10 == 0 && o(tr, c, r, p)) an.accept(p);
+			if (t < bao) {
+				if (t % 10 == 0) for (ServerPlayer p : tr.gan) Ve.am(tr.w, p.position(), SoundEvents.NOTE_BLOCK_BIT, 1, 0.5 + 1.0 * t / bao);
+				return true;
+			}
+			if ((t - bao) % nhip == 0) for (ServerPlayer p : List.copyOf(tr.gan)) if (!o(tr, c, r, p)) trung.accept(p);
+			return t < bao + lau;
+		};
+	}
+
+	private static boolean o(Tran tr, List<Vec3> c, double r, ServerPlayer p) {
+		for (Vec3 v : c) if (tr.trong(v, r).contains(p)) return true;
+		return false;
+	}
+
+	// ---------- Đứng yên ----------
+	static Chieu.Dien dungYen(Tran tr, int baoTruoc, int kiem, String loi, Consumer<ServerPlayer> trung) {
+		int bao = Math.max(30, baoTruoc);
+		Map<UUID, Vec3> cho = new HashMap<>();
+		Set<UUID> da = new HashSet<>();
+		return t -> {
+			if (t == 0) for (ServerPlayer p : tr.gan) p.sendOverlayMessage(Component.literal(loi).withStyle(ChatFormatting.BOLD, ChatFormatting.AQUA));
+			if (t < bao) {
+				if (t % 10 == 0) Ve.am(tr.w, tr.boss.position(), SoundEvents.WARDEN_HEARTBEAT, 3, 0.7 + 0.8 * t / bao);
+				if (t % 5 == 0) for (ServerPlayer p : tr.gan) Ve.vong(tr.w, Ve.bui(0x2FD6D6, 1.2), p.position(), 1.5 - 1.2 * t / bao);
+				return true;
+			}
+			if (t == bao) {
+				for (ServerPlayer p : tr.gan) cho.put(p.getUUID(), p.position());
+				Ve.am(tr.w, tr.boss.position(), SoundEvents.SCULK_SHRIEKER_SHRIEK, 3, 0.8);
+			}
+			if (t > bao + 4) for (ServerPlayer p : List.copyOf(tr.gan)) {
+				Vec3 a = cho.get(p.getUUID());
+				if (a != null && p.position().distanceTo(a) > 0.7 && da.add(p.getUUID())) trung.accept(p);
+			}
+			return t < bao + kiem;
+		};
+	}
+
+	// ---------- Đạn ----------
+	static final class Dan {
+		Vec3 p;
+		Vec3 v;
+		final Entity hinh;
+		final @Nullable ServerPlayer duoi;
+		int song;
+
+		Dan(Vec3 p, Vec3 v, Entity hinh, @Nullable ServerPlayer duoi, int song) {
+			this.p = p;
+			this.v = v;
+			this.hinh = hinh;
+			this.duoi = duoi;
+			this.song = song;
+		}
+	}
+
+	/** Đạn tự chế bay bằng vật trưng bày: trúng khối thì tan, trúng người thì cham; no chạy ở chỗ tan (nếu có). */
+	static Chieu.Dien bay(Tran tr, List<Dan> ds, double r, @Nullable ParticleOptions vet, Consumer<ServerPlayer> cham, @Nullable Consumer<Vec3> no) {
+		List<Dan> con = new ArrayList<>(ds);
+		return t -> {
+			for (Iterator<Dan> i = con.iterator(); i.hasNext();) {
+				Dan d = i.next();
+				if (d.duoi != null && tr.trongTran(d.duoi)) {
+					Vec3 m = d.duoi.position().add(0, 1, 0).subtract(d.p).normalize().scale(d.v.length());
+					d.v = d.v.lerp(m, 0.14).normalize().scale(d.v.length());
+				}
+				Vec3 b = d.p.add(d.v);
+				boolean het = --d.song <= 0 || !Ve.nap(tr.w, b.x, b.z);
+				var h = het ? BlockHitResult.miss(b, net.minecraft.core.Direction.UP, net.minecraft.core.BlockPos.containing(b)) : tr.w.clip(new ClipContext(d.p, b, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, tr.boss));
+				if (h.getType() != HitResult.Type.MISS) {
+					b = h.getLocation();
+					het = true;
+				}
+				Vec3 a = d.p;
+				d.p = b;
+				d.hinh.setPos(b.x, b.y, b.z);
+				if (vet != null) Ve.hat(tr.w, vet, b, 1, 0.05, 0);
+				for (ServerPlayer p : tr.gan) {
+					if (!Tran.hopLe(p)) continue;
+					if (p.getBoundingBox().inflate(r).clip(a, b).isPresent() || p.getBoundingBox().inflate(r).contains(b)) {
+						cham.accept(p);
+						het = true;
+						break;
+					}
+				}
+				if (!het) continue;
+				if (no != null) no.accept(b);
+				tr.boVat(d.hinh);
+				i.remove();
+			}
+			return !con.isEmpty();
+		};
+	}
+
+	/** Ngắm: kẻ đường báo trước theo hướng đã khoá, rồi bắn cả loạt (đạn bay nền, boss rảnh tay ngay). */
+	static Chieu.Dien banLoat(Tran tr, Supplier<List<Vec3>> huong, int baoTruoc, double toc, double tam, int rgb, java.util.function.BiFunction<Vec3, Vec3, Entity> hinh, double r, @Nullable ParticleOptions vet, Runnable tieng, Consumer<ServerPlayer> cham, @Nullable Consumer<Vec3> no) {
+		int bao = bao(baoTruoc);
+		List<Vec3> h = new ArrayList<>();
+		return t -> {
+			Vec3 a = tr.bung();
+			if (t == 0) h.addAll(huong.get());
+			if (t < bao) {
+				if (t % 4 == 0) for (Vec3 v : h) Ve.duong(tr.w, Ve.bui(rgb, 1.1), a.add(v), a.add(v.scale(tam * 0.6)), 1.2);
+				tieng(tr, a, t, bao);
+				return true;
+			}
+			tr.vungTay();
+			tieng.run();
+			List<Dan> ds = new ArrayList<>();
+			int song = (int) (tam / toc);
+			for (Vec3 v : h) ds.add(new Dan(a.add(v), v.scale(toc), tr.vat(hinh.apply(a.add(v), v), song + 2), null, song));
+			tr.nen(bay(tr, ds, r, vet, cham, no));
+			return false;
+		};
+	}
+
+	/** Hướng tới từng người, thêm hai bên lệch góc. */
+	static List<Vec3> quat(Tran tr, int moiBen, double goc) {
+		List<Vec3> ra = new ArrayList<>();
+		if (tr.muc == null) return ra;
+		Vec3 v = tr.muc.position().add(0, 0.9, 0).subtract(tr.bung()).normalize();
+		for (int i = -moiBen; i <= moiBen; i++) ra.add(xoayNgang(v, i * goc));
+		return ra;
+	}
+
+	// ---------- Gọi quái ----------
+	static Chieu.Dien goi(Tran tr, int so, int baoTruoc, int rgb, BiConsumer<Integer, Vec3> sinh) {
+		int bao = bao(baoTruoc);
+		List<Vec3> c = new ArrayList<>();
+		return t -> {
+			if (t == 0) {
+				for (int i = 0; i < so; i++) {
+					Vec3 v = tr.boss.position();
+					for (int k = 0; k < 8; k++) {
+						Vec3 x = nen(tr, quanh(tr, tr.boss.position(), 2.5, 6));
+						if (tr.w.noCollision(net.minecraft.world.entity.EntityTypes.ZOMBIE.getSpawnAABB(x.x, x.y + 0.05, x.z))) {
+							v = x;
+							break;
+						}
+					}
+					c.add(v);
+					Ve.tranPhap(tr, v, 1, rgb, bao);
+				}
+				Ve.am(tr.w, tr.boss.position(), SoundEvents.EVOKER_PREPARE_SUMMON, 2, 0.8);
+			}
+			if (t < bao) {
+				if (t % 4 == 0) for (Vec3 v : c) Ve.hat(tr.w, ParticleTypes.PORTAL, v.add(0, 0.8, 0), 10, 0.3, 0.4);
+				return true;
+			}
+			for (int i = 0; i < c.size(); i++) sinh.accept(i, c.get(i));
+			return false;
+		};
+	}
+}

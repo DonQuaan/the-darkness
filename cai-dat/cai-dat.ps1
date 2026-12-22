@@ -166,26 +166,45 @@ function DatGoi($game, $goi, $kho) {
 	$moi = 0
 	foreach ($t in $goi.files) {
 		$d = Join-Path $game $t.path.Replace('/', '\')
+		if ($t.neuChua -and (CoTep $d)) { continue } # giữ cài đặt người chơi đã chỉnh
 		if ((CoTep $d) -and (New-Object IO.FileInfo $d).Length -eq $t.size -and (Bam $d) -eq $t.sha512) { continue }
 		[void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($d))
 		[IO.File]::Copy((Join-Path $kho $t.sha512.Substring(0, 40)), $d, $true); $moi++
 	}
 	foreach ($t in $goi.files) { if (-not (CoTep (Join-Path $game $t.path.Replace('/', '\')))) { throw "Thiếu $($t.path). Phần mềm diệt virus có thể đã chặn." } }
 	BatGoiHinh $game $goi
+	DatShader $game
 	ThemServer (Join-Path $game 'servers.dat')
 	Noi "   Giữ $giu, thêm $moi mod.$(if ($dem) { " $dem mod cũ được cất ở mods-cu." })" Green
 }
 function BatGoiHinh($game, $goi) { # gói hình bắt buộc của server (nếu có) được bật sẵn
-	$ds = @($goi.files | Where-Object { $_.path -like 'resourcepacks/*' } | ForEach-Object { 'file/' + $_.path.Substring(14) })
+	$ds = @($goi.goiHinh | ForEach-Object { "file/$_" })
 	if (-not $ds) { return }
 	$f = Join-Path $game 'options.txt'
 	$dong = if (CoTep $f) { @([IO.File]::ReadAllLines($f, $Utf8)) } else { @() }
-	$co = @()
-	foreach ($l in $dong) { if ($l -match '^resourcePacks:(\[.*\])$') { $co = @(ConvertFrom-Json $Matches[1] | ForEach-Object { $_ }) } }
+	$co = @(); $lech = @($goi.goiLech | ForEach-Object { "file/$_" }) # gói ghi số phiên bản cũ: phải khai ở đây thì game mới chịu bật
+	foreach ($l in $dong) {
+		if ($l -match '^resourcePacks:(\[.*\])$') { $co = @(ConvertFrom-Json $Matches[1] | ForEach-Object { $_ }) }
+		if ($l -match '^incompatibleResourcePacks:(\[.*\])$') { $lech += @(ConvertFrom-Json $Matches[1] | ForEach-Object { $_ } | Where-Object { $lech -notcontains $_ }) }
+	}
 	if (-not $co) { $co = @('vanilla', 'fabric') }
-	$tat = @($co) + @($ds | Where-Object { $co -notcontains $_ })
-	$moi = 'resourcePacks:[' + (($tat | ForEach-Object { ConvertTo-Json "$_" }) -join ',') + ']'
-	Ghi $f (((@($dong | Where-Object { $_ -notmatch '^resourcePacks:' }) + $moi) -join "`n") + "`n")
+	$tat = @($co | Where-Object { $ds -notcontains $_ -and $_ -notlike 'file/dq-*' }) + $ds # xếp lại đúng thứ tự: sau đè trước
+	function Mang($ten, $a) { $ten + ':[' + (($a | ForEach-Object { ConvertTo-Json "$_" }) -join ',') + ']' }
+	Ghi $f (((@($dong | Where-Object { $_ -notmatch '^(incompatibleR|r)esourcePacks:' }) + (Mang 'resourcePacks' $tat) + (Mang 'incompatibleResourcePacks' $lech)) -join "`n") + "`n")
+}
+function CardRoi { # máy có card đồ hoạ rời thì bật shader đẹp, card tích hợp thì để tắt cho khỏi giật
+	try { [bool](Get-CimInstance Win32_VideoController | Where-Object { $_.Name -match 'GeForce|RTX|GTX|Quadro|Radeon (RX|Pro)|Arc\(TM\) [AB]\d' }) } catch { $false }
+}
+function DatShader($game) { # chỉ đặt khi người chơi chưa tự chọn shader nào
+	$f = Join-Path $game 'config\iris.properties'
+	if (-not (CoTep $f)) { return }
+	$d = DocCauHinh $f; $goc = 'ComplementaryUnbound_r5.10.1.zip'
+	if ($d['shaderPack'] -and $d['shaderPack'] -ne $goc) { return }
+	if ($d['shaderPack'] -eq $goc -and (CoTep "$f.dq")) { return } # đã đặt lần trước, người chơi có thể đã tắt bật theo ý mình
+	$bat = CardRoi
+	DatDong $f ([ordered]@{ shaderPack = $goc; enableShaders = "$bat".ToLower() })
+	Ghi "$f.dq" 'da dat shader mac dinh'
+	Noi $(if ($bat) { '   Đã bật shader Complementary (máy có card rời). Đổi hoặc tắt: Options > Video Settings > Shader Packs.' } else { '   Máy dùng card tích hợp nên shader đang tắt. Muốn thử: Options > Video Settings > Shader Packs, chọn LIGHT-Shaders.' })
 }
 function ThemServer($f) { # servers.dat là NBT không nén: chèn example.com vào đầu danh sách
 	function Chu($s) { $b = $Utf8.GetBytes($s); [byte[]](@([byte]($b.Length -shr 8), [byte]($b.Length -band 255)) + $b) }
@@ -299,8 +318,9 @@ function Chinh {
 	Buoc '2/4 Tải mod mới nhất của server'
 	$w = New-Object Net.WebClient; $w.Encoding = $Utf8; $w.Headers['User-Agent'] = 'dq-cai-mod/1'
 	$goi = $w.DownloadString("$Goc/goi.json") | ConvertFrom-Json
+	$goi.files = @($goi.files) + @($goi.cauHinh | Where-Object { $_ })
 	foreach ($t in $goi.files) {
-		if ($t.path -notmatch '^(mods|resourcepacks|shaderpacks)/[^/\\:*?"<>|]+$' -or $t.sha512 -notmatch '^[0-9a-f]{128}$') { throw "Danh sách mod lạ: $($t.path)" }
+		if (($t.path -notmatch '^(mods|resourcepacks|shaderpacks)/[^/\\:*?"<>|]+$' -and $t.path -notmatch '^config/([\w-][\w.-]*/)*[\w-][\w.-]*$') -or $t.sha512 -notmatch '^[0-9a-f]{128}$') { throw "Danh sách mod lạ: $($t.path)" }
 		if ($t.url -notmatch '^https://') { $t.url = "$Goc/$($t.url)" }
 		if (-not ($t.url.StartsWith('https://cdn.modrinth.com/') -or $t.url.StartsWith("$Goc/"))) { throw "Địa chỉ lạ: $($t.url)" }
 	}

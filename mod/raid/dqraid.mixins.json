@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dqraid.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "server": ["TickMixin", "LevelMixin", "NoMixin", "ChetMixin", "VatMixin", "NangMixin", "NhamMixin", "NuocMixin", "LuaMixin", "HieuUngMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

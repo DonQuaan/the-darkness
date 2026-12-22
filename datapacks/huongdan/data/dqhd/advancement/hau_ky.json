@@ -1,0 +1,35 @@
+{
+ "display": {
+  "icon": {
+   "id": "mcendgame:dungeon_device"
+  },
+  "title": "Hầm ngục MCEndgame",
+  "description": "Dungeon Device: 4 thỏi Netherite, 4 obsidian, 1 Sao Nether. Cửa vào hầm ngục nhiều cấp.",
+  "announce_to_chat": false,
+  "frame": "goal"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "mcendgame:dungeon_device"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:wither",
+ "rewards": {
+  "experience": 150,
+  "loot": [
+   "dqhd:thuong/hau_ky"
+  ]
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "description": {
+  "translate": "enchantment.dq.vet_trang",
+  "fallback": "Vệt Trăng",
+  "color": "#7FDBCA"
+ },
+ "supported_items": "#minecraft:enchantable/sharp_weapon",
+ "weight": 1,
+ "max_level": 3,
+ "min_cost": {
+  "base": 33,
+  "per_level_above_first": 2
+ },
+ "max_cost": {
+  "base": 53,
+  "per_level_above_first": 2
+ },
+ "anvil_cost": 2,
+ "slots": [
+  "mainhand"
+ ],
+ "effects": {
+  "minecraft:damage": [
+   {
+    "effect": {
+     "type": "minecraft:add",
+     "value": {
+      "type": "minecraft:linear",
+      "base": 1.2,
+      "per_level_above_first": 1.2
+     }
+    },
+    "requirements": {
+     "type": "minecraft:all_of",
+     "terms": [
+      {
+       "type": "minecraft:time_check",
+       "clock": "minecraft:overworld",
+       "period": 24000,
+       "value": {
+        "min": 13000,
+        "max": 23000
+       }
+      },
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "attacker",
+       "predicate": {
+        "minecraft:location": {
+         "dimension": "minecraft:overworld",
+         "can_see_sky": true
+        }
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "minecraft:post_attack": [
+   {
+    "affected": "victim",
+    "enchanted": "attacker",
+    "effect": {
+     "type": "minecraft:run_function",
+     "function": "dq:phep/vet_trang"
+    },
+    "requirements": {
+     "type": "minecraft:all_of",
+     "terms": [
+      {
+       "type": "minecraft:damage_source_properties",
+       "predicate": {
+        "is_direct": true
+       }
+      },
+      {
+       "type": "minecraft:all_of",
+       "terms": [
+        {
+         "type": "minecraft:time_check",
+         "clock": "minecraft:overworld",
+         "period": 24000,
+         "value": {
+          "min": 13000,
+          "max": 23000
+         }
+        },
+        {
+         "type": "minecraft:entity_properties",
+         "entity": "attacker",
+         "predicate": {
+          "minecraft:location": {
+           "dimension": "minecraft:overworld",
+           "can_see_sky": true
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "exclusive_set": "#minecraft:exclusive_set/damage"
+}

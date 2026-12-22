@@ -1,0 +1,45 @@
+{
+ "display": {
+  "icon": {
+   "id": "new_ores_26_3_neo:ring"
+  },
+  "title": "Chiếc nhẫn",
+  "description": "4 thỏi vàng ghép Ring, rồi bọc 8 viên đá cùng loại. Đeo ở tay phụ nhận hiệu ứng.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "new_ores_26_3_neo:ruby_ring",
+       "new_ores_26_3_neo:sapphire_ring",
+       "new_ores_26_3_neo:topaz_ring",
+       "new_ores_26_3_neo:angelite_ring",
+       "new_ores_26_3_neo:turmaline_ring",
+       "new_ores_26_3_neo:tanzanite_ring",
+       "new_ores_26_3_neo:onyx_ring",
+       "new_ores_26_3_neo:moonstone_ring",
+       "new_ores_26_3_neo:sunstone_ring"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:da_quy",
+ "rewards": {
+  "experience": 40,
+  "loot": [
+   "dqhd:thuong/nhan"
+  ]
+ }
+}

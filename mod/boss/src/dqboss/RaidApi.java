@@ -1,0 +1,95 @@
+package dqboss;
+
+import java.util.List;
+import java.util.UUID;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+
+/** Cửa công khai cho mod raid: gọi boss theo mã, không cần nghi thức, nơi chốn hay giờ giấc. */
+public final class RaidApi {
+	private RaidApi() {}
+
+	public static final class Boss {
+		private final Tran t;
+		private boolean haDuoc;
+
+		private Boss(Tran t) {
+			this.t = t;
+		}
+
+		/** Trận còn trong sổ (kể cả lúc chunk tạm gỡ nạp). */
+		public boolean conDau() {
+			return !t.xong;
+		}
+
+		/** Người chơi hạ được nó (khác với tan, bị xoá). */
+		public boolean biHa() {
+			return haDuoc;
+		}
+
+		public String ten() {
+			return t.loai.ten;
+		}
+
+		public float mau() {
+			return t.xong ? 0 : t.tyLeMau() * mauToiDa();
+		}
+
+		public float mauToiDa() {
+			return t.boss == null ? 1 : t.boss.getMaxHealth();
+		}
+
+		/** null khi chunk chứa boss đang gỡ nạp hoặc trận đã xong. */
+		public @Nullable Mob than() {
+			return t.boss;
+		}
+
+		public void datTyLeMau(float tyLe) {
+			t.tyLeMau = Math.min(1, tyLe);
+			if (t.boss != null) t.boss.setHealth(Math.max(1, t.boss.getMaxHealth() * t.tyLeMau));
+		}
+
+		/** Sát thương từng người đã gây. */
+		public java.util.Map<UUID, Float> gop() {
+			return java.util.Map.copyOf(t.gop);
+		}
+
+		/** Biến mất: không rơi đồ, không thưởng. */
+		public void tan() {
+			if (t.xong) return;
+			if (t.boss != null) Ve.hat(t.w, net.minecraft.core.particles.ParticleTypes.POOF, t.boss.position().add(0, 1, 0), 30, 0.8, 0.05);
+			t.ketThuc();
+		}
+	}
+
+	/** Mã các boss đang bật, xếp từ dễ tới khó. */
+	public static List<String> ma() {
+		return java.util.Arrays.stream(LoaiBoss.values()).filter(l -> CauHinh.cua(l).bat()).map(l -> l.ma).toList();
+	}
+
+	/**
+	 * Gọi boss tại c. heMau, heSt, heToc nhân vào máu, sát thương, tốc độ. the: tag gắn thêm lên boss.
+	 * Không tính vào toiDaTran, không biến mất khi vắng người, không lưu qua lần khởi động lại. Trả null nếu không gọi được.
+	 */
+	public static @Nullable Boss goi(String ma, ServerLevel w, Vec3 c, double heMau, double heSt, double heToc, String the) {
+		LoaiBoss l = LoaiBoss.theoMa(ma);
+		if (l == null || !CauHinh.cua(l).bat()) return null;
+		Boss[] ra = new Boss[1];
+		Tran t = Tran.moi(l, w, c, x -> {
+			x.raid = true;
+			x.heMau = heMau;
+			x.heSt = heSt;
+			x.heToc = heToc;
+			ra[0] = new Boss(x);
+			x.khiHa = () -> ra[0].haDuoc = true;
+		});
+		if (t == null) return null;
+		if (t.boss != null) t.boss.addTag(the);
+		t.noi(l.loi[0]);
+		Ve.am(w, c, l.tiengGam, 4, 0.7);
+		Ve.hat(w, net.minecraft.core.particles.ParticleTypes.EXPLOSION_EMITTER, c.add(0, 1, 0), 1, 0, 0);
+		return ra[0];
+	}
+}

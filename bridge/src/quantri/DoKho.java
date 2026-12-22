@@ -15,9 +15,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.storage.LevelResource;
 
-/** Độ khó tăng dần: cứ 7 ngày trong game (đồng hồ Overworld) thêm 1 bậc, tối đa 10. Mốc lưu ở world/quantri/dokho.json. */
+/** Độ khó tăng dần: cứ 4 đến 6 ngày trong game (đồng hồ Overworld) thêm 1 bậc, tối đa 10. Độ dài từng bậc tính từ seed thế giới nên không cần lưu. Mốc lưu ở world/quantri/dokho.json. */
 final class DoKho {
-	private static final int NGAY_MOI_BAC = 7;
 	private static final int BAC_TOI_DA = 10;
 	private static final String[] LOI = {
 		"Lũ quái vừa ăn sáng đủ chất, hôm nay đánh đau hơn đấy!",
@@ -36,6 +35,7 @@ final class DoKho {
 	private static long moc;
 	private static int daBao;
 	private static int bac;
+	private static long seed;
 
 	private DoKho() {}
 
@@ -48,8 +48,31 @@ final class DoKho {
 		bac = b;
 	}
 
-	static int tinhBac(long ngay, long moc) {
-		return (int) Math.clamp((ngay - moc) / NGAY_MOI_BAC, 0, BAC_TOI_DA);
+	/** Số ngày để từ bậc i lên bậc i + 1: 4, 5 hoặc 6, cố định theo seed thế giới (trộn SplitMix64). */
+	static int soNgay(long seed, int i) {
+		long x = seed + (i + 1) * 0x9E3779B97F4A7C15L;
+		x = (x ^ x >>> 30) * 0xBF58476D1CE4E5B9L;
+		x = (x ^ x >>> 27) * 0x94D049BB133111EBL;
+		return 4 + (int) Math.floorMod(x ^ x >>> 31, 3L);
+	}
+
+	/** Số ngày tính từ mốc thì đạt bậc b. */
+	static long ngayLen(long seed, int b) {
+		long n = 0;
+		for (int i = 0; i < b; i++) n += soNgay(seed, i);
+		return n;
+	}
+
+	static int tinhBac(long ngay, long moc, long seed) {
+		int b = 0;
+		while (b < BAC_TOI_DA && ngay - moc >= ngayLen(seed, b + 1)) b++;
+		return b;
+	}
+
+	/** Còn mấy ngày nữa lên bậc (0 khi đã cao nhất). */
+	static long conLai(long ngay, long moc, long seed) {
+		int b = tinhBac(ngay, moc, seed);
+		return b >= BAC_TOI_DA ? 0 : ngayLen(seed, b + 1) - Math.max(0, ngay - moc);
 	}
 
 	private static long homNay(MinecraftServer s) {
@@ -58,6 +81,7 @@ final class DoKho {
 
 	static void mo(MinecraftServer s) {
 		file = s.getWorldPath(LevelResource.ROOT).resolve("quantri/dokho.json");
+		seed = s.overworld().getSeed();
 		moc = homNay(s);
 		daBao = 0;
 		if (Files.exists(file)) {
@@ -72,7 +96,7 @@ final class DoKho {
 		} else {
 			luu();
 		}
-		bac = tinhBac(homNay(s), moc);
+		bac = tinhBac(homNay(s), moc, seed);
 	}
 
 	private static void luu() {
@@ -90,7 +114,7 @@ final class DoKho {
 	}
 
 	static void moiGiay(MinecraftServer s) {
-		bac = tinhBac(homNay(s), moc);
+		bac = tinhBac(homNay(s), moc, seed);
 		if (bac == daBao) return;
 		if (bac > daBao) {
 			s.getPlayerList().broadcastSystemMessage(hien("☠ Độ khó lên bậc " + bac + "/" + BAC_TOI_DA + ". " + LOI[bac - 1], ChatFormatting.GOLD), false);
@@ -107,7 +131,7 @@ final class DoKho {
 	private static String tinhHinh(MinecraftServer s) {
 		long ngay = Math.max(0, homNay(s) - moc);
 		return "Độ khó: bậc " + bac + "/" + BAC_TOI_DA + ", ngày thứ " + (ngay + 1) + " kể từ mốc. "
-			+ (bac < BAC_TOI_DA ? "Còn " + (NGAY_MOI_BAC * (bac + 1) - ngay) + " ngày nữa lên bậc. " : "Đã là bậc cao nhất. ")
+			+ (bac < BAC_TOI_DA ? "Còn " + conLai(homNay(s), moc, seed) + " ngày nữa lên bậc. " : "Đã là bậc cao nhất. ")
 			+ "Quái đánh bạn đau thêm " + 4 * bac + " %, bạn đánh quái yếu đi " + GiapHenXui.so(2.5 * bac).substring(1) + " % (trừ quái từ lồng sinh quái).";
 	}
 

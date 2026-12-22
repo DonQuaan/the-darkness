@@ -3,8 +3,9 @@
   "package": "quantri.mixin",
   "compatibilityLevel": "JAVA_25",
   "server": [
-    "AbstractVillagerAccessor", "AnvilMenuMixin", "BaseSpawnerMixin", "ContainerMenuMixin", "CrafterBlockMixin", "GrindstoneMenuMixin", "ItemCombinerMenuMixin", "ItemMixin",
-    "LivingEntityMixin", "McEndgameDamageMixin", "NoiseColumnMixin", "PlayerListMixin", "RepairItemRecipeMixin", "ResultSlotAccessor", "RuneforgedGiantMixin", "RuneforgedHealthMixin", "ServerPlayerMixin", "StructureSetMixin", "StructureTemplateManagerMixin", "SurfaceExtensionsMixin", "TrialSpawnerMixin"
+    "AbstractVillagerAccessor", "CayLenhMixin", "LenhNguoiChoiMixin", "PlayerListAccessor", "AnvilMenuMixin", "BaseSpawnerMixin", "ContainerMenuMixin", "CrafterBlockMixin", "GrindstoneMenuMixin", "HoiSinhMixin", "ItemCombinerMenuMixin", "ItemMixin",
+    "LivingEntityMixin", "McEndgameDamageMixin", "NoiseColumnMixin", "PlayerListMixin", "RepairItemRecipeMixin", "ResultSlotAccessor", "RuneforgedGiantMixin", "RuneforgedHealthMixin", "ServerPlayerMixin", "StructureSetMixin", "StructureTemplateManagerMixin", "SurfaceExtensionsMixin", "TrialSpawnerMixin",
+    "VungBaoVeCongMixin", "VungBaoVeLevelMixin", "VungBaoVeLuatMixin", "VungBaoVeMutantMixin", "VungBaoVeNoMixin", "VungBaoVeThienThachMixin", "VungBaoVeTickMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }

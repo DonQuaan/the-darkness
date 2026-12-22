@@ -1,0 +1,44 @@
+{
+ "display": {
+  "icon": {
+   "id": "knightarmorweapons:knight_helmet"
+  },
+  "title": "Hiệp sĩ hay Viking",
+  "description": "Nâng giáp sắt: Knight = giáp sắt + sắt + da. Viking = giáp sắt + 1 tấm da.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "knightarmorweapons:knight_helmet",
+       "knightarmorweapons:knight_chestplate",
+       "knightarmorweapons:knight_leggings",
+       "knightarmorweapons:knight_boots",
+       "vikingarmorweapons:viking_helmet",
+       "vikingarmorweapons:viking_chestplate",
+       "vikingarmorweapons:viking_leggings",
+       "vikingarmorweapons:viking_boots"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:vu_khi",
+ "rewards": {
+  "experience": 20,
+  "loot": [
+   "dqhd:thuong/hiep_si"
+  ]
+ }
+}

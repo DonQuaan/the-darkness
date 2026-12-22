@@ -7,19 +7,21 @@ bậc 3 bỏ nhóm netherite/táo phép/elytra/totem và giảm nửa đồ kim 
 Dùng: python -I tools/loot.py [thư mục ra]
       python -I tools/loot.py --uoc-tinh quet_o.json [quet_n.json quet_e.json]   ước số rương một người cần (kết quả của quet_cong_trinh.py)
 """
-import collections, io, itertools, json, pathlib, re, shutil, sys, urllib.request, zipfile
+import collections, io, itertools, json, os, pathlib, re, shutil, sys, urllib.request, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PACK = ROOT / "datapacks" / "bonusloot"
+MODS = ROOT / os.environ.get("DQ_MODS", "server-mods")  # DQ_MODS=server-mods-moi: bộ mod đang thử
 MANIFEST = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"
 SKIP = ("dispenser", "pot", "spawn_bonus_chest", "trial_chambers/spawner", "trial_chambers/entrance", "archaeology", "archaelogy",
         "mvs:empty", "barrel_empty")
 # bảng chức năng của mod hỗ trợ (Lootr: cánh End ship, cúp; rương trong làng của Arcana Novum...): không đụng
 SKIP_NS = {"lootr", "farmingforblockheads", "arcananovum"}
 # mod mới: bảng không phải rương (chìa khoá, bản đồ, đạn spawner, phần thưởng spawner thử thách có thể cày lặp)
-NOT_CHEST = re.compile(r"keys/|special_items|charts?/|maps?/|villagers/|spawner|trial_reward|gameplay|entities|blocks/|vault|gift")
+NOT_CHEST = re.compile(r"keys/|special_items|charts?/|maps?/|villagers/|spawner|trial_reward|gameplay|entities|blocks/|vault|gift|"
+                       r"^(archeology|dispensers|pots|trial)/|cartographer/|equipment/|/spear/|two_rings|proof/")
 NEW = {"nova_structures", "ddd", "mns", "mos", "structory_towers", "structory", "friendsandfoes", "icewarrior", "magicalscepter",
-       "relics_artifacts", "lunareclipse.watching", "ecologics", "illager_arena", "roguelike"}
+       "relics_artifacts", "ecologics", "illager_arena", "roguelike", "rnt", "elkonia", "elkonia_pc"}
 TIERS = {
     4: ("ancient_city", "ancient_cities", "end_city", "treasure", "ominous", "reward_rare", "reward_unique", "mansion"),
     3: ("bastion", "stronghold", "nether", "fortress", "trial_chambers", "reward", "end", "cities"),
@@ -39,6 +41,13 @@ FIXED = {
                "large_carts_2 houses_rare swamps large_floating_island/study"},
     # rương Roguelike do mã của mod điền (cấu hình roguelike_loot=false để chỉ còn bảng này); bảng gốc rỗng, "2" là độ khó cao
     "roguelike": {3: "chests/armor2 chests/weapon2 chests/tool2 chests/ore2", 2: "chests/armor1 chests/weapon1 chests/tool1 chests/ore1 chests/brewing"},
+    "rnt": {2: "chests/badlands_temple chests/calcite_obelisc chests/pale_outpost chests/archeology_site_new"},
+    # lâu đài băng (Elkonia) và hội kín pillager: nhiều boss, đi theo bản đồ
+    "elkonia": {4: "ice_castle/fortress/chests/treasury",
+                3: "ice_castle/chests/armory ice_castle/chests/tower ice_castle/fortress/chests/armory ice_castle/fortress/chests/crypt "
+                   "ice_castle/fortress/chests/lab ice_castle/fortress/chests/library ice_castle/fortress/chests/tower",
+                2: "ice_castle/chests/deadend ice_castle/chests/supplies ice_castle/fortress/chests/barracks ice_castle/fortress/chests/supplies"},
+    "elkonia_pc": {4: "chests/treasury", 3: "chests/arcane chests/armory", 2: "chests/maze"},
 }
 # công trình khó (theo tên trong đường dẫn bảng loot) của mod mới: bậc nền; cộng/trừ theo từ khoá của rương
 BASE4 = ("end_castle", "lone_citadel", "trident_trial", "dungeon_liv4", "dungeon_7", "large_arena", "dragon_hoard", "royalty", "boss")
@@ -60,9 +69,10 @@ NUMBERS = {"count", "rolls", "bonus_rolls", "levels", "damage", "amount", "min",
 NETHER = {"nether", "bastion", "crimson", "warped", "basalt", "soul", "wasteland", "hoglin", "piglin", "keep", "port"}
 # phần trăm mỗi rương ra thêm: (số lượt đồ khá, hiếm, sử thi, huyền thoại, sách giáp). Huyền thoại chỉ có ở bậc 4. Chỉnh bằng --uoc-tinh
 # theo số rương đo được: đủ bộ giáp kim cương+ khoảng 90 rương/người, một món huyền thoại khoảng 450 rương/người (đo thật 266 khi huyền thoại bậc 4 là 2,6/3,3/5,5 %; đã hạ ×0,6, chưa đo lại).
-ODDS = {"o": {1: (1, 4, 0.4, 0, 1), 2: (1, 10, 1.2, 0, 4), 3: (2, 24, 4, 0, 7), 4: (2, 48, 10, 1.6, 15)},
-        "n": {1: (1, 7, 0.6, 0, 1), 2: (2, 16, 2.4, 0, 4), 3: (2, 30, 6, 0, 7), 4: (2, 60, 14, 2, 15)},
-        "e": {1: (1, 10, 1.2, 0, 1), 2: (2, 22, 4, 0, 4), 3: (2, 40, 9, 0, 7), 4: (3, 72, 20, 3.3, 15)}}
+# Cột huyền thoại gồm cả sách phù phép bậc 3 (3 phần trên 8-9), nên riêng món huyền thoại vẫn 1,6/2/3,3 % như trước.
+ODDS = {"o": {1: (1, 4, 0.4, 0, 1), 2: (1, 10, 1.2, 0, 4), 3: (2, 24, 4, 0, 7), 4: (2, 48, 10, 2.6, 15)},
+        "n": {1: (1, 7, 0.6, 0, 1), 2: (2, 16, 2.4, 0, 4), 3: (2, 30, 6, 0, 7), 4: (2, 60, 14, 3.2, 15)},
+        "e": {1: (1, 10, 1.2, 0, 1), 2: (2, 22, 4, 0, 4), 3: (2, 40, 9, 0, 7), 4: (3, 72, 20, 5, 15)}}
 BOOK = "giap:sach/ngau_nhien"  # bảng của mod quantri (datapack canbang)
 DIM_SHARE = {"o": 0.6, "n": 0.25, "e": 0.15}  # giả định: phần rương một người mở ở mỗi chiều (--uoc-tinh)
 
@@ -108,7 +118,7 @@ def modernize(node, key=""):
         return {"type": "minecraft:uniform", **{k: modernize(v, key) for k, v in node.items()}}
     if "functions" in node:  # tên cũ của "modifier"; 26.4 bỏ qua âm thầm nên đồ mất số lượng và phù phép
         old = [{"type": f["function"], **{k: v for k, v in f.items() if k not in ("function", "treasure")},
-                **({"options": f.get("options", "#minecraft:on_random_loot")} if f["function"].endswith("enchant_with_levels") else {})}
+                **({"options": f.get("options", "#minecraft:on_random_loot")} if f["function"].endswith(("enchant_with_levels", "enchant_randomly")) else {})}
                for f in node["functions"]]
         node = {"modifier": old, **{k: v for k, v in node.items() if k != "functions"}}
     return {k: v if k in ("condition", "conditions", "predicate", "terms") else modernize(v, k) for k, v in node.items()}
@@ -211,6 +221,25 @@ def rf(kinds, lesser=""):
     return " ".join(f"runeforged:{lesser}{m}_{k}" for m in RF.split() for k in kinds.split())
 
 
+def ghep(goc, kieu):
+    return " ".join(f"{goc}{k}" for k in kieu.split())
+
+
+def bo_giap(goc):
+    return ghep(goc, ARMOR)
+
+
+def wm(material):
+    return " ".join(f"weaponmod:{k}.{material}" for k in "spear halberd battleaxe knife warhammer katana boomerang".split())
+
+
+def sach(bac, weight):
+    """Sách phù phép riêng của server (datapack phuphep): bậc 1 xanh, 2 tím, 3 cam."""
+    return {"type": "minecraft:loot_table", "value": f"dq:sach/bac{bac}", "weight": weight}
+
+
+NO, SS, KN, VK = "new_ores_26_3_neo:", "sharpened_swords:", "knightarmorweapons:", "vikingarmorweapons:"
+
 GOOD = {
     "o": [item("bread", 14, 3, 7), item("iron_ingot", 20, 2, 7), item("gold_ingot", 14, 2, 6), item("emerald", 14, 2, 6),
           item("arrow", 8, 8, 20), item("experience_bottle", 10, 2, 6), item("diamond", 5, 1, 2), item("name_tag", 3),
@@ -225,7 +254,9 @@ GOOD = {
 # Đồ của mod vũ khí/phép/di vật, mỗi bảng con chiếm một phần nhỏ của bảng cha (số "w" trong RARE/EPIC/GOOD)
 MOD_GOOD = (mod(we("stone") + " " + we("copper") + " " + rf("sword axe dagger", "lesser_") + " shields:copper_shield "
                 "xercatools:stone_knife xercatools:copper_knife enchantable_staffs:iron_staff", 1)
-            + mod("relics_artifacts:torch_charm relics_artifacts:wind_charm", 2))
+            + mod("relics_artifacts:torch_charm relics_artifacts:wind_charm", 2)
+            + mod(wm("stone") + " " + wm("copper") + " weaponmod:blowgun " + ghep(SS, "worn_stone_sword worn_iron_sword granite_sword sand_sword sharpened_stone_sword"), 1)
+            + mod(bo_giap(NO + "bronze_armor_") + f" {NO}bronze_sword {KN}knight_throwing_axe {VK}throwing_axe", 1))
 MOD_RARE = (mod(we("iron"), 1, (15, 28)) + mod(we("diamond"), 1, (12, 25))
             + mod("elementalswords:air_sword elementalswords:earth_sword elementalswords:fire_sword elementalswords:water_sword", 3)
             + mod(rf("sword axe spear"), 1, (15, 25))
@@ -237,7 +268,16 @@ MOD_RARE = (mod(we("iron"), 1, (15, 28)) + mod(we("diamond"), 1, (12, 25))
             + mod("shields:diamond_shield shields:gold_shield", 3, (10, 20))
             + mod("nycto:vampiric_dagger nycto:halberd", 2, (10, 20))
             + mod("uselessreptile:dragon_chestplate_iron uselessreptile:dragon_helmet_iron uselessreptile:dragon_chestplate_gold "
-                  "uselessreptile:dragon_helmet_gold uselessreptile:dragon_tail_armor_iron", 1))
+                  "uselessreptile:dragon_helmet_gold uselessreptile:dragon_tail_armor_iron", 1)
+            + mod(wm("iron"), 1, (15, 28)) + mod(wm("diamond"), 1, (12, 25))
+            + mod("weaponmod:musket weaponmod:flintlock weaponmod:crossbow weaponmod:blunderbuss weaponmod:firerod", 1)
+            + mod(ghep(SS, "sharpened_iron_sword sharpened_diamond_sword ice_sword emerald_sword obsidian_sword end_stone_sword venomfang emberbrand_sword "
+                           "gale_sword guardian_sword bloodletter stormcaller"), 1, (12, 25))
+            + mod(bo_giap(KN + "knight_") + " " + ghep(KN, "knight_long_sword knight_spiked_mace knight_war_sickle") + " " + bo_giap(VK + "viking_")
+                  + " " + ghep(VK, "viking_battle_axe viking_hammer"), 1, (15, 28))
+            + mod(" ".join(bo_giap(f"{NO}{m}_armor_") for m in "silver steel platinum angelite turmaline tanzanite".split()), 1, (12, 25))
+            + mod(ghep(NO, "platinum_sword angelite_sword turmaline_sword tanzanite_sword ice_sword"), 1, (12, 25))
+            + mod("hangglider:hang_glider", 4))
 MOD_EPIC = (mod(we("netherite"), 1, (20, 35))
             + mod("elementalswords:fusion_sword", 3, (20, 30))
             + mod("enchantable_staffs:reinforced_iron_staff enchantable_staffs:reinforced_gold_staff enchantable_staffs:netherite_staff "
@@ -249,7 +289,14 @@ MOD_EPIC = (mod(we("netherite"), 1, (20, 35))
             + mod("nycto:vampire_hunter_helmet nycto:vampire_hunter_chestplate nycto:vampire_hunter_leggings nycto:vampire_hunter_boots",
                   1, (15, 25))
             + mod("uselessreptile:dragon_chestplate_diamond uselessreptile:dragon_helmet_diamond uselessreptile:dragon_tail_armor_diamond "
-                  "uselessreptile:dragon_chestplate_netherite uselessreptile:dragon_helmet_netherite", 1))
+                  "uselessreptile:dragon_chestplate_netherite uselessreptile:dragon_helmet_netherite", 1)
+            + mod(wm("netherite"), 1, (20, 35))
+            + mod(ghep(SS, "sharpened_netherite_sword red_netherite_sword air_sword portal_sword"), 2, (20, 30))
+            + mod(" ".join(bo_giap(f"{NO}{m}_armor_") for m in "ruby sapphire topaz sunstone moonstone".split()), 1, (15, 28))
+            + mod(ghep(NO, "ruby_sword sapphire_sword topaz_sword sunstone_sword moonstone_sword"), 1, (20, 30))
+            + mod(bo_giap("advancednetherite:netherite_iron_") + " " + bo_giap("advancednetherite:netherite_gold_")
+                  + " advancednetherite:netherite_iron_sword advancednetherite:netherite_gold_sword", 1, (15, 28))
+            + mod("hangglider:reinforced_hang_glider", 4))
 RARE = {
     "o": gear("iron", 3, 20, 30, ARMOR + " " + TOOLS) + gear("diamond", 18, 12, 25, ARMOR) + gear("diamond", 3, 12, 25, TOOLS) + [
         item("book", 22, functions=magic(20, 30)), item("diamond", 16, 2, 5), item("golden_apple", 14, 1, 3),
@@ -276,7 +323,7 @@ EPIC = {
         item("netherite_ingot", 14, 1, 3), item("enchanted_golden_apple", 11, 1, 3), item("totem_of_undying", 9, 1, 2),
         item("diamond_block", 9, 2, 4), item("dragon_head", 4), item("nether_star", 3), item("mace", 2, functions=magic(20, 30))],
 }
-MOD_SHARE = {"kha": 8, "hiem": 24, "su_thi": 14}  # trọng số bảng đồ mod trong bảng cha (bảng cha tổng khoảng 100-140 => 6-15 %)
+MOD_SHARE = {"kha": 10, "hiem": 40, "su_thi": 24}  # trọng số bảng đồ mod trong bảng cha (bảng cha tổng khoảng 100-170 => 8-22 %)
 
 
 def legend(name, title, lore, enchants, *bonus):
@@ -330,6 +377,10 @@ LEGEND = {
           legend("netherite_pickaxe", "Cuốc Thiên Thạch", "Đập từ lõi một ngôi sao rơi.",
                  dict(efficiency=7, fortune=4, unbreaking=5, mending=1), ("block_interaction_range", ADD, 1.5, "mainhand"))],
 }
+for d in RARE:  # sách phù phép riêng: rương hiếm bậc 1-2, sử thi bậc 2, huyền thoại bậc 3
+    RARE[d] += [sach(1, 16), sach(2, 8)]
+    EPIC[d] += [sach(2, 6)]
+    LEGEND[d] += [sach(3, 3)]
 
 
 def chance(table, percent):
@@ -462,7 +513,7 @@ def boss_drops():
     """Rơi từ boss giữ nguyên, trừ thứ quá lố: Redstone Golem/Monstrosity rơi netherite ingot gần như chắc chắn (2-5 thỏi) mỗi lần hạ.
     Hạ còn 25 % cho golem, 1-2 thỏi cho Monstrosity. Trả {tên tệp: bảng}."""
     out = {}
-    for jar in sorted((ROOT / "server-mods").glob("redstone-golem*.jar")):
+    for jar in sorted(MODS.glob("redstone-golem*.jar")):
         with zipfile.ZipFile(jar) as z:
             for name in z.namelist():
                 if re.fullmatch(r"data/srg/loot_table/entities/redstone_(golem|monstrosity)\.json", name):
@@ -481,7 +532,7 @@ def build():
     """Đọc loot gốc (vanilla + mod), vá: trả (vanilla zip, {id: (tên tệp, bảng đã vá)}, danh sách 'bậc id' đã thêm thưởng, số bảng bị gọt)."""
     vanilla = mojang_jar(ROOT / ".ai-tmp" / "server-26.4.1.jar")
     tables = {tid: (name, t) for tid, name, t in chest_tables(vanilla)}
-    for jar in sorted((ROOT / "server-mods").glob("*.jar")):
+    for jar in sorted(MODS.glob("*.jar")):
         with zipfile.ZipFile(jar) as z:
             for tid, name, table in chest_tables(z):
                 tables.setdefault(tid, (name, table))

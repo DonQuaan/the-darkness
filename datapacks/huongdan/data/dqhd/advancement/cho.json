@@ -1,0 +1,35 @@
+{
+ "display": {
+  "icon": {
+   "id": "farmingforblockheads:market"
+  },
+  "title": "Chợ nông trại",
+  "description": "1 len đỏ, ván và gỗ tròn. Đặt Market rồi mua hạt giống, cây non bằng emerald.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "farmingforblockheads:market"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:thot",
+ "rewards": {
+  "experience": 20,
+  "loot": [
+   "dqhd:thuong/cho"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "dqcanbang",
+  "version": "1.0.0",
+  "name": "DQ Can bang",
+  "description": "Chỉnh chỉ số gốc của vũ khí và giáp trong mod để các bộ đồ ngang tầm nhau. Cài cả server lẫn máy người chơi để dòng chữ trên món đồ đúng với sức mạnh thật.",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "environment": "*",
+  "entrypoints": { "main": ["dqcanbang.DqCanBang"] },
+  "mixins": ["dqcanbang.mixins.json"],
+  "depends": { "minecraft": "26.4.1", "fabric-api": "*" }
+}

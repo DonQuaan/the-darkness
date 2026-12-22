@@ -1,0 +1,35 @@
+{
+ "display": {
+  "icon": {
+   "id": "advancednetherite:netherite_gold_ingot"
+  },
+  "title": "Netherite Vàng",
+  "description": "1 thỏi Netherite Sắt + 4 vàng.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "advancednetherite:netherite_gold_ingot"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:nether_sat",
+ "rewards": {
+  "experience": 80,
+  "loot": [
+   "dqhd:thuong/nether_vang"
+  ]
+ }
+}

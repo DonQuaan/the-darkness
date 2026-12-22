@@ -1,0 +1,35 @@
+{
+ "display": {
+  "icon": {
+   "id": "advancednetherite:netherite_iron_ingot"
+  },
+  "title": "Netherite Sắt",
+  "description": "1 thỏi Netherite + 4 thỏi sắt, rồi rèn lên đồ Netherite ở bàn rèn (cần khuôn).",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "advancednetherite:netherite_iron_ingot"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:khuon",
+ "rewards": {
+  "experience": 60,
+  "loot": [
+   "dqhd:thuong/nether_sat"
+  ]
+ }
+}

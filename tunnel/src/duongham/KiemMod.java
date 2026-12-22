@@ -33,6 +33,7 @@ public final class KiemMod implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		CauHinh.doc(FabricLoader.getInstance().getConfigDir().resolve("duongham.json"));
 		lamMoi();
 	}
 
@@ -55,6 +56,7 @@ public final class KiemMod implements ClientModInitializer {
 		List<String> ra = new ArrayList<>();
 		for (JsonElement e : goi.getAsJsonArray("files")) {
 			JsonObject f = e.getAsJsonObject();
+			if (f.has("tuyChon")) continue; // gói hình, shader, cấu hình: thiếu vẫn vào được
 			String path = f.get("path").getAsString();
 			Path p = game.resolve(path);
 			if (!Files.isRegularFile(p) || Files.size(p) != f.get("size").getAsLong()) ra.add(path.substring(path.indexOf('/') + 1));

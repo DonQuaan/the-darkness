@@ -1,0 +1,35 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:diamond"
+  },
+  "title": "Kim cương!",
+  "description": "Đào sâu quanh Y -58. Nhớ mang xô nước.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "minecraft:diamond"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:dong_thau",
+ "rewards": {
+  "experience": 30,
+  "loot": [
+   "dqhd:thuong/kim_cuong"
+  ]
+ }
+}

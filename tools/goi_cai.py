@@ -4,9 +4,9 @@ Chạy lại mỗi khi đổi mod, sau tools/mods.py --chi-client; hoặc chạy
 Dùng: python -X utf8 tools/goi_cai.py
 Gói hình/shader đi kèm (nếu có): đặt vào them-client/resourcepacks hoặc them-client/shaderpacks.
 """
-import datetime, hashlib, html, json, pathlib, shutil, urllib.request
+import datetime, hashlib, html, json, pathlib, shutil, urllib.request, zipfile
 
-from goi_client import MC, LOADER as FABRIC, bo_cai
+from goi_client import MC, LOADER as FABRIC, bo_cai, goi_lech
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT, SRC = ROOT / "tai", ROOT / "cai-dat"
@@ -14,31 +14,44 @@ GIOI_HAN = 25 * 1024 * 1024  # trần mỗi tệp của Workers static assets
 
 shutil.rmtree(OUT, ignore_errors=True)
 OUT.mkdir()
-files = [{"path": "mods/" + f["filename"], "url": f["url"], "size": f["size"], "sha512": f["hashes"]["sha512"]}
-         for _, f in json.loads((ROOT / "mods.lock.json").read_text(encoding="utf-8"))["client"]]
+lock = json.loads((ROOT / "mods.lock.json").read_text(encoding="utf-8"))
+# tuyChon: thiếu thì vẫn vào được server (mod duongham không nhắc). neuChua: chỉ chép khi máy chưa có, để giữ cài đặt của người chơi.
+files = [{"path": "mods/" + f["filename"], "url": f["url"], "size": f["size"], "sha512": f["hashes"]["sha512"]} for _, f in lock["client"]]
+files += [{"path": f"{loai}/{f['filename']}", "url": f["url"], "size": f["size"], "sha512": f["hashes"]["sha512"], "tuyChon": True} for loai, _, f in [["resourcepacks", s, f] for s, _, f in lock["datapack"] if f] + lock["goi"]]
 
 
-def kem(tep, path):
+def kem(tep, path, vao=files, **co):
     data = tep.read_bytes()
     if len(data) > GIOI_HAN:
         raise SystemExit(f"{tep.name} lon hon 25 MB")
-    (OUT / tep.name).write_bytes(data)
-    files.append({"path": path, "url": tep.name, "size": len(data), "sha512": hashlib.sha512(data).hexdigest()})
+    url = path if path.startswith("config/") else tep.name
+    (OUT / url).parent.mkdir(parents=True, exist_ok=True)
+    (OUT / url).write_bytes(data)
+    vao.append({"path": path, "url": url, "size": len(data), "sha512": hashlib.sha512(data).hexdigest(), **co})
 
 
 tunnel = list((ROOT / "tunnel" / "dist").glob("duongham-*.jar"))
 if len(tunnel) != 1:
     raise SystemExit("can dung 1 jar trong tunnel/dist")
 kem(tunnel[0], "mods/" + tunnel[0].name)
+for tep in sorted((ROOT / "mod" / "canbang" / "dist").glob("*.jar")):
+    kem(tep, "mods/" + tep.name)
 for loai in ("resourcepacks", "shaderpacks"):
     for tep in sorted((ROOT / "them-client" / loai).glob("*.zip")):
         kem(tep, f"{loai}/{tep.name}")
+cau_hinh, cau_hinh_ds = ROOT / "them-client" / "config", []  # trường riêng "cauHinh": bộ cài bản cũ bạn bè đã lưu không nhận đường dẫn config/ trong "files"
+for tep in sorted(cau_hinh.rglob("*")):
+    if tep.is_file():
+        kem(tep, "config/" + tep.relative_to(cau_hinh).as_posix(), cau_hinh_ds, tuyChon=True, neuChua=True)
 
 with urllib.request.urlopen(f"https://meta.fabricmc.net/v2/versions/loader/{MC}/{FABRIC}/profile/json", timeout=60) as r:
     fabric = json.load(r)
+# Thứ tự bật gói hình (sau đè trước): gói từ Modrinth theo GOI_NGOAI, rồi gói của server
+goi_hinh = [f["path"].split("/")[1] for f in files if f["path"].startswith("resourcepacks/")]
+lech = [t for t in goi_hinh if goi_lech(next(p for p in (ROOT / "client-goi" / t, ROOT / "them-client" / "resourcepacks" / t) if p.is_file()))]
 files.sort(key=lambda f: f["path"])
-ma = hashlib.sha256("".join(f["path"] + f["sha512"] for f in files).encode()).hexdigest()[:12]
-(OUT / "goi.json").write_text(json.dumps({"id": ma, "minecraft": MC, "fabric": FABRIC, "files": files, "fabricJson": fabric}), encoding="utf-8")
+ma = hashlib.sha256("".join(f["path"] + f["sha512"] for f in files + cau_hinh_ds).encode()).hexdigest()[:12]
+(OUT / "goi.json").write_text(json.dumps({"id": ma, "minecraft": MC, "fabric": FABRIC, "files": files, "cauHinh": cau_hinh_ds, "goiHinh": goi_hinh, "goiLech": lech, "fabricJson": fabric}), encoding="utf-8")
 
 for ten, data in bo_cai().items():
     (OUT / ten).write_bytes(data)
@@ -49,6 +62,15 @@ for t in (goi_zip, goi_mr):
     if not t.is_file():
         raise SystemExit(f"thieu {t.name}: chay tools/mods.py --chi-client truoc")
 shutil.copy(goi_mr, OUT / goi_mr.name)
+# Ba đường tải phải cho cùng một bộ tệp: build lại jar mà quên đóng gói lại thì người cài tay cứ bị nhắc "Thiếu 1 mod"
+with zipfile.ZipFile(goi_zip) as z:
+    co_zip = {i.filename: i for i in z.infolist()}
+    for f in files + cau_hinh_ds:
+        if f["path"] not in co_zip or hashlib.sha512(z.read(f["path"])).hexdigest() != f["sha512"]:
+            raise SystemExit(f"{goi_zip.name} thieu hoac khac {f['path']}: chay lai tools/mods.py --chi-client")
+    thua = [n for n in co_zip if n.startswith(("mods/", "resourcepacks/", "shaderpacks/", "config/")) and not n.endswith("/") and n not in {f["path"] for f in files + cau_hinh_ds}]
+    if thua or z.read(goi_mr.name) != goi_mr.read_bytes():
+        raise SystemExit(f"{goi_zip.name} thua tep hoac mrpack cu: {thua}")
 
 
 def mb(n):
@@ -61,12 +83,13 @@ def muc(f):
 
 
 mods = [f for f in files if f["path"].startswith("mods/")]
-hinh = [f for f in files if not f["path"].startswith("mods/")]
+hinh, shader = ([f for f in files if f["path"].startswith(x)] for x in ("resourcepacks/", "shaderpacks/"))
 trang = (SRC / "index.html").read_text(encoding="utf-8")
 for k, v in {"MC": MC, "FABRIC": FABRIC, "NGAY": datetime.date.today().strftime("%d/%m/%Y"), "ZIP": mb(goi_zip.stat().st_size), "MRPACK": mb(goi_mr.stat().st_size),
-             "SO_MOD": str(len(mods)), "MODS": "\n".join(map(muc, sorted(mods, key=lambda f: f["path"].lower()))), "HINH": "\n".join(map(muc, hinh))}.items():
+             "SO_MOD": str(len(mods)), "MODS": "\n".join(map(muc, sorted(mods, key=lambda f: f["path"].lower()))), "HINH": "\n".join(map(muc, hinh)), "SHADER": "\n".join(map(muc, shader))}.items():
     trang = trang.replace(f"@@{k}@@", v)
 if "@@" in trang:
     raise SystemExit("index.html con cho chua dien")
 (OUT / "index.html").write_text(trang, encoding="utf-8")
+shutil.copyfile(SRC / "huong-dan.html", OUT / "huong-dan.html")  # sinh bởi cai-dat/tao_huong_dan.py; sách trong game trỏ tới /huong-dan
 print(f"goi {ma}: {len(files)} tep, {sum(f['size'] for f in files) / 1e6:.0f} MB")

@@ -1,0 +1,35 @@
+{
+ "display": {
+  "icon": {
+   "id": "advancednetherite:netherite_emerald_ingot"
+  },
+  "title": "Netherite Lục Bảo",
+  "description": "1 thỏi Netherite Vàng + 4 emerald.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "advancednetherite:netherite_emerald_ingot"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:nether_vang",
+ "rewards": {
+  "experience": 100,
+  "loot": [
+   "dqhd:thuong/nether_ngoc"
+  ]
+ }
+}

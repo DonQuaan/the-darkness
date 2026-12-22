@@ -1,0 +1,55 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:compass"
+  },
+  "title": "Thợ Mỏ Quên Lãng",
+  "description": "Nơi: trong hang dưới độ cao Y 40. Đặt Obsidian Khóc, cầm La Bàn, túi có 8 TNT, 16 Than; ngồi (Shift) và chuột phải 2 lần. +1 tim lần đầu.",
+  "announce_to_chat": false,
+  "frame": "goal"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": {
+     "type": "minecraft:entity_properties",
+     "entity": "this",
+     "predicate": {
+      "minecraft:entity_type": "minecraft:zombie",
+      "minecraft:entity_tags": {
+       "any_of": [
+        "dqboss.tho_mo"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "c1": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{dq_boss:\"tho_mo\"}"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0",
+   "c1"
+  ]
+ ],
+ "parent": "dqhd:boss_moc_tinh",
+ "rewards": {
+  "experience": 125,
+  "loot": [
+   "dqhd:thuong/boss_tho_mo"
+  ]
+ }
+}

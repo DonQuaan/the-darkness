@@ -1,0 +1,38 @@
+{
+ "display": {
+  "icon": {
+   "id": "toms_storage:storage_terminal"
+  },
+  "title": "Kho thông minh",
+  "description": "Tom's Storage: Inventory Connector áp vào dãy rương, gắn Storage Terminal để tìm mọi món trong một màn hình.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "toms_storage:storage_terminal",
+       "toms_storage:crafting_terminal"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:balo",
+ "rewards": {
+  "experience": 30,
+  "loot": [
+   "dqhd:thuong/kho"
+  ]
+ }
+}

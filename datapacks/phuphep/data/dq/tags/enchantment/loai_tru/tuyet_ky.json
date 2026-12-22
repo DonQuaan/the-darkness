@@ -1,0 +1,14 @@
+{
+ "values": [
+  "dq:dich_anh",
+  "dq:loi_an",
+  {
+   "id": "enchantmentsplus:thunderlord",
+   "required": false
+  },
+  {
+   "id": "runeforged:lightning",
+   "required": false
+  }
+ ]
+}

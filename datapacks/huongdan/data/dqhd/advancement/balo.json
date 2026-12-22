@@ -1,0 +1,41 @@
+{
+ "display": {
+  "icon": {
+   "id": "travelersbackpack:standard"
+  },
+  "title": "Balo du hành",
+  "description": "Da, tơ, rương gỗ (thêm bình chứa và túi ngủ nếu muốn). Đeo lên lưng, bấm B để mở.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "travelersbackpack:standard",
+       "travelersbackpack:iron",
+       "travelersbackpack:gold",
+       "travelersbackpack:diamond",
+       "travelersbackpack:netherite"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:root",
+ "rewards": {
+  "experience": 25,
+  "loot": [
+   "dqhd:thuong/balo"
+  ]
+ }
+}

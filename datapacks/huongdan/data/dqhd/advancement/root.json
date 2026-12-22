@@ -1,0 +1,32 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:filled_map"
+  },
+  "title": "Hành trình DQ",
+  "description": "Bấm L để xem việc tiếp theo. Nút nào đủ đồ sẽ tự sáng. Quyển Cẩm nang DQ đã nằm trong túi bạn.",
+  "announce_to_chat": false,
+  "frame": "task",
+  "background": "minecraft:gui/advancements/backgrounds/adventure",
+  "show_toast": false
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:tick"
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "rewards": {
+  "loot": [
+   "dqhd:thuong/root"
+  ],
+  "recipes": [
+   "dqhd:cam_nang",
+   "dqhd:sach_boss"
+  ]
+ }
+}

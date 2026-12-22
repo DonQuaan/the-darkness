@@ -1,0 +1,42 @@
+{
+ "display": {
+  "icon": {
+   "id": "farmersdelight:iron_knife"
+  },
+  "title": "Dao bếp",
+  "description": "Dao Farmer's Delight: 1 đá lửa / sắt / kim cương đặt trên 1 que. Dùng cắt cỏ lấy rơm, thái thịt.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "farmersdelight:flint_knife",
+       "farmersdelight:copper_knife",
+       "farmersdelight:iron_knife",
+       "farmersdelight:golden_knife",
+       "farmersdelight:diamond_knife",
+       "farmersdelight:netherite_knife"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:giuong",
+ "rewards": {
+  "experience": 10,
+  "loot": [
+   "dqhd:thuong/dao"
+  ]
+ }
+}

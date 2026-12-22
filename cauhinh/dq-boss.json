@@ -1,0 +1,43 @@
+{
+  "_": "Mod dq-boss: 12 boss. Sửa xong gõ /boss tailai (op). heSo* nhân cho mọi boss. mauMoiNguoi: mỗi người đánh thêm thì máu cộng thêm bấy nhiêu lần máu gốc. tranMoiDonPhanTram: một đòn không lấy quá chừng này phần trăm máu tối đa. boss.<mã>: bat = false để tắt hẳn, mau = máu gốc cho 1 người, satThuong = hệ số sát thương riêng.",
+  "heSoMau": 1.0,
+  "heSoSatThuong": 1.0,
+  "mauMoiNguoi": 0.45,
+  "nguoiToiDa": 6,
+  "toiDaTran": 3,
+  "banKinhSan": 48,
+  "tamDanhXa": 36,
+  "hoiMauSauGiay": 10,
+  "bienMatSauGiay": 300,
+  "tranMoiDonPhanTram": 12,
+  "tuNhien": {
+    "_": "Boss tự tìm tới người có tổng giáp từ giapToiThieu (15 = bộ sắt). Sau mỗi lần nghỉ nghiPhut, rồi mỗi phút có tyLeMoiPhutPhanTram khả năng. Không bao giờ trong vòng tranhBanKinh khối quanh điểm hồi sinh, giường, nơi có từ nhieuKhoi khối chức năng hoặc nhieuDanLang dân làng.",
+    "bat": true,
+    "nghiPhut": 60,
+    "tyLeMoiPhutPhanTram": 5,
+    "giapToiThieu": 15,
+    "baoTruocGiay": 20,
+    "tranhBanKinh": 96,
+    "nhieuKhoi": 12,
+    "nhieuDanLang": 3
+  },
+  "nghiThuc": { "tranhBanKinh": 40 },
+  "thuong": {
+    "_": "Lần đầu hạ mỗi boss chắc chắn có món huyền thoại, các lần sau theo tỷ lệ này. Sách phù phép và kinh nghiệm lần nào cũng có.",
+    "doLanSauPhanTram": 50
+  },
+  "boss": {
+    "moc_tinh": { "bat": true, "mau": 300, "satThuong": 1.0 },
+    "tho_mo": { "bat": true, "mau": 350, "satThuong": 1.0 },
+    "pharaoh": { "bat": true, "mau": 450, "satThuong": 1.0 },
+    "tuong_quan": { "bat": true, "mau": 500, "satThuong": 1.0 },
+    "heo_vuong": { "bat": true, "mau": 650, "satThuong": 1.0 },
+    "bang_vuong": { "bat": true, "mau": 700, "satThuong": 1.0 },
+    "loi_dieu": { "bat": true, "mau": 750, "satThuong": 1.0 },
+    "hai_vuong": { "bat": true, "mau": 850, "satThuong": 1.0 },
+    "thach_ve": { "bat": true, "mau": 1000, "satThuong": 1.2 },
+    "nuot_sang": { "bat": true, "mau": 1200, "satThuong": 1.2 },
+    "diem_vuong": { "bat": true, "mau": 1300, "satThuong": 1.2 },
+    "hu_khong": { "bat": true, "mau": 1500, "satThuong": 1.2 }
+  }
+}

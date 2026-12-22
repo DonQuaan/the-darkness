@@ -1,0 +1,1010 @@
+package dqraid;
+
+import com.google.gson.Gson;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonNull;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import dqboss.RaidApi;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
+import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.util.Unit;
+import net.minecraft.world.BossEvent.BossBarColor;
+import net.minecraft.world.BossEvent.BossBarOverlay;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.monster.hoglin.Hoglin;
+import net.minecraft.world.entity.monster.piglin.AbstractPiglin;
+import net.minecraft.world.entity.monster.warden.Warden;
+import net.minecraft.world.entity.raid.Raider;
+import net.minecraft.world.level.storage.LevelResource;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+
+/** Lịch raid, các đợt, boss, độ khó tự chỉnh, lưu và nối lại. */
+final class Raid {
+	static final int NGAY = 24000;
+	static final int TRAN_GIO = 3 * NGAY;
+	/** Đếm ngược trước khi quái ập tới: 6 phút. */
+	static final int BAO_TRUOC = 7200;
+	private static final double TAM_NHA = 96;
+	private static final Gson GSON = new Gson();
+
+	/** Phần được lưu xuống world/quantri/raid.json. */
+	static final class So {
+		long kXong = -1;
+		int soRaid;
+		/** Sức mạnh tự chỉnh, giữ qua các raid. */
+		double tiLe = 1;
+		Map<String, Thuong.No> no = new HashMap<>();
+		Phien phien;
+	}
+
+	static final class Nguoi {
+		String ten = "";
+		int ha;
+		int chet;
+		/** Sát thương đã gây lên quái và boss. */
+		float don;
+	}
+
+	static final class Trum {
+		String ma = "";
+		boolean mod;
+		boolean som;
+		boolean canGoi = true;
+		long con = NGAY;
+		float tyLeMau = 1;
+	}
+
+	static final class Phien {
+		/** BAO: đếm ngược, CHO: chờ người về nhà, DANH: đang đánh. */
+		String gd = "BAO";
+		int so;
+		int dot;
+		String luat = "";
+		long tuoi;
+		long han;
+		long dem;
+		boolean oNha;
+		String chieu = "minecraft:overworld";
+		double x, y, z;
+		int tong;
+		int daGiet;
+		List<String> hang = new ArrayList<>();
+		/** Loài đang sống của đợt, chỉ dùng lúc lưu. */
+		List<String> song = new ArrayList<>();
+		int choDot;
+		/** Số tick chiến trường không có ai. */
+		long vang;
+		long dotTu;
+		int chetDot;
+		boolean somKe;
+		long vien;
+		Trum trum;
+		Map<String, Nguoi> nguoi = new LinkedHashMap<>();
+	}
+
+	static final class Con {
+		Mob m;
+		final String id;
+		final boolean vien;
+		Vec3 cu = Vec3.ZERO;
+		int xa;
+		int dung;
+
+		Con(Mob m, String id, boolean vien) {
+			this.m = m;
+			this.id = id;
+			this.vien = vien;
+		}
+	}
+
+	static So so = new So();
+	/** Quái của đợt hiện tại, và quái sót của các đợt trước. */
+	static final Map<UUID, Con> quai = new LinkedHashMap<>();
+	static final Map<UUID, Con> sot = new LinkedHashMap<>();
+	static final List<String> vienHang = new ArrayList<>();
+	static RaidApi.@Nullable Boss bossDq;
+	static @Nullable Mob bossMod;
+	/** Chỉ cho bộ tự kiểm: thay cho danh sách người chơi thật. */
+	static @Nullable List<ServerPlayer> nguoiThu;
+	/** Chỉ cho bộ tự kiểm: ngày ép. */
+	static long ngayEp = -1;
+	static @Nullable Path tep;
+	private static @Nullable MinecraftServer may;
+	private static final RandomSource r = RandomSource.create();
+	private static final ServerBossEvent thanh = new ServerBossEvent(UUID.randomUUID(), Component.literal("Raid"), BossBarColor.RED, BossBarOverlay.PROGRESS);
+	private static long moc;
+	private static int demTick;
+	private static boolean tat = true;
+
+	private Raid() {}
+
+	// ---------- Tệp ----------
+	static void mo(MinecraftServer s) {
+		may = s;
+		tat = false;
+		quai.clear();
+		sot.clear();
+		vienHang.clear();
+		bossDq = null;
+		bossMod = null;
+		tep = s.getWorldPath(LevelResource.ROOT).resolve("quantri/raid.json");
+		docMoc(s);
+		doc();
+	}
+
+	/** Đọc sổ rồi nối lại: quái cũ đã dọn, thả lại số còn thiếu. */
+	static void doc() {
+		so = new So();
+		if (tep != null && Files.exists(tep)) {
+			try {
+				So d = GSON.fromJson(Files.readString(tep), So.class);
+				if (d != null) so = d;
+			} catch (Exception e) {
+				DqRaid.LOG.error("[Raid] {} hong, bat dau lai: {}", tep, e.toString());
+			}
+		}
+		Phien p = so.phien;
+		if (p == null) return;
+		p.hang.addAll(p.song);
+		p.song.clear();
+		if (p.trum != null) p.trum.canGoi = true;
+		p.choDot = Math.max(p.choDot, 200);
+		DqRaid.LOG.info("[Raid] noi lai raid {} dot {} ({}, con tha {})", p.so, p.dot, p.gd, p.hang.size());
+	}
+
+	static void luu() {
+		if (tep == null || tat) return;
+		Phien p = so.phien;
+		if (p != null) {
+			p.song.clear();
+			for (Con c : quai.values()) if (!c.vien) p.song.add(c.id);
+		}
+		try {
+			Files.createDirectories(tep.getParent());
+			Path tam = tep.resolveSibling("raid.json.tmp");
+			Files.writeString(tam, GSON.toJson(so));
+			Files.move(tam, tep, StandardCopyOption.REPLACE_EXISTING);
+		} catch (IOException e) {
+			DqRaid.LOG.error("[Raid] khong ghi duoc {}: {}", tep, e.toString());
+		}
+		if (p != null) p.song.clear();
+	}
+
+	/** Server tắt: ghi sổ rồi dọn quái để không bị lưu vào thế giới. */
+	static void dong() {
+		luu();
+		tat = true;
+		donSach();
+		so = new So();
+	}
+
+	private static void docMoc(MinecraftServer s) {
+		Path f = s.getWorldPath(LevelResource.ROOT).resolve("quantri/dokho.json");
+		try {
+			moc = Files.exists(f) ? JsonParser.parseString(Files.readString(f)).getAsJsonObject().get("moc").getAsLong() : homNay(s);
+		} catch (Exception e) {
+			DqRaid.LOG.warn("[Raid] khong doc duoc {}: {}", f, e.toString());
+		}
+	}
+
+	private static long homNay(MinecraftServer s) {
+		return Math.floorDiv(s.overworld().getOverworldClockTime(), 24000L);
+	}
+
+	/** 1 = ngày đầu tiên kể từ mốc /dokho. */
+	static long ngayNay(MinecraftServer s) {
+		return ngayEp >= 0 ? ngayEp : Math.max(1, homNay(s) - moc + 1);
+	}
+
+	// ---------- Người ----------
+	static List<ServerPlayer> online(MinecraftServer s) {
+		List<ServerPlayer> ds = nguoiThu != null ? nguoiThu : s.getPlayerList().getPlayers();
+		return ds.stream().filter(p -> !p.isSpectator() && !p.isRemoved()).toList();
+	}
+
+	private static String chieu(ServerPlayer p) {
+		return p.level().dimension().identifier().toString();
+	}
+
+	private static @Nullable ServerLevel san(MinecraftServer s, String chieu) {
+		return s.getLevel(ResourceKey.create(Registries.DIMENSION, Identifier.parse(chieu)));
+	}
+
+	private static boolean gan(ServerPlayer p, double tam) {
+		return CauHinh.vung.stream().anyMatch(v -> v.chieu().equals(chieu(p)) && v.cach(p.getX(), p.getZ()) <= tam);
+	}
+
+	/** Người đang trong chiến trường. */
+	static List<ServerPlayer> trongTran(MinecraftServer s) {
+		Phien p = so.phien;
+		if (p == null) return List.of();
+		return online(s).stream().filter(x -> chieu(x).equals(p.chieu)
+			&& (p.oNha ? gan(x, TAM_NHA) : Math.hypot(x.getX() - p.x, x.getZ() - p.z) <= TAM_NHA)).toList();
+	}
+
+	/** Đang đánh và vật này nằm trong tầm chiến trường. */
+	static boolean gianTran(Entity e) {
+		Phien p = so.phien;
+		return p != null && p.gd.equals("DANH") && e.level().dimension().identifier().toString().equals(p.chieu) && Math.hypot(e.getX() - p.x, e.getZ() - p.z) <= TAM_NHA + 32;
+	}
+
+	private static void datCho(Phien p, List<ServerPlayer> ds) {
+		if (ds.isEmpty()) return;
+		p.chieu = chieu(ds.getFirst());
+		p.x = ds.stream().mapToDouble(Entity::getX).average().orElse(p.x);
+		p.y = ds.stream().mapToDouble(Entity::getY).average().orElse(p.y);
+		p.z = ds.stream().mapToDouble(Entity::getZ).average().orElse(p.z);
+	}
+
+	/** Nhóm người chơi đông nhất (cùng chiều, cách nhau dưới 64 khối). */
+	private static List<ServerPlayer> nhomDong(List<ServerPlayer> ds) {
+		List<ServerPlayer> ra = List.of();
+		for (ServerPlayer a : ds) {
+			List<ServerPlayer> n = ds.stream().filter(b -> chieu(a).equals(chieu(b)) && a.distanceTo(b) < 64).toList();
+			if (n.size() > ra.size()) ra = n;
+		}
+		return ra;
+	}
+
+	// ---------- Mỗi tick ----------
+	static void tick(MinecraftServer s) {
+		if (tat) return;
+		Chan.don();
+		if (++demTick % 1200 == 0) docMoc(s);
+		List<ServerPlayer> ds = online(s);
+		if (ds.isEmpty()) { // không ai trên mạng thì đồng hồ raid đứng yên
+			// quái đã cất theo chunk: quên đi để lúc nạp lại bị dọn, quet() sẽ thả bù; không thì mỗi con thành hai
+			for (Map<UUID, Con> m : List.of(quai, sot)) for (Con c : m.values()) if (c.m.isRemoved()) Chan.song.remove(c.m.getUUID());
+			if (bossMod != null && bossMod.isRemoved()) Chan.song.remove(bossMod.getUUID());
+			return;
+		}
+		Phien p = so.phien;
+		if (p == null) {
+			if (demTick % 20 == 0) lich(s);
+			return;
+		}
+		switch (p.gd) {
+			case "BAO" -> {
+				p.dem--;
+				if (p.dem == 6000) bao(s, "5 phút", "Còn 5 phút! Về nhà, mặc giáp, chuẩn bị tên.");
+				else if (p.dem == 1200) bao(s, "1 phút", "Còn 1 phút nữa. Ai chưa về thì chạy lẹ!");
+				else if (p.dem == 200) bao(s, "10 giây", "10 giây... chúng tới rồi!");
+				else if (p.dem <= 0) {
+					if (ds.stream().anyMatch(x -> gan(x, TAM_NHA))) danh(s, true);
+					else {
+						p.gd = "CHO";
+						p.dem = NGAY;
+						noi(s, "Lũ quái đứng trước nhà mà chẳng có ai. Chúng ngồi chờ bạn về đấy.", ChatFormatting.GRAY);
+					}
+				}
+			}
+			case "CHO" -> {
+				p.dem--;
+				if (demTick % 20 == 0 && ds.stream().anyMatch(x -> gan(x, TAM_NHA))) danh(s, true);
+				else if (p.dem <= 0) {
+					noi(s, "Chờ cả ngày không ai về, lũ quái chán quá bỏ đi.", ChatFormatting.GRAY);
+					so.phien = null;
+					luu();
+				} else if (p.dem % 2400 == 0) noi(s, "Quái vẫn đang rình ở nhà. Về đi kẻo chúng tủi thân.", ChatFormatting.GRAY);
+			}
+			default -> tickDanh(s, p);
+		}
+	}
+
+	static void lich(MinecraftServer s) {
+		long ngay = ngayNay(s);
+		long k = ngay / CauHinh.chuKy;
+		if (so.kXong < 0 || so.kXong > k) { // lần đầu, hoặc admin đặt lại mốc
+			so.kXong = k; // cài mod đúng ngày chia hết cho chu kỳ cũng không raid ngay, chờ mốc kế
+			luu();
+		}
+		if (k <= so.kXong || s.overworld().getDifficulty() == Difficulty.PEACEFUL) return;
+		so.kXong = k;
+		Phien p = new Phien();
+		p.dem = BAO_TRUOC;
+		so.phien = p;
+		bao(s, "Ngày raid", "Ngày " + ngay + ": quái đang kéo quân tới nhà! Còn 6 phút.");
+		luu();
+	}
+
+	// ---------- Bắt đầu, kết thúc ----------
+	/** Thả tay từ trang quản trị. Trả lời báo lỗi, null nếu được. */
+	static @Nullable String batDauTay(MinecraftServer s) {
+		if (so.phien != null && so.phien.gd.equals("DANH")) return "Đang có raid rồi.";
+		List<ServerPlayer> ds = online(s);
+		if (ds.isEmpty()) return "Không có ai trên mạng nên chưa thả raid được.";
+		if (ds.getFirst().level().getDifficulty() == Difficulty.PEACEFUL) return "Thế giới đang Yên bình, quái không ra được.";
+		if (so.phien == null) so.phien = new Phien();
+		danh(s, ds.stream().anyMatch(x -> gan(x, TAM_NHA)));
+		return null;
+	}
+
+	private static void danh(MinecraftServer s, boolean oNha) {
+		Phien p = so.phien;
+		p.gd = "DANH";
+		p.so = ++so.soRaid;
+		p.oNha = oNha;
+		List<ServerPlayer> ds = online(s);
+		datCho(p, oNha ? ds.stream().filter(x -> gan(x, TAM_NHA)).toList() : nhomDong(ds));
+		p.han = hanCua(p.so);
+		p.tuoi = 0;
+		p.dot = 0;
+		p.somKe = false;
+		noi(s, "⚔ RAID " + p.so + " BẮT ĐẦU! Trụ đủ " + p.han / NGAY + " ngày là thắng. Hạ 80 % mỗi đợt để qua đợt kế.", ChatFormatting.RED);
+		dotMoi(s, p);
+	}
+
+	static long hanCua(int soRaid) {
+		return soRaid <= 2 ? NGAY : soRaid == 3 ? 2L * NGAY : TRAN_GIO;
+	}
+
+	static @Nullable String xoa() {
+		boolean co = so.phien != null;
+		so.phien = null;
+		donSach();
+		luu();
+		if (co && may != null) noi(may, "Raid đã được gỡ bỏ. Thở đi nào.", ChatFormatting.GREEN);
+		return null;
+	}
+
+	/** Gỡ hết quái, boss, thanh trên đầu. */
+	static void donSach() {
+		tanBoss();
+		for (Con c : quai.values()) c.m.discard();
+		for (Con c : sot.values()) c.m.discard();
+		quai.clear();
+		sot.clear();
+		vienHang.clear();
+		if (may != null) for (ServerLevel w : may.getAllLevels()) {
+			List<Entity> bo = new ArrayList<>();
+			for (Entity e : w.getAllEntities()) if (Chan.cuaRaid(e)) bo.add(e);
+			bo.forEach(Entity::discard);
+		}
+		Chan.song.clear();
+		Chan.huy.clear();
+		thanh.removeAllPlayers();
+	}
+
+	private static void tanBoss() {
+		if (bossDq != null) bossDq.tan();
+		bossDq = null;
+		if (bossMod != null) bossMod.discard();
+		bossMod = null;
+	}
+
+	private static void thang(MinecraftServer s, Phien p) {
+		noi(s, "🏆 RAID " + p.so + " THẮNG! Cầm cự tới đợt " + p.dot + ". Nhà vẫn còn nguyên.", ChatFormatting.GOLD);
+		tieuDe(s, Component.literal("CHIẾN THẮNG").withStyle(ChatFormatting.GOLD), "Raid " + p.so + ", đợt " + p.dot);
+		double max = p.nguoi.values().stream().mapToDouble(Raid::diem).max().orElse(0);
+		so.phien = null; // đặt trước: thưởng chỉ trả một lần
+		p.nguoi.forEach((u, n) -> {
+			if (diem(n) <= 0 && n.chet == 0) return;
+			Thuong.No q = new Thuong.No(p.dot, max <= 0 ? 1 : diem(n) / max);
+			ServerPlayer x = tim(s, u);
+			if (x != null && x.isAlive()) Thuong.trao(x, q);
+			else so.no.put(u, q); // vắng hoặc đang chết: nợ lại
+		});
+		ketThuc();
+	}
+
+	private static double diem(Nguoi n) {
+		return n.ha + n.don / 20;
+	}
+
+	private static void thatBai(MinecraftServer s, Phien p, String vi) {
+		noi(s, "💀 RAID " + p.so + " THẤT BẠI ở đợt " + p.dot + ": " + vi, ChatFormatting.DARK_RED);
+		tieuDe(s, Component.literal("RAID THẤT BẠI").withStyle(ChatFormatting.DARK_RED), "Hẹn " + CauHinh.chuKy + " ngày nữa");
+		ketThuc();
+	}
+
+	private static void ketThuc() {
+		so.phien = null;
+		donSach();
+		luu();
+	}
+
+	private static @Nullable ServerPlayer tim(MinecraftServer s, String uuid) {
+		for (ServerPlayer p : online(s)) if (p.getStringUUID().equals(uuid)) return p;
+		return null;
+	}
+
+	// ---------- Đợt ----------
+	static int soNguoi(MinecraftServer s) {
+		return Math.clamp(trongTran(s).size(), 1, 8);
+	}
+
+	/** Raid 1, 2 nhẹ tay; từ raid 3 tăng dần, có trần. */
+	static double heRaid(int soRaid) {
+		return soRaid == 1 ? 0.8 : soRaid == 2 ? 0.9 : Math.min(1.3, 1 + 0.05 * (soRaid - 3));
+	}
+
+	private static double heGiap(MinecraftServer s) {
+		double giap = trongTran(s).stream().mapToInt(ServerPlayer::getArmorValue).average().orElse(8);
+		return Math.clamp(0.85 + giap * 0.015, 0.85, 1.25);
+	}
+
+	static double heMau(int soRaid, int dot, double tiLe, double heGiap) {
+		return Math.clamp(heRaid(soRaid) * (1 + 0.06 * (dot - 1)) * Math.sqrt(tiLe * heGiap), 0.7, 3);
+	}
+
+	static double heSatThuong(int soRaid, int dot, double tiLe, double heGiap) {
+		return Math.clamp(heRaid(soRaid) * (1 + 0.03 * (dot - 1)) * Math.sqrt(tiLe * heGiap), 0.7, 2);
+	}
+
+	static int soQuai(int soRaid, int dot, int nguoi, double tiLe) {
+		return (int) Math.clamp(Math.round((8 + 2 * dot) * (1 + 0.5 * (nguoi - 1)) * heRaid(soRaid) * Math.sqrt(tiLe)), 6, 70);
+	}
+
+	static int tranSong(int nguoi) {
+		return Math.min(CauHinh.tranSong, 14 + 8 * nguoi);
+	}
+
+	static int canGiet(int tong) {
+		return (int) Math.ceil(tong * 0.8 - 1e-9);
+	}
+
+	private static void dotMoi(MinecraftServer s, Phien p) {
+		p.dot++;
+		p.hang = new ArrayList<>(BeQuai.chon(p.so, p.dot, soQuai(p.so, p.dot, soNguoi(s), so.tiLe), r));
+		p.tong = p.hang.size();
+		p.daGiet = 0;
+		p.chetDot = 0;
+		p.choDot = 100;
+		p.dotTu = p.tuoi + p.choDot;
+		vienHang.clear();
+		p.luat = p.dot >= 4 && r.nextInt(10) < 3 ? new String[] {"suong", "nhanh", "trau"}[r.nextInt(3)] : "";
+		boolean som = p.somKe;
+		p.somKe = false;
+		p.trum = null;
+		// boss: mỗi 3 đợt chắc chắn; đánh nhanh thì ra sớm; từ raid 3 thỉnh thoảng ra bất ngờ
+		if ((p.dot % 3 == 0 || som || p.so >= 3 && p.dot > 1 && r.nextInt(100) < 8) && p.tuoi < TRAN_GIO - 6000) {
+			Trum t = new Trum();
+			t.som = som && p.dot % 3 != 0;
+			chonBoss(t, p);
+			p.trum = t;
+			p.vien = 1800;
+		}
+		String ten = tenDot(p);
+		tieuDe(s, Component.literal("Đợt " + p.dot).withStyle(ChatFormatting.RED), ten);
+		String them = p.trum == null ? "." : p.trum.som ? ". Đánh nhanh quá, ông trùm mò ra sớm!" : ". Có BOSS!";
+		noi(s, "Đợt " + p.dot + ": " + ten + " (" + p.tong + " con)" + them, ChatFormatting.YELLOW);
+		am(s, SoundEvents.RAID_HORN.value(), 1);
+		luu();
+	}
+
+	static String tenDot(Phien p) {
+		String luat = switch (p.luat) {
+			case "suong" -> " (sương mù)";
+			case "nhanh" -> " (nhanh nhưng giòn)";
+			case "trau" -> " (da trâu)";
+			default -> "";
+		};
+		return BeQuai.cua(Math.max(1, p.dot)).ten() + luat;
+	}
+
+	private static void chonBoss(Trum t, Phien p) {
+		List<String> mod = new ArrayList<>();
+		if (p.so >= 3) {
+			mod.add("mutantmonsters:mutant_skeleton");
+			mod.add("mutantmonsters:mutant_enderman");
+		}
+		if (p.so >= 4) mod.add("minecraft:wither");
+		if (p.so >= 5) mod.add("minecraft:warden");
+		mod.removeIf(id -> !BuiltInRegistries.ENTITY_TYPE.containsKey(Identifier.parse(id)));
+		List<String> ds = RaidApi.ma().stream().filter(m -> !m.equals("hai_vuong")).toList(); // Hải Vương cần nước
+		if (ds.isEmpty() || !mod.isEmpty() && !t.som && r.nextInt(5) == 0) {
+			t.mod = true;
+			t.ma = mod.isEmpty() ? "minecraft:ravager" : mod.get(r.nextInt(mod.size()));
+			return;
+		}
+		int tran = Math.min(ds.size(), (p.so <= 2 ? 2 : p.so == 3 ? 4 : p.so == 4 ? 5 : p.so == 5 ? 7 : ds.size()) + p.dot / 9);
+		int tu = p.so <= 2 ? 0 : Math.max(0, tran - 4);
+		t.ma = ds.get(tu + r.nextInt(tran - tu));
+	}
+
+	private static void tickDanh(MinecraftServer s, Phien p) {
+		p.tuoi++;
+		if (p.tuoi % 20 == 0) {
+			if (trongTran(s).isEmpty()) p.vang += 20;
+			moiGiay(s, p);
+		}
+		Trum t = p.trum;
+		if (t != null && t.canGoi && p.tuoi >= p.han) t = p.trum = null; // hết giờ rồi thì boss chưa ra khỏi ra
+		if (p.tuoi >= TRAN_GIO && t != null) { // hết ba ngày mà boss chưa được đủ một ngày: cho nó rút, không tính thua
+			noi(s, "Hết ba ngày, boss quay lưng bỏ đi, chẳng để lại gì.", ChatFormatting.GRAY);
+			tanBoss();
+			t = p.trum = null;
+		}
+		if (p.tuoi >= p.han && t == null) {
+			if (p.vang > p.tuoi / 2) thatBai(s, p, "hơn nửa thời gian chẳng có ai giữ nhà.");
+			else thang(s, p);
+			return;
+		}
+		if (t != null && !t.canGoi) {
+			if (--t.con <= 0) {
+				thatBai(s, p, "quá một ngày không hạ được boss. Nó tự tan biến, chẳng để lại gì.");
+				return;
+			}
+			if (bossDq != null && !bossDq.conDau()) {
+				if (bossDq.biHa()) haBoss(s, p, bossDq.gop());
+				else { // bị lệnh hay mod khác xoá: gọi lại
+					bossDq = null;
+					t.canGoi = true;
+				}
+			} else if (bossMod != null && bossMod.isRemoved() && !bossMod.isDeadOrDying()) {
+				Chan.song.remove(bossMod.getUUID());
+				bossMod = null;
+				t.canGoi = true;
+			}
+			t = p.trum;
+		}
+		if (p.choDot > 0) {
+			p.choDot--;
+			return;
+		}
+		if (t != null && t.canGoi && p.tuoi % 20 == 1) goiBoss(s, p, t);
+		if (t != null && !t.canGoi && --p.vien <= 0) {
+			p.vien = 1800;
+			vienHang.addAll(BeQuai.chon(p.so, p.dot, 3 + soNguoi(s), r));
+			noi(s, "Viện binh của boss tới!", ChatFormatting.GRAY);
+		}
+		if (p.tuoi % 10 == 0) tha(s, p);
+		if (p.daGiet >= canGiet(p.tong) && p.trum == null) quaDot(s, p);
+	}
+
+	private static void tha(MinecraftServer s, Phien p) {
+		ServerLevel w = san(s, p.chieu);
+		if (w == null) return;
+		List<ServerPlayer> ds = trongTran(s).stream().filter(LivingEntity::isAlive).toList();
+		if (ds.isEmpty()) return;
+		int tran = tranSong(ds.size());
+		for (int i = 0; i < 3 && quai.size() + sot.size() < tran; i++) {
+			boolean vien = !vienHang.isEmpty();
+			List<String> hang = vien ? vienHang : p.hang;
+			if (hang.isEmpty()) return;
+			String id = hang.getLast();
+			EntityType<?> loai = BuiltInRegistries.ENTITY_TYPE.getOptional(Identifier.parse(id)).orElse(null);
+			Entity e = loai == null ? null : loai.create(w, EntitySpawnReason.EVENT);
+			if (!(e instanceof Mob m)) {
+				hang.removeLast();
+				if (!vien) p.tong--;
+				continue;
+			}
+			ServerPlayer muc = ds.get(r.nextInt(ds.size()));
+			Vec3 c = Canh.tim(w, muc, ds, loai, r);
+			if (c == null) return; // chưa có chỗ: thử lại sau
+			if (id.equals("minecraft:phantom")) c = c.add(0, 12, 0);
+			else if (id.equals("minecraft:ghast")) c = c.add(0, 8, 0);
+			hang.removeLast();
+			if (sinh(s, p, w, m, c, muc)) quai.put(m.getUUID(), new Con(m, id, vien));
+			else if (!vien) p.tong--;
+		}
+	}
+
+	/** Trang bị, chỉ số, tag rồi thả vào thế giới. Không qua NaturalSpawner nên mod quai không xếp hạng. */
+	private static boolean sinh(MinecraftServer s, Phien p, ServerLevel w, Mob m, Vec3 c, ServerPlayer muc) {
+		m.setPos(c);
+		m.setYRot(r.nextFloat() * 360);
+		m.addTag(Chan.THE);
+		m.addTag(Chan.THE + "." + p.so + "." + p.dot);
+		m.addTag("SRG.Spawn"); // datapack redstone-golem thấy ravager lạ là gọi thêm golem phá nhà, giết dân làng
+		Chan.song.add(m.getUUID());
+		Entity cu = Chan.tac(m); // đồ sinh kèm (gà cưỡi, lính đi theo) cũng là của raid
+		try {
+			m.finalizeSpawn(w, w.getCurrentDifficultyAt(m.blockPosition()), EntitySpawnReason.EVENT, null);
+		} finally {
+			Chan.xong(cu);
+		}
+		m.setPersistenceRequired();
+		m.setCanPickUpLoot(false);
+		double giap = heGiap(s);
+		double mau = heMau(p.so, p.dot, so.tiLe, giap) * CauHinh.heSoMau;
+		double toc = 0;
+		if (p.luat.equals("nhanh")) {
+			mau *= 0.65;
+			toc = 0.3;
+		} else if (p.luat.equals("trau")) {
+			mau *= 1.3;
+			toc = -0.1;
+		}
+		chiSo(m, Attributes.MAX_HEALTH, "mau", mau - 1, Operation.ADD_MULTIPLIED_TOTAL);
+		chiSo(m, Attributes.ATTACK_DAMAGE, "don", heSatThuong(p.so, p.dot, so.tiLe, giap) * CauHinh.heSoSatThuong - 1, Operation.ADD_MULTIPLIED_BASE);
+		chiSo(m, Attributes.MOVEMENT_SPEED, "toc", toc, Operation.ADD_MULTIPLIED_BASE);
+		var tam = m.getAttribute(Attributes.FOLLOW_RANGE);
+		if (tam != null) tam.setBaseValue(Math.max(64, tam.getBaseValue()));
+		var vien = m.getAttribute(Attributes.SPAWN_REINFORCEMENTS_CHANCE); // zombie gọi thêm thì con mới lọt khỏi sổ raid
+		if (vien != null) vien.setBaseValue(0);
+		if (m instanceof AbstractPiglin x) x.setImmuneToZombification(true);
+		if (m instanceof Hoglin x) x.setImmuneToZombification(true);
+		if (m instanceof Raider x) x.setCanJoinRaid(false);
+		if (m instanceof Warden) m.getBrain().setMemoryWithExpiry(MemoryModuleType.DIG_COOLDOWN, Unit.INSTANCE, TRAN_GIO);
+		m.getGoalSelector().removeAllGoals(g -> {
+			String t = g.getClass().getSimpleName();
+			return t.contains("TakeBlock") || t.contains("LeaveBlock");
+		});
+		m.setHealth(m.getMaxHealth());
+		nham(m, muc);
+		return w.addFreshEntity(m);
+	}
+
+	private static void chiSo(Mob m, Holder<Attribute> a, String ma, double v, Operation phep) {
+		var x = m.getAttribute(a);
+		if (x != null && v != 0) x.addOrReplacePermanentModifier(new AttributeModifier(Identifier.fromNamespaceAndPath("dqraid", ma), v, phep));
+	}
+
+	private static void nham(Mob m, ServerPlayer p) {
+		if (p.isCreative()) return;
+		m.setTarget(p);
+		if (m instanceof AbstractPiglin || m instanceof Hoglin) m.getBrain().setMemory(MemoryModuleType.ATTACK_TARGET, p);
+		if (m instanceof Warden w) w.increaseAngerAt(p, 150, false);
+	}
+
+	private static void moiGiay(MinecraftServer s, Phien p) {
+		List<ServerPlayer> ds = trongTran(s);
+		if (ds.isEmpty()) {
+			if (!p.oNha) datCho(p, nhomDong(online(s)));
+		} else datCho(p, ds);
+		ServerLevel w = san(s, p.chieu);
+		if (w == null) return;
+		List<ServerPlayer> song = ds.stream().filter(x -> x.isAlive() && !x.isCreative()).toList();
+		for (ServerPlayer x : ds) nguoi(p, x);
+		quet(p, quai, w, song, true);
+		quet(p, sot, w, song, false);
+		if (bossMod != null && !bossMod.isRemoved() && !song.isEmpty() && bossMod.getTarget() == null) nham(bossMod, song.getFirst());
+		if (p.trum != null && !p.trum.canGoi) {
+			if (bossDq != null && bossDq.than() != null) p.trum.tyLeMau = bossDq.mau() / bossDq.mauToiDa();
+			if (bossMod != null) p.trum.tyLeMau = bossMod.getHealth() / bossMod.getMaxHealth();
+		}
+		if (p.luat.equals("suong") && p.tuoi % 600 == 0) for (ServerPlayer x : song) x.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 140, 0));
+		// vài con cuối phát sáng cho dễ tìm
+		if (p.hang.isEmpty() && canGiet(p.tong) - p.daGiet <= 4) for (Con c : quai.values()) c.m.setGlowingTag(true);
+		veThanh(s, p);
+		if (p.tuoi % 100 == 0) luu();
+	}
+
+	/** Bỏ con đã mất, dời con kẹt hoặc ở quá xa. */
+	private static void quet(Phien p, Map<UUID, Con> ds, ServerLevel w, List<ServerPlayer> nguoi, boolean hienTai) {
+		for (Iterator<Con> i = ds.values().iterator(); i.hasNext();) {
+			Con c = i.next();
+			Mob m = c.m;
+			if (m.isRemoved() || m.level() != w) {
+				i.remove();
+				Chan.song.remove(m.getUUID());
+				if (!m.isRemoved()) m.discard();
+				if (!hienTai || c.vien || m.isDeadOrDying()) continue;
+				if (m.getRemovalReason() == Entity.RemovalReason.DISCARDED && c.id.contains("creeper")) p.daGiet++; // tự nổ coi như xong đời
+				else p.hang.add(c.id); // biến mất không phải do bị hạ: thả lại
+				continue;
+			}
+			if (nguoi.isEmpty()) continue;
+			ServerPlayer gan = nguoi.stream().min(java.util.Comparator.comparingDouble(x -> x.distanceToSqr(m))).orElseThrow();
+			double d = m.distanceTo(gan);
+			LivingEntity muc = m.getTarget();
+			if (muc == null || !muc.isAlive() || muc instanceof ServerPlayer x && x.isCreative()) nham(m, gan);
+			c.xa = d > 56 || m.isInWall() || m.getY() < w.getMinY() ? c.xa + 1 : 0;
+			c.dung = d > 20 && m.position().distanceTo(c.cu) < 1 && !m.hasLineOfSight(gan) ? c.dung + 1 : 0;
+			c.cu = m.position();
+			if (c.xa < 15 && c.dung < 25) continue;
+			Vec3 moi = Canh.tim(w, gan, nguoi, m.getType(), r);
+			if (moi == null) continue;
+			m.stopRiding();
+			m.teleportTo(moi.x, moi.y, moi.z);
+			nham(m, gan);
+			c.xa = c.dung = 0;
+		}
+	}
+
+	private static void goiBoss(MinecraftServer s, Phien p, Trum t) {
+		ServerLevel w = san(s, p.chieu);
+		List<ServerPlayer> ds = trongTran(s).stream().filter(x -> x.isAlive() && !x.isCreative()).toList();
+		if (w == null || ds.isEmpty()) return;
+		ServerPlayer muc = ds.get(r.nextInt(ds.size()));
+		double mau = (p.so == 1 ? 0.55 : p.so == 2 ? 0.7 : p.so == 3 ? 0.85 : Math.min(1.6, 1 + 0.05 * (p.so - 4))) * Math.clamp(Math.sqrt(so.tiLe), 0.9, 1.3) * CauHinh.heSoMau * (t.som ? 0.75 : 1);
+		double st = (p.so == 1 ? 0.7 : p.so == 2 ? 0.8 : p.so == 3 ? 0.9 : 1) * CauHinh.heSoSatThuong * (t.som ? 0.9 : 1);
+		double toc = t.som ? 0.8 : 1;
+		if (t.mod) {
+			EntityType<?> loai = BuiltInRegistries.ENTITY_TYPE.getOptional(Identifier.parse(t.ma)).orElse(null);
+			Entity e = loai == null ? null : loai.create(w, EntitySpawnReason.EVENT);
+			if (!(e instanceof Mob m)) {
+				p.trum = null;
+				return;
+			}
+			Vec3 c = Canh.tim(w, muc, ds, loai, r);
+			if (c == null || !sinh(s, p, w, m, c, muc)) return;
+			m.addTag("dqraid.boss");
+			m.setCustomName(Component.literal("Trùm Raid: ").append(loai.getDescription()));
+			m.setCustomNameVisible(true);
+			chiSo(m, Attributes.MOVEMENT_SPEED, "toc", toc - 1, Operation.ADD_MULTIPLIED_BASE);
+			m.setHealth(Math.max(1, m.getMaxHealth() * t.tyLeMau));
+			bossMod = m;
+		} else {
+			Vec3 c = Canh.tim(w, muc, ds, EntityTypes.HOGLIN, r); // chừa chỗ rộng cho thân to
+			if (c == null) return;
+			if (t.ma.equals("loi_dieu")) c = c.add(0, 7, 0);
+			bossDq = RaidApi.goi(t.ma, w, c, mau, st, toc, "dqraid.boss");
+			if (bossDq == null) {
+				p.trum = null;
+				return;
+			}
+			if (bossDq.than() != null) Chan.song.add(bossDq.than().getUUID());
+			if (t.tyLeMau < 1) bossDq.datTyLeMau(t.tyLeMau);
+		}
+		t.canGoi = false;
+		am(s, SoundEvents.WITHER_SPAWN, 1);
+		noi(s, "☠ BOSS " + tenBoss(p) + " đã nhập cuộc! Còn " + t.con / 1200 + " phút để hạ nó.", ChatFormatting.LIGHT_PURPLE);
+		luu();
+	}
+
+	static String tenBoss(Phien p) {
+		if (bossDq != null) return bossDq.ten();
+		if (bossMod != null) return bossMod.getName().getString();
+		return p.trum == null ? "" : p.trum.ma;
+	}
+
+	private static void haBoss(MinecraftServer s, Phien p, Map<UUID, Float> gop) {
+		gop.forEach((u, st) -> {
+			Nguoi n = p.nguoi.get(u.toString());
+			if (n != null) n.don += st;
+		});
+		Mob m = bossMod; // boss của mod khác: thưởng kinh nghiệm ở đây, boss dqboss tự lo
+		if (m != null) {
+			int xp = (int) Math.clamp(m.getMaxHealth() * 8, 800, 5000);
+			for (ServerPlayer x : trongTran(s)) x.giveExperiencePoints(xp);
+			noi(s, "Hạ gục trùm raid! Mỗi người +" + xp + " kinh nghiệm.", ChatFormatting.GOLD);
+		}
+		bossDq = null;
+		bossMod = null;
+		p.trum = null;
+		vienHang.clear();
+	}
+
+	private static void quaDot(MinecraftServer s, Phien p) {
+		List<ServerPlayer> ds = trongTran(s);
+		long mat = p.tuoi - p.dotTu;
+		int nguoi = soNguoi(s);
+		// đánh nhanh thì tăng sức mạnh, chết nhiều thì hạ bớt
+		if (mat < 0.6 * (600 + 60L * p.tong)) {
+			so.tiLe = Math.min(1.8, so.tiLe + 0.12);
+			if (p.dot <= 2) p.somKe = true;
+		}
+		if (p.chetDot >= Math.max(2, nguoi)) so.tiLe = Math.max(0.75, so.tiLe - 0.1);
+		if (p.dot % 3 == 0) for (ServerPlayer x : ds) if (x.isAlive()) Thuong.tiepTe(x, p.dot);
+		int con = 0;
+		for (var e : quai.entrySet()) {
+			suyYeu(e.getValue().m);
+			sot.put(e.getKey(), e.getValue());
+			con++;
+		}
+		quai.clear();
+		// quái sót dồn lại quá nhiều thì con cũ nhất rút lui, chừa chỗ cho đợt mới
+		for (var i = sot.values().iterator(); sot.size() > tranSong(nguoi) / 3 && i.hasNext();) {
+			Con c = i.next();
+			Chan.song.remove(c.m.getUUID());
+			c.m.discard();
+			i.remove();
+		}
+		if (con > 0) noi(s, "Qua đợt " + p.dot + "! " + con + " con sót lại mất 75 % máu và lả đi.", ChatFormatting.GREEN);
+		else noi(s, "Sạch bóng đợt " + p.dot + "!", ChatFormatting.GREEN);
+		dotMoi(s, p);
+	}
+
+	/** Quái sót: mất 75 % máu tối đa (còn nhiều nhất 25 %) và suy yếu toàn bộ. */
+	static void suyYeu(Mob m) {
+		m.setHealth(Math.max(1, Math.min(m.getHealth() - 0.75f * m.getMaxHealth(), m.getMaxHealth() * 0.25f)));
+		if (!(m instanceof net.minecraft.world.entity.monster.Creeper)) { // creeper nổ ra mây mang hiệu ứng của nó, thành Yếu và Chậm vĩnh viễn cho người chơi
+			m.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, MobEffectInstance.INFINITE_DURATION, 1));
+			m.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, MobEffectInstance.INFINITE_DURATION, 1));
+		}
+		m.setGlowingTag(true);
+	}
+
+	static @Nullable String boQua() {
+		Phien p = so.phien;
+		if (p == null || !p.gd.equals("DANH") || may == null) return "Không có đợt nào đang đánh.";
+		tanBoss();
+		p.trum = null;
+		p.hang.clear();
+		p.daGiet = p.tong;
+		quaDot(may, p);
+		return null;
+	}
+
+	// ---------- Sự kiện ----------
+	static void khiChet(LivingEntity e, DamageSource s) {
+		Phien p = so.phien;
+		if (p == null || !p.gd.equals("DANH") || may == null) return;
+		Entity ke = s.getEntity();
+		if (ke instanceof OwnableEntity o && o.getOwner() instanceof ServerPlayer x) ke = x;
+		if (e instanceof ServerPlayer x) {
+			if (trongTran(may).contains(x)) {
+				nguoi(p, x).chet++;
+				p.chetDot++;
+			}
+			return;
+		}
+		if (e == bossMod) {
+			Chan.song.remove(e.getUUID());
+			haBoss(may, p, ke instanceof ServerPlayer x ? Map.of(x.getUUID(), e.getMaxHealth()) : Map.of());
+			return;
+		}
+		Con c = quai.remove(e.getUUID());
+		if (c != null && !c.vien) p.daGiet++;
+		if (c == null) c = sot.remove(e.getUUID());
+		if (c == null) return;
+		Chan.song.remove(e.getUUID());
+		if (ke instanceof ServerPlayer x && e.level() instanceof ServerLevel w) {
+			nguoi(p, x).ha++;
+			Thuong.haQuai(w, c.m, p.so, p.dot);
+		}
+	}
+
+	/** Đánh mà không kết liễu cũng được tính công. */
+	static void sauDon(LivingEntity e, DamageSource s, float nhan) {
+		Phien p = so.phien;
+		if (p != null && nhan > 0 && s.getEntity() instanceof ServerPlayer x && (quai.containsKey(e.getUUID()) || sot.containsKey(e.getUUID()) || e == bossMod))
+			nguoi(p, x).don += Math.min(nhan, e.getMaxHealth());
+	}
+
+	/** Quái raid hoá con khác (zombie ngâm nước...): con mới thay chỗ. */
+	static void doiXac(Mob cu, Mob moi) {
+		for (Map<UUID, Con> ds : List.of(quai, sot)) {
+			Con c = ds.remove(cu.getUUID());
+			if (c == null) continue;
+			if (!(moi instanceof net.minecraft.world.entity.monster.Enemy)) { // zombie dân làng được chữa: thành dân làng thật, coi như đã hạ
+				for (String t : List.copyOf(moi.entityTags())) if (t.startsWith(Chan.THE)) moi.removeTag(t);
+				Chan.song.remove(cu.getUUID());
+				Chan.song.remove(moi.getUUID());
+				Chan.huy.remove(moi);
+				if (ds == quai && !c.vien && so.phien != null) so.phien.daGiet++;
+				return;
+			}
+			moi.addTag(Chan.THE);
+			Chan.song.add(moi.getUUID());
+			Chan.huy.remove(moi);
+			Chan.song.remove(cu.getUUID());
+			c.m = moi;
+			ds.put(moi.getUUID(), c);
+			return;
+		}
+	}
+
+	private static Nguoi nguoi(Phien p, ServerPlayer x) {
+		Nguoi n = p.nguoi.computeIfAbsent(x.getStringUUID(), k -> new Nguoi());
+		n.ten = x.getGameProfile().name();
+		return n;
+	}
+
+	// ---------- Chữ, tiếng, thanh ----------
+	static MutableComponent hien(String t, ChatFormatting mau) {
+		return Component.literal(t).withStyle(x -> x.withColor(mau).withInsertion("qt:hien"));
+	}
+
+	private static void noi(MinecraftServer s, String t, ChatFormatting mau) {
+		for (ServerPlayer p : online(s)) p.sendSystemMessage(hien(t, mau), false);
+		DqRaid.LOG.info("[Raid] {}", t);
+	}
+
+	private static void tieuDe(MinecraftServer s, Component lon, String nho) {
+		for (ServerPlayer p : online(s)) {
+			if (p.connection == null) continue;
+			p.connection.send(new ClientboundSetSubtitleTextPacket(Component.literal(nho)));
+			p.connection.send(new ClientboundSetTitleTextPacket(lon));
+		}
+	}
+
+	private static void am(MinecraftServer s, SoundEvent a, float cao) {
+		for (ServerPlayer p : online(s)) p.level().playSound(null, p.blockPosition(), a, SoundSource.HOSTILE, 4, cao);
+	}
+
+	private static void bao(MinecraftServer s, String ngan, String dai) {
+		noi(s, "⚔ " + dai, ChatFormatting.RED);
+		tieuDe(s, Component.literal("RAID: " + ngan).withStyle(ChatFormatting.RED), dai);
+		am(s, SoundEvents.RAID_HORN.value(), 1);
+	}
+
+	private static String gio(long tick) {
+		long g = Math.max(0, tick) / 20;
+		return String.format("%d:%02d", g / 60, g % 60);
+	}
+
+	private static void veThanh(MinecraftServer s, Phien p) {
+		int con = Math.max(0, canGiet(p.tong) - p.daGiet);
+		String duoi = p.trum != null && !p.trum.canGoi ? "  |  boss còn " + gio(p.trum.con) : "  |  còn " + gio(p.han - p.tuoi);
+		thanh.setName(Component.literal("Đợt " + p.dot + " • " + tenDot(p) + "  |  cần hạ " + con + duoi));
+		thanh.setProgress(Math.clamp(1f - (float) p.daGiet / Math.max(1, canGiet(p.tong)), 0, 1));
+		List<ServerPlayer> ds = trongTran(s);
+		for (ServerPlayer x : List.copyOf(thanh.getPlayers())) if (!ds.contains(x)) thanh.removePlayer(x);
+		for (ServerPlayer x : ds) if (x.connection != null) thanh.addPlayer(x);
+	}
+
+	// ---------- Trang quản trị ----------
+	static JsonObject trangThai(MinecraftServer s, @Nullable String loi) {
+		Phien p = so.phien;
+		boolean danh = p != null && p.gd.equals("DANH");
+		long ngay = ngayNay(s);
+		JsonObject o = new JsonObject();
+		o.addProperty("ok", loi == null);
+		if (loi != null) o.addProperty("loi", loi);
+		o.addProperty("dangCo", p != null);
+		o.addProperty("so", p != null && p.so == 0 ? so.soRaid + 1 : p != null ? p.so : so.soRaid);
+		o.addProperty("dot", danh ? p.dot : 0);
+		o.addProperty("tenDot", danh ? tenDot(p) : p == null ? "" : p.gd.equals("BAO") ? "Đang đếm ngược" : "Chờ người về nhà");
+		o.addProperty("conQuai", danh ? quai.size() + p.hang.size() : 0);
+		o.addProperty("tongQuai", danh ? p.tong : 0);
+		if (danh && p.trum != null && !p.trum.canGoi) {
+			float max = bossMod != null ? bossMod.getMaxHealth() : bossDq != null ? bossDq.mauToiDa() : 1;
+			JsonObject b = new JsonObject();
+			b.addProperty("ten", tenBoss(p));
+			b.addProperty("mau", Math.round(max * p.trum.tyLeMau));
+			b.addProperty("mauToiDa", Math.round(max));
+			b.addProperty("conGiay", p.trum.con / 20);
+			o.add("boss", b);
+		} else o.add("boss", JsonNull.INSTANCE);
+		o.addProperty("daGiay", danh ? p.tuoi / 20 : 0);
+		o.addProperty("hanGiay", danh ? p.han / 20 : 0);
+		JsonArray ds = new JsonArray();
+		if (p != null) p.nguoi.values().forEach(n -> {
+			JsonObject x = new JsonObject();
+			x.addProperty("ten", n.ten);
+			x.addProperty("ha", n.ha);
+			x.addProperty("chet", n.chet);
+			ds.add(x);
+		});
+		o.add("nguoi", ds);
+		o.addProperty("ngayNay", ngay);
+		o.addProperty("ngayKe", (Math.max(so.kXong, (ngay - 1) / CauHinh.chuKy) + 1) * CauHinh.chuKy);
+		if (danh) {
+			JsonObject n = new JsonObject();
+			n.addProperty("chieu", p.chieu);
+			n.addProperty("x", Math.round(p.x));
+			n.addProperty("y", Math.round(p.y));
+			n.addProperty("z", Math.round(p.z));
+			o.add("noi", n);
+		} else o.add("noi", JsonNull.INSTANCE);
+		return o;
+	}
+}

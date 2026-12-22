@@ -1,0 +1,16 @@
+{
+ "values": [
+  "minecraft:grass_block",
+  "minecraft:moss_block",
+  "minecraft:pale_moss_block",
+  "minecraft:moss_carpet",
+  "minecraft:podzol",
+  "minecraft:mycelium",
+  "minecraft:rooted_dirt",
+  "#minecraft:leaves",
+  {
+   "id": "biomesoplenty:origin_grass_block",
+   "required": false
+  }
+ ]
+}

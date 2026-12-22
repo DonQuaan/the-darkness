@@ -1,0 +1,35 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:stone_pickaxe"
+  },
+  "title": "Đồ nghề bằng đá",
+  "description": "Ghép cuốc đá: 3 đá cuội + 2 que. Đá ở ngay dưới lớp đất.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "minecraft:stone_pickaxe"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:go",
+ "rewards": {
+  "experience": 10,
+  "loot": [
+   "dqhd:thuong/cup_da"
+  ]
+ }
+}

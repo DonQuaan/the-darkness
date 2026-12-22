@@ -1,0 +1,72 @@
+{
+ "description": {
+  "translate": "enchantment.dq.ky_si",
+  "fallback": "Kỵ Sĩ",
+  "color": "#C792EA"
+ },
+ "supported_items": "#minecraft:enchantable/lunge",
+ "weight": 1,
+ "max_level": 3,
+ "min_cost": {
+  "base": 150,
+  "per_level_above_first": 10
+ },
+ "max_cost": {
+  "base": 200,
+  "per_level_above_first": 10
+ },
+ "anvil_cost": 5,
+ "slots": [
+  "mainhand"
+ ],
+ "effects": {
+  "minecraft:damage": [
+   {
+    "effect": {
+     "type": "minecraft:add",
+     "value": {
+      "type": "minecraft:linear",
+      "base": 0.6,
+      "per_level_above_first": 0.6
+     }
+    },
+    "requirements": {
+     "type": "minecraft:entity_properties",
+     "entity": "attacker",
+     "predicate": {
+      "minecraft:vehicle": {}
+     }
+    }
+   }
+  ],
+  "minecraft:post_attack": [
+   {
+    "affected": "victim",
+    "enchanted": "attacker",
+    "effect": {
+     "type": "minecraft:run_function",
+     "function": "dq:phep/ky_si"
+    },
+    "requirements": {
+     "type": "minecraft:all_of",
+     "terms": [
+      {
+       "type": "minecraft:damage_source_properties",
+       "predicate": {
+        "is_direct": true
+       }
+      },
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "attacker",
+       "predicate": {
+        "minecraft:vehicle": {}
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "exclusive_set": "#dq:loai_tru/tuyet_ky"
+}

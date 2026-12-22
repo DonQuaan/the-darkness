@@ -1,0 +1,55 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:nautilus_shell"
+  },
+  "title": "Hải Vương Đáy Vực",
+  "description": "Nơi: dưới đáy đại dương, sâu ít nhất 12 khối nước. Đặt Obsidian Khóc, cầm Vỏ Ốc Anh Vũ, túi có 16 Tinh Thể Prismarine, 4 Kim Cương; ngồi (Shift) và chuột phải 2 lần. +1.5 tim lần đầu.",
+  "announce_to_chat": false,
+  "frame": "goal"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": {
+     "type": "minecraft:entity_properties",
+     "entity": "this",
+     "predicate": {
+      "minecraft:entity_type": "minecraft:drowned",
+      "minecraft:entity_tags": {
+       "any_of": [
+        "dqboss.hai_vuong"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "c1": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{dq_boss:\"hai_vuong\"}"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0",
+   "c1"
+  ]
+ ],
+ "parent": "dqhd:boss_loi_dieu",
+ "rewards": {
+  "experience": 275,
+  "loot": [
+   "dqhd:thuong/boss_hai_vuong"
+  ]
+ }
+}

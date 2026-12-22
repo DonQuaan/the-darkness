@@ -1,0 +1,57 @@
+{
+ "display": {
+  "icon": {
+   "id": "relics_artifacts:ancient_fragment"
+  },
+  "title": "Di vật cổ",
+  "description": "Nhặt Ancient Fragment rồi ghép bùa (nam châm, lông vũ, nhẫn...). Món để trong túi là có tác dụng.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "relics_artifacts:ancient_fragment",
+       "relics_artifacts:arcane_thread",
+       "relics_artifacts:ashen_idol",
+       "relics_artifacts:binding_dust",
+       "relics_artifacts:broken_relic_piece",
+       "relics_artifacts:charged_core",
+       "relics_artifacts:chrono_watch",
+       "relics_artifacts:echo_dust",
+       "relics_artifacts:feather_pendant",
+       "relics_artifacts:ghast_mantle",
+       "relics_artifacts:magnet_core",
+       "relics_artifacts:ocean_pearl",
+       "relics_artifacts:ring_of_recall",
+       "relics_artifacts:ritual_stone_tier_2",
+       "relics_artifacts:ritual_stone_tier_3",
+       "relics_artifacts:spider_talisman",
+       "relics_artifacts:spirit_ash",
+       "relics_artifacts:torch_charm",
+       "relics_artifacts:travelers_ring",
+       "relics_artifacts:void_crystal",
+       "relics_artifacts:wind_charm"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:rune",
+ "rewards": {
+  "experience": 25,
+  "loot": [
+   "dqhd:thuong/di_vat"
+  ]
+ }
+}

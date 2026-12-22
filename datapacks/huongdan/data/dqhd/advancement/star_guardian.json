@@ -1,0 +1,37 @@
+{
+ "display": {
+  "icon": {
+   "id": "new_ores_26_3_neo:star_signal"
+  },
+  "title": "Star Guardian",
+  "description": "Ghép Star Signal (Core Fragment, Moonstone, Sunstone, kim cương), dùng ban đêm trong hố thiên thạch. Khiên đỡ được sao.",
+  "announce_to_chat": false,
+  "frame": "challenge"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": {
+     "type": "minecraft:entity_properties",
+     "entity": "this",
+     "predicate": {
+      "minecraft:entity_type": "new_ores_26_3_neo:star_guardian"
+     }
+    }
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:thien_thach",
+ "rewards": {
+  "experience": 300,
+  "loot": [
+   "dqhd:thuong/star_guardian"
+  ]
+ }
+}

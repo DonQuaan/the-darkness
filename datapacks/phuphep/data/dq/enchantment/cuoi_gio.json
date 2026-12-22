@@ -1,0 +1,144 @@
+{
+ "description": {
+  "translate": "enchantment.dq.cuoi_gio",
+  "fallback": "Cưỡi Gió",
+  "color": "#FFB13B"
+ },
+ "supported_items": "#dq:phep/canh",
+ "weight": 1,
+ "max_level": 1,
+ "min_cost": {
+  "base": 200,
+  "per_level_above_first": 0
+ },
+ "max_cost": {
+  "base": 300,
+  "per_level_above_first": 0
+ },
+ "anvil_cost": 8,
+ "slots": [
+  "chest"
+ ],
+ "effects": {
+  "minecraft:location_changed": [
+   {
+    "effect": {
+     "id": "dq:phep.cuoi_gio",
+     "type": "minecraft:attribute",
+     "attribute": "minecraft:explosion_knockback_resistance",
+     "amount": -4.0,
+     "operation": "add_value"
+    },
+    "requirements": {
+     "type": "minecraft:entity_properties",
+     "entity": "this",
+     "predicate": {
+      "minecraft:flags": {
+       "is_fall_flying": true
+      }
+     }
+    }
+   }
+  ],
+  "minecraft:tick": [
+   {
+    "effect": {
+     "type": "minecraft:run_function",
+     "function": "dq:phep/cuoi_gio/dem"
+    },
+    "requirements": {
+     "type": "minecraft:entity_properties",
+     "entity": "this",
+     "predicate": {
+      "minecraft:periodic_tick": 20
+     }
+    }
+   },
+   {
+    "effect": {
+     "type": "minecraft:all_of",
+     "effects": [
+      {
+       "type": "minecraft:explode",
+       "block_interaction": "none",
+       "knockback_multiplier": 1.48,
+       "offset": [
+        0.0,
+        -0.3,
+        0.0
+       ],
+       "radius": 0.5,
+       "small_particle": {
+        "type": "minecraft:gust_emitter_small"
+       },
+       "large_particle": {
+        "type": "minecraft:gust_emitter_small"
+       },
+       "sound": "minecraft:entity.wind_charge.wind_burst"
+      },
+      {
+       "type": "minecraft:change_item_damage",
+       "amount": 4.0
+      },
+      {
+       "type": "minecraft:run_function",
+       "function": "dq:phep/cuoi_gio/thoi"
+      }
+     ]
+    },
+    "requirements": {
+     "type": "minecraft:all_of",
+     "terms": [
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "this",
+       "predicate": {
+        "minecraft:type_specific/player": {
+         "input": {
+          "sneak": true
+         }
+        }
+       }
+      },
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "this",
+       "predicate": {
+        "minecraft:flags": {
+         "is_fall_flying": true
+        }
+       }
+      },
+      {
+       "type": "minecraft:entity_scores",
+       "entity": "this",
+       "scores": {
+        "dq.gio": {
+         "max": 0
+        }
+       }
+      },
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "this",
+       "predicate": {
+        "minecraft:equipment": {
+         "chest": {
+          "predicates": {
+           "minecraft:damage": {
+            "durability": {
+             "min": 6
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "exclusive_set": "#dq:loai_tru/canh"
+}

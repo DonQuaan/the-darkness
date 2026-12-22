@@ -1,0 +1,42 @@
+{
+ "display": {
+  "icon": {
+   "id": "new_ores_26_3_neo:ruby"
+  },
+  "title": "Đá quý lạ",
+  "description": "Ruby, Sapphire, Topaz (hiếm hơn kim cương), Angelite, Turmaline, Tanzanite (như kim cương). Đủ bộ giáp có thưởng riêng.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "new_ores_26_3_neo:ruby",
+       "new_ores_26_3_neo:sapphire",
+       "new_ores_26_3_neo:topaz",
+       "new_ores_26_3_neo:angelite",
+       "new_ores_26_3_neo:turmaline",
+       "new_ores_26_3_neo:tanzanite"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:kim_cuong",
+ "rewards": {
+  "experience": 40,
+  "loot": [
+   "dqhd:thuong/da_quy"
+  ]
+ }
+}

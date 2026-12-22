@@ -1,0 +1,41 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:shield"
+  },
+  "title": "Giơ khiên lên",
+  "description": "1 thỏi sắt + 6 ván gỗ. Khiên chặn được tên, sao của boss và nhiều đòn chiêu.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "minecraft:shield",
+       "shields:copper_shield",
+       "shields:gold_shield",
+       "shields:diamond_shield",
+       "shields:netherite_shield"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:sat",
+ "rewards": {
+  "experience": 15,
+  "loot": [
+   "dqhd:thuong/khien"
+  ]
+ }
+}

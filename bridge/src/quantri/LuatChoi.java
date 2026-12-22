@@ -12,7 +12,10 @@ public final class LuatChoi implements DedicatedServerModInitializer {
 	@Override
 	public void onInitializeServer() {
 		DonTheGioi.run(); // phải trước khi thế giới được nạp
-		ServerLifecycleEvents.SERVER_STARTING.register(s -> CanBang.doc());
+		ServerLifecycleEvents.SERVER_STARTING.register(s -> {
+			CanBang.doc();
+			VungBaoVe.doc();
+		});
 		ServerLifecycleEvents.SERVER_STARTED.register(DoKho::mo);
 		ServerLifecycleEvents.SERVER_STARTED.register(TimBoss::mo);
 		TimBoss.dangKy();
@@ -28,6 +31,7 @@ public final class LuatChoi implements DedicatedServerModInitializer {
 		ServerEntityEvents.ENTITY_LOAD.register((e, w) -> {
 			CanBang.khiVaoTheGioi(e);
 			DanLang.khiVaoTheGioi(e);
+			VungBaoVe.khiVaoTheGioi(e);
 		});
 		CommandRegistrationCallback.EVENT.register((d, ctx, env) -> {
 			DoKho.lenh(d);

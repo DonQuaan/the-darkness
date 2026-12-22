@@ -1,0 +1,30 @@
+{
+ "merchant_predicate": {
+  "type": "minecraft:random_chance",
+  "chance": 0.35
+ },
+ "wants": {
+  "id": "minecraft:emerald",
+  "count": {
+   "type": "minecraft:uniform",
+   "min": 40,
+   "max": 64
+  }
+ },
+ "additional_wants": {
+  "id": "minecraft:book"
+ },
+ "gives": {
+  "id": "minecraft:enchanted_book"
+ },
+ "given_item_modifier": [
+  {
+   "type": "minecraft:enchant_randomly",
+   "options": "#dq:bac1",
+   "only_compatible": false
+  }
+ ],
+ "max_uses": 3,
+ "reputation_discount": 0,
+ "xp": 30
+}

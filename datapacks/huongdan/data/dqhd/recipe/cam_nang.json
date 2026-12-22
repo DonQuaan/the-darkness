@@ -1,0 +1,653 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:book",
+  "minecraft:wheat_seeds"
+ ],
+ "result": {
+  "id": "minecraft:written_book",
+  "components": {
+   "minecraft:written_book_content": {
+    "title": "Cẩm nang DQ",
+    "author": "Máy chủ DQ",
+    "pages": [
+     [
+      "",
+      {
+       "text": "CẨM NANG DQ\n",
+       "bold": true,
+       "color": "dark_red"
+      },
+      {
+       "text": "Bắt đầu\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 2
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 2"
+       }
+      },
+      {
+       "text": "Ăn uống\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 3
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 3"
+       }
+      },
+      {
+       "text": "Waystone, balo\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 4
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 4"
+       }
+      },
+      {
+       "text": "Kho đồ\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 5
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 5"
+       }
+      },
+      {
+       "text": "Vũ khí, giáp\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 6
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 6"
+       }
+      },
+      {
+       "text": "Quặng mới\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 7
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 7"
+       }
+      },
+      {
+       "text": "Phù phép mới\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 8
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 8"
+       }
+      },
+      {
+       "text": "Boss\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 9
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 9"
+       }
+      },
+      {
+       "text": "Quái mạnh yếu\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 10
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 10"
+       }
+      },
+      {
+       "text": "Độ khó\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 11
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 11"
+       }
+      },
+      {
+       "text": "Raid\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 12
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 12"
+       }
+      },
+      {
+       "text": "Nether, End\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 14
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 14"
+       }
+      },
+      {
+       "text": "Phím tắt\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 15
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 15"
+       }
+      },
+      {
+       "text": "Dịch chuyển\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 16
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 16"
+       }
+      }
+     ],
+     [
+      "",
+      {
+       "text": "Bắt đầu\n\n",
+       "bold": true,
+       "color": "dark_red"
+      },
+      {
+       "text": "Lấy gỗ, ghép bàn, làm cuốc đá, giường. Bấm L xem cây \"Hành trình DQ\": làm theo từng nút là không lạc."
+      },
+      {
+       "text": "\n\n"
+      },
+      {
+       "text": "Mở trang hướng dẫn",
+       "color": "blue",
+       "underlined": true,
+       "click_event": {
+        "action": "open_url",
+        "url": "https://files.example.com/huong-dan"
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "https://files.example.com/huong-dan"
+       }
+      },
+      {
+       "text": "\n"
+      },
+      {
+       "text": "« Mục lục\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 1
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 1"
+       }
+      }
+     ],
+     [
+      "",
+      {
+       "text": "Ăn uống\n\n",
+       "bold": true,
+       "color": "dark_red"
+      },
+      {
+       "text": "Dao + thớt + nồi (nồi đặt trên lửa). Món Farmer's Delight no lâu, có hiệu ứng."
+      },
+      {
+       "text": "\n\n"
+      },
+      {
+       "text": "« Mục lục\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 1
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 1"
+       }
+      }
+     ],
+     [
+      "",
+      {
+       "text": "Waystone, balo\n\n",
+       "bold": true,
+       "color": "dark_red"
+      },
+      {
+       "text": "Warp Stone + gạch đá = cột mốc về nhà. Balo: da, tơ, rương; bấm B để mở."
+      },
+      {
+       "text": "\n\n"
+      },
+      {
+       "text": "« Mục lục\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 1
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 1"
+       }
+      }
+     ],
+     [
+      "",
+      {
+       "text": "Kho đồ\n\n",
+       "bold": true,
+       "color": "dark_red"
+      },
+      {
+       "text": "Inventory Connector áp dãy rương, thêm Storage Terminal: tìm mọi món một chỗ."
+      },
+      {
+       "text": "\n\n"
+      },
+      {
+       "text": "« Mục lục\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 1
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 1"
+       }
+      }
+     ],
+     [
+      "",
+      {
+       "text": "Vũ khí, giáp\n\n",
+       "bold": true,
+       "color": "dark_red"
+      },
+      {
+       "text": "Katana, thương, lưỡi hái... Giáp Knight/Viking nâng từ giáp sắt. Rune Stone thêm dòng chỉ số."
+      },
+      {
+       "text": "\n\n"
+      },
+      {
+       "text": "« Mục lục\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 1
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 1"
+       }
+      }
+     ],
+     [
+      "",
+      {
+       "text": "Quặng mới\n\n",
+       "bold": true,
+       "color": "dark_red"
+      },
+      {
+       "text": "Bronze, Silver, Steel nung ra thỏi. Đá quý ở sâu. Thiên thạch rơi ban đêm có Moonstone."
+      },
+      {
+       "text": "\n\n"
+      },
+      {
+       "text": "« Mục lục\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 1
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 1"
+       }
+      }
+     ],
+     [
+      "",
+      {
+       "text": "Phù phép mới\n\n",
+       "bold": true,
+       "color": "dark_red"
+      },
+      {
+       "text": "30 phép. Bậc 1: bàn phù phép, thủ thư bậc 5. Bậc 2, 3: rương hiếm, boss."
+      },
+      {
+       "text": "\n\n"
+      },
+      {
+       "text": "Mở trang hướng dẫn",
+       "color": "blue",
+       "underlined": true,
+       "click_event": {
+        "action": "open_url",
+        "url": "https://files.example.com/huong-dan"
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "https://files.example.com/huong-dan"
+       }
+      },
+      {
+       "text": "\n"
+      },
+      {
+       "text": "« Mục lục\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 1
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 1"
+       }
+      }
+     ],
+     [
+      "",
+      {
+       "text": "Boss\n\n",
+       "bold": true,
+       "color": "dark_red"
+      },
+      {
+       "text": "12 boss gọi bằng Obsidian Khóc, xem Sổ Tay Săn Boss. Hạ lần đầu được thêm tim vĩnh viễn."
+      },
+      {
+       "text": "\n\n"
+      },
+      {
+       "text": "Mở trang hướng dẫn",
+       "color": "blue",
+       "underlined": true,
+       "click_event": {
+        "action": "open_url",
+        "url": "https://files.example.com/huong-dan"
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "https://files.example.com/huong-dan"
+       }
+      },
+      {
+       "text": "\n"
+      },
+      {
+       "text": "« Mục lục\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 1
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 1"
+       }
+      }
+     ],
+     [
+      "",
+      {
+       "text": "Quái mạnh yếu\n\n",
+       "bold": true,
+       "color": "dark_red"
+      },
+      {
+       "text": "Quái có hạng: yếu, thường, khoẻ, tinh nhuệ, hung thần. Càng mạnh càng nhiều XP và đồ."
+      },
+      {
+       "text": "\n\n"
+      },
+      {
+       "text": "« Mục lục\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 1
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 1"
+       }
+      }
+     ],
+     [
+      "",
+      {
+       "text": "Độ khó\n\n",
+       "bold": true,
+       "color": "dark_red"
+      },
+      {
+       "text": "Cứ 4-6 ngày game, độ khó tăng một bậc. Giáp xịn và đồ ăn ngon giúp bạn theo kịp."
+      },
+      {
+       "text": "\n\n"
+      },
+      {
+       "text": "« Mục lục\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 1
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 1"
+       }
+      }
+     ],
+     [
+      "",
+      {
+       "text": "Raid\n\n",
+       "bold": true,
+       "color": "dark_red"
+      },
+      {
+       "text": "Ngày 10, 20, 30... quái đánh úp nhà. Nhiều đợt, đợt sau mạnh hơn. Diệt 80% đợt là qua."
+      },
+      {
+       "text": "\n\n"
+      },
+      {
+       "text": "« Mục lục\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 1
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 1"
+       }
+      }
+     ],
+     [
+      "",
+      {
+       "text": "Raid (tiếp)\n\n",
+       "bold": true,
+       "color": "dark_red"
+      },
+      {
+       "text": "Kéo dài 1-3 ngày. Cứ 3 đợt có 1 boss; boss để quá 1 ngày là raid thất bại, không có đồ."
+      },
+      {
+       "text": "\n\n"
+      },
+      {
+       "text": "« Mục lục\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 1
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 1"
+       }
+      }
+     ],
+     [
+      "",
+      {
+       "text": "Nether, End\n\n",
+       "bold": true,
+       "color": "dark_red"
+      },
+      {
+       "text": "Netherite nâng tiếp: sắt, vàng, lục bảo, kim cương. End: rồng Enderia rồi lấy Elytra."
+      },
+      {
+       "text": "\n\n"
+      },
+      {
+       "text": "« Mục lục\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 1
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 1"
+       }
+      }
+     ],
+     [
+      "",
+      {
+       "text": "Phím tắt\n\n",
+       "bold": true,
+       "color": "dark_red"
+      },
+      {
+       "text": "L: hành trình\nJ: bản đồ\nB: balo\nR: công thức món\nU: món dùng làm gì\nK: tắt shader"
+      },
+      {
+       "text": "\n\n"
+      },
+      {
+       "text": "« Mục lục\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 1
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 1"
+       }
+      }
+     ],
+     [
+      "",
+      {
+       "text": "Dịch chuyển\n\n",
+       "bold": true,
+       "color": "dark_red"
+      },
+      {
+       "text": "Gõ /tp <tên bạn> để tới chỗ bạn đó. Ví dụ: /tp Nam"
+      },
+      {
+       "text": "\n\n"
+      },
+      {
+       "text": "Mở trang hướng dẫn",
+       "color": "blue",
+       "underlined": true,
+       "click_event": {
+        "action": "open_url",
+        "url": "https://files.example.com/huong-dan"
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "https://files.example.com/huong-dan"
+       }
+      },
+      {
+       "text": "\n"
+      },
+      {
+       "text": "« Mục lục\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 1
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 1"
+       }
+      }
+     ]
+    ],
+    "resolved": true
+   },
+   "minecraft:custom_data": {
+    "dq_cam_nang": true
+   }
+  }
+ }
+}

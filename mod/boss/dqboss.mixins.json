@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dqboss.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "server": ["EndermanMixin", "LivingEntityMixin", "RuneforgedEliteMixin", "ZombieMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

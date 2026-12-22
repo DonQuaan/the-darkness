@@ -1,0 +1,9 @@
+{
+ "values": [
+  "dq:phep",
+  "dq:set",
+  "dq:chan",
+  "dq:bang",
+  "dq:lua"
+ ]
+}

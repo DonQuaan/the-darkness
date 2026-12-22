@@ -1,0 +1,9 @@
+gui_rendering = false
+level_rendering = true
+
+[general]
+hide_at_full_health = true
+
+[level]
+behind_walls = false
+max_render_distance = 24

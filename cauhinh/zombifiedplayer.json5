@@ -1,0 +1,28 @@
+{
+  // Xác sống người chơi (mod Zombified Player). Đồ nó mặc, sức mạnh, tên, lời nhắn và thời hạn do mod dq-quai lo (config/dq-quai.json, mục xacSong).
+  // Mọi mục "transfer" đều tắt: server giữ đồ khi chết, xác sống không bao giờ cầm đồ thật nên tan đi cũng không ai mất gì.
+  "spawnZombifiedPlayerAfterDeath": true,
+  "transferMainAndOffHandToZombifiedPlayer": false,
+  "transferArmorToZombifiedPlayer": false,
+  "transferInventoryToZombifiedPlayer": false,
+  "transferCuriosOrTrinketItemsToZombifiedPlayer": false,
+  "ignoreKeepInventory": false,
+  "spawnOnAnyDeath": false,
+  "displayNameTagForZombifiedPlayer": true,
+  "randomSkinPlayerNames": ["jeb_", "Dinnerbone"],
+  "naturalSpawning": false,
+  "naturalSpawnWeight": 5,
+  "displayNameTagForNaturalZombifiedPlayers": false,
+  "printSpawnMessageInChat": false,
+  "printSpawnLocationInChat": false,
+  "zombifiedPlayersCanAlwaysBreakDoors": false,
+  "makeTheZombifiedPlayersStronger": false,
+  "makeTheZombifiedPlayersImmuneToFire": false,
+  "limitSkinFetchTries": true,
+  "spawnWhenKilledByInfection": false,
+  "spawnWhenDiedWhileInfected": false,
+  "infectiousModCompatibility": false,
+  "gravestoneCompatibility": false,
+  "useCustomEyeHeight": false,
+  "customEyeHeight": 1.74
+}

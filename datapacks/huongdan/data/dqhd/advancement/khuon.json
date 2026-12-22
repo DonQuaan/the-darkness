@@ -1,0 +1,35 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:netherite_upgrade_smithing_template"
+  },
+  "title": "Nhân bản khuôn rèn",
+  "description": "Khuôn Netherite lấy ở Bastion. Nhân đôi: 7 kim cương + 1 netherrack + khuôn.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "minecraft:netherite_upgrade_smithing_template"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:netherite",
+ "rewards": {
+  "experience": 30,
+  "loot": [
+   "dqhd:thuong/khuon"
+  ]
+ }
+}

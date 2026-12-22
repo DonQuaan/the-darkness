@@ -1,0 +1,54 @@
+{
+ "description": {
+  "translate": "enchantment.dq.voi_rong",
+  "fallback": "Vòi Rồng",
+  "color": "#C792EA"
+ },
+ "supported_items": "#minecraft:enchantable/trident",
+ "weight": 1,
+ "max_level": 1,
+ "min_cost": {
+  "base": 150,
+  "per_level_above_first": 10
+ },
+ "max_cost": {
+  "base": 200,
+  "per_level_above_first": 10
+ },
+ "anvil_cost": 5,
+ "slots": [
+  "mainhand"
+ ],
+ "effects": {
+  "minecraft:post_attack": [
+   {
+    "affected": "victim",
+    "enchanted": "attacker",
+    "effect": {
+     "type": "minecraft:run_function",
+     "function": "dq:phep/voi_rong"
+    },
+    "requirements": {
+     "type": "minecraft:all_of",
+     "terms": [
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "direct_attacker",
+       "predicate": {
+        "minecraft:entity_type": "minecraft:trident"
+       }
+      },
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "attacker",
+       "predicate": {
+        "minecraft:type_specific/player": {}
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "exclusive_set": "#dq:loai_tru/dinh_ba"
+}

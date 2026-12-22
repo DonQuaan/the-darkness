@@ -1,0 +1,6 @@
+{
+  "vung": [
+    { "ten": "Căn cứ", "chieu": "minecraft:overworld", "tu": [-166, -64, -102], "den": [173, 319, 91] }
+  ],
+  "modPha": ["mutantmonsters", "uselessreptile"]
+}

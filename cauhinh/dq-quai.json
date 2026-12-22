@@ -1,0 +1,47 @@
+{
+  "_": [
+    "Quái thù địch sinh TỰ NHIÊN (kể cả phantom, đội tuần tra cướp bóc, zombie vây làng) được quay hạng một lần lúc sinh ra. Không tính: lồng sinh quái, lồng thử thách, trứng, lệnh, quái chuyển đổi, đột kích (raid), boss, và các loài trong boQua.",
+    "Farm: mọi loài trong chiManh và mọi quái sinh ở chỗ không thấy trời chỉ có thể mạnh hơn, không bao giờ yếu. Hạng yếu chỉ còn cho quái ngoài trời ngoài danh sách (zombie, skeleton, nhện...). Con có hạng rơi nặng trong farm thì về máu thường nhưng người hạ vẫn được thưởng.",
+    "tyLe: phần trăm 5 hạng [yếu nhớt, thường, khoẻ, tinh nhuệ, hung thần] tại mỗi mốc ngày; giữa hai mốc nội suy thẳng, sau mốc cuối đứng yên.",
+    "Ngày tính theo mốc của /dokho (world/quantri/dokho.json). mau, satThuong, tocDo, co là hệ số nhân (1 = giữ nguyên); mau tối đa 1.8, satThuong tối đa 1.5.",
+    "co lớn hơn 1 chỉ áp dụng khi quái sinh ngoài trời, để quái trong farm và hang không bị kẹt trần.",
+    "xpHeSo, xpSan: người chơi hạ được nhận thêm max(XP gốc của loài x (xpHeSo - 1), xpSan). rot: số lượt đồ thêm của chính loài đó (phần lẻ là xác suất). qua: xác suất rơi một món trong danh sách qua. kimCuong, sach (bảng sachBang của datapack phuphep): món hiếm, mỗi người nhận xong phải nghỉ hiemNghiGiay giây.",
+    "theEnd: enderman sinh thêm ở The End, chỉ trên sàn mỏng đặt trên khoảng không (bệ farm), đảo tự nhiên gần như không đông thêm, trong công trình (End City, tàu) thì không sinh; chỉ người đã đứng quanh một chỗ (8 khối) đủ dungYen giây mới được sinh thêm, người đi thám hiểm thì không. Cứ nhip tick (0 = tắt) thử thu cột trong tầm tam khối quanh mỗi người, sinh tối đa moiNhip con, giữ tối đa tran con quanh một người."
+  ],
+  "_soDo": [
+    "Đo trước v0.13.0, khi mốc tỷ lệ là ngày 1/50/100 (nay 1/35/70, tỷ lệ mỗi mốc giữ nguyên) và enderman chưa quay hạng. Thứ tự yếu / thường / khoẻ / tinh nhuệ / hung thần. Đòn = số máu người chơi không giáp mất mỗi đòn, đã gồm độ khó theo ngày của quantri (bậc 0, 7, 10 ở ngày 1, 50, 100).",
+    "Zombie: máu 13 / 20 / 24 / 29 / 36. Đòn ngày 1: 2.10 / 3.00 / 3.30 / 3.60 / 4.05. Ngày 50: 2.69 / 3.84 / 4.22 / 4.61 / 5.18. Ngày 100: 2.94 / 4.20 / 4.62 / 5.04 / 5.67.",
+    "Skeleton (tên): máu 13 / 20 / 24 / 29 / 36. Đòn ngày 1: 2.80 / 4.00 / 4.40 / 4.80 / 5.40. Ngày 50: 3.58 / 5.12 / 5.63 / 6.14 / 6.91. Ngày 100: 3.92 / 5.60 / 6.16 / 6.72 / 7.56.",
+    "Nhện: máu 10.4 / 16 / 19.2 / 23.2 / 28.8. Đòn ngày 1: 1.40 / 2.00 / 2.20 / 2.40 / 2.70. Ngày 50: 1.79 / 2.56 / 2.82 / 3.07 / 3.46. Ngày 100: 1.96 / 2.80 / 3.08 / 3.36 / 3.78.",
+    "Trung bình cả bầy theo tỷ lệ gặp, so với quái gốc của Minecraft (máu đã quy đổi phần người chơi đánh yếu đi theo độ khó): ngày 1 máu x0.94, đòn x0.95; ngày 50 máu x1.27, đòn x1.27; ngày 100 máu x1.49, đòn x1.44."
+  ],
+  "tyLe": {
+    "1": [20, 75, 5, 0, 0],
+    "35": [20, 42, 25, 11, 2],
+    "70": [20, 28, 28, 18, 6]
+  },
+  "hang": {
+    "yeu": { "mau": 0.65, "satThuong": 0.7, "tocDo": 0.88, "co": 0.86, "xpHeSo": 1, "xpSan": 0, "rot": 0, "qua": 0 },
+    "khoe": { "mau": 1.2, "satThuong": 1.1, "tocDo": 1.04, "co": 1.04, "xpHeSo": 2, "xpSan": 3, "rot": 0.25, "qua": 0 },
+    "tinhnhue": { "mau": 1.45, "satThuong": 1.2, "tocDo": 1.08, "co": 1.08, "xpHeSo": 4, "xpSan": 12, "rot": 1, "qua": 0.15, "kimCuong": 0.03, "sach": 0.03, "sachBang": "dq:sach/bac1" },
+    "hungthan": { "mau": 1.8, "satThuong": 1.35, "tocDo": 1.12, "co": 1.15, "xpHeSo": 8, "xpSan": 30, "rot": 2, "qua": 0.6, "kimCuong": 0.1, "sach": 0.1, "sachBang": "dq:sach/bac2" }
+  },
+  "qua": ["minecraft:emerald", "minecraft:gold_ingot", "minecraft:iron_ingot", "minecraft:experience_bottle", "minecraft:golden_carrot"],
+  "tyLeDocDon": { "tinhnhue": 0.3, "hungthan": 0.5 },
+  "chiManh": ["minecraft:enderman", "minecraft:zombified_piglin", "minecraft:creeper", "minecraft:slime", "minecraft:magma_cube", "minecraft:guardian", "minecraft:wither_skeleton", "minecraft:blaze", "minecraft:witch", "minecraft:ghast", "minecraft:shulker", "minecraft:drowned", "minecraft:husk", "minecraft:stray", "minecraft:bogged", "minecraft:phantom", "minecraft:piglin", "minecraft:piglin_brute", "minecraft:hoglin", "minecraft:zoglin", "minecraft:endermite", "minecraft:silverfish", "minecraft:pillager", "minecraft:vindicator", "minecraft:evoker", "minecraft:ravager", "minecraft:zombie_villager", "minecraft:cave_spider", "enderzoology:concussion_creeper", "enderzoology:enderminy", "enderzoology:wither_witch", "variantsandventures:verdant", "variantsandventures:thicket", "variantsandventures:murk", "friendsandfoes:iceologer", "friendsandfoes:illusioner"],
+  "boQua": [],
+  "hiemNghiGiay": 180,
+  "theEnd": { "nhip": 5, "thu": 40, "moiNhip": 4, "tran": 48, "tam": 48, "dungYen": 20 },
+  "xacSong": {
+    "_": "Xác sống người chơi (mod Zombified Player). Đồ nó mặc chỉ là bản sao để nhìn. thoiGianHa: người chủ cần chừng này giây đánh đủ lực để hạ. san/tran: mỗi đòn của nó lấy từ san tới tran phần máu tối đa của người chủ. tocDo: hệ số tốc độ chạy; li: phần sức đẩy lùi nó bỏ qua. phut: tự tan sau từng này phút. toiDaMoiNguoi: chết thêm lần nữa thì con cũ tan, kể cả khi nó nằm ở chunk xa. Sức tính theo món đang cầm lúc chết, không tính hiệu ứng thuốc. Bộ số này đo được người đánh cẩn thận thắng khoảng 70 %.",
+    "toiDaMoiNguoi": 1,
+    "phut": 10,
+    "thoiGianHa": 7,
+    "san": 0.13,
+    "tran": 0.195,
+    "tocDo": 1.3,
+    "li": 0.6,
+    "thuong": { "xp": 25, "nghiPhut": 20, "do": { "minecraft:emerald": 2, "minecraft:golden_carrot": 3 } }
+  },
+  "phaoHoa": { "heSo": 2.0 }
+}

@@ -1,0 +1,8 @@
+{
+  "_": "Mod dqraid. chuKyNgay: cứ chừng này ngày trong game (tính từ mốc /dokho) có một raid. tranQuaiSong: số quái raid sống cùng lúc tối đa. heSoMau, heSoSatThuong: nhân cho mọi quái và boss raid. boQua: loài không bao giờ cho vào raid.",
+  "chuKyNgay": 10,
+  "tranQuaiSong": 45,
+  "heSoMau": 1.0,
+  "heSoSatThuong": 1.0,
+  "boQua": ["minecraft:elder_guardian", "minecraft:wither", "minecraft:ender_dragon", "minecraft:giant"]
+}

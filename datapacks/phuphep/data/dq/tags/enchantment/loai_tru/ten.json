@@ -1,0 +1,19 @@
+{
+ "values": [
+  "dq:mua_sao",
+  "dq:bang_lan",
+  "dq:phuong_hoang",
+  {
+   "id": "nova_structures:ghasted",
+   "required": false
+  },
+  {
+   "id": "nova_structures:gravity",
+   "required": false
+  },
+  {
+   "id": "enchantmentsplus:stormstrike",
+   "required": false
+  }
+ ]
+}

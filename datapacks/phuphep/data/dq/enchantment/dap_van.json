@@ -1,0 +1,90 @@
+{
+ "description": {
+  "translate": "enchantment.dq.dap_van",
+  "fallback": "Đạp Vân",
+  "color": "#FFB13B"
+ },
+ "supported_items": "#minecraft:enchantable/foot_armor",
+ "weight": 1,
+ "max_level": 1,
+ "min_cost": {
+  "base": 200,
+  "per_level_above_first": 0
+ },
+ "max_cost": {
+  "base": 300,
+  "per_level_above_first": 0
+ },
+ "anvil_cost": 8,
+ "slots": [
+  "feet"
+ ],
+ "effects": {
+  "minecraft:attributes": [
+   {
+    "id": "dq:phep.dap_van",
+    "attribute": "minecraft:safe_fall_distance",
+    "amount": 3.0,
+    "operation": "add_value"
+   },
+   {
+    "id": "dq:phep.dap_van",
+    "attribute": "minecraft:fall_damage_multiplier",
+    "amount": -0.35,
+    "operation": "add_multiplied_base"
+   }
+  ],
+  "minecraft:tick": [
+   {
+    "effect": {
+     "type": "minecraft:spawn_particles",
+     "particle": {
+      "type": "minecraft:cloud"
+     },
+     "horizontal_position": {
+      "type": "in_bounding_box"
+     },
+     "vertical_position": {
+      "type": "entity_position",
+      "offset": 0.05
+     },
+     "horizontal_velocity": {
+      "movement_scale": 0.0
+     },
+     "vertical_velocity": {
+      "base": 0.0
+     },
+     "speed": 0.0
+    },
+    "requirements": {
+     "type": "minecraft:all_of",
+     "terms": [
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "this",
+       "predicate": {
+        "minecraft:periodic_tick": 6
+       }
+      },
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "this",
+       "predicate": {
+        "minecraft:flags": {
+         "is_on_ground": false,
+         "is_fall_flying": false,
+         "is_flying": false
+        },
+        "minecraft:movement": {
+         "fall_distance": {
+          "min": 1.0
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

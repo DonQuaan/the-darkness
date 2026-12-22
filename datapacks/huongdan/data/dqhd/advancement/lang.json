@@ -1,0 +1,43 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:emerald"
+  },
+  "title": "Tới làng",
+  "description": "Tìm một ngôi làng rồi đổi đồ với dân làng. Thủ thư bậc 5 bán phép mới.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:location",
+   "conditions": {
+    "player": {
+     "type": "minecraft:entity_properties",
+     "entity": "this",
+     "predicate": {
+      "minecraft:location": {
+       "structures": "#minecraft:village"
+      }
+     }
+    }
+   }
+  },
+  "c1": {
+   "trigger": "minecraft:villager_trade"
+  }
+ },
+ "requirements": [
+  [
+   "c0",
+   "c1"
+  ]
+ ],
+ "parent": "dqhd:kham_pha",
+ "rewards": {
+  "experience": 20,
+  "loot": [
+   "dqhd:thuong/lang"
+  ]
+ }
+}

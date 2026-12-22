@@ -1,0 +1,35 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:netherite_ingot"
+  },
+  "title": "Netherite",
+  "description": "Đào Ancient Debris quanh Y 15 (nổ bằng giường hoặc TNT), 4 mảnh + 4 vàng = 1 thỏi.",
+  "announce_to_chat": false,
+  "frame": "goal"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "minecraft:netherite_ingot"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:que_lua",
+ "rewards": {
+  "experience": 80,
+  "loot": [
+   "dqhd:thuong/netherite"
+  ]
+ }
+}

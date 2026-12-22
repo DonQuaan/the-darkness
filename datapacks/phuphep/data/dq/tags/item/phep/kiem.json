@@ -1,0 +1,21 @@
+{
+ "values": [
+  "#minecraft:swords",
+  {
+   "id": "#runeforged:daggers",
+   "required": false
+  },
+  {
+   "id": "#runeforged:rapiers",
+   "required": false
+  },
+  {
+   "id": "#runeforged:greatswords",
+   "required": false
+  },
+  {
+   "id": "#runeforged:scythes",
+   "required": false
+  }
+ ]
+}

@@ -1,7 +1,9 @@
 """Tải mod (server + người chơi) từ Modrinth, kèm phụ thuộc, kiểm sha512; đóng gói zip + mrpack cho bạn bè (tools/goi_client.py).
-  python tools/mods.py [--moi] [--chi-client]   --chi-client: không đụng server-mods/ (chỉ tải lại phần người chơi rồi đóng gói)
+  python tools/mods.py [--moi] [--chi-client] [--thu]
+  Mod mới thêm vào danh sách được giải và ghi thêm vào mods.lock.json; mod cũ giữ nguyên phiên bản. --moi: lấy lại bản mới nhất của tất cả.
+  --chi-client: không đụng server-mods/.   --thu: làm trên mods.lock.moi.json, server-mods-moi/ (không ảnh hưởng bộ đang chạy), không đóng gói.
 """
-import hashlib, json, pathlib, shutil, sys, urllib.parse, urllib.request
+import hashlib, json, pathlib, shutil, sys, urllib.parse, urllib.request, zipfile
 
 from goi_client import dong_goi, goi_hinh
 
@@ -11,14 +13,25 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 BOTH = """fabric-api appleskin clumps trade-cycling farmers-delight-refabricated travelersbackpack waystones
 true-ending trims-overhaul daily-quests useless-reptile lost-relics ecologics rechiseled shippy-ships yet-another-minecraft-bingo little-joys
 farming-for-blockheads weaponsexpanded runeforged shields xercas-tools four-elemental-swords fighting-styles enchantable-staffs
-magical-scepter nycto ender-zoology from-the-fog relics-artifacts mcendgame friends-and-foes variants-and-ventures the-ice-warrior
+magical-scepter nycto ender-zoology relics-artifacts mcendgame friends-and-foes variants-and-ventures the-ice-warrior
 redstone-golem pumpkillagers-quest biomes-o-plenty deadly-deadly-dungeon illager-arena lootr easy-anvils
-enchantments-plus jei jade enchantment-descriptions""".split()
+enchantments-plus jei jade enchantment-descriptions
+enhancedvisuals mutant-monsters ruins-and-towers neworesandarmors server-side-blood-moon zombified-player advanced-netherite bow-infinity-fix
+balkons-weaponmod-legacy knight-armor-and-weapons viking-armor-and-weapons sharpenedswords nether-chested easy-shulker-boxes toms-storage carry-on
+hang-glider elytra-contrails-mod ping-wheel visible-traders respawnable-pets armor-statues medieval-glass music-maker-mod toil-and-trouble""".split()
 SERVER = BOTH + """collective tree-harvester quickleafdecay lithium ferrite-core chunky infinite-trading blossomtpa
 repurposed-structures-fabric structory structory-towers nullscape formations-nether mes-moogs-end-structures moogs-voyager-structures
-dungeons-and-taverns roguelikedungeons mns-moogs-nether-structures mos-moogs-ocean-structures arcana-novum""".split()
+dungeons-and-taverns roguelikedungeons mns-moogs-nether-structures mos-moogs-ocean-structures arcana-novum
+spark skinrestorer netherportalfix double-doors rightclickharvest followers-teleport-too catenary easy-elytra-takeoff
+c2me-fabric structure-layout-optimizer""".split()
+DA_BO = {"from-the-fog"}  # gỡ khỏi file khoá đang có
 # roguelikedungeons: dù là mod "chỉ server", nó đăng ký mục registry đồng bộ; thiếu nó client bị đá ("unknown registry entry: roguelike", thử 22/12)
-CLIENT = BOTH + "sodium iris mouse-tweaks buildprint journeymap ferrite-core roguelikedungeons".split()
+CLIENT = BOTH + """sodium iris mouse-tweaks buildprint journeymap ferrite-core roguelikedungeons
+new-health-bars particular-reforged visuality punchy-fpa continuity entitytexturefeatures entity-model-features lambdynamiclights fallingleaves
+particle-rain wavify explosive-enhancement euphoria-patches elytra-physics better-biome-blend
+ambientsounds sound-physics-remastered presence-footsteps sound coolrain
+entityculling immediatelyfast dynamic-fps badoptimizations obe sodium-extra reeses-sodium-options particle-core modernfix-mvus modmenu
+advancements-fullscreen advancements-search""".split()
 # Có trong danh sách phụ thuộc nhưng người chơi không cần (lọc sau khi giải phụ thuộc, nên --moi cũng không kéo lại):
 CLIENT_BO = {
     "launch-command": "chỉ chạy ở server (Modrinth: client unsupported)",
@@ -32,7 +45,11 @@ GOI_HINH = {"dq-hinh-datapack": ["dungeons-and-taverns", "deadly-deadly-dungeon"
 TAI_NGUYEN = {slug for slugs in GOI_HINH.values() for slug in slugs}
 # Gói hình Polymer của Arcana Novum do server dựng (server để Polymer không tự phát): chép vào them-client nếu có bản mới.
 GOI_POLYMER = (ROOT / ".ai-tmp" / "cauhinh" / "polymer-pack.zip", "dq-hinh-arcana-polymer.zip")
-LOCK = ROOT / "mods.lock.json"  # bản đã thử; chạy với --moi để lấy bản mới nhất
+# Gói hình và shader lấy thẳng từ Modrinth (không đóng lại): người chơi tải từ CDN của Modrinth. Thứ tự gói hình: sau đè trước.
+GOI_NGOAI = {"resourcepacks": ["faithful-64x", "wrf", "fresh-animations"], "shaderpacks": ["complementary-unbound", "solas-shader", "reverie_shader", "light-shaders"]}
+# Datapack lấy từ Modrinth cho server (file chính), bọc thành mod dq-<slug>.jar để datapack của mình (thế giới) luôn đè được; gói hình kèm theo, nếu có, là file thứ hai của cùng phiên bản và đi vào gói người chơi.
+DATAPACK = ["elkonia-frosts-curse", "elkonia-pillagers-conclave"]
+LOCK = ROOT / ("mods.lock.moi.json" if "--thu" in sys.argv else "mods.lock.json")  # bản đã thử; chạy với --moi để lấy bản mới nhất
 
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": "your-game-worker-setup/0.6"})
@@ -47,11 +64,12 @@ def api(path, **query):
     return json.loads(get(url))
 
 
-def resolve(slugs):
+def resolve(slugs, co=()):
+    """Giải phụ thuộc. co: slug đã khoá, giữ nguyên bản cũ."""
     todo, out = list(slugs), {}
     while todo:
         project = api(f"project/{todo.pop(0)}")
-        if project["id"] in out:
+        if project["id"] in out or project["slug"] in co:
             continue
         versions = api(f"project/{project['id']}/version", game_versions=[VERSION], loaders=["fabric"])
         if not versions:  # thư viện chưa đánh dấu bản vá: dùng bản của dòng 26.4 (server test sẽ kiểm)
@@ -62,6 +80,23 @@ def resolve(slugs):
         out[project["id"]] = (project["slug"], next((f for f in ver["files"] if f["primary"]), ver["files"][0]))
         todo += [d["project_id"] for d in ver["dependencies"] if d["dependency_type"] == "required" and d["project_id"]]
     return out.values()
+
+
+def giai_goi(nhom):
+    """[[thư mục, slug, file]] cho gói hình/shader; bản đánh dấu 26.4.1 trước, rồi 26.4."""
+    ra = []
+    for thu_muc, slugs in nhom.items():
+        for slug in slugs:
+            for v in (VERSION, "26.4"):
+                ds = api(f"project/{slug}/version", game_versions=[v])
+                if ds:
+                    break
+            else:
+                raise SystemExit(f"khong co ban {VERSION}: {slug}")
+            ver = next((x for x in ds if x["version_type"] == "release"), ds[0])
+            f = next((f for f in ver["files"] if f["primary"]), ver["files"][0])
+            ra.append([thu_muc, slug, rut(f)])
+    return ra
 
 
 def fetch(files, folder):
@@ -91,25 +126,66 @@ def loc_client(entries):
     return [[slug, f] for slug, f in entries if slug not in CLIENT_BO and slug not in TAI_NGUYEN]
 
 
+def rut(f):
+    return {k: f[k] for k in ("filename", "url", "size", "hashes")}
+
+
+def giai_datapack(slugs):
+    """[[slug, file datapack, file gói hình hoặc null]]"""
+    ra = []
+    for slug in slugs:
+        ds = api(f"project/{slug}/version", game_versions=[VERSION]) or api(f"project/{slug}/version", game_versions=["26.4"])
+        fs = ds[0]["files"]
+        chinh = next((f for f in fs if f["primary"]), fs[0])
+        ra.append([slug, rut(chinh), next((rut(f) for f in fs if f is not chinh and "resource" in f["filename"].lower()), None)])
+    return ra
+
+
+def boc_datapack(lock, tu, den):
+    """Datapack zip -> jar có fabric.mod.json: Fabric nạp như dữ liệu của mod, nằm dưới mọi datapack trong world/datapacks."""
+    for slug, f, _ in lock:
+        with zipfile.ZipFile(tu / f["filename"]) as vao, zipfile.ZipFile(den / f"dq-{slug}.jar", "w", zipfile.ZIP_DEFLATED) as ra:
+            meta = {"schemaVersion": 1, "id": slug, "version": f["hashes"]["sha512"][:8], "name": slug, "environment": "server"}
+            ra.writestr(zipfile.ZipInfo("fabric.mod.json"), json.dumps(meta))
+            for n in vao.namelist():
+                if n.startswith("data/") and not n.endswith("/"):
+                    ra.writestr(zipfile.ZipInfo(n), vao.read(n), zipfile.ZIP_DEFLATED)
+
+
 if __name__ == "__main__":
-    if "--moi" in sys.argv or not LOCK.exists():
-        lock = {side: [[slug, {k: f[k] for k in ("filename", "url", "size", "hashes")}] for slug, f in sorted(resolve(slugs), key=lambda x: x[0])]
-                for side, slugs in (("server", SERVER), ("client", CLIENT))}
-    else:
-        lock = json.loads(LOCK.read_text(encoding="utf-8"))
-    # lock["client"] là danh sách chốt cho người chơi (bộ cài tools/goi_cai.py cũng đọc đúng danh sách này); phiên bản giữ nguyên
-    da_co = {slug for slug, _ in lock["client"]}
-    lock["client"] += [e for e in lock["server"] if e[0] in CLIENT and e[0] not in da_co]  # cùng bản đã khoá của server
+    thu = "--thu" in sys.argv
+    if thu and not LOCK.exists():
+        shutil.copyfile(ROOT / "mods.lock.json", LOCK)
+    lock = {"server": [], "client": []} if "--moi" in sys.argv or not LOCK.exists() else json.loads(LOCK.read_text(encoding="utf-8"))
+    for side in ("server", "client"):
+        lock[side] = [e for e in lock[side] if e[0] not in DA_BO]
+    ban = {slug: f for side in ("server", "client") for slug, f in lock[side]}  # một mod chỉ một bản cho cả hai phía
+    for side, slugs in (("server", SERVER), ("client", CLIENT)):
+        co = {slug for slug, _ in lock[side]}
+        for slug, f in resolve([s for s in slugs if s not in co and s not in CLIENT_BO.keys() | TAI_NGUYEN or side == "server" and s not in co], co):
+            lock[side].append([slug, ban.setdefault(slug, rut(f))])
+            print("them", side, slug, ban[slug]["filename"])
+    lock["server"].sort(key=lambda e: e[0])
     lock["client"] = sorted(loc_client(lock["client"]), key=lambda e: e[0])
+    if [[a, b] for a, b, _ in lock.get("goi", [])] != [[a, b] for a, ds in GOI_NGOAI.items() for b in ds]:
+        lock["goi"] = giai_goi(GOI_NGOAI)
+    if [a for a, *_ in lock.get("datapack", [])] != DATAPACK:
+        lock["datapack"] = giai_datapack(DATAPACK)
     LOCK.write_text(json.dumps(lock, indent=1), encoding="utf-8")
+    duoi = "-moi" if thu else ""
     if "--chi-client" not in sys.argv:
-        fetch(lock["server"], "server-mods")
+        fetch(lock["server"], "server-mods" + duoi)
+        boc_datapack(lock["datapack"], fetch([[s, f] for s, f, _ in lock["datapack"]], "server-datapacks" + duoi), ROOT / ("server-mods" + duoi))
+    if thu:
+        raise SystemExit
     client = fetch(lock["client"], "client-mods")
+    goi_lock = [["resourcepacks", s, f] for s, _, f in lock["datapack"] if f] + lock["goi"]
+    goi = fetch([[slug, f] for _, slug, f in goi_lock], "client-goi")
     thu_muc = ROOT / "them-client" / "resourcepacks"
-    goi_hinh(thu_muc, GOI_HINH, ROOT / "server-mods", lock["server"])
+    goi_hinh(thu_muc, GOI_HINH, ROOT / "server-mods", lock["server"], sorted((ROOT / "them-client").glob("lang-*")))
     nguon, ten = GOI_POLYMER
     if nguon.is_file():
         shutil.copyfile(nguon, thu_muc / ten)
     elif not (thu_muc / ten).is_file():
         raise SystemExit(f"thieu goi hinh Arcana: {nguon}")
-    dong_goi(client, lock["client"], ROOT / "tunnel" / "dist", ROOT / "them-client")
+    dong_goi(client, lock["client"], ROOT / "tunnel" / "dist", ROOT / "them-client", goi, goi_lock)

@@ -1,0 +1,55 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:snowball"
+  },
+  "title": "Băng Vương Tuyết Vực",
+  "description": "Nơi: ở vùng tuyết phủ, trên mặt đất. Đặt Obsidian Khóc, cầm Cầu Tuyết, túi có 8 Băng Xanh, 4 Kim Cương; ngồi (Shift) và chuột phải 2 lần. +1.5 tim lần đầu.",
+  "announce_to_chat": false,
+  "frame": "goal"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": {
+     "type": "minecraft:entity_properties",
+     "entity": "this",
+     "predicate": {
+      "minecraft:entity_type": "minecraft:frostbite",
+      "minecraft:entity_tags": {
+       "any_of": [
+        "dqboss.bang_vuong"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "c1": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{dq_boss:\"bang_vuong\"}"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0",
+   "c1"
+  ]
+ ],
+ "parent": "dqhd:boss_heo_vuong",
+ "rewards": {
+  "experience": 225,
+  "loot": [
+   "dqhd:thuong/boss_bang_vuong"
+  ]
+ }
+}

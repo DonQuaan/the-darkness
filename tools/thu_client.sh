@@ -14,6 +14,7 @@
 # Biến môi trường:
 #   GOI=zip (mặc định mods-cho-ban-be.zip)   LOAI="waystones sodium" (xoá jar có tên chứa các chữ này: thử thiếu mod)
 #   OPTIONS=file options.txt đặt sẵn         DQ=1: vào bằng tên example.com, mod duongham chuyển qua relay WebSocket cục bộ tới server thử
+#   MEM=6g: trần bộ nhớ của container client
 #   EGL=1: SDL dùng EGL thay GLX (Xvfb thiếu visual GLX thì cần)
 #   GOIJSON=thư-mục có goi.json: dựng bằng http server tạm, duongham so mod với đó (thử màn hình "Thiếu N mod")
 # Luật chung: tối đa 2 container nhãn mcthu cho mọi lượt chạy (server + client của mình là 2), client cần >= 5,5 GB RAM trống.
@@ -90,8 +91,8 @@ khoi(){
     ngu 2
   done
   [ "${OK:-0}" = 1 ] || { echo "het cho/het RAM, goi lai sau"; exit 75; }
-  D rm -f "mcthu-$T" >/dev/null 2>&1
-  D run -d --name "mcthu-$T" --label mcthu --memory 5g --memory-swap 5g --cpus 4 --entrypoint bash \
+  D rm -f -v "mcthu-$T" >/dev/null 2>&1
+  D run -d --name "mcthu-$T" --label mcthu --memory "${MEM:-5g}" --memory-swap "${MEM:-5g}" --cpus 4 --entrypoint bash \
     -e TARGET="$IP:25565" -e TEN="ThuClient" -e RAM="$RAM" -e DQ="${DQ:-0}" -e SDL_VIDEO_FORCE_EGL="${EGL:-0}" \
     -v "$CACHE:/cache" -v "$GAME:/game" -v "$OUT:/out" -v "$V/tools:/tools:ro" "${MOUNT[@]}" "$IMG" /tools/thu_client.sh _trong >/dev/null
   W rmdir /tmp/thu.khoa
@@ -111,7 +112,7 @@ bam) D exec -e DISPLAY=:99 "mcthu-$T" xdotool mousemove "${3:?}" "${4:?}" click 
 gom) gom "${3:?}";;
 doi) for i in $(seq 1 54); do W test -f "$OUT/t0" && { echo "client $T da chay java"; exit 0; }; ngu 10; done; echo "client $T chua chay"; exit 75;;
 cho) for i in $(seq 1 54); do SLOG "${3:?}" | grep -q "Done (" && { echo "server $3 san sang"; exit 0; }; ngu 10; done; echo "server $3 chua san sang"; exit 75;;
-down) D rm -f "mcthu-$T" >/dev/null 2>&1; W bash -c 'rm -rf "/opt/thu/${1:?}-client"' _ "$T"; echo "da tat client $T";;
+down) D rm -f -v "mcthu-$T" >/dev/null 2>&1; W bash -c 'rm -rf "/opt/thu/${1:?}-client"' _ "$T"; echo "da tat client $T";;
 chay)
   S=${3:?}; PHUT=${4:-3}; RAM=${5:-4G}
   khoi "$S" "$RAM" || exit $?
@@ -141,6 +142,6 @@ chay)
     echo "so dong server ghi roi-ket-noi: $(grep -c 'ThuClient lost connection\|ThuClient left the game' "$OUTW/server.log")"
     tail -n 1 "$OUTW/rss.csv" 2>/dev/null | sed 's/^/rss cuoi (giay,rss_mb,hwm_mb): /'; cat "$OUTW/docker-stats.txt"; } | tee "$OUTW/tom-tat.txt"
   # trả chỗ cho lượt chạy khác
-  D rm -f "mcthu-$T" >/dev/null 2>&1; echo "da tat container client (thu muc tam /opt/thu/$T-client con lai de xem; 'down' de xoa)";;
+  D rm -f -v "mcthu-$T" >/dev/null 2>&1; echo "da tat container client (thu muc tam /opt/thu/$T-client con lai de xem; 'down' de xoa)";;
 *) echo "khong ro lenh"; exit 2;;
 esac

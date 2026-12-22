@@ -19,9 +19,17 @@ RUN mkdir -p /opt/san && cd /opt/san \
 ENV FABRIC_LAUNCHER=/opt/fabric.jar
 
 # Mod tải sẵn từ Modrinth (đã kiểm sha512); itzg chép /mods vào /data/mods mỗi lần chạy.
-COPY server-mods /mods
+# Chia bốn lớp: đứt mạng khi đẩy lên chỉ phải gửi lại một phần, đổi vài mod cũng chỉ đẩy lại lớp đó (phat_hanh.sh đếm lại đủ số mod).
+COPY server-mods/[A-Ca-c]* /mods/
+COPY server-mods/[D-Hd-h]* /mods/
+COPY server-mods/[I-Pi-p]* /mods/
+COPY server-mods/[Q-Zq-z]* /mods/
 # Mod quản trị tự viết (mã nguồn: bridge/)
 COPY bridge/dist /mods
+COPY mod/boss/dist /mods
+COPY mod/quai/dist /mods
+COPY mod/canbang/dist /mods
+COPY mod/raid/dist /mods
 COPY datapacks /datapacks
 # Cấu hình mod của mình, đè lên /data/config mỗi lần bật
 COPY cauhinh /cauhinh

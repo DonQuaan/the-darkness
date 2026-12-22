@@ -1,0 +1,140 @@
+{
+ "description": {
+  "translate": "enchantment.dq.dich_anh",
+  "fallback": "Dịch Ảnh",
+  "color": "#FFB13B"
+ },
+ "supported_items": "#dq:phep/kiem",
+ "weight": 1,
+ "max_level": 1,
+ "min_cost": {
+  "base": 200,
+  "per_level_above_first": 0
+ },
+ "max_cost": {
+  "base": 300,
+  "per_level_above_first": 0
+ },
+ "anvil_cost": 8,
+ "slots": [
+  "mainhand"
+ ],
+ "effects": {
+  "minecraft:damage": [
+   {
+    "effect": {
+     "type": "minecraft:add",
+     "value": 4.0
+    },
+    "requirements": {
+     "type": "minecraft:all_of",
+     "terms": [
+      {
+       "type": "minecraft:all_of",
+       "terms": [
+        {
+         "type": "minecraft:damage_source_properties",
+         "predicate": {
+          "is_direct": true
+         }
+        },
+        {
+         "type": "minecraft:entity_properties",
+         "entity": "attacker",
+         "predicate": {
+          "minecraft:type_specific/player": {}
+         }
+        },
+        {
+         "type": "minecraft:entity_properties",
+         "entity": "attacker",
+         "predicate": {
+          "minecraft:flags": {
+           "is_sneaking": true
+          }
+         }
+        },
+        {
+         "type": "minecraft:inverted",
+         "term": {
+          "type": "minecraft:entity_properties",
+          "entity": "attacker",
+          "predicate": {
+           "minecraft:vehicle": {}
+          }
+         }
+        }
+       ]
+      },
+      {
+       "type": "minecraft:int_value_check",
+       "value": {
+        "type": "minecraft:score",
+        "target": {
+         "type": "minecraft:fixed",
+         "name": "#gio"
+        },
+        "score": "dq.t"
+       },
+       "test": {
+        "min": {
+         "type": "minecraft:score",
+         "target": "attacker",
+         "score": "dq.hoi.anh"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "minecraft:post_attack": [
+   {
+    "affected": "victim",
+    "enchanted": "attacker",
+    "effect": {
+     "type": "minecraft:run_function",
+     "function": "dq:phep/dich_anh"
+    },
+    "requirements": {
+     "type": "minecraft:all_of",
+     "terms": [
+      {
+       "type": "minecraft:damage_source_properties",
+       "predicate": {
+        "is_direct": true
+       }
+      },
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "attacker",
+       "predicate": {
+        "minecraft:type_specific/player": {}
+       }
+      },
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "attacker",
+       "predicate": {
+        "minecraft:flags": {
+         "is_sneaking": true
+        }
+       }
+      },
+      {
+       "type": "minecraft:inverted",
+       "term": {
+        "type": "minecraft:entity_properties",
+        "entity": "attacker",
+        "predicate": {
+         "minecraft:vehicle": {}
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "exclusive_set": "#dq:loai_tru/tuyet_ky"
+}

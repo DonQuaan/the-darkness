@@ -1,0 +1,129 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:enchanted_book"
+  },
+  "title": "Phép của DQ",
+  "description": "Kiếm một món mang phép mới (bậc 1: bàn phù phép, thủ thư bậc 5; bậc cao hơn: rương hiếm, boss). Danh sách 30 phép ở trang web.",
+  "announce_to_chat": false,
+  "frame": "goal"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "minecraft:enchanted_book",
+      "predicates": {
+       "minecraft:stored_enchantments": [
+        {
+         "enchantments": "#dq:bac1"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "c1": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "minecraft:enchanted_book",
+      "predicates": {
+       "minecraft:stored_enchantments": [
+        {
+         "enchantments": "#dq:bac2"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "c2": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "minecraft:enchanted_book",
+      "predicates": {
+       "minecraft:stored_enchantments": [
+        {
+         "enchantments": "#dq:bac3"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "c3": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:enchantments": [
+        {
+         "enchantments": "#dq:bac1"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "c4": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:enchantments": [
+        {
+         "enchantments": "#dq:bac2"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "c5": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:enchantments": [
+        {
+         "enchantments": "#dq:bac3"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0",
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5"
+  ]
+ ],
+ "parent": "dqhd:phu_phep",
+ "rewards": {
+  "experience": 40,
+  "loot": [
+   "dqhd:thuong/phep_moi"
+  ]
+ }
+}

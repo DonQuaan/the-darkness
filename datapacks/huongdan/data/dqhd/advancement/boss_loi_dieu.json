@@ -1,0 +1,55 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:feather"
+  },
+  "title": "Lôi Vũ Thiên Điểu",
+  "description": "Nơi: ngoài trời Overworld từ độ cao Y 80 trở lên, lúc đang mưa hoặc giông. Đặt Obsidian Khóc, cầm Lông Vũ, túi có 4 Cột Thu Lôi, 4 Màng Phantom; ngồi (Shift) và chuột phải 2 lần. +1.5 tim lần đầu.",
+  "announce_to_chat": false,
+  "frame": "goal"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": {
+     "type": "minecraft:entity_properties",
+     "entity": "this",
+     "predicate": {
+      "minecraft:entity_type": "minecraft:phantom",
+      "minecraft:entity_tags": {
+       "any_of": [
+        "dqboss.loi_dieu"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "c1": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{dq_boss:\"loi_dieu\"}"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0",
+   "c1"
+  ]
+ ],
+ "parent": "dqhd:boss_bang_vuong",
+ "rewards": {
+  "experience": 250,
+  "loot": [
+   "dqhd:thuong/boss_loi_dieu"
+  ]
+ }
+}

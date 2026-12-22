@@ -1,0 +1,2 @@
+particle bubble ~ ~0.6 ~ 0.4 0.4 0.4 0.05 8
+particle dolphin ~ ~0.6 ~ 0.5 0.4 0.5 0 6

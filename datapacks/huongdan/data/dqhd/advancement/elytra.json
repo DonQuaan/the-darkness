@@ -1,0 +1,35 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:elytra"
+  },
+  "title": "Đôi cánh",
+  "description": "Elytra ở tàu cạnh End City. Mặc vào chỗ áo giáp.",
+  "announce_to_chat": false,
+  "frame": "goal"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "minecraft:elytra"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:cuoi_the_gioi",
+ "rewards": {
+  "experience": 100,
+  "loot": [
+   "dqhd:thuong/elytra"
+  ]
+ }
+}

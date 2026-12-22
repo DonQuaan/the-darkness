@@ -19,10 +19,11 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-/** Đọc config/quantri-canbang.json: hệ số sát thương từng vũ khí, máu và sát thương từng loại quái. */
+/** Đọc config/quantri-canbang.json: hệ số sát thương từng vũ khí, từng loại đạn (rìu ném không nhớ vũ khí nào bắn ra), máu và sát thương từng loại quái. */
 final class CanBang {
 	private static final Identifier MAU = Identifier.fromNamespaceAndPath("quantri", "canbang/mau");
 	private static final Map<Item, Double> vuKhi = new HashMap<>();
+	private static final Map<EntityType<?>, Double> dan = new HashMap<>();
 	private static final Map<EntityType<?>, Double> mau = new HashMap<>();
 	private static final Map<EntityType<?>, Double> satThuong = new HashMap<>();
 
@@ -34,6 +35,7 @@ final class CanBang {
 
 	static void doc(Path file) {
 		vuKhi.clear();
+		dan.clear();
 		mau.clear();
 		satThuong.clear();
 		if (!Files.exists(file)) return;
@@ -48,15 +50,20 @@ final class CanBang {
 			Item item = BuiltInRegistries.ITEM.getOptional(id).orElseThrow(() -> new IllegalArgumentException("khong co item nay"));
 			vuKhi.put(item, heSo(v));
 		});
+		tungMuc(goc, "dan", (id, v) -> dan.put(loai(id), heSo(v)));
 		tungMuc(goc, "quai", (id, v) -> {
-			EntityType<?> loai = BuiltInRegistries.ENTITY_TYPE.getOptional(id).orElseThrow(() -> new IllegalArgumentException("khong co quai nay"));
+			EntityType<?> loai = loai(id);
 			JsonObject o = v.getAsJsonObject();
 			double m = o.has("mau") ? heSo(o.get("mau")) : 1;
 			double s = o.has("satThuong") ? heSo(o.get("satThuong")) : 1;
 			mau.put(loai, m);
 			satThuong.put(loai, s);
 		});
-		Bridge.LOG.info("[CanBang] {} vu khi, {} quai", vuKhi.size(), mau.size());
+		Bridge.LOG.info("[CanBang] {} vu khi, {} dan, {} quai", vuKhi.size(), dan.size(), mau.size());
+	}
+
+	private static EntityType<?> loai(Identifier id) {
+		return BuiltInRegistries.ENTITY_TYPE.getOptional(id).orElseThrow(() -> new IllegalArgumentException("khong co loai nay"));
 	}
 
 	private static void tungMuc(JsonObject goc, String nhom, BiConsumer<Identifier, JsonElement> lam) {
@@ -82,6 +89,10 @@ final class CanBang {
 
 	static double vuKhi(ItemStack s) {
 		return vuKhi.getOrDefault(s.getItem(), 1.0);
+	}
+
+	static double dan(Entity e) {
+		return e == null ? 1 : dan.getOrDefault(e.getType(), 1.0);
 	}
 
 	static double satThuong(EntityType<?> t) {

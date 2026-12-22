@@ -1,0 +1,35 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:crafting_table"
+  },
+  "title": "Cây gỗ đầu tiên",
+  "description": "Đấm cây lấy gỗ rồi ghép Bàn chế tạo (4 ván gỗ).",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "minecraft:crafting_table"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:root",
+ "rewards": {
+  "experience": 10,
+  "loot": [
+   "dqhd:thuong/go"
+  ]
+ }
+}

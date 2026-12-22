@@ -1,0 +1,35 @@
+{
+ "display": {
+  "icon": {
+   "id": "advancednetherite:netherite_diamond_ingot"
+  },
+  "title": "Netherite Kim Cương",
+  "description": "1 thỏi Netherite Lục Bảo + 4 kim cương. Đỉnh của trang bị.",
+  "announce_to_chat": false,
+  "frame": "challenge"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "advancednetherite:netherite_diamond_ingot"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:nether_ngoc",
+ "rewards": {
+  "experience": 200,
+  "loot": [
+   "dqhd:thuong/nether_kim"
+  ]
+ }
+}

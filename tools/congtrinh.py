@@ -4,9 +4,9 @@ Mỗi mod vốn tự rải theo lưới riêng nên cộng lại vừa dày vừ
 ít nhất `separation` chunk, và lưới đồ nhỏ tránh lưới công trình lớn. Minecraft chọn theo trọng số, không hợp địa hình thì thử cái khác.
 Làng, stronghold, thành cổ, trial chamber, biệt thự, đền biển, pháo đài, bastion của vanilla giữ nguyên (lưới chung tránh chúng).
 Trọng số: mỗi mod/nhóm có tổng cố định trong lưới (bảng OW_*, NETHER_*) để mod nhiều bộ không át mod ít bộ; trong nhóm chia theo tần suất gốc.
-Dùng: python -I tools/congtrinh.py [thư mục ra]
+Dùng: python -I tools/congtrinh.py [thư mục ra]      DQ_MODS=server-mods-moi: đọc bộ mod đang thử thay cho server-mods/
 """
-import json, math, pathlib, re, shutil, sys, zipfile
+import json, math, os, pathlib, re, shutil, sys, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PACK = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "datapacks" / "congtrinh"
@@ -52,9 +52,9 @@ END_SETS = ["minecraft:end_cities", "nullscape:crashed_ship", "nullscape:dragon_
 # Công trình khó (hầm ngục, tháp pháp sư, đấu trường) có tổng nhỏ nên hiếm; tên bộ liệt kê ở dưới, mọi bộ của mod mới phải có chỗ (có kiểm).
 OW_TOTAL = {
     "lon": {"mvs": 70, "nova_structures": 110, "structory": 32, "structory_towers": 24, "relics_artifacts": 24, "friendsandfoes": 18,
-            "ecologics": 5, "magicalscepter": 5, "icewarrior": 8, "ddd": 12, "illager_arena": 6},
-    "nho": {"mvs": 55, "nova_structures": 35, "structory": 10, "lunareclipse.watching": 24},
-    "bien": {"mos": 70, "nova_structures": 14, "relics_artifacts": 6},
+            "ecologics": 5, "magicalscepter": 5, "icewarrior": 8, "ddd": 12, "illager_arena": 6, "rnt": 44, "elkonia": 14},
+    "nho": {"mvs": 55, "nova_structures": 35, "structory": 10, "rnt": 16},
+    "bien": {"mos": 70, "nova_structures": 14, "relics_artifacts": 6, "rnt": 10},
 }
 OW_SETS = {
     "lon": f"""{NOVA}:villages {NOVA}:taverns {NOVA}:crypts {NOVA}:small_overworld_dungeons {NOVA}:firewatch_towers
@@ -66,11 +66,11 @@ OW_SETS = {
         relics_artifacts:ruined_watchtower relics_artifacts:sky_monolith relics_artifacts:the_collector friendsandfoes:citadel
         friendsandfoes:iceologer_cabin friendsandfoes:illusioner_shack friendsandfoes:illusioner_training_grounds
         magicalscepter:old_taiga_cabins ecologics:desert_ruins icewarrior:ice_guard_tower_structureset
-        icewarrior:ice_guard_tower_low_structureset""".split(),
+        icewarrior:ice_guard_tower_low_structureset rnt:ancient rnt:badlands rnt:challenge_towers rnt:illusionist rnt:pale_garden
+        rnt:prehistoric rnt:scott rnt:triton elkonia:ice_castle/village""".split(),
     "nho": f"""{NOVA}:wells {NOVA}:witch_huts {NOVA}:small_cave_structures {NOVA}:wild_ruin
-        {NOVA}:illager_camps structory:ruin_quiet structory:outcast_villager lunareclipse.watching:letter/base
-        lunareclipse.watching:mossy_pyramid/base lunareclipse.watching:sand_pyramid/base lunareclipse.watching:wooden_cross/base""".split(),
-    "bien": f"{NOVA}:conduit_ruin {NOVA}:ocean_structures {NOVA}:trident_trial_monument relics_artifacts:sea_skeleton".split(),
+        {NOVA}:illager_camps structory:ruin_quiet structory:outcast_villager rnt:obelisks rnt:trenches""".split(),
+    "bien": f"{NOVA}:conduit_ruin {NOVA}:ocean_structures {NOVA}:trident_trial_monument relics_artifacts:sea_skeleton rnt:cages".split(),
 }
 # Công trình khó nhân thêm hệ số < 1 (trước khi chuẩn hoá nhóm) để hiếm hơn cùng nhóm
 HARD = {"ddd:dddtowers": 0.5, "ddd:dddungeons": 0.4, f"{NOVA}:illager_manor": 0.6,
@@ -79,10 +79,13 @@ HARD = {"ddd:dddtowers": 0.5, "ddd:dddungeons": 0.4, f"{NOVA}:illager_manor": 0.
 # bộ của mod cũ/mới bị thay bằng lưới chung hoặc loại bỏ: ghi rỗng để các công trình khác vẫn tham chiếu được
 RETIRED = [f"{NOVA}:strongholds_bunker", f"{NOVA}:badlands_miner_outpost_mineshafts"]
 NEW_NS = {NOVA, "ddd", "illager_arena", "structory", "structory_towers", "relics_artifacts", "friendsandfoes", "magicalscepter",
-          "ecologics", "icewarrior", "lunareclipse.watching", "mos", "mns"}
+          "ecologics", "icewarrior", "mos", "mns", "rnt", "elkonia", "elkonia_pc"}
 # bộ của mod mới không nằm ở Overworld (End/Nether xử lý ở trên) hoặc là đồng tâm (giữ nguyên)
 ELSEWHERE = {f"{NOVA}:end_castle", f"{NOVA}:end_lighthouses", f"{NOVA}:end_ship", f"{NOVA}:nether_structures", f"{NOVA}:nether_encampments",
-             "structory_towers:nether_towers", "structory_towers:end_towers"}
+             "structory_towers:nether_towers", "structory_towers:end_towers",
+             "rnt:sculk"}  # ống sculk nhỏ dưới lòng đất Deep Dark: giữ nguyên
+# Lâu đài boss của Elkonia: rất to nên có lưới riêng (bản đồ của người vẽ bản đồ tìm nhanh) và tránh xa lưới công trình lớn: (spacing, separation, salt, cách)
+LAU_DAI = {"elkonia:ice_castle/ice_castle": (60, 32, 26020611, 9), "elkonia_pc:pillagers_conclave": (40, 20, 711260313, 9)}
 
 
 def grid(spacing, separation, salt, avoid=None, chunks=0, far=0):
@@ -96,7 +99,7 @@ def grid(spacing, separation, salt, avoid=None, chunks=0, far=0):
 
 def main():
     sets, slopes = {}, {}
-    for jar in sorted((ROOT / "server-mods").glob("*.jar")):
+    for jar in sorted((ROOT / os.environ.get("DQ_MODS", "server-mods")).glob("*.jar")):
         with zipfile.ZipFile(jar) as z:
             for f in z.namelist():
                 m = re.fullmatch(r"data/([^/]+)/worldgen/structure_set/(.+)\.json", f)
@@ -166,7 +169,7 @@ def main():
     for g, ids in OW_SETS.items():
         for i in ids:
             groups[g].setdefault(i.split(":")[0], []).append(i)
-    claimed = {i for g in groups.values() for ids in g.values() for i in ids} | set(RETIRED) | ELSEWHERE | used
+    claimed = {i for g in groups.values() for ids in g.values() for i in ids} | set(RETIRED) | set(LAU_DAI) | ELSEWHERE | used
     stray = sorted(i for i in sets if i.split(":")[0] in NEW_NS and i not in claimed)
     assert not stray, f"bộ công trình của mod mới chưa có chỗ trong lưới: {stray}"
     for g in ("lon", "nho", "bien"):
@@ -178,6 +181,10 @@ def main():
     out["congtrinh:ow_lon"] = (out["congtrinh:ow_lon"][0], grid(32, 16, 71830214, "minecraft:villages", 8))
     out["congtrinh:ow_nho"] = (out["congtrinh:ow_nho"][0], grid(18, 9, 71830215, "congtrinh:ow_lon", 5))
     out["congtrinh:ow_bien"] = (out["congtrinh:ow_bien"][0], grid(26, 13, 71830216, "minecraft:ocean_monuments", 6))
+
+    for i, (spacing, separation, salt, cach) in LAU_DAI.items():
+        if i in sets:
+            out[i] = ({s["structure"]: s["weight"] for s in sets[i]["structures"]}, grid(spacing, separation, salt, "congtrinh:ow_lon", cach))
 
     shutil.rmtree(PACK, ignore_errors=True)
     # lưới cũ để rỗng chứ không xóa: vài công trình khác khai báo phải tránh các lưới này

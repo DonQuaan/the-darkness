@@ -1,0 +1,1 @@
+{"schemaVersion": 1, "id": "dq_kiemphep", "version": "0.0.1", "name": "Kiem phep", "environment": "server", "entrypoints": {"server": ["dqthu.KiemPhep"]}, "mixins": ["dqthu.mixins.json"], "depends": {"fabric-api": "*"}}

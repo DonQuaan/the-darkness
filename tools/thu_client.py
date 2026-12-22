@@ -2,7 +2,7 @@
 """Tải và dựng lệnh chạy client Minecraft 26.4.1 + Fabric 0.20.1 (không cửa sổ). Chỉ dùng thư viện chuẩn; chạy trong WSL/container.
   thu_client.py tai <cache>                                  tải client, thư viện, assets, Fabric (kiểm sha1)
   thu_client.py lenh <cache> <gamedir> <host:port> <tên> <ram>   in lệnh java, mỗi đối số cách nhau bằng NUL
-  thu_client.py giainen <zip> <gamedir>                      xoá mods/ cũ trong gamedir rồi giải nén mods/, resourcepacks/, shaderpacks/ từ gói
+  thu_client.py giainen <zip> <gamedir>                      xoá mods/ cũ trong gamedir rồi giải nén mods/, resourcepacks/, shaderpacks/, config/ từ gói
   thu_client.py relay <cổng> <host:port>                     thay Cloudflare Worker khi thử: nhận WebSocket của mod duongham rồi chuyển byte tới server thử
 Biến môi trường cho "lenh": DUONGHAM_URL (mặc định một địa chỉ chết, để không bao giờ nối ra ngoài), DUONGHAM_GOI (địa chỉ goi.json cục bộ).
 """
@@ -147,12 +147,12 @@ def lenh(cache, game, addr, ten, ram):
 
 def giainen(zip_path, game):
     n = 0
-    for loai in ("mods", "resourcepacks", "shaderpacks"):
+    for loai in ("mods", "resourcepacks", "shaderpacks", "config"):
         shutil.rmtree(game / loai, ignore_errors=True)
     with zipfile.ZipFile(zip_path) as z:
         for i in z.infolist():
             loai = i.filename.split("/")[0]
-            if loai in ("mods", "resourcepacks", "shaderpacks") and not i.is_dir():
+            if loai in ("mods", "resourcepacks", "shaderpacks", "config") and not i.is_dir():
                 dst = (game / i.filename).resolve()
                 if (game / loai).resolve() not in dst.parents:
                     raise SystemExit(f"duong dan la: {i.filename}")

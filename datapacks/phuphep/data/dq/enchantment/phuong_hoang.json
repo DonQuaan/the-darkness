@@ -1,0 +1,114 @@
+{
+ "description": {
+  "translate": "enchantment.dq.phuong_hoang",
+  "fallback": "Phượng Hoàng Tiễn",
+  "color": "#FFB13B"
+ },
+ "supported_items": "#dq:phep/cung_no",
+ "weight": 1,
+ "max_level": 1,
+ "min_cost": {
+  "base": 200,
+  "per_level_above_first": 0
+ },
+ "max_cost": {
+  "base": 300,
+  "per_level_above_first": 0
+ },
+ "anvil_cost": 8,
+ "slots": [
+  "mainhand"
+ ],
+ "effects": {
+  "minecraft:damage": [
+   {
+    "effect": {
+     "type": "minecraft:add",
+     "value": 1.66
+    },
+    "requirements": {
+     "type": "minecraft:all_of",
+     "terms": [
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "direct_attacker",
+       "predicate": {
+        "minecraft:entity_type": "#minecraft:arrows"
+       }
+      },
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "attacker",
+       "predicate": {
+        "minecraft:type_specific/player": {}
+       }
+      },
+      {
+       "type": "minecraft:int_value_check",
+       "value": {
+        "type": "minecraft:score",
+        "target": {
+         "type": "minecraft:fixed",
+         "name": "#gio"
+        },
+        "score": "dq.t"
+       },
+       "test": {
+        "min": {
+         "type": "minecraft:score",
+         "target": "attacker",
+         "score": "dq.hoi.hoang"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "minecraft:post_attack": [
+   {
+    "affected": "victim",
+    "enchanted": "attacker",
+    "effect": {
+     "type": "minecraft:run_function",
+     "function": "dq:phep/phuong_hoang/trung"
+    },
+    "requirements": {
+     "type": "minecraft:all_of",
+     "terms": [
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "direct_attacker",
+       "predicate": {
+        "minecraft:entity_type": "#minecraft:arrows"
+       }
+      },
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "attacker",
+       "predicate": {
+        "minecraft:type_specific/player": {}
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "minecraft:hit_block": [
+   {
+    "effect": {
+     "type": "minecraft:run_function",
+     "function": "dq:phep/phuong_hoang/dat"
+    },
+    "requirements": {
+     "type": "minecraft:entity_properties",
+     "entity": "this",
+     "predicate": {
+      "minecraft:entity_type": "#minecraft:arrows"
+     }
+    }
+   }
+  ]
+ },
+ "exclusive_set": "#dq:loai_tru/ten"
+}

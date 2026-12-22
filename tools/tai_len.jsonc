@@ -1,0 +1,2 @@
+// Chỉ dùng cho tools/tai_len.mjs: nối thẳng vào kho R2 thật của trang tải mod. Không deploy tệp này.
+{ "name": "your-upload-worker", "compatibility_date": "2026-12-21", "r2_buckets": [{ "binding": "KHO", "bucket_name": "your-download-bucket", "remote": true }] }

@@ -1,0 +1,53 @@
+{
+ "description": {
+  "translate": "enchantment.dq.huyet_khe",
+  "fallback": "Huyết Khế",
+  "color": "#C792EA"
+ },
+ "supported_items": "#minecraft:enchantable/sharp_weapon",
+ "weight": 1,
+ "max_level": 2,
+ "min_cost": {
+  "base": 150,
+  "per_level_above_first": 10
+ },
+ "max_cost": {
+  "base": 200,
+  "per_level_above_first": 10
+ },
+ "anvil_cost": 5,
+ "slots": [
+  "mainhand"
+ ],
+ "effects": {
+  "minecraft:post_attack": [
+   {
+    "affected": "victim",
+    "enchanted": "attacker",
+    "effect": {
+     "type": "minecraft:run_function",
+     "function": "dq:phep/huyet_khe"
+    },
+    "requirements": {
+     "type": "minecraft:all_of",
+     "terms": [
+      {
+       "type": "minecraft:damage_source_properties",
+       "predicate": {
+        "is_direct": true
+       }
+      },
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "attacker",
+       "predicate": {
+        "minecraft:type_specific/player": {}
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "exclusive_set": "#dq:loai_tru/hut_mau"
+}

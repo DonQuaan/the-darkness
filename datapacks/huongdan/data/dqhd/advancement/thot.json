@@ -1,0 +1,35 @@
+{
+ "display": {
+  "icon": {
+   "id": "farmersdelight:cutting_board"
+  },
+  "title": "Thớt gỗ",
+  "description": "Ghép từ que và ván gỗ. Đặt đồ lên thớt rồi chuột phải bằng dao để thái.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "farmersdelight:cutting_board"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:dao",
+ "rewards": {
+  "experience": 10,
+  "loot": [
+   "dqhd:thuong/thot"
+  ]
+ }
+}

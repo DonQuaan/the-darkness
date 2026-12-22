@@ -1,0 +1,57 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:flint_and_steel"
+  },
+  "title": "Cổng Nether",
+  "description": "Khung obsidian 4x5 rồi châm lửa. Mặc một món vàng cho Piglin đỡ gây sự.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:changed_dimension",
+   "conditions": {
+    "to": "minecraft:the_nether"
+   }
+  },
+  "c1": {
+   "trigger": "minecraft:location",
+   "conditions": {
+    "player": {
+     "type": "minecraft:entity_properties",
+     "entity": "this",
+     "predicate": {
+      "minecraft:location": {
+       "dimension": "minecraft:the_nether"
+      }
+     }
+    }
+   }
+  },
+  "c2": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "minecraft:blaze_rod"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0",
+   "c1",
+   "c2"
+  ]
+ ],
+ "parent": "dqhd:root",
+ "rewards": {
+  "experience": 30,
+  "loot": [
+   "dqhd:thuong/nether"
+  ]
+ }
+}

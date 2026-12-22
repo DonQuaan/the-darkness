@@ -1,0 +1,35 @@
+{
+ "display": {
+  "icon": {
+   "id": "netherchested:nether_chest"
+  },
+  "title": "Rương Nether",
+  "description": "Gạch Nether ở cạnh, Netherite Scrap ở góc, rương ở giữa. Mọi rương Nether chung một kho.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "netherchested:nether_chest"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:nether",
+ "rewards": {
+  "experience": 40,
+  "loot": [
+   "dqhd:thuong/ruong_nether"
+  ]
+ }
+}

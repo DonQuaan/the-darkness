@@ -1,0 +1,35 @@
+{
+ "display": {
+  "icon": {
+   "id": "waystones:warp_stone"
+  },
+  "title": "Đá dịch chuyển",
+  "description": "Warp Stone: 4 thạch anh tím ở góc, 4 ngọc Ender ở cạnh, 1 thỏi vàng ở giữa.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "waystones:warp_stone"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:root",
+ "rewards": {
+  "experience": 20,
+  "loot": [
+   "dqhd:thuong/da_dich_chuyen"
+  ]
+ }
+}

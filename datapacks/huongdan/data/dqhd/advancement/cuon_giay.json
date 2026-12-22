@@ -1,0 +1,39 @@
+{
+ "display": {
+  "icon": {
+   "id": "waystones:warp_scroll"
+  },
+  "title": "Cuộn giấy về nhà",
+  "description": "Warp Scroll / Return Scroll: giấy, hạt vàng, túi mực. Giữ chuột phải để bay về Waystone.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "waystones:warp_scroll",
+       "waystones:return_scroll",
+       "waystones:bound_scroll"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:cot_moc",
+ "rewards": {
+  "experience": 10,
+  "loot": [
+   "dqhd:thuong/cuon_giay"
+  ]
+ }
+}

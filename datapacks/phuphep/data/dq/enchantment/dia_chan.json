@@ -1,0 +1,68 @@
+{
+ "description": {
+  "translate": "enchantment.dq.dia_chan",
+  "fallback": "Địa Chấn",
+  "color": "#C792EA"
+ },
+ "supported_items": "#minecraft:axes",
+ "weight": 1,
+ "max_level": 1,
+ "min_cost": {
+  "base": 150,
+  "per_level_above_first": 10
+ },
+ "max_cost": {
+  "base": 200,
+  "per_level_above_first": 10
+ },
+ "anvil_cost": 5,
+ "slots": [
+  "mainhand"
+ ],
+ "effects": {
+  "minecraft:post_attack": [
+   {
+    "affected": "victim",
+    "enchanted": "attacker",
+    "effect": {
+     "type": "minecraft:run_function",
+     "function": "dq:phep/dia_chan"
+    },
+    "requirements": {
+     "type": "minecraft:all_of",
+     "terms": [
+      {
+       "type": "minecraft:damage_source_properties",
+       "predicate": {
+        "is_direct": true
+       }
+      },
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "attacker",
+       "predicate": {
+        "minecraft:type_specific/player": {}
+       }
+      },
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "attacker",
+       "predicate": {
+        "minecraft:flags": {
+         "is_on_ground": false,
+         "is_flying": false,
+         "is_in_water": false
+        },
+        "minecraft:movement": {
+         "fall_distance": {
+          "min": 0.05
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

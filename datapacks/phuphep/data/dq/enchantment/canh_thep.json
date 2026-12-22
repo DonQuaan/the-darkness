@@ -1,0 +1,81 @@
+{
+ "description": {
+  "translate": "enchantment.dq.canh_thep",
+  "fallback": "Cánh Thép",
+  "color": "#7FDBCA"
+ },
+ "supported_items": "#dq:phep/canh",
+ "weight": 1,
+ "max_level": 3,
+ "min_cost": {
+  "base": 33,
+  "per_level_above_first": 2
+ },
+ "max_cost": {
+  "base": 53,
+  "per_level_above_first": 2
+ },
+ "anvil_cost": 2,
+ "slots": [
+  "chest"
+ ],
+ "effects": {
+  "minecraft:item_damage": [
+   {
+    "effect": {
+     "type": "minecraft:remove_binomial",
+     "chance": {
+      "type": "minecraft:linear",
+      "base": 0.2,
+      "per_level_above_first": 0.15
+     }
+    }
+   }
+  ],
+  "minecraft:tick": [
+   {
+    "effect": {
+     "type": "minecraft:spawn_particles",
+     "particle": {
+      "type": "minecraft:electric_spark"
+     },
+     "horizontal_position": {
+      "type": "in_bounding_box"
+     },
+     "vertical_position": {
+      "type": "entity_position",
+      "offset": 0.3
+     },
+     "horizontal_velocity": {
+      "movement_scale": -0.3
+     },
+     "vertical_velocity": {
+      "base": 0.0
+     },
+     "speed": 0.5
+    },
+    "requirements": {
+     "type": "minecraft:all_of",
+     "terms": [
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "this",
+       "predicate": {
+        "minecraft:periodic_tick": 8
+       }
+      },
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "this",
+       "predicate": {
+        "minecraft:flags": {
+         "is_fall_flying": true
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

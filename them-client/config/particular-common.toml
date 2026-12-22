@@ -1,0 +1,7 @@
+[general.enabledEffects]
+fallingLeaves = false
+rainRipples = false
+tumbleweeds = false
+
+[general.advancedSettings.screenShakeSettings]
+shakeIntensity = 0.7

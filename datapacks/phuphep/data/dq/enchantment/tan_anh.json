@@ -1,0 +1,57 @@
+{
+ "description": {
+  "translate": "enchantment.dq.tan_anh",
+  "fallback": "Tàn Ảnh",
+  "color": "#C792EA"
+ },
+ "supported_items": "#minecraft:enchantable/leg_armor",
+ "weight": 1,
+ "max_level": 2,
+ "min_cost": {
+  "base": 150,
+  "per_level_above_first": 10
+ },
+ "max_cost": {
+  "base": 200,
+  "per_level_above_first": 10
+ },
+ "anvil_cost": 5,
+ "slots": [
+  "legs"
+ ],
+ "effects": {
+  "minecraft:post_attack": [
+   {
+    "affected": "victim",
+    "enchanted": "victim",
+    "effect": {
+     "type": "minecraft:run_function",
+     "function": "dq:phep/tan_anh"
+    },
+    "requirements": {
+     "type": "minecraft:all_of",
+     "terms": [
+      {
+       "type": "minecraft:entity_properties",
+       "entity": "this",
+       "predicate": {
+        "minecraft:type_specific/player": {}
+       }
+      },
+      {
+       "type": "minecraft:random_chance",
+       "chance": {
+        "type": "minecraft:enchantment_level",
+        "amount": {
+         "type": "minecraft:linear",
+         "base": 0.12,
+         "per_level_above_first": 0.08
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

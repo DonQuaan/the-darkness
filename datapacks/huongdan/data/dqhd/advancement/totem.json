@@ -1,0 +1,35 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:totem_of_undying"
+  },
+  "title": "Lá bùa hộ mệnh",
+  "description": "Totem of Undying rơi từ Evoker (dinh thự rừng, đột kích làng). Cầm tay phụ để thoát chết.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "minecraft:totem_of_undying"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:raid_chuan_bi",
+ "rewards": {
+  "experience": 50,
+  "loot": [
+   "dqhd:thuong/totem"
+  ]
+ }
+}

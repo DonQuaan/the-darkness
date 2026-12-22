@@ -1,0 +1,39 @@
+{
+ "display": {
+  "icon": {
+   "id": "runeforged:infusion_gem"
+  },
+  "title": "Thợ rèn Rune",
+  "description": "Ghép Infusion Gem (lưu ly, kim cương, vàng) hoặc Edict Stone (đá cuội, kim cương, vàng).",
+  "announce_to_chat": false,
+  "frame": "goal"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "runeforged:infusion_gem",
+       "runeforged:edict_stone",
+       "runeforged:ascension_stone"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:rune",
+ "rewards": {
+  "experience": 40,
+  "loot": [
+   "dqhd:thuong/rune_cao"
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dqquai.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "server": ["EntityEquipmentMixin", "FireworkRocketEntityMixin", "LivingEntityMixin", "McEndgameDamageMixin", "NaturalSpawnerMixin", "SinhRiengMixin", "ZombifiedPlayerMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

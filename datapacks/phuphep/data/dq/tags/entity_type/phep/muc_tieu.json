@@ -1,0 +1,213 @@
+{
+ "values": [
+  "minecraft:blaze",
+  "minecraft:bogged",
+  "minecraft:breeze",
+  "minecraft:camel_husk",
+  "minecraft:cave_spider",
+  "minecraft:creaking",
+  "minecraft:creeper",
+  "minecraft:drowned",
+  "minecraft:elder_guardian",
+  "minecraft:ender_dragon",
+  "minecraft:endermite",
+  "minecraft:evoker",
+  "minecraft:frostbite",
+  "minecraft:ghast",
+  "minecraft:giant",
+  "minecraft:guardian",
+  "minecraft:hoglin",
+  "minecraft:husk",
+  "minecraft:illusioner",
+  "minecraft:magma_cube",
+  "minecraft:parched",
+  "minecraft:phantom",
+  "minecraft:piglin",
+  "minecraft:piglin_brute",
+  "minecraft:pillager",
+  "minecraft:ravager",
+  "minecraft:shulker",
+  "minecraft:silverfish",
+  "minecraft:skeleton",
+  "minecraft:slime",
+  "minecraft:spider",
+  "minecraft:stray",
+  "minecraft:vex",
+  "minecraft:vindicator",
+  "minecraft:warden",
+  "minecraft:witch",
+  "minecraft:wither",
+  "minecraft:wither_skeleton",
+  "minecraft:zoglin",
+  "minecraft:zombie",
+  "minecraft:zombie_villager",
+  {
+   "id": "mcendgame:arachne",
+   "required": false
+  },
+  {
+   "id": "mcendgame:bandit",
+   "required": false
+  },
+  {
+   "id": "mcendgame:beakburn",
+   "required": false
+  },
+  {
+   "id": "mcendgame:beastweaver",
+   "required": false
+  },
+  {
+   "id": "mcendgame:beastweaver_vine",
+   "required": false
+  },
+  {
+   "id": "mcendgame:beastweaver_wolf",
+   "required": false
+  },
+  {
+   "id": "mcendgame:bonecrusher",
+   "required": false
+  },
+  {
+   "id": "mcendgame:elf_duelist",
+   "required": false
+  },
+  {
+   "id": "mcendgame:scarred_one",
+   "required": false
+  },
+  {
+   "id": "mcendgame:skeleton_mage",
+   "required": false
+  },
+  {
+   "id": "mcendgame:spiderling",
+   "required": false
+  },
+  {
+   "id": "mcendgame:swamp_golem",
+   "required": false
+  },
+  {
+   "id": "mcendgame:thal_veyra",
+   "required": false
+  },
+  {
+   "id": "mcendgame:thar_zul",
+   "required": false
+  },
+  {
+   "id": "arcananovum:dragon_phantom",
+   "required": false
+  },
+  {
+   "id": "arcananovum:dragon_wizard",
+   "required": false
+  },
+  {
+   "id": "arcananovum:nul_construct",
+   "required": false
+  },
+  {
+   "id": "arcananovum:nul_guardian",
+   "required": false
+  },
+  {
+   "id": "enderzoology:concussion_creeper",
+   "required": false
+  },
+  {
+   "id": "enderzoology:dire_wolf",
+   "required": false
+  },
+  {
+   "id": "enderzoology:fallen_knight",
+   "required": false
+  },
+  {
+   "id": "enderzoology:fallen_mount",
+   "required": false
+  },
+  {
+   "id": "enderzoology:infested_zombie",
+   "required": false
+  },
+  {
+   "id": "enderzoology:wither_cat",
+   "required": false
+  },
+  {
+   "id": "enderzoology:wither_witch",
+   "required": false
+  },
+  {
+   "id": "friendsandfoes:barnacle",
+   "required": false
+  },
+  {
+   "id": "friendsandfoes:iceologer",
+   "required": false
+  },
+  {
+   "id": "friendsandfoes:illusioner",
+   "required": false
+  },
+  {
+   "id": "friendsandfoes:wildfire",
+   "required": false
+  },
+  {
+   "id": "lost_relics:doppelganger",
+   "required": false
+  },
+  {
+   "id": "magicalscepter:sorcerer",
+   "required": false
+  },
+  {
+   "id": "nycto:vampire",
+   "required": false
+  },
+  {
+   "id": "variantsandventures:gelid",
+   "required": false
+  },
+  {
+   "id": "variantsandventures:murk",
+   "required": false
+  },
+  {
+   "id": "variantsandventures:thicket",
+   "required": false
+  },
+  {
+   "id": "variantsandventures:verdant",
+   "required": false
+  },
+  {
+   "id": "mutantmonsters:mutant_creeper",
+   "required": false
+  },
+  {
+   "id": "mutantmonsters:mutant_skeleton",
+   "required": false
+  },
+  {
+   "id": "mutantmonsters:mutant_zombie",
+   "required": false
+  },
+  {
+   "id": "new_ores_26_3_neo:star_guardian",
+   "required": false
+  },
+  {
+   "id": "new_ores_26_3_neo:crater_crawler",
+   "required": false
+  },
+  {
+   "id": "zombifiedplayer:zombified_player",
+   "required": false
+  }
+ ]
+}

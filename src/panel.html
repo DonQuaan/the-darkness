@@ -35,6 +35,20 @@ form.grid{max-width:680px}form.grid label{display:flex;justify-content:space-bet
 form.grid label>input:not([type=checkbox]),form.grid label>select{flex:0 0 280px;min-width:0}
 input[type=checkbox]{appearance:none;flex:none;width:64px;height:28px;padding:0;cursor:pointer;display:inline-grid;place-items:center;font-size:12px}
 input[type=checkbox]::before{content:"TẮT"}input[type=checkbox]:checked{background:#fff;color:#000}input[type=checkbox]:checked::before{content:"BẬT"}input:disabled{opacity:.4}
+/* kho đồ */
+dialog{background:#000;color:#fff;border:1px solid #fff;padding:12px;width:min(900px,calc(100vw - 16px));max-width:none;max-height:calc(100vh - 16px);margin:auto;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+.o9{display:grid;grid-template-columns:repeat(9,minmax(58px,1fr));gap:2px}.o4{display:grid;grid-template-columns:repeat(4,minmax(58px,90px));gap:2px}
+.o{height:52px;padding:2px;border:2px solid var(--line);font-size:10px;line-height:1.15;overflow:hidden;overflow-wrap:anywhere;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.o b{font-weight:normal;max-height:24px;overflow:hidden}.o.uncommon{border-color:#ffd83d}.o.rare{border-color:#5ff}.o.epic{border-color:#f5f}
+button.o:hover{background:#222;color:#fff}button.o.on{background:#fff;color:#000}
+#kfoot{position:sticky;bottom:-12px;background:#000;border-top:1px solid var(--line);margin-top:8px;padding:8px 0 12px}#kinfo{max-height:18vh;overflow:auto}
+/* raid và bản đồ */
+.bar{border:1px solid #fff;height:14px;max-width:480px;margin:4px 0}.bar i{display:block;height:100%;background:#fff}
+#map{display:block;width:100%;height:60vh;min-height:320px;border:1px solid #fff;touch-action:none;cursor:grab}
+input[type=number]{width:110px}
+#mgroups button{padding:2px 8px;font-size:12px;opacity:.4}#mgroups button.on{opacity:1;background:#000}
+#msel{margin:8px 0;border:1px solid #fff;padding:8px}#msel:empty{display:none}
 @media(max-width:600px){form.grid label{flex-wrap:wrap}form.grid label>input:not([type=checkbox]),form.grid label>select{flex:1 1 100%}}
 </style></head><body>
 <div class="row" style="justify-content:space-between"><h1>QUẢN TRỊ SERVER</h1><span id="st">…</span></div>
@@ -66,6 +80,8 @@ input[type=checkbox]::before{content:"TẮT"}input[type=checkbox]:checked{backgr
 <select id="msort" aria-label="Sắp xếp"><option value="last">Mới vào gần đây</option><option value="playTicks">Chơi lâu nhất</option><option value="first">Vào sớm nhất</option><option value="name">Theo tên</option></select></div>
 <div class="wrap"><table><thead><tr><th>Tên</th><th>Trạng thái</th><th>Lần đầu</th><th>Lần cuối</th><th>Đã chơi</th><th>Chết</th><th>Hạ quái</th><th>Thao tác</th></tr></thead><tbody id="members"></tbody></table></div>
 <div id="detail"></div>
+<h2>Các lần chuyển kho đồ</h2>
+<div class="wrap"><table><tbody id="moves"></tbody></table></div>
 <h2>Thêm người chưa từng vào</h2>
 <form id="pf" class="row"><input type="text" id="name" placeholder="tên người chơi" maxlength="16" aria-label="Tên người chơi"><button value="whitelist add">Cho vào danh sách</button><button value="op">Trao quyền</button><button value="ban">Cấm</button></form>
 </section>
@@ -122,6 +138,44 @@ input[type=checkbox]::before{content:"TẮT"}input[type=checkbox]:checked{backgr
 <section data-tab="Sao lưu"><h2>Các bản lưu thế giới</h2><p id="bnote" class="dim"></p><div class="row" style="margin:6px 0"><button id="dlnow">Tải thế giới hiện tại</button></div><div class="wrap"><table><tbody id="backups"></tbody></table></div></section>
 <section data-tab="Lịch sử lệnh"><h2>Lệnh đã chạy từ trang này</h2><div class="row"><button id="hclear">Xóa lịch sử</button></div><div class="wrap"><table><tbody id="history"></tbody></table></div></section>
 <section data-tab="Mod"><h2>Mod đang chạy <span id="modn" class="dim"></span></h2><div class="wrap"><table><tbody id="mods"></tbody></table></div></section>
+
+<section data-tab="Raid"><h2>Raid đánh úp</h2>
+<div class="row"><button id="rstart" disabled>Thả raid ngay</button><button id="rstop" disabled>Xoá raid</button><span id="rmsg" role="status"></span></div>
+<pre id="raid" style="margin-top:8px"></pre>
+<div id="rboss"></div>
+<div class="wrap"><table id="rtable" hidden><thead><tr><th>Người chơi</th><th>Hạ quái</th><th>Chết</th></tr></thead><tbody id="rnguoi"></tbody></table></div>
+</section>
+
+<section data-tab="Bản đồ"><h2>Bản đồ công trình</h2>
+<form id="mf" class="row">
+<select id="mdim" aria-label="Chiều"><option value="minecraft:overworld">Thế giới thường</option><option value="minecraft:the_nether">Địa ngục</option><option value="minecraft:the_end">The End</option></select>
+<select id="mcenter" aria-label="Tâm quét"><option value="base">Quanh căn cứ</option><option value="spawn">Quanh điểm sinh</option><option value="xz">Toạ độ nhập tay</option></select>
+<label>X <input type="number" id="mx" value="0" step="1"></label><label>Z <input type="number" id="mz" value="0" step="1"></label>
+<label>Bán kính <input type="number" id="mr" value="3000" min="64" max="8000" step="1" required></label>
+<button>Quét</button></form>
+<div id="mstat" class="dim" style="margin:6px 0" role="status"></div>
+<canvas id="map" aria-label="Bản đồ: kéo để di chuyển, lăn chuột hoặc chụm hai ngón để thu phóng"></canvas>
+<div class="row" style="margin-top:6px"><button type="button" id="min">Phóng to</button><button type="button" id="mout">Thu nhỏ</button><button type="button" id="mfit">Về tâm</button><span class="dim">Đặc: vùng đã có người tới · Rỗng: chưa ai tới · Vòng ngoài: có boss</span></div>
+<div id="msel"></div>
+<div class="row" style="margin:8px 0"><input type="search" id="msearch" placeholder="tìm công trình theo tên" aria-label="Tìm công trình"><button type="button" id="mboss">Chỉ nơi có boss</button></div>
+<div class="row" id="mgroups" role="group" aria-label="Nhóm công trình"></div>
+<h2>Gần tâm nhất <span id="mcount" class="dim"></span></h2>
+<div class="wrap"><table><tbody id="mlist"></tbody></table></div>
+</section>
+
+<dialog id="kho" aria-labelledby="ktitle">
+<div class="row" style="justify-content:space-between"><h1 id="ktitle"></h1><button type="button" id="kclose">Đóng</button></div>
+<div id="kmeta" class="dim"></div>
+<div id="kbody"></div>
+<div id="kfoot">
+<div id="kinfo"></div>
+<div id="kact">
+<div class="row" style="margin-top:8px"><button type="button" id="kall">Chọn tất cả</button><button type="button" id="knone">Bỏ chọn</button><button type="button" id="kreload">Đọc lại</button><span id="kcount" class="dim"></span></div>
+<div class="row" style="margin-top:8px"><label>Người nhận <select id="kto"></select></label><label class="row">Chuyển cả XP <input type="checkbox" id="kxp"></label><button type="button" id="kgo">Chuyển</button></div>
+</div>
+<div id="kmsg" role="status" style="margin-top:8px"></div>
+</div>
+</dialog>
 
 <script>
 'use strict';
@@ -299,7 +353,7 @@ for (const id of ['quick', 'wquick']) QUICK.slice(id === 'wquick' ? 1 : 0, id ==
 
 // ---------- Thành viên ----------
 let people = { members: [], never: [] }, live = false;
-async function members() { const j = await api('members'); people = j.data; live = j.live; drawMembers(); }
+async function members() { const j = await api('members'); people = j.data; live = j.live; drawMembers(); await moves(); }
 const act = (c, ask) => guard(async () => { if (ask && !confirm(ask)) return; const ok = await command(c); say(ok ? 'Xong' : $('out').textContent); await members(); });
 function drawMembers() {
   const t = $('members'), q = $('mfind').value.toLowerCase(), k = $('msort').value;
@@ -312,7 +366,7 @@ function drawMembers() {
     const nm = btn(m.name || '(không rõ tên) ' + m.id.slice(0, 8), () => detail(m.id)); nm.className = 'name'; nm.disabled = !live; c(nm);
     c((m.online ? '● online ' + m.ping + ' ms' : '○') + (m.op ? ' [QUẢN TRỊ]' : '') + (m.white ? ' [DANH SÁCH]' : '') + (m.banned ? ' [CẤM]' : ''));
     c(when(m.first)); c(m.online ? 'đang chơi' : when(m.last)); c(span(m.playTicks)); c(String(m.deaths)); c(String(m.mobKills));
-    const a = c(); if (m.name && live) tools(a, m);
+    const a = c(); a.append(btn('Kho đồ', () => openKho(m))); if (m.name && live) tools(a, m);
   }
   for (const n of people.never) { const r = t.insertRow(); r.insertCell().textContent = n; r.insertCell().textContent = 'chưa từng vào'; for (let i = 0; i < 5; i++) r.insertCell(); const a = r.insertCell(); if (live) for (const [l, c] of [['Bỏ quyền', 'deop '], ['Bỏ khỏi danh sách', 'whitelist remove '], ['Bỏ cấm', 'pardon ']]) a.append(btn(l, act(c + n))); }
 }
@@ -389,7 +443,7 @@ async function backups() {
 $('dlnow').onclick = guard(async () => { say('Đang đóng gói…'); const f = await call('backups?download=now'); if (!f.ok) throw new Error((await f.json()).error); saveAs(await f.blob(), 'the-gioi.tar.gz'); say('Xong'); });
 async function history() {
   const t = $('history'); t.textContent = '';
-  for (const h of (await api('history')).history) { const r = t.insertRow(); r.insertCell().textContent = when(h.at); r.insertCell().append(el('span', (h.ok ? '' : '✕ ') + h.cmd, h.ok ? '' : 'bad')); r.insertCell().append(btn('Dùng lại', () => { show(0); put(h.cmd); })); }
+  for (const h of (await api('history')).history) { const r = t.insertRow(); r.insertCell().textContent = when(h.at); r.insertCell().append(el('span', (h.ok ? '' : '✕ ') + h.cmd, h.ok ? '' : 'bad')); const c = r.insertCell(); if (!h.trang) c.append(btn('Dùng lại', () => { show(0); put(h.cmd); })); }
 }
 $('hclear').onclick = guard(async () => { if (confirm('Xóa toàn bộ lịch sử lệnh?')) { await api('history', null, 'DELETE'); await history(); } });
 async function mods() {
@@ -397,11 +451,395 @@ async function mods() {
   for (const m of j.data) { const r = t.insertRow(); r.insertCell().textContent = m.name; r.insertCell().append(el('span', m.id, 'dim')); r.insertCell().textContent = m.version; }
 }
 
+// ---------- Kho đồ ----------
+const KHOANG = { tay: 'Thanh tay', tui: 'Túi đồ', giap: 'Giáp', phu: 'Tay phụ', ender: 'Rương Ender', trinkets: 'Trinkets' };
+const HIEM = { common: 'thường', uncommon: 'ít gặp', rare: 'hiếm', epic: 'cực hiếm' };
+let khoOf = null, khoData = null, chosen = new Set(), khoSeq = 0;
+const need = 'Cần bật server và chờ chạy hẳn mới xem và chuyển kho đồ được.';
+const khoMons = () => khoData ? khoData.khoang.flatMap(k => k.o) : [];
+
+function openKho(m) {
+  khoOf = { id: m.id, name: m.name || m.id.slice(0, 8) };
+  $('ktitle').textContent = 'Kho đồ của ' + khoOf.name;
+  $('kmsg').textContent = ''; $('kxp').checked = false; $('kto').textContent = '';
+  for (const p of [...people.members].sort((a, b) => (b.online - a.online) || (a.name || '~').localeCompare(b.name || '~'))) {
+    if (p.id === m.id) continue;
+    const o = el('option', (p.name || p.id.slice(0, 8)) + (p.online ? ' (đang chơi)' : '')); o.value = p.id; $('kto').append(o);
+  }
+  if (!$('kho').open) $('kho').showModal();
+  loadKho();
+}
+async function loadKho() {
+  const n = ++khoSeq;
+  khoData = null; chosen = new Set(); $('kbody').textContent = ''; $('kinfo').textContent = ''; $('kact').hidden = true;
+  if (!live || !ready) { $('kmeta').textContent = need; return; }
+  $('kmeta').textContent = 'Đang đọc…';
+  try {
+    const d = await api('kho?id=' + encodeURIComponent(khoOf.id));
+    if (n !== khoSeq) return;
+    khoData = d; drawKho();
+  } catch (e) { if (n === khoSeq) $('kmeta').textContent = e.message; }
+}
+// vị trí của món trong lưới, theo mã ô ("tui.12" là ô thứ 4 của túi)
+function slotIndex(ma, o) {
+  const s = o.slice(o.indexOf('.') + 1);
+  if (ma === 'giap') return ['head', 'chest', 'legs', 'feet'].indexOf(s);
+  if (ma === 'phu') return 0;
+  if (ma === 'trinkets' || !/^\d+$/.test(s)) return -1;
+  return ma === 'tui' ? Number(s) - 9 : Number(s);
+}
+function drawKho() {
+  const d = khoData, box = $('kbody');
+  $('kmeta').textContent = (d.live ? '● đang chơi' : '○ ngoại tuyến') + ' · cấp ' + d.capDo + ' · máu ' + Math.round(d.mau) + '/' + Math.round(d.mauToiDa) + ' · đói ' + d.doi + ' · ' + d.chieu + ' (' + [d.x, d.y, d.z].map(v => Math.round(v)).join(', ') + ')';
+  box.textContent = ''; $('kact').hidden = false;
+  for (const k of d.khoang) {
+    box.append(el('h2', (KHOANG[k.ma] || k.ten) + ' · ' + k.o.length + '/' + k.soO));
+    const cells = Array(k.soO).fill(null), extra = [];
+    for (const m of k.o) { const i = slotIndex(k.ma, m.o); if (i >= 0 && i < cells.length && !cells[i]) cells[i] = m; else extra.push(m); }
+    for (const m of extra) { const i = cells.indexOf(null); if (i < 0) cells.push(m); else cells[i] = m; }
+    const wrap = el('div', null, 'wrap'), grid = el('div', null, k.soO <= 4 ? 'o4' : 'o9');
+    for (const m of cells) grid.append(m ? cell(m) : el('div', null, 'o'));
+    wrap.append(grid); box.append(wrap);
+  }
+  if (!khoMons().length) box.append(el('p', 'Không có món đồ nào.', 'dim'));
+  countKho();
+}
+function cell(m) {
+  const b = btn(null, () => { if (!chosen.delete(m.o)) chosen.add(m.o); mark(b); info(m); countKho(); });
+  b.className = 'o ' + (HIEM[m.hiem] ? m.hiem : 'common');
+  b.append(el('b', m.ten), el('span', '×' + m.so + (m.ruot && m.ruot.length ? ' ▣' : '')));
+  b.dataset.o = m.o; mark(b);
+  b.onmouseenter = b.onfocus = () => info(m);
+  return b;
+}
+function mark(b) { const on = chosen.has(b.dataset.o); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }
+function info(m) {
+  const lines = [m.ten + ' ×' + m.so + ' · ' + (HIEM[m.hiem] || m.hiem), m.id + ' · ô ' + m.o,
+    m.doBen ? 'Độ bền: ' + m.doBen.con + '/' + m.doBen.max : null,
+    m.phep && m.phep.length ? 'Phù phép: ' + m.phep.map(p => p.ten + ' ' + p.cap).join(', ') : null,
+    ...(m.dong || []),
+    ...(m.ruot && m.ruot.length ? ['Bên trong:', ...m.ruot.map(x => '  ' + x.ten + ' ×' + x.so)] : [])];
+  $('kinfo').textContent = ''; $('kinfo').append(el('pre', lines.filter(x => x != null).join('\n')));
+}
+const picked = () => khoMons().filter(m => chosen.has(m.o)).reduce((a, m) => a + m.so, 0);
+function countKho() {
+  $('kcount').textContent = 'Đã chọn ' + chosen.size + '/' + khoMons().length + ' ô (' + picked() + ' vật phẩm)';
+  $('kgo').disabled = !$('kto').value || (!chosen.size && !$('kxp').checked);
+}
+function selectKho(all) {
+  chosen = new Set(all ? khoMons().map(m => m.o) : []);
+  $('kbody').querySelectorAll('button.o').forEach(mark);
+  countKho();
+}
+$('kall').onclick = () => selectKho(true); $('knone').onclick = () => selectKho(false);
+$('kxp').onchange = $('kto').onchange = () => countKho();
+$('kreload').onclick = () => { $('kmsg').textContent = ''; loadKho(); };
+$('kclose').onclick = () => $('kho').close();
+$('kgo').onclick = async () => {
+  const from = khoOf, to = $('kto').value, toName = $('kto').selectedOptions[0].textContent.replace(' (đang chơi)', ''), xp = $('kxp').checked;
+  const all = chosen.size > 0 && chosen.size === khoMons().length;
+  if (!all && chosen.size > 80) { $('kmsg').textContent = 'Chọn tối đa 80 ô, hoặc bấm Chọn tất cả.'; return; }
+  const what = chosen.size ? (all ? 'TẤT CẢ ' : '') + chosen.size + ' ô đồ (' + picked() + ' vật phẩm)' + (xp ? ' và toàn bộ XP' : '') : 'toàn bộ XP (không chuyển đồ)';
+  if (!confirm('Chuyển ' + what + ' từ ' + from.name + ' sang ' + toName + '?')) return;
+  $('kgo').disabled = true; $('kmsg').className = ''; $('kmsg').textContent = 'Đang chuyển…';
+  let text = '', bad = false;
+  try {
+    const j = await api('kho/chuyen', { tu: from.id, den: to, o: all ? null : [...chosen], xp });
+    bad = !j.ok;
+    text = j.ok ? 'Đã chuyển ' + j.soMon + ' món từ ' + from.name + ' sang ' + toName + (xp ? ' (kèm XP)' : '') + '.' + (j.conLai ? ' Còn ' + j.conLai + ' món ở lại với ' + from.name + ' vì người nhận hết chỗ.' : '')
+      : 'Không chuyển được: ' + (j.loi || 'lỗi không rõ');
+  } catch (e) { bad = true; text = e.message + '. Xem mục "Các lần chuyển kho đồ" trước khi thử lại.'; }
+  $('kmsg').className = bad ? 'bad' : ''; $('kmsg').textContent = text;
+  if (khoOf === from && $('kho').open) await loadKho();
+  await guard(moves)();
+};
+
+async function moves() {
+  const t = $('moves');
+  const row = text => { t.textContent = ''; t.insertRow().insertCell().append(el('span', text, 'dim')); };
+  if (!live || !ready) { row('Bật server để xem và hoàn tác các lần chuyển.'); return; }
+  const ds = (await api('kho/banluu')).ds || [];
+  if (!ds.length) { row('Chưa chuyển lần nào.'); return; }
+  t.textContent = '';
+  for (const x of ds) {
+    const r = t.insertRow();
+    r.insertCell().textContent = when(x.luc);
+    r.insertCell().textContent = x.tu.ten + ' → ' + x.den.ten + ' · ' + x.soMon + ' món';
+    const c = r.insertCell();
+    if (x.daHoan) c.append(el('span', 'đã hoàn tác', 'dim'));
+    else c.append(btn('Hoàn tác', guard(async () => {
+      if (!confirm('Hoàn tác lần chuyển ' + x.soMon + ' món từ ' + x.tu.ten + ' sang ' + x.den.ten + '?')) return;
+      const j = await api('kho/hoantac', { id: x.id });
+      say(j.ok ? 'Đã hoàn tác' : 'Không hoàn tác được: ' + (j.loi || 'lỗi không rõ'));
+      await moves();
+    })));
+  }
+}
+
+// ---------- Raid ----------
+const clock = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(s % 60).padStart(2, '0'); };
+const bar = ratio => { const d = el('div', null, 'bar'), i = el('i'); i.style.width = Math.max(0, Math.min(1, ratio || 0)) * 100 + '%'; d.append(i); return d; };
+let raidSeq = 0;
+function drawRaid(s) {
+  const box = $('raid'), boss = $('rboss'), t = $('rnguoi');
+  boss.textContent = ''; t.textContent = ''; $('rtable').hidden = !s || !s.dangCo;
+  $('rstart').disabled = !s || s.dangCo; $('rstop').disabled = !s || !s.dangCo;
+  if (!s) return;
+  const next = 'Hôm nay là ngày ' + s.ngayNay + ' · raid kế tiếp: ngày ' + s.ngayKe;
+  if (!s.dangCo) { box.textContent = 'Đang yên bình.\n' + next; return; }
+  box.textContent = ['Raid số ' + s.so + ' · đợt ' + s.dot + (s.tenDot ? ': ' + s.tenDot : ''),
+    'Quái còn ' + s.conQuai + '/' + s.tongQuai,
+    'Đã qua ' + clock(s.daGiay) + ' · còn ' + clock(s.hanGiay - s.daGiay),
+    s.noi ? 'Nơi đánh: ' + s.noi.chieu + ' (' + [s.noi.x, s.noi.y, s.noi.z].map(v => Math.round(v)).join(', ') + ')' : null,
+    next].filter(x => x != null).join('\n');
+  if (s.boss) boss.append(el('div', 'Boss: ' + s.boss.ten + ' · máu ' + Math.ceil(s.boss.mau) + '/' + Math.ceil(s.boss.mauToiDa) + (s.boss.conGiay != null ? ' · còn ' + clock(s.boss.conGiay) + ' để hạ' : '')), bar(s.boss.mau / s.boss.mauToiDa));
+  for (const p of s.nguoi || []) { const r = t.insertRow(); for (const v of [p.ten, p.ha, p.chet]) r.insertCell().textContent = String(v); }
+}
+async function raid() {
+  const n = ++raidSeq;
+  if (!ready) { drawRaid(null); $('raid').textContent = 'Cần bật server để xem và điều khiển raid.'; return; }
+  try {
+    const s = await api('dotkich');
+    if (n !== raidSeq) return;
+    if (s.ok === false) throw new Error(s.loi || 'Không đọc được trạng thái raid');
+    drawRaid(s);
+  } catch (e) { if (n === raidSeq) { drawRaid(null); $('raid').textContent = e.message; } }
+}
+const raidDo = (viec, ask, done) => async () => {
+  if (!confirm(ask)) return;
+  $('rstart').disabled = $('rstop').disabled = true; $('rmsg').className = ''; $('rmsg').textContent = 'Đang xử lý…';
+  try {
+    const j = await api('dotkich', { viec });
+    if (!j.ok) throw new Error(j.loi || 'Không làm được');
+    $('rmsg').textContent = done;
+  } catch (e) { $('rmsg').className = 'bad'; $('rmsg').textContent = e.message; }
+  await raid();
+};
+$('rstart').onclick = raidDo('batdau', 'Thả raid ngay bây giờ? Người đang chơi sẽ bị đánh úp.', 'Đã thả raid');
+$('rstop').onclick = raidDo('xoa', 'Xoá raid đang diễn ra? Quái và boss của raid sẽ biến mất.', 'Đã xoá raid');
+
+// ---------- Bản đồ ----------
+const SHAPES = ['●', '■', '▲', '◆', '▼', '⬢', '★', '⬟'], SHADES = ['#fff', '#aaa', '#ddd', '#888'];
+const DIRS = ['Bắc', 'Đông Bắc', 'Đông', 'Đông Nam', 'Nam', 'Tây Nam', 'Tây', 'Tây Bắc'];
+const map = $('map'), view = { x: 0, z: 0, s: 0.1 };
+let mapData = null, mapSeq = 0, groups = [], hidden = new Set(), bossOnly = false, sel = null, tpTo = '';
+const plain = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+const gStyle = g => { const i = Math.max(0, groups.indexOf(g)); return { shape: i % SHAPES.length, color: SHADES[i % SHADES.length] }; };
+const dist = (p, c) => Math.round(Math.hypot(p.x - c.x, p.z - c.z));
+const heading = (p, c) => DIRS[Math.round(Math.atan2(p.x - c.x, c.z - p.z) / (Math.PI / 4) + 8) % 8];
+const same = (a, b) => a.id === b.id && a.x === b.x && a.z === b.z;
+const shown = () => {
+  if (!mapData) return [];
+  const q = plain($('msearch').value.trim());
+  return mapData.ds.filter(p => !hidden.has(p.nhom) && (!bossOnly || p.boss) && (!q || plain(p.ten + ' ' + p.id).includes(q)));
+};
+const fitView = () => { if (!mapData) return; view.x = mapData.x; view.z = mapData.z; view.s = Math.max(0.005, Math.min(map.clientWidth, map.clientHeight) / (2.2 * mapData.r)); };
+const mapQuery = (chieu, x, z, r) => api('bando?' + new URLSearchParams({ chieu, x, z, r }));
+
+async function mapScan() {
+  const n = ++mapSeq, stat = $('mstat');
+  if (!ready) { stat.textContent = 'Cần bật server để quét bản đồ.'; drawMap(); return; }
+  if (!$('mr').checkValidity()) { $('mr').reportValidity(); return; }
+  try {
+    const dim = $('mdim').value, mode = $('mcenter').value, r = Number($('mr').value);
+    let x = Math.round(Number($('mx').value) || 0), z = Math.round(Number($('mz').value) || 0);
+    if (mode !== 'xz') {
+      // hỏi một vùng nhỏ trước để biết căn cứ, điểm sinh, người chơi đang ở đâu
+      stat.textContent = 'Đang tìm tâm quét…';
+      const p = await mapQuery(dim, 0, 0, 64);
+      if (n !== mapSeq) return;
+      let at = p.diemSinh || { x: 0, z: 0 };
+      if (mode === 'base' && p.canCu.length) at = { x: (p.canCu[0].x1 + p.canCu[0].x2) / 2, z: (p.canCu[0].z1 + p.canCu[0].z2) / 2 };
+      else if (mode.startsWith('p:')) at = p.nguoi.find(q => q.ten === mode.slice(2)) || at;
+      x = Math.round(at.x); z = Math.round(at.z); $('mx').value = x; $('mz').value = z;
+    }
+    let first = true;
+    for (;;) {
+      const j = await mapQuery(dim, x, z, r);
+      if (n !== mapSeq) return;
+      const fresh = !mapData || mapData.chieu !== j.chieu || mapData.x !== j.x || mapData.z !== j.z || mapData.r !== j.r;
+      mapData = j;
+      groups = [...new Set([...groups, ...j.ds.map(p => p.nhom)])];
+      if (first && fresh) { sel = null; fitView(); }
+      first = false;
+      if (sel) sel = j.ds.find(p => same(p, sel)) || null;
+      stat.textContent = 'Hạt giống: ' + j.seed + ' · tâm ' + j.x + ', ' + j.z + ' · bán kính ' + j.r + ' · ' + j.ds.length + ' công trình · ' + (j.xong ? 'đã quét xong' : 'đang quét ' + Math.floor(j.tienDo * 100) + '%');
+      // đang chọn người chơi hay bấm trong bảng chọn thì không dựng lại bảng, kẻo mất thao tác
+      mapOptions(); drawList(); drawMap();
+      if (!$('msel').contains(document.activeElement)) drawSel();
+      if (j.xong) return;
+      do { await new Promise(res => setTimeout(res, 2000)); } while (n === mapSeq && (document.hidden || tab !== 8));
+      if (n !== mapSeq) return;
+    }
+  } catch (e) { if (n === mapSeq) stat.textContent = e.message; }
+}
+// thêm chiều của mod và người chơi vào hai ô chọn, dựng nút bật/tắt nhóm
+function mapOptions() {
+  const fill = (select, value, label) => { if (![...select.options].some(o => o.value === value)) { const o = el('option', label); o.value = value; select.append(o); } };
+  for (const id of mapData.chieuCo || []) fill($('mdim'), id, id);
+  const names = new Set(mapData.nguoi.map(p => p.ten));
+  for (const o of [...$('mcenter').options]) if (o.value.startsWith('p:') && !names.has(o.value.slice(2)) && !o.selected) o.remove();
+  for (const t of names) fill($('mcenter'), 'p:' + t, 'Quanh ' + t);
+  const box = $('mgroups'); box.textContent = '';
+  for (const g of groups) {
+    const st = gStyle(g), b = btn(SHAPES[st.shape] + ' ' + g, () => { if (!hidden.delete(g)) hidden.add(g); mapOptions(); drawList(); drawMap(); });
+    b.style.color = st.color; b.className = hidden.has(g) ? '' : 'on'; b.setAttribute('aria-pressed', !hidden.has(g)); box.append(b);
+  }
+}
+// đường viền dấu công trình, cùng thứ tự với SHAPES
+function path(g, shape, x, y, r) {
+  g.beginPath();
+  if (shape === 0) g.arc(x, y, r, 0, 7);
+  else if (shape === 1) g.rect(x - r * .85, y - r * .85, r * 1.7, r * 1.7);
+  else {
+    const [sides, turn] = { 2: [3, 0], 3: [4, 0], 4: [3, Math.PI], 5: [6, 0], 6: [10, 0], 7: [5, 0] }[shape];
+    for (let i = 0; i < sides; i++) { const a = turn + i * 2 * Math.PI / sides, k = r * (shape === 6 ? (i % 2 ? .6 : 1.5) : 1.2); g[i ? 'lineTo' : 'moveTo'](x + Math.sin(a) * k, y - Math.cos(a) * k); }
+    g.closePath();
+  }
+}
+function drawMap() {
+  const W = map.clientWidth, H = map.clientHeight, dpr = window.devicePixelRatio || 1;
+  if (!W) return;
+  if (map.width !== Math.round(W * dpr) || map.height !== Math.round(H * dpr)) { map.width = Math.round(W * dpr); map.height = Math.round(H * dpr); }
+  const g = map.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  g.font = '11px ui-monospace,Consolas,monospace';
+  const sx = x => W / 2 + (x - view.x) * view.s, sz = z => H / 2 + (z - view.z) * view.s;
+  let step = 16; while (step * view.s < 70) step *= 2;
+  g.lineWidth = 1; g.strokeStyle = '#222'; g.fillStyle = '#777';
+  for (let x = Math.ceil((view.x - W / 2 / view.s) / step) * step; sx(x) < W; x += step) { g.beginPath(); g.moveTo(sx(x), 0); g.lineTo(sx(x), H); g.stroke(); g.fillText(x, sx(x) + 3, 11); }
+  for (let z = Math.ceil((view.z - H / 2 / view.s) / step) * step; sz(z) < H; z += step) { g.beginPath(); g.moveTo(0, sz(z)); g.lineTo(W, sz(z)); g.stroke(); g.fillText(z, 3, sz(z) - 3); }
+  if (!mapData) return;
+  g.strokeStyle = '#555'; g.setLineDash([4, 4]); g.beginPath(); g.arc(sx(mapData.x), sz(mapData.z), mapData.r * view.s, 0, 7); g.stroke();
+  g.strokeStyle = '#fff'; g.fillStyle = '#fff';
+  for (const c of mapData.canCu) {
+    const x = sx(Math.min(c.x1, c.x2)), z = sz(Math.min(c.z1, c.z2));
+    g.strokeRect(x, z, Math.max(6, Math.abs(c.x2 - c.x1) * view.s), Math.max(6, Math.abs(c.z2 - c.z1) * view.s));
+    g.fillText('Căn cứ', x, z - 4);
+  }
+  g.setLineDash([]);
+  const list = shown();
+  for (const p of list) {
+    const x = sx(p.x), y = sz(p.z);
+    if (x < -10 || y < -10 || x > W + 10 || y > H + 10) continue;
+    const st = gStyle(p.nhom);
+    g.strokeStyle = g.fillStyle = st.color; g.lineWidth = 1.5;
+    path(g, st.shape, x, y, 5); if (p.daSinh) g.fill(); g.stroke();
+    if (p.boss) { g.beginPath(); g.arc(x, y, 10, 0, 7); g.stroke(); }
+    if (view.s > 0.45 || list.length < 25) g.fillText(p.ten, x + 13, y + 4);
+  }
+  g.lineWidth = 1; g.strokeStyle = g.fillStyle = '#fff';
+  const spawn = mapData.diemSinh;
+  if (spawn) { const x = sx(spawn.x), y = sz(spawn.z); g.beginPath(); g.moveTo(x - 7, y); g.lineTo(x + 7, y); g.moveTo(x, y - 7); g.lineTo(x, y + 7); g.stroke(); g.fillText('Điểm sinh', x + 9, y - 6); }
+  for (const p of mapData.nguoi) {
+    const x = sx(p.x), y = sz(p.z);
+    g.fillStyle = '#000'; g.fillRect(x - 4, y - 4, 8, 8); g.lineWidth = 2; g.strokeRect(x - 4, y - 4, 8, 8);
+    g.fillStyle = '#fff'; g.fillText(p.ten, x + 7, y + 13);
+  }
+  if (sel) { g.lineWidth = 2; g.strokeRect(sx(sel.x) - 13, sz(sel.z) - 13, 26, 26); g.fillText(sel.ten, sx(sel.x) + 16, sz(sel.z) - 9); }
+}
+function drawList() {
+  const t = $('mlist'), c = mapData; t.textContent = '';
+  if (!c) return;
+  const list = shown().sort((a, b) => dist(a, c) - dist(b, c));
+  $('mcount').textContent = list.length > 100 ? '100/' + list.length : String(list.length);
+  for (const p of list.slice(0, 100)) {
+    const r = t.insertRow(), st = gStyle(p.nhom);
+    const name = btn(SHAPES[st.shape] + ' ' + p.ten + (p.boss ? ' [BOSS]' : ''), () => choose(p, true)); name.className = 'name';
+    r.insertCell().append(name);
+    r.insertCell().textContent = p.x + ' ' + p.z;
+    r.insertCell().textContent = dist(p, c) + ' khối, ' + heading(p, c);
+    r.insertCell().append(el('span', p.daSinh ? 'đã sinh' : 'chưa ai tới', 'dim'));
+  }
+}
+function choose(p, center) {
+  sel = p;
+  if (center) { view.x = p.x; view.z = p.z; view.s = Math.max(view.s, 0.25); }
+  drawSel(); drawMap();
+  if (center) map.scrollIntoView({ block: 'nearest' });
+}
+function drawSel() {
+  const box = $('msel'); box.textContent = '';
+  if (!sel) return;
+  const p = sel, at = p.x + ' ' + p.z;
+  box.append(el('div', p.ten + (p.boss ? ' [BOSS]' : '') + ' · ' + p.nhom),
+    el('div', 'x ' + p.x + ', z ' + p.z + ' · cách tâm ' + dist(p, mapData) + ' khối, hướng ' + heading(p, mapData)),
+    el('div', p.daSinh ? 'Đã sinh: vùng này đã có người tới, có thể đã bị khám phá.' : 'Chưa ai tới vùng này: công trình sẽ hiện ra khi bạn đến.', 'dim'));
+  const row = el('div', null, 'row'), who = el('select'), note = el('span'); note.setAttribute('role', 'status');
+  who.setAttribute('aria-label', 'Người chơi được đưa tới');
+  // người trong chiều đang xem lẫn người đang chơi ở chiều khác
+  for (const n of new Set([...mapData.nguoi.map(q => q.ten), ...people.members.filter(m => m.online && m.name).map(m => m.name)])) { const o = el('option', n); o.value = n; who.append(o); }
+  if ([...who.options].some(o => o.value === tpTo)) who.value = tpTo;
+  who.onchange = () => { tpTo = who.value; };
+  const go = btn('Đưa tới đó', guard(() => teleport(p, who.value, note)));
+  go.disabled = !who.options.length;
+  row.append(btn('Chép "' + at + '"', async () => { try { await navigator.clipboard.writeText(at); note.textContent = 'Đã chép'; } catch { prompt('Chép toạ độ:', at); } }), who, go, note);
+  box.append(row);
+  if (!who.options.length) box.append(el('div', 'Chưa có ai đang chơi để đưa tới.', 'dim'));
+}
+async function teleport(p, name, note) {
+  const dim = mapData.chieu;
+  if (!/^\w{1,16}$/.test(name)) { note.textContent = 'Tên này không dùng trong lệnh được.'; return; }
+  if (!confirm('Đưa ' + name + ' tới ' + p.ten + ' (' + p.x + ', ' + p.z + ')?')) return;
+  note.textContent = 'Đang đưa đi…';
+  await api('cmd', { cmd: 'effect give ' + name + ' minecraft:slow_falling 90 0 true' });
+  // thế giới thường: thả từ trên cao cho rơi chậm; nơi khác (trần địa ngục, hư không): để game tìm chỗ đứng được
+  const c = dim === 'minecraft:overworld' ? 'tp ' + name + ' ' + p.x + ' 320 ' + p.z
+    : 'spreadplayers ' + p.x + ' ' + p.z + ' 0 24 ' + (dim === 'minecraft:the_nether' ? 'under 120 ' : '') + 'false ' + name;
+  const j = await api('cmd', { cmd: 'execute in ' + dim + ' run ' + c });
+  note.textContent = j.ok ? 'Đã đưa ' + name + ' tới' : 'Không đưa được: ' + (j.output || 'không có chỗ đứng an toàn');
+}
+
+// kéo bằng một con trỏ, chụm hai ngón hoặc lăn chuột để thu phóng, chạm để chọn
+const fingers = new Map();
+let moved = 0;
+function zoom(k, px, py) {
+  const W = map.clientWidth, H = map.clientHeight, s = Math.max(0.005, Math.min(8, view.s * k));
+  view.x += (px - W / 2) / view.s - (px - W / 2) / s; view.z += (py - H / 2) / view.s - (py - H / 2) / s; view.s = s;
+  drawMap();
+}
+const spot = e => { const b = map.getBoundingClientRect(); return { x: e.clientX - b.left - map.clientLeft, y: e.clientY - b.top - map.clientTop }; };
+map.onpointerdown = e => { map.setPointerCapture(e.pointerId); moved = fingers.size ? 99 : 0; fingers.set(e.pointerId, spot(e)); };
+map.onpointermove = e => {
+  const was = fingers.get(e.pointerId); if (!was) return;
+  const now = spot(e);
+  if (fingers.size === 1) {
+    moved += Math.hypot(now.x - was.x, now.y - was.y);
+    view.x -= (now.x - was.x) / view.s; view.z -= (now.y - was.y) / view.s;
+  } else {
+    const other = [...fingers].find(f => f[0] !== e.pointerId)[1];
+    const before = Math.hypot(was.x - other.x, was.y - other.y), after = Math.hypot(now.x - other.x, now.y - other.y);
+    view.x -= (now.x - was.x) / 2 / view.s; view.z -= (now.y - was.y) / 2 / view.s;
+    if (before > 0 && after > 0) zoom(after / before, (now.x + other.x) / 2, (now.y + other.y) / 2);
+  }
+  fingers.set(e.pointerId, now); drawMap();
+};
+map.onpointerup = e => {
+  const tapped = fingers.size === 1 && moved < 8; fingers.delete(e.pointerId);
+  if (!tapped || !mapData) return;
+  const at = spot(e), W = map.clientWidth, H = map.clientHeight;
+  let best = null, near = 16;
+  for (const p of shown()) { const d = Math.hypot(W / 2 + (p.x - view.x) * view.s - at.x, H / 2 + (p.z - view.z) * view.s - at.y); if (d < near) { best = p; near = d; } }
+  choose(best, false);
+};
+map.onpointercancel = e => fingers.delete(e.pointerId);
+map.addEventListener('wheel', e => { e.preventDefault(); const at = spot(e); zoom(e.deltaY < 0 ? 1.25 : 0.8, at.x, at.y); }, { passive: false });
+$('min').onclick = () => zoom(1.5, map.clientWidth / 2, map.clientHeight / 2);
+$('mout').onclick = () => zoom(1 / 1.5, map.clientWidth / 2, map.clientHeight / 2);
+$('mfit').onclick = () => { fitView(); drawMap(); };
+$('msearch').oninput = () => { drawList(); drawMap(); };
+$('mboss').onclick = () => { bossOnly = !bossOnly; $('mboss').className = bossOnly ? 'on' : ''; $('mboss').setAttribute('aria-pressed', bossOnly); drawList(); drawMap(); };
+$('mf').onsubmit = e => { e.preventDefault(); guard(mapScan)(); };
+$('mdim').onchange = () => guard(mapScan)();
+$('mcenter').onchange = () => { if ($('mcenter').value !== 'xz') guard(mapScan)(); };
+$('mx').oninput = $('mz').oninput = () => { $('mcenter').value = 'xz'; };
+window.addEventListener('resize', drawMap);
+
 // ---------- Tab ----------
-const loaders = [null, members, rules, settings, backups, history, mods], sections = [...document.querySelectorAll('section')];
+const loaders = [null, members, rules, settings, backups, history, mods, raid, mapScan], sections = [...document.querySelectorAll('section')];
 function show(i) { tab = i; sections.forEach((s, k) => s.classList.toggle('on', k === i)); [...$('nav').children].forEach((b, k) => b.classList.toggle('on', k === i)); if (loaders[i]) guard(loaders[i])(); }
 sections.forEach((s, i) => $('nav').append(btn(s.dataset.tab, () => show(i))));
 const every = (fn, ms) => (async () => { for (;;) { if (!document.hidden) await guard(fn)(); await new Promise(r => setTimeout(r, ms)); } })();
 key(); show(0);
-every(status, 3000); every(stats, 3000); every(async () => { if (tab === 1 && ready) await members(); }, 5000); pumpLog();
+every(status, 3000); every(stats, 3000); every(async () => { if (tab === 1 && ready) await members(); }, 5000); every(async () => { if (tab === 7) await raid(); }, 3000); pumpLog();
 </script></body></html>

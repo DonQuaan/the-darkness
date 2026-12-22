@@ -1,0 +1,39 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:bell"
+  },
+  "title": "Chuẩn bị đón raid",
+  "description": "Cứ 10 ngày game có một raid quái đánh úp vào nhà. Dựng tường, thủ sẵn khiên, đồ ăn, mũi tên.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "minecraft:bell",
+       "minecraft:crossbow",
+       "minecraft:totem_of_undying"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:root",
+ "rewards": {
+  "experience": 20,
+  "loot": [
+   "dqhd:thuong/raid_chuan_bi"
+  ]
+ }
+}

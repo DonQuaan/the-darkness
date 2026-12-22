@@ -11,6 +11,10 @@
     "xercatools:diamond_knife": 0.7,
     "xercatools:netherite_knife": 0.75
   },
+  "dan": {
+    "knightarmorweapons:projectile_throwable_axe": 0.6,
+    "vikingarmorweapons:projectile_throwable_axe": 0.8
+  },
   "quai": {
     "friendsandfoes:wildfire": {
       "mau": 4.0,

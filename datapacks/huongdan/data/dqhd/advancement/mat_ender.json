@@ -1,0 +1,35 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:ender_eye"
+  },
+  "title": "Mắt Ender",
+  "description": "Ngọc Ender + bụi quỷ lửa. Ném lên trời để tìm Stronghold.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "minecraft:ender_eye"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:que_lua",
+ "rewards": {
+  "experience": 40,
+  "loot": [
+   "dqhd:thuong/mat_ender"
+  ]
+ }
+}

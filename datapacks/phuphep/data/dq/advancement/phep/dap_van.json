@@ -1,0 +1,34 @@
+{
+ "criteria": {
+  "roi": {
+   "trigger": "minecraft:fall_from_height",
+   "conditions": {
+    "player": {
+     "type": "minecraft:entity_properties",
+     "entity": "this",
+     "predicate": {
+      "minecraft:equipment": {
+       "feet": {
+        "predicates": {
+         "minecraft:enchantments": [
+          {
+           "enchantments": "dq:dap_van"
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "distance": {
+     "y": {
+      "min": 4.0
+     }
+    }
+   }
+  }
+ },
+ "rewards": {
+  "function": "dq:phep/dap_van"
+ }
+}

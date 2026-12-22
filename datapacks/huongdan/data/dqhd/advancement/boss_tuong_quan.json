@@ -1,0 +1,55 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:pumpkin_pie"
+  },
+  "title": "Tướng Quân Không Đầu",
+  "description": "Nơi: trên mặt đất Overworld lúc trời tối. Đặt Obsidian Khóc, cầm Bánh Bí Ngô, túi có 1 Đèn Bí Ngô, 8 Thỏi Sắt; ngồi (Shift) và chuột phải 2 lần. +1 tim lần đầu.",
+  "announce_to_chat": false,
+  "frame": "goal"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": {
+     "type": "minecraft:entity_properties",
+     "entity": "this",
+     "predicate": {
+      "minecraft:entity_type": "minecraft:wither_skeleton",
+      "minecraft:entity_tags": {
+       "any_of": [
+        "dqboss.tuong_quan"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "c1": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{dq_boss:\"tuong_quan\"}"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0",
+   "c1"
+  ]
+ ],
+ "parent": "dqhd:boss_pharaoh",
+ "rewards": {
+  "experience": 175,
+  "loot": [
+   "dqhd:thuong/boss_tuong_quan"
+  ]
+ }
+}

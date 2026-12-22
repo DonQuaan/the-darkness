@@ -1,0 +1,35 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:firework_rocket"
+  },
+  "title": "Nhiên liệu bay",
+  "description": "1 giấy + 1 thuốc súng. Đang lượn thì chuột phải để phóng.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "minecraft:firework_rocket"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:elytra",
+ "rewards": {
+  "experience": 20,
+  "loot": [
+   "dqhd:thuong/phao_hoa"
+  ]
+ }
+}

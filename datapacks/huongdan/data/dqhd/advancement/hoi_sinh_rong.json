@@ -1,0 +1,35 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:end_crystal"
+  },
+  "title": "Gọi lại Rồng",
+  "description": "Đặt 4 End Crystal quanh cổng bedrock để đấu lại (và lấy thêm Elytra).",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "minecraft:end_crystal"
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:rong",
+ "rewards": {
+  "experience": 50,
+  "loot": [
+   "dqhd:thuong/hoi_sinh_rong"
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:compass"
+  },
+  "title": "Lên đường",
+  "description": "Ghép La bàn hoặc Bản đồ. Bấm J mở bản đồ JourneyMap, đặt điểm đánh dấu nhà.",
+  "announce_to_chat": false,
+  "frame": "task"
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "minecraft:compass",
+       "minecraft:map",
+       "minecraft:filled_map"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:root",
+ "rewards": {
+  "experience": 10,
+  "loot": [
+   "dqhd:thuong/kham_pha"
+  ]
+ }
+}
