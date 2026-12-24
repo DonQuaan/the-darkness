@@ -51,7 +51,7 @@ public final class DiChuyen {
 	private static final int CHO_NAP = 600;
 	static final long HAN_QUAY_LAI = 15 * 60_000;
 
-	/** Chỗ vừa rời hoặc vừa chết (chet). */
+	/** Chỗ vừa rời, hoặc vừa chết và còn đưa về được (chet): chỗ chết thì không bị ghi đè khi về nhà, tới bạn, tới căn cứ. */
 	record Diem(ResourceKey<Level> chieu, Vec3 cho, float yaw, float pitch, long luc, boolean chet) {
 		Diem(ResourceKey<Level> chieu, Vec3 cho, float yaw, float pitch, long luc) {
 			this(chieu, cho, yaw, pitch, luc, false);
@@ -149,7 +149,9 @@ public final class DiChuyen {
 		try {
 			Class<?> api = Class.forName("dqraid.RaidApi");
 			var tranGan = api.getMethod("coTranGan", ServerLevel.class, BlockPos.class); // tính cả trận boss
-			api.getMethod("ngheTruocKhiToiCanCu", Consumer.class).invoke(null, (Consumer<ServerPlayer>) DiChuyen::ghiDiem);
+			api.getMethod("ngheTruocKhiToiCanCu", Consumer.class).invoke(null, (Consumer<ServerPlayer>) p -> {
+				if (ghiDiemKhiRoi(p)) baoGiuChet(p);
+			});
 			dangKyTran((w, o) -> {
 				try {
 					return (Boolean) tranGan.invoke(null, w, o);
@@ -197,7 +199,8 @@ public final class DiChuyen {
 			return;
 		}
 		ServerLevel w = p.level().getServer().getLevel(d.chieu);
-		if (w == null || d.chieu.identifier().getNamespace().equals("mcendgame")) { // chiều hầm ngục dựng tạm
+		if (w == null || chieuTam(d.chieu)) {
+			thoiGiuChet(p);
 			bao(p, "Chỗ đó không còn nữa.", ChatFormatting.RED);
 			return;
 		}
@@ -377,16 +380,19 @@ public final class DiChuyen {
 		Vec3 v = c.dich.cho.get();
 		if (v == null) {
 			bao(p, c.dich.hong, ChatFormatting.RED);
+			if (c.laQuayLai) thoiGiuChet(p);
 			if (c.duPhong == null) return false;
 			c.dich = c.duPhong;
 			c.duPhong = null;
 			c.nap();
 			return true;
 		}
+		boolean giuChet = false;
 		if (c.laQuayLai) QUAY_LAI.remove(p.getUUID());
-		else ghiDiem(p); // ghi trước khi đi
+		else giuChet = ghiDiemKhiRoi(p); // ghi trước khi đi
 		LenhNguoiChoi.den(p, c.dich.w, v, c.dich.yaw, c.dich.pitch);
 		bao(p, c.dich.toi, ChatFormatting.GREEN);
+		if (giuChet) baoGiuChet(p);
 		Bridge.LOG.info("[DiChuyen] {} -> {} {}", p.getGameProfile().name(), c.dich.w.dimension().identifier(), BlockPos.containing(v).toShortString());
 		return false;
 	}
@@ -406,7 +412,22 @@ public final class DiChuyen {
 
 	static void khiChet(ServerPlayer p) {
 		DANG.remove(p.getUUID());
-		ghiDiem(p, true);
+		ghiDiem(p, veDuoc(p.level().dimension(), p.getY(), p.level().getMinY()));
+	}
+
+	/** Chiều hầm ngục dựng tạm: xong là mất. */
+	private static boolean chieuTam(ResourceKey<Level> chieu) {
+		return chieu.identifier().getNamespace().equals("mcendgame");
+	}
+
+	/** Chết ở đây thì sau còn đưa về được không: hầm ngục dựng tạm và dưới đáy thế giới thì chắc chắn không. */
+	static boolean veDuoc(ResourceKey<Level> chieu, double y, int day) {
+		return !chieuTam(chieu) && y >= day;
+	}
+
+	/** Quay lại vừa bị từ chối hẳn: vẫn nhớ chỗ đó nhưng không giữ nữa, để lần đi sau ghi đè được. */
+	private static void thoiGiuChet(ServerPlayer p) {
+		QUAY_LAI.computeIfPresent(p.getUUID(), (id, d) -> new Diem(d.chieu, d.cho, d.yaw, d.pitch, d.luc));
 	}
 
 	/** Nhớ chỗ đang đứng làm điểm Quay lại (sắp rời đi, hoặc vừa chết). */
@@ -414,11 +435,22 @@ public final class DiChuyen {
 		ghiDiem(p, false);
 	}
 
+	/** Sắp về nhà hay tới căn cứ: ghi chỗ đang đứng, trừ khi đang giữ chỗ chết còn hạn (true = đang giữ). */
+	private static boolean ghiDiemKhiRoi(ServerPlayer p) {
+		if (choChet(p.getUUID())) return true;
+		ghiDiem(p);
+		return false;
+	}
+
+	static void baoGiuChet(ServerPlayer p) {
+		if (CongTac.bat("g4.quaylai")) bao(p, "Quay lại vẫn đưa bạn về chỗ vừa chết.", ChatFormatting.GRAY);
+	}
+
 	private static void ghiDiem(ServerPlayer p, boolean chet) {
 		QUAY_LAI.put(p.getUUID(), new Diem(p.level().dimension(), p.position(), p.getYRot(), p.getXRot(), System.currentTimeMillis(), chet));
 	}
 
-	/** Đang giữ chỗ chết còn hạn (đồ còn nằm đó): tới bạn không được ghi đè. */
+	/** Đang giữ chỗ chết còn hạn (đồ còn nằm đó): tới bạn, về nhà, tới căn cứ không được ghi đè. */
 	static boolean choChet(UUID id) {
 		Diem d = QUAY_LAI.get(id);
 		return conHan(d) && d.chet;

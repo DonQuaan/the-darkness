@@ -1,7 +1,19 @@
-"""Thử bộ cài trong hồ sơ người dùng giả (tên có dấu), không đụng máy thật. Chạy sau tools/goi_cai.py: python -X utf8 cai-dat/thu.py"""
-import json,os,pathlib,shutil,subprocess,threading,http.server,functools,zipfile
+"""Thử bộ cài trong hồ sơ người dùng giả (tên có dấu), không đụng máy thật. Chạy sau tools/goi_cai.py: python -X utf8 cai-dat/thu.py
+--nguon: chỉ thử nguồn khi chưa dựng lại gói (bỏ phép so với tai/ và mods-cho-ban-be.zip); vẫn cần tai/ để lấy danh sách mod."""
+import html,json,os,pathlib,re,shutil,subprocess,sys,threading,http.server,functools,zipfile
 R=pathlib.Path(__file__).resolve().parent.parent; T=R/'.ai-tmp'/'thu-cai'/'Nguyễn Test'; W=R/'.ai-tmp'/'thu-cai'/'web'
+NGUON='--nguon' in sys.argv
+# trang tải và trang hướng dẫn ai cũng mở được: không được có toạ độ hay chỉ đường tới căn cứ, máy farm, nhà ai. Toạ độ chỉ ghi trong sách trong game
+LO=re.compile(r'\b[xz](?:\s*[=:]\s*|\s+)[-−]?\d{2,}|(?<![\w.])[-−]\d{3,}|\d{3,}\s*,\s*\d{1,3}\s*,\s*\d{3,}|khối về phía|cách Bảng Dự Án',re.I)
+def lo(tep): return [m.group() for m in LO.finditer(html.unescape(re.sub(r'(?s)<(style|script)>.*?</\1>','',tep.read_text('utf8'))))]
+for c in('cột Home ở x -123, y 64','z=-456','-123 64 -456','khoảng 45 khối về phía đông'): assert LO.search(c),f'phép kiểm toạ độ hỏng: {c}'
+for ten in('huong-dan.html','index.html'):
+    for tep in [R/'cai-dat'/ten]+([] if NGUON else [R/'tai'/ten]): assert not lo(tep),f'{tep.relative_to(R)} lộ toạ độ: {lo(tep)}'
 shutil.rmtree(T.parent,ignore_errors=True); shutil.copytree(R/'tai',W)
+sys.dont_write_bytecode=True; sys.path.insert(0,str(R/'tools')); from goi_client import LOADER,MC,PACK_VERSION,bo_cai,phan_kem
+lock=json.loads((R/'mods.lock.json').read_text('utf8'))
+hd_nguon=phan_kem(lock['client'],[['resourcepacks',s,f] for s,_,f in lock['datapack'] if f]+lock['goi'],R/'tunnel'/'dist',R/'them-client')[2]
+for ten,data in bo_cai().items(): (W/ten).write_bytes(data) # thử đúng cai-dat.ps1 đang sửa, không phải bản đã dựng sẵn trong tai/
 g=json.loads((W/'goi.json').read_text('utf8'))
 nho=lambda loai,k:sorted([f for f in g['files'] if f['path'].startswith(loai)],key=lambda f:f['size'])[:k] # vài tệp nhỏ nhất là đủ thử, khỏi tải cả bộ 5 lần
 g['files']=nho('mods/',5)+[f for f in g['files'] if 'duongham' in f['path']]+nho('resourcepacks/',3)+nho('shaderpacks/',1)
@@ -32,6 +44,17 @@ assert [x.name for x in m.iterdir()]==['sodium-khac.jar'] and not (m.parent/'mod
 assert chay(a)==0 and len(list(i.iterdir()))==n and not (i.parent/'mods-cu').exists()
 b=moi('b chỉ minecraft'); m=la(b); assert chay(b)==0
 assert len(list(m.iterdir()))==n and len(list((m.parent/'mods-cu').rglob('*.jar')))==1
+assert 'XONG!' not in chay.ra and 'thường đã chọn sẵn' not in chay.ra and 'CHƯA thêm được vào launcher' in chay.ra # không có hồ sơ launcher thì không báo như đã xong
+# launcher chính thức: bản Microsoft Store dùng tệp hồ sơ tên khác; có tệp nào ghi tệp đó
+HS=('launcher_profiles.json','launcher_profiles_microsoft_store.json'); cu={'profiles':{'cu':{'name':'cũ','lastVersionId':'1.21'}},'version':3}
+for ten,co_tep in (('s chỉ Store',HS[1:]),('t cả hai',HS)):
+    d=moi(ten); mc=d/'Roaming/.minecraft'; mc.mkdir()
+    for x in co_tep:(mc/x).write_text(json.dumps(cu),'utf8')
+    assert chay(d)==0 and len(list((mc/'mods').iterdir()))==n and 'XONG!' in chay.ra and 'thường đã chọn sẵn' in chay.ra
+    assert sorted(x.name for x in mc.glob('launcher_profiles*.json'))==sorted(co_tep)
+    for x in co_tep:
+        p=json.loads((mc/x).read_text('utf8'))['profiles']; v=p['dq-server']['lastVersionId']
+        assert p['cu']==cu['profiles']['cu'] and (mc/'versions'/v/f'{v}.json').is_file() and json.loads((mc/(x+'.truoc-dq')).read_text('utf8'))==cu
 c=moi('c prism + đã cài'); prism(c); m=la(c,'duongham-1.0.0.jar'); assert chay(c)==0 and len(list(m.iterdir()))==n
 d=moi('d không có gì'); assert chay(d)==1
 e=moi('e bản ps1'); prism(e); m=la(e); assert chay(e,True)==0 and len(list((e/'Roaming/PrismLauncher/instances/dq-server/minecraft/mods').iterdir()))==n
@@ -60,7 +83,19 @@ for may,san,dich,bao in ((8,6144,3584,2),(12,6144,4608,2),(8,3072,3584,0),(16,81
     ra=(so(ins/'instance.cfg','MaxMemAlloc'),so(lg,'minecraft.xmx'),chay.ra.count('hạ RAM'))
     assert ra==(dich,dich,bao), f'máy {may} GB, đặt sẵn {san}: (Prism, Legacy, dòng báo) = {ra}, cần {(dich,dich,bao)}'
 # HUONG_DAN trong zip: chỗ nào bảo chép config cũng phải dặn không đè (bỏ qua tệp đã có, hoặc chỉ chép tệp chưa có)
-hd=zipfile.ZipFile(R/'mods-cho-ban-be.zip').read('HUONG_DAN.txt').decode('utf-8-sig').splitlines()
+hd=hd_nguon.decode('utf-8-sig').splitlines()
 de=[l for l in hd if 'config' in l and 'chép' in l.lower() and 'Bỏ qua' not in l and 'chưa có' not in l]
 assert not de, f'HUONG_DAN bảo chép đè config: {de}'
+# các bài trên chạy bản dựng từ nguồn: còn phải chắc gói đem đăng cũng là bản đó
+if NGUON: print('TAT CA DAT (chỉ thử nguồn, CHƯA so với gói trong tai/)'); sys.exit()
+z=zipfile.ZipFile(R/'mods-cho-ban-be.zip'); cu=[]
+for ten,data in bo_cai().items():
+    if not (R/'tai'/ten).is_file() or (R/'tai'/ten).read_bytes()!=data: cu.append(f'tai/{ten}')
+    if ten not in z.namelist() or z.read(ten)!=data: cu.append(f'{ten} trong mods-cho-ban-be.zip')
+if (R/'tai'/'huong-dan.html').read_bytes()!=(R/'cai-dat'/'huong-dan.html').read_bytes(): cu.append('tai/huong-dan.html')
+# trang tải có ngày, dung lượng, danh sách mod điền lúc đóng gói: so phần chữ còn lại
+dien={'BAN':PACK_VERSION,'MC':MC,'FABRIC':LOADER}; mau=''.join(re.escape(x if i%2==0 else dien[x]) if i%2==0 or x in dien else '.*?' for i,x in enumerate(re.split('@@([A-Z_]+)@@',(R/'cai-dat'/'index.html').read_text('utf8'))))
+if not re.fullmatch(mau,(R/'tai'/'index.html').read_text('utf8'),re.S): cu.append('tai/index.html')
+if z.read('HUONG_DAN.txt')!=hd_nguon: cu.append('HUONG_DAN.txt trong mods-cho-ban-be.zip')
+assert not cu, f'gói còn cũ so với nguồn ({", ".join(cu)}): chạy lại tools/goi_cai.py (tệp trong zip do tools/mods.py --chi-client đóng, chạy nó trước)'
 print('TAT CA DAT')

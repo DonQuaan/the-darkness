@@ -15,7 +15,11 @@ bat) C -X POST "$U/$h/bat?loai=${3:-standard-3}&gio=${4:-1}"; echo;;
 tat) C -X POST "$U/$h/tat"; echo;;
 xem) C "$U/$h/xem"; echo;;
 chay) GIAY=$(( ${4:-600} + 30 )); printf '%s' "${3:?}" | C -X POST --data-binary @- "$U/$h/chay?giay=${4:-600}";;
-day) C -T "$(cygpath -m "${3:?}")" "$U/$h/tep?p=${4:?}"; echo;;
+day) # mạng nhà hay treo giữa chừng khi gửi tệp lớn: cắt khúc 2 MB, khúc nào quá 20 giây thì gửi lại, rồi ghép và đối chiếu sha256
+  f=${3:?}; p=${4:?}; gui(){ for _ in 1 2 3 4 5 6 7 8; do GIAY=20 C -T "$(cygpath -m "$1")" "$U/$h/tep?p=$2" 2>/dev/null | grep -q '"ma":0' && return 0; done; echo "khong gui duoc $1" >&2; return 1; }
+  if [ "$(stat -c %s "$f")" -lt 4000000 ]; then gui "$f" "$p" && echo "da gui $(basename "$p")"; exit; fi
+  k="$(mktemp -d)"; trap 'rm -rf "$H" "$k"' EXIT; split -b 2M -a 3 "$f" "$k/k."; for x in "$k"/k.*; do gui "$x" "/tmp/.day.${x##*.}" || exit 1; done
+  s=$(sha256sum < "$f" | cut -c1-64); "$0" chay "$h" "cat /tmp/.day.* > '$p' && rm -f /tmp/.day.* && sha256sum < '$p' | grep -q $s && echo 'da gui $(basename "$p"), khop sha256'" 120 | grep khop;;
 lay) C -o "$(cygpath -m "${4:?}")" "$U/$h/tep?p=${3:?}";;
 cong) C -X POST -H 'x-bridge-token: local-test-token-000000' -d "${5:-{\}}" "$U/$h/cong/${3:?}${4:?}"; echo;;
 *) sed -n 2,7p "$0"; exit 2;;

@@ -39,18 +39,19 @@ final class SachBoss {
 
 	// ---------- Chữ ----------
 	private static final java.util.Map<Item, String> TEN = java.util.Map.ofEntries(
-		java.util.Map.entry(Items.GOLDEN_APPLE, "Táo Vàng"), java.util.Map.entry(Items.BONE_MEAL, "Bột Xương"), java.util.Map.entry(Items.GLOW_BERRIES, "Quả Mọng Phát Sáng"),
+		java.util.Map.entry(Items.GOLDEN_APPLE, "Táo Vàng"), java.util.Map.entry(Items.BONE_MEAL, "Bột Xương"), java.util.Map.entry(Items.GLOW_BERRIES, "Quả Mọng Phát Sáng (Glow Berries)"),
 		java.util.Map.entry(Items.COMPASS, "La Bàn"), java.util.Map.entry(Items.TNT, "TNT"), java.util.Map.entry(Items.COAL, "Than"),
 		java.util.Map.entry(Items.GOLDEN_CARROT, "Cà Rốt Vàng"), java.util.Map.entry(Items.GOLD_INGOT, "Thỏi Vàng"), java.util.Map.entry(Items.ROTTEN_FLESH, "Thịt Thối"),
-		java.util.Map.entry(Items.PUMPKIN_PIE, "Bánh Bí Ngô"), java.util.Map.entry(Items.JACK_O_LANTERN, "Đèn Bí Ngô"), java.util.Map.entry(Items.IRON_INGOT, "Thỏi Sắt"),
+		java.util.Map.entry(Items.PUMPKIN_PIE, "Bánh Bí Ngô"), java.util.Map.entry(Items.JACK_O_LANTERN, "Đèn Bí Ngô (Jack o'Lantern)"), java.util.Map.entry(Items.IRON_INGOT, "Thỏi Sắt"),
 		java.util.Map.entry(Items.COOKED_PORKCHOP, "Thịt Heo Nướng"), java.util.Map.entry(Items.CRIMSON_FUNGUS, "Nấm Crimson"),
 		java.util.Map.entry(Items.SNOWBALL, "Cầu Tuyết"), java.util.Map.entry(Items.BLUE_ICE, "Băng Xanh"), java.util.Map.entry(Items.DIAMOND, "Kim Cương"),
-		java.util.Map.entry(Items.FEATHER, "Lông Vũ"), java.util.Map.entry(Items.LIGHTNING_ROD.weathering().unaffected(), "Cột Thu Lôi"), java.util.Map.entry(Items.PHANTOM_MEMBRANE, "Màng Phantom"),
-		java.util.Map.entry(Items.NAUTILUS_SHELL, "Vỏ Ốc Anh Vũ"), java.util.Map.entry(Items.PRISMARINE_CRYSTALS, "Tinh Thể Prismarine"),
-		java.util.Map.entry(Items.POPPED_CHORUS_FRUIT, "Quả Chorus Nung"), java.util.Map.entry(Items.PURPUR_BLOCK, "Khối Purpur"), java.util.Map.entry(Items.ENDER_PEARL, "Ngọc Ender"),
-		java.util.Map.entry(Items.ECHO_SHARD, "Mảnh Vang Vọng"), java.util.Map.entry(Items.SCULK, "Khối Sculk"),
-		java.util.Map.entry(Items.BLAZE_ROD, "Que Quỷ Lửa"), java.util.Map.entry(Items.WITHER_SKELETON_SKULL, "Đầu Lâu Wither"), java.util.Map.entry(Items.MAGMA_CREAM, "Kem Magma"),
-		java.util.Map.entry(Items.ENDER_EYE, "Mắt Ender"), java.util.Map.entry(Items.SHULKER_SHELL, "Vỏ Shulker"), java.util.Map.entry(Items.END_CRYSTAL, "Pha Lê End"));
+		java.util.Map.entry(Items.FEATHER, "Lông Vũ"), java.util.Map.entry(Items.LIGHTNING_ROD.weathering().unaffected(), "Cột Thu Lôi (Lightning Rod)"), java.util.Map.entry(Items.PHANTOM_MEMBRANE, "Màng Phantom"),
+		java.util.Map.entry(Items.NAUTILUS_SHELL, "Vỏ Ốc Anh Vũ (Nautilus Shell)"), java.util.Map.entry(Items.PRISMARINE_CRYSTALS, "Tinh Thể Prismarine"),
+		java.util.Map.entry(Items.POPPED_CHORUS_FRUIT, "Quả Chorus Nung (Popped Chorus Fruit)"), java.util.Map.entry(Items.PURPUR_BLOCK, "Khối Purpur"), java.util.Map.entry(Items.ENDER_PEARL, "Ngọc Ender"),
+		java.util.Map.entry(Items.ECHO_SHARD, "Mảnh Vang Vọng (Echo Shard)"), java.util.Map.entry(Items.SCULK, "Khối Sculk"),
+		java.util.Map.entry(Items.BLAZE_ROD, "Que Quỷ Lửa (Blaze Rod)"), java.util.Map.entry(Items.WITHER_SKELETON_SKULL, "Đầu Lâu Wither"), java.util.Map.entry(Items.MAGMA_CREAM, "Kem Magma (Magma Cream)"),
+		java.util.Map.entry(Items.ENDER_EYE, "Mắt Ender"), java.util.Map.entry(Items.SHULKER_SHELL, "Vỏ Shulker"), java.util.Map.entry(Items.END_CRYSTAL, "Pha Lê End"),
+		java.util.Map.entry(Items.CRYING_OBSIDIAN, "Obsidian Khóc (Crying Obsidian)"));
 
 	static String tenMon(Item i) {
 		String t = TEN.get(i);
@@ -97,7 +98,7 @@ final class SachBoss {
 
 	static ItemStack sach() {
 		List<Filterable<Component>> t = new ArrayList<>();
-		t.add(Filterable.passThrough(Component.empty().append(dam("Sổ Tay Săn Boss\n\n", 0x7A1F1F)).append(chu("12 con boss, xếp từ dễ tới khó.\n\nCách gọi:\n1. Tới đúng nơi, đặt một khối Obsidian Khóc.\n2. Bỏ lễ vật trong túi, tay cầm vật dẫn.\n3. Ngồi (Shift) và chuột phải vào khối đó hai lần."))));
+		t.add(Filterable.passThrough(Component.empty().append(dam("Sổ Tay Săn Boss\n\n", 0x7A1F1F)).append(chu("12 boss, dễ tới khó.\n\nCách gọi:\n1. Tới đúng nơi, đặt một khối " + tenMon(Items.CRYING_OBSIDIAN) + ".\n2. Bỏ lễ vật trong túi, tay cầm vật dẫn.\n3. Ngồi (Shift) và chuột phải vào khối đó hai lần."))));
 		String biet = CongTac.bat("g10")
 			? "Đánh 3% máu boss, hoặc ở gần 60 giây, là có phần.\n\nQuà đủ mỗi con 10 ngày game một lần. Dìu bạn hạ lần đầu thì có ngay. Sách được chọn 1 trong 3.\n\nDìu bạn mới, boss trâu thêm rất ít.\n\nBạn ngồi quanh bàn góp lễ vật được."
 			: "Máu boss tăng theo số người. Góp từ 3% sát thương là có phần thưởng riêng.\n\nLần đầu hạ mỗi con chắc chắn có món huyền thoại.\n\nBoss hiếm khi tự tìm tới bạn, có báo trước 20 giây.";
@@ -192,7 +193,7 @@ final class SachBoss {
 		return DqBoss.hien("", ChatFormatting.WHITE).append(Component.literal(l.ten).withStyle(x -> x.withColor(l.rgb).withBold(true)))
 			.append(Component.literal("  " + sao(l) + "  " + (int) CauHinh.cua(l).mau() + " máu\n").withStyle(ChatFormatting.GRAY))
 			.append(Component.literal("Nơi gọi: ").withStyle(ChatFormatting.YELLOW)).append(l.noi.moTa + "\n")
-			.append(Component.literal("Nghi thức: ").withStyle(ChatFormatting.YELLOW)).append("đặt Obsidian Khóc, ngồi, cầm " + tenMon(l.camTay) + " chuột phải hai lần; trong túi có " + mang(l) + "\n")
+			.append(Component.literal("Nghi thức: ").withStyle(ChatFormatting.YELLOW)).append("đặt " + tenMon(Items.CRYING_OBSIDIAN) + ", ngồi, cầm " + tenMon(l.camTay) + " chuột phải hai lần; trong túi có " + mang(l) + "\n")
 			.append(Component.literal("Mẹo: ").withStyle(ChatFormatting.YELLOW)).append(l.meo);
 	}
 

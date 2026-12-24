@@ -5,7 +5,7 @@ Gọi từ tools/mods.py. Chạy riêng để kiểm file đã đóng:  python t
 import hashlib, io, json, pathlib, random, struct, sys, urllib.request, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PACK_VERSION = "1.1.0"
+PACK_VERSION = "1.1.1"
 MC, LOADER = "26.4.1", "0.20.1"
 DATA_VERSION = 5141  # world_version của 26.4.1 (version.json trong client.jar)
 RP_FORMAT = (104, 0)  # pack_version.resource của 26.4.1
@@ -135,7 +135,15 @@ CÁCH B - LEGACY LAUNCHER (hoặc launcher thường khác)
 ======================================================================
 MỚI Ở BẢN NÀY
 ======================================================================
-* PHẢI CÀI LẠI gói mới này thì mới vào được server. Cài bằng file .bat hoặc .mrpack là xong. Chép tay thư mục config thì chỉ chép những tệp máy chưa có, đừng đè cài đặt của bạn.
+* Ai chưa cài bản 1.1.0 trở lên thì phải cài lại mới vào được server; đã có 1.1.0 thì không cần. Cài bằng file .bat hoặc .mrpack là xong. Chép tay thư mục config thì chỉ chép những tệp máy chưa có, đừng đè cài đặt của bạn.
+* Thú mới: hơn 20 loài (hải ly, capybara, gấu trúc đỏ, cá đuối...), chỉ có nhiều ở vùng đất mới. Cá sấu ở đầm lầy cắn đau.
+* Tên công trình: bước vào là hiện tên, độ khó và giáp nên có.
+* Ngồi: tay không, chuột phải vào MẶT TRÊN của bậc thang hoặc tấm lát đặt sát đất, phía trên trống. Shift để đứng dậy.
+* Tìm đồ: rê chuột vào một món trong túi hoặc danh sách JEI rồi bấm Y, rương nào có món đó thì sáng lên. Phím ` (trên Tab) mở danh sách đồ đã cất. Chỉ nhớ rương bạn từng mở, trong khoảng 256 khối quanh bạn.
+* Cờ treo ngang: Shift rồi cắm cờ hiệu lên hàng rào, xích hoặc song sắt.
+* Bấm G gợi ý công trình hợp với giáp của nhóm. Về nhà không còn làm mất chỗ vừa chết.
+
+CÓ TỪ BẢN 1.0
 * Bấm G: màn "Giờ làm gì?". Xem việc nên làm, rủ bạn, tới chỗ bạn, về nhà, quay lại.
 * Gõ /nha để về nhà (đứng yên 3 giây).
 * Đũa xây: bấm Y để mở bảng, End để ghim, Home để huỷ chọn, ] để mở bảng khối. Một lần đặt: đũa gỗ 16 khối, đũa đá và đồng 32, đũa sắt 64, đũa tốt hơn 128. Không đặt được cây trồng, tổ ong, thùng ủ và vạc đầy.
@@ -153,7 +161,7 @@ MỚI Ở BẢN NÀY
 LỖI HAY GẶP
 ======================================================================
 * Không vào được {DIA_CHI}: thiếu file {tunnel} trong thư mục mods (đây là đường vào server). Kiểm tra file còn đó, và địa chỉ gõ đúng {DIA_CHI} (không thêm cổng).
-* Game hiện "Thiếu N mod để vào server" khi bấm vào server: bấm "Cài tự động" (mở trang cài đặt) hoặc chép đủ file vào thư mục mods rồi mở lại game.
+* Game hiện "Gói mod của bạn chưa phải bản mới nhất (N tệp cần cập nhật)" khi bấm vào server: bấm "Cài tự động" (mở trang cài đặt) hoặc chép đủ file vào thư mục mods rồi mở lại game.
 * Màn hình lỗi "Incompatible mods" / sai phiên bản: phải đúng Minecraft {MC} và Fabric Loader {LOADER}.
 * Game đóng ngay khi mở và báo trùng hoặc thiếu mod: trong thư mục mods còn mod cũ. Xoá hết file trong mods rồi chép lại từ đầu. Với Prism, tạo instance mới bằng file .mrpack, đừng chép chồng.
 * Bị đá khỏi server với chữ "registry" hoặc "missing": thiếu một mod trong gói. Chép đủ thư mục mods, đừng bỏ bớt file nào.
@@ -186,6 +194,32 @@ exit /b %errorlevel%
     return {"CaiMod-DQ.bat": crlf(bat), "CaiMod-DQ.ps1": crlf(ps1, b"\xef\xbb\xbf")}  # PowerShell 5.1 cần BOM để đọc đúng tiếng Việt
 
 
+def phan_kem(client_lock, goi_lock, tunnel_dir, them_client):
+    """Phần gói không tải từ Modrinth, tên các gói hình bật sẵn và byte của HUONG_DAN.txt. Chỉ đọc khoá mod và tệp nguồn (cai-dat/thu.py dùng lại)."""
+    global TONG_MB
+    tunnel = sorted(pathlib.Path(tunnel_dir).glob("duongham-*.jar"))
+    if len(tunnel) != 1:
+        raise SystemExit("tunnel/dist phai co dung 1 jar duongham")
+    them = {"mods/" + tunnel[0].name: tunnel[0]}  # jar không có trên Modrinth: nằm trong overrides
+    for m in ("canbang", "ruong"):  # mod tự viết phải cùng bản ở hai phía: chỉ số đồ đã chỉnh, bốn rương mới
+        for t in sorted((ROOT / "mod" / m / "dist").glob("*.jar")):
+            them["mods/" + t.name] = t
+    packs = [f["filename"] for loai, slug, f in goi_lock if loai == "resourcepacks" and slug not in GOI_TUY_CHON]
+    for loai in ("resourcepacks", "shaderpacks"):
+        for t in sorted((pathlib.Path(them_client) / loai).glob("*.zip")):
+            them[f"{loai}/{t.name}"] = t
+            if loai == "resourcepacks":
+                packs.append(t.name)
+    cau_hinh = pathlib.Path(them_client) / "config"  # cấu hình mặc định của mod phía người chơi
+    for t in sorted(cau_hinh.rglob("*")):
+        if t.is_file():
+            them["config/" + t.relative_to(cau_hinh).as_posix()] = t
+    tong = sum(f["size"] for f in [f for _, f in client_lock] + [f for _, _, f in goi_lock]) + sum(p.stat().st_size for p in them.values())
+    TONG_MB = int(tong / 1e6 + 0.5)
+    so_mod = len(client_lock) + sum(k.startswith("mods/") for k in them)
+    return them, packs, huong_dan(so_mod, tunnel[0].name, packs).replace("\n", "\r\n").encode("utf-8-sig")
+
+
 def dong_goi(client_dir, client_lock, tunnel_dir, them_client, goi_dir, goi_lock):
     """client_lock: [[slug, file]] đã lọc. Mọi tệp có cùng đường dẫn/kích thước với tai/goi.json của bộ cài (tools/goi_cai.py)."""
     jars, index_files = {}, []
@@ -197,7 +231,7 @@ def dong_goi(client_dir, client_lock, tunnel_dir, them_client, goi_dir, goi_lock
         jars[f["filename"]] = p
         index_files.append({"path": "mods/" + f["filename"], "hashes": {"sha1": f["hashes"]["sha1"], "sha512": f["hashes"]["sha512"]},
                             "env": {"client": "required", "server": "unsupported"}, "downloads": [f["url"]], "fileSize": f["size"]})
-    packs, ngoai = [], {}
+    ngoai = {}
     for loai, slug, f in goi_lock:
         p = pathlib.Path(goi_dir) / f["filename"]
         data = p.read_bytes()
@@ -206,29 +240,8 @@ def dong_goi(client_dir, client_lock, tunnel_dir, them_client, goi_dir, goi_lock
         ngoai[f"{loai}/{p.name}"] = p
         index_files.append({"path": f"{loai}/{p.name}", "hashes": {"sha1": f["hashes"]["sha1"], "sha512": f["hashes"]["sha512"]},
                             "env": {"client": "required", "server": "unsupported"}, "downloads": [f["url"]], "fileSize": f["size"]})
-        if loai == "resourcepacks" and slug not in GOI_TUY_CHON:
-            packs.append(p.name)
-    tunnel = sorted(pathlib.Path(tunnel_dir).glob("duongham-*.jar"))
-    if len(tunnel) != 1:
-        raise SystemExit("tunnel/dist phai co dung 1 jar duongham")
-    them = {"mods/" + tunnel[0].name: tunnel[0]}  # jar không có trên Modrinth: nằm trong overrides
-    for m in ("canbang", "ruong"):  # mod tự viết phải cùng bản ở hai phía: chỉ số đồ đã chỉnh, bốn rương mới
-        for t in sorted((ROOT / "mod" / m / "dist").glob("*.jar")):
-            them["mods/" + t.name] = t
-    for loai in ("resourcepacks", "shaderpacks"):
-        for t in sorted((pathlib.Path(them_client) / loai).glob("*.zip")):
-            them[f"{loai}/{t.name}"] = t
-            if loai == "resourcepacks":
-                packs.append(t.name)
-    cau_hinh = pathlib.Path(them_client) / "config"  # cấu hình mặc định của mod phía người chơi
-    for t in sorted(cau_hinh.rglob("*")):
-        if t.is_file():
-            them["config/" + t.relative_to(cau_hinh).as_posix()] = t
+    them, packs, text = phan_kem(client_lock, goi_lock, tunnel_dir, them_client)
     so_mod = len(jars) + sum(k.startswith("mods/") for k in them)
-    tong = (sum(f["fileSize"] for f in index_files) + sum(p.stat().st_size for p in them.values())) / 1e6
-    global TONG_MB
-    TONG_MB = int(tong + 0.5)
-    text = huong_dan(so_mod, tunnel[0].name, packs).replace("\n", "\r\n").encode("utf-8-sig")
 
     index = {"formatVersion": 1, "game": "minecraft", "versionId": PACK_VERSION, "name": "Server bạn bè",
              "summary": f"Mod cho server {DIA_CHI} (Minecraft {MC}, Fabric {LOADER}, Java 25)",

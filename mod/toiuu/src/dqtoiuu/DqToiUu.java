@@ -111,7 +111,8 @@ public final class DqToiUu implements DedicatedServerModInitializer {
 	}
 
 	static String trangThai() {
-		return String.format(Locale.ROOT, "%.1f ms mỗi tick; quái tự nhiên %.0f con mỗi người; van %s", ms, dangCo, khoa ? "khoá mở" : muc == Double.POSITIVE_INFINITY ? "mở hết" : String.format(Locale.ROOT, "đang giữ ở %.0f", muc)) + (tamGoc > 0 ? "; tầm mô phỏng tạm bớt 1 (gốc " + tamGoc + ")" : "");
+		return String.format(Locale.ROOT, "%.1f ms mỗi tick; quái tự nhiên %.0f con mỗi người; van %s", ms, dangCo, khoa ? "khoá mở" : muc == Double.POSITIVE_INFINITY ? "mở hết" : String.format(Locale.ROOT, "đang giữ ở %.0f", muc)) + (tamGoc > 0 ? "; tầm mô phỏng tạm bớt 1 (gốc " + tamGoc + ")" : "")
+			+ (ChanSap.tong() > 0 ? "; đã chặn " + ChanSap.tong() + " lần lỗi, " + ChanSap.dungHan() + " vật đang cho đứng yên (xem log [ChanSap])" : "");
 	}
 
 	private static void tick(MinecraftServer s) {

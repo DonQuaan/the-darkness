@@ -1,7 +1,7 @@
 {
-  "_": "Mod dqraid. chuKyNgay: công tắc g3 bật thì chuông sáng sau chừng này ngày trong game kể từ lúc xong raid trước (không tính theo mốc /dokho), ai rung mới đánh; g3 tắt thì cứ chừng này ngày (tính từ mốc /dokho) tự có một raid. tranQuaiSong: số quái raid sống cùng lúc tối đa. heSoMau, heSoSatThuong: nhân cho mọi quái và boss raid. boQua: loài không bao giờ cho vào raid.",
+  "_": "Mod dqraid. chuKyNgay: công tắc g3 bật thì chuông sáng sau chừng này ngày trong game kể từ lúc xong raid trước (không tính theo mốc /dokho), ai rung mới đánh; g3 tắt thì cứ chừng này ngày (tính từ mốc /dokho) tự có một raid. tranQuaiSong: số quái raid sống cùng lúc tối đa; một tick trung bình trên 38 ms thì chỉ còn 4/5, trên 42 ms còn 3/5, tổng quái mỗi đợt không đổi. heSoMau, heSoSatThuong: nhân cho mọi quái và boss raid. boQua: loài không bao giờ cho vào raid.",
   "chuKyNgay": 10,
-  "tranQuaiSong": 45,
+  "tranQuaiSong": 30,
   "heSoMau": 1.0,
   "heSoSatThuong": 1.0,
   "boQua": ["minecraft:elder_guardian", "minecraft:wither", "minecraft:ender_dragon", "minecraft:giant"]

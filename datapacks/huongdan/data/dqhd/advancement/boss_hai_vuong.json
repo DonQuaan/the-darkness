@@ -4,7 +4,7 @@
    "id": "minecraft:nautilus_shell"
   },
   "title": "Hải Vương Đáy Vực",
-  "description": "Nơi: dưới đáy đại dương, sâu ít nhất 12 khối nước. Đặt Obsidian Khóc, cầm Vỏ Ốc Anh Vũ, túi có 16 Tinh Thể Prismarine, 4 Kim Cương; ngồi (Shift) và chuột phải 2 lần. +1.5 tim lần đầu.",
+  "description": "Nơi: dưới đáy đại dương, sâu ít nhất 12 khối nước. Đặt Obsidian Khóc (Crying Obsidian), cầm Vỏ Ốc Anh Vũ (Nautilus Shell), túi có 16 Tinh Thể Prismarine, 4 Kim Cương; ngồi (Shift) và chuột phải 2 lần. +1.5 tim lần đầu.",
   "announce_to_chat": false,
   "frame": "goal"
  },

@@ -4,7 +4,7 @@
    "id": "minecraft:bell"
   },
   "title": "Chuẩn bị đón raid",
-  "description": "Chuông sáng thì cả nhóm rung để đánh raid. Dựng tường, thủ sẵn khiên, đồ ăn, mũi tên.",
+  "description": "Ghép một cây nỏ (3 que, 2 tơ, 1 sắt, 1 móc bẫy), có chuông hoặc Totem cũng tính. Thủ sẵn khiên, đồ ăn; chuông sáng thì cả nhóm rung để đánh raid.",
   "announce_to_chat": false,
   "frame": "task"
  },

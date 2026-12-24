@@ -31,8 +31,14 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
 final class Tim {
 	/** Bán kính (chunk) ghi nhớ công trình quanh người chơi, bằng vùng "đã tới" của bản đồ. */
 	private static final int QUANH = 8;
+	/** Công trình cấp 4-5 chỉ gợi ý khi người yếu giáp nhất có từ chừng này điểm (đủ bộ kim cương, như bốn boss cuối). */
+	private static final int GIAP_KHO = 19;
 
-	record Ct(String ten, int cap) {}
+	/** bien: nằm dưới đáy biển. */
+	record Ct(String ten, int cap, boolean bien) {}
+
+	/** Họ công trình (cột "ho" trong bảng) chỉ mọc dưới đáy biển. */
+	private static final Set<String> HO_BIEN = Set.of("duoi_bien", "bien_chim", "den_bien");
 
 	/** Một công trình bắt gặp: mã, chỗ (chiều|chunkX|chunkZ của gốc công trình). */
 	record Gap(String id, String cho) {}
@@ -57,7 +63,9 @@ final class Tim {
 				capTen = o.getAsJsonArray("capTen").asList().stream().map(e -> e.getAsString()).toList();
 				for (var e : o.getAsJsonObject("ct").entrySet()) {
 					JsonObject c = e.getValue().getAsJsonObject();
-					BANG.put(e.getKey(), new Ct(c.get("ten").getAsString(), c.get("cap").getAsInt()));
+					// làng, hầm mỏ, kim tự tháp, tiền đồn... bản đại dương xếp chung họ với bản trên cạn, chỉ mã mới cho biết
+					boolean bien = HO_BIEN.contains(c.get("ho").getAsString()) || e.getKey().contains("ocean");
+					BANG.put(e.getKey(), new Ct(c.get("ten").getAsString(), c.get("cap").getAsInt(), bien));
 				}
 			}
 			soLoai = (int) BANG.values().stream().filter(c -> c.cap() >= 1).count();
@@ -99,6 +107,11 @@ final class Tim {
 	}
 
 	/** Nhớ công trình quanh người chơi (đã sinh thật) để thẻ Cùng nhau chỉ đường. */
+	/** Hộp của StructureStart được nhớ từ lúc chưa đặt khối: xác tàu, tàn tích biển ở đất vừa sinh còn ở Y 90, nên tính lại từ các mảnh. */
+	static BlockPos tam(StructureStart st) {
+		return net.minecraft.world.level.levelgen.structure.BoundingBox.encapsulatingBoxes(st.getPieces().stream().map(m -> m.getBoundingBox()).toList()).orElseThrow().getCenter();
+	}
+
 	private static void ghiThay(ServerLevel w, BlockPos pos) {
 		Registry<Structure> dk = w.registryAccess().lookupOrThrow(Registries.STRUCTURE);
 		int cx = pos.getX() >> 4, cz = pos.getZ() >> 4;
@@ -109,7 +122,7 @@ final class Tim {
 				for (var e : k.getAllStarts().entrySet()) {
 					Identifier id = dk.getKey(e.getKey());
 					if (id == null || e.getValue().getPieces().isEmpty()) continue;
-					var h = e.getValue().getBoundingBox().getCenter();
+					BlockPos h = tam(e.getValue());
 					thay(id.toString(), So.chieu(w), h.getX(), h.getY(), h.getZ());
 				}
 			}
@@ -118,7 +131,15 @@ final class Tim {
 
 	static void thay(String id, String chieu, int x, int y, int z) {
 		Ct ct = BANG.get(id);
-		if (ct == null || ct.cap() < 1 || So.d.timSuotDoi.contains(id) || So.d.thay.containsKey(id)) return;
+		if (ct == null || ct.cap() < 1 || So.d.timSuotDoi.contains(id)) return;
+		So.Thay cu = So.d.thay.get(id);
+		if (cu != null) {
+			if (cu.y != y && cu.c.equals(chieu) && cu.x == x && cu.z == z) { // bản cũ ghi nhầm độ cao
+				cu.y = y;
+				So.doi = true;
+			}
+			return;
+		}
 		So.Thay t = new So.Thay();
 		t.c = chieu;
 		t.x = x;
@@ -154,13 +175,28 @@ final class Tim {
 		Bang.doiChu();
 	}
 
-	/** Công trình đã thấy, chưa ai vào, gần nhất trong chiều người này đang đứng; null nếu không có. */
-	static Map.Entry<String, So.Thay> ganNhat(ServerPlayer p) {
+	/**
+	 * Công trình đã thấy, chưa ai vào, trong chiều người này đang đứng; null nếu không có. giap: của người yếu nhất đang online.
+	 * Lấy chỗ gần nhất trong số hợp sức; không chỗ nào hợp thì lấy chỗ dễ nhất.
+	 */
+	static Map.Entry<String, So.Thay> ganNhat(ServerPlayer p, int giap) {
 		String chieu = So.chieu(p.level());
 		return So.d.thay.entrySet().stream()
 			.filter(e -> e.getValue().c.equals(chieu) && !So.d.timSuotDoi.contains(e.getKey()) && BANG.containsKey(e.getKey()))
-			.min(java.util.Comparator.comparingDouble(e -> Math.hypot(e.getValue().x - p.getX(), e.getValue().z - p.getZ())))
+			.min(java.util.Comparator.<Map.Entry<String, So.Thay>>comparingInt(e -> quaSuc(BANG.get(e.getKey()).cap(), giap))
+				.thenComparingDouble(e -> Math.hypot(e.getValue().x - p.getX(), e.getValue().z - p.getZ())))
 			.orElse(null);
+	}
+
+	/** 0 = hợp sức; quá sức thì trả về cấp, để chỗ dễ hơn đứng trước. */
+	private static int quaSuc(int cap, int giap) {
+		return cap >= 4 && giap < GIAP_KHO ? cap : 0;
+	}
+
+	/** Đoạn thêm vào câu chỉ đường khi công trình nằm sâu. Mặt biển ở Y 63: thấp hơn nhiều thì đứng ngay trên đầu cũng không thấy. */
+	static String sau(Ct ct, So.Thay t) {
+		if (!t.c.equals("minecraft:overworld") || t.y >= 45) return "";
+		return (ct.bien() ? ", dưới đáy biển" : ", dưới lòng đất") + ", khoảng Y " + t.y;
 	}
 
 	/** Hướng đi bằng chữ: Bắc là -z, Đông là +x. */

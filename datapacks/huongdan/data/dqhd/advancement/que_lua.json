@@ -3,7 +3,7 @@
   "icon": {
    "id": "minecraft:blaze_rod"
   },
-  "title": "Que quỷ lửa",
+  "title": "Que quỷ lửa (Blaze Rod)",
   "description": "Tìm Pháo đài Nether, hạ Blaze. Cần cho Mắt Ender và pha thuốc.",
   "announce_to_chat": false,
   "frame": "task"

@@ -172,6 +172,10 @@ final class TuKiem {
 	}
 
 	private static void ket() {
+		lam(() -> { // 24/12: máy quái mất khoá canQuai nên quanh người đứng máy chỉ sinh 12 con, sản lượng còn 1/5
+			var can = Mau.thongTin().keySet().stream().filter(Mau::canQuai).sorted().toList();
+			xem("chi may quai va may slime song nho quai tu nhien " + can, can.equals(java.util.List.of("may-quai", "slime")));
+		});
 		lam(() -> DqMay.LOG.info("[Thu] XONG dat={} hong={}", dat, hong));
 	}
 

@@ -532,6 +532,95 @@ final class TuKiemG4 {
 			}
 			if (coRaid) kiem("da noi voi mod raid va khong co tran thi cho quay lai", LenhChoi.co("dq cancu") && !DiChuyen.dangCoTran(w, A), "");
 		});
+		// ---- đang giữ chỗ chết còn hạn: /nha và Tới căn cứ không được ghi đè
+		VIEC.add(() -> {
+			p.dat(dau.add(-2, 0, 2));
+			DiChuyen.khiChet(p);
+			p.dat(dau);
+			p.tin.clear();
+			go(p, "nha");
+			doiDi(p);
+		});
+		VIEC.add(() -> {
+			var d = DiChuyen.QUAY_LAI.get(p.getUUID());
+			boolean ve = p.tin.stream().anyMatch(t -> t.contains("Đã về Căn cứ"));
+			kiem("/nha khong ghi de cho chet", ve && p.nghe("chỗ vừa chết") && d != null && d.chet() && d.cho().distanceTo(dau.add(-2, 0, 2)) < 0.1, d);
+		});
+		VIEC.add(() -> {
+			// gọi đúng các hàm mod raid gọi trước khi đưa đi: chuông không sáng thì toiCanCu từ chối nên không đi đường đó được
+			List<?> moc;
+			try {
+				var f = Class.forName("dqraid.Chuong").getDeclaredField("truocKhiToi");
+				f.setAccessible(true);
+				moc = (List<?>) f.get(null);
+			} catch (ReflectiveOperationException e) {
+				Bridge.LOG.info("[TuKiem] khong co mod raid ban moi, bo qua moc toi can cu");
+				return;
+			}
+			@SuppressWarnings("unchecked")
+			var ham = (List<java.util.function.Consumer<ServerPlayer>>) moc;
+			p.dat(dau.add(-2, 0, 2));
+			DiChuyen.khiChet(p);
+			p.dat(dau);
+			p.tin.clear();
+			ham.forEach(f -> f.accept(p));
+			var d = DiChuyen.QUAY_LAI.get(p.getUUID());
+			kiem("toi can cu khong ghi de cho chet", p.nghe("chỗ vừa chết") && d != null && d.chet() && d.cho().distanceTo(dau.add(-2, 0, 2)) < 0.1, d);
+			DiChuyen.QUAY_LAI.remove(p.getUUID());
+			ham.forEach(f -> f.accept(p));
+			d = DiChuyen.QUAY_LAI.get(p.getUUID());
+			kiem("khong giu cho chet: toi can cu ghi cho vua roi", d != null && !d.chet() && d.cho().distanceTo(dau) < 0.1 && !p.nghe("chỗ vừa chết"), d);
+		});
+		// ---- chỗ chết không về được nữa thì thôi giữ: /nha phải ghi được chỗ vừa rời
+		VIEC.add(() -> {
+			var ham = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, net.minecraft.resources.Identifier.fromNamespaceAndPath("mcendgame", "thu"));
+			kiem("chet trong ham nguc tam hoac duoi day the gioi: khong giu", !DiChuyen.veDuoc(ham, 64, w.getMinY()) && !DiChuyen.veDuoc(w.dimension(), w.getMinY() - 0.5, w.getMinY())
+				&& DiChuyen.veDuoc(w.dimension(), w.getMinY(), w.getMinY()), "");
+			p.dat(dau);
+			DiChuyen.QUAY_LAI.put(p.getUUID(), new DiChuyen.Diem(ham, dau, 0, 0, System.currentTimeMillis(), true));
+			go(p, "dq quaylai");
+			var d = DiChuyen.QUAY_LAI.get(p.getUUID());
+			kiem("cho chet o chieu khong con: tu choi, con diem nhung thoi giu", p.nghe("không còn nữa") && d != null && !d.chet() && !DiChuyen.dangDi(p.getUUID()), d);
+			DiChuyen.QUAY_LAI.put(p.getUUID(), new DiChuyen.Diem(w.dimension(), dau, 0, 0, System.currentTimeMillis(), true));
+			tranThu = true;
+			go(p, "dq quaylai");
+			tranThu = false;
+			kiem("dang co tran: tu choi nhung van giu cho chet", p.nghe("trận đánh") && DiChuyen.choChet(p.getUUID()), "");
+			// chết dưới đáy vực
+			p.dat(new Vec3(dau.x, w.getMinY() - 20, dau.z));
+			DiChuyen.khiChet(p);
+			p.dat(dau);
+			d = DiChuyen.QUAY_LAI.get(p.getUUID());
+			kiem("chet duoi day vuc: ghi diem, khong giu", d != null && !d.chet() && d.cho().y < w.getMinY(), d);
+			// chỗ chết còn giữ lúc chết, tới lúc quay lại mới biết không đứng được
+			DiChuyen.QUAY_LAI.put(p.getUUID(), new DiChuyen.Diem(w.dimension(), d.cho(), 0, 0, System.currentTimeMillis(), true));
+			go(p, "dq quaylai");
+			doiDi(p);
+		});
+		VIEC.add(() -> {
+			var d = DiChuyen.QUAY_LAI.get(p.getUUID());
+			kiem("cho chet khong dung duoc: tu choi, con diem nhung thoi giu", p.position().equals(dau) && p.nghe("nguy hiểm") && d != null && !d.chet(), d);
+			p.dat(dau.add(2, 0, 2));
+			go(p, "nha");
+			doiDi(p);
+		});
+		VIEC.add(() -> {
+			var d = DiChuyen.QUAY_LAI.get(p.getUUID());
+			boolean ve = p.tin.stream().anyMatch(t -> t.contains("Đã về Căn cứ"));
+			kiem("sau do /nha ghi cho vua roi, khong hua ve cho chet", ve && !p.nghe("chỗ vừa chết") && d != null && !d.chet() && d.cho().distanceTo(dau.add(2, 0, 2)) < 0.1, d);
+			// công tắc Quay lại đang tắt: vẫn giữ điểm nhưng không hứa
+			p.dat(dau);
+			DiChuyen.khiChet(p);
+			CongTac.dat("g4.quaylai", false);
+			go(p, "nha");
+			doiDi(p);
+		});
+		VIEC.add(() -> {
+			CongTac.dat("g4.quaylai", true);
+			boolean ve = p.tin.stream().anyMatch(t -> t.contains("Đã về Căn cứ"));
+			kiem("g4.quaylai tat: /nha khong hua cau Quay lai, diem van con", ve && !p.nghe("chỗ vừa chết") && DiChuyen.choChet(p.getUUID()), "");
+			DiChuyen.QUAY_LAI.remove(p.getUUID());
+		});
 		// ---- Tới căn cứ của mod raid rồi Quay lại
 		VIEC.add(() -> {
 			p.dat(dau);

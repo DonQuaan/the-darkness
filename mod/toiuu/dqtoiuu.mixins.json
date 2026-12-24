@@ -21,9 +21,11 @@
     "LootrApiMixin",
     "LostRelicsMixin",
     "NaturalSpawnerMixin",
+    "RangedAttackGoalMixin",
     "RangedBowAttackGoalMixin",
     "ServerLevelMixin",
-    "SpawnStateMixin"
+    "SpawnStateMixin",
+    "TickKhoiMixin"
   ],
   "injectors": {
     "defaultRequire": 1

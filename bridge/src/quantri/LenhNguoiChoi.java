@@ -119,7 +119,7 @@ public final class LenhNguoiChoi {
 		den(p, w, cho, yaw, pitch);
 		bao(p, "✦ Đã tới chỗ " + q.getGameProfile().name() + ".", ChatFormatting.GREEN);
 		if (xuong) bao(p, "Bạn ấy đang ở trên cao, bạn đứng ngay bên dưới.", ChatFormatting.YELLOW);
-		if (giuChet) bao(p, "Quay lại vẫn đưa bạn về chỗ vừa chết.", ChatFormatting.GRAY);
+		if (giuChet) DiChuyen.baoGiuChet(p);
 		bao(q, "✦ " + p.getGameProfile().name() + " vừa tp tới chỗ bạn.", ChatFormatting.GREEN);
 		Bridge.LOG.info("[Tp] {} -> {}", p.getGameProfile().name(), q.getGameProfile().name());
 	}

@@ -26,6 +26,8 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
 import net.minecraft.world.entity.ai.goal.RangedBowAttackGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.ItemStack;
@@ -81,6 +83,7 @@ final class TuKiemToiUu {
 				VIEC.add(() -> oDangCam(s));
 				VIEC.add(() -> thuaLuot(s.overworld()));
 				VIEC.add(() -> doNam(s.overworld()));
+				chanSap(s);
 				if (co("enderzoology")) VIEC.add(() -> cungThu(s.overworld()));
 				if (co("lootr")) VIEC.add(() -> nhipLootr(s.overworld()));
 				if (co("lost_relics")) bua(s.overworld());
@@ -94,6 +97,137 @@ final class TuKiemToiUu {
 		boolean c = FabricLoader.getInstance().isModLoaded(mod);
 		if (!c) DqToiUu.LOG.warn("[Thu] BO QUA: khong co mod {}", mod);
 		return c;
+	}
+
+	/** Con vật, khối ném lỗi giữa tick: server không sập, quái hoang bị bỏ, vật của người chơi chỉ nghỉ rồi thử lại. */
+	private static void chanSap(MinecraftServer s) {
+		int[] n = new int[4];
+		LivingEntity[] con = new LivingEntity[3];
+		net.minecraft.world.level.block.entity.TickingBlockEntity[] khoi = new net.minecraft.world.level.block.entity.TickingBlockEntity[1];
+		BlockPos cho = new BlockPos(8, 200, 8);
+		VIEC.add(() -> {
+			ServerLevel w = s.overworld();
+			ChanSap.quen();
+			con[0] = new net.minecraft.world.entity.monster.zombie.Zombie(w) {
+				@Override public void tick() {
+					n[0]++;
+					throw new IllegalStateException("thu chan sap: quai hoang");
+				}
+			};
+			con[1] = new net.minecraft.world.entity.monster.zombie.Zombie(w) {
+				@Override public void tick() {
+					n[1]++;
+					throw new NoSuchMethodError("thu chan sap: quai co ten");
+				}
+			};
+			con[1].setCustomName(Component.literal("Thu"));
+			con[2] = new net.minecraft.world.entity.monster.zombie.Zombie(w) {
+				@Override public void tick() {
+					throw new IllegalStateException("boc ngoai", new OutOfMemoryError("thu chan sap: het bo nho"));
+				}
+			};
+			for (LivingEntity e : con) e.setPos(cho.getX(), cho.getY(), cho.getZ());
+			w.tickNonPassenger(con[0]);
+			kiem("chan sap: quai hoang nem loi thi bi bo, server chay tiep", n[0] == 1 && con[0].isRemoved() && con[0].entityTags().contains(ChanSap.THE), n[0] + " " + con[0].isRemoved());
+			w.tickNonPassenger(con[1]);
+			w.tickNonPassenger(con[1]);
+			kiem("chan sap: con co ten khong bi xoa, dang nghi thi khong tick", n[1] == 1 && !con[1].isRemoved(), n[1] + " " + con[1].isRemoved());
+			boolean nem = false;
+			try {
+				w.tickNonPassenger(con[2]);
+			} catch (IllegalStateException e) {
+				nem = true;
+			}
+			kiem("chan sap: het bo nho thi van nem nhu game goc", nem && !con[2].isRemoved(), nem);
+			// con vật bị cưỡi: lỗi của nó thì người cưỡi được thả xuống, lỗi của người cưỡi thì không đổ cho nó
+			boolean[] loiXe = {true};
+			var ngua = new net.minecraft.world.entity.animal.pig.Pig(EntityTypes.PIG, w) {
+				@Override public void tick() {
+					if (loiXe[0]) throw new IllegalStateException("thu chan sap: con vat bi cuoi");
+				}
+			};
+			var nguoi = FakePlayer.get(w);
+			ngua.setPos(cho.getX(), cho.getY(), cho.getZ());
+			nguoi.setPos(cho.getX(), cho.getY(), cho.getZ());
+			boolean len = cuoi(nguoi, ngua);
+			w.tickNonPassenger(ngua);
+			kiem("chan sap: con vat bi loi thi tha nguoi cuoi xuong, con vat con nguyen", len && !nguoi.isPassenger() && !ngua.isRemoved() && ChanSap.nghi(ngua), len + " " + nguoi.isPassenger());
+			cuoi(nguoi, ngua);
+			w.tickNonPassenger(ngua);
+			kiem("chan sap: leo len con dang nghi thi cung duoc tha xuong", !nguoi.isPassenger() && !ngua.isVehicle(), nguoi.isPassenger());
+			var cuaNguoi = new IllegalStateException("thu chan sap: loi cua nguoi choi");
+			var xe = EntityTypes.PIG.create(w, EntitySpawnReason.COMMAND);
+			kiem("chan sap: loi cua nguoi choi nem tiep nhu game goc, khong do cho con vat", !ChanSap.nhan(nguoi, cuaNguoi) && !ChanSap.nhan(xe, cuaNguoi) && !ChanSap.nghi(xe), "");
+			// thú cưỡi ném lỗi lúc đặt chỗ ngồi: lỗi nổ ra trong tick của người cưỡi
+			var xeHong = new net.minecraft.world.entity.animal.pig.Pig(EntityTypes.PIG, w) {
+				@Override protected void positionRider(net.minecraft.world.entity.Entity k, MoveFunction f) {
+					if (loiXe[0]) throw new IllegalStateException("thu chan sap: con vat dat cho ngoi");
+				}
+			};
+			xeHong.setPos(cho.getX(), cho.getY(), cho.getZ());
+			loiXe[0] = false;
+			boolean len2 = cuoi(nguoi, xeHong);
+			loiXe[0] = true;
+			w.tickNonPassenger(xeHong);
+			kiem("chan sap: con vat loi trong luot cua nguoi cuoi thi nguoi cuoi duoc tha xuong, server chay tiep", len2 && !nguoi.isPassenger() && !xeHong.isRemoved(), len2 + " " + nguoi.isPassenger());
+			var chunk = w.getChunkAt(cho);
+			w.setBlockAndUpdate(cho, Blocks.FURNACE.defaultBlockState());
+			var be = w.getBlockEntity(cho);
+			net.minecraft.world.level.block.entity.BlockEntityTicker<net.minecraft.world.level.block.entity.BlockEntity> hong = (a, b, c, d) -> {
+				n[2]++;
+				throw new IllegalArgumentException("thu chan sap: khoi");
+			};
+			var tao = Class.forName("net.minecraft.world.level.chunk.LevelChunk$BoundTickingBlockEntity").getDeclaredConstructors()[0];
+			tao.setAccessible(true);
+			khoi[0] = (net.minecraft.world.level.block.entity.TickingBlockEntity) tao.newInstance(chunk, be, hong);
+			n[3] = s.getTickCount();
+		});
+		VIEC.add(() -> choKhoi(s, cho, khoi, n));
+		VIEC.add(() -> hetNghi(s, con[1], n, s.getTickCount() + ChanSap.NGHI + 5));
+	}
+
+	/** FakePlayer không chịu cưỡi, nên đặt thẳng lên lưng. */
+	private static boolean cuoi(net.minecraft.world.entity.Entity nguoi, net.minecraft.world.entity.Entity xe) throws ReflectiveOperationException {
+		var o = net.minecraft.world.entity.Entity.class.getDeclaredField("vehicle");
+		var h = net.minecraft.world.entity.Entity.class.getDeclaredMethod("addPassenger", net.minecraft.world.entity.Entity.class);
+		o.setAccessible(true);
+		h.setAccessible(true);
+		o.set(nguoi, xe);
+		h.invoke(xe, nguoi);
+		return nguoi.getVehicle() == xe && xe.isVehicle();
+	}
+
+	/** Chunk vừa nạp phải qua vài tick mới tới lượt chạy khối. */
+	private static void choKhoi(MinecraftServer s, BlockPos cho, net.minecraft.world.level.block.entity.TickingBlockEntity[] khoi, int[] n) {
+		ServerLevel w = s.overworld();
+		w.setChunkForced(cho.getX() >> 4, cho.getZ() >> 4, true);
+		khoi[0].tick();
+		if (n[2] == 0 && s.getTickCount() - n[3] < 200) {
+			VIEC.addFirst(() -> choKhoi(s, cho, khoi, n));
+			return;
+		}
+		khoi[0].tick();
+		kiem("chan sap: khoi nem loi thi server chay tiep, dang nghi thi khong tick, khoi con nguyen", n[2] == 1 && w.getBlockState(cho).is(Blocks.FURNACE), n[2] + " " + w.getBlockState(cho));
+		w.removeBlock(cho, false);
+		w.setBlockAndUpdate(cho, Blocks.FURNACE.defaultBlockState());
+		kiem("chan sap: dap khoi hong, dat khoi moi dung o do thi khoi moi chay", w.getBlockEntity(cho) != null && !ChanSap.nghi(w.getBlockEntity(cho)), "");
+		w.removeBlock(cho, false);
+		w.setChunkForced(cho.getX() >> 4, cho.getZ() >> 4, false);
+	}
+
+	/** Hết giờ nghỉ thì thử lại; lỗi đủ số lần thì đứng yên hẳn. */
+	private static void hetNghi(MinecraftServer s, LivingEntity e, int[] n, int han) {
+		if (s.getTickCount() < han) {
+			VIEC.addFirst(() -> hetNghi(s, e, n, han));
+			return;
+		}
+		s.overworld().tickNonPassenger(e);
+		kiem("chan sap: het 10 giay thi thu lai", n[1] == 2, n[1]);
+		for (int i = n[1]; i < ChanSap.TOI_DA; i++) ChanSap.nhan(e, new IllegalStateException("thu"));
+		kiem("chan sap: du 5 lan thi dung yen, trang thai noi ro", ChanSap.nghi(e) && ChanSap.dungHan() == 1 && DqToiUu.trangThai().contains("1 vật đang cho đứng yên"), DqToiUu.trangThai());
+		kiem("chan sap: con co ten khong bi xoa du loi nhieu lan", !e.isRemoved(), "");
+		ChanSap.quen();
+		kiem("chan sap: khong con loi thi trang thai nhu cu", !ChanSap.nghi(e) && !DqToiUu.trangThai().contains("ChanSap"), DqToiUu.trangThai());
 	}
 
 	/** Van chỉ được khép sau tick 400: server vừa bật thì đợi cho đủ rồi mới thử. */
@@ -340,9 +474,7 @@ final class TuKiemToiUu {
 		xuong.setTarget(dich);
 		var goal = (RangedBowAttackGoal<?>) Class.forName("fuzs.enderzoology.common.world.entity.ai.goal.RangedBowEasyAttackGoal")
 			.getConstructor(Monster.class, double.class, int.class, int.class, float.class).newInstance(xuong, 1.0, 20, 60, 15f);
-		CongTac.dat("toiuu", false);
-		int goc = demDuong(xuong, dich, goal);
-		CongTac.dat("toiuu", true);
+		int goc = demDuongTat(xuong, dich, goal);
 		goal.stop();
 		int moi = demDuong(xuong, dich, goal);
 		kiem("cung thu, tat toiuu: tinh duong gan nhu moi tick nhu mod goc", goc >= 70 && goc >= 3 * moi, goc + "/100");
@@ -352,10 +484,58 @@ final class TuKiemToiUu {
 		dich.setPos(-19.5, 200, 0.5);
 		goal.tick();
 		kiem("cung thu: dung roi chay lai la tim duong ngay", xuong.getNavigation().getPath() != cu, xuong.getNavigation().getPath());
+		// phù thuỷ: goal ném thuốc của game, đích ngoài tầm ném (cách 20 khối nên nghỉ 9 tới 15 tick)
+		var phu = EntityTypes.WITCH.create(w, EntitySpawnReason.COMMAND);
+		phu.setPos(0.5, 200, 0.5);
+		phu.setOnGround(true);
+		dich.setPos(20.5, 200, 0.5);
+		phu.setTarget(dich);
+		var nem = new RangedAttackGoal(phu, 1.0, 60, 10f);
+		kiem("phu thuy: goal nhan dich", nem.canUse(), phu.getTarget());
+		goc = demDuongTat(phu, dich, nem);
+		nem.stop();
+		nem.canUse(); // stop() quên đích, phải nhận lại
+		moi = demDuong(phu, dich, nem);
+		kiem("phu thuy, tat toiuu: tinh duong gan nhu moi tick nhu game goc", goc >= 70, goc + "/100");
+		kiem("phu thuy, bat toiuu: 9 toi 15 tick mot lan", moi >= 6 && moi <= 13, moi + "/100");
+		nem.stop();
+		nem.canUse();
+		cu = phu.getNavigation().getPath();
+		dich.setPos(-19.5, 200, 0.5);
+		nem.tick();
+		kiem("phu thuy: dung roi chay lai la tim duong ngay", phu.getNavigation().getPath() != cu, phu.getNavigation().getPath());
+		dich.setPos(5.5, 200, 0.5);
+		for (int i = 0; i < 8; i++) nem.tick();
+		kiem("phu thuy: trong tam thi dung lai", phu.getNavigation().getPath() == null, phu.getNavigation().getPath());
+		dich.setPos(20.5, 200, 0.5);
+		nem.tick();
+		kiem("phu thuy: vua ra khoi tam la duoi ngay", phu.getNavigation().getPath() != null, "");
+		nem.stop();
+		nem.canUse();
+		phu.getNavigation().stop();
+		phu.setOnGround(false);
+		nem.tick();
+		boolean roi = phu.getNavigation().getPath() == null;
+		phu.setOnGround(true);
+		int doi = 0;
+		while (phu.getNavigation().getPath() == null && doi < 60) {
+			nem.tick();
+			doi++;
+		}
+		kiem("phu thuy: dang roi khong bi phat them", roi && doi <= 15, roi + ", doi " + doi + " tick");
 		for (int x = -26; x <= 26; x++) for (int z = -26; z <= 26; z++) w.setBlock(new BlockPos(x, 199, z), Blocks.AIR.defaultBlockState(), 2 | 16); // sàn lơ lửng này từng chặn bài thả từ trên cao của mod duan
 	}
 
-	private static int demDuong(Monster xuong, LivingEntity dich, RangedBowAttackGoal<?> goal) {
+	private static int demDuongTat(Monster xuong, LivingEntity dich, Goal goal) {
+		CongTac.dat("toiuu", false);
+		try {
+			return demDuong(xuong, dich, goal);
+		} finally {
+			CongTac.dat("toiuu", true);
+		}
+	}
+
+	private static int demDuong(Monster xuong, LivingEntity dich, Goal goal) {
 		int lan = 0;
 		Path truoc = xuong.getNavigation().getPath();
 		for (int i = 0; i < 100; i++) {

@@ -603,6 +603,22 @@ final class Raid {
 		return Math.min(CauHinh.tranSong, 14 + 8 * nguoi);
 	}
 
+	/** Server đang nặng thì thả thưa hơn: tổng số quái của đợt không đổi, con còn lại vào sau khi con trước gục. ms: trung bình 5 giây của một tick. */
+	static int tranTheoTai(int tran, double ms) {
+		return ms > 42 ? Math.max(8, tran * 3 / 5) : ms > 38 ? Math.max(8, tran * 4 / 5) : tran;
+	}
+
+	/** Bài thử ép số ms; âm = số đo thật. */
+	static double msEp = -1;
+	/** Số chỗ đang giữ lại vì server nặng: nặng thì giữ ngay, nhẹ lại thì nhả mỗi giây một chỗ, nếu không quái ùa vào trước khi số trung bình kịp phản ánh. */
+	private static int giuLai;
+
+	private static int tranNay(MinecraftServer s, Phien p, int tran) {
+		int can = tran - tranTheoTai(tran, msEp >= 0 ? msEp : s.getAverageTickTimeNanos() / 1e6);
+		giuLai = Math.max(can, p.tuoi % 20 == 0 ? giuLai - 1 : giuLai);
+		return Math.max(8, tran - giuLai);
+	}
+
 	static int canGiet(int tong) {
 		return (int) Math.ceil(tong * 0.8 - 1e-9);
 	}
@@ -698,14 +714,22 @@ final class Raid {
 				}
 			} else if (bossDq != null && !bossDq.conDau()) {
 				if (bossDq.biHa()) haBoss(s, p, bossDq.gop());
+				else if (thanDq != null && thanDq.entityTags().contains(HONG)) {
+					if (thanDq.isDeadOrDying()) haBoss(s, p, bossDq.gop()); // lỗi ngay lúc gục: vẫn là hạ được
+					else bossRut(s, p, BOSS_LOI);
+				}
 				else { // bị lệnh hay mod khác xoá: gọi lại
 					bossDq = null;
 					t.canGoi = true;
 				}
-			} else if (bossMod != null && bossMod.isRemoved() && !bossMod.isDeadOrDying()) {
+			} else if (bossMod != null && bossMod.isRemoved() && (bossMod.entityTags().contains(HONG) || !bossMod.isDeadOrDying())) {
 				Chan.song.remove(bossMod.getUUID());
-				bossMod = null;
-				t.canGoi = true;
+				if (bossMod.isDeadOrDying()) haBoss(s, p, Map.of()); // lỗi ngay lúc gục: vẫn là hạ được
+				else if (bossMod.entityTags().contains(HONG)) bossRut(s, p, BOSS_LOI);
+				else {
+					bossMod = null;
+					t.canGoi = true;
+				}
 			}
 			t = p.trum;
 		}
@@ -752,7 +776,7 @@ final class Raid {
 		if (w == null) return;
 		List<ServerPlayer> ds = trongTran(s).stream().filter(LivingEntity::isAlive).toList();
 		if (ds.isEmpty()) return;
-		int tran = tranSong(ds.size());
+		int tran = tranNay(s, p, tranSong(ds.size()));
 		for (int i = 0; i < 3 && quai.size() + sot.size() < tran; i++) {
 			boolean vien = !vienHang.isEmpty();
 			List<String> hang = vien ? vienHang : p.hang;
@@ -847,7 +871,10 @@ final class Raid {
 		quet(p, sot, w, song, false);
 		if (bossMod != null && !bossMod.isRemoved() && !song.isEmpty() && bossMod.getTarget() == null) nham(bossMod, song.getFirst());
 		if (p.trum != null && !p.trum.canGoi) {
-			if (bossDq != null && bossDq.than() != null) p.trum.tyLeMau = bossDq.mau() / bossDq.mauToiDa();
+			if (bossDq != null && bossDq.than() != null) {
+				thanDq = bossDq.than();
+				p.trum.tyLeMau = bossDq.mau() / bossDq.mauToiDa();
+			}
 			if (bossMod != null) p.trum.tyLeMau = bossMod.getHealth() / bossMod.getMaxHealth();
 		}
 		if (p.luat.equals("suong") && p.tuoi % 600 == 0) for (ServerPlayer x : song) x.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 140, 0));
@@ -866,8 +893,9 @@ final class Raid {
 				i.remove();
 				Chan.song.remove(m.getUUID());
 				if (!m.isRemoved()) m.discard();
-				if (!hienTai || c.vien || m.isDeadOrDying()) continue;
-				if (m.getRemovalReason() == Entity.RemovalReason.DISCARDED && c.id.contains("creeper")) p.daGiet++; // tự nổ coi như xong đời
+				boolean hong = m.entityTags().contains(HONG); // ném lỗi giữa lúc chết thì khiChet không được gọi: tính ở đây
+				if (!hienTai || c.vien || m.isDeadOrDying() && !hong) continue;
+				if (hong || m.getRemovalReason() == Entity.RemovalReason.DISCARDED && c.id.contains("creeper")) p.daGiet++; // bị bỏ vì lỗi, hoặc tự nổ: coi như xong đời
 				else p.hang.add(c.id); // biến mất không phải do bị hạ: thả lại
 				continue;
 			}
@@ -921,7 +949,8 @@ final class Raid {
 				p.trum = null;
 				return;
 			}
-			if (bossDq.than() != null) Chan.song.add(bossDq.than().getUUID());
+			thanDq = bossDq.than();
+			if (thanDq != null) Chan.song.add(thanDq.getUUID());
 			if (t.tyLeMau < 1) bossDq.datTyLeMau(t.tyLeMau);
 		}
 		t.canGoi = false;
@@ -993,6 +1022,12 @@ final class Raid {
 		}
 		m.setGlowingTag(true);
 	}
+
+	/** dqtoiuu (ChanSap) gắn cho con bị bỏ vì ném lỗi giữa tick. */
+	private static final String HONG = "dq.hong";
+	private static final String BOSS_LOI = "Boss bị lỗi nên biến mất, coi như xong. Đánh nốt quái là qua đợt."; // không gọi lại: đúng con đó thì lỗi tiếp
+	/** Thân boss dqboss lần cuối còn thấy: trận xong thì RaidApi.Boss không còn giữ, mà cần biết nó mất vì lỗi hay vì lệnh. */
+	private static @Nullable Mob thanDq;
 
 	static @Nullable String boQua() {
 		Phien p = so.phien;

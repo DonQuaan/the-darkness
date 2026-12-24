@@ -30,13 +30,14 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import org.jspecify.annotations.Nullable;
 
 /** Phím G (màn "viec"): ba thẻ, năm nút, màn Của tôi, ba dòng lúc vào và Có gì mới. Chỉ tính khi có người mở hoặc vào game. */
 final class Viec {
 	/** Bản server đang chạy; đổi số này thì màn Có gì mới hiện lại một lần. */
-	static final String BAN = "1.1.0";
+	static final String BAN = "1.1.1";
 	/** Tối đa 6 dòng: người không có mod client nhận cả khối trong chat, dài hơn là dòng đầu trôi mất. */
 	static final List<String> CO_GI_MOI = List.of(
 		"Mới: tay không chuột phải vào mặt trên bậc thang để ngồi. Rê chuột vào một món rồi bấm Y: rương nào có món đó thì sáng lên. Shift + chuột phải cắm cờ hiệu lên hàng rào thành cờ treo. Hơn 20 loài thú mới.",
@@ -46,11 +47,13 @@ final class Viec {
 		"Máy farm đủ 9, Nhà sách bán đủ phép (trừ phép boss): tới bằng Cột dịch chuyển, gạt cần để bật, đi nhớ tắt. Đũa xây: bảng Y, ghim End, huỷ chọn Home, bảng khối ]. Cưỡi rồng: chiêu ở phím ; và '.",
 		"Rương sắt, vàng, kim cương, netherite: Shift + chuột phải vào rương cũ là nâng cấp. Chuột giữa xếp túi. Đào quặng giữ Shift vỡ cả mạch. Boss: chọn 1 trong 3 sách. Giáp mới: một dòng tốt.");
 	private static final long HAN_RU = 5 * 60_000L;
+	/** Chơi chưa tới 10 phút (tính bằng tick) thì còn là người mới. */
+	static final int MOI_CHOI = 10 * 60 * 20;
 
 	/** Một thẻ: chữ, biểu tượng, nút. */
 	record The(String chu, String mon, List<Nut> nut) {}
 
-	/** Lời chào đang đợi: tick sẽ gửi, lần trước thấy người này (0 = mới). */
+	/** Lời chào đang đợi: tick sẽ gửi, lần trước thấy người này (0 = sổ chưa có). */
 	private record Hen(int tick, long truoc) {}
 
 	/** Nút Hành trình DQ làm được trong 10 phút, theo thứ tự (res/viec10phut.json). */
@@ -153,13 +156,14 @@ final class Viec {
 					return new The("Rủ " + b.getGameProfile().name() + " đánh " + tenBoss(ma) + ": bạn ấy chưa hạ nó lần nào.", "minecraft:iron_sword", List.of(new Nut("goi:" + ma, "Xem cách gọi")));
 			}
 		}
-		var ct = CongTac.bat("g2") ? Tim.ganNhat(p) : null;
+		int yeu = ban.stream().mapToInt(ServerPlayer::getArmorValue).reduce(p.getArmorValue(), Math::min);
+		var ct = CongTac.bat("g2") ? Tim.ganNhat(p, yeu) : null;
 		if (ct != null) {
 			Tim.Ct b = Tim.BANG.get(ct.getKey());
 			So.Thay t = ct.getValue();
 			long xa = Math.max(10, Math.round(Math.hypot(t.x - p.getX(), t.z - p.getZ()) / 10) * 10);
 			String cap = b.cap() < Tim.capTen.size() ? " (" + Tim.capTen.get(b.cap()) + ")" : "";
-			return new The("Có " + b.ten() + cap + " chưa ai vào: cách " + xa + " khối, hướng " + Tim.huong(t.x - p.getX(), t.z - p.getZ()) + (ban.isEmpty() ? ". Tới xem thử nhé!" : ". Đi cùng nhau nhé!"), "minecraft:map", List.of());
+			return new The("Có " + b.ten() + cap + " chưa ai vào: cách " + xa + " khối, hướng " + Tim.huong(t.x - p.getX(), t.z - p.getZ()) + Tim.sau(b, t) + (ban.isEmpty() ? ". Tới xem thử nhé!" : ". Đi cùng nhau nhé!"), "minecraft:map", List.of());
 		}
 		int i = CongTac.bat("g2") ? thanhThap() : -1;
 		if (ban.isEmpty()) return new The(hoa(viecChung(i)) + ".", i < 0 ? "minecraft:compass" : MON_THANH[i], List.of());
@@ -388,12 +392,21 @@ final class Viec {
 		}
 	}
 
-	/** Ba dòng ngắn; nghỉ từ 3 ngày thật thì kể thêm; Có gì mới hiện một lần mỗi bản. */
+	/**
+	 * Người mới: mới chơi vài phút và chưa từng xem Có gì mới. Không dựa vào sổ thayLan: thành viên cũ chưa vào lại từ khi có sổ này thì sổ trống,
+	 * còn người mới rớt mạng ngay lúc vào thì sổ đã có.
+	 */
+	static boolean laMoi(ServerPlayer p) {
+		return p.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME)) < MOI_CHOI && !So.d.coGiMoi.containsKey(p.getUUID().toString());
+	}
+
+	/** Ba dòng ngắn; nghỉ từ 3 ngày thật thì kể thêm; Có gì mới hiện một lần mỗi bản. Người vào lần đầu thì thấy việc làm ngay được. */
 	static void chao(ServerPlayer p, long truoc) {
 		if (!CongTac.bat("g1.the")) return;
 		p.sendSystemMessage(DqDuan.hien("Chào " + p.getGameProfile().name() + "! Bấm G hoặc gõ /viec để xem giờ làm gì.", ChatFormatting.GOLD).append(DqDuan.nut("Xem", "/viec")));
 		DqDuan.bao(p, "Cùng nhau: " + cungNhau(p).chu(), ChatFormatting.YELLOW);
-		int i = CongTac.bat("g2") ? thanhThap() : -1;
+		boolean moi = laMoi(p);
+		int i = !moi && CongTac.bat("g2") ? thanhThap() : -1;
 		if (i < 0) DqDuan.bao(p, "Một mình: " + motMinh(p).chu(), ChatFormatting.AQUA);
 		else DqDuan.bao(p, "Dự án: thanh " + TEN_THANH[i] + " còn thiếu " + (So.thanh()[i][1] - So.thanh()[i][0]) + ".", ChatFormatting.GREEN);
 		if (truoc > 0 && System.currentTimeMillis() - truoc >= 3 * So.NGAY_MS) {
@@ -406,7 +419,8 @@ final class Viec {
 		if (!BAN.equals(So.d.coGiMoi.get(u))) {
 			So.d.coGiMoi.put(u, BAN);
 			So.doi = true;
-			ManHinh.mo(p, "comoi");
+			if (moi) veLai(p); // người mới chưa cần biết gì "mới": mở thẳng màn việc, không tính là một lượt tự mở
+			else ManHinh.mo(p, "comoi");
 		}
 	}
 }

@@ -4,7 +4,7 @@
    "id": "minecraft:snowball"
   },
   "title": "Băng Vương Tuyết Vực",
-  "description": "Nơi: ở vùng tuyết phủ, trên mặt đất. Đặt Obsidian Khóc, cầm Cầu Tuyết, túi có 8 Băng Xanh, 4 Kim Cương; ngồi (Shift) và chuột phải 2 lần. +1.5 tim lần đầu.",
+  "description": "Nơi: ở vùng tuyết phủ, trên mặt đất. Đặt Obsidian Khóc (Crying Obsidian), cầm Cầu Tuyết, túi có 8 Băng Xanh, 4 Kim Cương; ngồi (Shift) và chuột phải 2 lần. +1.5 tim lần đầu.",
   "announce_to_chat": false,
   "frame": "goal"
  },

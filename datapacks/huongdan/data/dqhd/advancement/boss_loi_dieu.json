@@ -4,7 +4,7 @@
    "id": "minecraft:feather"
   },
   "title": "Lôi Vũ Thiên Điểu",
-  "description": "Nơi: ngoài trời Overworld từ độ cao Y 80 trở lên, lúc đang mưa hoặc giông. Đặt Obsidian Khóc, cầm Lông Vũ, túi có 4 Cột Thu Lôi, 4 Màng Phantom; ngồi (Shift) và chuột phải 2 lần. +1.5 tim lần đầu.",
+  "description": "Nơi: ngoài trời Overworld từ độ cao Y 80 trở lên, lúc đang mưa hoặc giông. Đặt Obsidian Khóc (Crying Obsidian), cầm Lông Vũ, túi có 4 Cột Thu Lôi (Lightning Rod), 4 Màng Phantom; ngồi (Shift) và chuột phải 2 lần. +1.5 tim lần đầu.",
   "announce_to_chat": false,
   "frame": "goal"
  },

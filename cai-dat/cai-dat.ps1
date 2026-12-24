@@ -11,6 +11,7 @@ $Thu = $env:DQ_THU -eq '1'
 $Utf8 = New-Object Text.UTF8Encoding $false
 $MaBan = 'dq-server'
 $CoGon = '-XX:+UseCompactObjectHeaders' # Java 25: bớt khoảng 0,5 GB bộ nhớ game (đo 23/12 trên máy thử)
+$HoSo = 'launcher_profiles.json', 'launcher_profiles_microsoft_store.json' # launcher chính thức: bản tải từ minecraft.net và bản Microsoft Store
 
 function Noi($s, $mau = 'Gray') { Write-Host $s -ForegroundColor $mau }
 function Buoc($s) { Write-Host ''; Write-Host "== $s" -ForegroundColor Cyan }
@@ -99,7 +100,7 @@ function TimThuMucGame { # Legacy, TLauncher và launcher dùng .minecraft
 		[void]$ra.Add(@{ Goc = $g; CauHinh = $c; Rieng = "$($d['minecraft.gamedir.separate'])".ToLower(); Ram = $d['minecraft.xmx'] })
 	}
 	$mc = Join-Path $env:APPDATA '.minecraft'
-	if (-not ($ra | Where-Object { $_.Goc -eq $mc }) -and ((CoThuMuc "$mc\versions") -or (CoTep "$mc\launcher_profiles.json"))) {
+	if (-not ($ra | Where-Object { $_.Goc -eq $mc }) -and ((CoThuMuc "$mc\versions") -or ($HoSo | Where-Object { CoTep "$mc\$_" }))) {
 		[void]$ra.Add(@{ Goc = $mc; CauHinh = $null; Rieng = ''; Ram = $null })
 	}
 	, $ra
@@ -282,13 +283,15 @@ function CaiThuong($g, $goi, $kho, $ram) {
 	$js.id = $ten; $js | Add-Member family 'Server-DQ' -Force
 	Ghi "$v\$ten.json" ($js | ConvertTo-Json -Depth 20)
 	$game = ThuMucChoi $g $ten
+	$khai = [bool]$g.CauHinh # đã khai bản chơi với một launcher chưa
 	if ($g.CauHinh) {
 		$dat = [ordered]@{ 'login.version' = GhiJava $ten }
 		if ("$($g.Ram)" -in '', 'auto' -or ("$($g.Ram)" -match '^\d+$' -and (CanDatRam $g.Ram $ram))) { $dat['minecraft.xmx'] = $ram }
 		DatDong $g.CauHinh $dat
 	}
-	$pf = Join-Path $g.Goc 'launcher_profiles.json'
-	if (CoTep $pf) {
+	foreach ($n in $HoSo) { # có tệp nào ghi tệp đó
+		$pf = Join-Path $g.Goc $n
+		if (-not (CoTep $pf)) { continue }
 		try {
 			$p = Doc $pf | ConvertFrom-Json
 			if ($p.profiles) {
@@ -296,11 +299,13 @@ function CaiThuong($g, $goi, $kho, $ram) {
 				$gio = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
 				$p.profiles | Add-Member $MaBan ([pscustomobject]@{ name = 'Server bạn bè (example.com)'; type = 'custom'; created = $gio; lastUsed = $gio; lastVersionId = $ten; javaArgs = "-Xmx${ram}M $CoGon" }) -Force
 				Ghi $pf ($p | ConvertTo-Json -Depth 20)
+				$khai = $true
 			}
-		} catch { Noi '   Không thêm được vào launcher chính thức, bỏ qua.' Yellow }
+		} catch { Noi "   Không thêm được vào launcher chính thức ($n), bỏ qua." Yellow }
 	}
 	Noi "   Thư mục game: $game"
 	DatGoi $game $goi $kho
+	if ($khai) { $script:DaKhai = $true }
 	$ten
 }
 
@@ -328,7 +333,7 @@ function Chinh {
 	foreach ($g in $khac) { Noi "   Thấy thư mục game $($g.Goc)" }
 	if (-not $prism -and -not $khac.Count) {
 		if (-not $Thu) { Start-Process 'https://prismlauncher.org/download/windows/'; Start-Process 'https://llaun.ch/' }
-		throw 'Máy chưa có launcher. Mình vừa mở trang tải Prism và Legacy: cài một cái, mở nó lên một lần, rồi chạy lại file này.'
+		throw 'Máy chưa có launcher. Mình vừa mở trang tải Prism và Legacy: cài một cái, đăng nhập, mở nó lên một lần, rồi chạy lại file này. Prism và launcher chính thức cần tài khoản Microsoft có Minecraft, không có thì dùng Legacy.'
 	}
 
 	Buoc '2/4 Tải mod mới nhất của server'
@@ -373,7 +378,7 @@ function Chinh {
 	if ($may -lt 11) { Noi "   Máy có $may GB RAM: đóng bớt trình duyệt khi chơi, giảm tầm nhìn xuống 8." Yellow }
 	$ma = $null; $loi = @()
 	if ($prism) { try { $ma = CaiPrism $prism $goi $kho $ram } catch { $loi += "Prism: $($_.Exception.Message)" } }
-	$ten = $null
+	$ten = $null; $script:DaKhai = $false
 	foreach ($g in $khac) {
 		if ($ma -and (ModRieng $g)) { Noi "   Để yên $($g.Goc): đang có bộ mod khác. Vào server bằng Prism." Yellow; continue }
 		try { $ten = CaiThuong $g $goi $kho $ram } catch { $loi += "$($g.Goc): $($_.Exception.Message)" }
@@ -383,8 +388,9 @@ function Chinh {
 	[IO.Directory]::Delete($kho, $true)
 
 	Write-Host ''
-	Noi 'XONG! Máy đã đủ mod.' Green
-	if ($ten) { Noi "Legacy / launcher khác: mở lên, chọn phiên bản '$ten' (thường đã chọn sẵn), bấm chơi, vào Multiplayer > Server bạn bè." White }
+	if ($ma -or $script:DaKhai) { Noi 'XONG! Máy đã đủ mod.' Green } else { Noi 'Đã chép mod nhưng CHƯA thêm được vào launcher nào.' Yellow }
+	if ($script:DaKhai) { Noi "Legacy / launcher khác: mở lên, chọn phiên bản '$ten' (thường đã chọn sẵn), bấm chơi, vào Multiplayer > Server bạn bè." White }
+	elseif (-not $ma) { Noi "Cài Prism, launcher chính thức hoặc Legacy, đăng nhập, mở lên một lần rồi chạy lại file này. Launcher khác: tự chọn phiên bản '$ten'." White }
 	if ($ma -and $prism.Exe) {
 		$lk = $null
 		try { $lk = LoiTat $prism.Exe "--launch `"$ma`" --server example.com" } catch { Noi 'Không tạo được biểu tượng ngoài màn hình, bỏ qua.' Yellow }

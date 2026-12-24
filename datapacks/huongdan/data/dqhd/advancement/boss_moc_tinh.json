@@ -4,7 +4,7 @@
    "id": "minecraft:golden_apple"
   },
   "title": "Mộc Tinh Cổ Thụ",
-  "description": "Nơi: trong rừng, rừng nhiệt đới hoặc rừng taiga, trên mặt đất. Đặt Obsidian Khóc, cầm Táo Vàng, túi có 32 Bột Xương, 8 Quả Mọng Phát Sáng; ngồi (Shift) và chuột phải 2 lần. +1 tim lần đầu.",
+  "description": "Nơi: trong rừng, rừng nhiệt đới hoặc rừng taiga, trên mặt đất. Đặt Obsidian Khóc (Crying Obsidian), cầm Táo Vàng, túi có 32 Bột Xương, 8 Quả Mọng Phát Sáng (Glow Berries); ngồi (Shift) và chuột phải 2 lần. +1 tim lần đầu.",
   "announce_to_chat": false,
   "frame": "goal"
  },

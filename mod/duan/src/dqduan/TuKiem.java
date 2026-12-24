@@ -219,6 +219,9 @@ final class TuKiem {
 			chay("ghi dia", () -> ghiDia(s));
 			chay("thung gop", () -> thung(s));
 			chay("phim G", () -> phimG(s));
+			chay("goi y hop suc", () -> hopSuc(s));
+			chay("chu nam sau", () -> chuSau());
+			chay("vao lan dau", () -> vaoLanDau(s));
 			chay("lenh op", () -> lenhOp(s));
 			chay("trung cong trinh", () -> xayTrung(s));
 			chay("so N dat tay", () -> datTay());
@@ -406,8 +409,25 @@ final class TuKiem {
 		Tim.thay(cap1.get(0), So.chieu(w), 1000, 64, 0);
 		Tim.thay(cap1.get(1), So.chieu(w), 0, 64, -300);
 		a.o(0, 100, 0);
-		var g = Tim.ganNhat(a);
+		var g = Tim.ganNhat(a, 20);
 		kiem("cong trinh da thay gan nhat, chua ai vao", g != null && g.getKey().equals(cap1.get(1)) && Tim.huong(g.getValue().x, g.getValue().z).equals("Bắc"), g == null ? null : g.getKey());
+		Tim.thay(cap1.get(1), So.chieu(w), 0, 38, -300);
+		kiem("ban cu ghi nham do cao thi sua lai", So.d.thay.get(cap1.get(1)).y == 38, So.d.thay.get(cap1.get(1)).y);
+		Tim.thay(cap1.get(1), So.chieu(w), 500, 20, -300);
+		kiem("cung loai o cho khac thi giu cho cu", So.d.thay.get(cap1.get(1)).x == 0 && So.d.thay.get(cap1.get(1)).y == 38, So.d.thay.get(cap1.get(1)).x);
+		var manh = new net.minecraft.world.level.levelgen.structure.StructurePiece(net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType.SHIPWRECK_PIECE, 0,
+			new net.minecraft.world.level.levelgen.structure.BoundingBox(0, 90, 0, 10, 98, 10)) {
+			@Override
+			protected void addAdditionalSaveData(net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext c, net.minecraft.nbt.CompoundTag t) {}
+
+			@Override
+			public void postProcess(net.minecraft.world.level.WorldGenLevel l, net.minecraft.world.level.StructureManager m, net.minecraft.world.level.chunk.ChunkGenerator g,
+				net.minecraft.util.RandomSource r, net.minecraft.world.level.levelgen.structure.BoundingBox b, net.minecraft.world.level.ChunkPos c, BlockPos p) {}
+		};
+		var tau = new net.minecraft.world.level.levelgen.structure.StructureStart(w.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getValue(net.minecraft.resources.Identifier.parse("minecraft:shipwreck")), new net.minecraft.world.level.ChunkPos(0, 0), 0, new net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer(List.of(manh)));
+		tau.getBoundingBox(); // game hỏi lúc chưa đặt khối nên hộp nhớ là Y 90
+		manh.move(0, -60, 0);
+		kiem("xac tau o dat vua sinh: do cao lay tu manh da dat", Tim.tam(tau).getY() == 34 && tau.getBoundingBox().getCenter().getY() == 94, Tim.tam(tau).getY() + ", hop nho " + tau.getBoundingBox().getCenter().getY());
 		kiem("huong dong, nam, tay bac", Tim.huong(10, 0).equals("Đông") && Tim.huong(0, 10).equals("Nam") && Tim.huong(-7, -7).equals("Tây Bắc"), "");
 	}
 
@@ -659,6 +679,110 @@ final class TuKiem {
 		kiem("cac man Cua toi, Toi ban, Cach goi, Bang, Co gi moi mo duoc (khong co mod client thi ra chat)", man.contains("== Của tôi ==") && man.contains("Boss đã hạ 0/12")
 			&& man.contains("== Tới bạn ==") && man.contains("== Cách gọi Mộc Tinh Cổ Thụ ==") && man.contains("Obsidian Khóc") && man.contains("== Bảng Dự Án · Chương 1 ==") && man.contains("== Có gì mới =="), man.length());
 		kiem("ten boss lay tu cay Hanh trinh", Viec.tenBoss("moc_tinh").equals("Mộc Tinh Cổ Thụ") && Cau.bossMa().size() == 12, Cau.bossMa());
+	}
+
+	private static String loaiCap(int cap) {
+		return Tim.BANG.entrySet().stream().filter(e -> e.getValue().cap() == cap).map(java.util.Map.Entry::getKey).sorted().findFirst().orElseThrow();
+	}
+
+	/** Đầu câu thẻ Cùng nhau khi chỉ công trình này. */
+	private static String dauCau(String id) {
+		Tim.Ct c = Tim.BANG.get(id);
+		return "Có " + c.ten() + " (" + Tim.capTen.get(c.cap()) + ")";
+	}
+
+	/** Thẻ Cùng nhau chỉ công trình hợp sức: cấp 4-5 cần giáp của người yếu nhất, chỗ sâu thì ghi độ cao. */
+	private static void hopSuc(MinecraftServer s) {
+		ServerLevel w = s.overworld();
+		Nguoi a = new Nguoi(w, "SucA"), b = new Nguoi(w, "SucB");
+		a.o(0.5, 100, 0.5);
+		var giapA = a.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR);
+		var giapB = b.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR);
+		String trum = loaiCap(5), ratKho = loaiCap(4), de = loaiCap(1);
+		soMoi(5, false);
+		SuKien.raidDoiTrangThai(SuKien.TrangThaiRaid.NGU);
+		Tim.thay(trum, So.chieu(w), 100, 64, 0);
+		Tim.thay(ratKho, So.chieu(w), 200, 64, 0);
+		Tim.thay(de, So.chieu(w), 500, -20, 0);
+		var ds = Viec.dsNguoi;
+		try {
+			Viec.dsNguoi = x -> List.of(a);
+			String chu = Viec.cungNhau(a).chu();
+			kiem("chua co giap: khong chi cho cap 4-5 o gan, chi cho de; cho sau thi ghi Y", chu.startsWith(dauCau(de)) && chu.contains("hướng Đông, dưới lòng đất, khoảng Y -20."), chu);
+			giapA.setBaseValue(20);
+			chu = Viec.cungNhau(a).chu();
+			kiem("du giap: chi cho gan nhat, tren mat dat khong ghi Y", chu.startsWith(dauCau(trum)) && !chu.contains("lòng đất"), chu);
+			giapB.setBaseValue(18);
+			So.d.daHa.clear();
+			for (String ma : Cau.bossMa()) So.d.daHa.put(ma, new HashSet<>(Set.of(b.getStringUUID()))); // khỏi rủ đánh boss trước
+			Viec.dsNguoi = x -> List.of(a, b);
+			chu = Viec.cungNhau(a).chu();
+			kiem("ban thieu giap: tinh theo nguoi yeu nhat", chu.startsWith(dauCau(de)), chu);
+			giapB.setBaseValue(19);
+			chu = Viec.cungNhau(a).chu();
+			kiem("ca hai giap tu 19: chi cho cap 5 gan nhat", chu.startsWith(dauCau(trum)), chu);
+			giapB.setBaseValue(0);
+			So.d.thay.remove(de);
+			chu = Viec.cungNhau(a).chu();
+			kiem("khong con cho hop suc: chi cho de nhat chu khong phai gan nhat", chu.startsWith(dauCau(ratKho)), chu);
+			So.d.thay.clear();
+			Tim.thay("minecraft:shipwreck", So.chieu(w), 0, 30, 300);
+			chu = Viec.cungNhau(a).chu();
+			kiem("xac tau duoi bien: ghi duoi day bien", chu.startsWith(dauCau("minecraft:shipwreck")) && chu.contains("hướng Nam, dưới đáy biển, khoảng Y 30.") && !chu.contains("lòng đất"), chu);
+		} finally {
+			Viec.dsNguoi = ds;
+		}
+	}
+
+	private static So.Thay choSau(String chieu, int y) {
+		So.Thay t = new So.Thay();
+		t.c = chieu;
+		t.y = y;
+		return t;
+	}
+
+	/** Câu "nằm sâu" đúng với từng họ công trình: đáy biển, lòng đất, hay không ghi. */
+	private static void chuSau() {
+		String tren = "minecraft:overworld";
+		List<String> bien = List.of("minecraft:monument", "minecraft:shipwreck", "minecraft:ocean_ruin_cold", "hopo:underwater/underwater_city", "repurposed_structures:ancient_city_ocean",
+			"repurposed_structures:mineshaft_ocean", "repurposed_structures:village_ocean", "repurposed_structures:pyramid_ocean", "minecraft:ruined_portal_ocean");
+		List<String> dat = List.of("minecraft:ancient_city", "minecraft:mineshaft", "minecraft:stronghold", "minecraft:trial_chambers", "minecraft:ruined_portal", "minecraft:shipwreck_beached",
+			"repurposed_structures:monument_jungle", "nova_structures:underground_house");
+		var saiBien = bien.stream().filter(x -> !Tim.sau(Tim.BANG.get(x), choSau(tren, 20)).equals(", dưới đáy biển, khoảng Y 20")).toList();
+		var saiDat = dat.stream().filter(x -> !Tim.sau(Tim.BANG.get(x), choSau(tren, -20)).equals(", dưới lòng đất, khoảng Y -20")).toList();
+		kiem("cong trinh bien: ghi duoi day bien", saiBien.isEmpty(), saiBien);
+		kiem("cong trinh tren can: ghi duoi long dat", saiDat.isEmpty(), saiDat);
+		Tim.Ct den = Tim.BANG.get("minecraft:monument");
+		kiem("khong sau hoac o chieu khac: khong ghi", Tim.sau(den, choSau(tren, 45)).isEmpty() && Tim.sau(den, choSau("minecraft:the_nether", 20)).isEmpty(), "");
+		long so = Tim.BANG.values().stream().filter(Tim.Ct::bien).count();
+		kiem("bang co du cong trinh bien (ca ba ho)", so >= 38, so);
+	}
+
+	/** Người vào lần đầu: thấy việc làm một mình và màn Giờ làm gì, không phải thanh Dự án hay Có gì mới. */
+	private static void vaoLanDau(MinecraftServer s) {
+		ServerLevel w = s.overworld();
+		Nguoi moi = new Nguoi(w, "MoiA"), cu = new Nguoi(w, "CuA"), rot = new Nguoi(w, "RotMangA"), xem = new Nguoi(w, "DaXemA");
+		soMoi(5, false);
+		var gioChoi = net.minecraft.stats.Stats.CUSTOM.get(net.minecraft.stats.Stats.PLAY_TIME);
+		for (Nguoi p : List.of(moi, rot, xem)) p.getStats().setValue(p, gioChoi, 100);
+		cu.getStats().setValue(cu, gioChoi, Viec.MOI_CHOI);
+		Viec.chao(moi, 0);
+		String chat = String.join("\n", moi.tin.stream().map(Component::getString).toList());
+		kiem("vao lan dau: dong ba la Mot minh, mo man viec thay Co gi moi, ghi da xem ban nay", moi.tin.get(2).getString().startsWith("Một mình: ")
+			&& chat.contains("== Giờ làm gì? ==") && !chat.contains("== Có gì mới ==") && Viec.BAN.equals(So.d.coGiMoi.get(moi.getStringUUID())), chat);
+		Viec.chao(cu, 0);
+		chat = String.join("\n", cu.tin.stream().map(Component::getString).toList());
+		kiem("nguoi cu chua co trong so (truoc = 0) nhung da choi lau: dong ba la Du an, van mo Co gi moi", cu.tin.get(2).getString().startsWith("Dự án: thanh ")
+			&& chat.contains("== Có gì mới ==") && !chat.contains("== Giờ làm gì? =="), chat);
+		Viec.chao(rot, System.currentTimeMillis() - 1000);
+		chat = String.join("\n", rot.tin.stream().map(Component::getString).toList());
+		kiem("nguoi moi rot mang luc vao (truoc > 0): van la nguoi moi", rot.tin.get(2).getString().startsWith("Một mình: ")
+			&& chat.contains("== Giờ làm gì? ==") && !chat.contains("== Có gì mới =="), chat);
+		So.d.coGiMoi.put(xem.getStringUUID(), "1.1.0");
+		Viec.chao(xem, System.currentTimeMillis() - 1000);
+		chat = String.join("\n", xem.tin.stream().map(Component::getString).toList());
+		kiem("choi it nhung da xem Co gi moi ban truoc: khong con la nguoi moi", xem.tin.get(2).getString().startsWith("Dự án: thanh ")
+			&& chat.contains("== Có gì mới ==") && !chat.contains("== Giờ làm gì? =="), chat);
 	}
 
 	/** Rủ và màn Tới bạn: lúc vắng (có và không có Discord) và lúc có bạn. */

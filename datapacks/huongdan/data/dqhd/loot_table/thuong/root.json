@@ -251,18 +251,6 @@
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
-             "page": 23
-            },
-            "hover_event": {
-             "action": "show_text",
-             "value": "Sang trang 23"
-            }
-           },
-           {
-            "text": "Thang, nội thất\n",
-            "color": "dark_blue",
-            "click_event": {
-             "action": "change_page",
              "page": 24
             },
             "hover_event": {
@@ -271,7 +259,7 @@
             }
            },
            {
-            "text": "Bản đồ, giờ\n",
+            "text": "Thang, nội thất\n",
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
@@ -280,6 +268,18 @@
             "hover_event": {
              "action": "show_text",
              "value": "Sang trang 25"
+            }
+           },
+           {
+            "text": "Bản đồ, giờ\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 26
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 26"
             }
            }
           ],
@@ -291,7 +291,7 @@
             "color": "dark_red"
            },
            {
-            "text": "Lấy gỗ, ghép bàn, làm cuốc đá, giường. Bấm L xem cây \"Hành trình DQ\": làm theo từng nút là không lạc."
+            "text": "Gỗ, bàn, cuốc đá, giường. Bấm L làm theo cây \"Hành trình DQ\".\nChết không mất đồ. Bấm G rồi Quay lại để về chỗ vừa chết, trong 15 phút."
            },
            {
             "text": "\n\n"
@@ -505,7 +505,7 @@
             "color": "dark_red"
            },
            {
-            "text": "12 boss gọi bằng Obsidian Khóc, xem Sổ Tay Săn Boss. Hạ lần đầu được thêm tim vĩnh viễn."
+            "text": "12 boss gọi bằng Obsidian Khóc (Crying Obsidian), xem Sổ Tay Săn Boss. Hạ lần đầu được thêm tim vĩnh viễn."
            },
            {
             "text": "\n\n"
@@ -819,6 +819,32 @@
            "",
            {
             "text": "Máy farm\n\n",
+            "bold": true,
+            "color": "dark_red"
+           },
+           {
+            "text": "Gần nhất: cột tên Home gần Bảng Dự Án; chuột phải vào cột là thấy tên các máy."
+           },
+           {
+            "text": "\n\n"
+           },
+           {
+            "text": "« Mục lục\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 1
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 1"
+            }
+           }
+          ],
+          [
+           "",
+           {
+            "text": "Máy farm (tiếp)\n\n",
             "bold": true,
             "color": "dark_red"
            },

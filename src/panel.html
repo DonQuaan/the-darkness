@@ -35,7 +35,7 @@ td .name{border:0;padding:0;text-decoration:underline}td .name:hover{background:
 form.grid{max-width:680px}form.grid label{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:4px 0}
 form.grid label>input:not([type=checkbox]),form.grid label>select{flex:0 0 280px;min-width:0}
 input[type=checkbox]{appearance:none;flex:none;width:64px;height:28px;padding:0;cursor:pointer;display:inline-grid;place-items:center;font-size:12px}
-input[type=checkbox]::before{content:"TẮT"}input[type=checkbox]:checked{background:#fff;color:#000}input[type=checkbox]:checked::before{content:"BẬT"}input:disabled{opacity:.4}
+input[type=checkbox]::before{content:"TẮT"}input[type=checkbox]:checked{background:#fff;color:#000}input[type=checkbox]:checked::before{content:"BẬT"}input:disabled{opacity:.4;cursor:default}
 /* kho đồ */
 dialog{background:#000;color:#fff;border:1px solid #fff;padding:12px;width:min(900px,calc(100vw - 16px));max-width:none;max-height:calc(100vh - 16px);margin:auto;overflow:auto}
 dialog::backdrop{background:rgba(0,0,0,.8)}
@@ -67,6 +67,7 @@ body.khoa>#khoaman{display:flex!important;flex-direction:column;gap:10px;max-wid
 <div id="khoaloi" class="bad" role="alert"></div>
 </form>
 <div class="row" style="justify-content:space-between"><h1>QUẢN TRỊ SERVER</h1><span id="st">…</span></div>
+<div id="suco" class="bad" role="alert" style="margin-top:8px" hidden></div>
 <div class="row" style="margin-top:8px">
 <button data-api="start">Bật</button><button data-api="restart">Khởi động lại</button><button data-api="save">Lưu ngay</button><button data-api="stop">Tắt</button>
 <span id="msg" role="status"></span></div>
@@ -151,7 +152,7 @@ body.khoa>#khoaman{display:flex!important;flex-direction:column;gap:10px;max-wid
 <label>Dòng giới thiệu * <input type="text" name="motd" maxlength="59"></label>
 <p class="dim">Đổi mục nào lưu ngay mục đó. Mục có dấu * cần khởi động lại server.</p></form></section>
 
-<section data-tab="Sao lưu"><h2>Các bản lưu thế giới</h2><p id="bnote" class="dim"></p><div class="row" style="margin:6px 0"><button id="dlnow">Tải thế giới hiện tại</button></div><div class="wrap"><table><tbody id="backups"></tbody></table></div></section>
+<section data-tab="Sao lưu"><h2>Các bản lưu thế giới</h2><p id="bnote" class="dim"></p><div class="row" style="margin:6px 0"><button id="dlnow">Tải thế giới hiện tại</button><span class="dim">Đang có người chơi vẫn tải được. Đợi vài chục giây cho server chép ra một bản rồi mới bắt đầu tải.</span></div><div class="wrap"><table><tbody id="backups"></tbody></table></div></section>
 <section data-tab="Lịch sử lệnh"><h2>Lệnh đã chạy từ trang này</h2><div class="row"><button id="hclear">Xóa lịch sử</button></div><div class="wrap"><table><tbody id="history"></tbody></table></div></section>
 <section data-tab="Mod"><h2>Mod đang chạy <span id="modn" class="dim"></span></h2><div class="wrap"><table><tbody id="mods"></tbody></table></div></section>
 
@@ -227,9 +228,27 @@ async function api(path, body, method) {
 const guard = fn => async (...a) => { try { return await fn(...a); } catch (e) { say(e.message); } };
 
 // ---------- Trạng thái ----------
+/** Câu cảnh báo khi lưu hoặc bật lại đang hỏng; rỗng là không có gì để báo. */
+function canhBao(s) {
+  const x = s.suCo;
+  if (!x) return '';
+  if (x.viec === 'luu') {
+    if (x.soLan < 2) return '';
+    // server đã dừng hoặc đã bật lại từ sau lần hỏng thì đó là chuyện đã qua; chỉ lag (chưa sẵn sàng mà chưa dừng) thì vẫn là đang hỏng
+    const qua = !s.running || x.luc < s.startedAt;
+    return (qua ? 'Trước khi dừng, lưu thế giới đã hỏng ' : 'Lưu thế giới đang hỏng ') + x.soLan + ' lần liền, lần lưu được cuối lúc ' + (s.lastSaveAt ? when(s.lastSaveAt) : 'chưa lần nào') + '. Chi tiết ở thẻ Sao lưu.';
+  }
+  if (s.ready) return '';
+  if (s.running) return 'Lần bật lại trước bị hỏng, server đang khởi động lại.';
+  const khi = x.thuLai > Date.now() ? 'thử lại lúc ' + when(x.thuLai) : 'sắp thử lại';
+  return (x.nghi ? 'Server dừng liên tục nên đang nghỉ chờ, ' : 'Bật lại server đang hỏng ' + x.soLan + ' lần liền, ') + khi + '. Chi tiết ở thẻ Sao lưu.';
+}
 async function status() {
   const s = await (await fetch('/api/status')).json();
   running = s.running; ready = s.ready;
+  const cb = canhBao(s);
+  if ($('suco').textContent !== cb) $('suco').textContent = cb; // không đổi thì để yên, khỏi bị đọc lại mỗi 3 giây
+  $('suco').hidden = !cb;
   $('st').textContent = (ready ? '● ĐANG CHẠY' : running ? '◐ ĐANG KHỞI ĐỘNG' : '○ ĐÃ TẮT') + ' · ' + s.players + ' người · ' + (s.address || '') + (s.lastSaveAt ? ' · lưu lúc ' + when(s.lastSaveAt) : '');
 }
 /** Quản trị đang chơi ở máy chưa xác nhận: nhắc ở đầu trang, đang mở tab nào cũng thấy. */
@@ -434,15 +453,19 @@ $('pf').onsubmit = e => {
 // ---------- Luật chơi ----------
 let ruleList = [], rulesLive = false;
 async function rules() { const j = await api('rules'); ruleList = j.data; rulesLive = j.live; drawRules(); }
+// Server đặt lại các luật này mỗi lần bật (keep_inventory theo thẻ Cài đặt) nên đổi ở đây không giữ được
+const BAT_LAI = 'server đặt lại BẬT mỗi lần khởi động';
+const LUAT_KHOA = { keep_inventory: 'chỉnh ở thẻ Cài đặt', show_death_messages: BAT_LAI, show_advancement_messages: BAT_LAI, send_command_feedback: BAT_LAI };
 function drawRules() {
   const t = $('rules'), q = $('rfind').value.toLowerCase().replace(/ /g, '_'); t.textContent = '';
   for (const r of ruleList.filter(x => x.id.includes(q))) {
     const row = t.insertRow(), id = r.id.replace('minecraft:', ''), set = v => act2('gamerule ' + r.id + ' ' + v);
     row.insertCell().textContent = id + (r.value !== r.default ? ' *' : '');
-    const c = row.insertCell(), i = el('input'); i.setAttribute('aria-label', id); i.disabled = !rulesLive;
+    const c = row.insertCell(), i = el('input'), khoa = LUAT_KHOA[id]; i.setAttribute('aria-label', id); // luật server giữ ở BẬT: nếu trong game đã tắt thì để ô mở cho bật lại
+    i.disabled = !rulesLive || (!!khoa && (id === 'keep_inventory' || r.value === 'true'));
     if (r.type === 'bool') { i.type = 'checkbox'; i.checked = r.value === 'true'; i.onchange = () => set(i.checked); }
     else { i.type = 'number'; i.value = r.value; i.onchange = () => set(parseInt(i.value, 10)); }
-    c.append(i); row.insertCell().append(el('span', 'mặc định: ' + r.default, 'dim'));
+    c.append(i); row.insertCell().append(el('span', 'mặc định: ' + r.default + (khoa ? ' · ' + khoa : ''), 'dim'));
   }
 }
 const act2 = guard(async c => { say(await command(c) ? 'Đã đổi' : $('out').textContent); await rules(); });
@@ -458,21 +481,22 @@ $('sf').onchange = async e => {
   try {
     const s = await api('settings', { [x.name]: x.type === 'checkbox' ? x.checked : x.type === 'number' ? Number(x.value) : x.value });
     if (x.type === 'checkbox') x.checked = s[x.name]; else x.value = s[x.name];
-    say('Đã lưu' + (x.parentNode.textContent.includes('*') ? ', có hiệu lực sau khi khởi động lại' : ''));
+    say(s.chuaApDung ? 'Đã lưu. Server đang khởi động nên có hiệu lực từ lần bật sau.' : s.chamApDung ? 'Đã lưu nhưng game chưa trả lời, có thể áp dụng chậm.' : 'Đã lưu' + (x.parentNode.textContent.includes('*') ? ', có hiệu lực sau khi khởi động lại' : ''));
   } catch (err) { say(err.message); settings().catch(() => {}); }
 };
 async function backups() {
   const j = await api('backups'), t = $('backups'); t.textContent = '';
   const mb = n => n < 1048576 ? Math.ceil(n / 1024) + ' KB' : (n / 1048576).toFixed(n < 1e7 ? 1 : 0) + ' MB', l = j.last;
-  $('bnote').textContent = 'Mỗi lần chỉ lưu phần thay đổi. Tổng dung lượng đang dùng: ' + mb(j.stored) + (l ? '. Lần gần nhất: thêm ' + mb(l.added) + ', game dừng ' + l.stallMs + ' ms' : '') + (j.note ? '. ' + j.note : '');
+  $('bnote').textContent = 'Mỗi lần chỉ lưu phần thay đổi. Tổng dung lượng đang dùng: ' + mb(j.stored) + (l ? '. Lần gần nhất: thêm ' + mb(l.added) + ', game dừng ' + l.stallMs + ' ms' : '') + (j.note ? '. ' + j.note : '') + Object.values(j.suCo).map(x => '. Lỗi gần nhất khi ' + (x.viec === 'luu' ? 'lưu' : 'bật') + ' (' + when(x.luc) + '): ' + x.loi).join('');
   for (const x of j.backups) {
-    const r = t.insertRow(), c = (r.insertCell().textContent = (x.key === j.current ? '● đang dùng  ' : '○ ') + when(x.at) + '  thế giới ' + mb(x.size) + (x.full ? ' (bản kiểu cũ)' : ', thêm ' + mb(x.added)), r.insertCell());
+    const giu = x.ban ? 'trước khi lên bản ' + x.ban : x.pin ? 'ghim' : ''; // bản giữ riêng để còn quay lại
+    const r = t.insertRow(), c = (r.insertCell().textContent = (x.key === j.current ? '● đang dùng  ' : '○ ') + when(x.at) + '  thế giới ' + mb(x.size) + (x.full ? ' (bản kiểu cũ)' : ', thêm ' + mb(x.added)) + (giu ? '  [' + giu + ']' : ''), r.insertCell());
     const go = (action, ask) => guard(async () => { if (!confirm(ask)) return; await api('backups', { action, key: x.key }); say('Xong'); await backups(); });
     if (x.full) c.append(btn('Tải về', guard(async () => { say('Đang tải…'); const f = await call('backups?download=' + encodeURIComponent(x.key)); if (!f.ok) throw new Error('Lỗi tải'); saveAs(await f.blob(), x.key.split('/')[1]); say('Xong'); })));
-    if (x.key !== j.current) c.append(btn('Khôi phục', go('restore', 'Lần bật sau sẽ dùng thế giới của bản này. Tiếp tục?')), btn('Xóa', go('delete', 'Xóa hẳn bản lưu này? Không lấy lại được.')));
+    if (x.key !== j.current) c.append(btn('Khôi phục', go('restore', 'Lần bật sau sẽ dùng thế giới của bản này. Tiếp tục?')), btn('Xóa', go('delete', (giu ? 'Đây là bản dùng để quay lại (' + giu + '). ' : '') + 'Xóa hẳn bản lưu này? Không lấy lại được.')));
   }
 }
-$('dlnow').onclick = guard(async () => { say('Đang đóng gói…'); const f = await call('backups?download=now'); if (!f.ok) throw new Error((await f.json()).error); saveAs(await f.blob(), 'the-gioi.tar.gz'); say('Xong'); });
+$('dlnow').onclick = guard(async () => { say('Đang đóng gói…'); const f = await call('backups?download=now'); if (!f.ok) throw new Error((await f.json()).error); saveAs(await f.blob().catch(() => { throw new Error('Tải hỏng: mất mạng, hoặc thế giới đổi liên tục nên server chưa chép được bản yên. Tải lại sau ít phút.'); }), 'the-gioi.tar.gz'); say('Xong'); });
 async function history() {
   const t = $('history'); t.textContent = '';
   for (const h of (await api('history')).history) { const r = t.insertRow(); r.insertCell().textContent = when(h.at); r.insertCell().append(el('span', (h.ok ? '' : '✕ ') + h.cmd, h.ok ? '' : 'bad')); const c = r.insertCell(); if (!h.trang) c.append(btn('Dùng lại', () => { show(0); put(h.cmd); })); }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "dqboss",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "name": "12 boss huyen thoai",
   "description": "12 boss có cơ chế riêng dựng trên quái vanilla, nghi thức triệu hồi, phần thưởng huyền thoại. Chỉ chạy ở server, máy người chơi không cần cài.",
   "license": "PolyForm-Noncommercial-1.0.0",

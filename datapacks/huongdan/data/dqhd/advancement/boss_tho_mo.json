@@ -4,7 +4,7 @@
    "id": "minecraft:compass"
   },
   "title": "Thợ Mỏ Quên Lãng",
-  "description": "Nơi: trong hang dưới độ cao Y 40. Đặt Obsidian Khóc, cầm La Bàn, túi có 8 TNT, 16 Than; ngồi (Shift) và chuột phải 2 lần. +1 tim lần đầu.",
+  "description": "Nơi: trong hang dưới độ cao Y 40. Đặt Obsidian Khóc (Crying Obsidian), cầm La Bàn, túi có 8 TNT, 16 Than; ngồi (Shift) và chuột phải 2 lần. +1 tim lần đầu.",
   "announce_to_chat": false,
   "frame": "goal"
  },

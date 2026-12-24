@@ -4,7 +4,7 @@
    "id": "minecraft:pumpkin_pie"
   },
   "title": "Tướng Quân Không Đầu",
-  "description": "Nơi: trên mặt đất Overworld lúc trời tối. Đặt Obsidian Khóc, cầm Bánh Bí Ngô, túi có 1 Đèn Bí Ngô, 8 Thỏi Sắt; ngồi (Shift) và chuột phải 2 lần. +1 tim lần đầu.",
+  "description": "Nơi: trên mặt đất Overworld lúc trời tối. Đặt Obsidian Khóc (Crying Obsidian), cầm Bánh Bí Ngô, túi có 1 Đèn Bí Ngô (Jack o'Lantern), 8 Thỏi Sắt; ngồi (Shift) và chuột phải 2 lần. +1 tim lần đầu.",
   "announce_to_chat": false,
   "frame": "goal"
  },

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "dqraid",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "name": "Raid moi 10 ngay",
   "description": "Đủ 10 ngày trong game thì chuông ở nhà sáng; rung chuông là quái đánh vào nhà, nhiều đợt, có boss. Không phá khối nào. Chỉ chạy ở server.",
   "license": "PolyForm-Noncommercial-1.0.0",

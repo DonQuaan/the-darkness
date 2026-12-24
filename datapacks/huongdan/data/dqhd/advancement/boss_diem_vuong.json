@@ -4,7 +4,7 @@
    "id": "minecraft:blaze_rod"
   },
   "title": "Diêm Vương Hoả Ngục",
-  "description": "Nơi: ở bất cứ đâu trong Nether. Đặt Obsidian Khóc, cầm Que Quỷ Lửa, túi có 1 Đầu Lâu Wither, 16 Kem Magma; ngồi (Shift) và chuột phải 2 lần. +2 tim lần đầu.",
+  "description": "Nơi: ở bất cứ đâu trong Nether. Đặt Obsidian Khóc (Crying Obsidian), cầm Que Quỷ Lửa (Blaze Rod), túi có 1 Đầu Lâu Wither, 16 Kem Magma (Magma Cream); ngồi (Shift) và chuột phải 2 lần. +2 tim lần đầu.",
   "announce_to_chat": false,
   "frame": "challenge"
  },

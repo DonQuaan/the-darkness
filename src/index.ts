@@ -19,9 +19,27 @@ interface Env {
 }
 
 const BACKUP_KEY = /^(world\/[\w-]+\.tar\.gz|inc\/man\/[\w-]+\.gz)$/; // kiểu cũ (nén cả thế giới) | kiểu mới (chỉ phần đổi)
+// Tải thế giới đang chạy: chép ra một bản yên rồi mới đóng gói. Chép xong mà còn tệp đổi thì chép lại đúng tệp đó.
+// Thoát 3: năm lượt vẫn chưa yên; 4: đang có lượt khác; 5: đĩa không đủ chỗ (phải dư gấp đôi thế giới, chừa chỗ cho game ghi).
+const TAI_THE_GIOI = `cd /data || exit 2
+exec 9> .tai.lock; flock -n 9 || exit 4
+rm -rf .tai-[0-9]*
+[ "$(df -k --output=avail . | tail -1)" -gt "$(( $(du -sk world | cut -f1) * 2 ))" ] || exit 5
+D=.tai-$$; T=; trap 'kill $T 2>/dev/null; rm -rf "$D"' EXIT; trap 'exit 143' TERM; mkdir "$D" || exit 2
+ke() { (cd "$1" && find . -type f -printf '%s %T@ %P\\n' | sort); }
+for i in 1 2 3 4 5; do
+  cp -a -u world "$D/" 2>/dev/null
+  (cd "$D/world" && find . -type f) | while IFS= read -r f; do [ -e "world/$f" ] || rm -f "$D/world/$f"; done
+  if [ "$(ke world)" = "$(ke "$D/world")" ]; then tar -czf - -C "$D" world & T=$!; wait $T; exit; fi
+  sleep 2
+done
+exit 3`;
 const packKey = (name: string) => `inc/pack/${name}.bin`;
 const manKey = (id: string) => `inc/man/${id}.gz`;
 interface Saved { id: string; at: number; size: number; added: number; packs: string[]; pin?: boolean; ban?: string } // ban: bản lưu ngay trước khi lên bản này
+// Lưu hoặc bật lại đang hỏng (nhớ ở khoá "suCo", mỗi việc một ô); soLan: số lần liền của cùng một việc, thuLai: lúc thử lại, nghi: đang giãn ra cho đỡ tốn
+interface SuCo { viec: "luu" | "bat"; luc: number; loi: string; soLan: number; thuLai?: number; nghi?: boolean }
+type SoSuCo = Partial<Record<SuCo["viec"], SuCo>>;
 interface Prepared { id: string; packBytes: number; goi: { ten: string; co: number; sha256: string }[]; manifestBytes: number; manifestSha256: string; changed: number; size: number; full: boolean; stallMs: number; ms: number; packs: string[] }
 
 /** Giữ dày ở gần, thưa dần về xa: mọi bản trong 1 giờ, mỗi giờ một bản trong 24 giờ, mỗi ngày một bản trong `days` ngày. */
@@ -100,7 +118,7 @@ const BRIDGE_PORT = 8081; // mod quantri trong server
 const GAME_PORT = 25565;
 const MAX_TUNNELS = 60;
 const HISTORY = 200;
-const ADMIN_PATHS = ["log", "logfile", "members", "member", "cmd", "check", "history", "stats", "rules", "mods", "settings", "backups", "kho", "kho/chuyen", "kho/banluu", "kho/hoantac", "dotkich", "bando", "bando/tam", "bando/o", "bando/nhiet", "bando/diem", "may", "congtac"].map((n) => "/api/" + n);
+const ADMIN_PATHS = ["log", "logfile", "members", "member", "cmd", "check", "history", "stats", "rules", "mods", "settings", "backups", "kho", "kho/chuyen", "kho/banluu", "kho/hoantac", "dotkich", "bando", "bando/tam", "bando/o", "bando/nhiet", "bando/diem", "may", "congtac", "sodo"].map((n) => "/api/" + n);
 // kiểm đầu vào của kho đồ, raid và bản đồ
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CHIEU = /^[a-z0-9_.-]{1,64}:[a-z0-9_./-]{1,64}$/;
@@ -187,6 +205,8 @@ export class McServer extends DurableObject<Env> {
 	private busy = false;
 	private tunnels = 0;
 	private closing = false; // đang lưu để tắt: không nhận thêm người vào
+	private dangTai?: ExecProcess; // lượt "Tải thế giới hiện tại" đang chạy
+	private tatLuc = 0; // lần bấm Tắt gần nhất: ai đang đợi từ trước đó thì thôi, không bật lại
 	private nho = new Map<string, { han: number; tra: Promise<Record<string, unknown>> }>(); // bản đồ công khai
 	private luot = { han: 0, dem: new Map<string, number>() };
 
@@ -399,11 +419,16 @@ export class McServer extends DurableObject<Env> {
 					next.whitelist !== current.whitelist && "whitelist " + (next.whitelist ? "on" : "off"),
 					next.playerIdleTimeout !== current.playerIdleTimeout && "setidletimeout " + next.playerIdleTimeout,
 				].filter((c): c is string => !!c);
+				let hong = 0; // lệnh không tới được game
 				if (this.ctx.container?.running) {
-					await this.bridge("/chat", { show: chatShow(next) }).catch(() => null);
-					for (const c of live) await this.bridge("/run", { cmd: c }).catch(() => null);
+					const chat = chatShow(next);
+					await this.bridge("/chat", { show: chat }).catch(() => { if (chat !== chatShow(current)) hong++; });
+					for (const c of live) await this.bridge("/run", { cmd: c }).catch(() => hong++);
 				}
-				return json(next);
+				if (!hong) return json(next);
+				// chưa lên hẳn lần nào: giá trị mới đợi lần bật sau; đã lên rồi mà không trả lời (lag) thì chỉ là chậm
+				const daLen = ((await this.ctx.storage.get<number>("lastHealthy")) ?? 0) > ((await this.ctx.storage.get<number>("startedAt")) ?? 0) || !!(await this.metrics())?.healthy;
+				return json(daLen ? { ...next, chamApDung: true } : { ...next, chuaApDung: true });
 			}
 			case "/api/backups": return this.backups(request);
 			case "/api/kho": {
@@ -469,6 +494,14 @@ export class McServer extends DurableObject<Env> {
 				const { khoa, bat } = body ?? {};
 				if (typeof khoa !== "string" || !/^[a-z0-9.]{1,40}$/.test(khoa) || typeof bat !== "boolean") return json({ error: "công tắc không hợp lệ" }, 400);
 				return this.viecGhiSo(`${bat ? "bật" : "tắt"} công tắc ${khoa}`, "/congtac", { khoa, bat });
+			}
+			case "/api/sodo": {
+				if (request.method !== "GET") return json({ error: "chỉ GET" }, 405);
+				if (!this.ctx.container?.running) return json({ error: "server đang tắt, bật server rồi mới đọc được sổ đo" }, 409);
+				// sổ dài dần: chỉ lấy 8 MB cuối (dòng đầu có thể cụt, người đọc bỏ qua); chưa có sổ thì trả rỗng
+				return new Response(await this.read(["sh", "-c", "f=/data/world/quantri/sodo.jsonl; [ ! -f $f ] || tail -c 8388608 $f"]), {
+					headers: { "content-type": "application/x-ndjson; charset=utf-8", "cache-control": "no-store" },
+				});
 			}
 			case "/api/check":
 				if (cmd.length > 2000) return json({ error: "lệnh quá dài" }, 400);
@@ -602,9 +635,16 @@ export class McServer extends DurableObject<Env> {
 		if (!login) return null;
 		const first = all().slice(0, login.end);
 		const channel = new TextEncoder().encode("duongham:cho");
-		const until = Date.now() + 240_000;
+		const batDau = Date.now(), until = batDau + 240_000;
 		for (let n = 1; isOpen() && Date.now() < until; n++) {
 			if (!this.ctx.container?.running && !this.busy) {
+				if (this.tatLuc > batDau) {
+					// gói ngắt kết nối lúc đăng nhập, để màn hình game ghi rõ lý do
+					const chu = new TextEncoder().encode(JSON.stringify({ text: set.autoWake ? "Server đã tắt. Vào lại để bật." : "Server đã tắt." }));
+					ws.send(frame(concat([new Uint8Array([0]), putVarint(chu.length), chu])));
+					await scheduler.wait(200);
+					return null;
+				}
 				if (!set.autoWake) return null;
 				this.busy = true;
 				console.log("có người vào, bật server");
@@ -641,8 +681,27 @@ export class McServer extends DurableObject<Env> {
 				// thế giới đang chạy, đóng gói tại chỗ
 				const c = this.ctx.container;
 				if (!c?.running) return json({ error: "bật server để tải thế giới hiện tại" }, 409);
-				const p = await c.exec(["nice", "-n", "15", "tar", "-czf", "-", "-C", "/data", "world"], { stdout: "pipe", stderr: "ignore" });
-				return new Response(p.stdout!, { headers: { "content-type": "application/gzip", "cache-control": "no-store" } });
+				if (this.dangTai) return json({ error: "đang có một lượt tải thế giới, đợi xong đã" }, 409);
+				const p = (this.dangTai = await c.exec(["nice", "-n", "15", "bash", "-c", TAI_THE_GIOI], { stdout: "pipe", stderr: "ignore" }));
+				const het = p.exitCode.catch(() => -1).finally(() => { if (this.dangTai === p) this.dangTai = undefined; });
+				const doc = (p.stdout as ReadableStream<Uint8Array>).getReader();
+				// thoát khác 0 thì luồng tải phải lỗi, không để trình duyệt tưởng đã xong
+				const kiem = new ReadableStream<Uint8Array>({
+					async pull(ra) {
+						const { done, value } = await doc.read();
+						if (!done) return ra.enqueue(value);
+						const ma = await het;
+						if (ma === 0) return ra.close();
+						console.error("tải thế giới hỏng, mã", ma);
+						ra.error(new Error("đóng gói thế giới không sạch"));
+					},
+					// trình duyệt bỏ ngang: dừng luôn, không để bản chép 2 GB nằm lại
+					cancel() {
+						p.kill(15);
+						return doc.cancel();
+					},
+				});
+				return new Response(kiem, { headers: { "content-type": "application/gzip", "cache-control": "no-store" } });
 			}
 			if (key) {
 				const obj = BACKUP_KEY.test(key) && key.startsWith("world/") ? await this.env.WORLD.get(key) : null;
@@ -651,7 +710,7 @@ export class McServer extends DurableObject<Env> {
 			}
 			const old = (await this.env.WORLD.list({ prefix: "world/" })).objects.map((o) => ({ key: o.key, size: o.size, added: o.size, at: o.uploaded.getTime(), full: true }));
 			const saved = (await this.ctx.storage.get<Saved[]>("saved")) ?? [];
-			const inc = saved.map((x) => ({ key: manKey(x.id), size: x.size, added: x.added, at: x.at, full: false }));
+			const inc = saved.map((x) => ({ key: manKey(x.id), size: x.size, added: x.added, at: x.at, full: false, ban: x.ban, pin: x.pin }));
 			let stored = 0;
 			let cursor: string | undefined;
 			do {
@@ -660,7 +719,7 @@ export class McServer extends DurableObject<Env> {
 				cursor = page.truncated ? page.cursor : undefined;
 			} while (cursor);
 			return json({
-				current, stored, note: (await this.ctx.storage.get("restoreNote")) ?? null, last: (await this.ctx.storage.get("lastSaveInfo")) ?? null,
+				current, stored, suCo: await this.docSuCo(), note: (await this.ctx.storage.get("restoreNote")) ?? null, last: (await this.ctx.storage.get("lastSaveInfo")) ?? null,
 				backups: [...inc, ...old].sort((a, b) => b.at - a.at),
 			});
 		}
@@ -713,6 +772,8 @@ export class McServer extends DurableObject<Env> {
 		const running = !!c?.running;
 		const m = await this.metrics();
 		const startedAt = (await this.ctx.storage.get<number>("startedAt")) ?? null;
+		const so = await this.docSuCo();
+		const x = (!m?.healthy && so.bat) || so.luu;
 		return {
 			running,
 			ready: !!m?.healthy,
@@ -721,9 +782,43 @@ export class McServer extends DurableObject<Env> {
 			hasSave: !!(await this.ctx.storage.get("backupKey2")),
 			lastSaveAt: (await this.ctx.storage.get<number>("savedAt")) ?? null,
 			saving: this.busy,
+			// đường công khai: chỉ mã ngắn, chữ lỗi chỉ trả ở /api/backups
+			suCo: x ? { viec: x.viec, soLan: x.soLan, luc: x.luc, thuLai: x.thuLai, nghi: x.nghi } : null,
 			address: this.env.PUBLIC_ADDRESS || null,
 			ban: BAN,
 		};
+	}
+
+	// ---------- Sự cố ----------
+	private async docSuCo(): Promise<SoSuCo> {
+		const x = await this.ctx.storage.get<SoSuCo | SuCo>("suCo");
+		if (!x) return {};
+		return "viec" in x ? { [x.viec]: x } : x; // dạng cũ chỉ có một ô
+	}
+
+	private async xoaSuCo(viec: SuCo["viec"]): Promise<void> {
+		const so = await this.docSuCo();
+		if (!so[viec]) return;
+		delete so[viec];
+		if (so.luu || so.bat) await this.ctx.storage.put("suCo", so);
+		else await this.ctx.storage.delete("suCo");
+	}
+
+	private async ghiSuCo(viec: SuCo["viec"], loi: unknown, thuLai?: number, nghi?: boolean): Promise<void> {
+		try {
+			const so = await this.docSuCo(), truoc = so[viec];
+			const chu = String(loi instanceof Error ? loi.message : loi).slice(0, 200);
+			// nghỉ chờ không phải một lần thử mới: giữ số lần và lỗi thật của lần trước
+			const moi: SuCo = { viec, luc: Date.now(), loi: nghi && truoc ? truoc.loi : chu, soLan: nghi ? (truoc?.soLan ?? 1) : (truoc?.soLan ?? 0) + 1, thuLai, nghi };
+			await this.ctx.storage.put("suCo", { ...so, [viec]: moi });
+		} catch (e) {
+			console.error("không ghi được sự cố:", e); // chỉ để hiện cảnh báo, không được làm hỏng việc đang chạy
+		}
+	}
+
+	/** Server đã lên lại, hoặc người quản trị bấm Tắt: cảnh báo bật lại hết ý nghĩa. Cảnh báo lưu thì chỉ lần lưu được mới xoá. */
+	private async boSuCoBat(): Promise<void> {
+		await this.xoaSuCo("bat");
 	}
 
 	// ---------- Vòng đời ----------
@@ -958,6 +1053,7 @@ export class McServer extends DurableObject<Env> {
 			await this.bridge("/backup/commit", { id, ok }).catch((e) => console.error("commit lỗi:", e));
 		}
 		await this.ctx.storage.put("lastSnapshotAt", Date.now());
+		await this.xoaSuCo("luu"); // tới đây là server đang chạy và lưu được
 		if (ok) await this.prune().catch((e) => console.error("dọn bản lưu lỗi:", e));
 		await this.remembered("/members").catch(() => null); // để xem được thành viên cả khi server tắt
 	}
@@ -979,7 +1075,17 @@ export class McServer extends DurableObject<Env> {
 
 	private async shutdown(reason: string): Promise<void> {
 		const c = this.ctx.container;
-		if (!c?.running) return;
+		if (!c?.running) {
+			if (reason === "manual") this.tatLuc = Date.now();
+			// vừa sập, đang chờ bật lại: bấm Tắt là thôi hẳn, không tự bật nữa
+			if (reason === "manual") {
+				await this.ctx.storage.put("wanted", false);
+				await this.ctx.storage.delete("revives");
+				await this.ctx.storage.deleteAlarm();
+				await this.boSuCoBat();
+			}
+			return;
+		}
 		console.log("tắt server:", reason);
 		// Chưa lên hẳn lần nào thì chưa ai chơi: hủy luôn, giữ nguyên bản lưu cũ.
 		// Đã từng lên mà lúc này không trả lời (đang lag) thì vẫn phải lưu.
@@ -998,7 +1104,9 @@ export class McServer extends DurableObject<Env> {
 				await this.snapshot(true); // lỗi lưu → ném ra, KHÔNG destroy để tránh mất thế giới
 			}
 			if (reason !== "drain") await this.ctx.storage.put("wanted", false);
+			if (reason === "manual") this.tatLuc = Date.now(); // lưu xong mới tính là tắt: lưu hỏng thì server còn chạy, người đang đợi vẫn được đợi
 			await c.destroy("shutdown:" + reason);
+			if (reason === "manual") await this.boSuCoBat();
 		} finally {
 			this.closing = false;
 		}
@@ -1018,6 +1126,7 @@ export class McServer extends DurableObject<Env> {
 			return;
 		}
 		this.busy = true;
+		let viec: SuCo["viec"] | undefined; // đang lưu hay đang bật, để ghi đúng sự cố khi hỏng
 		try {
 			const now = Date.now();
 			const m = await this.metrics();
@@ -1030,23 +1139,31 @@ export class McServer extends DurableObject<Env> {
 				}
 			} else {
 				await this.ctx.storage.put("lastHealthy", now);
+				await this.boSuCoBat();
 				if (m.players > 0) await this.ctx.storage.put("lastActive", now);
 				const h = await this.bridge<{ draining: boolean }>("/health").catch(() => null);
 				if (h?.draining) {
+					viec = "luu";
 					await this.shutdown("drain");
+					viec = "bat";
 					await this.start();
 					return;
 				}
 				const lastActive = (await this.ctx.storage.get<number>("lastActive")) ?? now;
 				const set = await this.settings();
 				if (set.idleHours > 0 && now - lastActive > set.idleHours * 3_600_000) {
+					viec = "luu";
 					await this.shutdown("idle");
 					return;
 				}
 				const lastSnap = (await this.ctx.storage.get<number>("lastSnapshotAt")) ?? 0;
 				// có người chơi (kể cả vừa rời đi): theo nhịp đã đặt; vắng người: mỗi giờ
 				const due = lastActive > lastSnap ? set.autosaveMinutes * 60_000 : 3_600_000;
-				if (set.autosave && now - lastSnap > due - TICK_MS / 2) await this.snapshot();
+				if (set.autosave && now - lastSnap > due - TICK_MS / 2) {
+					viec = "luu";
+					await this.snapshot();
+					viec = undefined;
+				}
 				const lastSay = (await this.ctx.storage.get<number>("lastAnnounce")) ?? 0;
 				if (set.announceOn && set.announce && m.players > 0 && now - lastSay > set.announceMinutes * 60_000) {
 					await this.ctx.storage.put("lastAnnounce", now);
@@ -1055,6 +1172,7 @@ export class McServer extends DurableObject<Env> {
 			}
 		} catch (e) {
 			console.error("alarm lỗi:", e);
+			if (viec) await this.ghiSuCo(viec, e);
 		} finally {
 			this.busy = false;
 			if (await this.ctx.storage.get("wanted")) await this.ctx.storage.setAlarm(Date.now() + (c.running ? TICK_MS : 2000));
@@ -1069,6 +1187,7 @@ export class McServer extends DurableObject<Env> {
 			console.error("bật lại quá nhiều lần trong 1 giờ, chờ 10 phút");
 			await this.ctx.storage.put("revives", past.slice(1));
 			await this.ctx.storage.setAlarm(now + 600_000);
+			await this.ghiSuCo("bat", "bật lại quá nhiều lần trong 1 giờ", now + 600_000, true);
 			return;
 		}
 		await this.ctx.storage.put("revives", [...past, now]);
@@ -1078,7 +1197,9 @@ export class McServer extends DurableObject<Env> {
 			await this.start();
 		} catch (e) {
 			console.error("bật lại lỗi:", e);
-			await this.ctx.storage.setAlarm(Date.now() + 30_000);
+			const thuLai = Date.now() + 30_000;
+			await this.ctx.storage.setAlarm(thuLai);
+			await this.ghiSuCo("bat", e, thuLai);
 		} finally {
 			this.busy = false;
 		}

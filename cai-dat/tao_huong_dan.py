@@ -156,7 +156,7 @@ nut("toi_tam", "hop_ham", "Thành phố cổ", "minecraft:echo_shard", "Ancient 
 
 # -- Nhánh Nether
 nut("nether", "root", "Cổng Nether", "minecraft:flint_and_steel", "Khung obsidian 4x5 rồi châm lửa. Mặc một món vàng cho Piglin đỡ gây sự.", [chi("changed_dimension", to="minecraft:the_nether"), o_dau(dimension="minecraft:the_nether"), co("minecraft:blaze_rod")], 30, [("minecraft:golden_helmet", 1)])
-nut("que_lua", "nether", "Que quỷ lửa", "minecraft:blaze_rod", "Tìm Pháo đài Nether, hạ Blaze. Cần cho Mắt Ender và pha thuốc.", co("minecraft:blaze_rod", "minecraft:blaze_powder"), 30, [("minecraft:nether_wart", 4)])
+nut("que_lua", "nether", "Que quỷ lửa (Blaze Rod)", "minecraft:blaze_rod", "Tìm Pháo đài Nether, hạ Blaze. Cần cho Mắt Ender và pha thuốc.", co("minecraft:blaze_rod", "minecraft:blaze_powder"), 30, [("minecraft:nether_wart", 4)])
 nut("ruong_nether", "nether", "Rương Nether", "netherchested:nether_chest", "Gạch Nether ở cạnh, Netherite Scrap ở góc, rương ở giữa. Mọi rương Nether chung một kho.", co("netherchested:nether_chest"), 40, [("minecraft:netherite_scrap", 1)])
 nut("netherite", "que_lua", "Netherite", "minecraft:netherite_ingot", "Đào Ancient Debris quanh Y 15 (nổ bằng giường hoặc TNT), 4 mảnh + 4 vàng = 1 thỏi.", co("minecraft:netherite_ingot"), 80, [("minecraft:golden_apple", 3)], "goal")
 MAU = "minecraft:netherite_upgrade_smithing_template"
@@ -188,6 +188,7 @@ for khoi in re.split(r"^\t[A-Z_]+\(", ma_java, flags=re.M)[1:]:
                      meo=re.search(r'b\.meo = "((?:[^"\\]|\\.)*)"', khoi).group(1), tim=TIM.get(ma, 0) / 2,
                      than=re.search(r"EntityTypes\.(\w+)", khoi).group(1).lower()))
 assert len(BOSS) == 12, len(BOSS)
+OBS, QUE_LUA = TEN_LE["CRYING_OBSIDIAN"], TEN_LE["BLAZE_ROD"].replace("Que Quỷ Lửa", "Que quỷ lửa")  # tên kèm tiếng Anh, theo sổ boss
 
 # Boss chia 4 nhóm theo sức, con trong nhóm đứng ngang hàng để không ai tưởng phải đánh lần lượt.
 # Nút đầu nhóm tự sáng (tick): chỉ là đề mục, và cha đã xong thì các boss được tính là việc làm được ngay.
@@ -204,12 +205,12 @@ for i, b in enumerate(BOSS):
     ma, ten_b = b["ma"], b["ten"]
     le = ", ".join(f"{n} {t}" for n, _, t in b["le"])
     nut("boss_" + ma, CHA_BOSS[i], ten_b, "minecraft:" + b["cam"][0],
-        f"Nơi: {b['noi']}. Đặt Obsidian Khóc, cầm {b['cam'][1]}, túi có {le}; ngồi (Shift) và chuột phải 2 lần. +{b['tim']:g} tim lần đầu.",
+        f"Nơi: {b['noi']}. Đặt {OBS}, cầm {b['cam'][1]}, túi có {le}; ngồi (Shift) và chuột phải 2 lần. +{b['tim']:g} tim lần đầu.",
         [giet("minecraft:" + b["than"], "dqboss." + ma), {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"predicates": {"minecraft:custom_data": '{dq_boss:"%s"}' % ma}}]}}],  # góp công mà không ra đòn cuối: có món huyền thoại cũng tính
         min(100 + i * 25, 400), [("minecraft:golden_apple", 2 + i // 4)], "challenge" if i >= 8 else "goal")
 
 # -- Raid theo chuông (quái raid mang tag "dqraid" do mod raid gắn)
-nut("raid_chuan_bi", "root", "Chuẩn bị đón raid", "minecraft:bell", "Chuông sáng thì cả nhóm rung để đánh raid. Dựng tường, thủ sẵn khiên, đồ ăn, mũi tên.", co("minecraft:bell", "minecraft:crossbow", "minecraft:totem_of_undying"), 20, [("minecraft:arrow", 64), ("minecraft:cooked_beef", 16)])
+nut("raid_chuan_bi", "root", "Chuẩn bị đón raid", "minecraft:bell", "Ghép một cây nỏ (3 que, 2 tơ, 1 sắt, 1 móc bẫy), có chuông hoặc Totem cũng tính. Thủ sẵn khiên, đồ ăn; chuông sáng thì cả nhóm rung để đánh raid.", co("minecraft:bell", "minecraft:crossbow", "minecraft:totem_of_undying"), 20, [("minecraft:arrow", 64), ("minecraft:cooked_beef", 16)])
 RAID = {"trigger": "minecraft:player_killed_entity", "conditions": {"entity": {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"minecraft:entity_tags": {"any_of": ["dqraid"]}}}}}
 nut("raid_dau", "raid_chuan_bi", "Lính gác nhà", "minecraft:iron_sword", "Hạ một con quái trong raid. Diệt 80% đợt là qua đợt sau; cứ 3 đợt có 1 boss.", RAID, 150, [("minecraft:golden_apple", 4)], "goal")
 nut("totem", "raid_chuan_bi", "Lá bùa hộ mệnh", "minecraft:totem_of_undying", "Totem of Undying rơi từ Evoker (dinh thự rừng, đột kích làng). Cầm tay phụ để thoát chết.", co("minecraft:totem_of_undying"), 50, [("minecraft:golden_apple", 2)])
@@ -236,7 +237,7 @@ MAY_VIET = {
     "go": ("Gỗ nhiều loại và tre", "Hố đứng trước quầy của loại gỗ muốn chặt",
            "Rìu ở tay chính, mầm cây ở tay phụ (sồi đen, sồi nhạt: để trống tay phụ)", "Gạt cần ở đầu tây lối đi; rời hố là quầy dừng", "Cầm rìu và mầm."),
     "bot-xuong": ("Bột xương", "Bệ kính giữa máy (leo thang phía nam)", "Cầm gì cũng được", "Gạt cần cạnh kho: đèn sáng là chạy", "Đứng bệ kính."),
-    "blaze": ("Que quỷ lửa và kinh nghiệm", "Ô vàng trong phòng, chém vào khe", "Kiếm (có Looting III và Lưỡi Quét thì ra nhiều nhất)",
+    "blaze": (f"{QUE_LUA} và kinh nghiệm", "Ô vàng trong phòng, chém vào khe", "Kiếm (có Looting III và Lưỡi Quét thì ra nhiều nhất)",
               "Gạt cần cạnh cửa; nghỉ thì gạt tắt rồi chém nốt", "Cầm kiếm chém."),
     "may-quai": ("Xương, mũi tên, thuốc súng, thịt thối, đá đỏ", "Chỗ trên cao có biển TREO MÁY Ở ĐÂY", "Không cần cầm gì", "Gạt cần cạnh biển, gạt lại để tắt", "Đứng yên ở biển."),
     "slime": ("Cục slime (Slimeball)", "Ô có biển ĐỨNG TREO MÁY; đi xa quá 16 ô là máy nghỉ", "Cầm gì cũng được", "Gạt cần ở đầu bắc lối đi, gạt lại để tắt", "Đứng ô có biển."),
@@ -260,9 +261,9 @@ CONG_SUAT = {
     "bot-xuong": (r"khoảng (\d+) giờ, ước tính.*?rương và thùng nhận khoảng ([\d.]+)/giờ",
                   "Lúc đầu khoảng {1} bột xương vào rương; sau chừng {0} giờ chạy (ước tính) thì nhiều hơn"),
     "blaze": (r"khoảng ([\d.\-]+) que quỷ lửa/giờ.*?khoảng (\d+) cấp XP",
-              "Khoảng {0} que quỷ lửa nếu chém liên tục bằng kiếm Looting III và Lưỡi Quét (đo bằng người chơi giả); "
+              "Khoảng {0} " + QUE_LUA.lower().replace("(blaze rod)", "(Blaze Rod)") + " nếu chém liên tục bằng kiếm Looting III và Lưỡi Quét (đo bằng người chơi giả); "
               "người thật chém thưa hơn thì ít hơn. Khoảng {1} cấp XP trong giờ đầu"),
-    "may-quai": (r"đặt thấp[^:]*: ([\d.\-]+) món/giờ", "Khoảng {0} món"),
+    "may-quai": (r"đặt thấp[^:]*: ([\d.\-]+) món/giờ", "Khoảng {0} món, khi có một người đứng yên ở chỗ treo máy"),
     "slime": (r"ban ngày ([\d.]+).*?ban đêm ([\d.]+)", "Khoảng {0} tới {1} cục slime, một người đứng ở ô treo máy"),
     "ngoc": (r"khoảng ([\d.]+) bí", "Khoảng {0} bí, tự đem đổi được {0} ngọc"),
 }
@@ -291,6 +292,11 @@ import may_sach
 GIA_MENDING = may_sach.MENDING[0][3]
 DOI = " hoặc ".join(f"{n} {ten(x)}" for (x, n), _ in may_sach.DOI_NGOC).replace("Giấy", "giấy").replace("Sách", "sách")
 
+CHET = "Chết không mất đồ. Bấm G rồi Quay lại để về chỗ vừa chết, trong 15 phút."
+# cột dịch chuyển gần căn cứ nhất. Toạ độ chỉ ghi trong sách: trang web ai cũng mở được, không để lộ căn cứ (thu.py kiểm)
+COT_GAN = ("cột tên Home gần Bảng Dự Án", "chuột phải vào cột là thấy tên các máy")
+
+
 # ---------- Cẩm nang (written_book) ----------
 def t(s, **kieu):
     return {"text": s, **kieu}
@@ -305,14 +311,14 @@ def mo_web(nhan, duoi=""):
 
 
 CHU_DE = [
-    ("Bắt đầu", "Lấy gỗ, ghép bàn, làm cuốc đá, giường. Bấm L xem cây \"Hành trình DQ\": làm theo từng nút là không lạc."),
+    ("Bắt đầu", "Gỗ, bàn, cuốc đá, giường. Bấm L làm theo cây \"Hành trình DQ\".\n" + CHET),
     ("Ăn uống", "Dao + thớt + nồi (nồi đặt trên lửa). Món Farmer's Delight no lâu, có hiệu ứng."),
     ("Waystone, balo", "Warp Stone + gạch đá = cột dịch chuyển, cả nhóm dùng chung. Balo: da, tơ, rương; bấm B để mở."),
     ("Kho đồ", "Inventory Connector áp dãy rương, thêm Storage Terminal: tìm mọi món một chỗ."),
     ("Vũ khí, giáp", "Katana, thương, lưỡi hái... Giáp Knight/Viking nâng từ giáp sắt. Rune Stone thêm dòng chỉ số."),
     ("Quặng mới", "Bronze, Silver, Steel nung ra thỏi. Đá quý ở sâu. Thiên thạch rơi ban đêm có Moonstone."),
     ("Phù phép mới", "30 phép. Bậc 1: bàn phù phép, thủ thư bậc 5. Bậc 2, 3: rương hiếm, boss."),
-    ("Boss", "12 boss gọi bằng Obsidian Khóc, xem Sổ Tay Săn Boss. Hạ lần đầu được thêm tim vĩnh viễn."),
+    ("Boss", f"12 boss gọi bằng {OBS}, xem Sổ Tay Săn Boss. Hạ lần đầu được thêm tim vĩnh viễn."),
     ("Quái mạnh yếu", "Quái có hạng: yếu, thường, khoẻ, tinh nhuệ, hung thần. Càng mạnh càng nhiều XP và đồ."),
     ("Độ khó", "Mỗi người một bậc, theo số ngày game bạn có mặt: 4-6 ngày lên một bậc, không quá bậc thế giới."),
     ("Raid", "Khoảng 10 ngày chuông ở căn cứ lại sáng. Raid không tự tới: ai rung chuông thì mới đánh. Diệt 80% đợt là qua."),
@@ -324,9 +330,10 @@ CHU_DE = [
     ("Bảng Dự Án", "Ở căn cứ. Góp đá, gỗ, cát, kính, khối slime, ngọc, xương vào thùng, không lấy lại được. Đầy 3 thanh là có thưởng."),
     ("Quà boss", "Quà đủ mỗi boss 10 ngày game một lần: chọn 1 trong 3 sách. Có bạn hạ lần đầu thì cả đội được quà đủ."),
     ("Giáp", "Giáp mới chế có 1 dòng tốt. Đổi miễn phí 1 lần: G, Của tôi. Sách Đổi Mệnh ở đe cho chọn lại."),
-    *((tieu, dau + "\n".join(f"• {TEN_MAY[m].removeprefix('Máy ').capitalize()}: {MAY_VIET[m][4]}" for m in ds)) for tieu, dau, ds in (
-        ("Máy farm", "Tới bằng cột cùng tên. Gạt cần để chạy.\n\n", ("da", "cat", "go", "bot-xuong")),
-        ("Máy farm (tiếp)", "", ("blaze", "may-quai", "slime", "ngoc")))),
+    ("Máy farm", f"Gần nhất: {COT_GAN[0]}; {COT_GAN[1]}."),
+    *(("Máy farm (tiếp)", dau + "\n".join(f"• {TEN_MAY[m].removeprefix('Máy ').capitalize()}: {MAY_VIET[m][4]}" for m in ds)) for dau, ds in (
+        ("Tới bằng cột cùng tên. Gạt cần để chạy.\n\n", ("da", "cat", "go", "bot-xuong")),
+        ("", ("blaze", "may-quai", "slime", "ngoc")))),
     ("Nhà sách", f"Cột {TEN_MAY['sach']}. {DOI} đổi 1 ngọc. Đứng sát quầy, cầm ngọc và 1 sách. Tu sửa (Mending): {GIA_MENDING} ngọc. Phép boss không bán."),
     ("Thang, nội thất", "Thang máy: 8 len quanh Ngọc Ender. Nhảy để lên, Shift để xuống. Bàn mộc: rìu, kéo, 4 ván."),
     ("Bản đồ, giờ", "Bản đồ web hiện vùng đã khám phá (bấm dưới). Vắng người hoặc cả nhóm treo máy ban ngày thì trời đứng yên."),
@@ -497,11 +504,13 @@ def nha_sach():
 PHAN = [
     ("bat-dau", "Bắt đầu thế nào", ds(
         "Vào server lần đầu bạn nhận quyển <b>Cẩm nang DQ</b> và Sổ Tay Săn Boss.",
+        CHET,
         "Bấm <b>L</b>, chọn tab <b>Hành trình DQ</b>. Làm xong một nút thì nút tiếp theo hiện ra, có thưởng XP và đồ.",
         "Không biết món này ghép sao? Mở túi, rê chuột vào món trong danh sách JEI rồi bấm <b>R</b> (công thức) hoặc <b>U</b> (dùng làm gì).",
         "Đồ bạn đã có từ trước: nút tương ứng tự sáng khi món còn trong người. Cất trong rương thì cầm ra lại.")),
     ("moi", "Mới ở bản 1.1.0", ds(
-        "<b>Mọi người cài lại gói mod</b> ở <a href=\"/\">files.example.com</a>: bản này thêm khối và thú mới nên gói cũ không vào được server.",
+        "<b>Cài lại gói mod</b> ở <a href=\"/\">files.example.com</a>: ai chưa cài bản 1.1.0 trở lên thì phải cài lại mới vào được server; đã có 1.1.0 thì không cần.",
+        "<b>Bản 1.1.1</b>: bấm G gợi ý công trình hợp với giáp của nhóm; Về nhà không còn làm mất chỗ vừa chết.",
         "<b>Hơn 20 loài thú</b>: hải ly, capybara, gấu trúc đỏ, bướm, cá đuối, sứa, chim cánh cụt hoàng đế, tắc kè hoa... Thú chỉ có nhiều ở vùng đất mới. Cá sấu ở đầm lầy cắn đau, đừng đứng gần.",
         "<b>Vào công trình</b> là hiện tên, độ khó và giáp nên có.",
         "<b>Ngồi</b>: tay không, chuột phải vào <b>mặt trên</b> của bậc thang hoặc tấm lát đặt sát đất, phía trên trống. Shift để đứng dậy.",
@@ -530,11 +539,12 @@ PHAN = [
         "<b>Thang máy</b>: 8 len quanh 1 Ngọc Ender. Đặt hai khối thẳng cột, đứng lên nhảy để lên, Shift để xuống.",
         "<b>Nội thất</b>: ghép Carpenter Bench (1 rìu, 1 kéo, 4 ván), đặt xuống rồi mở ra để làm bàn ghế.",
         "<b>Túi đồ</b>: chuột giữa để sắp xếp túi hoặc rương. Rê chuột vào hộp Shulker là thấy đồ bên trong.")),
-    ("may-farm", "Chín máy farm", '<p class="muc">Cả chín máy đã dựng sẵn, ai cũng dùng được. Mở một cột dịch chuyển bất kỳ rồi chọn tên máy. Số mỗi giờ đo trên máy thử, trên server thật có thể khác.</p><div class="ds-may">' + "".join(map(the_may, MAY_VIET)) + "</div>"),
+    ("may-farm", "Chín máy farm", '<p class="muc">Cả chín máy đã dựng sẵn, ai cũng dùng được. Mở một cột dịch chuyển bất kỳ rồi chọn tên máy. Số mỗi giờ đo trên máy thử, trên server thật có thể khác.</p>' +
+        f'<p class="muc">Cột gần căn cứ nhất tên Home, toạ độ có trong Cẩm nang DQ, trang Máy farm (quyển cũ chưa ghi thì ghép quyển mới); {e(COT_GAN[1])}.</p><div class="ds-may">' + "".join(map(the_may, MAY_VIET)) + "</div>"),
     ("nha-sach", "Nhà sách phép", nha_sach()),
     ("lo-trinh", "Lộ trình", lo_trinh),
     ("cong-thuc", "Công thức đáng chú ý", "".join(f'<div class="nhom"><h3>{e(t_)}</h3><div class="ds-ct">{"".join(o)}</div></div>' for t_, o in BANG)),
-    ("boss", "Boss gọi bằng Obsidian Khóc", '<p class="muc">Tới đúng nơi, đặt một khối Obsidian Khóc, để lễ vật trong túi, tay cầm vật dẫn, ngồi (Shift) và chuột phải vào khối đó hai lần. Máu tăng theo số người; góp từ 3% sát thương là có phần thưởng. Xếp từ dễ tới khó.</p>' +
+    ("boss", f"Boss gọi bằng {OBS}", f'<p class="muc">Tới đúng nơi, đặt một khối {OBS}, để lễ vật trong túi, tay cầm vật dẫn, ngồi (Shift) và chuột phải vào khối đó hai lần. Máu tăng theo số người; góp từ 3% sát thương là có phần thưởng. Xếp từ dễ tới khó.</p>' +
         bang(("Boss", "Máu", "Nơi gặp", "Cầm", "Lễ vật trong túi", "Mẹo", "Thêm tim"), [(b["ten"], b["mau"], b["noi"], b["cam"][1], ", ".join(f"{n} {t_}" for n, _, t_ in b["le"]), b["meo"], f"+{b['tim']:g}") for b in BOSS]) +
         "<h3>Boss khác được thêm tim lần đầu hạ</h3>" + bang(("Boss", "Thêm tim"), [(b["hien"], f"+{b['mau'] / 2:g}") for b in khac])),
     ("phu-phep", "30 phù phép mới", '<p class="muc">Bậc 1 có ở bàn phù phép và thủ thư bậc 5. Bậc 2 và 3 là đồ quý: rương hiếm trong công trình và boss.</p>' + bang(("Bậc", "Phép", "Cấp tối đa", "Dùng cho", "Tác dụng"), PHEP)),

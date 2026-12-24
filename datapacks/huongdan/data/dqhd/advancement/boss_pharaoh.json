@@ -4,7 +4,7 @@
    "id": "minecraft:golden_carrot"
   },
   "title": "Pharaoh Cát Lún",
-  "description": "Nơi: ở sa mạc hoặc badlands, trên mặt đất. Đặt Obsidian Khóc, cầm Cà Rốt Vàng, túi có 8 Thỏi Vàng, 16 Thịt Thối; ngồi (Shift) và chuột phải 2 lần. +1 tim lần đầu.",
+  "description": "Nơi: ở sa mạc hoặc badlands, trên mặt đất. Đặt Obsidian Khóc (Crying Obsidian), cầm Cà Rốt Vàng, túi có 8 Thỏi Vàng, 16 Thịt Thối; ngồi (Shift) và chuột phải 2 lần. +1 tim lần đầu.",
   "announce_to_chat": false,
   "frame": "goal"
  },
