@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"soatmixin","version":"1.0.0","name":"Soat mixin","environment":"*","entrypoints":{"client":["soatmixin.Soat"],"server":["soatmixin.Soat"]}}

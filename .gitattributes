@@ -1,3 +1,7 @@
 *.sh text eol=lf
 *.json text eol=lf
 *.java text eol=lf
+
+# Tệp cấu hình đóng vào gói mod: mã băm trong goi.json tính theo từng byte, không cho git đổi dấu xuống dòng
+them-client/config/** -text
+cai-dat/*.ps1 -text

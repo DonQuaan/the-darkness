@@ -2765,12 +2765,12 @@
   [
    "immersive-overlays",
    {
-    "filename": "immersiveoverlays-1.8.10+26.3-fabric.jar",
-    "url": "https://cdn.modrinth.com/data/PKoLkD98/versions/ROZRxVD8/immersiveoverlays-1.8.10%2B26.3-fabric.jar",
-    "size": 613846,
+    "filename": "immersiveoverlays-1.8.10+26.4.1-fabric.jar",
+    "url": "https://cdn.modrinth.com/data/PKoLkD98/versions/3aJou5KH/immersiveoverlays-1.8.10%2B26.4.1-fabric.jar",
+    "size": 613816,
     "hashes": {
-     "sha512": "63c1890f1698f037118ea906ab5bc9984f624d27638b85ea1bb41613fbe1f875e87e3e77e027db9aa1c65967e3774a1f84a685fa750ab1eb850409fbc8b733f5",
-     "sha1": "c95a1587c0e05f9f9cb1344e050900c0215bc482"
+     "sha1": "ee459605b47a7a09e2e67753562c995352f65713",
+     "sha512": "dbc3a73feca720f9ca493ffd991ec5652708ed9c388bfe0609c2da8f36251cca80bdb10cae3e06c44615d55fdcb6cf64582f10d80107c33463b0fde0ce977269"
     }
    }
   ],

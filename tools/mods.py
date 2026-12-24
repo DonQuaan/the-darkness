@@ -138,6 +138,23 @@ def loc_client(entries):
     return [[slug, f] for slug, f in entries if slug not in CLIENT_BO and slug not in TAI_NGUYEN]
 
 
+# Bản không đánh dấu dòng 26.4 mà vẫn dùng: ghi lý do. Còn lại là lỗi: immersive-overlays +26.3 vào thế giới một mình thì chạy, có người thứ hai là client văng (24/12).
+KHAC_BAN = {"player-animation-library": "bản +mc.26.x dùng chung cho cả dòng 26, là bản mới nhất, client và server thử đều chạy"}
+
+
+def soat_ban(lock):
+    """Mọi mod đang khoá phải là bản dành cho dòng 26.4."""
+    h = {f["hashes"]["sha512"]: slug for side in ("server", "client") for slug, f in lock[side]}
+    req = urllib.request.Request("https://api.modrinth.com/v2/version_files", json.dumps({"hashes": list(h), "algorithm": "sha512"}).encode(),
+                                 {"User-Agent": "your-game-worker-setup/0.6", "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        biet = json.load(r)
+    sai = [f"{slug} ({biet[k]['version_number'] if k in biet else 'khong thay tren Modrinth'})" for k, slug in h.items()
+           if slug not in KHAC_BAN and not any(v.startswith("26.4") for v in biet.get(k, {}).get("game_versions", []))]
+    if sai:
+        raise SystemExit("mod khong danh cho 26.4: " + ", ".join(sorted(sai)))
+
+
 def rut(f):
     return {k: f[k] for k in ("filename", "url", "size", "hashes")}
 
@@ -183,6 +200,7 @@ if __name__ == "__main__":
         lock["goi"] = giai_goi(GOI_NGOAI)
     if [a for a, *_ in lock.get("datapack", [])] != DATAPACK:
         lock["datapack"] = giai_datapack(DATAPACK)
+    soat_ban(lock)
     LOCK.write_text(json.dumps(lock, indent=1), encoding="utf-8")
     duoi = "-moi" if thu else ""
     if "--chi-client" not in sys.argv:
