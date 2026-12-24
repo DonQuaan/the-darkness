@@ -22,17 +22,17 @@ public final class SatThuong {
 		Entity ke = nguon.getEntity() != null ? nguon.getEntity() : nguon.getDirectEntity();
 		if (ke == null || goc <= 0) return goc;
 		double he = 1;
-		if (ke instanceof Player) {
+		if (ke instanceof Player nguoiDanh) {
 			ItemStack vk = nguon.getWeaponItem();
 			if (vk != null && !vk.isEmpty()) he *= CanBang.vuKhi(vk) * (1 + 0.04 * Sach.capVuKhi(vk));
 			he *= CanBang.dan(nguon.getDirectEntity());
 			if (nan instanceof Enemy) {
-				if (!nan.entityTags().contains(TU_SPAWNER)) he *= 1 - 0.025 * DoKho.bac();
+				if (!nan.entityTags().contains(TU_SPAWNER)) he *= 1 - 0.025 * DoKho.bacCua(nguoiDanh);
 				if (nan.getHealth() <= MAU_FARM) he = Math.max(he, 1);
 			}
-		} else if (nan instanceof Player) {
+		} else if (nan instanceof Player nguoiChiu) {
 			he *= CanBang.satThuong(ke.getType());
-			if (ke instanceof Enemy && !ke.entityTags().contains(TU_SPAWNER)) he *= 1 + 0.04 * DoKho.bac();
+			if (ke instanceof Enemy && !ke.entityTags().contains(TU_SPAWNER)) he *= 1 + 0.04 * DoKho.bacCua(nguoiChiu);
 		}
 		return he == 1 ? goc : (float) (goc * he);
 	}

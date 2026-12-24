@@ -2,7 +2,7 @@
 	"//": "These settings are easier to change in-game! Mod List -> Daily Quests -> Config",
 	"Enable Daily Quests": {
 		"//": "Whether Daily Quests is enabled. When disabled, none of its features run and its other settings are hidden. Takes effect after a restart.",
-		"value": true
+		"value": false
 	},
 	"newQuestGenerateTimeInTicks": {
 		"//": "At what time new quests should generate. Default is sunrise, at 20 ticks. min: 0, max: 24,000",

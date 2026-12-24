@@ -1,15 +1,28 @@
 package dqboss;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.CommandDispatcher;
+import dqchung.CongTac;
+import dqchung.LenhChoi;
+import dqchung.Ngay;
+import dqchung.SuKien;
+import dqchung.TreoMay;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.BooleanSupplier;
+import java.util.function.Supplier;
 import net.fabricmc.fabric.api.entity.FakePlayer;
+import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
@@ -17,11 +30,16 @@ import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
@@ -34,6 +52,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 
 /** Bộ tự kiểm, chỉ có trên server thử (tools/thu.sh): lệnh console /dqboss-tukiem [ma|phu], kết quả ở log, dòng [Thu]. */
@@ -64,9 +83,19 @@ final class ThuBoss {
 		double tong;
 		double nangNhat;
 		int gocTick;
+		final List<Component> tin = new ArrayList<>();
 
 		Nguoi(ServerLevel w, String ten) {
 			super(w, new GameProfile(UUID.randomUUID(), ten));
+		}
+
+		@Override
+		public void sendSystemMessage(Component m, boolean tren) {
+			tin.add(m);
+		}
+
+		String chu() {
+			return String.join(" | ", tin.stream().map(Component::getString).toList());
 		}
 
 		/** MCEndgame lấy sức đánh từ chỉ số người chơi chứ không từ con số truyền vào. */
@@ -118,6 +147,8 @@ final class ThuBoss {
 	private Nguoi a;
 	private Nguoi b;
 	private Nguoi c;
+	private Nguoi d;
+	private Nguoi e;
 	private Tran t;
 	private double tam;
 	private int demSo;
@@ -125,6 +156,20 @@ final class ThuBoss {
 
 	private ThuBoss(ServerLevel w) {
 		this.w = w;
+	}
+
+	/** Sự kiện boss gần nhất mà mod khác sẽ nghe được. */
+	private static String suKien = "";
+	private static Set<UUID> suKienCong = Set.of();
+	private static Set<UUID> suKienLan = Set.of();
+
+	static void khoiDong() {
+		if (!BAT) return;
+		SuKien.ngheBossHa((ma, cong, lan, raid) -> {
+			suKien = ma + " " + raid;
+			suKienCong = Set.copyOf(cong);
+			suKienLan = Set.copyOf(lan);
+		});
 	}
 
 	static void lenh(CommandDispatcher<CommandSourceStack> d) {
@@ -157,7 +202,11 @@ final class ThuBoss {
 		if (s.getEntity() != null || !viec.isEmpty()) return 0; // chỉ console và rcon
 		dat = 0;
 		hong = 0;
-		new ThuBoss(s.getServer().overworld()).hen(phan);
+		ThuBoss thu = new ThuBoss(s.getServer().overworld());
+		if (phan.equals("tat1")) thu.tat1();
+		else if (phan.equals("tat2")) thu.tat2();
+		else if (phan.matches("sap[1-5]")) thu.sap(phan.charAt(3) - '0');
+		else thu.hen(phan);
 		s.sendSuccess(() -> Component.literal("da hen, xem log [Thu]"), false);
 		return 1;
 	}
@@ -206,8 +255,19 @@ final class ThuBoss {
 		if (phan.isEmpty() || phan.equals("giap")) doGiap();
 		if (phan.isEmpty() || phan.equals("phu")) phu();
 		if (phan.isEmpty() || phan.equals("sach")) soPhat();
+		if (phan.isEmpty() || phan.equals("g10")) g10();
+		if (phan.isEmpty() || phan.equals("thong")) {
+			thongLong();
+			vongNhot();
+			vongNhotQuaDispenser();
+			beQuai();
+		}
 		if (phan.isEmpty() || phan.equals("soat")) soat();
-		else if (!co && !phan.equals("giap") && !phan.equals("phu") && !phan.equals("sach")) lam(() -> kiem("ten phan", false, phan));
+		else if (!co && !phan.equals("giap") && !phan.equals("phu") && !phan.equals("sach") && !phan.equals("g10") && !phan.equals("thong")) lam(() -> kiem("ten phan", false, phan));
+		ketBai();
+	}
+
+	private void ketBai() {
 		lam(() -> {
 			donSan();
 			DqBoss.LOG.info("[Thu] TONG: {} dat, {} hong", dat, hong);
@@ -235,6 +295,145 @@ final class ThuBoss {
 			kiem("kinh nghiem boss 800 toi 5000", PhanThuong.kinhNghiem(LoaiBoss.MOC_TINH) == 800 && PhanThuong.kinhNghiem(LoaiBoss.HU_KHONG) == 5000, PhanThuong.kinhNghiem(LoaiBoss.MOC_TINH) + " " + PhanThuong.kinhNghiem(LoaiBoss.HU_KHONG));
 			SoTran.phatSach.remove(n.getUUID());
 		});
+	}
+
+	/** Dây buộc quái (moblassos) bấm đúng đường người chơi bấm: con thường thì bắt được, boss, quái raid, tinh nhuệ, hung thần thì không. */
+	private void thongLong() {
+		lam(() -> {
+			var day = BuiltInRegistries.ITEM.getOptional(Identifier.fromNamespaceAndPath("moblassos", "creative_lasso"));
+			if (day.isEmpty()) {
+				kiem("thong: may thu co mod moblassos", false, "khong co moblassos:creative_lasso");
+				return;
+			}
+			Nguoi n = new Nguoi(w, "ThuDay");
+			n.setPos(san());
+			for (String the : new String[] {"", "dqboss", "dqboss.moc_tinh", "dqraid", "dqraid.boss", "dqquai.hang.tinhnhue", "dqquai.hang.hungthan", "dqquai.hang.khoe", "dqmay.sach"}) {
+				boolean cam = !the.isEmpty() && !the.equals("dqquai.hang.khoe");
+				Mob m = EntityTypes.ZOMBIE.create(w, EntitySpawnReason.COMMAND);
+				m.setPos(san().add(2, 0, 0));
+				w.addFreshEntity(m);
+				if (!the.isEmpty()) m.addTag(the);
+				n.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(day.get()));
+				UseEntityCallback.EVENT.invoker().interact(n, w, InteractionHand.MAIN_HAND, m, new EntityHitResult(m));
+				kiem("thong " + (the.isEmpty() ? "con thuong" : the) + (cam ? ": khong bat duoc" : ": bat duoc"), m.isRemoved() == !cam, "mat " + m.isRemoved());
+				m.discard();
+			}
+		});
+		cho(3);
+	}
+
+	/** Thẻ thử cho các đường bắt, nhốt: rỗng và "khoe" là con thường (đối chứng: bắt được), còn lại phải chừa. */
+	private static final String[] THE_THU = {"", "dqboss", "dqboss.moc_tinh", "dqraid", "dqraid.boss", "dqquai.hang.tinhnhue", "dqquai.hang.hungthan", "dqquai.hang.khoe", "dqmay.sach"};
+
+	private static boolean phaiChua(String the) {
+		return !the.isEmpty() && !the.equals("dqquai.hang.khoe");
+	}
+
+	private Mob dung(net.minecraft.world.entity.EntityType<? extends Mob> loai, Vec3 cho, String the) {
+		Mob m = loai.create(w, EntitySpawnReason.COMMAND);
+		m.setPos(cho);
+		m.setNoAi(true);
+		m.setPersistenceRequired();
+		w.addFreshEntity(m);
+		if (!the.isEmpty()) m.addTag(the); // gắn sau: gắn trước thì mod boss, raid tưởng là quái mồ côi mà dọn mất ở tick sau
+		return m;
+	}
+
+	/** Vòng nhốt của Arcana Novum (lấy qua phản chiếu vì mod boss không biên dịch cùng nó); giuChat = có nâng cấp Confinement. */
+	private ItemStack vong(boolean giuChat) throws Exception {
+		Object v = Class.forName("net.borisshoes.arcananovum.ArcanaRegistry").getField("CONTAINMENT_CIRCLET").get(null);
+		ItemStack s = (ItemStack) v.getClass().getMethod("getNewItem").invoke(v);
+		if (!giuChat) return s;
+		Class<?> augs = Class.forName("net.borisshoes.arcananovum.augments.ArcanaAugments");
+		Class<?> aug = Class.forName("net.borisshoes.arcananovum.augments.ArcanaAugment");
+		Object giu = augs.getField("CONFINEMENT").get(null);
+		augs.getMethod("applyAugment", ItemStack.class, aug, int.class, boolean.class).invoke(null, s, giu, 1, false);
+		if ((int) augs.getMethod("getAugmentOnItem", ItemStack.class, aug).invoke(null, s, giu) != 1) throw new IllegalStateException("khong gan duoc Confinement");
+		return s;
+	}
+
+	/** Cầm vòng bấm vào con vật: vòng thường thử trên golem sắt (không phải Enemy), vòng Confinement thử trên zombie. */
+	private void vongNhot() {
+		lam(() -> {
+			Nguoi n = new Nguoi(w, "ThuVong");
+			n.setPos(san());
+			for (boolean giuChat : new boolean[] {false, true}) for (String the : THE_THU) {
+				Mob m = dung(giuChat ? EntityTypes.ZOMBIE : EntityTypes.IRON_GOLEM, san().add(2, 0, 0), the);
+				n.setItemInHand(InteractionHand.MAIN_HAND, vong(giuChat));
+				UseEntityCallback.EVENT.invoker().interact(n, w, InteractionHand.MAIN_HAND, m, new EntityHitResult(m));
+				kiem((giuChat ? "vong Confinement " : "vong thuong ") + (the.isEmpty() ? "con thuong" : the) + (phaiChua(the) ? ": khong nhot duoc" : ": nhot duoc"),
+					m.isRemoved() == !phaiChua(the), "mat " + m.isRemoved());
+				m.discard();
+			}
+		});
+		cho(3);
+	}
+
+	/** Máy phát (dispenser) chứa vòng rồi cấp điện: cùng điều kiện như cầm tay. */
+	private void vongNhotQuaDispenser() {
+		List<Mob> con = new ArrayList<>();
+		List<BlockPos> may = new ArrayList<>();
+		lam(() -> {
+			for (boolean giuChat : new boolean[] {false, true}) for (int i = 0; i < THE_THU.length; i++) {
+				BlockPos p = GIUA.offset(giuChat ? 8 : 2, 0, -14 + i * 4);
+				w.setBlock(p, Blocks.DISPENSER.defaultBlockState().setValue(net.minecraft.world.level.block.DispenserBlock.FACING, Direction.EAST), 2);
+				((net.minecraft.world.level.block.entity.DispenserBlockEntity) w.getBlockEntity(p)).setItem(0, vong(giuChat));
+				con.add(dung(giuChat ? EntityTypes.ZOMBIE : EntityTypes.IRON_GOLEM, Vec3.atBottomCenterOf(p.east()), THE_THU[i]));
+				may.add(p);
+			}
+		});
+		cho(10);
+		lam(() -> may.forEach(p -> w.setBlockAndUpdate(p.west(), Blocks.REDSTONE_BLOCK.defaultBlockState())));
+		cho(20);
+		lam(() -> {
+			for (int i = 0; i < con.size(); i++) {
+				String the = THE_THU[i % THE_THU.length];
+				kiem("dispenser " + (i < THE_THU.length ? "vong thuong " : "vong Confinement ") + (the.isEmpty() ? "con thuong" : the) + (phaiChua(the) ? ": khong nhot duoc" : ": nhot duoc"),
+					con.get(i).isRemoved() == !phaiChua(the), "mat " + con.get(i).isRemoved());
+				con.get(i).discard();
+				w.setBlock(may.get(i).west(), Blocks.AIR.defaultBlockState(), 2);
+				w.setBlock(may.get(i), Blocks.AIR.defaultBlockState(), 2);
+			}
+		});
+	}
+
+	/** Carry On (ngồi, tay không) cũng gỡ con vật khỏi thế giới. Nó chừa quái dữ và con quá to theo cấu hình: kiểm 12 boss đúng cỡ thật vẫn lọt vào một trong hai. */
+	private void beQuai() {
+		lam(() -> {
+			Class<?> quan = Class.forName("tschipp.carryon.common.carry.CarryOnDataManager");
+			Class<?> du = Class.forName("tschipp.carryon.common.carry.CarryOnData");
+			var be = Class.forName("tschipp.carryon.common.carry.PickupHandler").getMethod("tryPickupEntity", ServerPlayer.class, Entity.class, java.util.function.Function.class);
+			java.util.function.Function<Mob, Boolean> thu = m -> {
+				try {
+					Nguoi n = new Nguoi(w, "ThuBe");
+					n.setPos(m.position().add(-1.5, 0, 0));
+					Object d = quan.getMethod("getCarryData", net.minecraft.world.entity.player.Player.class).invoke(null, n);
+					du.getMethod("setKeyPressed", boolean.class).invoke(d, true);
+					quan.getMethod("setCarryData", net.minecraft.world.entity.player.Player.class, du).invoke(null, n, d);
+					n.tickCount = 100; // setCarryData ghi tick hiện tại, Carry On bỏ qua lượt bế trùng tick đó
+					return (Boolean) be.invoke(null, n, m, null);
+				} catch (ReflectiveOperationException e) {
+					throw new IllegalStateException(e);
+				}
+			};
+			Mob bo = dung(EntityTypes.COW, san().add(2, 0, 0), "");
+			kiem("be: con bo thuong thi be duoc (doi chung)", thu.apply(bo) && bo.isRemoved(), "mat " + bo.isRemoved());
+			bo.discard();
+			for (String the : new String[] {"", "dqmay.sach"}) {
+				Mob dan = dung(EntityTypes.VILLAGER, san().add(2, 0, 0), the);
+				boolean duoc = thu.apply(dan);
+				kiem("be dan lang " + (the.isEmpty() ? "thuong: be duoc" : "cua may farm: khong be duoc"), duoc == the.isEmpty() && dan.isRemoved() == the.isEmpty(), "duoc " + duoc + " mat " + dan.isRemoved());
+				dan.discard();
+			}
+			for (LoaiBoss l : LoaiBoss.values()) {
+				Mob m = dung(l.than, san().add(2, 0, 0), DqBoss.THE);
+				m.getAttribute(Attributes.SCALE).setBaseValue(l.co);
+				m.refreshDimensions();
+				kiem("be boss " + l.ma + ": khong be duoc", !thu.apply(m) && !m.isRemoved(), "mat " + m.isRemoved() + " cao " + f(m.getBbHeight()));
+				m.discard();
+			}
+		});
+		cho(3);
 	}
 
 	// ---------- Sân ----------
@@ -308,10 +507,14 @@ final class ThuBoss {
 	}
 
 	private void donSan() {
-		List.copyOf(SoTran.dang.values()).forEach(Tran::ketThuc);
 		ra(a);
 		ra(b);
 		ra(c);
+		donSanChung();
+	}
+
+	private void donSanChung() {
+		List.copyOf(SoTran.dang.values()).forEach(Tran::ketThuc);
 		for (ItemEntity e : w.getEntitiesOfClass(ItemEntity.class, new AABB(GIUA).inflate(NUA + 20))) e.discard();
 		int cr = (NUA >> 4) + 1;
 		for (int x = -cr; x <= cr; x++) for (int z = -cr; z <= cr; z++) w.setChunkForced((GIUA.getX() >> 4) + x, (GIUA.getZ() >> 4) + z, false);
@@ -451,11 +654,12 @@ final class ThuBoss {
 				s.append(x.getCount()).append(' ').append(x.getHoverName().getString()).append("; ");
 			}
 			kiem(l.ma + " chet sau don thuc su", t.xong && !SoTran.dang.containsKey(t.id), demSo + " don cuoi");
-			kiem(l.ma + " thuong vao tui", huyenThoai, s + " sach: " + sach);
+			var cho = SoTran.chonCua(a.getUUID());
+			kiem(l.ma + " thuong vao tui", huyenThoai && sach == 0 && cho.size() == 1 && cho.getFirst().sach().size() == 3, s + " sach trong tui: " + sach + ", luot chon: " + cho.size());
 			kiem(l.ma + " boss khong roi do thuong", soDo() == (int) tam, (soDo() - (int) tam) + " vat pham tren dat " + doRoi());
 			kiem(l.ma + " don sach", soRac() == 0 && t.soThanh() == 0 && t.linh.isEmpty() && t.soVat() == 0, "entity sot " + soRac() + ", thanh mau " + t.soThanh());
 			kiem(l.ma + " khong pha khoi", soKhoi() == 0, soKhoi() + " khoi bi doi");
-			SoTran.quenDaHa(a.getUUID());
+			SoTran.quen(a.getUUID());
 		});
 	}
 
@@ -557,10 +761,13 @@ final class ThuBoss {
 		cho(12);
 		lam(() -> {
 			t.batTu = 0;
-			double can = CauHinh.cua(LoaiBoss.HEO_VUONG).mau() * (1 + 2 * CauHinh.mauMoiNguoi);
-			kiem("mau theo 3 nguoi", Math.abs(t.boss.getMaxHealth() - can) < 1, f(t.boss.getMaxHealth()) + ", can " + f(can));
+			double mot = CauHinh.cua(LoaiBoss.HEO_VUONG).mau();
+			kiem("chua ai danh thi mau cua 1 nguoi", Math.abs(t.boss.getMaxHealth() - mot) < 1, f(t.boss.getMaxHealth()) + ", can " + f(mot));
 			danh(c, t.boss, 6);
 			danh(b, t.boss, 200);
+			danh(a, t.boss, 1);
+			double can = mot * (1 + 2 * CauHinh.mauMoiNguoi);
+			kiem("mau theo 3 nguoi da danh", Math.abs(t.boss.getMaxHealth() - can) < 1, f(t.boss.getMaxHealth()) + ", can " + f(can));
 			kiem("ghi cong dung nguoi", t.gop.size() == 3 || t.gop.size() == 2, t.gop.values());
 			ra(b); // b thoát trước khi boss chết
 		});
@@ -578,8 +785,8 @@ final class ThuBoss {
 			kiem("vao lai thi nhan du", !b.getInventory().isEmpty() && !SoTran.no.containsKey(b.getUUID()), b.getInventory().getItem(0).getHoverName().getString());
 			ra(b);
 			ra(c);
-			SoTran.quenDaHa(a.getUUID());
-			SoTran.quenDaHa(b.getUUID());
+			SoTran.quen(a.getUUID());
+			SoTran.quen(b.getUUID());
 		});
 
 		// đứng trên cột
@@ -1264,6 +1471,745 @@ final class ThuBoss {
 			}
 			t.ketThuc();
 		});
+	}
+
+	// ---------- G10: dìu bạn ----------
+	private static boolean gan(double x, double y) {
+		return Math.abs(x - y) < 0.01;
+	}
+
+	private int dem(Nguoi n, net.minecraft.world.item.Item i) {
+		int so = 0;
+		for (int k = 0; k < n.getInventory().getContainerSize(); k++) if (n.getInventory().getItem(k).is(i)) so += n.getInventory().getItem(k).getCount();
+		return so;
+	}
+
+	private static int luot(Nguoi n) {
+		return SoTran.chonCua(n.getUUID()).size();
+	}
+
+	private long homNay() {
+		return Ngay.homNay(w.getServer());
+	}
+
+	private void gioChoi(Nguoi n, int tick) {
+		n.getStats().setValue(n, Stats.CUSTOM.get(Stats.PLAY_TIME), tick);
+	}
+
+	/** Đứng quanh sân, sạch sổ, sạch túi, không treo máy. */
+	private void moiNguoi(Nguoi... ds) {
+		Vec3[] cho = {new Vec3(6, 0, 0), new Vec3(0, 0, 6), new Vec3(-6, 0, 0), new Vec3(0, 0, -6), new Vec3(6, 0, 6)};
+		for (int i = 0; i < ds.length; i++) {
+			vao(ds[i], cho[i]);
+			ds[i].getInventory().clearContent();
+			ds[i].setShiftKeyDown(false);
+			ds[i].tin.clear();
+			ds[i].totalExperience = 0;
+			ds[i].experienceLevel = 0;
+			ds[i].experienceProgress = 0;
+			TreoMay.ep(ds[i].getUUID(), false);
+			SoTran.quen(ds[i].getUUID());
+		}
+	}
+
+	/** Gọi boss, mỗi người đánh một đòn đủ quá 3 % máu, rồi người đầu kết liễu. */
+	private void giet(LoaiBoss l, Supplier<List<Nguoi>> ds) {
+		lam(() -> goiMoi(l));
+		cho(12);
+		lam(() -> ds.get().forEach(n -> danh(n, t.boss, 30)));
+		ketLieu(() -> ds.get().getFirst());
+	}
+
+	private void ketLieu(Supplier<Nguoi> ai) {
+		viec.add(i -> {
+			if (!t.xong && t.batTu == 0) danh(ai.get(), t.boss, 100000);
+			return t.xong || i > 400;
+		});
+		cho(2);
+	}
+
+	private void g10() {
+		lam(() -> {
+			DqBoss.LOG.info("[Thu] ===== g10");
+			List.copyOf(SoTran.dang.values()).forEach(Tran::ketThuc);
+			d = new Nguoi(w, "ThuE");
+			e = new Nguoi(w, "ThuF");
+			moiNguoi(a, b, c, d, e);
+		});
+		mauDoi();
+		duCong();
+		quaDu();
+		chonSach();
+		leVat();
+		nhatCuoi();
+		sapTui();
+		soCu();
+	}
+
+	private void mauDoi() {
+		lam(() -> {
+			kiem("g10 he mau: 5 moi 2,8", gan(Tran.heDoi(5, 5), 2.8), Tran.heDoi(5, 5));
+			kiem("g10 he mau: 1 cu 4 moi 1,6", gan(Tran.heDoi(5, 4), 1.6), Tran.heDoi(5, 4));
+			kiem("g10 he mau: 2 cu 3 moi 1,9", gan(Tran.heDoi(5, 3), 1.9), Tran.heDoi(5, 3));
+			kiem("g10 he mau: mot minh 1, ba nguoi cu 1,9, chin moi chan o 6 nguoi", gan(Tran.heDoi(1, 0), 1) && gan(Tran.heDoi(1, 1), 1) && gan(Tran.heDoi(3, 0), 1.9) && gan(Tran.heDoi(9, 9), 3.25), Tran.heDoi(9, 9));
+			goiMoi(LoaiBoss.MOC_TINH);
+		});
+		cho(12);
+		double goc = 300;
+		lam(() -> {
+			for (Nguoi n : List.of(a, b, c, d, e)) danh(n, t.boss, 6);
+			kiem("g10 doi 5 nguoi toan moi: mau gap 2,8", Math.abs(t.boss.getMaxHealth() - goc * 2.8) < 1, f(t.boss.getMaxHealth()));
+			t.ketThuc();
+			SoTran.lanDau(LoaiBoss.MOC_TINH, a.getUUID());
+			goiMoi(LoaiBoss.MOC_TINH);
+		});
+		cho(12);
+		lam(() -> {
+			for (Nguoi n : List.of(b, c, d, e)) danh(n, t.boss, 30);
+			double truoc = t.tyLeMau();
+			double mau = t.boss.getMaxHealth();
+			danh(a, t.boss, 6);
+			kiem("g10 nguoi cu vao sau: mau tu 2,35 xuong 1,6, giu ty le", gan(mau / goc, 2.35) && Math.abs(t.boss.getMaxHealth() - goc * 1.6) < 1 && t.tyLeMau() <= truoc && t.tyLeMau() > truoc - 0.02,
+				f(mau) + " -> " + f(t.boss.getMaxHealth()) + ", ty le " + f(100 * truoc) + " -> " + f(100 * t.tyLeMau()));
+			t.ketThuc();
+			CongTac.dat("g10", false);
+			goiMoi(LoaiBoss.MOC_TINH);
+		});
+		cho(12);
+		lam(() -> {
+			kiem("g10 tat: mau theo so nguoi dung quanh nhu cu", Math.abs(t.boss.getMaxHealth() - goc * 2.8) < 1, f(t.boss.getMaxHealth()));
+			t.ketThuc();
+			CongTac.dat("g10", true);
+			RaidApi.Boss r = RaidApi.goi("moc_tinh", w, san(), 1, 1, 1, "thu");
+			t = SoTran.cua(r.than().getUUID());
+			t.thu = true;
+			t.khongChem = true;
+		});
+		cho(12);
+		lam(() -> {
+			kiem("g10 boss trong raid giu cong thuc cu", Math.abs(t.boss.getMaxHealth() - goc * 2.8) < 1, f(t.boss.getMaxHealth()));
+			kiem("g10 coTranGan thay tran dang danh", RaidApi.coTranGan(w, san()) && !RaidApi.coTranGan(w, san().add(200, 0, 0)), "");
+			t.ketThuc();
+			kiem("g10 coTranGan het tran thi het", !RaidApi.coTranGan(w, san()), SoTran.dang.size());
+			ra(e);
+		});
+	}
+
+	private void duCong() {
+		lam(() -> {
+			moiNguoi(a, b, c, d);
+			vao(b, new Vec3(0, 0, 20));
+			c.setPos(san().add(100, 0, 0));
+			vao(d, new Vec3(0, 0, -20));
+			TreoMay.ep(d.getUUID(), true);
+			goiMoi(LoaiBoss.MOC_TINH);
+		});
+		cho(1230);
+		lam(() -> kiem("g10 dem co mat: o gan duoc tinh, o xa va treo may thi khong", t.coMat.getOrDefault(b.getUUID(), 0) >= 120 && !t.coMat.containsKey(c.getUUID()) && !t.coMat.containsKey(d.getUUID()),
+			"b " + t.coMat.get(b.getUUID()) + ", c " + t.coMat.get(c.getUUID()) + ", d " + t.coMat.get(d.getUUID())));
+		ketLieu(() -> a);
+		lam(() -> {
+			kiem("g10 co mat 60 giay khong danh van co qua", luot(b) == 1 && SoTran.daHa(LoaiBoss.MOC_TINH, b.getUUID()), "b " + luot(b) + " luot, " + b.chu());
+			kiem("g10 o xa, treo may thi khong co qua", luot(c) == 0 && luot(d) == 0 && c.getInventory().isEmpty() && d.getInventory().isEmpty(), "c " + luot(c) + ", d " + luot(d));
+		});
+	}
+
+	private void quaDu() {
+		lam(() -> {
+			moiNguoi(a, b, c, d);
+			ra(c);
+			ra(d);
+			SoTran.lanDau(LoaiBoss.MOC_TINH, a.getUUID());
+			SoTran.lanDau(LoaiBoss.MOC_TINH, b.getUUID());
+		});
+		for (int i = 0; i < 3; i++) giet(LoaiBoss.MOC_TINH, () -> List.of(a));
+		lam(() -> {
+			kiem("g10 mot nguoi cu giet 3 lan: dung 1 luot sach", luot(a) == 1, luot(a));
+			kiem("g10 lan sau chi nua kinh nghiem: 800 + 400 + 400", a.totalExperience == 1600, a.totalExperience);
+			kiem("g10 bao con 10 ngay", SoTran.conNgay(LoaiBoss.MOC_TINH, a.getUUID(), homNay()) == 10 && BossApi.conNgayQuaDu("moc_tinh", a.getUUID(), w.getServer()) == 10, a.chu());
+		});
+		for (int i = 0; i < 3; i++) giet(LoaiBoss.MOC_TINH, () -> List.of(a, b));
+		lam(() -> {
+			kiem("g10 hai nguoi cu danh lien tuc: moi nguoi 1 sach", luot(a) == 1 && luot(b) == 1, luot(a) + " va " + luot(b));
+			SoTran.ghiQua(LoaiBoss.MOC_TINH, a.getUUID(), homNay() - 9);
+			kiem("g10 9 ngay thi con thieu 1", SoTran.conNgay(LoaiBoss.MOC_TINH, a.getUUID(), homNay()) == 1, "");
+			SoTran.ghiQua(LoaiBoss.MOC_TINH, a.getUUID(), homNay() - 10);
+		});
+		giet(LoaiBoss.MOC_TINH, () -> List.of(a));
+		lam(() -> {
+			kiem("g10 du 10 ngay game thi lai co qua du", luot(a) == 2, luot(a));
+			moiNguoi(c);
+			gioChoi(c, 72000);
+		});
+		giet(LoaiBoss.MOC_TINH, () -> List.of(a, c));
+		lam(() -> {
+			kiem("g10 diu ban moi (choi du 1 gio): nguoi cu duoc qua du", luot(a) == 3 && luot(c) == 1, "a " + luot(a) + ", c " + luot(c));
+			ra(c);
+			moiNguoi(d);
+			gioChoi(d, 71999);
+			a.totalExperience = 0;
+		});
+		giet(LoaiBoss.MOC_TINH, () -> List.of(a, d));
+		lam(() -> {
+			kiem("g10 ban moi choi chua du 1 gio: nguoi cu chi nua kinh nghiem, ban moi van co qua", luot(a) == 3 && a.totalExperience == 400 && luot(d) == 1, "a " + luot(a) + " xp " + a.totalExperience + ", d " + luot(d));
+			kiem("g10 su kien bossHa dung", suKien.equals("moc_tinh false") && suKienCong.equals(Set.of(a.getUUID(), d.getUUID())) && suKienLan.equals(Set.of(d.getUUID())), suKien + " cong " + suKienCong.size() + " lan dau " + suKienLan.size());
+			ra(d);
+			// boss trong raid: chia như cũ, dù hôm nay đã nhận quà đủ
+			a.getInventory().clearContent();
+			RaidApi.Boss r = RaidApi.goi("moc_tinh", w, san(), 1, 1, 1, "thu");
+			t = SoTran.cua(r.than().getUUID());
+			t.thu = true;
+			t.khongChem = true;
+		});
+		cho(12);
+		ketLieu(() -> a);
+		lam(() -> {
+			kiem("g10 boss trong raid giu cach chia cu: sach vao tui", dem(a, Items.ENCHANTED_BOOK) == 1 && luot(a) == 3 && suKien.equals("moc_tinh true"), "sach " + dem(a, Items.ENCHANTED_BOOK) + ", luot " + luot(a) + ", " + suKien);
+			a.getInventory().clearContent();
+			CongTac.dat("g10", false);
+		});
+		giet(LoaiBoss.MOC_TINH, () -> List.of(a));
+		lam(() -> {
+			kiem("g10 tat: sach vao tui, khong hoi chon", dem(a, Items.ENCHANTED_BOOK) == 1 && luot(a) == 3 && BossApi.conNgayQuaDu("moc_tinh", a.getUUID(), w.getServer()) == 0, "sach " + dem(a, Items.ENCHANTED_BOOK) + ", luot " + luot(a));
+			CongTac.dat("g10", true);
+			// thoát game giữa trận: phần thưởng và ba cuốn đã bốc nằm trong sổ
+			moiNguoi(a, b);
+			goiMoi(LoaiBoss.MOC_TINH);
+		});
+		cho(12);
+		lam(() -> {
+			danh(b, t.boss, 100);
+			ra(b);
+		});
+		ketLieu(() -> a);
+		lam(() -> {
+			var no = SoTran.no.get(b.getUUID());
+			kiem("g10 nguoi vang: no ghi muc DU va 3 cuon", no != null && no.size() == 1 && no.getFirst().muc() == PhanThuong.Muc.DU && no.getFirst().sach().size() == 3 && luot(b) == 0, no);
+			String truoc = no == null ? "" : no.getFirst().sach().toString();
+			SoTran.chotHet(); // tắt đúng cách: game ghi túi mọi người trước
+			Path goc = SoTran.doiSo(SoTran.tamThu());
+			SoTran.doiSo(goc);
+			vao(b, new Vec3(0, 0, 6));
+			PhanThuong.traNo(b);
+			kiem("g10 doc lai so roi vao lai: dung ba cuon cu", luot(b) == 1 && SoTran.chonCua(b.getUUID()).getFirst().sach().toString().equals(truoc) && !SoTran.no.containsKey(b.getUUID()), b.chu());
+			ra(b);
+		});
+	}
+
+	private void chonSach() {
+		lam(() -> moiNguoi(a, b));
+		giet(LoaiBoss.MOC_TINH, () -> List.of(a));
+		lam(() -> {
+			var chon = SoTran.chonCua(a.getUUID()).getFirst();
+			List<ItemStack> ba = chon.sach().stream().map(SoTran::docMon).toList();
+			long khac = ba.stream().map(x -> net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantmentsForCrafting(x).keySet()).distinct().count();
+			kiem("g10 ba cuon khac nhau", ba.size() == 3 && khac == 3 && ba.stream().allMatch(x -> x.is(Items.ENCHANTED_BOOK)), ba.stream().map(ChonSach::ten).toList());
+			kiem("g10 dong chat moi chon, khong tu mo man", a.chu().contains("[Chọn sách]") && !a.chu().contains("[Lấy]"), a.chu());
+			a.tin.clear();
+			LenhChoi.chay(a, "dq sach");
+			int lay = a.chu().split("\\[Lấy]", -1).length - 1;
+			kiem("g10 /dq sach hien ba nut tren chat", a.chu().contains("Chọn 1 trong 3 sách") && lay == 3, a.chu());
+			DqBoss.LOG.info("[Thu] man sach: {}", ChonSach.man(a).json());
+			String truoc = chon.sach().toString();
+			SoTran.chotHet();
+			Path goc = SoTran.doiSo(SoTran.tamThu());
+			SoTran.doiSo(goc);
+			var lai = SoTran.chonCua(a.getUUID());
+			kiem("g10 mo bang, doc lai so: van ba cuon cu", lai.size() == 1 && lai.getFirst().id() == chon.id() && lai.getFirst().sach().toString().equals(truoc), lai.size());
+			LenhChoi.chay(b, "dq bam sach c" + chon.id() + ".1");
+			LenhChoi.chay(b, "dq sach");
+			LenhChoi.chay(b, "dq bam sach c" + chon.id() + ".1");
+			kiem("g10 nguoi khac khong lay duoc luot cua minh", dem(b, Items.ENCHANTED_BOOK) == 0 && luot(a) == 1, dem(b, Items.ENCHANTED_BOOK));
+			a.getInventory().clearContent();
+			LenhChoi.chay(a, "dq sach");
+			LenhChoi.chay(a, "dq bam sach c" + chon.id() + ".1");
+			ItemStack duoc = ItemStack.EMPTY;
+			for (int k = 0; k < a.getInventory().getContainerSize(); k++) if (a.getInventory().getItem(k).is(Items.ENCHANTED_BOOK)) duoc = a.getInventory().getItem(k);
+			kiem("g10 bam nut thi nhan dung cuon do, luot bien mat", ItemStack.matches(duoc, ba.get(1)) && luot(a) == 0, ChonSach.ten(duoc) + " / can " + ChonSach.ten(ba.get(1)));
+			LenhChoi.chay(a, "dq bam sach c" + chon.id() + ".2");
+			kiem("g10 bam lai khong duoc them", dem(a, Items.ENCHANTED_BOOK) == 1, dem(a, Items.ENCHANTED_BOOK));
+		});
+	}
+
+	private BlockPos ban() {
+		return GIUA.offset(-30, 0, -20);
+	}
+
+	/** a gọi (bánh 1, sắt 5), b ngồi gần (đèn 1, sắt 10), c đứng gần, d ngồi xa. */
+	private void sapBan() {
+		lam(() -> lenhMc("time set midnight"));
+		cho(5);
+		lam(() -> {
+			moiNguoi(a, b, c, d);
+			BlockPos o = ban();
+			w.setBlock(o, Blocks.CRYING_OBSIDIAN.defaultBlockState(), 2);
+			a.setPos(Vec3.atBottomCenterOf(o).add(-2, 0, 0));
+			b.setPos(Vec3.atBottomCenterOf(o).add(0, 0, 5));
+			c.setPos(Vec3.atBottomCenterOf(o).add(3, 0, 0));
+			d.setPos(Vec3.atBottomCenterOf(o).add(0, 0, -12));
+			a.setShiftKeyDown(true);
+			b.setShiftKeyDown(true);
+			d.setShiftKeyDown(true);
+			a.getInventory().setSelectedSlot(0);
+			a.getInventory().setItem(0, new ItemStack(Items.PUMPKIN_PIE, 1));
+			a.getInventory().setItem(1, new ItemStack(Items.IRON_INGOT, 5));
+			b.getInventory().setItem(3, new ItemStack(Items.JACK_O_LANTERN, 1));
+			b.getInventory().setItem(4, new ItemStack(Items.IRON_INGOT, 10));
+			c.getInventory().setItem(0, new ItemStack(Items.IRON_INGOT, 64));
+			d.getInventory().setItem(0, new ItemStack(Items.IRON_INGOT, 64));
+		});
+	}
+
+	private void goiBan() {
+		lam(() -> {
+			kiem("g10 chua co tran cu nao truoc nghi thuc", SoTran.dang.isEmpty(), SoTran.dang.size() + " tran, trong san " + w.players().size() + " nguoi");
+			bam(a, ban());
+			bam(a, ban());
+		});
+		cho(105);
+		lam(() -> {
+			t = SoTran.dang.values().stream().filter(x -> x.loai == LoaiBoss.TUONG_QUAN).findFirst().orElse(null);
+			kiem("g10 nghi thuc goi duoc boss", t != null, a.chu());
+			t.thu = true;
+			t.khongChem = true;
+		});
+	}
+
+	private boolean aDu() {
+		return dem(a, Items.PUMPKIN_PIE) == 1 && dem(a, Items.IRON_INGOT) == 5 && dem(a, Items.JACK_O_LANTERN) == 0;
+	}
+
+	private boolean bDu() {
+		return dem(b, Items.JACK_O_LANTERN) == 1 && dem(b, Items.IRON_INGOT) == 10;
+	}
+
+	private String tui() {
+		StringBuilder s = new StringBuilder();
+		for (Nguoi n : List.of(a, b, c, d)) s.append(dem(n, Items.PUMPKIN_PIE)).append(" banh ").append(dem(n, Items.JACK_O_LANTERN)).append(" den ").append(dem(n, Items.IRON_INGOT)).append(" sat; ");
+		return s.toString();
+	}
+
+	private void leVat() {
+		sapBan();
+		lam(() -> {
+			kiem("g10 gop chung: ca nhom du thi goi duoc", NghiThuc.kiem(a, w, ban(), LoaiBoss.TUONG_QUAN) == null, NghiThuc.kiem(a, w, ban(), LoaiBoss.TUONG_QUAN));
+			CongTac.dat("g10.gopchung", false);
+			kiem("g10 tat gop chung: chi tinh tui nguoi goi", String.valueOf(NghiThuc.kiem(a, w, ban(), LoaiBoss.TUONG_QUAN)).contains("thiếu"), NghiThuc.kiem(a, w, ban(), LoaiBoss.TUONG_QUAN));
+			CongTac.dat("g10.gopchung", true);
+		});
+		goiBan();
+		lam(() -> {
+			kiem("g10 tru nguoi goi truoc, ban ngoi gan bu phan thieu", dem(a, Items.PUMPKIN_PIE) == 0 && dem(a, Items.IRON_INGOT) == 0 && dem(b, Items.JACK_O_LANTERN) == 0 && dem(b, Items.IRON_INGOT) == 7 && dem(c, Items.IRON_INGOT) == 64 && dem(d, Items.IRON_INGOT) == 64, tui());
+			kiem("g10 ghi so ai gop gi, bao cho ban gop", t.leVat.size() == 2 && b.chu().contains("Bạn đã góp") && a.chu().contains("góp chung"), t.leVat + " | " + b.chu());
+			SoTran.chotHet();
+			Path goc = SoTran.doiSo(SoTran.tamThu());
+			SoTran.doiSo(goc);
+			t.boss.discard();
+		});
+		cho(2);
+		lam(() -> {
+			kiem("g10 boss tan: le vat vao so tra lai", t.xong && SoTran.hoan.size() == 2 && t.leVat.isEmpty(), SoTran.hoan);
+			PhanThuong.traHoan(a);
+			PhanThuong.traHoan(a);
+			SoTran.chotHet();
+			Path goc = SoTran.doiSo(SoTran.tamThu());
+			SoTran.doiSo(goc);
+			kiem("g10 ban vang mat: phan cua ban con trong so sau khi doc lai", aDu() && SoTran.hoan.size() == 1 && SoTran.hoan.containsKey(b.getUUID()), tui());
+			PhanThuong.traHoan(b);
+			PhanThuong.traHoan(b);
+			kiem("g10 ai gop gi nhan lai nay, khong nhan doi", aDu() && bDu() && SoTran.hoan.isEmpty(), tui() + b.chu());
+		});
+
+		// cả nhóm bỏ đi
+		sapBan();
+		goiBan();
+		lam(() -> {
+			for (Nguoi n : List.of(a, b, c, d)) ra(n);
+			CauHinh.bienMatSauGiay = 2;
+		});
+		doi("g10 boss bo di", 600, () -> t.xong);
+		lam(() -> {
+			CauHinh.doc();
+			PhanThuong.traHoan(a);
+			PhanThuong.traHoan(b);
+			kiem("g10 thua, vang qua lau: le vat ve du", t.xong && aDu() && bDu() && SoTran.hoan.isEmpty(), tui());
+		});
+
+		// chunk gỡ nạp
+		sapBan();
+		goiBan();
+		lam(() -> {
+			for (Nguoi n : List.of(a, b, c, d)) ra(n);
+			napSan(false);
+		});
+		doi("g10 go nap", 1200, () -> t.boss == null);
+		lam(() -> {
+			kiem("g10 chunk go nap: tran cho, chua tra le vat", !t.xong && SoTran.hoan.isEmpty() && t.leVat.size() == 2, t.leVat.size());
+			CauHinh.bienMatSauGiay = 2;
+		});
+		doi("g10 go nap lau", 600, () -> t.xong);
+		lam(() -> {
+			CauHinh.doc();
+			napSan(true);
+			PhanThuong.traHoan(a);
+			PhanThuong.traHoan(b);
+			kiem("g10 chunk go nap qua lau: le vat ve du", aDu() && bDu() && SoTran.hoan.isEmpty(), tui());
+		});
+		cho(40);
+
+		// hạ được thì không hoàn
+		sapBan();
+		goiBan();
+		lam(() -> {
+			a.getInventory().clearContent();
+			t.batTu = 0;
+			danh(a, t.boss, 6);
+		});
+		ketLieu(() -> a);
+		lam(() -> kiem("g10 ha duoc thi khong hoan le vat", t.xong && SoTran.hoan.isEmpty() && dem(a, Items.PUMPKIN_PIE) == 0 && dem(b, Items.JACK_O_LANTERN) == 0, SoTran.hoan));
+
+		// công tắc tắt: như cũ, không hoàn
+		sapBan();
+		lam(() -> {
+			a.getInventory().setItem(2, new ItemStack(Items.JACK_O_LANTERN, 1));
+			a.getInventory().setItem(1, new ItemStack(Items.IRON_INGOT, 8));
+			CongTac.dat("g10", false);
+		});
+		goiBan();
+		lam(() -> t.boss.discard());
+		cho(2);
+		lam(() -> {
+			kiem("g10 tat: nguoi goi tra du, boss tan khong hoan", SoTran.hoan.isEmpty() && dem(a, Items.PUMPKIN_PIE) == 0 && dem(b, Items.IRON_INGOT) == 10, tui());
+			CongTac.dat("g10", true);
+			w.setBlock(ban(), Blocks.AIR.defaultBlockState(), 2);
+			for (Nguoi n : List.of(b, c, d)) ra(n);
+		});
+		cho(3);
+	}
+
+	/** Người mới chỉ chém nhát cuối: có quà, nhưng không vào sự kiện nên không thành "dìu bạn". */
+	private void nhatCuoi() {
+		lam(() -> {
+			moiNguoi(a, b);
+			SoTran.lanDau(LoaiBoss.MOC_TINH, a.getUUID());
+			goiMoi(LoaiBoss.MOC_TINH);
+		});
+		cho(12);
+		lam(() -> {
+			danh(a, t.boss, 30);
+			t.gd = t.loai.soGd;
+			t.boss.setHealth(2); // dưới 3 % máu
+			danh(b, t.boss, 100);
+			kiem("g10 nhat cuoi duoi 3 %: khong tinh du cong, khong tinh ban moi", t.xong && suKienCong.equals(Set.of(a.getUUID())) && suKienLan.isEmpty(), "xong " + t.xong + ", cong " + suKienCong.size() + ", lan dau " + suKienLan.size());
+			kiem("g10 nhat cuoi van co qua va duoc ghi la da ha", luot(b) == 1 && BossApi.daHa("moc_tinh", b.getUUID()), "b " + luot(b) + " luot");
+		});
+		cho(5);
+	}
+
+	// ---------- Sập giữa chừng ----------
+	/** Đúng những gì còn lại nếu game sập lúc này: tệp trên đĩa (đọc thẳng, không đụng bộ nhớ). */
+	private JsonObject dia() throws Exception {
+		return JsonParser.parseString(Files.readString(SoTran.tamThu().resolveSibling("dqboss.json"))).getAsJsonObject();
+	}
+
+	/** Nạp lại sổ từ đĩa như sau khi sập (bộ nhớ mất, túi phải tự đặt về lúc game ghi lần cuối). */
+	private static void sapGia() {
+		Path goc = SoTran.doiSo(SoTran.tamThu());
+		SoTran.doiSo(goc);
+	}
+
+	private static int muc(JsonObject o, String ten, Nguoi n) {
+		var x = o.getAsJsonObject(ten).get(n.getUUID().toString());
+		return x == null ? 0 : x.getAsJsonArray().size();
+	}
+
+	private static int leVatDia(JsonObject o, Nguoi n) {
+		int so = 0;
+		for (var x : o.getAsJsonArray("tran")) so += muc(x.getAsJsonObject(), "leVat", n);
+		return so;
+	}
+
+	private void sapTui() {
+		lam(() -> Files.deleteIfExists(SoTran.tamThu()));
+		// lễ vật: vừa trừ khỏi túi mà túi chưa được ghi
+		sapBan();
+		goiBan();
+		lam(() -> {
+			JsonObject o = dia();
+			kiem("sap: vua goi xong, tui chua ghi: tep chua co le vat", t.leVat.size() == 2 && leVatDia(o, a) == 0 && leVatDia(o, b) == 0, o);
+			t.boss.discard();
+		});
+		cho(2);
+		lam(() -> {
+			JsonObject o = dia();
+			kiem("sap: boss tan truoc khi ghi tui: tep khong no le vat", SoTran.hoan.size() == 2 && muc(o, "hoan", a) == 0 && muc(o, "hoan", b) == 0, o);
+			SoTran.chot(a.getUUID()); // túi của a được ghi (lúc này lễ vật chưa trả lại)
+			o = dia();
+			kiem("sap: ghi tui ai thi so cua nguoi do moi vao tep", muc(o, "hoan", a) > 0 && muc(o, "hoan", b) == 0, o);
+			PhanThuong.traHoan(a);
+			SoTran.luu(); // sổ còn được ghi vì việc khác (trận khác, người khác) trước khi túi được ghi
+			o = dia();
+			kiem("sap: vua tra le vat, tui chua ghi: tep van ghi la con no", aDu() && !SoTran.hoan.containsKey(a.getUUID()) && muc(o, "hoan", a) > 0, o);
+			a.getInventory().clearContent(); // sập: túi về lần ghi trước
+			sapGia();
+			PhanThuong.traHoan(a);
+			PhanThuong.traHoan(b);
+			kiem("sap: bat lai thi a nhan du mot lan, b khong duoc them gi", aDu() && dem(b, Items.IRON_INGOT) == 7 && SoTran.hoan.isEmpty(), tui());
+			SoTran.chotHet();
+			kiem("sap: tui ghi roi thi tep het no", muc(dia(), "hoan", a) == 0, "");
+			w.setBlock(ban(), Blocks.AIR.defaultBlockState(), 2);
+			for (Nguoi n : List.of(b, c, d)) ra(n);
+		});
+		// phần thưởng và lượt chọn sách
+		lam(() -> moiNguoi(a));
+		giet(LoaiBoss.MOC_TINH, () -> List.of(a));
+		lam(() -> {
+			JsonObject o = dia();
+			kiem("sap: vua nhan qua, tui chua ghi: tep van ghi no qua, chua co luot chon", luot(a) == 1 && muc(o, "no", a) == 1 && muc(o, "chon", a) == 0, o);
+			a.getInventory().clearContent();
+			a.totalExperience = 0;
+			sapGia();
+			PhanThuong.traNo(a);
+			kiem("sap: bat lai thi nhan qua dung mot lan", luot(a) == 1 && dem(a, Items.NETHERITE_AXE) == 1 && a.totalExperience == 800, luot(a) + " luot, riu " + dem(a, Items.NETHERITE_AXE) + ", xp " + a.totalExperience);
+			SoTran.chot(a.getUUID());
+			var c0 = SoTran.chonCua(a.getUUID()).getFirst();
+			String ba = c0.sach().toString();
+			LenhChoi.chay(a, "dq sach");
+			LenhChoi.chay(a, "dq bam sach c" + c0.id() + ".0");
+			kiem("sap: bam lay sach thi bo nho mat luot ngay", dem(a, Items.ENCHANTED_BOOK) == 1 && luot(a) == 0, luot(a));
+			SoTran.luu(); // sổ còn được ghi vì việc khác (trận khác, người khác) trước khi túi được ghi
+			a.getInventory().clearContent();
+			sapGia();
+			kiem("sap: tui chua ghi: bat lai van con dung ba cuon do", luot(a) == 1 && SoTran.chonCua(a.getUUID()).getFirst().sach().toString().equals(ba) && !SoTran.no.containsKey(a.getUUID()), luot(a));
+			LenhChoi.chay(a, "dq sach");
+			LenhChoi.chay(a, "dq bam sach c" + SoTran.chonCua(a.getUUID()).getFirst().id() + ".0");
+			SoTran.chot(a.getUUID());
+			sapGia();
+			kiem("sap: tui ghi roi thi luot khong quay lai", luot(a) == 0 && !SoTran.no.containsKey(a.getUUID()), luot(a));
+		});
+		lam(() -> Files.deleteIfExists(SoTran.tamThu()));
+		cho(3);
+	}
+
+	// ---------- kill -9 thật: cần người chơi "An" đang online, xem hướng dẫn ở sap() ----------
+	private static final String TEN_SAP = "An";
+
+	private static int dem(ServerPlayer p, net.minecraft.world.item.Item i) {
+		int n = 0;
+		for (int k = 0; k < p.getInventory().getContainerSize(); k++) if (p.getInventory().getItem(k).is(i)) n += p.getInventory().getItem(k).getCount();
+		return n;
+	}
+
+	private static String tuiSap(ServerPlayer p) {
+		return dem(p, Items.PUMPKIN_PIE) + " banh, " + dem(p, Items.JACK_O_LANTERN) + " den, " + dem(p, Items.IRON_INGOT) + " sat, " + dem(p, Items.NETHERITE_AXE) + " riu, "
+			+ dem(p, Items.ENCHANTED_BOOK) + " sach phep, " + dem(p, Items.WRITTEN_BOOK) + " so tay, " + p.totalExperience + " xp, " + SoTran.chonCua(p.getUUID()).size() + " luot";
+	}
+
+	private void luuThat() {
+		w.getServer().saveEverything(true, true, false); // như /save-all flush
+	}
+
+	private static void veKhong(ServerPlayer p) {
+		p.getInventory().clearContent();
+		p.setExperienceLevels(0);
+		p.setExperiencePoints(0);
+		p.totalExperience = 0;
+	}
+
+	/**
+	 * Thứ tự: sap1, kill -9; sap2, kill -9; sap3, cho An thoát (player An kill), kill -9; sap4, kill -9; sap5.
+	 * Sau mỗi lần server tự bật lại thì cho An vào lại (player An spawn) rồi mới gọi bước kế.
+	 */
+	private void sap(int buoc) {
+		ServerPlayer p = w.getServer().getPlayerList().getPlayerByName(TEN_SAP);
+		if (p == null) {
+			kiem("sap: co nguoi choi " + TEN_SAP, false, "khong online");
+			return;
+		}
+		UUID u = p.getUUID();
+		Path nho = w.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("quantri/dqboss-sap.txt");
+		BlockPos o = ban();
+		switch (buoc) {
+			case 1 -> {
+				lam(this::dungSan);
+				cho(40);
+				lam(() -> {
+					ra(a);
+					lenhMc("gamemode survival " + TEN_SAP); // chế độ sáng tạo không bị trừ lễ vật
+					lenhMc("effect give " + TEN_SAP + " minecraft:resistance infinite 4 true");
+					w.setBlock(o, Blocks.CRYING_OBSIDIAN.defaultBlockState(), 2);
+					p.teleportTo(o.getX() - 1.5, o.getY(), o.getZ() + 0.5);
+					List.copyOf(SoTran.dang.values()).forEach(Tran::ketThuc);
+					SoTran.quen(u);
+					veKhong(p);
+					p.getInventory().setSelectedSlot(0);
+					p.getInventory().setItem(0, new ItemStack(Items.PUMPKIN_PIE, 1));
+					p.getInventory().setItem(1, new ItemStack(Items.IRON_INGOT, 8));
+					p.getInventory().setItem(2, new ItemStack(Items.JACK_O_LANTERN, 1));
+					SoTran.phatSach.add(u);
+				});
+				cho(20);
+				lam(() -> {
+					luuThat();
+					p.setShiftKeyDown(true);
+					NghiThuc.chamKhoi(p, w, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(o), Direction.UP, o, false));
+					NghiThuc.chamKhoi(p, w, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(o), Direction.UP, o, false));
+				});
+				cho(105);
+				lam(() -> {
+					t = SoTran.dang.values().stream().filter(x -> x.leVat.containsKey(u)).findFirst().orElse(null);
+					if (t != null) {
+						t.thu = true;
+						t.khongChem = true;
+					}
+					kiem("sap1: nghi thuc da tru le vat", t != null && dem(p, Items.PUMPKIN_PIE) == 0 && dem(p, Items.IRON_INGOT) == 0, tuiSap(p));
+				});
+			}
+			case 2 -> {
+				lam(() -> {
+					kiem("sap2: sap sau nghi thuc: tui con nguyen le vat", dem(p, Items.PUMPKIN_PIE) == 1 && dem(p, Items.IRON_INGOT) == 8 && dem(p, Items.JACK_O_LANTERN) == 1, tuiSap(p));
+					List.copyOf(SoTran.dang.values()).forEach(Tran::ketThuc);
+					Path goc = SoTran.doiSo(SoTran.tamThu());
+					JsonObject so = JsonParser.parseString(Files.readString(goc)).getAsJsonObject();
+					for (var x : so.getAsJsonArray("tran")) x.getAsJsonObject().addProperty("luc", System.currentTimeMillis() - 16 * 60_000L); // thay cho ngồi đợi 15 phút
+					Files.writeString(goc, so.toString());
+					SoTran.doiSo(goc);
+					SoTran.hetHan();
+					PhanThuong.traHoan(p);
+					kiem("sap2: qua han 15 phut cung khong hoan them phan nao", SoTran.hoan.isEmpty() && SoTran.soCho() == 0 && dem(p, Items.PUMPKIN_PIE) == 1 && dem(p, Items.IRON_INGOT) == 8 && dem(p, Items.JACK_O_LANTERN) == 1, tuiSap(p));
+					// chiều ngược: nhận quà, ghi túi, rồi lấy sách mà chưa kịp ghi
+					SoTran.quen(u);
+					SoTran.phatSach.add(u);
+					veKhong(p);
+					PhanThuong.trao(LoaiBoss.MOC_TINH, w, p.position(), Set.of(u), Set.of(u), false);
+				});
+				cho(5);
+				lam(() -> {
+					luuThat();
+					var c0 = SoTran.chonCua(u).getFirst();
+					Files.writeString(nho, p.totalExperience + "\n" + c0.sach()); // đúng những gì vừa được ghi (thành tích của game cũng cộng xp)
+					LenhChoi.chay(p, "dq sach");
+					LenhChoi.chay(p, "dq bam sach c" + c0.id() + ".0");
+					SoTran.luu(); // sổ còn được ghi vì việc khác (trận khác, người khác) trước khi túi được ghi
+					kiem("sap2: da bam lay sach", dem(p, Items.ENCHANTED_BOOK) == 1 && SoTran.chonCua(u).isEmpty(), tuiSap(p));
+				});
+			}
+			case 3 -> lam(() -> {
+				var ds = SoTran.chonCua(u);
+				String[] da = Files.readString(nho).split("\n", 2);
+				kiem("sap3: sap sau khi bam Lay: chua co sach trong tui thi luot van con, dung ba cuon cu", dem(p, Items.ENCHANTED_BOOK) == 0 && dem(p, Items.NETHERITE_AXE) == 1 && p.totalExperience == Integer.parseInt(da[0]) && ds.size() == 1 && ds.getFirst().sach().toString().equals(da[1]), tuiSap(p) + ", da ghi " + da[0] + " xp");
+				LenhChoi.chay(p, "dq sach");
+				LenhChoi.chay(p, "dq bam sach c" + ds.getFirst().id() + ".0");
+				kiem("sap3: lay lai duoc", dem(p, Items.ENCHANTED_BOOK) == 1 && SoTran.chonCua(u).isEmpty(), tuiSap(p));
+			});
+			case 4 -> {
+				lam(() -> {
+					kiem("sap4: thoat game roi moi sap: sach o lai, luot khong quay lai", dem(p, Items.ENCHANTED_BOOK) == 1 && SoTran.chonCua(u).isEmpty() && !SoTran.no.containsKey(u) && dem(p, Items.NETHERITE_AXE) == 1, tuiSap(p));
+					// quà đưa thẳng lúc boss chết và sổ tay, chưa lần ghi túi nào
+					SoTran.quen(u);
+					SoTran.phatSach.remove(u);
+					veKhong(p);
+					SoTran.luu();
+				});
+				cho(5);
+				lam(() -> {
+					luuThat();
+					SachBoss.phatLanDau(p);
+					PhanThuong.trao(LoaiBoss.MOC_TINH, w, p.position(), Set.of(u), Set.of(u), false);
+					kiem("sap4: qua va so tay vao tui ngay", dem(p, Items.NETHERITE_AXE) == 1 && dem(p, Items.WRITTEN_BOOK) == 1 && SoTran.chonCua(u).size() == 1, tuiSap(p));
+				});
+			}
+			default -> lam(() -> {
+				kiem("sap5: sap ngay sau khi boss chet: vao lai nhan du, khong nhan doi", dem(p, Items.NETHERITE_AXE) == 1 && dem(p, Items.WRITTEN_BOOK) == 1 && p.totalExperience == 800 && SoTran.chonCua(u).size() == 1 && !SoTran.no.containsKey(u), tuiSap(p));
+				SoTran.quen(u);
+				veKhong(p);
+				Files.deleteIfExists(nho);
+				w.setBlock(o, Blocks.AIR.defaultBlockState(), 2);
+				donSanChung();
+				SoTran.luu();
+			});
+		}
+		lam(() -> DqBoss.LOG.info("[Thu] TONG sap{}: {} dat, {} hong", buoc, dat, hong));
+	}
+
+	/** Sổ bản v0.13 (chưa có muc, sach, coMat, leVat...) và trận chờ quá hạn. */
+	private void soCu() {
+		lam(() -> {
+			moiNguoi(a);
+			String A = a.getUUID().toString();
+			String B = b.getUUID().toString();
+			Path tam = SoTran.tamThu();
+			Files.writeString(tam, "{\"lanTuNhien\":1700000000000,\"tran\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"ma\":\"tuong_quan\",\"gd\":2,\"nguoi\":2,\"luc\":" + System.currentTimeMillis()
+				+ ",\"gop\":{\"" + A + "\":50.0},\"nha\":[0.0,100.0,0.0]}],\"no\":{\"" + A + "\":[{\"ma\":\"moc_tinh\",\"dau\":true}]},\"daHa\":{\"moc_tinh\":[\"" + A + "\",\"" + B + "\"],\"hu_khong\":[\"" + B + "\"]},\"phatSach\":[\"" + A + "\"]}");
+			Path goc = SoTran.doiSo(tam);
+			var no = SoTran.no.get(a.getUUID());
+			kiem("g10 doc so cu: con no, daHa, phatSach, tran cho", no != null && no.size() == 1 && no.getFirst().muc() == null && no.getFirst().dau() && SoTran.daHa(LoaiBoss.MOC_TINH, a.getUUID()) && SoTran.daHa(LoaiBoss.MOC_TINH, b.getUUID())
+				&& SoTran.daHa(LoaiBoss.HU_KHONG, b.getUUID()) && SoTran.phatSach.contains(a.getUUID()) && SoTran.soCho() == 1 && SoTran.chon.isEmpty() && SoTran.hoan.isEmpty(), "no " + no + ", cho " + SoTran.soCho());
+			SoTran.luu();
+			SoTran.doiSo(goc);
+			SoTran.doiSo(tam);
+			kiem("g10 so cu ghi lai roi doc lai khong mat gi", SoTran.no.containsKey(a.getUUID()) && SoTran.daHaBoi(LoaiBoss.MOC_TINH).size() == 2 && SoTran.phatSach.contains(a.getUUID()) && SoTran.soCho() == 1, Files.readString(tam));
+			PhanThuong.traNo(a);
+			kiem("g10 no cu tra theo kieu cu: huyen thoai, sach vao tui, du kinh nghiem", dem(a, Items.NETHERITE_AXE) == 1 && dem(a, Items.ENCHANTED_BOOK) == 1 && a.totalExperience == 800 && SoTran.chon.isEmpty() && SoTran.no.isEmpty(), a.chu());
+
+			// trận chờ quá 15 phút: lễ vật về chủ, đúng một lần
+			Files.writeString(tam, "{\"lanTuNhien\":1,\"tran\":[{\"id\":\"00000000-0000-0000-0000-000000000002\",\"ma\":\"tuong_quan\",\"gd\":1,\"nguoi\":1,\"luc\":" + (System.currentTimeMillis() - 16 * 60_000L)
+				+ ",\"gop\":{},\"nha\":[0.0,100.0,0.0],\"leVat\":{\"" + A + "\":[" + SoTran.ghiMon(new ItemStack(Items.PUMPKIN_PIE)) + "]}}],\"no\":{},\"daHa\":{}}");
+			SoTran.doiSo(tam);
+			a.getInventory().clearContent();
+			boolean lan1 = SoTran.hetHan();
+			SoTran.luu();
+			SoTran.doiSo(goc);
+			SoTran.doiSo(tam);
+			boolean lan2 = SoTran.hetHan();
+			PhanThuong.traHoan(a);
+			kiem("g10 tran cho qua han: le vat ve dung mot lan", lan1 && !lan2 && SoTran.soCho() == 0 && dem(a, Items.PUMPKIN_PIE) == 1 && SoTran.hoan.isEmpty(), lan1 + " " + lan2 + " " + dem(a, Items.PUMPKIN_PIE));
+			SoTran.doiSo(goc);
+			Files.deleteIfExists(tam);
+			for (Nguoi n : List.of(a, b, c, d, e)) {
+				TreoMay.ep(n.getUUID(), null);
+				SoTran.quen(n.getUUID());
+			}
+		});
+	}
+
+	// ---------- Tắt server giữa trận: chạy tat1, khởi động lại, chạy tat2 ----------
+	private static final UUID NGUOI_TAT = new UUID(10, 10);
+
+	private void tat1() {
+		lam(this::dungSan);
+		cho(40);
+		lam(() -> goiMoi(LoaiBoss.TUONG_QUAN));
+		cho(12);
+		lam(() -> {
+			t.leVat.put(NGUOI_TAT, List.of(SoTran.ghiMon(new ItemStack(Items.IRON_INGOT, 8)), SoTran.ghiMon(new ItemStack(Items.PUMPKIN_PIE))));
+			t.coMat.put(NGUOI_TAT, 77);
+			t.gop.put(NGUOI_TAT, 40f);
+			ra(a);
+			SoTran.luu();
+			DqBoss.LOG.info("[Thu] TONG tat1: da goi {} co le vat, hay tat server", t.loai.ma);
+		});
+	}
+
+	private void tat2() {
+		lam(() -> napSan(true)); // ngoài đời là lúc có người tới gần: chunk của boss được nạp lại
+		cho(200);
+		lam(() -> {
+			t = SoTran.dang.values().stream().filter(x -> x.leVat.containsKey(NGUOI_TAT)).findFirst().orElse(null);
+			kiem("g10 khoi dong lai: noi lai tran, con le vat va so giay co mat", t != null && t.leVat.get(NGUOI_TAT).size() == 2 && t.coMat.getOrDefault(NGUOI_TAT, 0) >= 77 && SoTran.hoan.isEmpty() && SoTran.dang.size() == 1,
+				t == null ? "khong thay, cho " + SoTran.soCho() : t.leVat + " " + t.coMat);
+			t.boss.discard();
+		});
+		cho(2);
+		lam(() -> {
+			Path goc = SoTran.doiSo(SoTran.tamThu());
+			SoTran.doiSo(goc);
+			List<JsonElement> ds = SoTran.hoan.getOrDefault(NGUOI_TAT, List.of());
+			kiem("g10 boss tan sau khoi dong lai: le vat vao so, dung mot lan", ds.size() == 2 && SoTran.dang.isEmpty() && SoTran.soCho() == 0, ds);
+			SoTran.quen(NGUOI_TAT);
+			SoTran.luu();
+		});
+		ketBai();
 	}
 
 	/** In chỉ số món huyền thoại cạnh món netherite gốc. */

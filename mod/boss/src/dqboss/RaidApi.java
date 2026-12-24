@@ -64,6 +64,11 @@ public final class RaidApi {
 		}
 	}
 
+	/** Đang có trận boss (kể cả boss trong raid) trong vòng 96 khối quanh chỗ này không: chặn dịch chuyển tới, chặn bay. */
+	public static boolean coTranGan(ServerLevel w, Vec3 cho) {
+		return SoTran.dang.values().stream().anyMatch(t -> t.w == w && t.nha.distanceTo(cho) < 96);
+	}
+
 	/** Mã các boss đang bật, xếp từ dễ tới khó. */
 	public static List<String> ma() {
 		return java.util.Arrays.stream(LoaiBoss.values()).filter(l -> CauHinh.cua(l).bat()).map(l -> l.ma).toList();

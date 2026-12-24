@@ -4,6 +4,7 @@ import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.core.HolderSet;
 import com.mojang.brigadier.CommandDispatcher;
+import dqchung.CongTac;
 import java.lang.reflect.Method;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -104,7 +105,12 @@ final class TuKiem {
 			new TuKiem(c.getSource().getServer().overworld()).hen();
 			c.getSource().sendSuccess(() -> Component.literal("da hen, xem log [DqTuKiem]"), false);
 			return 1;
-		}).then(Commands.literal("dau").then(Commands.argument("so", StringArgument.greedyString()).executes(c -> { // dò số: thoiGianHa san tran tocDo li
+		}).then(Commands.literal("g9").executes(c -> { // trước/sau 1 giờ game, chạy bằng tick sprint
+			if (c.getSource().getEntity() != null || !viec.isEmpty()) return 0;
+			new TuKiem(c.getSource().getServer().overworld()).theoGio();
+			c.getSource().sendSuccess(() -> Component.literal("da hen, xem log [DqTuKiem]"), false);
+			return 1;
+		})).then(Commands.literal("dau").then(Commands.argument("so", StringArgument.greedyString()).executes(c -> { // dò số: thoiGianHa san tran tocDo li
 			if (c.getSource().getEntity() != null || !viec.isEmpty()) return 0;
 			double[] v = Arrays.stream(StringArgument.getString(c, "so").split(" ")).mapToDouble(Double::parseDouble).toArray();
 			CauHinh.xsThoiGianHa = v[0];
@@ -167,6 +173,7 @@ final class TuKiem {
 		viec.add(new Buoc("chuyen doi, luu va nap lai", this::luuNap, sau(1)));
 		viec.add(new Buoc("chi manh", this::chiManh, sau(1)));
 		viec.add(new Buoc("farm enderman va thuong", this::farmThuong, sau(1)));
+		viec.add(new Buoc("do hiem theo cho (g9)", this::theoCho, sau(1)));
 		viec.add(new Buoc("slime tach", this::slimeTach, sau(1)));
 		viec.add(new Buoc("ket qua slime tach", this::ketQuaSlime, sau(60)));
 		viec.add(new Buoc("the end: giu chunk", () -> endGiu(true), sau(1)));
@@ -661,7 +668,7 @@ final class TuKiem {
 			w.players().remove(p);
 		}
 		kiem("enderman roi qua da vai khoi: con 1 mau khi co nguoi o day, van chet khi gieng qua sau hoac khong co nguoi", Math.abs(sau[0] - 1) < 0.05 && Math.abs(sau[1] - 1) < 0.05 && sau[2] <= 0 && sau[3] <= 0, Arrays.toString(sau));
-		XepHang.lanHiem.clear();
+		quenHiem();
 		int thuong = ha(p, goc);
 		int sauRoi = ha(p, manh);
 		kiem("chem con da roi: XP cua hung than", thuong > 0 && sauRoi >= thuong * heSo(Hang.HUNGTHAN) && sauRoi <= thuong * 20, thuong + " -> " + sauRoi);
@@ -673,24 +680,180 @@ final class TuKiem {
 		try {
 			Hang.HUNGTHAN.kimCuong = 1;
 			Hang.HUNGTHAN.sach = 0;
-			XepHang.lanHiem.clear();
+			quenHiem();
 			for (int i = 0; i < 3; i++) {
 				ha(p, sinh(EntityTypes.ENDERMAN, Hang.HUNGTHAN, o));
 				kc += dem(Items.DIAMOND);
 			}
 			Hang.HUNGTHAN.kimCuong = 0;
 			Hang.HUNGTHAN.sach = 1;
-			XepHang.lanHiem.clear();
+			quenHiem();
 			ha(p, sinh(EntityTypes.ENDERMAN, Hang.HUNGTHAN, o));
 			sach = dem(Items.ENCHANTED_BOOK);
 		} finally {
 			Hang.HUNGTHAN.kimCuong = cu[0];
 			Hang.HUNGTHAN.sach = cu[1];
-			XepHang.lanHiem.clear();
+			quenHiem();
 		}
 		kiem("mon hiem co thoi gian nghi: 3 con chi 1 kim cuong", kc == 1, kc);
 		kiem("hung than roi duoc sach phu phep", sach == 1, sach);
 		donQuai();
+	}
+
+	private static void quenHiem() {
+		XepHang.lanHiem.clear();
+		XepHang.choHiem.clear();
+	}
+
+	// ---------- G9: đồ hiếm theo chỗ ----------
+	/** Một con hung thần chết ở o, người p hạ; true = món hiếm có rơi. Bỏ nhịp nghỉ 180 giây để chỉ xét chỗ. */
+	private boolean raMon(NguoiThu p, ServerLevel tg, BlockPos o) {
+		XepHang.lanHiem.remove(p.getUUID());
+		Mob m = EntityTypes.ZOMBIE.create(tg, EntitySpawnReason.COMMAND);
+		m.snapTo(o.getX() + 0.5, o.getY(), o.getZ() + 0.5, 0, 0);
+		XepHang.quaHiem(tg, m, p, Hang.HUNGTHAN);
+		return XepHang.lanHiem.containsKey(p.getUUID());
+	}
+
+	/** Hàng chờ ghi của sổ đo (của mod chung, không công khai). */
+	@SuppressWarnings("unchecked")
+	private static java.util.Collection<String> sodoCho() {
+		try {
+			var f = dqchung.SoDo.class.getDeclaredField("CHO");
+			f.setAccessible(true);
+			return (java.util.Collection<String>) f.get(null);
+		} catch (ReflectiveOperationException e) {
+			throw new AssertionError(e);
+		}
+	}
+
+	/** Số dòng "một viên kim cương từ quái"; thứ tự khoá trong dòng không cố định. */
+	private static long dongSoDo(java.util.Collection<String> ds) {
+		return ds.stream().filter(x -> x.contains("\"su\":\"monquy\"") && x.contains("\"nguon\":\"quai\"") && x.contains("\"mon\":\"minecraft:diamond\"") && x.contains("\"so\":1")).count();
+	}
+
+	private void theoCho() {
+		BlockPos o = GOC.offset(8, 0, 8);
+		NguoiThu p = nguoi(), q = nguoi();
+		double[] cu = {Hang.HUNGTHAN.kimCuong, Hang.HUNGTHAN.sach};
+		boolean batCu = CongTac.bat("g9");
+		try {
+			Hang.HUNGTHAN.kimCuong = 1;
+			Hang.HUNGTHAN.sach = 0;
+			CongTac.dat("g9", true);
+			quenHiem();
+			donQuai();
+			var sodo = sodoCho();
+			long truoc = dongSoDo(sodo);
+			boolean dau = raMon(p, w, o), lai = raMon(p, w, o);
+			kiem("so do: mon hiem tu quai ghi nguon quai, chi khi roi that", dongSoDo(sodo) == truoc + 1, dongSoDo(sodo) - truoc);
+			kiem("g9: cho moi thi roi, cung cho thi thoi, khong tinh luot nghi", dau && !lai && dem(Items.DIAMOND) == 1 && XepHang.choHiem.get(p.getUUID()).size() == 1, dau + " " + lai + " " + dem(Items.DIAMOND));
+			boolean gan = raMon(p, w, o.offset(64, 0, 0)), xa = raMon(p, w, o.offset(65, 0, 0));
+			kiem("g9: cach 64 khoi van chan, 65 khoi thi roi", !gan && xa, gan + " " + xa);
+			raMon(p, w, o);
+			var tin = p.tin.stream().filter(c -> c.getString().contains("hết đồ hiếm")).toList();
+			kiem("g9: bao dung mot dong, co qt:hien", tin.size() == 1 && "qt:hien".equals(tin.get(0).getStyle().getInsertion()), tin.stream().map(Component::getString).toList());
+			kiem("g9: nguoi khac cung cho van roi", raMon(q, w, o), q.tin.size());
+			var ds = XepHang.choHiem.get(p.getUUID());
+			ds.clear();
+			long nay = w.getGameTime();
+			ds.add(new XepHang.ChoHiem(Level.END, o.getX() + 0.5, o.getY(), o.getZ() + 0.5, nay));
+			kiem("g9: cho o chieu khac khong tinh", raMon(p, w, o), "");
+			ds.clear();
+			ds.add(new XepHang.ChoHiem(w.dimension(), o.getX() + 0.5, o.getY(), o.getZ() + 0.5, nay - XepHang.CHO_NHO));
+			boolean vua = raMon(p, w, o);
+			ds.clear();
+			ds.add(new XepHang.ChoHiem(w.dimension(), o.getX() + 0.5, o.getY(), o.getZ() + 0.5, nay - XepHang.CHO_NHO - 1));
+			boolean qua = raMon(p, w, o);
+			kiem("g9: nho dung 24000 tick roi quen", !vua && qua, vua + " " + qua);
+			quenHiem();
+			for (int i = 0; i < 10; i++) {
+				ds = XepHang.choHiem.computeIfAbsent(p.getUUID(), k -> new ArrayDeque<>());
+				raMon(p, w, o.offset(0, i * 70, 0));
+			}
+			kiem("g9: nho toi da 8 cho, bo cho cu nhat", ds.size() == 8 && ds.peekFirst().y() == o.getY() + 140 && raMon(p, w, o), ds.size() + " cho dau y=" + ds.peekFirst().y());
+			CongTac.dat("g9", false);
+			quenHiem();
+			kiem("tat g9: cung cho roi lien tiep nhu cu", raMon(p, w, o) && raMon(p, w, o) && XepHang.choHiem.isEmpty(), XepHang.choHiem.size());
+		} finally {
+			Hang.HUNGTHAN.kimCuong = cu[0];
+			Hang.HUNGTHAN.sach = cu[1];
+			CongTac.dat("g9", batCu);
+			quenHiem();
+			donQuai();
+		}
+	}
+
+	/** Một lượt 1 giờ game: cứ 10 tick một con ngày 70 bị một người đứng yên hạ. {số con, món hiếm, đồ thường, xp, dòng báo} */
+	private final long[] gio = new long[5];
+	private long gioTu;
+	private int nhipGio;
+	private NguoiThu nguoiGio;
+
+	private void gioBatDau(boolean bat) {
+		CongTac.dat("g9", bat);
+		quenHiem();
+		donQuai();
+		Arrays.fill(gio, 0);
+		nguoiGio = nguoi();
+		nhipGio = 0;
+		gioTu = w.getGameTime();
+		lenh("tick sprint 72000");
+	}
+
+	private boolean gioXong() {
+		if (nhipGio++ % 10 == 0) {
+			Ngay.ep(70);
+			Mob m = sinh(EntityTypes.ZOMBIE, null, GOC.offset(8, 0, 8));
+			XepHang.sinhTuNhien(m);
+			m.setNoAi(true);
+			w.addFreshEntity(m);
+			m.setHealth(0.1f);
+			Long truoc = XepHang.lanHiem.get(nguoiGio.getUUID());
+			danhChet(m, w.damageSources().playerAttack(nguoiGio));
+			if (!m.isDeadOrDying()) return false;
+			gio[0]++;
+			if (!java.util.Objects.equals(truoc, XepHang.lanHiem.get(nguoiGio.getUUID()))) gio[1]++;
+			for (ItemEntity i : w.getEntitiesOfClass(ItemEntity.class, khu(), e -> true)) {
+				if (!i.getItem().is(Items.DIAMOND) && !i.getItem().is(Items.ENCHANTED_BOOK)) gio[2] += i.getItem().getCount();
+				i.discard();
+			}
+			for (ExperienceOrb x : w.getEntitiesOfClass(ExperienceOrb.class, khu(), e -> true)) {
+				gio[3] += x.getValue();
+				x.discard();
+			}
+		}
+		return w.getGameTime() - gioTu >= 72000;
+	}
+
+	private void theoGio() {
+		dat = 0;
+		hong = 0;
+		giuChunk(true);
+		boolean batCu = CongTac.bat("g9");
+		long[] truoc = new long[5];
+		viec.add(new Buoc("dung san", () -> {
+			lenh("gamerule spawn_mobs false");
+			hop(GOC.offset(0, -1, 0), GOC.offset(15, -1, 15), Blocks.STONE);
+		}, () -> w.isPositionEntityTicking(GOC)));
+		viec.add(new Buoc("truoc (g9 tat): 1 gio", () -> gioBatDau(false), sau(20)));
+		viec.add(new Buoc("sau (g9 bat): 1 gio", () -> {
+			System.arraycopy(gio, 0, truoc, 0, 5);
+			ghi("TRUOC: %d con, %d mon hiem, %d do thuong, %d xp", truoc[0], truoc[1], truoc[2], truoc[3]);
+			gioBatDau(true);
+		}, this::gioXong));
+		viec.add(new Buoc("so sanh", () -> {
+			long bao = nguoiGio.tin.stream().filter(c -> c.getString().contains("hết đồ hiếm")).count();
+			ghi("SAU: %d con, %d mon hiem, %d do thuong, %d xp", gio[0], gio[1], gio[2], gio[3]);
+			double lechDo = (gio[2] - truoc[2]) * 100.0 / truoc[2], lechXp = (gio[3] - truoc[3]) * 100.0 / truoc[3];
+			kiem("mon hiem moi gio: truoc khoang 17, sau toi da 4", truoc[1] >= 13 && truoc[1] <= 20 && gio[1] >= 1 && gio[1] <= 4, truoc[1] + " -> " + gio[1]);
+			kiem("do thuong lech duoi 5%", Math.abs(truoc[0] - gio[0]) < 10 && Math.abs(lechDo) < 5, String.format(Locale.ROOT, "%d -> %d (%+.2f%%)", truoc[2], gio[2], lechDo));
+			kiem("xp lech duoi 5%", Math.abs(lechXp) < 5, String.format(Locale.ROOT, "%d -> %d (%+.2f%%)", truoc[3], gio[3], lechXp));
+			kiem("g9: ca gio chi bao mot dong", bao == 1, bao);
+			CongTac.dat("g9", batCu);
+			quenHiem();
+		}, this::gioXong));
+		viec.add(new Buoc("don dep", this::donDep, sau(5)));
 	}
 
 	private static int heSo(Hang h) {
@@ -950,7 +1113,9 @@ final class TuKiem {
 		p.hurtServer(w, w.damageSources().mobAttack(z), 3.2f);
 		double lap = truoc - p.getHealth();
 		double sach = matMau(p, w.damageSources().mobAttack(z), 3.2f);
-		kiem("don chen trong nua giay bat tu chi lay phan nhinh hon, don sach moi du luc", dau > 2.9 && chen > 0 && chen < 0.3 && lap == 0 && sach >= p.getMaxHealth() * CauHinh.xsSan - 0.01 && sach <= p.getMaxHealth() * CauHinh.xsTran + 0.01,
+		// Máy thử chơi khó nên đòn quái x1,5: phần nhỉnh hơn 0,2 đã là 0,30, con xác sống đứng trong thế giới còn chịu hệ số của mod khác
+		// (đo 0,32-0,36). Cái cần bắt là nó không thành một đòn mới (từ 3,2 máu trở lên)
+		kiem("don chen trong nua giay bat tu chi lay phan nhinh hon, don sach moi du luc", dau > 2.9 && chen > 0 && chen < 0.6 && lap == 0 && sach >= p.getMaxHealth() * CauHinh.xsSan - 0.01 && sach <= p.getMaxHealth() * CauHinh.xsTran + 0.01,
 			String.format(Locale.ROOT, "zombie %.2f, chen %.2f, lap lai %.2f, don sach %.2f", dau, chen, lap, sach));
 		CauHinh.xsSan = cu[0];
 		CauHinh.xsTran = cu[1];

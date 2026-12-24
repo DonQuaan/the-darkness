@@ -1,6 +1,8 @@
 import { DurableObject } from "cloudflare:workers";
 import { version as BAN } from "../package.json";
+import BANDO_HTML from "./bando.html";
 import { baoCapNhat } from "./caidat";
+import CONGTRINH from "./congtrinh.json";
 import PANEL_HTML from "./panel.html";
 
 interface Env {
@@ -13,6 +15,7 @@ interface Env {
 	PUBLIC_ADDRESS: string;
 	RESET_WORLD?: string; // mã làm mới thế giới, mỗi mã chỉ chạy một lần (xem mod/src/quantri/DonTheGioi.java)
 	WORLD: R2Bucket; // bản lưu thế giới (dùng lại được qua mọi lần cập nhật image)
+	DISCORD_WEBHOOK?: string; // secret tuỳ chọn: mod dqchung gửi tin lên Discord, thiếu thì thôi
 }
 
 const BACKUP_KEY = /^(world\/[\w-]+\.tar\.gz|inc\/man\/[\w-]+\.gz)$/; // kiểu cũ (nén cả thế giới) | kiểu mới (chỉ phần đổi)
@@ -97,7 +100,7 @@ const BRIDGE_PORT = 8081; // mod quantri trong server
 const GAME_PORT = 25565;
 const MAX_TUNNELS = 60;
 const HISTORY = 200;
-const ADMIN_PATHS = ["log", "logfile", "members", "member", "cmd", "check", "history", "stats", "rules", "mods", "settings", "backups", "kho", "kho/chuyen", "kho/banluu", "kho/hoantac", "dotkich", "bando"].map((n) => "/api/" + n);
+const ADMIN_PATHS = ["log", "logfile", "members", "member", "cmd", "check", "history", "stats", "rules", "mods", "settings", "backups", "kho", "kho/chuyen", "kho/banluu", "kho/hoantac", "dotkich", "bando", "bando/tam", "bando/o", "bando/nhiet", "bando/diem", "may", "congtac"].map((n) => "/api/" + n);
 // kiểm đầu vào của kho đồ, raid và bản đồ
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CHIEU = /^[a-z0-9_.-]{1,64}:[a-z0-9_./-]{1,64}$/;
@@ -109,6 +112,52 @@ function soNguyen(s: string | null, lo: number, hi: number): number | null {
 	const n = Number(s);
 	return n >= lo && n <= hi ? n : null;
 }
+
+// ---------- Máy farm ----------
+/** Đổi yêu cầu từ trang thành yêu cầu gửi mod, chỉ giữ đúng các trường đã kiểm; sai thì null. */
+function yeuCauMay(b: Record<string, unknown> | null): { than: Record<string, unknown>; nhan: string } | null {
+	const { viec, id, ten, chieu, x, y, z, ep } = b ?? {};
+	if (viec === "go" || viec === "bat" || viec === "tat") {
+		if (typeof id !== "string" || !/^m\d{1,9}$/.test(id)) return null;
+		return { than: { viec, id }, nhan: { go: "gỡ", bat: "bật", tat: "tắt" }[viec] + " máy farm " + id };
+	}
+	if (viec !== "thu" && viec !== "dat") return null;
+	const trong = (v: unknown, max: number) => Number.isInteger(v) && Math.abs(v as number) <= max;
+	if (typeof ten !== "string" || !/^[\w.+-]{1,40}$/.test(ten) || typeof chieu !== "string" || !CHIEU.test(chieu)) return null;
+	if (!trong(x, 30_000_000) || !trong(y, 2048) || !trong(z, 30_000_000) || (ep !== undefined && typeof ep !== "boolean")) return null;
+	return { than: { viec, ten, chieu, x, y, z, ep: ep === true }, nhan: `dán máy farm ${ten} tại ${x} ${y} ${z} (${chieu.replace("minecraft:", "")}${ep === true ? ", dán đè" : ""})` };
+}
+
+// ---------- Bản đồ ----------
+// việc (đuôi đường dẫn) -> đường của mod
+const MOD_BANDO: Record<string, string> = { quet: "/bando", tam: "/bando/tam", o: "/bando/o", nhiet: "/bando/nhiet", diem: "/bando/diem" };
+// người lạ xem bản đồ: mỗi câu trả lời dùng lại một lúc (ms), số lần thật sự hỏi server bị chặn theo cửa sổ 10 giây
+const TUOI_BANDO: Record<string, number> = { status: 5000, tam: 10_000, o: 20_000, nhiet: 10_000, diem: 10_000, quet: 5000 };
+// ô bản đồ đi theo loạt tới 80 cái mỗi khung nhìn (kể cả ô chưa ai tới và lần hỏi lại) nên đếm riêng, khỏi ăn hết lượt của tâm, danh sách, điểm bấm
+const LUOT = { o: { ip: 400, chung: 1200 }, khac: { ip: 200, chung: 500 } };
+const NHO_BANDO = 400;
+const CT_JSON = JSON.stringify(CONGTRINH);
+const CSP_BANDO = "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-ancestors 'self'"; // trang quản trị nhúng được
+
+/** Chỉ lấy đúng những tham số đã biết (không bao giờ có congKhai của người gọi); sai thì null. */
+function thamSoBanDo(viec: string, q: URLSearchParams): Record<string, unknown> | null {
+	if (viec === "tam") return {};
+	const chieu = q.get("chieu") ?? "";
+	if (!CHIEU.test(chieu)) return null;
+	if (viec === "nhiet") return { chieu };
+	if (viec === "o") {
+		const buoc = Number(q.get("buoc"));
+		if (![16, 32, 64].includes(buoc)) return null;
+		const max = Math.floor(30_000_000 / (64 * buoc));
+		const tx = soNguyen(q.get("tx"), -max, max), tz = soNguyen(q.get("tz"), -max, max);
+		return tx === null || tz === null ? null : { chieu, buoc, tx, tz };
+	}
+	const x = soNguyen(q.get("x"), -30_000_000, 30_000_000), z = soNguyen(q.get("z"), -30_000_000, 30_000_000);
+	if (x === null || z === null) return null;
+	if (viec === "diem") return { chieu, x, z };
+	const r = soNguyen(q.get("r"), 1, 8000), tu = soNguyen(q.get("tu") ?? "0", 0, 6000);
+	return r === null || tu === null ? null : { chieu, x, z, r, tu };
+}
 const METRICS_PORT = 8080;
 const TICK_MS = 30_000; // chu kỳ kiểm tra
 const KEEPALIVE_MS = 5 * 60_000; // an toàn: DO im lặng 5 phút thì container tự tắt
@@ -116,6 +165,14 @@ const STARTUP_GRACE_MS = 10 * 60_000; // quá 10 phút không phản hồi thì 
 
 export default {
 	async fetch(request: Request, env: Env): Promise<Response> {
+		// trang bản đồ và bảng công trình là dữ liệu tĩnh: trả ngay ở đây, không làm phiền Durable Object
+		const duong = new URL(request.url).pathname;
+		if (request.method === "GET" && duong === "/ban-do") {
+			return new Response(BANDO_HTML, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-security-policy": CSP_BANDO, "x-content-type-options": "nosniff" } });
+		}
+		if (request.method === "GET" && duong === "/ban-do/ct.json") {
+			return new Response(CT_JSON, { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=3600" } });
+		}
 		return env.MC.getByName("main").fetch(request);
 	},
 } satisfies ExportedHandler<Env>;
@@ -124,6 +181,8 @@ export class McServer extends DurableObject<Env> {
 	private busy = false;
 	private tunnels = 0;
 	private closing = false; // đang lưu để tắt: không nhận thêm người vào
+	private nho = new Map<string, { han: number; tra: Promise<Record<string, unknown>> }>(); // bản đồ công khai
+	private luot = { han: 0, dem: new Map<string, number>() };
 
 	constructor(ctx: DurableObjectState, env: Env) {
 		super(ctx, env);
@@ -149,6 +208,7 @@ export class McServer extends DurableObject<Env> {
 		if (request.method === "GET" && url.pathname === "/api/status") {
 			return json(await this.status());
 		}
+		if (url.pathname.startsWith("/bd/")) return this.banDoCongKhai(request, url);
 		if (ADMIN_PATHS.includes(url.pathname)) {
 			if (!(await this.authorized(request))) return json({ error: "sai khóa" }, 401);
 			try {
@@ -179,6 +239,57 @@ export class McServer extends DurableObject<Env> {
 		return json({ error: "không tìm thấy" }, 404);
 	}
 
+	// ---------- Bản đồ cho bạn bè (không cần khoá) ----------
+	/** Chỉ GET, luôn ép congKhai ở đây (mod coi thiếu cờ là quản trị), không đánh thức server, lỗi nội bộ không lộ ra ngoài. */
+	private async banDoCongKhai(request: Request, url: URL): Promise<Response> {
+		if (request.method !== "GET") return json({ error: "chỉ GET" }, 405);
+		const viec = url.pathname.slice("/bd/".length), q = url.searchParams;
+		if (!Object.hasOwn(TUOI_BANDO, viec)) return json({ error: "không tìm thấy" }, 404);
+		if (viec !== "status" && !this.ctx.container?.running) return json({ error: "server đang tắt" }, 503);
+		let p: Record<string, unknown> | null = {};
+		let tu = 0;
+		if (viec === "quet") {
+			// mod tự chọn tâm và bán kính; luôn lấy cả danh sách rồi cắt ở đây, bộ nhớ đệm không nở theo `tu`
+			const chieu = q.get("chieu") ?? "", t = soNguyen(q.get("tu") ?? "0", 0, 6000);
+			p = CHIEU.test(chieu) && t !== null ? { chieu } : null;
+			tu = t ?? 0;
+		} else if (viec !== "status") p = thamSoBanDo(viec, q);
+		if (!p) return json({ error: "tham số bản đồ không hợp lệ" }, 400);
+
+		const khoa = viec + JSON.stringify(p), now = Date.now();
+		let muc = this.nho.get(khoa);
+		if (!muc || muc.han < now) {
+			if (viec !== "status" && !this.conLuot(viec === "o" ? "o" : "khac", request.headers.get("cf-connecting-ip") ?? "", now)) return json({ error: "hỏi dồn quá, chờ vài giây" }, 429);
+			// nhớ cả lời hứa: nhiều người hỏi cùng lúc chỉ gọi server một lần
+			const tra: Promise<Record<string, unknown>> = viec === "status"
+				? this.metrics().then((m) => ({ ready: !!m?.healthy }))
+				: this.bridge<Record<string, unknown>>(MOD_BANDO[viec]!, { ...p, congKhai: true }, 10_000);
+			muc = { han: now + TUOI_BANDO[viec]!, tra };
+			this.nho.delete(khoa);
+			this.nho.set(khoa, muc);
+			if (this.nho.size > NHO_BANDO) this.nho.delete(this.nho.keys().next().value!);
+		}
+		try {
+			const data = await muc.tra;
+			if (data.cho) this.nho.delete(khoa); // ô chưa tính xong: lần sau hỏi lại
+			return json(viec === "quet" && Array.isArray(data.ds) ? { ...data, ds: data.ds.slice(tu) } : data);
+		} catch {
+			this.nho.delete(khoa);
+			return json({ error: "chưa lấy được bản đồ, thử lại sau vài giây" }, 503);
+		}
+	}
+
+	private conLuot(loai: keyof typeof LUOT, ip: string, now: number): boolean {
+		if (now > this.luot.han) this.luot = { han: now + 10_000, dem: new Map() };
+		const tang = (k: string) => {
+			const n = (this.luot.dem.get(k) ?? 0) + 1;
+			this.luot.dem.set(k, n);
+			return n;
+		};
+		// người vượt trần riêng không được tính vào trần chung
+		return tang(loai + " " + ip) <= LUOT[loai].ip && tang(loai) <= LUOT[loai].chung;
+	}
+
 	// ---------- Quản trị: nhật ký, lệnh, thành viên ----------
 	private async read(cmd: string[]): Promise<string> {
 		const c = this.ctx.container;
@@ -203,7 +314,11 @@ export class McServer extends DurableObject<Env> {
 		} catch {
 			throw new Error("server đang khởi động, thử lại sau vài giây");
 		}
-		const out = (await r.json()) as T & { error?: string };
+		// mod trong container còn là bản cũ (chưa khởi động lại sau khi đẩy bản) thì đường mới trả trang 404
+		if (r.status === 404) throw new Error("Server đang chạy bản cũ, khởi động lại server để dùng mục này.");
+		const out = (await r.json().catch(() => {
+			throw new Error("Mod quản trị trả lời không đọc được, thử lại sau hoặc khởi động lại server.");
+		})) as T & { error?: string };
 		if (!r.ok) throw new Error(out.error ?? "lỗi mod quản trị");
 		return out;
 	}
@@ -320,12 +435,33 @@ export class McServer extends DurableObject<Env> {
 				if (viec !== "batdau" && viec !== "xoa") return json({ error: "việc không hợp lệ" }, 400);
 				return this.viecGhiSo(viec === "batdau" ? "thả raid" : "xoá raid", "/dotkich", { viec });
 			}
-			case "/api/bando": {
+			case "/api/bando":
+			case "/api/bando/tam":
+			case "/api/bando/o":
+			case "/api/bando/nhiet":
+			case "/api/bando/diem": {
 				if (request.method !== "GET") return json({ error: "chỉ GET" }, 405);
-				const q = url.searchParams, chieu = q.get("chieu") ?? "";
-				const x = soNguyen(q.get("x"), -30_000_000, 30_000_000), z = soNguyen(q.get("z"), -30_000_000, 30_000_000), r = soNguyen(q.get("r"), 1, 8000);
-				if (!CHIEU.test(chieu) || x === null || z === null || r === null) return json({ error: "vùng quét không hợp lệ (bán kính tối đa 8000)" }, 400);
-				return json(await this.bridge("/bando", { chieu, x, z, r }));
+				const viec = path.split("/")[3] ?? "quet";
+				const p = thamSoBanDo(viec, url.searchParams);
+				if (!p) return json({ error: viec === "quet" ? "vùng quét không hợp lệ (bán kính tối đa 8000)" : "tham số bản đồ không hợp lệ" }, 400);
+				return json(await this.bridge(MOD_BANDO[viec]!, p));
+			}
+			case "/api/may": {
+				if (request.method === "GET") return json(await this.bridge("/may", { viec: "ds" }));
+				if (request.method !== "POST") return json({ error: "chỉ GET hoặc POST" }, 405);
+				const y = yeuCauMay(body);
+				if (!y) return json({ error: "yêu cầu máy farm không hợp lệ" }, 400);
+				if (y.than.viec === "thu") return json(await this.bridge("/may", y.than, 60_000));
+				// dán hay gỡ giữa lúc chụp thì bản lưu dính nửa cái máy
+				if ((y.than.viec === "dat" || y.than.viec === "go") && (this.busy || this.closing)) return json({ ok: false, loi: DANG_LUU });
+				return this.viecGhiSo(y.nhan, "/may", y.than, 60_000);
+			}
+			case "/api/congtac": {
+				if (request.method === "GET") return json(await this.bridge("/congtac"));
+				if (request.method !== "POST") return json({ error: "chỉ GET hoặc POST" }, 405);
+				const { khoa, bat } = body ?? {};
+				if (typeof khoa !== "string" || !/^[a-z0-9.]{1,40}$/.test(khoa) || typeof bat !== "boolean") return json({ error: "công tắc không hợp lệ" }, 400);
+				return this.viecGhiSo(`${bat ? "bật" : "tắt"} công tắc ${khoa}`, "/congtac", { khoa, bat });
 			}
 			case "/api/check":
 				if (cmd.length > 2000) return json({ error: "lệnh quá dài" }, 400);
@@ -623,6 +759,7 @@ export class McServer extends DurableObject<Env> {
 		});
 		if (this.env.WHITELIST) env.WHITELIST = this.env.WHITELIST;
 		if (this.env.OPS) env.OPS = this.env.OPS;
+		if (this.env.DISCORD_WEBHOOK) env.DISCORD_WEBHOOK = this.env.DISCORD_WEBHOOK; // không log env
 		if ((await this.ctx.storage.get("ban")) !== BAN) {
 			// lần bật đầu của một bản mới: giữ riêng bản lưu của hai lần lên bản gần nhất để còn lùi lại được
 			const current = await this.ctx.storage.get<string>("backupKey2");

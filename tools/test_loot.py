@@ -1,17 +1,18 @@
 """Chạy thử MỌI bảng loot đã vá trên server thử (container thu-<tên> của thu.sh) và mô phỏng tỷ lệ ra đồ xịn.
 
 Dùng: python -I tools/test_loot.py <tên> [số rương mô phỏng mỗi nhóm=600] [quet_o.json quet_n.json quet_e.json]
+      python -I tools/test_loot.py --tinh     chỉ kiểm tệp datapack đã sinh (không cần server): bậc 1-2 không còn đồ kim cương
   <tên>: tên đã dùng ở "thu.sh up <tên>". Có các tệp của quet_cong_trinh.py thì bảng được chọn theo số rương đo được ở mỗi bậc
   và in thêm số rương một người cần để đủ giáp kim cương+ / để có huyền thoại (đo thật).
 Thoát mã 1 nếu có bảng lỗi hoặc log có lỗi loot. Cần bảng giap:sach/ngau_nhien (datapack canbang).
 """
-import collections, pathlib, random, re, subprocess, sys
+import collections, json, pathlib, random, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # -I bỏ thư mục của tệp khỏi sys.path
 import loot  # noqa: E402
 
-NAME = sys.argv[1]
+NAME = sys.argv[1]  # "--tinh": không đụng tới container
 RUNS = int(next((a for a in sys.argv[2:] if a.isdigit()), 600))
 QUET = [a for a in sys.argv[2:] if a.endswith(".json")]
 BOX = "thu-" + NAME
@@ -21,6 +22,40 @@ TOOLS = "sword pickaxe axe shovel".split()
 OTHER = {"táo phép": "minecraft:enchanted_golden_apple", "totem": "minecraft:totem_of_undying", "elytra": "minecraft:elytra"}
 LEGEND = "{Item:{components:{'minecraft:custom_data':{huyen_thoai:1b}}}}"
 GOAL = ("60-100", ">= 400")  # số rương một người cần (Lootr: mỗi người một phần rương riêng): đủ giáp kim cương+, một món huyền thoại
+
+
+# liệt kê riêng, không lấy loot.GEAR: regex gọt mà sót một món thì bài kiểm phải bắt được
+DO_KC = {"minecraft:diamond_" + k for k in [*PIECES, *TOOLS, "hoe", "spear"]}
+
+
+def kim_cuong_bac_thap():
+    """Loot gốc của mod mới ở bậc 1-2 (kể cả bảng con nó gọi) không được còn đồ kim cương. Trả (số bảng đã soi, [(bảng, món)] sai)."""
+    def tep(tid):
+        ns, path = tid.split(":", 1)
+        return loot.PACK / "data" / ns / "loot_table" / f"{path}.json"
+
+    def mon(node):
+        if isinstance(node, dict):
+            if node.get("type", "").removeprefix("minecraft:") == "item" and node.get("name") in DO_KC:
+                yield node["name"]
+            for v in node.values():
+                yield from mon(v)
+        elif isinstance(node, list):
+            for v in node:
+                yield from mon(v)
+
+    dong = [l.split() for l in (ROOT / ".ai-tmp" / "loot-tables.txt").read_text(encoding="utf-8").splitlines() if l]
+    cho, xong, sai = [t for k, t in dong if int(k[1]) <= 2 and t.split(":")[0] in loot.NEW], set(), []
+    while cho:
+        tid = cho.pop()
+        if tid in xong or not tep(tid).exists():
+            continue
+        xong.add(tid)
+        bang = json.loads(tep(tid).read_text(encoding="utf-8"))
+        sai += [(tid, m) for m in sorted(set(mon(bang)))]
+        # bảng gắn thẳng vào rương (DIRECT) có bậc riêng, không tính theo bảng gọi nó
+        cho += [r for r in loot.referenced(bang) if r.split(":")[0] in loot.NEW and r not in loot.DIRECT]
+    return len(xong), sai
 
 
 def sh(script, timeout=1800):
@@ -69,6 +104,12 @@ def row(label, n, t):
 
 
 def main():
+    soi, sai = kim_cuong_bac_thap()
+    print(f"bậc 1-2 của mod mới: soi {soi} bảng, còn đồ kim cương: {len(sai)}")
+    for s in sai[:15]:
+        print("FAIL", s)
+    if NAME == "--tinh":
+        sys.exit(1 if sai or not soi else 0)
     names = [l.split() for l in (ROOT / ".ai-tmp" / "loot-tables.txt").read_text(encoding="utf-8").splitlines() if l]
     rcon("forceload add 0 0")
     bonus = [f"bonus:{d}/{k}" for d in "one" for k in ("bac1", "bac2", "bac3", "bac4", "hiem", "su_thi", "huyen_thoai", "kha",
@@ -94,7 +135,7 @@ def main():
         print("LOG", e[:250])
 
     # mô phỏng: mỗi (thế giới, bậc) gọi RUNS rương từ các bảng thật (chọn theo số rương đo được), rồi các bảng thưởng riêng lẻ
-    counts = collections.defaultdict(collections.Counter) | (loot.mixes(QUET) if QUET else {})
+    counts = loot.mixes(QUET) if QUET else {}  # chỉ thế giới có đo: khoá rỗng tự sinh ra làm lệch DIM_SHARE trong loot.solve
     rng = random.Random(7)
     by = collections.defaultdict(list)
     for key, table in names:
@@ -103,7 +144,7 @@ def main():
     print(f"{'nhóm':<14}{'KC giáp':>8}{'KC đồ':>7}{'NT giáp':>8}{'NT đồ':>7}{'táo/tot/ely':>12}{'H.thoại':>8}")
     measured = {}
     for key in sorted(by):
-        weights = [counts[key[0]].get(t, 0) + (0 if QUET else 1) for t in by[key]]
+        weights = [counts.get(key[0], {}).get(t, 0) + (0 if QUET else 1) for t in by[key]]
         n, t = sample(rng.choices(by[key], weights, k=RUNS) if sum(weights) else rng.choices(by[key], k=RUNS))
         row(key, n, t)
         measured[(key[0], int(key[1]))] = ({k: (t[f"diamond:{k}"] + t[f"netherite:{k}"]) / n for k in PIECES}, t["huyền thoại"] / n)
@@ -114,7 +155,7 @@ def main():
         need, leg, _ = loot.solve(lambda d, table: measured.get((d, loot.place_of(table)[1]), zero), counts)
         print(f"đo thật: đủ 4 mảnh giáp kim cương+ ~{need:.0f} rương/người (mục tiêu {GOAL[0]}); "
               f"1 món huyền thoại ~{leg:.0f} rương/người (mục tiêu {GOAL[1]})")
-    sys.exit(1 if bad or errors else 0)
+    sys.exit(1 if bad or errors or sai else 0)
 
 
 if __name__ == "__main__":

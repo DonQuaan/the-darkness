@@ -1,5 +1,5 @@
 """Thử bộ cài trong hồ sơ người dùng giả (tên có dấu), không đụng máy thật. Chạy sau tools/goi_cai.py: python -X utf8 cai-dat/thu.py"""
-import json,os,pathlib,shutil,subprocess,threading,http.server,functools
+import json,os,pathlib,shutil,subprocess,threading,http.server,functools,zipfile
 R=pathlib.Path(__file__).resolve().parent.parent; T=R/'.ai-tmp'/'thu-cai'/'Nguyễn Test'; W=R/'.ai-tmp'/'thu-cai'/'web'
 shutil.rmtree(T.parent,ignore_errors=True); shutil.copytree(R/'tai',W)
 g=json.loads((W/'goi.json').read_text('utf8'))
@@ -16,11 +16,12 @@ def moi(ten):
     d=T/ten
     for x in('Roaming','Local','Desktop'):(d/x).mkdir(parents=True)
     return d
-def chay(d,ps1=False):
-    e=dict(os.environ,APPDATA=str(d/'Roaming'),LOCALAPPDATA=str(d/'Local'),USERPROFILE=str(d),DQ_THU='1',DQ_GOC=f'http://127.0.0.1:{s.server_port}')
+def chay(d,ps1=False,may=None):
+    e=dict(os.environ,APPDATA=str(d/'Roaming'),LOCALAPPDATA=str(d/'Local'),USERPROFILE=str(d),DQ_THU='1',DQ_GOC=f'http://127.0.0.1:{s.server_port}',DQ_MAY=str(may or ''))
     lenh=['powershell.exe','-Command',f"if((Get-ExecutionPolicy) -ne 'AllSigned'){{Set-ExecutionPolicy -Scope Process Bypass}}; & '{str(W/'CaiMod-DQ.ps1').replace(chr(39),chr(39)*2)}'"] if ps1 else [str(W/'CaiMod-DQ.bat')] # đúng lệnh của mục Run with PowerShell
     p=subprocess.run(lenh,env=e,capture_output=True,timeout=300)
-    print('--',d.name,'exit',p.returncode); print('\n'.join('   '+l for l in p.stdout.decode('utf8','replace').splitlines() if l.strip())); return p.returncode
+    chay.ra=p.stdout.decode('utf8','replace')
+    print('--',d.name,'exit',p.returncode); print('\n'.join('   '+l for l in chay.ra.splitlines() if l.strip())); return p.returncode
 def la(d,jar='sodium-khac.jar'):
     m=d/'Roaming/.minecraft/mods'; m.mkdir(parents=True); (m/jar).write_bytes(b'x'); (m.parent/'versions').mkdir(); return m
 def prism(d):
@@ -50,4 +51,16 @@ for _ in range(2): # chạy lại lần hai không được đổi thêm gì
     assert json.loads(dong(q,'incompatibleResourcePacks'))==lech+['file/Của tôi.zip']
     assert iris(q)=={'shaderPack':'BSL.zip','enableShaders':'false'} and (not rieng or (q/rieng['path']).read_text('utf8')=='cua toi')
 h=g0/'config/iris.properties'; h.write_text(h.read_text('utf8').replace('enableShaders='+I['enableShaders'],'enableShaders=nguoi-choi-doi'),'utf8'); assert chay(a)==0 and iris(g0)['enableShaders']=='nguoi-choi-doi'
+# RAM: máy dưới 15 GB thì mức đặt tay cao hơn mức đích bị hạ (hướng dẫn cũ khuyên 6 GB cho mọi máy); từ 15 GB giữ mức người chơi tự đặt
+def so(f,k): return int(next(l.split('=',1)[1] for l in f.read_text('utf8').splitlines() if l.startswith(k+'=')))
+for may,san,dich,bao in ((8,6144,4096,2),(12,6144,5120,2),(8,3072,4096,0),(16,8192,8192,0)): # (GB máy, MB đặt sẵn, MB sau khi cài, số dòng báo hạ)
+    d=moi(f'g ram {may} {san}'); ins=prism(d)/'instances/dq-server'; ins.mkdir(parents=True); (ins/'instance.cfg').write_text(f'[General]\nOverrideMemory=true\nMaxMemAlloc={san}\n','utf8')
+    (d/'Roaming/.minecraft/versions').mkdir(parents=True); lg=d/'Roaming/.tlauncher/legacy.properties'; lg.parent.mkdir(); lg.write_text(f'minecraft.xmx={san}\n','utf8')
+    assert chay(d,may=may)==0
+    ra=(so(ins/'instance.cfg','MaxMemAlloc'),so(lg,'minecraft.xmx'),chay.ra.count('hạ RAM'))
+    assert ra==(dich,dich,bao), f'máy {may} GB, đặt sẵn {san}: (Prism, Legacy, dòng báo) = {ra}, cần {(dich,dich,bao)}'
+# HUONG_DAN trong zip: chỗ nào bảo chép config cũng phải dặn không đè (bỏ qua tệp đã có, hoặc chỉ chép tệp chưa có)
+hd=zipfile.ZipFile(R/'mods-cho-ban-be.zip').read('HUONG_DAN.txt').decode('utf-8-sig').splitlines()
+de=[l for l in hd if 'config' in l and 'chép' in l.lower() and 'Bỏ qua' not in l and 'chưa có' not in l]
+assert not de, f'HUONG_DAN bảo chép đè config: {de}'
 print('TAT CA DAT')

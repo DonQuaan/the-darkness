@@ -1,5 +1,8 @@
 package dqboss;
 
+import com.google.gson.JsonElement;
+import dqchung.CongTac;
+import dqchung.TreoMay;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -47,6 +50,9 @@ import org.jspecify.annotations.Nullable;
 /** Một trận đánh boss: máu theo số người, giai đoạn, ra chiêu, đi lại, chống mẹo, dọn dẹp. */
 final class Tran {
 	private static final double TAM_NGHE = 64;
+	private static final double GAN_CONG = 48;
+	/** 60 giây, đếm theo nhịp nửa giây. */
+	private static final int DU_CO_MAT = 120;
 	/** Vắng người thì mỗi nửa giây hồi chừng này máu tối đa. */
 	private static final float HOI_MOI_NHIP = 0.02f;
 
@@ -93,6 +99,13 @@ final class Tran {
 	int batTu;
 	private int choang;
 	private int phan;
+	/** Số nửa giây mỗi người còn sống, không treo máy, ở trong 48 khối quanh boss. */
+	final Map<UUID, Integer> coMat = new HashMap<>();
+	/** Lễ vật ai góp gì, để trả lại nếu boss tan mà không bị hạ. */
+	final Map<UUID, List<JsonElement>> leVat = new java.util.LinkedHashMap<>();
+	private boolean biHa;
+	/** Hệ số máu theo đội đang áp lên boss. */
+	private double heDaDat = 1;
 	/** Còn quái phụ mang cờ này thì boss chưa ăn đòn. */
 	int khienLinh;
 	private boolean dangAn;
@@ -191,7 +204,7 @@ final class Tran {
 		dat(m, Attributes.FOLLOW_RANGE, 64);
 		dat(m, Attributes.STEP_HEIGHT, 1.6);
 		dat(m, Attributes.SPAWN_REINFORCEMENTS_CHANCE, 0);
-		datMau(false);
+		datMau(true); // hệ số đội có thể đã đổi lúc boss vắng mặt: giữ tỷ lệ máu
 		mauTruoc = m.getHealth();
 	}
 
@@ -203,9 +216,25 @@ final class Tran {
 	private void datMau(boolean giuTyLe) {
 		var a = boss.getAttribute(Attributes.MAX_HEALTH);
 		float tyLe = boss.getHealth() / boss.getMaxHealth();
-		a.setBaseValue(CauHinh.cua(loai).mau() * heMau * CauHinh.heSoMau * (1 + CauHinh.mauMoiNguoi * (nguoi - 1)));
+		heDaDat = heNguoi();
+		a.setBaseValue(CauHinh.cua(loai).mau() * heMau * CauHinh.heSoMau * heDaDat);
 		if (giuTyLe) boss.setHealth(boss.getMaxHealth() * tyLe);
 		mauTruoc = boss.getHealth();
+	}
+
+	/** Raid giữ cách cũ (theo số người). Boss gọi riêng tính theo những người đã đánh trúng và ai trong đó chưa từng hạ. */
+	private double heNguoi() {
+		if (raid || !CongTac.bat("g10")) return 1 + CauHinh.mauMoiNguoi * (nguoi - 1);
+		return heDoi(gop.size(), (int) gop.keySet().stream().filter(u -> !SoTran.daHa(loai, u)).count());
+	}
+
+	/** Đội toàn người chưa hạ thì mỗi người thêm cộng đủ; có người dìu thì mỗi bạn chưa hạ cộng rất ít. */
+	static double heDoi(int danh, int chuaHa) {
+		int n = Math.min(danh, CauHinh.nguoiToiDa);
+		if (n <= 1) return 1;
+		if (chuaHa >= danh) return 1 + CauHinh.mauMoiNguoi * (n - 1);
+		int moi = Math.min(chuaHa, n - 1);
+		return 1 + CauHinh.mauMoiNguoi * (n - moi - 1) + CauHinh.mauMoiBanMoi * moi;
 	}
 
 	/** Chunk bị gỡ nạp: dọn quái phụ, vật trưng bày, chờ nạp lại. */
@@ -242,6 +271,8 @@ final class Tran {
 		cat();
 		donPhu();
 		thanh.removeAllPlayers();
+		if (!biHa) SoTran.hoanLai(leVat); // boss tan hẳn mà không ai hạ: trả lễ vật, ghi cùng một lần với việc bỏ trận khỏi sổ
+		leVat.clear();
 		SoTran.bo(this);
 		if (boss != null && boss.isAlive() && !boss.isRemoved()) boss.discard();
 	}
@@ -367,6 +398,8 @@ final class Tran {
 		if (boss.isPassenger()) boss.stopRiding();
 		if (boss.isLeashed()) boss.removeLeash();
 		boss.setNoActionTime(0);
+		// đủ công nhờ có mặt: còn sống, không treo máy, ở gần boss
+		if (!raid) for (ServerPlayer p : w.players()) if (hopLe(p) && p.distanceTo(boss) <= GAN_CONG && !TreoMay.dangTreo(p)) coMat.merge(p.getUUID(), 1, Integer::sum);
 		for (var x : List.of(Attributes.MAX_HEALTH, Attributes.SCALE)) { // mod khác (cấp quái, tinh anh) hay chèn thêm: bỏ, giữ nguyên tỷ lệ máu
 			var a = boss.getAttribute(x);
 			if (a.getModifiers().isEmpty()) continue;
@@ -429,6 +462,7 @@ final class Tran {
 	/** Đầy máu trở lại khi không còn ai: coi như trận mới. */
 	private void lamLai() {
 		gop.clear();
+		coMat.clear();
 		gd = 1;
 		nguoi = 1;
 		datMau(true);
@@ -862,11 +896,8 @@ final class Tran {
 
 	/** Có người mới vào đánh: máu tối đa và máu còn lại cùng tăng, giữ nguyên tỷ lệ. Gọi sau khi đã trừ máu của đòn vừa rồi. */
 	private void themNguoi() {
-		int n = Math.min(CauHinh.nguoiToiDa, gop.size());
-		if (n > nguoi) {
-			nguoi = n;
-			datMau(true);
-		}
+		nguoi = Math.max(nguoi, Math.min(CauHinh.nguoiToiDa, gop.size()));
+		if (Math.abs(heNguoi() - heDaDat) > 1e-9) datMau(true); // đông thêm, hoặc người từng hạ vào sau: giữ nguyên tỷ lệ máu
 	}
 
 	private void doiGiaiDoan() {
@@ -901,15 +932,20 @@ final class Tran {
 		Ve.am(w, c, SoundEvents.LIGHTNING_BOLT_THUNDER, 2, 0.6);
 		Ve.hat(w, ParticleTypes.TOTEM_OF_UNDYING, c.add(0, 1.5, 0), 120, 1, 0.5);
 		Ve.hat(w, ParticleTypes.EXPLOSION_EMITTER, c.add(0, 1, 0), 1, 0, 0);
-		Set<UUID> duoc = new HashSet<>();
-		ServerPlayer cuoi = nguoiDanh(s);
-		if (cuoi != null) duoc.add(cuoi.getUUID());
+		biHa = true;
+		Set<UUID> cong = new HashSet<>(); // đủ công: từ 3 % sát thương, hoặc có mặt đủ 60 giây (boss trong raid chỉ tính sát thương)
 		gop.forEach((u, st) -> {
-			if (st >= boss.getMaxHealth() * 0.03f) duoc.add(u);
+			if (st >= boss.getMaxHealth() * 0.03f) cong.add(u);
 		});
+		if (!raid && CongTac.bat("g10")) coMat.forEach((u, n) -> {
+			if (n >= DU_CO_MAT) cong.add(u);
+		});
+		Set<UUID> duoc = new HashSet<>(cong);
+		ServerPlayer cuoi = nguoiDanh(s);
+		if (cuoi != null) duoc.add(cuoi.getUUID()); // người ra đòn cuối vẫn có phần, nhưng không tính là "đủ công"
 		Mob xac = boss;
 		ketThuc();
-		PhanThuong.trao(loai, w, xac.position(), duoc, cuoi);
+		PhanThuong.trao(loai, w, xac.position(), duoc, cong, raid);
 		if (khiHa != null) khiHa.run();
 	}
 

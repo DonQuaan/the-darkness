@@ -1,5 +1,5 @@
 {
-  "_": "Mod dq-boss: 12 boss. Sửa xong gõ /boss tailai (op). heSo* nhân cho mọi boss. mauMoiNguoi: mỗi người đánh thêm thì máu cộng thêm bấy nhiêu lần máu gốc. tranMoiDonPhanTram: một đòn không lấy quá chừng này phần trăm máu tối đa. boss.<mã>: bat = false để tắt hẳn, mau = máu gốc cho 1 người, satThuong = hệ số sát thương riêng.",
+  "_": "Mod dq-boss: 12 boss. Sửa xong gõ /boss tailai (op). heSo* nhân cho mọi boss. mauMoiNguoi: mỗi người đánh thêm thì máu cộng thêm bấy nhiêu lần máu gốc. mauMoiBanMoi: khi trong đội có người từng hạ boss đó, mỗi bạn chưa hạ chỉ cộng thêm bấy nhiêu lần máu gốc (công tắc g10). tranMoiDonPhanTram: một đòn không lấy quá chừng này phần trăm máu tối đa. boss.<mã>: bat = false để tắt hẳn, mau = máu gốc cho 1 người, satThuong = hệ số sát thương riêng.",
   "heSoMau": 1.0,
   "heSoSatThuong": 1.0,
   "mauMoiNguoi": 0.45,
@@ -23,7 +23,7 @@
   },
   "nghiThuc": { "tranhBanKinh": 40 },
   "thuong": {
-    "_": "Lần đầu hạ mỗi boss chắc chắn có món huyền thoại, các lần sau theo tỷ lệ này. Sách phù phép và kinh nghiệm lần nào cũng có.",
+    "_": "Quà đủ là sách phù phép, đủ kinh nghiệm và món huyền thoại: lần đầu hạ chắc chắn có huyền thoại, các lần sau theo doLanSauPhanTram. quaDuSauNgay: mỗi người cách chừng ấy ngày game mới lại nhận quà đủ của cùng một boss (đội có bạn hạ lần đầu và đã chơi từ 1 giờ thì được ngay); chưa tới hạn thì chỉ được nửa kinh nghiệm. Boss trong raid, hoặc công tắc g10 tắt: lần nào cũng có sách và đủ kinh nghiệm.",
     "doLanSauPhanTram": 50
   },
   "boss": {

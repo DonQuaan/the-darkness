@@ -1,0 +1,31 @@
+{
+  "required": true,
+  "package": "dqtoiuu.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "server": [
+    "CommandBusMixin",
+    "CustomAttributesMixin",
+    "DataCommandsMixin",
+    "EnderZoologyBowMixin",
+    "EntityDataAccessorMixin",
+    "EntityLookupMixin",
+    "EntityMixin",
+    "EntitySelectorMixin",
+    "EntitySelectorOptionsMixin",
+    "EntitySelectorParserMixin",
+    "ItemEntityMixin",
+    "LivingEntityMixin",
+    "LocalMobCapMixin",
+    "MobCountsMixin",
+    "MobMixin",
+    "LootrApiMixin",
+    "LostRelicsMixin",
+    "NaturalSpawnerMixin",
+    "RangedBowAttackGoalMixin",
+    "ServerLevelMixin",
+    "SpawnStateMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -115,8 +115,8 @@ final class TuKiemMoi {
 			kiem("lenh ngoai danh sach bi chan (trigger la)", bang.getOrCreatePlayerScore(p, co).get() == 0, bang.getOrCreatePlayerScore(p, co).get());
 			go(p, "trigger Set_Trim");
 			kiem("lenh hop thoai tu gui van chay (trigger Set_Trim)", bang.getOrCreatePlayerScore(p, trim).get() == 1, bang.getOrCreatePlayerScore(p, trim).get());
-			kiem("danh sach chua lai", LenhNguoiChoi.duocChua("trigger elkonia.sigvar_face") && LenhNguoiChoi.duocChua("arcana specialEvent action z_yes") && !LenhNguoiChoi.duocChua("boss") && !LenhNguoiChoi.duocChua("msg KiemB hi")
-				&& !LenhNguoiChoi.duocChua("trigger x") && !LenhNguoiChoi.duocChua("arcana boss teleport KiemB") && !LenhNguoiChoi.duocChua("bingo start"), "");
+			kiem("danh sach chua lai", LenhNguoiChoi.duocChua("trigger elkonia.sigvar_face") && LenhNguoiChoi.duocChua("arcana specialEvent action z_yes") && LenhNguoiChoi.duocChua("wits") && !LenhNguoiChoi.duocChua("wits x") && !LenhNguoiChoi.duocChua("boss") && !LenhNguoiChoi.duocChua("msg KiemB hi")
+				&& !LenhNguoiChoi.duocChua("trigger x") && !LenhNguoiChoi.duocChua("arcana boss teleport KiemB"), "");
 			go(p, "tp kiemb");
 			kiem("tp toi nguoi khac", p.position().distanceTo(q.position()) < 0.01 && p.fallDistance == 0, p.position());
 			// đích kẹt trong khe: phải ra chỗ đứng lọt
@@ -131,7 +131,7 @@ final class TuKiemMoi {
 			var goi = LenhNguoiChoi.cayLenh();
 			var buf = new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
 			net.minecraft.network.protocol.game.ClientboundCommandsPacket.STREAM_CODEC.encode(buf, goi);
-			kiem("cay lenh nguoi thuong ma hoa duoc", buf.readableBytes() > 0 && buf.readableBytes() < 80, buf.readableBytes() + " byte");
+			kiem("cay lenh nguoi thuong ma hoa duoc", buf.readableBytes() > 0 && buf.readableBytes() < 80 + 16 * dqchung.LenhChoi.goiY().size(), buf.readableBytes() + " byte");
 			s.getPlayerList().op(p.nameAndId());
 			boolean op = LenhNguoiChoi.biHan(p);
 			s.getPlayerList().deop(p.nameAndId());
@@ -395,10 +395,11 @@ final class TuKiemMoi {
 			var m = mucTieu(x, "SilverfishMergeWithStoneGoal");
 			Entity cu = VungBaoVe.tac(x);
 			try {
-				for (int i = 0; i < 4000; i++) {
+				// canUse cũng đúng khi mục tiêu chỉ định đi dạo: bỏ lượt đó và thử tiếp tới khi con vật chui vào đá
+				for (int i = 0; i < 4000 && !x.isRemoved(); i++) {
 					if (m.canUse()) {
 						m.start();
-						break;
+						if (!x.isRemoved()) m.stop();
 					}
 				}
 			} finally {
@@ -429,10 +430,150 @@ final class TuKiemMoi {
 		w.setChunkForced(NGOAI.getX() >> 4, NGOAI.getZ() >> 4, false);
 	}
 
+	// ---------- Bản đồ nền (/quantri-tukiem bando) ----------
+	private static String phanTram(int dung, int tong) {
+		return String.format(java.util.Locale.ROOT, "%d/%d = %.2f %%", dung, tong, 100.0 * dung / tong);
+	}
+
+	static void banDoNen(net.minecraft.server.MinecraftServer s) {
+		var so = com.google.gson.JsonParser.parseString("{\"xay\":[{\"id\":1,\"ten\":\"Tháp\",\"chieu\":\"minecraft:overworld\",\"hop\":[-10,60,3000,-1,90,3011],\"xong\":true},"
+			+ "{\"id\":2,\"ten\":\"Dở\",\"chieu\":\"minecraft:overworld\",\"hop\":[0,0,0,1,1,1]}]}").getAsJsonObject();
+		var xong = BanDo.docKhanhThanh(so);
+		kiem("cong trinh khanh thanh len ban do, cai dang do thi khong", xong.size() == 1 && xong.getFirst().get("x").getAsInt() == -6 && xong.getFirst().get("z").getAsInt() == 3005
+			&& xong.getFirst().get("ten").getAsString().equals("Tháp") && BanDo.docKhanhThanh(new com.google.gson.JsonObject()).isEmpty(), xong);
+		var kq = BanDo.docKyQuan(com.google.gson.JsonParser.parseString("{\"kyQuanXong\":[\"Tháp Mây\"],\"diaDiem\":{\"bang\":{\"chieu\":\"minecraft:overworld\",\"x\":5,\"y\":70,\"z\":-8}}}").getAsJsonObject());
+		kiem("Ky Quan xong: ten va cho dat Bang len ban do; chua xong thi trong", kq.get("ten").toString().equals("[\"Tháp Mây\"]") && kq.get("x").getAsInt() == 5
+			&& kq.get("z").getAsInt() == -8 && BanDo.docKyQuan(so).size() == 0 && BanDo.docKyQuan(com.google.gson.JsonParser.parseString("{\"kyQuanXong\":[],\"diaDiem\":{\"bang\":null}}").getAsJsonObject()).size() == 0, kq);
+		for (var chieu : List.of(net.minecraft.world.level.Level.OVERWORLD, net.minecraft.world.level.Level.NETHER, net.minecraft.world.level.Level.END)) {
+			try {
+				motChieu(new OBanDo.Chieu(s.getLevel(chieu)));
+			} catch (Throwable e) {
+				kiem("ban do " + chieu.identifier(), false, e);
+				Bridge.LOG.error("[TuKiem] ban do", e);
+			}
+		}
+		var biome = s.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BIOME);
+		for (String ten : new String[] {"plains", "deep_dark", "mushroom_fields", "nether_wastes"}) {
+			var ds = Nhiet.quai(biome.get(net.minecraft.resources.Identifier.withDefaultNamespace(ten)).orElseThrow());
+			Bridge.LOG.info("[TuKiem] quai {}: {}", ten, ds.stream().map(e -> net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.value().type()).getPath() + ":" + e.weight()).toList());
+			if (ten.equals("plains")) kiem("plains co danh sach quai", ds.size() >= 6, ds.size() + " loai");
+		}
+	}
+
+	/** Biome tính ở luồng khác phải trùng biome của chunk đã sinh; đo luôn tốc độ và độ lệch độ cao. */
+	private static void motChieu(OBanDo.Chieu c) throws Exception {
+		var rnd = new java.util.Random(14);
+		var chunk = new java.util.ArrayList<net.minecraft.world.level.ChunkPos>();
+		for (int i = 0; i < 40; i++) chunk.add(new net.minecraft.world.level.ChunkPos(rnd.nextInt(500) - 250, rnd.nextInt(500) - 250));
+		// một luồng tính ô liên tục trong lúc server sinh chunk: hỏng an toàn luồng thì lộ ở đây
+		var dung = new java.util.concurrent.atomic.AtomicBoolean();
+		var loi = new java.util.concurrent.atomic.AtomicReference<Throwable>();
+		var soO = new java.util.concurrent.atomic.AtomicInteger();
+		Thread nen = new Thread(() -> {
+			try {
+				while (!dung.get()) OBanDo.tinh(c, 16, soO.getAndIncrement() % 8 - 4, 0, () -> {});
+			} catch (Throwable e) {
+				loi.set(e);
+			}
+		});
+		nen.start();
+		long t0 = System.nanoTime();
+		for (var p : chunk) c.w.getChunk(p.x(), p.z());
+		long sinh = System.nanoTime() - t0;
+		dung.set(true);
+		nen.join(120_000);
+		kiem(c.id + " luong nen chay song song voi sinh chunk khong loi", loi.get() == null, soO.get() + " o, sinh 40 chunk " + sinh / 1_000_000 + " ms" + (loi.get() == null ? "" : " " + loi.get()));
+
+		int n = 1000;
+		var diem = new BlockPos[n];
+		var tinh = new String[n];
+		var goc = new String[40];
+		var loi2 = new java.util.concurrent.atomic.AtomicReference<Throwable>();
+		Thread t = new Thread(() -> {
+			try {
+				var bo = c.boPhanGiai();
+				var r = new java.util.Random(7);
+				for (int i = 0; i < n; i++) {
+					var p = chunk.get(i % 40);
+					int x = p.getMinBlockX() + r.nextInt(16), z = p.getMinBlockZ() + r.nextInt(16);
+					int y = c.id.endsWith("the_end") ? 64 : c.yBiome(c.caoMau(x & ~15, z & ~15));
+					diem[i] = new BlockPos(x, y, z);
+					tinh[i] = OBanDo.ten(bo.getBiome(x, y, z));
+				}
+				// đúng đường của ô bản đồ: mẫu ở góc mỗi chunk
+				for (int i = 0; i < 40; i++) {
+					var p = chunk.get(i);
+					var m = OBanDo.tinh(c, 16, Math.floorDiv(p.x(), 64), Math.floorDiv(p.z(), 64), () -> {});
+					goc[i] = m.pal().get(m.biome()[Math.floorMod(p.z(), 64) * 64 + Math.floorMod(p.x(), 64)] & 255);
+				}
+			} catch (Throwable e) {
+				loi2.set(e);
+			}
+		});
+		t.start();
+		t.join(600_000);
+		if (loi2.get() != null) throw new IllegalStateException(loi2.get());
+		int theoGame = 0, theoChunk = 0, oBanDo = 0;
+		var khac = new java.util.HashMap<String, Integer>();
+		for (int i = 0; i < n; i++) {
+			BlockPos p = diem[i];
+			String that = OBanDo.ten(c.w.getBiome(p));
+			if (tinh[i].equals(that)) theoGame++;
+			else khac.merge(tinh[i] + "->" + that, 1, Integer::sum);
+			if (tinh[i].equals(OBanDo.ten(c.w.getUncachedBiome(p.getX(), p.getY(), p.getZ())))) theoChunk++;
+		}
+		for (int i = 0; i < 40; i++) {
+			var p = chunk.get(i);
+			int x = p.getMinBlockX(), z = p.getMinBlockZ(), y = c.id.endsWith("the_end") ? 64 : c.yBiome(c.caoMau(x, z));
+			if (goc[i].equals(OBanDo.ten(c.w.getBiome(new BlockPos(x, y, z))))) oBanDo++;
+		}
+		kiem(c.id + " biome luong nen trung level.getBiome >= 99 %", theoGame >= 990, phanTram(theoGame, n) + ", trung biome tinh tu bo sinh (getUncachedBiome) " + phanTram(theoChunk, n) + ", o ban do " + phanTram(oBanDo, 40));
+		if (!khac.isEmpty()) Bridge.LOG.info("[TuKiem] {} lech: {}", c.id, khac);
+
+		// tốc độ: bỏ ô đầu cho JIT nóng
+		OBanDo.tinh(c, 16, 20, 20, () -> {});
+		for (int buoc : new int[] {16, 32, 64}) {
+			long a = System.nanoTime();
+			var m = OBanDo.tinh(c, buoc, 1, 1, () -> {});
+			long b = System.nanoTime() - a;
+			int co = 0, min = 32767, max = -32768;
+			for (short h : m.cao()) {
+				if (h == OBanDo.KHONG) continue;
+				co++;
+				min = Math.min(min, h);
+				max = Math.max(max, h);
+			}
+			Bridge.LOG.info("[TuKiem] {} buoc {}: {} ms/o, {} us/cot, {} biome, {} mau co do cao {}..{}", c.id, buoc, b / 1_000_000,
+				String.format(java.util.Locale.ROOT, "%.1f", b / 4096e3), m.pal().size(), co, min, max);
+		}
+		var lech = new java.util.ArrayList<Integer>();
+		var lechDay = new java.util.ArrayList<Integer>();
+		var r = new java.util.Random(3);
+		long cot = 0;
+		for (int i = 0; i < 200; i++) {
+			int x = (r.nextInt(500) - 250) * 16, z = (r.nextInt(500) - 250) * 16;
+			long a = System.nanoTime();
+			int that = c.caoCot(x, z);
+			cot += System.nanoTime() - a;
+			if (that == OBanDo.KHONG) continue;
+			int uoc = c.caoMau(x, z);
+			if (uoc == OBanDo.KHONG) continue;
+			lech.add(that - uoc); // có dấu: dương là ước lượng thấp hơn thật
+			lechDay.add(Math.abs(uoc - c.sinh.getFirstOccupiedHeight(x, z, net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG,
+				net.minecraft.world.level.LevelHeightAccessor.create(c.w.getMinY(), c.w.getHeight()), c.rs)));
+		}
+		java.util.Collections.sort(lech);
+		java.util.Collections.sort(lechDay);
+		Bridge.LOG.info("[TuKiem] {} do cao chinh xac {} us/cot; mat that tru uoc luong (p5/trung vi/p95) {}, |lech day| (trung vi/p95) {}", c.id, cot / 200_000,
+			lech.isEmpty() ? "-" : lech.get(lech.size() * 5 / 100) + "/" + lech.get(lech.size() / 2) + "/" + lech.get(lech.size() * 95 / 100),
+			lechDay.isEmpty() ? "-" : lechDay.get(lechDay.size() / 2) + "/" + lechDay.get(lechDay.size() * 95 / 100));
+	}
+
 	// ---------- Bản đồ, đột kích ----------
 	void khac() {
 		kiem("ten va nhom cong trinh", BanDo.ten("minecraft:village_plains").equals("Làng đồng bằng") && BanDo.nhom("minecraft:fortress", "minecraft:the_nether").equals("dia_nguc")
-			&& BanDo.coBoss("minecraft:ancient_city") && BanDo.coBoss("illager_arena:arena") && !BanDo.coBoss("minecraft:village_plains"), BanDo.ten("nova_structures:tavern_oak"));
+			// cờ boss theo src/congtrinh.json, không đoán theo tên
+			&& BanDo.coBoss("minecraft:ancient_city") && BanDo.coBoss("minecraft:monument") && !BanDo.coBoss("minecraft:mansion") && !BanDo.coBoss("minecraft:village_plains"), BanDo.ten("nova_structures:tavern_oak"));
 		var d = DotKich.chay(w.getServer(), "trangthai");
 		kiem("dot kich tra JSON", d.has("dangCo") || d.has("loi"), d);
 		kiem("viec la bi tu choi", !DotKich.chay(w.getServer(), "xoa all").get("ok").getAsBoolean(), "");

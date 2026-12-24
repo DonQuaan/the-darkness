@@ -4,7 +4,7 @@
    "id": "minecraft:shulker_box"
   },
   "title": "Hộp Shulker",
-  "description": "2 vỏ Shulker + 1 rương. Chuột phải trên hộp trong túi để xem nhanh.",
+  "description": "2 vỏ Shulker + 1 rương. Rê chuột vào hộp trong túi là thấy đồ bên trong.",
   "announce_to_chat": false,
   "frame": "task"
  },

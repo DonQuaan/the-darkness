@@ -3,6 +3,7 @@ package dqboss;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import dqchung.CongTac;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -97,7 +98,10 @@ final class SachBoss {
 	static ItemStack sach() {
 		List<Filterable<Component>> t = new ArrayList<>();
 		t.add(Filterable.passThrough(Component.empty().append(dam("Sổ Tay Săn Boss\n\n", 0x7A1F1F)).append(chu("12 con boss, xếp từ dễ tới khó.\n\nCách gọi:\n1. Tới đúng nơi, đặt một khối Obsidian Khóc.\n2. Bỏ lễ vật trong túi, tay cầm vật dẫn.\n3. Ngồi (Shift) và chuột phải vào khối đó hai lần."))));
-		t.add(Filterable.passThrough(Component.empty().append(dam("Cần biết\n\n", 0x7A1F1F)).append(chu("Máu boss tăng theo số người. Góp từ 3% sát thương là có phần thưởng riêng.\n\nLần đầu hạ mỗi con chắc chắn có món huyền thoại.\n\nBoss hiếm khi tự tìm tới bạn, có báo trước 20 giây."))));
+		String biet = CongTac.bat("g10")
+			? "Đánh 3% máu boss, hoặc ở gần 60 giây, là có phần.\n\nQuà đủ mỗi con 10 ngày game một lần. Dìu bạn hạ lần đầu thì có ngay. Sách được chọn 1 trong 3.\n\nDìu bạn mới, boss trâu thêm rất ít.\n\nBạn ngồi quanh bàn góp lễ vật được."
+			: "Máu boss tăng theo số người. Góp từ 3% sát thương là có phần thưởng riêng.\n\nLần đầu hạ mỗi con chắc chắn có món huyền thoại.\n\nBoss hiếm khi tự tìm tới bạn, có báo trước 20 giây.";
+		t.add(Filterable.passThrough(Component.empty().append(dam("Cần biết\n\n", 0x7A1F1F)).append(chu(biet))));
 		for (LoaiBoss l : LoaiBoss.values()) if (CauHinh.cua(l).bat()) for (Component c : trang(l)) t.add(Filterable.passThrough(c));
 		ItemStack s = new ItemStack(Items.WRITTEN_BOOK);
 		s.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(Filterable.passThrough("Sổ Tay Săn Boss"), "Thợ Săn Già", 0, t, true));
@@ -113,6 +117,7 @@ final class SachBoss {
 		if (!SoTran.phatSach.add(p.getUUID())) return;
 		if (!p.getInventory().contains(SachBoss::laSach)) {
 			PhanThuong.dua(p, sach());
+			SoTran.daPhatSach(p.getUUID());
 			p.sendSystemMessage(DqBoss.hien("Tặng bạn Sổ Tay Săn Boss: chuột phải để xem chỗ gọi, lễ vật và mẹo đánh.", ChatFormatting.GREEN), false);
 		}
 		SoTran.luu();

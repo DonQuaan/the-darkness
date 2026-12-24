@@ -1,5 +1,7 @@
 package quantri;
 
+import dqchung.CongTac;
+import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -27,19 +29,36 @@ public final class OKetQua {
 		}
 	}
 
-	/** Sửa hoặc nhuộm (nguyên liệu có chính món đó) không phải chế tạo mới: giữ dòng cũ, không quay. */
+	/** Sửa hoặc nhuộm (nguyên liệu có chính món đó) không phải chế tạo mới: giữ dòng cũ, không quay. Món mới: bật g12 thì có sẵn một dòng tốt. */
 	public static void vuaCheTao(ItemStack mon, List<ItemStack> nguyenLieu) {
 		if (!GiapHenXui.laGiap(mon) || GiapHenXui.coDong(mon)) return;
 		boolean suaDo = false;
+		ItemStack baDong = null; // giáp kiểu cũ: không làm lại được, nên luôn được giữ
+		List<ItemStack> kieuMoi = new ArrayList<>();
 		for (ItemStack n : nguyenLieu) {
 			if (!n.is(mon.getItem())) continue;
 			suaDo = true;
-			if (GiapHenXui.coDong(n)) {
-				GiapHenXui.ghi(mon, GiapHenXui.doc(n));
-				return;
-			}
+			if (!GiapHenXui.coDong(n)) continue;
+			if (GiapHenXui.laKieuMoi(n)) kieuMoi.add(n);
+			else if (baDong == null) baDong = n;
 		}
-		if (!suaDo) GiapHenXui.quay(mon);
+		if (baDong != null) GiapHenXui.chep(mon, baDong);
+		else if (!kieuMoi.isEmpty()) gopKieuMoi(mon, kieuMoi);
+		else if (suaDo) return;
+		else if (CongTac.bat("g12")) GiapHenXui.ghiMoi(mon, GiapHenXui.doiDuoc(mon)[0], 0, false);
+		else GiapHenXui.quay(mon);
+	}
+
+	/**
+	 * Loại dòng lấy của món đã dùng lượt đổi (ghép với món mới chế không được hồi lượt, cũng không mất dòng đã chọn),
+	 * còn cấp Cường Hoá lấy cao nhất của hai món.
+	 */
+	private static void gopKieuMoi(ItemStack mon, List<ItemStack> ds) {
+		ItemStack chon = ds.stream().filter(GiapHenXui::daDoi).findFirst().orElse(ds.getFirst());
+		GiapHenXui.chep(mon, chon);
+		var dong = GiapHenXui.doc(chon).getFirst();
+		int cap = ds.stream().mapToInt(n -> GiapHenXui.doc(n).getFirst().cap()).max().orElse(0);
+		if (cap > dong.cap() && dong.loai() != null) GiapHenXui.ghiMoi(mon, dong.loai(), cap, GiapHenXui.daDoi(chon));
 	}
 
 	/** Ghép hai vũ khí (bàn chế tạo, máy crafter, đá mài) tạo món mới: giữ cấp Cường Hoá cao nhất. */
@@ -54,7 +73,7 @@ public final class OKetQua {
 	}
 
 	// ---------- Bàn rèn ----------
-	/** Đổi chất liệu thì che các dòng chưa khoá; gắn hoa văn (vẫn món cũ) thì để yên. */
+	/** Đổi chất liệu thì tính lại dòng (xem GiapHenXui.cheKhiNang); gắn hoa văn (vẫn món cũ) thì để yên. */
 	public static void cheBanRen(ItemCombinerMenu m) {
 		if (!(m instanceof SmithingMenu)) return;
 		ItemStack kq = m.getSlot(m.getResultSlot()).getItem();
@@ -72,7 +91,9 @@ public final class OKetQua {
 		ItemCombinerMenu m = (ItemCombinerMenu) menu;
 		if (dungSach(m)) m.createResult();
 		var slot = m.getSlot(o);
-		if (slot.hasItem() && slot.mayPickup(p)) GiapHenXui.quayDongAn(slot.getItem());
+		if (!slot.hasItem() || !slot.mayPickup(p)) return;
+		GiapHenXui.quayDongAn(slot.getItem());
+		if (dungSach(m)) GiapHenXui.boCanhBao(slot.getItem());
 	}
 
 	/** Không lấy được (đầy túi...) thì che lại, để không ai xem trước kết quả miễn phí. Chạy trước khi gửi ô đồ về máy người chơi. */

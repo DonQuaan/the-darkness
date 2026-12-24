@@ -68,11 +68,32 @@ final class Backup {
 		}
 	}
 
-	/** Ghi hết thay đổi xuống đĩa rồi tạm ngừng ghi. Trả về số ms luồng game phải dừng. */
+	/** Máy farm dán hay gỡ chạy nhiều tick, sổ máy ghi ra đĩa riêng: đợi xong hẳn chừng này rồi mới chụp. */
+	private static final long CHO_MAY = 90_000_000_000L;
+
+	/** Chụp hết thay đổi, tạm ngừng ghi, đợi ổ đĩa ghi xong (không bắt game đợi). Trả về số ms luồng game phải dừng. */
 	private long pauseSaving() throws Exception {
+		long han = System.nanoTime() + CHO_MAY;
+		for (boolean bao = false;; bao = true) {
+			Long stall = thuChup();
+			if (stall != null) return stall;
+			if (System.nanoTime() > han) throw new IllegalStateException("máy farm đang dán hoặc gỡ lâu quá, chưa lưu được; lát nữa lưu lại");
+			if (!bao) Bridge.LOG.info("Sao luu: doi may farm dan/go xong roi moi chup");
+			Thread.sleep(500);
+		}
+	}
+
+	/** null = máy farm đang dán hoặc gỡ, chưa chụp gì. Hỏi và chụp trong cùng một việc của luồng game nên không chen được lượt mới. */
+	private Long thuChup() throws Exception {
 		CompletableFuture<Long> f = new CompletableFuture<>();
+		CompletableFuture<Void> ghi = new CompletableFuture<>();
 		server.executeIfPossible(() -> {
+			if (TrangQt.mayDangLam() != null) {
+				f.complete(null);
+				return;
+			}
 			long t = System.nanoTime();
+			LuuNen.mo();
 			try {
 				for (ServerLevel l : server.getAllLevels()) l.noSave = false;
 				server.saveEverything(true, true, true);
@@ -80,9 +101,16 @@ final class Backup {
 				f.complete((System.nanoTime() - t) / 1_000_000);
 			} catch (Throwable e) {
 				f.completeExceptionally(e);
+			} finally {
+				LuuNen.dong().whenComplete((k, e) -> {
+					if (e == null) ghi.complete(null);
+					else ghi.completeExceptionally(e);
+				});
 			}
 		});
-		return f.get(120, TimeUnit.SECONDS);
+		Long stall = f.get(120, TimeUnit.SECONDS);
+		if (stall != null) ghi.get(120, TimeUnit.SECONDS); // game đã chạy tiếp; ở đây mới đợi ổ đĩa
+		return stall;
 	}
 
 	private JsonObject build(String id, long stall, long started) throws Exception {

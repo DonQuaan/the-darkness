@@ -1,5 +1,5 @@
 # Bộ cài mod một lần bấm cho server bạn bè. Chạy trên Windows PowerShell 5.1 (có sẵn trong Windows 10/11).
-# Được nhúng vào CaiMod-DQ.bat và .ps1 bởi bo_cai() trong tools/goi_client.py. Biến môi trường: DQ_FILE = file đang chạy; DQ_THU=1 = chạy thử, không hỏi gì.
+# Được nhúng vào CaiMod-DQ.bat và .ps1 bởi bo_cai() trong tools/goi_client.py. Biến môi trường: DQ_FILE = file đang chạy; DQ_THU=1 = chạy thử, không hỏi gì (kèm DQ_MAY = giả số GB RAM của máy).
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 [Console]::OutputEncoding = New-Object Text.UTF8Encoding $false
@@ -10,6 +10,7 @@ $Goc = if ($env:DQ_GOC) { $env:DQ_GOC } else { '@@GOC@@' }
 $Thu = $env:DQ_THU -eq '1'
 $Utf8 = New-Object Text.UTF8Encoding $false
 $MaBan = 'dq-server'
+$CoGon = '-XX:+UseCompactObjectHeaders' # Java 25: bớt khoảng 0,5 GB bộ nhớ game (đo 23/12 trên máy thử)
 
 function Noi($s, $mau = 'Gray') { Write-Host $s -ForegroundColor $mau }
 function Buoc($s) { Write-Host ''; Write-Host "== $s" -ForegroundColor Cyan }
@@ -188,7 +189,11 @@ function BatGoiHinh($game, $goi) { # gói hình bắt buộc của server (nếu
 		if ($l -match '^incompatibleResourcePacks:(\[.*\])$') { $lech += @(ConvertFrom-Json $Matches[1] | ForEach-Object { $_ } | Where-Object { $lech -notcontains $_ }) }
 	}
 	if (-not $co) { $co = @('vanilla', 'fabric') }
-	$tat = @($co | Where-Object { $ds -notcontains $_ -and $_ -notlike 'file/dq-*' }) + $ds # xếp lại đúng thứ tự: sau đè trước
+	# gói 64x chỉ bật trên máy từ 16 GB RAM, máy ít hơn dùng bản 32x (bộ nhớ hình ảnh ăn vào RAM, nhất là card tích hợp)
+	$doi = @{}; if ($goi.goiNang) { foreach ($p in $goi.goiNang.PSObject.Properties) { $doi["file/$($p.Name)"] = "file/$($p.Value)" } }
+	$bo = @($doi.Keys) + @($doi.Values)
+	if ($script:May -ge 15) { $ds = @($ds | ForEach-Object { if ($doi[$_]) { $doi[$_] } else { $_ } }) }
+	$tat = @($co | Where-Object { $ds -notcontains $_ -and $bo -notcontains $_ -and $_ -notlike 'file/dq-*' }) + $ds # xếp lại đúng thứ tự: sau đè trước
 	function Mang($ten, $a) { $ten + ':[' + (($a | ForEach-Object { ConvertTo-Json "$_" }) -join ',') + ']' }
 	Ghi $f (((@($dong | Where-Object { $_ -notmatch '^(incompatibleR|r)esourcePacks:' }) + (Mang 'resourcePacks' $tat) + (Mang 'incompatibleResourcePacks' $lech)) -join "`n") + "`n")
 }
@@ -228,6 +233,14 @@ function ThemServer($f) { # servers.dat là NBT không nén: chèn example.com v
 	[IO.File]::WriteAllBytes($f, $ra)
 }
 
+# Máy dưới 15 GB: mức cao hơn mức đích cũng hạ (hướng dẫn cũ khuyên 6 GB cho mọi máy, Windows thiếu bộ nhớ). Từ 15 GB: chỉ nâng, giữ mức người chơi tự đặt
+function CanDatRam([int]$cu, [int]$ram) {
+	if ($cu -lt $ram) { return $true }
+	if ($cu -eq $ram -or $script:May -ge 15) { return $false }
+	Noi "   Máy có $script:May GB RAM: đã hạ RAM cho game từ $cu xuống $ram MB." Yellow
+	$true
+}
+
 function CaiPrism($prism, $goi, $kho, $ram) {
 	$chon = $null
 	if (CoThuMuc $prism.Ins) { # đang có bản chơi server này thì cập nhật chính nó, giữ phím tắt, bản đồ, shader
@@ -247,7 +260,10 @@ function CaiPrism($prism, $goi, $kho, $ram) {
 		Ghi $pack (@{ formatVersion = 1; components = @(@{ uid = 'net.minecraft'; version = $goi.minecraft; important = $true }, @{ uid = 'net.fabricmc.fabric-loader'; version = $goi.fabric }) } | ConvertTo-Json -Depth 5)
 	}
 	$d = DocCauHinh "$chon\instance.cfg"
-	if ([int]"0$($d['MaxMemAlloc'])" -lt $ram -or $d['OverrideMemory'] -ne 'true') { DatDong "$chon\instance.cfg" ([ordered]@{ OverrideMemory = 'true'; MinMemAlloc = 1024; MaxMemAlloc = $ram }) }
+	if ($d['OverrideMemory'] -ne 'true' -or (CanDatRam "0$($d['MaxMemAlloc'])" $ram)) { DatDong "$chon\instance.cfg" ([ordered]@{ OverrideMemory = 'true'; MinMemAlloc = 1024; MaxMemAlloc = $ram }) }
+	$d = DocCauHinh "$chon\instance.cfg"
+	$co = "$($d['JvmArgs'])".Trim('"')
+	if (-not $co.Contains($CoGon)) { DatDong "$chon\instance.cfg" ([ordered]@{ OverrideJavaArgs = 'true'; JvmArgs = "$co $CoGon".Trim() }) }
 	$game = if ((CoThuMuc "$chon\.minecraft") -and -not (CoThuMuc "$chon\minecraft")) { "$chon\.minecraft" } else { "$chon\minecraft" }
 	Noi "   Prism: $chon"
 	DatGoi $game $goi $kho
@@ -268,7 +284,7 @@ function CaiThuong($g, $goi, $kho, $ram) {
 	$game = ThuMucChoi $g $ten
 	if ($g.CauHinh) {
 		$dat = [ordered]@{ 'login.version' = GhiJava $ten }
-		if ("$($g.Ram)" -match '^\d+$' -and [int]$g.Ram -lt $ram -or "$($g.Ram)" -in '', 'auto') { $dat['minecraft.xmx'] = $ram }
+		if ("$($g.Ram)" -in '', 'auto' -or ("$($g.Ram)" -match '^\d+$' -and (CanDatRam $g.Ram $ram))) { $dat['minecraft.xmx'] = $ram }
 		DatDong $g.CauHinh $dat
 	}
 	$pf = Join-Path $g.Goc 'launcher_profiles.json'
@@ -278,7 +294,7 @@ function CaiThuong($g, $goi, $kho, $ram) {
 			if ($p.profiles) {
 				[IO.File]::Copy($pf, "$pf.truoc-dq", $true)
 				$gio = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
-				$p.profiles | Add-Member $MaBan ([pscustomobject]@{ name = 'Server bạn bè (example.com)'; type = 'custom'; created = $gio; lastUsed = $gio; lastVersionId = $ten; javaArgs = "-Xmx${ram}M" }) -Force
+				$p.profiles | Add-Member $MaBan ([pscustomobject]@{ name = 'Server bạn bè (example.com)'; type = 'custom'; created = $gio; lastUsed = $gio; lastVersionId = $ten; javaArgs = "-Xmx${ram}M $CoGon" }) -Force
 				Ghi $pf ($p | ConvertTo-Json -Depth 20)
 			}
 		} catch { Noi '   Không thêm được vào launcher chính thức, bỏ qua.' Yellow }
@@ -350,7 +366,9 @@ function Chinh {
 	} else { Noi '   Game đang tắt sẵn.' }
 
 	Buoc '4/4 Đặt mod vào game'
-	$may = [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
+	$may = if ($Thu -and $env:DQ_MAY) { [int]$env:DQ_MAY } else { [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB) }
+	$script:May = $may
+	# đo 23/12 (182 mod): lúc nạp cần gần 4 GB (3 GB là hết bộ nhớ), vào game dùng khoảng 2 GB
 	$ram = if ($may -ge 15) { 6144 } elseif ($may -ge 11) { 5120 } else { 4096 }
 	if ($may -lt 11) { Noi "   Máy có $may GB RAM: đóng bớt trình duyệt khi chơi, giảm tầm nhìn xuống 8." Yellow }
 	$ma = $null; $loi = @()

@@ -15,6 +15,10 @@ final class CauHinh {
 	static double heSoMau;
 	static double heSoSatThuong;
 	static double mauMoiNguoi;
+	/** Đội đã có người hạ boss này: mỗi bạn chưa hạ chỉ cộng thêm chừng này máu gốc. */
+	static double mauMoiBanMoi;
+	/** Số ngày game giữa hai lần một người nhận quà đủ của cùng một boss. */
+	static int ngayQuaDu;
 	static int nguoiToiDa;
 	static int toiDaTran;
 	static int banKinhSan;
@@ -49,6 +53,7 @@ final class CauHinh {
 		heSoMau = so(o, "heSoMau", 1, 0.1, 10);
 		heSoSatThuong = so(o, "heSoSatThuong", 1, 0, 10);
 		mauMoiNguoi = so(o, "mauMoiNguoi", 0.45, 0, 2);
+		mauMoiBanMoi = so(o, "mauMoiBanMoi", 0.15, 0, 2);
 		nguoiToiDa = (int) so(o, "nguoiToiDa", 6, 1, 20);
 		toiDaTran = (int) so(o, "toiDaTran", 3, 1, 10);
 		banKinhSan = (int) so(o, "banKinhSan", 48, 24, 96);
@@ -67,6 +72,7 @@ final class CauHinh {
 		nhieuDanLang = (int) so(t, "nhieuDanLang", 3, 1, 1000);
 		tranhNghiThuc = (int) so(con(o, "nghiThuc"), "tranhBanKinh", 40, 0, 256);
 		doLanSau = so(con(o, "thuong"), "doLanSauPhanTram", 50, 0, 100) / 100;
+		ngayQuaDu = (int) so(con(o, "thuong"), "quaDuSauNgay", 10, 0, 1000);
 		rieng.clear();
 		JsonObject b = con(o, "boss");
 		for (LoaiBoss l : LoaiBoss.values()) {

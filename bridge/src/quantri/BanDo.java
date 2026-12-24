@@ -2,24 +2,34 @@ package quantri;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Set;
+import java.util.concurrent.CancellationException;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -31,15 +41,20 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.placement.ConcentricRingsStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
+import net.minecraft.world.level.storage.LevelResource;
 
 /**
- * Bản đồ công trình tính bằng chính bộ sinh thế giới đang chạy (kể cả công trình của mod, datapack), thay cho các trang dò seed.
- * Ứng viên tính theo seed, gần tâm trước; chunk đã sinh thì lấy theo dữ liệu chunk. Một luồng nền ưu tiên thấp, một việc một lúc.
+ * Bản đồ của trang quản trị và trang bạn bè, tính bằng chính bộ sinh thế giới đang chạy (kể cả biome, công trình của mod, datapack).
+ * Lớp nền ở OBanDo, quái ở Nhiet, vùng đã tới ở DaToi; ở đây là công trình, điểm, và một luồng nền ưu tiên thấp dùng chung.
+ * Công trình: ứng viên tính theo seed, gần tâm trước; chunk đã sinh thì lấy theo dữ liệu chunk. Việc dài tự cắt đoạn để mọi người cùng được phục vụ.
  * Ứng viên dùng chính StructureSet.tryGenerateStartInChunk như lúc sinh thế giới, không đụng StructureManager hay StructureCheck của server.
  */
 final class BanDo {
 	static final int R_TOI_DA = 8000;
 	private static final int TOI_DA = 6000;
+	/** Số lượt quét của quản trị giữ cùng lúc: mấy người xem vùng khác nhau không huỷ việc của nhau. */
+	private static final int VIEC_TOI_DA = 4;
+	private static final long CU_MS = 600_000;
 
 	/** Một công trình tìm thấy. */
 	record CongTrinh(String id, int x, int z, boolean daSinh) {}
@@ -47,21 +62,29 @@ final class BanDo {
 	private record Cho(int bo, ChunkPos cp, double xa) {}
 
 	private final class Viec implements Runnable {
-		final String khoa;
 		final ServerLevel w;
+		final String chieu;
 		final int x, z, r;
+		/** Chỉ xét chunk đã có người tới. */
+		final boolean congKhai;
+		final long luc = System.currentTimeMillis();
 		final List<CongTrinh> ds = new CopyOnWriteArrayList<>();
 		final ChunkGeneratorStructureState state;
 		final Map<ConcentricRingsStructurePlacement, List<ChunkPos>> vong = new LinkedHashMap<>();
-		volatile boolean huy, xong;
+		volatile boolean huy, xong, cat;
 		volatile int lam, tong = 1;
+		// phần dưới chỉ luồng bản đồ đụng tới
+		private List<StructureSet> bo;
+		private List<Cho> cho;
+		private Climate.Sampler sampler;
 
-		Viec(String khoa, ServerLevel w, int x, int z, int r) {
-			this.khoa = khoa;
+		Viec(ServerLevel w, int x, int z, int r, boolean congKhai) {
 			this.w = w;
+			this.chieu = w.dimension().identifier().toString();
 			this.x = x;
 			this.z = z;
 			this.r = r;
+			this.congKhai = congKhai;
 			this.state = w.getChunkSource().getGeneratorState();
 			// vị trí thành trì (vòng tròn đồng tâm) lấy trên luồng chính, nơi trò chơi dựng bảng này
 			for (var h : state.possibleStructureSets()) {
@@ -72,82 +95,108 @@ final class BanDo {
 			}
 		}
 
-		private boolean trongVung(ChunkPos c) {
-			return Math.abs(c.getMiddleBlockX() - x) <= r && Math.abs(c.getMiddleBlockZ() - z) <= r;
-		}
-
 		@Override
 		public void run() {
+			if (huy) return;
 			try {
-				quet();
-				if (!huy) xong = true;
+				nhuong();
+				if (cho == null) gom();
+				long han = System.nanoTime() + 50_000_000L;
+				while (!huy && lam < cho.size() && ds.size() < TOI_DA) {
+					xet(cho.get(lam));
+					lam++;
+					if (System.nanoTime() > han) {
+						luong.execute(this); // xếp lại cuối hàng cho ô bản đồ và người khác chen vào
+						return;
+					}
+				}
+				cat = lam < cho.size();
+				xong = !huy;
+			} catch (CancellationException | RejectedExecutionException e) {
+				// server đang tắt
 			} catch (Throwable e) {
 				Bridge.LOG.error("[BanDo] quet loi", e);
 				xong = true;
 			}
 		}
 
-		private void quet() {
-			List<StructureSet> bo = state.possibleStructureSets().stream().map(h -> h.value()).toList();
-			List<Cho> cho = new ArrayList<>();
+		/** Chọn chunk sẽ xét: lọc theo luật đặt ngay từ đầu, kẻo mỏ bỏ hoang (spacing 1) đẻ cả triệu bản ghi. */
+		private void gom() {
+			bo = state.possibleStructureSets().stream().map(h -> h.value()).toList();
+			cho = new ArrayList<>();
 			int c1 = (x - r) >> 4, c2 = (x + r) >> 4, d1 = (z - r) >> 4, d2 = (z + r) >> 4;
 			long seed = state.getLevelSeed();
 			for (int i = 0; i < bo.size() && !huy; i++) {
 				var p = bo.get(i).placement();
-				List<ChunkPos> ung = new ArrayList<>();
 				if (p instanceof RandomSpreadStructurePlacement rs) {
 					int s = Math.max(1, rs.spacing());
-					for (int a = Math.floorDiv(c1, s); a <= Math.floorDiv(c2, s); a++) {
-						for (int b = Math.floorDiv(d1, s); b <= Math.floorDiv(d2, s); b++) ung.add(rs.getPotentialStructureChunk(seed, a * s, b * s));
+					for (int a = Math.floorDiv(c1, s); a <= Math.floorDiv(c2, s) && !huy; a++) {
+						for (int b = Math.floorDiv(d1, s); b <= Math.floorDiv(d2, s); b++) them(i, rs.getPotentialStructureChunk(seed, a * s, b * s));
+						nhuong();
 					}
 				} else if (p instanceof ConcentricRingsStructurePlacement v) {
-					ung.addAll(vong.getOrDefault(v, List.of()));
+					for (ChunkPos cp : vong.getOrDefault(v, List.of())) them(i, cp);
 				} else {
 					// kiểu đặt riêng của mod: hỏi từng chunk, chỉ trong bán kính nhỏ cho đỡ tốn
 					for (int a = Math.max(c1, (x >> 4) - 128); a <= Math.min(c2, (x >> 4) + 128) && !huy; a++) {
-						for (int b = Math.max(d1, (z >> 4) - 128); b <= Math.min(d2, (z >> 4) + 128); b++) {
-							if (p.isStructureChunk(state, a, b)) ung.add(new ChunkPos(a, b));
-						}
+						for (int b = Math.max(d1, (z >> 4) - 128); b <= Math.min(d2, (z >> 4) + 128); b++) them(i, new ChunkPos(a, b));
+						nhuong();
 					}
-				}
-				for (ChunkPos cp : ung) {
-					if (trongVung(cp)) cho.add(new Cho(i, cp, Math.hypot(cp.getMiddleBlockX() - x, cp.getMiddleBlockZ() - z)));
 				}
 			}
 			cho.sort(Comparator.comparingDouble(Cho::xa));
 			tong = Math.max(1, cho.size());
+			sampler = state.randomState().createClimateSampler(SamplerContext.builder().build());
+		}
 
-			ChunkGenerator sinh = w.getChunkSource().getGenerator();
-			StructureTemplateManager mau = w.getServer().getStructureTemplateManager();
-			Climate.Sampler sampler = state.randomState().createClimateSampler(SamplerContext.builder().build());
-			LevelHeightAccessor cao = LevelHeightAccessor.create(w.getMinY(), w.getHeight());
-			for (Cho c : cho) {
-				if (huy || ds.size() >= TOI_DA) return;
-				lam++;
-				try {
-					String nho = c.bo + "@" + w.dimension().identifier() + "@" + c.cp.x() + "," + c.cp.z();
-					var p = bo.get(c.bo).placement();
-					CompoundTag chunk = docChunk(c.cp);
-					List<CongTrinh> kq;
-					if (chunk != null && daQuaBuocCongTrinh(chunk)) {
-						kq = trongChunk(chunk, bo.get(c.bo), c.cp);
-					} else if ((kq = daTinh.get(nho)) == null) {
-						// chỉ nhớ kết quả tính theo seed; chunk đã sinh thì lần nào cũng đọc lại
-						kq = List.of();
-						if (p.isStructureChunk(state, c.cp.x(), c.cp.z())) {
-							StructureStart s = bo.get(c.bo).tryGenerateStartInChunk(sinh, w.registryAccess(), state, c.cp, cao, mau, w.dimension(), sampler);
-							if (s != null && !s.getPieces().isEmpty()) {
-								var vt = p.getLocatePos(c.cp);
-								kq = List.of(new CongTrinh(ma(s.getStructure()), vt.getX(), vt.getZ(), false));
-							}
-						}
-						if (daTinh.size() > 200_000) daTinh.clear();
-						daTinh.put(nho, kq);
+		private void them(int i, ChunkPos cp) {
+			if (Math.abs(cp.getMiddleBlockX() - x) > r || Math.abs(cp.getMiddleBlockZ() - z) > r) return;
+			if (congKhai && !daToi.coCong(chieu, cp.x(), cp.z())) return;
+			if (!bo.get(i).placement().isStructureChunk(state, cp.x(), cp.z())) return;
+			cho.add(new Cho(i, cp, Math.hypot(cp.getMiddleBlockX() - x, cp.getMiddleBlockZ() - z)));
+		}
+
+		private void xet(Cho c) {
+			try {
+				String nho = c.bo + "@" + chieu + "@" + c.cp.x() + "," + c.cp.z();
+				CompoundTag chunk = docChunk(c.cp);
+				List<CongTrinh> kq;
+				boolean that = chunk != null && daQuaBuocCongTrinh(chunk);
+				if (that) {
+					kq = trongChunk(chunk, bo.get(c.bo), c.cp);
+				} else if ((kq = daTinh.get(nho)) == null) {
+					// chỉ nhớ kết quả tính theo seed; chunk đã sinh thì lần nào cũng đọc lại
+					kq = List.of();
+					ChunkGenerator sinh = w.getChunkSource().getGenerator();
+					StructureTemplateManager mau = w.getServer().getStructureTemplateManager();
+					LevelHeightAccessor cao = LevelHeightAccessor.create(w.getMinY(), w.getHeight());
+					StructureStart s = bo.get(c.bo).tryGenerateStartInChunk(sinh, w.registryAccess(), state, c.cp, cao, mau, w.dimension(), sampler);
+					if (s != null && !s.getPieces().isEmpty()) {
+						var vt = bo.get(c.bo).placement().getLocatePos(c.cp);
+						kq = List.of(new CongTrinh(ma(s.getStructure()), vt.getX(), vt.getZ(), false));
 					}
-					ds.addAll(kq);
-				} catch (Exception e) {
-					Bridge.LOG.debug("[BanDo] bo qua chunk {}: {}", c.cp, e.toString());
+					if (daTinh.size() > 200_000) daTinh.clear();
+					daTinh.put(nho, kq);
 				}
+				if (congKhai) capNhat(bo.get(c.bo), c.cp, kq, that);
+				else ds.addAll(kq);
+			} catch (Exception e) {
+				Bridge.LOG.debug("[BanDo] bo qua chunk {}: {}", c.cp, e.toString());
+			}
+		}
+
+		/** Bản công khai mang theo danh sách của lượt trước: sửa tại chỗ (giữ thứ tự cho `tu`), bỏ dấu đoán theo seed mà chunk thật không có. */
+		private void capNhat(StructureSet bo, ChunkPos cp, List<CongTrinh> kq, boolean that) {
+			var vt = bo.placement().getLocatePos(cp);
+			if (that) {
+				var cuaBo = bo.structures().stream().map(e -> ma(e.structure().value())).toList();
+				ds.removeIf(u -> u.x == vt.getX() && u.z == vt.getZ() && cuaBo.contains(u.id) && !kq.contains(new CongTrinh(u.id, u.x, u.z, true)));
+			}
+			for (CongTrinh t : kq) {
+				int i = 0;
+				while (i < ds.size() && !(ds.get(i).x == t.x && ds.get(i).z == t.z && ds.get(i).id.equals(t.id))) i++;
+				if (i == ds.size()) ds.add(t);
+				else if (t.daSinh && !ds.get(i).daSinh) ds.set(i, t);
 			}
 		}
 
@@ -184,6 +233,8 @@ final class BanDo {
 	}
 
 	private final MinecraftServer server;
+	/** Chiều hiện trên bản đồ; dựng một lần trên luồng chính, sau đó chỉ đọc. */
+	private final Map<String, OBanDo.Chieu> cacChieu = new LinkedHashMap<>();
 	private final Map<String, List<CongTrinh>> daTinh = new ConcurrentHashMap<>();
 	private final ExecutorService luong = Executors.newSingleThreadExecutor(r -> {
 		Thread t = new Thread(r, "quantri-bando");
@@ -191,88 +242,380 @@ final class BanDo {
 		t.setPriority(Thread.MIN_PRIORITY);
 		return t;
 	});
-	private Viec viec;
+	/** Ghi tệp ở luồng riêng: luồng bản đồ đứng chờ không hạn khi server chậm, đúng lúc dễ sập và cần lưu nhất. */
+	private final ExecutorService ghi = Executors.newSingleThreadExecutor(r -> {
+		Thread t = new Thread(r, "quantri-ghi");
+		t.setDaemon(true);
+		return t;
+	});
+	private final DaToi daToi;
+	private final OBanDo nen;
+	private final Nhiet nhiet;
+	private final LinkedHashMap<String, Viec> viec = new LinkedHashMap<>(16, 0.75f, true);
+	private final Map<String, Viec> viecChung = new HashMap<>();
+	private final Object motDiem = new Object();
 
+	/** Dựng trên luồng chính lúc server đã mở xong. */
 	BanDo(MinecraftServer server) {
 		this.server = server;
+		Path goc = server.getWorldPath(LevelResource.ROOT);
+		daToi = new DaToi(goc.resolve("quantri/datoi.json"));
+		soDuAn = goc.resolve("quantri/duan.json");
+		nhiet = new Nhiet(goc.resolve("quantri/nhiet.json"), homNay());
+		nen = new OBanDo(luong, this::nhuong, daToi);
+		for (ServerLevel l : server.getAllLevels()) {
+			Identifier id = l.dimension().identifier();
+			if (id.getNamespace().equals("mcendgame")) continue; // phòng dungeon dựng tạm, không phải thế giới để xem
+			cacChieu.put(id.toString(), new OBanDo.Chieu(l));
+			daToi.xepNapCu(id.toString(), goc.resolve("dimensions/" + id.getNamespace() + "/" + id.getPath() + "/region"), l.getChunkSource().chunkScanner());
+		}
+		luong.execute(this::napCu);
+		ServerTickEvents.END_SERVER_TICK.register(this::moiTick);
+		ServerLivingEntityEvents.AFTER_DEATH.register((e, nguon) -> {
+			if (e instanceof ServerPlayer p) nhiet.chet(p.level().dimension().identifier().toString(), p.getBlockX(), p.getBlockZ());
+		});
 	}
 
 	void dong() {
-		if (viec != null) viec.huy = true;
+		viec.values().forEach(v -> v.huy = true);
+		viecChung.values().forEach(v -> v.huy = true);
 		luong.shutdownNow();
+		ghi.shutdown();
+		try {
+			luong.awaitTermination(5, TimeUnit.SECONDS);
+			ghi.awaitTermination(5, TimeUnit.SECONDS); // đợi lượt ghi dở xong rồi mới ghi bản cuối
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+		}
+		daToi.luu();
+		DaToi.ghiAnToan(nhiet.file(), nhiet.json());
 	}
 
-	/** Gọi trên luồng chính: khởi việc nếu đổi vùng, trả phần đã tìm được. */
-	JsonObject xem(String chieu, int x, int z, int r) {
-		ServerLevel w = null;
-		JsonArray chieuCo = new JsonArray();
-		for (ServerLevel l : server.getAllLevels()) {
-			String id = l.dimension().identifier().toString();
-			chieuCo.add(id);
-			if (id.equals(chieu)) w = l;
+	/** Server đang chậm thì luồng bản đồ đứng chờ. */
+	private void nhuong() {
+		while (server.getAverageTickTimeNanos() > 40_000_000L) {
+			try {
+				Thread.sleep(1000);
+			} catch (InterruptedException e) {
+				Thread.currentThread().interrupt();
+				throw new CancellationException();
+			}
 		}
-		if (w == null) throw new IllegalArgumentException("không có chiều " + chieu);
-		r = Math.clamp(r, 256, R_TOI_DA);
-		x = Math.clamp(x, -30_000_000, 30_000_000);
-		z = Math.clamp(z, -30_000_000, 30_000_000);
-		String khoa = chieu + " " + x + " " + z + " " + r;
-		if (viec == null || !viec.khoa.equals(khoa)) {
-			if (viec != null) viec.huy = true;
-			viec = new Viec(khoa, w, x, z, r);
-			luong.execute(viec);
+	}
+
+	private void napCu() {
+		try {
+			nhuong();
+			if (daToi.napCu()) luong.execute(this::napCu);
+		} catch (CancellationException | RejectedExecutionException e) {
+			// server đang tắt, lần sau làm tiếp
+		} catch (Throwable e) {
+			Bridge.LOG.error("[DaToi] lay lich su cu loi", e);
 		}
-		boolean xong = viec.xong; // đọc trước danh sách, để "xong" không đi kèm danh sách thiếu
+	}
+
+	private long homNay() {
+		return Math.floorDiv(server.overworld().getOverworldClockTime(), 24000L);
+	}
+
+	private void moiTick(MinecraftServer s) {
+		int t = s.getTickCount();
+		if (t % 20 != 0 || luong.isShutdown()) return;
+		for (ServerPlayer p : s.getPlayerList().getPlayers()) {
+			String chieu = p.level().dimension().identifier().toString();
+			if (!p.isSpectator() && cacChieu.containsKey(chieu)) daToi.quanh(chieu, p.getBlockX() >> 4, p.getBlockZ() >> 4, s.getPlayerList().getViewDistance());
+		}
+		if (t % 600 == 0) {
+			nhiet.sangNgay(homNay());
+			cacChieu.values().forEach(c -> nhiet.ghi(c.w, c.id));
+		}
+		boolean doiAnh = daToi.xoay(System.currentTimeMillis());
+		if (doiAnh) nhiet.xoay(daToi);
+		if (doiAnh || t % 1200 == 0) ghi.execute(daToi::luu);
+		if (doiAnh || t % 6000 == 0) {
+			String chu = nhiet.json();
+			ghi.execute(() -> DaToi.ghiAnToan(nhiet.file(), chu));
+		}
+	}
+
+	// ---------- Yêu cầu từ Worker ----------
+	/** Thiếu hay là false/0/rỗng mới là quản trị; giá trị lạ coi như công khai cho chắc. */
+	private static boolean congKhai(JsonObject b) {
+		var v = b.get("congKhai");
+		if (v == null || v.isJsonNull()) return false;
+		String s = v.getAsString();
+		return !(s.isEmpty() || s.equals("false") || s.equals("0"));
+	}
+
+	private OBanDo.Chieu chieu(JsonObject b) {
+		String id = Bridge.str(b, "chieu");
+		var c = cacChieu.get(id.isEmpty() ? "minecraft:overworld" : id);
+		if (c == null) throw new IllegalArgumentException("không có chiều " + id);
+		return c;
+	}
+
+	private static int toaDo(JsonObject b, String k) {
+		return Math.clamp(Bridge.so(b, k, 0), -29_999_999, 29_999_999);
+	}
+
+	private JsonArray chieuCo() {
+		JsonArray a = new JsonArray();
+		cacChieu.keySet().forEach(a::add);
+		return a;
+	}
+
+	private JsonObject diemSinh() {
 		JsonObject o = new JsonObject();
-		o.addProperty("seed", Long.toString(w.getSeed()));
-		o.addProperty("chieu", chieu);
-		o.add("chieuCo", chieuCo);
-		o.addProperty("x", x);
-		o.addProperty("z", z);
-		o.addProperty("r", r);
-		o.addProperty("xong", xong);
-		o.addProperty("tienDo", xong ? 1 : Math.min(0.99, Math.round(100.0 * viec.lam / viec.tong) / 100.0));
-		JsonArray ds = new JsonArray();
-		for (CongTrinh c : viec.ds) {
-			JsonObject m = new JsonObject();
-			m.addProperty("id", c.id);
-			m.addProperty("ten", ten(c.id));
-			m.addProperty("nhom", nhom(c.id, chieu));
-			m.addProperty("x", c.x);
-			m.addProperty("z", c.z);
-			m.addProperty("boss", coBoss(c.id));
-			m.addProperty("daSinh", c.daSinh);
-			ds.add(m);
-		}
-		o.add("ds", ds);
-		JsonArray nguoi = new JsonArray();
-		for (var p : w.players()) {
-			JsonObject m = new JsonObject();
-			m.addProperty("ten", p.getGameProfile().name());
-			m.addProperty("x", p.getBlockX());
-			m.addProperty("z", p.getBlockZ());
-			nguoi.add(m);
-		}
-		o.add("nguoi", nguoi);
-		JsonArray canCu = new JsonArray();
+		var p = server.getRespawnData().pos();
+		o.addProperty("x", p.getX());
+		o.addProperty("z", p.getZ());
+		return o;
+	}
+
+	private static void canCu(JsonArray a, String chieu) {
 		for (int[] v : VungBaoVe.cacVung(chieu)) {
 			JsonObject m = new JsonObject();
+			m.addProperty("chieu", chieu);
 			m.addProperty("x1", v[0]);
 			m.addProperty("z1", v[1]);
 			m.addProperty("x2", v[2]);
 			m.addProperty("z2", v[3]);
-			canCu.add(m);
+			a.add(m);
 		}
+	}
+
+	/** Người chơi: cả server (kèm chiều) khi chieu == null, không thì chỉ người ở chiều đó. */
+	private JsonArray nguoi(String chieu) {
+		JsonArray a = new JsonArray();
+		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+			String o = p.level().dimension().identifier().toString();
+			if (chieu != null && !chieu.equals(o)) continue;
+			JsonObject m = new JsonObject();
+			m.addProperty("ten", p.getGameProfile().name());
+			if (chieu == null) m.addProperty("chieu", o);
+			m.addProperty("x", p.getBlockX());
+			m.addProperty("z", p.getBlockZ());
+			a.add(m);
+		}
+		return a;
+	}
+
+	private final Path soDuAn;
+	private long dauDuAn;
+	private List<JsonObject> khanhThanh = List.of();
+	private JsonObject kyQuan = new JsonObject();
+
+	private void docSoDuAn() {
+		try {
+			long dau = java.nio.file.Files.exists(soDuAn) ? java.nio.file.Files.getLastModifiedTime(soDuAn).toMillis() : 0;
+			if (dau == dauDuAn) return;
+			dauDuAn = dau;
+			JsonObject so = dau == 0 ? new JsonObject() : com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(soDuAn)).getAsJsonObject();
+			khanhThanh = docKhanhThanh(so);
+			kyQuan = docKyQuan(so);
+		} catch (Exception e) { // tệp đang thay hoặc hỏng: giữ danh sách cũ, chờ tệp đổi rồi đọc lại
+			Bridge.LOG.warn("[BanDo] khong doc duoc duan.json: {}", e.toString());
+		}
+	}
+
+	/** Thưởng của Kỳ Quan là "tên lên bản đồ": {ten: [...], chieu, x, z (chỗ đặt Bảng)}; {} khi chưa xong Kỳ Quan nào. */
+	static JsonObject docKyQuan(JsonObject so) {
+		JsonObject m = new JsonObject();
+		if (!so.has("kyQuanXong") || so.getAsJsonArray("kyQuanXong").isEmpty()) return m;
+		m.add("ten", so.getAsJsonArray("kyQuanXong"));
+		var cho = so.has("diaDiem") ? so.getAsJsonObject("diaDiem").get("bang") : null;
+		if (cho != null && cho.isJsonObject()) for (String k : new String[] {"chieu", "x", "z"}) m.add(k, cho.getAsJsonObject().get(k));
+		return m;
+	}
+
+	/** Trang công khai chỉ nhận tên: Bảng nằm ở căn cứ, không chỉ đường tới nhà. Chưa đặt Bảng thì trang quản trị ghim vào giữa căn cứ. */
+	JsonObject kyQuan(boolean ck) {
+		docSoDuAn();
+		JsonObject m = kyQuan.deepCopy();
+		if (ck) {
+			m.remove("chieu");
+			m.remove("x");
+			m.remove("z");
+		} else if (m.has("ten") && !m.has("x")) {
+			for (int[] v : VungBaoVe.cacVung("minecraft:overworld")) {
+				m.addProperty("chieu", "minecraft:overworld");
+				m.addProperty("x", (v[0] + v[2]) / 2);
+				m.addProperty("z", (v[1] + v[3]) / 2);
+				break;
+			}
+		}
+		return m;
+	}
+
+	/** Công trình đã khánh thành (sổ quantri/duan.json do mod duan ghi), đọc lại khi tệp đổi. Trang công khai không kể nhà nằm trong căn cứ. */
+	JsonArray khanhThanh(boolean ck) {
+		docSoDuAn();
+		JsonArray a = new JsonArray();
+		for (JsonObject m : khanhThanh) {
+			int x = m.get("x").getAsInt(), z = m.get("z").getAsInt();
+			if (ck && VungBaoVe.cacVung(m.get("chieu").getAsString()).stream().anyMatch(v -> x >= v[0] && x <= v[2] && z >= v[1] && z <= v[3])) continue;
+			a.add(m);
+		}
+		return a;
+	}
+
+	static List<JsonObject> docKhanhThanh(JsonObject so) {
+		List<JsonObject> kq = new java.util.ArrayList<>();
+		if (!so.has("xay")) return kq;
+		for (var e : so.getAsJsonArray("xay")) {
+			JsonObject c = e.getAsJsonObject();
+			if (!c.has("xong") || !c.get("xong").getAsBoolean()) continue;
+			JsonArray h = c.getAsJsonArray("hop");
+			JsonObject m = new JsonObject();
+			m.addProperty("chieu", c.get("chieu").getAsString());
+			m.addProperty("x", Math.floorDiv(h.get(0).getAsInt() + h.get(3).getAsInt(), 2));
+			m.addProperty("z", Math.floorDiv(h.get(2).getAsInt() + h.get(5).getAsInt(), 2));
+			m.addProperty("ten", c.get("ten").getAsString());
+			kq.add(m);
+		}
+		return kq;
+	}
+
+	/** /bando/tam, luồng chính: những thứ trang cần để chọn tâm, không đụng việc quét. */
+	JsonObject tam(JsonObject b) {
+		boolean ck = congKhai(b);
+		JsonObject o = new JsonObject();
+		if (!ck) o.addProperty("hatGiong", Long.toString(server.overworld().getSeed()));
+		o.add("chieuCo", chieuCo());
+		o.add("diemSinh", diemSinh());
+		JsonArray canCu = new JsonArray();
+		if (!ck) cacChieu.keySet().forEach(c -> canCu(canCu, c)); // trang công khai ai cũng mở được: không chỉ đường tới nhà
 		o.add("canCu", canCu);
-		JsonObject dau = new JsonObject();
-		var sinh = server.getRespawnData().pos();
-		dau.addProperty("x", sinh.getX());
-		dau.addProperty("z", sinh.getZ());
-		o.add("diemSinh", dau);
+		o.add("khanhThanh", khanhThanh(ck));
+		o.add("kyQuan", kyQuan(ck));
+		o.add("nguoi", ck ? new JsonArray() : nguoi(null));
+		o.addProperty("ngay", homNay());
+		JsonObject kho = new JsonObject();
+		kho.addProperty("bac", DoKho.bac());
+		kho.addProperty("toiDa", 10); // bằng DoKho.BAC_TOI_DA
+		o.add("doKho", kho);
+		return o;
+	}
+
+	/** /bando/o, luồng HTTP. */
+	JsonObject o(JsonObject b) {
+		return nen.xem(chieu(b), Bridge.so(b, "buoc", 16), Bridge.so(b, "tx", 0), Bridge.so(b, "tz", 0), congKhai(b));
+	}
+
+	/** /bando/nhiet, luồng chính. */
+	JsonObject nhiet(JsonObject b) {
+		return nhiet.xem(chieu(b), congKhai(b));
+	}
+
+	/** /bando/diem, luồng HTTP: một cột, độ cao chính xác; mỗi lúc một yêu cầu cho khỏi ăn nhiều lõi. */
+	JsonObject diem(JsonObject b) {
+		var c = chieu(b);
+		int x = toaDo(b, "x"), z = toaDo(b, "z");
+		boolean toi = congKhai(b) ? daToi.coCong(c.id, x >> 4, z >> 4) : daToi.co(c.id, x >> 4, z >> 4);
+		int y = OBanDo.KHONG;
+		String biome = "";
+		if (toi || !congKhai(b)) {
+			synchronized (motDiem) {
+				y = c.caoCot(x, z);
+				biome = OBanDo.ten(c.boPhanGiai().getBiome(x, c.yBiome(y), z));
+			}
+		}
+		JsonObject o = new JsonObject();
+		o.addProperty("x", x);
+		o.addProperty("z", z);
+		o.addProperty("y", y);
+		o.addProperty("biome", biome);
+		o.addProperty("daToi", toi);
+		return o;
+	}
+
+	/**
+	 * /bando, luồng chính: khởi việc nếu đổi vùng, trả phần đã tìm được kể từ mục `tu`.
+	 * Công khai: tâm và bán kính cố định, chỉ vùng đã tới, dùng lại 10 phút, không đụng việc của quản trị.
+	 */
+	JsonObject xem(JsonObject b) {
+		var c = chieu(b);
+		boolean ck = congKhai(b);
+		int tu = Math.max(0, Bridge.so(b, "tu", 0));
+		long gio = System.currentTimeMillis();
+		Viec v;
+		if (ck) {
+			v = viecChung.get(c.id);
+			if (v == null || v.xong && gio - v.luc > CU_MS) {
+				var p = server.getRespawnData().pos();
+				boolean chinh = c.w.dimension() == Level.OVERWORLD;
+				var cu = v;
+				v = new Viec(c.w, chinh ? p.getX() : 0, chinh ? p.getZ() : 0, R_TOI_DA, true);
+				// vùng đã tới chỉ rộng thêm: giữ thứ tự cũ, mục mới nối đuôi, để chỉ số `tu` trang đang cầm vẫn đúng
+				if (cu != null) v.ds.addAll(cu.ds);
+				viecChung.put(c.id, v);
+				luong.execute(v);
+			}
+		} else {
+			int r = Math.clamp(Bridge.so(b, "r", 3000), 64, R_TOI_DA);
+			int x = toaDo(b, "x"), z = toaDo(b, "z");
+			String khoa = c.id + " " + x + " " + z + " " + r;
+			v = viec.get(khoa);
+			// kết quả cũ quá 10 phút thì quét lại khi trang hỏi lại từ đầu
+			if (v == null || tu == 0 && v.xong && gio - v.luc > CU_MS) {
+				v = new Viec(c.w, x, z, r, false);
+				viec.put(khoa, v);
+				while (viec.size() > VIEC_TOI_DA) viec.pollFirstEntry().getValue().huy = true;
+				luong.execute(v);
+			}
+		}
+		boolean xong = v.xong; // đọc trước danh sách, để "xong" không đi kèm danh sách thiếu
+		JsonObject o = new JsonObject();
+		if (!ck) o.addProperty("seed", Long.toString(c.w.getSeed()));
+		o.addProperty("chieu", c.id);
+		o.add("chieuCo", chieuCo());
+		o.addProperty("x", v.x);
+		o.addProperty("z", v.z);
+		o.addProperty("r", v.r);
+		o.addProperty("xong", xong);
+		o.addProperty("tienDo", xong ? 1 : Math.min(0.99, Math.round(100.0 * v.lam / v.tong) / 100.0));
+		JsonArray ds = new JsonArray();
+		var chup = List.copyOf(v.ds); // luồng bản đồ có thể vừa bớt dấu nên đọc trên bản sao
+		int tong = chup.size();
+		for (int i = tu; i < tong; i++) {
+			CongTrinh t = chup.get(i);
+			JsonObject m = new JsonObject();
+			m.addProperty("id", t.id);
+			m.addProperty("ten", ten(t.id));
+			m.addProperty("nhom", nhom(t.id, c.id));
+			m.addProperty("x", t.x);
+			m.addProperty("z", t.z);
+			m.addProperty("boss", coBoss(t.id));
+			m.addProperty("daSinh", t.daSinh);
+			ds.add(m);
+		}
+		o.add("ds", ds);
+		o.addProperty("tong", tong);
+		o.addProperty("cat", v.cat);
+		o.add("nguoi", ck ? new JsonArray() : nguoi(c.id));
+		JsonArray canCu = new JsonArray();
+		if (!ck) canCu(canCu, c.id);
+		o.add("canCu", canCu);
+		o.add("diemSinh", diemSinh());
 		return o;
 	}
 
 	// ---------- Tên và nhóm ----------
-	/** Khớp theo đường dẫn của mã, mục đầu tiên chứa chuỗi là lấy. */
+	/** Bảng src/congtrinh.json đóng trong jar: cùng nguồn với trang bản đồ. */
+	private static final Map<String, JsonObject> CT = docBang();
+
+	private static Map<String, JsonObject> docBang() {
+		Map<String, JsonObject> m = new HashMap<>();
+		try (var in = BanDo.class.getResourceAsStream("/congtrinh.json")) {
+			JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject().getAsJsonObject("ct")
+				.entrySet().forEach(e -> m.put(e.getKey(), e.getValue().getAsJsonObject()));
+		} catch (Exception e) {
+			Bridge.LOG.error("[BanDo] khong doc duoc congtrinh.json, thieu ten va co boss: {}", e.toString());
+		}
+		return m;
+	}
+
+	/** Dự phòng cho công trình chưa có trong bảng: khớp theo đường dẫn của mã, mục đầu tiên chứa chuỗi là lấy. */
 	private static final String[][] TEN = {
 		{"village_plains", "Làng đồng bằng"}, {"village_desert", "Làng sa mạc"}, {"village_savanna", "Làng thảo nguyên"}, {"village_snowy", "Làng tuyết"}, {"village_taiga", "Làng rừng thông"},
 		{"village", "Làng"}, {"pillager_outpost", "Tiền đồn kẻ cướp"}, {"outpost", "Tiền đồn"}, {"mansion", "Biệt phủ rừng"}, {"ancient_city", "Thành cổ (Warden)"}, {"trial_chambers", "Phòng thử thách"},
@@ -281,6 +624,8 @@ final class BanDo {
 		{"ruined_portal", "Cổng Nether đổ"}, {"trail_ruins", "Phế tích lối mòn"}, {"fortress", "Pháo đài Nether"}, {"bastion", "Tàn tích Bastion"}, {"nether_fossil", "Hoá thạch Nether"}, {"end_city", "Thành phố End"}};
 
 	static String ten(String id) {
+		var c = CT.get(id);
+		if (c != null && c.has("ten")) return c.get("ten").getAsString();
 		String duong = id.substring(id.indexOf(':') + 1);
 		if (id.startsWith("minecraft:")) for (String[] t : TEN) if (duong.startsWith(t[0])) return t[1];
 		String dep = duong.substring(duong.lastIndexOf('/') + 1).replace('_', ' ');
@@ -302,13 +647,10 @@ final class BanDo {
 		return "khac";
 	}
 
-	private static final Set<String> MOD_BOSS = Set.of("elkonia", "elkonia_pc", "illager_arena", "mcendgame", "roguelike", "roguelike_dungeons");
-
-	/** Nơi gặp boss hoặc quái trùm: theo mod trong quantri-boss.json và loại công trình của trò chơi. */
+	/** Công trình có boss thật, theo bảng (không đoán theo tên). */
 	static boolean coBoss(String id) {
-		int i = id.indexOf(':');
-		return i > 0 && (MOD_BOSS.contains(id.substring(0, i))
-			|| chua(id.substring(i + 1), "fortress", "bastion", "monument", "ancient_city", "stronghold", "end_city", "trial_chamber", "mansion", "boss", "arena"));
+		var c = CT.get(id);
+		return c != null && c.has("boss") && c.get("boss").getAsBoolean();
 	}
 
 	private static boolean chua(String s, String... tu) {

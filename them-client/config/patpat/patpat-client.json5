@@ -1,0 +1,4 @@
+{
+  "version": "1.0.2",
+  "main": { "patCombination": { "attributeKey": "key.keyboard.left.alt", "key": "key.mouse.right" } }
+}

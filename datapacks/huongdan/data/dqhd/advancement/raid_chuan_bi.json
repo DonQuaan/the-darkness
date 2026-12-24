@@ -4,7 +4,7 @@
    "id": "minecraft:bell"
   },
   "title": "Chuẩn bị đón raid",
-  "description": "Cứ 10 ngày game có một raid quái đánh úp vào nhà. Dựng tường, thủ sẵn khiên, đồ ăn, mũi tên.",
+  "description": "Chuông sáng thì cả nhóm rung để đánh raid. Dựng tường, thủ sẵn khiên, đồ ăn, mũi tên.",
   "announce_to_chat": false,
   "frame": "task"
  },

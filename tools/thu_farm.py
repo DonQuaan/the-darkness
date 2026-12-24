@@ -23,7 +23,7 @@ GITBASH = "C:/Program Files/Git/bin/bash.exe"
 WSL = ["wsl.exe", "-d", "Ubuntu-24.04", "-u", "root", "-e"]
 CARPET_API = "https://api.modrinth.com/v2/project/carpet/version?game_versions=%5B%2226.4.1%22%5D&loaders=%5B%22fabric%22%5D"
 BASE_SLUGS = ["fabric-api", "collective", "tree-harvester", "quickleafdecay", "clumps", "appleskin", "lithium",
-              "ferrite-core", "chunky", "trade-cycling", "infinite-trading", "blossomtpa", "farmers-delight-refabricated",
+              "ferrite-core", "chunky", "trade-cycling", "infinite-trading", "farmers-delight-refabricated",
               "travelersbackpack", "waystones", "repurposed-structures-fabric", "structory", "structory-towers", "nullscape",
               "formations-nether", "mes-moogs-end-structures", "moogs-voyager-structures", "true-ending"]
 OW, NE, EN = "minecraft:overworld", "minecraft:the_nether", "minecraft:the_end"
@@ -433,7 +433,7 @@ class Srv:
 
     def dokho(self, bac):
         """Đặt bậc độ khó của mod quantri bằng cách tua ngày (bậc = ngày / 7), rồi đọc lại bằng lệnh /dokho."""
-        self.c(f"time add {7 * bac}d" if bac else "dokho datlai")
+        self.c(f"time add {7 * bac}d" if bac else "dokho datlai 0")
         self.sprint(100)
         return self.c("dokho")
 

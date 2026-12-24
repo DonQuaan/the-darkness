@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:stone_sword"
+  },
+  "title": "Boss vừa",
+  "description": "Mạnh hơn nhóm dễ. Đánh con nào trước cũng được. Nên mặc đủ giáp sắt.",
+  "announce_to_chat": false,
+  "frame": "task",
+  "show_toast": false
+ },
+ "criteria": {
+  "c0": {
+   "trigger": "minecraft:tick"
+  }
+ },
+ "requirements": [
+  [
+   "c0"
+  ]
+ ],
+ "parent": "dqhd:root"
+}

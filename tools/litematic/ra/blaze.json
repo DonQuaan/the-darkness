@@ -1,0 +1,32 @@
+{
+ "ten": "blaze",
+ "chieu": "overworld",
+ "kichThuoc": [
+  21,
+  29,
+  13
+ ],
+ "choDung": [
+  8,
+  10,
+  6
+ ],
+ "congTac": [
+  10,
+  11,
+  7
+ ],
+ "kho": "25 rương đôi que quỷ lửa dưới phòng đánh (xuống bằng thang), đồ lạ và đồ tràn huỷ bằng lava",
+ "yeuCauCho": "Overworld (Nether không dùng được: nước bay hơi), tránh sông/biển. Hộp 21 x 29 x 13 (x, y, z); sàn phòng đánh ở cao 9 tính từ góc dán, kho nằm dưới sàn đó. Đặt ngầm được (file chỉ dọn ruột máy).",
+ "nangSuat": "khoảng 2.350-2.600 que quỷ lửa/giờ khi chém liên tục bằng kiếm Looting III + Lưỡi Quét (đo 2.353 trong 18.000 tick, 2.589 trong 72.000 tick, 2.643 sau nạp lại chunk, bằng người chơi giả; người thật chém thưa hơn thì ít hơn); khoảng 70 cấp XP trong giờ đầu",
+ "msptThem": 0.5,
+ "cachDung": [
+  "Dán bằng /place template thì gõ lệnh HAI lần liền (lần đầu vài linh kiện có thể rụng). Không cần đổ nước hay nạp gì",
+  "Vào cửa gỗ phía đông, đứng ô bê tông vàng, quay mặt vào khe",
+  "Gạt cần cạnh cửa: đèn trong buồng tắt, máy chạy",
+  "Chém vào khe bằng kiếm Looting III + Lưỡi Quét, đợi thanh đòn đầy rồi chém. Đừng đứng chỗ khác khi chém",
+  "Lấy que: xuống thang góc phòng, mở 25 rương đôi",
+  "Nghỉ: gạt tắt cần, chém nốt con còn lại. Để bật mà không chém thì quỷ dồn tới khoảng 50 con (vẫn không bắn được)",
+  "Đừng đặt đuốc trong hay sát buồng quỷ: sáng là spawner ngừng"
+ ]
+}

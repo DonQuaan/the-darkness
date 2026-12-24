@@ -5,14 +5,16 @@ Gọi từ tools/mods.py. Chạy riêng để kiểm file đã đóng:  python t
 import hashlib, io, json, pathlib, random, struct, sys, urllib.request, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PACK_VERSION = "0.13.0"
+PACK_VERSION = "1.0.0"
 MC, LOADER = "26.4.1", "0.20.1"
 DATA_VERSION = 5141  # world_version của 26.4.1 (version.json trong client.jar)
 RP_FORMAT = (104, 0)  # pack_version.resource của 26.4.1
 DIA_CHI = "example.com"
 TRANG = "https://files.example.com"
 TEN_SERVER = "Server bạn bè"
-RAM_GB = 6  # mức khuyên dùng
+# Gói tải kèm nhưng để tắt {nặng: bản nhẹ đang bật}: bộ cài tự đổi sang bản nặng trên máy từ 16 GB RAM
+GOI_TUY_CHON = {"faithful-64x": "faithful-32x"}
+CO_GON = "-XX:+UseCompactObjectHeaders"  # Java 25, bớt khoảng 0,5 GB bộ nhớ game (đo 23/12); cai-dat.ps1 cũng đặt
 TONG_MB = 0  # tổng dung lượng tải, tính lúc đóng gói
 
 
@@ -87,12 +89,12 @@ def servers_dat():
 
 
 def huong_dan(so_mod, tunnel, packs):
-    ram = RAM_GB
     ds = ", ".join(packs)
     return f"""HƯỚNG DẪN VÀO SERVER BẠN BÈ  (Minecraft {MC}, Fabric {LOADER}, Java 25)
 Địa chỉ server: {DIA_CHI}
 Gói này có {so_mod} mod. Dùng ĐÚNG một trong ba cách dưới đây, không trộn. Bản mới nhất luôn ở {TRANG}
-Máy nên có từ 8 GB RAM trở lên. Cấp cho game {ram} GB (ít nhất 4 GB; thử thực tế: dữ liệu game chiếm khoảng 1,3 GB, còn lại là đệm).
+Máy nên có từ 8 GB RAM trở lên. Cấp cho game theo RAM máy: máy 8 GB thì cấp 4 GB, máy 12 GB thì 5 GB, máy từ 16 GB thì 6 GB.
+Đo trên máy thử: lúc nạp game cần gần 4 GB (cấp 3 GB là hết bộ nhớ), vào game rồi dùng khoảng 2 GB. Máy 8 GB nên đóng trình duyệt khi chơi.
 
 ======================================================================
 CÁCH NHANH NHẤT - TỰ CÀI (Windows, dùng được với Prism, Legacy, TLauncher, launcher chính thức)
@@ -108,7 +110,8 @@ CÁCH A - PRISM LAUNCHER (dễ nhất: tự tải mod, tự cài Fabric)
 2. Bật tự tải Java: Settings (thanh trên cùng) > Java > tick "Autodetect Java version" và "Auto-download Mojang Java". Prism sẽ tự tải Java 25 lúc chạy game. (Muốn cài tay: Temurin 25 tại https://adoptium.net)
 3. Bấm "Add Instance" > cột trái chọn "Import" > chọn file mods-cho-ban-be.mrpack (có sẵn trong file zip này) > OK. Chờ launcher tải mod (khoảng {TONG_MB} MB, cần mạng).
    Prism tự dùng Minecraft {MC} + Fabric Loader {LOADER}, có sẵn mục server "{TEN_SERVER}" ({DIA_CHI}) và bật sẵn gói hình.
-4. Cấp RAM: chuột phải instance > Edit > Settings > tick "Java" > "Memory" > "Maximum memory allocation" = {ram * 1024} MiB ({ram} GB). Đừng đặt quá nửa RAM máy.
+4. Cấp RAM: chuột phải instance > Edit > Settings > tick "Java" > "Memory" > "Maximum memory allocation" = 4096 (máy 8 GB), 5120 (12 GB) hoặc 6144 (từ 16 GB).
+   Cùng chỗ đó, tick "Java arguments" rồi dán: {CO_GON}  (bớt khoảng 0,5 GB bộ nhớ).
 5. Bấm Launch. Vào Multiplayer > {TEN_SERVER}.
 
 ======================================================================
@@ -121,22 +124,30 @@ CÁCH B - LEGACY LAUNCHER (hoặc launcher thường khác)
    - "Location" phải trỏ đúng thư mục game của launcher (Legacy Launcher: nút hình thư mục ở màn hình chính, hoặc Preferences > Minecraft > Game folder). Bấm Install.
    - LƯU Ý: mục "Fabric" có sẵn trong danh sách của Legacy Launcher có thể mới chỉ có bản 26.4, KHÔNG dùng được. Phải là {MC}.
 3. Mở lại launcher, chọn phiên bản fabric-loader-{LOADER}-{MC} (không thấy thì vào Preferences > Minecraft > Version list, tick "Modified" và bỏ tick "Only installed").
-4. Mở thư mục game (nút hình thư mục). Nếu launcher đang bật Subfolders thì dùng thư mục của phiên bản đó. Xoá hoặc đổi tên thư mục "mods" cũ, rồi chép các thư mục "mods", "resourcepacks", "shaderpacks" và "config" trong file zip này vào đó.
-5. Cấp RAM: Preferences > Launcher & game preferences > Minecraft > "Memory (RAM)" = {ram} GB (gõ {ram * 1024}). Mục Java để "Recommended".
+4. Mở thư mục game (nút hình thư mục). Nếu launcher đang bật Subfolders thì dùng thư mục của phiên bản đó. Xoá hoặc đổi tên thư mục "mods" cũ, rồi chép các thư mục "mods", "resourcepacks", "shaderpacks" trong file zip này vào đó.
+   Chép tiếp thư mục "config": Windows hỏi trùng tệp thì chọn "Bỏ qua" (Skip), đừng chọn thay thế, kẻo mất cài đặt bạn đã chỉnh.
+5. Cấp RAM: Preferences > Launcher & game preferences > Minecraft > "Memory (RAM)" = 4096 (máy 8 GB), 5120 (12 GB) hoặc 6144 (từ 16 GB). Mục Java để "Recommended".
+   Có ô "JVM arguments" thì dán thêm: {CO_GON}
 6. Mở game > Options > Resource Packs: bấm lần lượt từng gói theo đúng thứ tự này để chuyển sang cột bên phải (gói bấm sau nằm trên): {ds}. Gói nào báo "made for another version" cứ bấm Yes. Bấm Done.
+   Faithful 64x (nét gấp đôi, tốn bộ nhớ hơn) để tắt sẵn. Máy từ 16 GB muốn dùng: bật nó vào đúng chỗ Faithful 32x (ngay dưới Fresh Animations), tắt 32x.
 7. Multiplayer > Add Server > Server Address: {DIA_CHI} > Done > chọn server.
 
 ======================================================================
 MỚI Ở BẢN NÀY
 ======================================================================
-* Boss riêng: gõ /boss để nhận sách hướng dẫn 12 boss (nơi ở, lễ vật, cách gọi). Hạ boss lần đầu được cộng tim vĩnh viễn, có món huyền thoại và sách phù phép.
-* 30 phù phép mới, trong rương, từ boss và thủ thư bậc cao. Đọc tác dụng ngay trên món đồ hoặc trong JEI.
-* Quái tự nhiên có con yếu, có con mạnh. Càng nhiều ngày càng dễ gặp con mạnh: hạt xanh là tinh nhuệ, hạt đỏ là hung thần.
-* Chết vì zombie thì một xác sống mặc đồ y hệt bạn xuất hiện. Đồ thật vẫn còn trong túi bạn.
-* Elytra: pháo hoa đẩy lâu gấp đôi, camera nghiêng khi rẽ, bay ngang lửa hoặc dung nham được khí nóng nâng lên. Chưa có Elytra thì chế Hang Glider (tàu lượn) để lượn từ trên cao.
-* Bê đồ (Carry On): tay không, giữ Shift trái rồi chuột phải vào rương, lò hoặc con vật. Ping chỉ chỗ cho bạn bè: phím nằm trong Options > Controls, mục Ping Wheel.
-* Bùn, máu, bụi trên màn hình khi trúng đòn là hiệu ứng. Khó chịu thì tắt trong Mods > EnhancedVisuals.
-* Quặng mới (ruby, sapphire, onyx...) và công trình mới chỉ có ở vùng chưa ai tới. Thiên thạch rơi ban đêm mang đá mặt trời, mặt trăng.
+* PHẢI CÀI LẠI gói mới này thì mới vào được server. Cài bằng file .bat hoặc .mrpack là xong. Chép tay thư mục config thì chỉ chép những tệp máy chưa có, đừng đè cài đặt của bạn.
+* Bấm G: màn "Giờ làm gì?". Xem việc nên làm, rủ bạn, tới chỗ bạn, về nhà, quay lại.
+* Gõ /nha để về nhà (đứng yên 3 giây).
+* Đũa xây: bấm Y để mở bảng, End để ghim, Home để huỷ chọn, ] để mở bảng khối. Một lần đặt: đũa gỗ 16 khối, đũa đá và đồng 32, đũa sắt 64, đũa tốt hơn 128. Không đặt được cây trồng, tổ ong, thùng ủ và vạc đầy.
+* Đào quặng: giữ Shift thì vỡ cả mạch, tối đa 32 khối.
+* Túi đồ: bấm chuột giữa để sắp xếp túi hoặc rương. Rê chuột vào hộp Shulker là thấy đồ bên trong.
+* Vắng người hoặc cả nhóm treo máy ban ngày thì trời đứng yên. Cột dịch chuyển ai đặt cũng dùng chung được.
+* Cưỡi rồng: hai chiêu dời sang phím ; và ' (dấu chấm phẩy và dấu nháy).
+* Bản vẽ .litematic (BuildPrint): chép file vào thư mục schematics trong thư mục game, bấm Insert để mở bảng.
+* Bản đồ: bấm J. Danh sách điểm đánh dấu mở bằng nút ngay trong bản đồ đó.
+* Máy farm mở dần, đọc biển ở máy. Raid không tự tới: chuông sáng, ai rung thì mới đánh.
+* Boss: vào lần đầu được phát Sổ Tay Săn Boss. Hạ boss lần đầu được thêm tim vĩnh viễn.
+* Hiệu ứng để mức nhẹ sẵn. Muốn tắt: Options > Video Settings > Particles = Minimal; máu và bụi trên màn hình tắt ở Mods > EnhancedVisuals; shader bật tắt bằng phím K.
 
 ======================================================================
 LỖI HAY GẶP
@@ -146,13 +157,13 @@ LỖI HAY GẶP
 * Màn hình lỗi "Incompatible mods" / sai phiên bản: phải đúng Minecraft {MC} và Fabric Loader {LOADER}.
 * Game đóng ngay khi mở và báo trùng hoặc thiếu mod: trong thư mục mods còn mod cũ. Xoá hết file trong mods rồi chép lại từ đầu. Với Prism, tạo instance mới bằng file .mrpack, đừng chép chồng.
 * Bị đá khỏi server với chữ "registry" hoặc "missing": thiếu một mod trong gói. Chép đủ thư mục mods, đừng bỏ bớt file nào.
-* "Out of memory", giật lag, game tự tắt: tăng RAM theo bước cấp RAM (tối đa nửa RAM máy), đóng bớt chương trình khác.
+* "Out of memory", giật lag, game tự tắt: cấp đúng mức RAM ở bước cấp RAM, dán thêm cờ {CO_GON}, dùng gói Faithful 32x, đóng bớt chương trình khác.
 * Game báo cần Java mới hơn (Java 25): chọn Java "Recommended" (tự tải) trong launcher, hoặc cài Temurin 25.
-* Máy yếu, giật vì đồ hoạ: bấm phím K trong game để tắt/bật shader, phím O để chọn shader khác. Có sẵn 4 bộ: Complementary Unbound (đẹp và cân bằng, mặc định), Solas (fantasy), Reverie (rất đẹp, cần card mạnh), Light (nhẹ nhất). Cách khác: tắt bớt gói hình 64x trong Options > Resource Packs.
+* Shader để tắt sẵn cho nhẹ (bộ cài .bat tự bật nếu máy có card rời). Bấm K để bật/tắt, O để chọn: Complementary Unbound (đẹp và cân bằng), Solas (fantasy), Reverie (rất đẹp, cần card mạnh), Light (nhẹ nhất). Vẫn giật: tắt bớt gói hình trong Options > Resource Packs.
 * Hình ảnh vỡ, đen hoặc game văng khi bật shader: bấm K để tắt, cập nhật driver card đồ hoạ.
 * Vật phẩm của mod hiện ô vuông tím đen hoặc sai hình: chưa bật gói hình ({ds}) trong Options > Resource Packs.
 
-Lệnh trong game: /tpa <tên bạn> để xin dịch chuyển.
+Lệnh trong game: /tp <tên bạn> để tới chỗ bạn mình, /nha để về nhà, /viec để xem "Giờ làm gì?" bằng chữ.
 """
 
 
@@ -187,7 +198,7 @@ def dong_goi(client_dir, client_lock, tunnel_dir, them_client, goi_dir, goi_lock
         index_files.append({"path": "mods/" + f["filename"], "hashes": {"sha1": f["hashes"]["sha1"], "sha512": f["hashes"]["sha512"]},
                             "env": {"client": "required", "server": "unsupported"}, "downloads": [f["url"]], "fileSize": f["size"]})
     packs, ngoai = [], {}
-    for loai, _, f in goi_lock:
+    for loai, slug, f in goi_lock:
         p = pathlib.Path(goi_dir) / f["filename"]
         data = p.read_bytes()
         if sha(data, "sha512") != f["hashes"]["sha512"] or sha(data, "sha1") != f["hashes"]["sha1"]:
@@ -195,7 +206,7 @@ def dong_goi(client_dir, client_lock, tunnel_dir, them_client, goi_dir, goi_lock
         ngoai[f"{loai}/{p.name}"] = p
         index_files.append({"path": f"{loai}/{p.name}", "hashes": {"sha1": f["hashes"]["sha1"], "sha512": f["hashes"]["sha512"]},
                             "env": {"client": "required", "server": "unsupported"}, "downloads": [f["url"]], "fileSize": f["size"]})
-        if loai == "resourcepacks":
+        if loai == "resourcepacks" and slug not in GOI_TUY_CHON:
             packs.append(p.name)
     tunnel = sorted(pathlib.Path(tunnel_dir).glob("duongham-*.jar"))
     if len(tunnel) != 1:
@@ -260,7 +271,7 @@ def goi_lech(p):
 def options_mrpack(packs, lech):
     """options.txt cho instance MỚI của Prism (không có trong zip: không đè cài đặt của người ta): bật sẵn gói hình, bỏ màn hình trợ năng lần đầu."""
     ds = ",".join(json.dumps(f"file/{p}") for p in packs)
-    return f'version:{DATA_VERSION}\nresourcePacks:["vanilla","fabric",{ds}]\nincompatibleResourcePacks:[{",".join(json.dumps(f"file/{p}") for p in lech)}]\nonboardAccessibility:false\nskipMultiplayerWarning:true\n'
+    return f'version:{DATA_VERSION}\nresourcePacks:["vanilla","fabric",{ds}]\nincompatibleResourcePacks:[{",".join(json.dumps(f"file/{p}") for p in lech)}]\nonboardAccessibility:false\nskipMultiplayerWarning:true\nrenderDistance:8\n'  # server chỉ gửi 8 chunk, để mặc định 12 chỉ tốn máy
 
 
 def kiem(mr_path, mau=6):

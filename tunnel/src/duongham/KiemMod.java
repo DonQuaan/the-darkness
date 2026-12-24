@@ -34,6 +34,8 @@ public final class KiemMod implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		CauHinh.doc(FabricLoader.getInstance().getConfigDir().resolve("duongham.json"));
+		Goi.khoiDong();
+		Phim.khoiDong();
 		lamMoi();
 	}
 

@@ -1,0 +1,1261 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Bản đồ server</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--nen:#000;--mat:#0c0d0f;--vien:#2c2f36;--vien2:#4a4f59;--chu:#f2f3f5;--mo:#9aa0ab;--do:#ff5a5a;--vang:#ffd54a;--mono:ui-monospace,Consolas,monospace}
+html,body{height:100%;overflow:hidden;background:var(--nen);color:var(--chu);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button,select,input[type=number],input[type=search]{background:var(--mat);border:1px solid var(--vien);border-radius:8px;padding:6px 10px;min-height:34px}
+button{cursor:pointer;user-select:none}button:hover{border-color:var(--chu)}button:disabled{opacity:.4;cursor:default}
+button.on,button[aria-pressed=true]{background:var(--chu);color:#000;border-color:var(--chu)}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+.mo{color:var(--mo)}.xau{color:var(--do)}.nho{font-size:12px}.so{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.hang{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mo);font-weight:600}
+
+#app{display:flex;height:100%;height:100dvh}
+#ben{width:324px;flex:none;display:flex;flex-direction:column;border-right:1px solid var(--vien);background:var(--nen);min-height:0;z-index:6}
+#tay{display:none}
+#than{flex:1;overflow:auto;min-height:0;overscroll-behavior:contain}
+.muc{padding:12px;border-bottom:1px solid var(--vien);display:flex;flex-direction:column;gap:8px}
+.muc>.dau{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#chieu{width:100%}
+#fquet{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+#fquet select{grid-column:1/-1}#fquet label{font-size:11px;color:var(--mo);display:flex;flex-direction:column;gap:2px}
+#fquet input{width:100%;font-family:var(--mono);color:var(--chu);font-size:13px}#fquet button{grid-column:1/-1}
+#tiendo{height:3px;background:var(--vien);border-radius:2px;overflow:hidden}#tiendo i{display:block;height:100%;width:0;background:var(--chu);transition:width .3s}
+.truot{display:grid;grid-template-columns:62px 1fr 36px;align-items:center;gap:8px;font-size:12px}
+.truot input{width:100%;accent-color:#fff}.truot span:last-child{text-align:right;color:var(--mo)}
+.kiem{display:flex;gap:8px;align-items:center;font-size:12px;cursor:pointer}.kiem input{width:16px;height:16px;accent-color:#fff}
+#tim{width:100%}
+#cap{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#cap button{display:flex;align-items:center;gap:6px;padding:4px 8px;font-size:12px;text-align:left;opacity:.45}
+#cap button[aria-pressed=true]{opacity:1;background:var(--mat);color:var(--chu);border-color:var(--vien2)}
+#cap canvas{width:20px;height:20px;flex:none}#cap span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cap em{font-style:normal;color:var(--mo);font-family:var(--mono);font-size:11px}
+#nhom{flex:1;min-width:0}
+#ds{list-style:none}
+#ds li button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-radius:0;border-bottom:1px solid #17191d;padding:7px 12px;background:none;color:var(--chu)}
+#ds li button:hover{background:#15171b}#ds li button.chon{background:#22262d}
+#ds canvas{width:22px;height:22px;flex:none}
+#ds .ten{display:block;font-weight:500}#ds .phu{display:block;font-size:12px;color:var(--mo)}
+#dsrong{padding:16px 12px;color:var(--mo)}
+
+#vung{position:relative;flex:1;min-width:0;min-height:0;overflow:hidden;background:#07080a}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#map.keo{cursor:grabbing}#map:focus-visible{outline-offset:-3px}
+.noi{position:absolute;background:rgba(8,9,11,.88);border:1px solid var(--vien);border-radius:10px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#lop{left:10px;top:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;z-index:3;max-width:calc(100% - 66px)}
+.doan{display:flex;gap:2px;padding:3px;background:rgba(8,9,11,.9);border:1px solid var(--vien);border-radius:11px;max-width:100%}
+.doan button{border-color:transparent;background:none;white-space:nowrap;min-height:30px;padding:4px 10px}
+.doan button[aria-pressed=true]{background:var(--chu);color:#000}
+.doan.phu button{font-size:12px;min-height:26px;padding:2px 9px}
+.doan.phu button[aria-pressed=true]{background:#3a3f49;color:#fff}
+#thuphong{right:10px;top:10px;display:flex;flex-direction:column;gap:2px;padding:3px;z-index:3}
+#thuphong button{width:34px;height:34px;padding:0;font-size:18px;line-height:1;border-color:transparent;background:none}
+#thuphong button:hover{border-color:var(--chu)}
+#giai{left:10px;bottom:10px;width:250px;max-height:calc(100% - 190px);overflow:auto;padding:8px 10px;z-index:2;font-size:12px}
+#giai summary{cursor:pointer;font-weight:600;font-size:12px;list-style:none;display:flex;justify-content:space-between}
+#giai summary::after{content:"▸";color:var(--mo)}#giai[open] summary::after{content:"▾"}
+#giai summary::-webkit-details-marker{display:none}
+#giai h2{margin:10px 0 4px}
+.dai{height:10px;border-radius:3px;border:1px solid #0006}
+.vach{display:flex;justify-content:space-between;color:var(--mo);font-family:var(--mono);font-size:10px;margin-top:2px}
+.mau{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
+.mau div,.kh div{display:flex;gap:6px;align-items:center;min-width:0}
+.mau i{width:11px;height:11px;border-radius:3px;flex:none}.mau span{min-width:0;line-height:1.25;overflow-wrap:break-word}
+.kh{display:grid;grid-template-columns:1fr 1fr;gap:3px 8px}.kh span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kh canvas{width:18px;height:18px;flex:none}
+#doc{right:10px;bottom:10px;padding:7px 11px;font-size:12px;min-width:200px;max-width:280px;z-index:2;pointer-events:none}
+#doc b{font-weight:600;display:block;font-size:13px}
+#baohieu{left:50%;bottom:12px;transform:translateX(-50%);padding:5px 12px;font-size:12px;z-index:2;white-space:nowrap;pointer-events:none}
+#baohieu:empty{display:none}
+#baohieu.quay::before{content:"";display:inline-block;width:10px;height:10px;border:2px solid var(--vien2);border-top-color:#fff;border-radius:50%;margin-right:7px;vertical-align:-1px;animation:quay .8s linear infinite}
+@keyframes quay{to{transform:rotate(360deg)}}
+#phu{position:absolute;inset:0;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.72);z-index:4;text-align:center}
+#phu>div{max-width:360px;display:flex;flex-direction:column;gap:10px;align-items:center}
+#phu b{font-size:17px}
+
+#the{position:absolute;right:10px;top:10px;bottom:10px;width:370px;max-width:calc(100% - 20px);display:flex;flex-direction:column;z-index:5;overflow:hidden;background:rgba(8,9,11,.96)}
+#the .dau{display:flex;gap:10px;padding:12px;border-bottom:1px solid var(--vien);align-items:flex-start}
+#the .dau canvas{width:34px;height:34px;flex:none}
+#the h1{font-size:16px;line-height:1.3}
+#the .than{overflow:auto;padding:12px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}
+#the .dong{flex:none;width:32px;height:32px;min-height:0;padding:0}
+.the-nhan{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--vien2);border-radius:999px;padding:1px 9px;font-size:12px}
+.loot{color:var(--vang);letter-spacing:2px}.loot i{font-style:normal;color:#4a4636}
+.toithieu{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px}.toithieu dt{color:var(--mo)}
+.quai{display:flex;flex-wrap:wrap;gap:4px}.quai span{border:1px solid var(--vien2);border-radius:6px;padding:1px 8px;font-size:12px}
+#the ul,#the ol{padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.canhbao{border:1px solid var(--do);border-radius:8px;padding:8px 10px;font-size:13px;background:#2a0b0b}
+.hanhdong{border-top:1px solid var(--vien);padding:10px 12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.hanhdong select{flex:1;min-width:90px}.hanhdong .ghi{width:100%;font-size:12px}.hanhdong .ghi:empty{display:none}
+
+@media(max-width:760px){
+#app{display:block;position:relative}
+#vung{position:absolute;inset:0 0 52px 0}
+#ben{position:absolute;left:0;right:0;bottom:0;width:auto;height:52px;border-right:0;border-top:1px solid var(--vien2);border-radius:14px 14px 0 0;transition:height .22s}
+#ben.mo-ra{height:72%}
+#tay{display:flex;align-items:center;justify-content:space-between;gap:8px;height:52px;flex:none;border:0;border-bottom:1px solid var(--vien);border-radius:14px 14px 0 0;background:none;padding:0 16px;color:var(--chu);text-align:left;position:relative}
+#tay::before{content:"";position:absolute;top:6px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--vien2)}
+#ben:not(.mo-ra) #than{visibility:hidden}
+button,select,input[type=number],input[type=search]{min-height:40px}
+input[type=search],input[type=number],select{font-size:16px}
+#cap button{min-height:40px}
+#lop{left:8px;top:8px;max-width:calc(100% - 62px)}
+.doan button{padding:4px 8px;font-size:13px;min-height:34px}.doan.phu button{min-height:30px;font-size:12px}
+#thuphong{right:8px;top:8px}
+#giai{left:8px;bottom:8px;width:auto;max-width:230px;max-height:52%}#giai[open]{width:230px}
+#doc{right:8px;bottom:8px;left:auto;min-width:0;max-width:calc(100% - 130px)}
+#giai[open]~#doc{display:none}
+#baohieu{bottom:auto;top:104px}
+#app.xemthe #ben{display:none}#app.xemthe #vung{inset:0}
+#the{left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;max-height:76%;border-radius:14px 14px 0 0;border-width:1px 0 0;border-color:var(--vien2);position:absolute}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div id="app">
+<aside id="ben" aria-label="Bảng điều khiển bản đồ">
+<button type="button" id="tay" aria-expanded="false"><span id="taychu">Công trình · lọc · lớp</span><span aria-hidden="true" id="taymui">▲</span></button>
+<div id="than">
+<div class="muc">
+<div class="dau"><h2>Bản đồ</h2><span id="tt" class="nho mo" role="status">…</span></div>
+<select id="chieu" aria-label="Chiều"></select>
+<form id="fquet" hidden>
+<select id="tam" aria-label="Tâm quét"><option value="base">Quanh căn cứ</option><option value="spawn">Quanh điểm sinh</option><option value="xz">Toạ độ nhập tay</option></select>
+<label>X<input type="number" id="qx" value="0" step="1"></label><label>Z<input type="number" id="qz" value="0" step="1"></label>
+<label>Bán kính<input type="number" id="qr" value="3000" min="64" max="8000" step="1" required></label>
+<button>Quét lại</button></form>
+<div id="tiendo" role="progressbar" aria-label="Tiến độ quét" hidden><i></i></div>
+<div id="tk" class="nho mo" role="status"></div>
+</div>
+<div class="muc">
+<div class="dau"><h2>Công trình</h2><span id="dem" class="nho mo so"></span></div>
+<input type="search" id="tim" placeholder="Tìm theo tên (không cần dấu)" aria-label="Tìm công trình theo tên">
+<div id="cap" role="group" aria-label="Lọc theo cấp độ khó"></div>
+<div class="hang"><button type="button" id="boss" aria-pressed="false">Chỉ nơi có boss</button><select id="nhom" aria-label="Loại công trình"><option value="">Mọi loại</option></select></div>
+</div>
+<div class="muc">
+<h2>Độ mờ lớp nền</h2>
+<label class="truot"><span>Biome</span><input type="range" id="mbiome" min="10" max="100" step="5"><span class="so"></span></label>
+<label class="truot"><span>Địa hình</span><input type="range" id="mdia" min="10" max="100" step="5"><span class="so"></span></label>
+<label class="kiem" id="ktoi"><input type="checkbox" id="toi">Tô tối vùng chưa ai tới</label>
+</div>
+<div class="muc" style="padding-bottom:4px;border-bottom:0"><div class="dau"><h2 id="dsdau">Gần tâm quét nhất</h2><span id="dsdem" class="nho mo so"></span></div></div>
+<ul id="ds"></ul>
+<div id="dsrong" hidden></div>
+</div>
+</aside>
+
+<main id="vung">
+<canvas id="map" tabindex="0" aria-label="Bản đồ: kéo để di chuyển, lăn chuột hoặc chụm hai ngón để thu phóng, phím mũi tên và + − cũng dùng được"></canvas>
+<div id="lop" class="noi">
+<div class="doan" role="group" aria-label="Lớp bản đồ">
+<button type="button" data-lop="dia">Địa hình</button><button type="button" data-lop="biome">Biome</button><button type="button" data-lop="ct">Công trình</button></div>
+<div class="doan phu" id="kieu" role="group" aria-label="Kiểu địa hình">
+<button type="button" data-kieu="cao">Độ cao</button><button type="button" data-kieu="quai">Mật độ quái</button><button type="button" data-kieu="kho">Độ khó</button></div>
+<div class="doan phu" id="nguon" role="group" aria-label="Nguồn mật độ quái">
+<button type="button" data-nguon="tiem">Tiềm năng</button><button type="button" data-nguon="song">Đang sống</button><button type="button" data-nguon="su">Lịch sử</button></div>
+</div>
+<div id="thuphong" class="noi"><button type="button" id="to" aria-label="Phóng to">+</button><button type="button" id="nho" aria-label="Thu nhỏ">−</button><button type="button" id="vetam" aria-label="Về tâm" title="Về tâm">◎</button></div>
+<details id="giai" class="noi"><summary>Chú giải</summary><div id="giaithan"></div></details>
+<div id="doc" class="noi" hidden></div>
+<div id="baohieu" class="noi" role="status"></div>
+<div id="phu" hidden><div><b id="phudau"></b><span id="phuchu" class="mo"></span><button type="button" id="phunut" hidden></button></div></div>
+<section id="the" class="noi" aria-label="Chi tiết công trình" hidden></section>
+</main>
+</div>
+
+<script>
+'use strict';
+// Đường dẫn: ?qt=1 gọi /api/bando[/tam|/o|/nhiet|/diem] (cần khoá); không thì /bd/quet, /bd/tam, /bd/o, /bd/nhiet, /bd/diem (chỉ vùng đã có người tới)
+const QT = new URLSearchParams(location.search).get('qt') === '1';
+const GOC = QT ? '/api/bando' : '/bd';
+const API = { ds: QT ? GOC : GOC + '/quet', tam: GOC + '/tam', o: GOC + '/o', nhiet: GOC + '/nhiet', diem: GOC + '/diem' };
+
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const nut = (label, fn, cls) => { const b = el('button', label, cls); b.type = 'button'; b.onclick = fn; return b; };
+const kep = (v, a, b) => v < a ? a : v > b ? b : v;
+const trongSo = v => Math.round(v).toLocaleString('vi-VN');
+const khongDau = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+const HUONG = ['Bắc', 'Đông Bắc', 'Đông', 'Đông Nam', 'Nam', 'Tây Nam', 'Tây', 'Tây Bắc'];
+const cach = (p, c) => Math.round(Math.hypot(p.x - c.x, p.z - c.z));
+const huong = (p, c) => HUONG[Math.round(Math.atan2(p.x - c.x, c.z - p.z) / (Math.PI / 4) + 8) % 8];
+const TEN_NHOM = { lang: 'Làng', dia_nguc: 'Pháo đài / Bastion', tau: 'Tàu', thap: 'Tháp / tiền đồn', bien: 'Biển', duoi_dat: 'Dưới đất', nether: 'Địa ngục', end: 'The End', khac: 'Khác' };
+const TEN_CHIEU = { 'minecraft:overworld': 'Thế giới thường', 'minecraft:the_nether': 'Địa ngục', 'minecraft:the_end': 'The End' };
+const MAU_CAP = ['#9e9e9e', '#43a047', '#c0ca33', '#ffb300', '#f4511e', '#d500f9'];
+const TEN_CAP = ['Cảnh trang trí', 'Dễ', 'Cẩn thận', 'Khó', 'Rất khó', 'Trùm'];
+
+// ---------- Tuỳ chọn, nhớ giữa các lần mở ----------
+const nho = (() => { try { return JSON.parse(localStorage.getItem('bd.opt')) || {}; } catch { return {}; } })();
+const lop = Object.assign({ dia: false, biome: true, ct: true, kieu: 'cao', nguon: 'tiem', mbiome: 100, mdia: 100, toi: false }, nho.lop);
+// bản công khai không có quái đang sống (sẽ lộ chỗ người chơi đứng)
+if (!QT && lop.nguon === 'song') lop.nguon = 'tiem';
+const loc = { cap: new Set(nho.cap || [1, 2, 3, 4, 5, -1]), boss: false, tim: '', nhom: '' };
+const luu = () => { try { localStorage.setItem('bd.opt', JSON.stringify({ lop, cap: [...loc.cap] })); } catch {} };
+
+// ---------- Trạng thái ----------
+let chieu = 'minecraft:overworld', sanSang = null, saiKhoa = false, loiCuoi = '';
+let tt = null, ct = { capTen: TEN_CAP, ho: {}, ct: {}, toiThieu: [] };
+let quet = null; // {x,z,r} đang hỏi; ketQua giữ phần đã nhận
+let ds = [], info = null, the = 0; // the: đổi chiều hoặc vùng quét thì bỏ câu trả lời cũ
+let nhiet = { o: new Map(), biome: {}, co: false }, ban = 0; // ban: tăng khi dữ liệu tô địa hình đổi
+let chon = null, diem = null, tpCho = '';
+const nhin = { x: 0, z: 0, s: 0.12 };
+
+// ---------- Gọi API ----------
+function khoa(hoi) {
+  let k = localStorage.getItem('mckey');
+  if (!k && hoi) { k = (prompt('Khóa quản trị:') || '').trim(); if (k) localStorage.setItem('mckey', k); }
+  return k || '';
+}
+async function goi(duong, q, body) {
+  const dau = {};
+  if (QT) dau['x-admin-key'] = encodeURI(khoa(false));
+  if (body) dau['content-type'] = 'application/json';
+  const url = duong + (q ? '?' + new URLSearchParams(q) : '');
+  const r = await fetch(url, { method: body ? 'POST' : 'GET', headers: dau, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(25000) });
+  if (r.status === 401) { saiKhoa = true; localStorage.removeItem('mckey'); capNhatPhu(); throw new Error('Sai khóa quản trị'); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || 'Lỗi ' + r.status);
+  return j;
+}
+
+// ---------- Tên và màu biome ----------
+const BIOME_VI = {
+  ocean: 'Đại dương', deep_ocean: 'Đại dương sâu', warm_ocean: 'Biển ấm', lukewarm_ocean: 'Biển âm ấm', deep_lukewarm_ocean: 'Biển âm ấm sâu', cold_ocean: 'Biển lạnh', deep_cold_ocean: 'Biển lạnh sâu', frozen_ocean: 'Biển đóng băng', deep_frozen_ocean: 'Biển băng sâu',
+  river: 'Sông', frozen_river: 'Sông băng', beach: 'Bãi biển', snowy_beach: 'Bãi biển tuyết', stony_shore: 'Bờ đá',
+  plains: 'Đồng bằng', sunflower_plains: 'Đồng hướng dương', snowy_plains: 'Đồng tuyết', ice_spikes: 'Chóp băng', meadow: 'Đồng cỏ núi', cherry_grove: 'Rừng anh đào',
+  forest: 'Rừng', flower_forest: 'Rừng hoa', birch_forest: 'Rừng bạch dương', old_growth_birch_forest: 'Rừng bạch dương già', dark_forest: 'Rừng sồi sẫm', pale_garden: 'Vườn nhợt',
+  taiga: 'Rừng thông', snowy_taiga: 'Rừng thông tuyết', old_growth_pine_taiga: 'Rừng thông già', old_growth_spruce_taiga: 'Rừng vân sam già', grove: 'Lùm thông tuyết',
+  jungle: 'Rừng rậm', sparse_jungle: 'Rừng rậm thưa', bamboo_jungle: 'Rừng tre', swamp: 'Đầm lầy', mangrove_swamp: 'Rừng ngập mặn',
+  desert: 'Sa mạc', savanna: 'Xavan', savanna_plateau: 'Cao nguyên xavan', windswept_savanna: 'Xavan lộng gió',
+  badlands: 'Đất hoang', wooded_badlands: 'Đất hoang có cây', eroded_badlands: 'Đất hoang xói mòn',
+  windswept_hills: 'Đồi lộng gió', windswept_gravelly_hills: 'Đồi sỏi lộng gió', windswept_forest: 'Rừng lộng gió',
+  snowy_slopes: 'Sườn tuyết', frozen_peaks: 'Đỉnh băng', jagged_peaks: 'Đỉnh nhọn', stony_peaks: 'Đỉnh đá', mushroom_fields: 'Đảo nấm',
+  dripstone_caves: 'Hang nhũ đá', lush_caves: 'Hang xanh tốt', deep_dark: 'Vực tối sâu', the_void: 'Hư không',
+  nether_wastes: 'Hoang địa ngục', soul_sand_valley: 'Thung lũng cát linh hồn', crimson_forest: 'Rừng đỏ thẫm', warped_forest: 'Rừng biến dị', basalt_deltas: 'Đồng bằng bazan',
+  the_end: 'Đảo chính End', small_end_islands: 'Đảo nhỏ End', end_midlands: 'Vùng giữa End', end_highlands: 'Cao nguyên End', end_barrens: 'Đất trống End',
+  dappled_forest: 'Rừng đốm', ice_caves: 'Hang băng', sulfur_caves: 'Hang lưu huỳnh' };
+// biome của Biomes O' Plenty và Nullscape (mod đang cài); mod mới thì hiện tên gốc bỏ mã mod
+const BIOME_MOD = {
+  auroral_garden: 'Vườn cực quang', bayou: 'Lạch nước tù', bog: 'Bãi lầy than bùn', cold_desert: 'Sa mạc lạnh', coniferous_forest: 'Rừng lá kim', crag: 'Mỏm đá lởm chởm', crystalline_chasm: 'Vực pha lê', dead_forest: 'Rừng chết', dryland: 'Đất khô hạn', dune_beach: 'Bãi cồn cát',
+  end_corruption: 'Vùng End bị nhiễm', end_flats: 'Đồng bằng End', end_reef: 'Rạn End', end_wilds: 'Hoang dã End', erupting_inferno: 'Hoả ngục phun trào', field: 'Cánh đồng', fir_clearing: 'Trảng rừng linh sam', floodplain: 'Đồng ngập lũ', forested_field: 'Cánh đồng xen rừng', fungal_jungle: 'Rừng rậm nấm',
+  glowing_grotto: 'Động phát sáng', gravel_beach: 'Bãi sỏi', highland: 'Cao nguyên', hot_springs: 'Suối nước nóng', jade_cliffs: 'Vách ngọc bích', lavender_field: 'Đồng oải hương', lush_desert: 'Sa mạc xanh', lush_savanna: 'Xavan xanh tốt', maple_woods: 'Rừng phong', marsh: 'Đầm cỏ',
+  mediterranean_forest: 'Rừng Địa Trung Hải', moor: 'Truông cỏ', muskeg: 'Đầm rêu phương bắc', mystic_grove: 'Lùm cây huyền bí', old_growth_dead_forest: 'Rừng chết cổ thụ', old_growth_woodland: 'Rừng thưa cổ thụ', ominous_woods: 'Rừng điềm gở', orchard: 'Vườn cây ăn quả', origin_valley: 'Thung lũng khởi nguyên', overgrown_greens: 'Đồi cỏ um tùm',
+  pasture: 'Bãi chăn thả', prairie: 'Thảo nguyên cỏ cao', pumpkin_patch: 'Ruộng bí ngô', rainforest: 'Rừng mưa', redwood_forest: 'Rừng gỗ đỏ', rocky_rainforest: 'Rừng mưa núi đá', rocky_shrubland: 'Đồi đá cây bụi', scrubland: 'Trảng cây gai', seasonal_forest: 'Rừng bốn mùa', shrubland: 'Trảng cây bụi',
+  snowblossom_grove: 'Lùm hoa tuyết', snowy_coniferous_forest: 'Rừng lá kim tuyết', snowy_fir_clearing: 'Trảng linh sam tuyết', snowy_maple_woods: 'Rừng phong tuyết', spider_nest: 'Ổ nhện', subtropics: 'Cận nhiệt đới', tropics: 'Nhiệt đới', tundra: 'Đài nguyên', undergrowth: 'Tầng cây rậm Nether', visceral_heap: 'Đống nội tạng',
+  volcanic_plains: 'Đồng tro núi lửa', volcano: 'Núi lửa', wasteland: 'Vùng đất chết', wasteland_steppe: 'Thảo nguyên đất chết', wetland: 'Đất ngập nước', wintry_origin_valley: 'Thung lũng khởi nguyên mùa đông', withered_abyss: 'Vực héo tàn', woodland: 'Rừng thưa',
+  crystal_peaks: 'Đỉnh pha lê End', infestation: 'Vùng End nhiễm ký sinh', shadowlands: 'Vùng bóng tối', void_barrens: 'Đất cằn hư không' };
+function tenBiome(id) {
+  if (!id) return 'Chưa rõ';
+  const i = id.indexOf(':'), mien = id.slice(0, i), duong = id.slice(i + 1);
+  const vi = mien === 'minecraft' ? BIOME_VI[duong] : BIOME_MOD[duong];
+  return vi || duong.split('/').pop().split('_').map(w => w ? w[0].toUpperCase() + w.slice(1) : w).join(' ');
+}
+// mục đầu tiên khớp là lấy, nên chuỗi cụ thể đứng trước
+const MAU_BIOME = [
+  [/nether_wastes|infernal|undergarden/, '#8b2e2e'], [/crimson/, '#b0123a'], [/warped/, '#1f8a8a'], [/soul/, '#5c4a3d'], [/basalt|volcan|ash/, '#555058'],
+  [/deep_dark/, '#0b2b33'], [/cave|cavern|grotto/, '#4a3b33'], [/the_end|end_|_end|void/, '#d8d8a0'], [/mushroom|fungal/, '#a05a9c'], [/cherry|sakura|blossom|lavender|wisteria/, '#f4a6c0'],
+  [/river/, '#3f8ee0'], [/deep_frozen_ocean/, '#6f86c9'], [/frozen_ocean/, '#a9c4ff'], [/deep_lukewarm_ocean/, '#0f6f7d'], [/lukewarm_ocean/, '#1796a6'], [/warm_ocean/, '#35c9c3'],
+  [/deep_cold_ocean/, '#332a73'], [/cold_ocean/, '#5548a8'], [/deep.*ocean|abyss|trench/, '#173c7a'], [/ocean|reef|sea\b|_sea/, '#1f4e99'], [/beach|shore|dune|coast/, '#e9d8a6'],
+  [/snow|ice|frozen|frost|glaci|tundra|cold_desert|wintry|arctic/, '#e8f4fa'], [/peak|slope|stony|mountain|crag|cliff|highland|alps/, '#8d8d8d'],
+  [/desert|oasis/, '#f4d35e'], [/badlands|mesa|outback|canyon|red_rock/, '#d9622b'], [/savanna/, '#bdb25a'], [/scrub/, '#a3703c'], [/shrubland/, '#77935a'], [/steppe/, '#b5a88a'], [/prairie/, '#e0c24e'],
+  [/jungle|rainforest|tropic/, '#00a550'], [/swamp|mangrove|marsh|bog|bayou|fen|wetland/, '#5b6e3a'], [/taiga|pine|spruce|conifer|fir|redwood|boreal/, '#3d6b5a'],
+  [/pale/, '#b9bfb5'], [/dark|dead|ominous|wasteland/, '#1b4d2b'], [/forest|grove|wood|orchard|maple|birch/, '#2e7d32'], [/plain|meadow|field|grass|valley|pasture/, '#8cc63f']];
+const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+function bam(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; }
+function hslRgb(h, s, l) {
+  const f = n => { const k = (n + h / 30) % 12, a = s * Math.min(l, 1 - l); return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); };
+  return [f(0), f(8), f(4)];
+}
+const nhoMau = new Map();
+function mauBiome(id) {
+  let c = nhoMau.get(id);
+  if (c) return c;
+  const duong = id.slice(id.indexOf(':') + 1), khop = MAU_BIOME.find(m => m[0].test(duong)), h = bam(id);
+  if (khop) {
+    // lệch nhẹ độ sáng theo id để hai biome cùng họ vẫn thấy ranh giới; biome gốc giữ đúng màu
+    const k = id.startsWith('minecraft:') && !/_/.test(duong) ? 1 : 0.9 + (h % 21) / 100;
+    c = hexRgb(khop[1]).map(v => Math.min(255, Math.round(v * k)));
+  } else c = hslRgb(h % 360, 0.42, 0.48);
+  nhoMau.set(id, c);
+  return c;
+}
+const rgb = c => 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')';
+
+// ---------- Dải màu địa hình ----------
+const DAI_CAO = [[-64, '#08306b'], [40, '#2171b5'], [62, '#6baed6'], [63, '#f2e3a0'], [80, '#4daf4a'], [120, '#8c6d31'], [180, '#a0a0a0'], [256, '#ffffff']];
+const DAI_QUAI = [[0, '#ffeb3b', 0], [0.35, '#ffeb3b', .55], [1, '#ff9800', .8], [1.8, '#e53935', .9], [3, '#7b1fa2', 1]];
+const DAI_KHO = [[0, '#1a9850'], [35, '#fee08b'], [65, '#f46d43'], [100, '#a50026']];
+// bảng tra dựng sẵn: tô 4096 điểm một ô không phải phân tích màu lại
+function bang(dai, lo, hi) {
+  const t = new Uint8ClampedArray(1024), s = dai.map(d => [d[0], hexRgb(d[1]), d[2] ?? 1]);
+  for (let i = 0; i < 256; i++) {
+    const v = lo + (hi - lo) * i / 255;
+    let k = 1; while (k < s.length - 1 && v > s[k][0]) k++;
+    const a = s[k - 1], b = s[k], p = kep((v - a[0]) / (b[0] - a[0]), 0, 1);
+    for (let c = 0; c < 3; c++) t[i * 4 + c] = a[1][c] + (b[1][c] - a[1][c]) * p;
+    t[i * 4 + 3] = 255 * (a[2] + (b[2] - a[2]) * p);
+  }
+  return { t, lo, k: 255 / (hi - lo) };
+}
+const BANG_CAO = bang(DAI_CAO, -64, 256), BANG_QUAI = bang(DAI_QUAI, 0, 3), BANG_KHO = bang(DAI_KHO, 0, 100);
+const tra = (b, v) => kep(Math.round((v - b.lo) * b.k), 0, 255) * 4;
+
+const nenNguyHiem = () => chieu === 'minecraft:overworld' ? 10 : chieu === 'minecraft:the_nether' ? 35 : chieu === 'minecraft:the_end' ? 30 : 20;
+const DIEM_CT = [0, 2, 8, 18, 30, 45];
+const tBiome = id => nhiet.biome[id]?.t ?? 0;
+const oNhiet = (x, z) => nhiet.o.get(Math.floor(x / 64) + ',' + Math.floor(z / 64));
+/** Mức nguy hiểm 0–100 tại một điểm, ước tính từ biome, công trình gần và số lần người chết. */
+function nguyHiem(x, z, biome) {
+  let c = 0;
+  for (const p of ds) {
+    const dx = p.x - x, dz = p.z - z;
+    if (dx < 96 && dx > -96 && dz < 96 && dz > -96) c = Math.max(c, (DIEM_CT[p.cap] || 0) * Math.max(0, 1 - Math.hypot(dx, dz) / 96));
+  }
+  return kep(Math.round(nenNguyHiem() + Math.min(30, 10 * tBiome(biome)) + c + Math.min(15, 3 * (oNhiet(x, z)?.chet || 0))), 0, 100);
+}
+const chuNguy = d => d < 25 ? 'thấp' : d < 45 ? 'vừa' : d < 65 ? 'cao' : 'rất cao';
+
+// ---------- Ô bản đồ ----------
+const O = new Map(); // khoá "chiều|bước|tx|tz"
+let can = [], dangTai = 0, demCho = 0;
+const buocTheoZoom = s => s >= 0.17 ? 16 : s >= 0.075 ? 32 : 64;
+
+async function giaiNen(b64) {
+  const tho = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const buf = await new Response(new Blob([tho]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  // mod đệm cho đủ 20480 byte; ba mảng thật chiếm 16384 byte đầu
+  if (buf.byteLength < 16384) throw new Error('Ô bản đồ sai cỡ');
+  const dv = new DataView(buf), cao = new Int16Array(4096);
+  for (let i = 0; i < 4096; i++) cao[i] = dv.getInt16(4096 + i * 2, true);
+  return { biome: new Uint8Array(buf, 0, 4096), cao, toi: new Uint8Array(buf, 12288, 4096) };
+}
+async function taiO(w) {
+  const o = O.get(w.k) || { cv: {}, lan: 0 };
+  O.set(w.k, o);
+  o.dang = true; dangTai++;
+  try {
+    const j = await goi(API.o, { chieu: w.chieu, buoc: w.buoc, tx: w.tx, tz: w.tz });
+    if (j.cho) o.thuLai = Date.now() + Math.min(4000, 600 * ++o.lan);
+    else {
+      Object.assign(o, await giaiNen(j.b64), { pal: j.pal || [], luc: Date.now(), lan: 0, thuLai: 0, cv: {} });
+      o.thieu = o.biome.includes(255);
+      ban++; henGiai();
+    }
+  } catch (e) { o.thuLai = Date.now() + 6000; loiCuoi = e.message; }
+  o.dang = false; dangTai--;
+  // trình duyệt giữ tối đa ~400 ô, bỏ ô cũ nhất
+  if (O.size > 400) for (const k of O.keys()) { if (O.size <= 300) break; O.delete(k); }
+  ve(); bomO();
+}
+function bomO() {
+  // chờ biết server đang chạy và khoá đúng, khỏi bắn loạt yêu cầu chắc chắn lỗi
+  if (!sanSang || saiKhoa || !tt) return;
+  const now = Date.now();
+  demCho = 0;
+  for (const w of can) {
+    const o = O.get(w.k);
+    // vùng công khai còn sương thì thỉnh thoảng hỏi lại; server đổi ảnh công khai mỗi 30 phút nên hỏi dày hơn cũng vô ích
+    if (o?.pal && !(o.thieu && !QT && now - o.luc > 300000)) continue;
+    demCho++;
+    if (o && (o.dang || o.thuLai > now)) continue;
+    if (dangTai < 4) taiO(w);
+  }
+  baoHieu();
+}
+
+const tam = document.createElement('canvas');
+function anhO(o, ten, chuKy, to) {
+  let c = o.cv[ten];
+  if (c && c.chuKy === chuKy) return c.cv;
+  const cv = c?.cv || Object.assign(document.createElement('canvas'), { width: 64, height: 64 });
+  const g = cv.getContext('2d'), anh = g.createImageData(64, 64);
+  to(anh.data);
+  g.putImageData(anh, 0, 0);
+  o.cv[ten] = { chuKy, cv };
+  return cv;
+}
+// đang tô màu nguy hiểm hay mật độ quái: biome chỉ còn xám làm nền, kẻo hai bảng màu trộn thành màu không có trong chú giải
+const nenXam = () => lop.dia && lop.kieu !== 'cao';
+function veBiome(o) {
+  const xam = nenXam();
+  return anhO(o, xam ? 'bx' : 'b', lop.toi ? 1 : 0, d => {
+    const mau = o.pal.map(id => {
+      const c = mauBiome(id);
+      if (!xam) return c;
+      const v = 30 + (c[0] * .3 + c[1] * .59 + c[2] * .11) * .5;
+      return [v, v, v];
+    });
+    for (let i = 0; i < 4096; i++) {
+      const c = mau[o.biome[i]];
+      if (!c) continue;
+      const k = lop.toi && !o.toi[i] ? 0.5 : 1;
+      d[i * 4] = c[0] * k; d[i * 4 + 1] = c[1] * k; d[i * 4 + 2] = c[2] * k; d[i * 4 + 3] = 255;
+    }
+  });
+}
+// độ dốc nhìn từ hướng tây bắc, dùng cả cho bóng đổ lẫn bản đồ độ cao
+function sang(o, i, buoc) {
+  const x = i & 63, z = i >> 6, h = o.cao[i], lay = j => o.cao[j] === -32768 ? h : o.cao[j];
+  const dx = lay(x < 63 ? i + 1 : i) - lay(x > 0 ? i - 1 : i), dz = lay(z < 63 ? i + 64 : i) - lay(z > 0 ? i - 64 : i);
+  return kep((dx + dz) / buoc * 1.6, -1, 1);
+}
+function veCao(o, buoc, chiBong) {
+  return anhO(o, chiBong ? 's' : 'h', buoc + '|' + (lop.toi ? 1 : 0), d => {
+    for (let i = 0; i < 4096; i++) {
+      const h = o.cao[i];
+      if (h === -32768) continue;
+      const s = sang(o, i, buoc), j = i * 4;
+      if (chiBong) {
+        // núi sáng hơn, vực tối hơn một chút để đọc được cao thấp ngay trên màu biome
+        const v = kep(s * 1.15 + (h - 80) / 420, -1, 1);
+        d[j] = d[j + 1] = d[j + 2] = v > 0 ? 255 : 0; d[j + 3] = Math.abs(v) * (v > 0 ? 105 : 145);
+      } else {
+        const t = tra(BANG_CAO, h), k = (1 + s * 0.45) * (lop.toi && !o.toi[i] ? 0.5 : 1);
+        d[j] = BANG_CAO.t[t] * k; d[j + 1] = BANG_CAO.t[t + 1] * k; d[j + 2] = BANG_CAO.t[t + 2] * k; d[j + 3] = 255;
+      }
+    }
+  });
+}
+function veQuaiTiem(o) {
+  return anhO(o, 'q', 'v' + nhiet.luc, d => {
+    const t = o.pal.map(tBiome);
+    for (let i = 0; i < 4096; i++) {
+      if (o.biome[i] === 255) continue;
+      const j = tra(BANG_QUAI, t[o.biome[i]]);
+      d.set(BANG_QUAI.t.subarray(j, j + 4), i * 4);
+    }
+  });
+}
+function veKho(o, buoc, tx, tz) {
+  return anhO(o, 'k', 'v' + ban, d => {
+    const x0 = tx * 64 * buoc, z0 = tz * 64 * buoc, ct96 = new Float32Array(4096), nen = nenNguyHiem();
+    // đóng dấu từng công trình lên lưới thay vì mỗi điểm lại duyệt cả danh sách
+    for (const p of ds) {
+      const diemCt = DIEM_CT[p.cap];
+      if (!diemCt || p.x < x0 - 96 || p.z < z0 - 96 || p.x > x0 + 64 * buoc + 96 || p.z > z0 + 64 * buoc + 96) continue;
+      for (let j = Math.max(0, Math.floor((p.z - 96 - z0) / buoc)); j < Math.min(64, Math.ceil((p.z + 96 - z0) / buoc)); j++)
+        for (let i = Math.max(0, Math.floor((p.x - 96 - x0) / buoc)); i < Math.min(64, Math.ceil((p.x + 96 - x0) / buoc)); i++) {
+          const v = diemCt * (1 - Math.hypot(p.x - x0 - (i + .5) * buoc, p.z - z0 - (j + .5) * buoc) / 96);
+          if (v > ct96[j * 64 + i]) ct96[j * 64 + i] = v;
+        }
+    }
+    const t = o.pal.map(id => Math.min(30, 10 * tBiome(id)));
+    for (let i = 0; i < 4096; i++) {
+      if (o.biome[i] === 255) continue;
+      const chet = oNhiet(x0 + (i & 63) * buoc, z0 + (i >> 6) * buoc)?.chet || 0;
+      const j = tra(BANG_KHO, nen + t[o.biome[i]] + ct96[i] + Math.min(15, 3 * chet));
+      d[i * 4] = BANG_KHO.t[j]; d[i * 4 + 1] = BANG_KHO.t[j + 1]; d[i * 4 + 2] = BANG_KHO.t[j + 2]; d[i * 4 + 3] = 255;
+    }
+  });
+}
+
+// ---------- Dấu công trình: màu + hình + số, mù màu vẫn phân biệt được ----------
+const DPR = () => Math.min(3, window.devicePixelRatio || 1);
+function hinh(g, cap, r) {
+  g.beginPath();
+  const daGiac = (n, goc, k) => { for (let i = 0; i < n; i++) { const a = goc + i * 2 * Math.PI / n; g[i ? 'lineTo' : 'moveTo'](Math.sin(a) * r * k, -Math.cos(a) * r * k); } };
+  if (cap === 0) g.arc(0, 0, r * .45, 0, 7);
+  else if (cap === 2) g.rect(-r * .86, -r * .86, r * 1.72, r * 1.72);
+  else if (cap === 3) { g.moveTo(0, -r * 1.22); g.lineTo(r * 1.2, r * .86); g.lineTo(-r * 1.2, r * .86); }
+  else if (cap === 4) daGiac(4, 0, 1.28);
+  else if (cap === 5) { for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5, k = i % 2 ? r * .78 : r * 1.5; g[i ? 'lineTo' : 'moveTo'](Math.sin(a) * k, -Math.cos(a) * k); } }
+  else g.arc(0, 0, r, 0, 7);
+  g.closePath();
+}
+/** Vẽ một dấu ở gốc toạ độ; đặc = đã có người tới, rỗng = chưa ai tới. */
+function veDau(g, cap, dac, boss, r) {
+  const mau = cap < 0 ? '#ffffff' : MAU_CAP[cap];
+  g.lineJoin = 'round';
+  if (boss) { g.beginPath(); g.arc(0, 0, r * 1.75, 0, 7); g.lineWidth = r * .5; g.strokeStyle = '#000a'; g.stroke(); g.lineWidth = r * .22; g.strokeStyle = mau; g.stroke(); }
+  hinh(g, cap, r);
+  g.lineWidth = r * .55; g.strokeStyle = '#000c'; g.stroke();
+  g.fillStyle = dac || cap === 0 ? mau : '#0b0c0ee6'; g.fill();
+  if (!dac && cap !== 0) { g.lineWidth = r * .24; g.strokeStyle = mau; g.stroke(); }
+  if (cap === 0) return;
+  g.font = '800 ' + r * 1.2 + 'px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = dac ? (cap === 5 || cap === 4 ? '#fff' : '#000') : mau;
+  if (dac && (cap === 5 || cap === 4)) { g.lineWidth = r * .25; g.strokeStyle = '#000b'; g.strokeText(cap, 0, r * (cap === 4 ? .08 : .12)); }
+  g.fillText(cap < 0 ? '?' : cap, 0, r * (cap === 3 ? .22 : .08));
+}
+const nhoDau = new Map();
+function anhDau(cap, dac, boss) {
+  const d = DPR(), k = cap + '|' + dac + '|' + boss + '|' + d;
+  let c = nhoDau.get(k);
+  if (c) return c;
+  c = document.createElement('canvas'); c.width = c.height = Math.ceil(36 * d);
+  const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 18 * d, 18 * d);
+  veDau(g, cap, dac, boss, 8.5);
+  nhoDau.set(k, c);
+  return c;
+}
+function bieuTuong(cap, dac, boss, rong) {
+  const c = document.createElement('canvas'), d = DPR();
+  c.width = c.height = rong * d;
+  const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, c.width / 2, c.height / 2);
+  veDau(g, cap, dac, boss, rong * (boss ? .26 : .33));
+  return c;
+}
+
+// ---------- Vẽ bản đồ ----------
+const map = $('map'), g = map.getContext('2d');
+let W = 0, H = 0, choVe = false, dauVe = [], anBot = 0;
+const sx = x => W / 2 + (x - nhin.x) * nhin.s, sz = z => H / 2 + (z - nhin.z) * nhin.s;
+const tx = px => nhin.x + (px - W / 2) / nhin.s, tz = py => nhin.z + (py - H / 2) / nhin.s;
+function ve() { if (!choVe) { choVe = true; requestAnimationFrame(veThat); } }
+const veNen = () => lop.biome || lop.dia;
+
+function dsO(buoc, toiDa) {
+  const co = 64 * buoc, ra = [];
+  for (let b = Math.floor(tz(0) / co); b <= Math.floor(tz(H) / co); b++)
+    for (let a = Math.floor(tx(0) / co); a <= Math.floor(tx(W) / co); a++)
+      ra.push({ k: chieu + '|' + buoc + '|' + a + '|' + b, chieu, buoc, tx: a, tz: b, xa: Math.hypot((a + .5) * co - nhin.x, (b + .5) * co - nhin.z) });
+  return ra.sort((p, q) => p.xa - q.xa).slice(0, toiDa);
+}
+function chu(text, x, y, mau) {
+  g.lineWidth = 3.5; g.strokeStyle = '#000d'; g.lineJoin = 'round'; g.strokeText(text, x, y);
+  g.fillStyle = mau || '#fff'; g.fillText(text, x, y);
+}
+let suong;
+function veThat() {
+  choVe = false;
+  const w = map.clientWidth, h = map.clientHeight, d = DPR();
+  if (!w || !h) return;
+  W = w; H = h;
+  if (map.width !== Math.round(w * d) || map.height !== Math.round(h * d)) { map.width = Math.round(w * d); map.height = Math.round(h * d); }
+  g.setTransform(d, 0, 0, d, 0, 0);
+  g.globalAlpha = 1; g.fillStyle = '#0a0b0e'; g.fillRect(0, 0, W, H);
+
+  if (veNen()) {
+    if (!suong) { // vân chéo = chưa có dữ liệu (chưa khám phá hoặc đang tính)
+      const c = document.createElement('canvas'); c.width = c.height = 12;
+      const p = c.getContext('2d'); p.strokeStyle = '#1b1e25'; p.lineWidth = 2; p.beginPath(); p.moveTo(-2, 14); p.lineTo(14, -2); p.stroke();
+      suong = g.createPattern(c, 'repeat');
+    }
+    g.fillStyle = suong; g.fillRect(0, 0, W, H);
+    const buoc = buocTheoZoom(nhin.s), chinh = dsO(buoc, 80);
+    can = chinh;
+    // lớp thô đã có sẵn vẽ lót bên dưới để phóng to không bị chớp trắng
+    const thuTu = [64, 32, 16].filter(b => b !== buoc);
+    const thieu = chinh.some(o => !O.get(o.k)?.pal);
+    const danh = (thieu ? thuTu.flatMap(b => dsO(b, 120)) : []).concat(chinh);
+    g.imageSmoothingEnabled = false;
+    for (const q of danh) {
+      const o = O.get(q.k);
+      if (!o?.pal) continue;
+      const co = 64 * q.buoc;
+      // làm tròn theo điểm ảnh thật để giữa các ô không hở vạch
+      const x0 = Math.round(sx(q.tx * co) * d) / d, y0 = Math.round(sz(q.tz * co) * d) / d;
+      const rw = Math.round(sx((q.tx + 1) * co) * d) / d - x0, rh = Math.round(sz((q.tz + 1) * co) * d) / d - y0;
+      if (x0 > W || y0 > H || x0 + rw < 0 || y0 + rh < 0) continue;
+      if (q.buoc !== buoc) { g.globalAlpha = 1; g.fillStyle = '#0a0b0e'; g.fillRect(x0, y0, rw, rh); }
+      const dan = (cv, a, muot) => { g.globalAlpha = a; g.imageSmoothingEnabled = muot; g.drawImage(cv, x0, y0, rw, rh); };
+      if (lop.biome) dan(veBiome(o), lop.mbiome / 100, false);
+      if (lop.dia) {
+        const a = lop.mdia / 100;
+        if (lop.kieu === 'cao') { if (chieu !== 'minecraft:the_nether') dan(veCao(o, q.buoc, lop.biome), a, lop.biome); }
+        else if (lop.kieu === 'kho') dan(veKho(o, q.buoc, q.tx, q.tz), a * (lop.biome ? .75 : .9), true);
+        else if (lop.nguon === 'tiem') dan(veQuaiTiem(o), a * (lop.biome ? .85 : .95), true);
+      }
+    }
+    g.globalAlpha = 1;
+  } else can = [];
+
+  // mật độ đang sống và lịch sử là ô 64×64 khối, ô chưa nạp để trong suốt
+  if (lop.dia && lop.kieu === 'quai' && lop.nguon !== 'tiem') {
+    const canh = 64 * nhin.s;
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 11px var(--mono),monospace';
+    for (const c of nhiet.o.values()) {
+      const v = lop.nguon === 'song' ? c.song : c.su;
+      if (!(v > 0)) continue;
+      const x = sx(c.cx * 64), y = sz(c.cz * 64);
+      if (x > W || y > H || x + canh < 0 || y + canh < 0) continue;
+      const j = tra(BANG_QUAI, v / 4);
+      g.globalAlpha = lop.mdia / 100 * .8 * Math.max(.45, BANG_QUAI.t[j + 3] / 255);
+      g.fillStyle = rgb(BANG_QUAI.t.subarray(j, j + 3));
+      g.fillRect(x, y, Math.max(2, canh - 1), Math.max(2, canh - 1));
+      g.globalAlpha = 1;
+      if (canh > 30) chu(lop.nguon === 'song' ? String(v) : v.toFixed(1), x + canh / 2, y + canh / 2);
+    }
+  }
+
+  // lưới toạ độ
+  let buocLuoi = 16; while (buocLuoi * nhin.s < 90) buocLuoi *= 2;
+  g.lineWidth = 1; g.strokeStyle = veNen() ? '#ffffff1f' : '#ffffff14';
+  g.font = '10px ui-monospace,Consolas,monospace'; g.textBaseline = 'alphabetic'; g.textAlign = 'center';
+  g.beginPath();
+  for (let x = Math.ceil(tx(0) / buocLuoi) * buocLuoi; sx(x) < W; x += buocLuoi) { const p = Math.round(sx(x)) + .5; g.moveTo(p, 0); g.lineTo(p, H); }
+  for (let z = Math.ceil(tz(0) / buocLuoi) * buocLuoi; sz(z) < H; z += buocLuoi) { const p = Math.round(sz(z)) + .5; g.moveTo(0, p); g.lineTo(W, p); }
+  g.stroke();
+  // nhãn nằm mép dưới và mép trái, tránh các nút nổi phía trên
+  for (let x = Math.ceil(tx(60) / buocLuoi) * buocLuoi; sx(x) < W - 30; x += buocLuoi) chu(x, sx(x), H - 3, '#c9ccd3');
+  g.textAlign = 'left';
+  for (let z = Math.ceil(tz(140) / buocLuoi) * buocLuoi; sz(z) < H - 50; z += buocLuoi) chu(z, 3, sz(z) - 3, '#c9ccd3');
+
+  if (info) { g.strokeStyle = '#ffffff8c'; g.setLineDash([6, 6]); g.lineWidth = 1.5; g.beginPath(); g.arc(sx(info.x), sz(info.z), info.r * nhin.s, 0, 7); g.stroke(); g.setLineDash([]); }
+
+  g.font = '600 12px system-ui,sans-serif';
+  const nhanCoDinh = [];
+  for (const c of canCu()) {
+    const x = sx(Math.min(c.x1, c.x2)), y = sz(Math.min(c.z1, c.z2)), a = Math.max(8, Math.abs(c.x2 - c.x1) * nhin.s), b = Math.max(8, Math.abs(c.z2 - c.z1) * nhin.s);
+    g.fillStyle = '#ffffff24'; g.fillRect(x, y, a, b);
+    g.strokeStyle = '#000b'; g.lineWidth = 4; g.strokeRect(x, y, a, b); g.strokeStyle = '#fff'; g.lineWidth = 2; g.strokeRect(x, y, a, b);
+    g.textAlign = 'center'; chu('⌂ Căn cứ', x + a / 2, y - 6);
+    nhanCoDinh.push([x + a / 2 - 32, y - 18, x + a / 2 + 32, y - 2]);
+  }
+
+  dauVe = []; anBot = 0;
+  for (const p of nguoiO()) nhanCoDinh.push([sx(p.x) - 30, sz(p.z) - 9, sx(p.x) + 30, sz(p.z) + 26]);
+  if (lop.ct) veCongTrinh(nhanCoDinh);
+
+  const sinh = diemSinh();
+  if (sinh) {
+    const x = sx(sinh.x), y = sz(sinh.z);
+    g.lineCap = 'round';
+    for (const [mau, day] of [['#000d', 6], ['#fff', 2.5]]) { g.strokeStyle = mau; g.lineWidth = day; g.beginPath(); g.moveTo(x - 8, y); g.lineTo(x + 8, y); g.moveTo(x, y - 8); g.lineTo(x, y + 8); g.stroke(); }
+    // điểm sinh thường sát căn cứ nên chữ nằm bên trái, phía dưới cho khỏi đè nhau
+    g.font = '600 12px system-ui,sans-serif'; g.textAlign = 'right'; chu('Điểm sinh', x - 9, y + 16);
+  }
+  // công trình người chơi đã khánh thành: hình thoi trắng kèm tên
+  g.font = '600 12px system-ui,sans-serif';
+  for (const c of (tt?.khanhThanh || []).filter(c => c.chieu === chieu)) {
+    const x = sx(c.x), y = sz(c.z);
+    if (x < -90 || y < -20 || x > W + 90 || y > H + 20) continue;
+    g.beginPath(); g.moveTo(x, y - 7); g.lineTo(x + 7, y); g.lineTo(x, y + 7); g.lineTo(x - 7, y); g.closePath();
+    g.strokeStyle = '#000d'; g.lineWidth = 4; g.stroke(); g.fillStyle = '#fff'; g.fill();
+    g.textAlign = 'center'; chu(c.ten, x, y + 20);
+  }
+  // Kỳ Quan đã xong: ngôi sao vàng ở chỗ đặt Bảng (chỉ trang quản trị có toạ độ, trang công khai đọc tên ở dòng trạng thái)
+  const kq = tt?.kyQuan;
+  if (kq?.x != null && kq.chieu === chieu) {
+    const x = sx(kq.x), y = sz(kq.z);
+    g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.font = '700 20px system-ui,sans-serif'; chu('★', x, y - 16, '#ffd54a');
+    g.font = '700 12px system-ui,sans-serif'; chu(kq.ten.join(' · '), x, y - 36, '#ffd54a');
+  }
+  for (const p of nguoiO()) {
+    const x = sx(p.x), y = sz(p.z);
+    g.fillStyle = '#000'; g.fillRect(x - 8, y - 8, 16, 16);
+    g.fillStyle = '#fff'; g.fillRect(x - 6, y - 6, 12, 12);
+    g.fillStyle = hslRgbS(bam(p.ten) % 360); g.fillRect(x - 4, y - 4, 8, 8);
+    g.font = '700 12px system-ui,sans-serif'; g.textAlign = 'center'; chu(p.ten, x, y + 22);
+  }
+  if (diem) {
+    const x = sx(diem.x), y = sz(diem.z);
+    for (const [mau, day] of [['#000d', 5], ['#fff', 2]]) { g.strokeStyle = mau; g.lineWidth = day; g.beginPath(); g.arc(x, y, 7, 0, 7); g.stroke(); }
+    g.fillStyle = '#fff'; g.fillRect(x - 1.5, y - 1.5, 3, 3);
+  }
+  bomO();
+}
+const hslRgbS = h => rgb(hslRgb(h, .8, .55));
+
+function veCongTrinh(nhanCoDinh) {
+  const k = nhin.s < 0.05 ? .72 : nhin.s < 0.11 ? .85 : 1, o = nhin.s < 0.15 ? 26 : nhin.s < 0.25 ? 21 : 17, luoi = new Map();
+  // ưu tiên cấp cao giữ chỗ trước; dấu đè nhau thì ẩn bớt cho đến khi phóng to
+  for (const p of locRa()) {
+    const x = sx(p.x), y = sz(p.z);
+    if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue;
+    const a = Math.floor(x / o), b = Math.floor(y / o);
+    let dung = false;
+    for (let i = -1; i <= 1 && !dung; i++) for (let j = -1; j <= 1 && !dung; j++) {
+      const q = luoi.get((a + i) * 4096 + b + j);
+      if (q && Math.abs(q.x - x) < o * .8 && Math.abs(q.y - y) < o * .8) dung = true;
+    }
+    if (dung && p !== chon) { anBot++; continue; }
+    const q = { p, x, y };
+    luoi.set(a * 4096 + b, q); dauVe.push(q);
+  }
+  const lot = nenXam(); // dấu xanh, vàng lục chìm vào nền nguy hiểm cùng màu nên lót đĩa trắng
+  for (let i = dauVe.length - 1; i >= 0; i--) {
+    const { p, x, y } = dauVe[i], c = 36 * k;
+    if (lot && p.cap > 0) { g.beginPath(); g.arc(x, y, 12.5 * k, 0, 7); g.fillStyle = '#fff'; g.fill(); }
+    g.drawImage(anhDau(p.cap, p.daSinh, p.boss), x - c / 2, y - c / 2, c, c);
+  }
+  // tên chỉ hiện khi đủ thoáng, không đè lên nhau và không che dấu khác
+  const hop = dauVe.map(q => [q.x - 9, q.y - 9, q.x + 9, q.y + 9]).concat(nhanCoDinh);
+  if (nhin.s > 0.3 || dauVe.length <= 14) {
+    g.font = '600 12px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    for (const { p, x, y } of dauVe) {
+      if (p === chon) continue;
+      const rong = g.measureText(p.ten).width, h = [x - rong / 2 - 3, y + 13, x + rong / 2 + 3, y + 29];
+      if (hop.some(q => h[0] < q[2] && h[2] > q[0] && h[1] < q[3] && h[3] > q[1])) continue;
+      hop.push(h); chu(p.ten, x, y + 25);
+    }
+  }
+  if (chon) {
+    const x = sx(chon.x), y = sz(chon.z);
+    for (const [mau, day] of [['#000d', 6], ['#fff', 2.5]]) { g.strokeStyle = mau; g.lineWidth = day; g.beginPath(); g.arc(x, y, 19, 0, 7); g.stroke(); }
+    g.font = '700 13px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; chu(chon.ten, x, y - 26);
+  }
+}
+
+// ---------- Dữ liệu suy ra ----------
+const canCuTam = () => (tt?.canCu || []).filter(c => (c.chieu || 'minecraft:overworld') === chieu);
+function canCu() { return info?.canCu || canCuTam(); }
+function diemSinh() { return chieu === 'minecraft:overworld' ? tt?.diemSinh || info?.diemSinh : null; }
+function nguoiO() { return !QT ? [] : tt?.nguoi ? tt.nguoi.filter(p => p.chieu === chieu) : info?.nguoi || []; }
+function lamGiau(p) {
+  const m = ct.ct[p.id];
+  p.cap = m && m.cap >= 0 && m.cap <= 5 ? m.cap : -1;
+  p.ten = m?.ten || p.tenGoc || p.id;
+  p.boss = m ? !!m.boss : !!p.boss;
+  p.khoaTim = khongDau(p.ten + ' ' + p.tenGoc + ' ' + p.id);
+  return p;
+}
+let nhoLoc = null;
+function locRa() {
+  if (nhoLoc) return nhoLoc;
+  const q = khongDau(loc.tim.trim());
+  return nhoLoc = ds.filter(p => loc.cap.has(p.cap) && (!loc.boss || p.boss) && (!loc.nhom || p.nhom === loc.nhom) && (!q || p.khoaTim.includes(q)))
+    .sort((a, b) => (b.boss - a.boss) || (b.cap - a.cap) || (b.daSinh - a.daSinh));
+}
+
+// ---------- Danh sách và bộ lọc ----------
+function veCapNut() {
+  const box = $('cap'); box.textContent = '';
+  const dem = new Map();
+  for (const p of ds) dem.set(p.cap, (dem.get(p.cap) || 0) + 1);
+  for (const c of [0, 1, 2, 3, 4, 5, -1]) {
+    if (c < 0 && !dem.get(-1)) continue;
+    const ten = c < 0 ? 'Chưa phân cấp' : ct.capTen?.[c] || TEN_CAP[c];
+    const b = nut(null, () => { if (!loc.cap.delete(c)) loc.cap.add(c); luu(); locLai(true); box.querySelector('[data-cap="' + c + '"]')?.focus(); });
+    b.dataset.cap = c; b.setAttribute('aria-pressed', loc.cap.has(c)); b.title = (c < 0 ? '' : 'Cấp ' + c + ': ') + ten;
+    b.append(bieuTuong(c, true, false, 20), el('span', ten), el('em', dem.get(c) || 0));
+    box.append(b);
+  }
+}
+function veNhom() {
+  const s = $('nhom'), co = new Set([...s.options].map(o => o.value));
+  for (const p of ds) if (p.nhom && !co.has(p.nhom)) { co.add(p.nhom); const o = el('option', TEN_NHOM[p.nhom] || p.nhom); o.value = p.nhom; s.append(o); }
+}
+function veDanhSach() {
+  const t = $('ds'), c = info || { x: nhin.x, z: nhin.z }, list = [...locRa()].sort((a, b) => cach(a, c) - cach(b, c));
+  const giuFocus = document.activeElement?.closest('#ds') ? document.activeElement.dataset.k : null;
+  t.textContent = '';
+  for (const p of list.slice(0, 100)) {
+    const b = nut(null, () => chonCt(p, true), chon === p ? 'chon' : ''), chuB = el('span');
+    b.dataset.k = p.id + p.x + ',' + p.z;
+    chuB.append(el('span', p.ten + (p.boss ? ' · BOSS' : ''), 'ten'), el('span', (p.cap < 0 ? '' : 'Cấp ' + p.cap + ' · ') + trongSo(cach(p, c)) + ' khối ' + huong(p, c) + ' · ' + p.x + ', ' + p.z + (p.daSinh ? '' : ' · chưa ai tới'), 'phu'));
+    b.append(bieuTuong(p.cap, p.daSinh, false, 22), chuB);
+    const li = el('li'); li.append(b); t.append(li);
+    if (giuFocus === b.dataset.k) b.focus({ preventScroll: true });
+  }
+  $('dsdem').textContent = list.length > 100 ? '100 / ' + trongSo(list.length) : trongSo(list.length);
+  $('dem').textContent = trongSo(list.length) + ' / ' + trongSo(ds.length);
+  const rong = $('dsrong');
+  rong.hidden = list.length > 0;
+  if (!list.length) rong.textContent = sanSang === false ? 'Server đang tắt nên chưa có danh sách.' : ds.length ? 'Không công trình nào khớp bộ lọc. Bật thêm cấp hoặc xoá chữ tìm.' : !info || !info.xong ? 'Đang quét, công trình sẽ hiện dần…' : QT ? 'Không có công trình nào trong vùng quét.' : 'Chưa công trình nào nằm trong vùng đã khám phá.';
+  $('taychu').textContent = 'Công trình (' + trongSo(list.length) + ') · lọc · độ mờ';
+}
+function locLai(capNut) { nhoLoc = null; if (capNut) veCapNut(); veDanhSach(); ve(); }
+let henDs = 0;
+function capNhatDs() {
+  // đang quét thì dữ liệu về dồn dập: gom lại cho đỡ giật
+  clearTimeout(henDs); nhoLoc = null;
+  henDs = setTimeout(() => { nhoLoc = null; veNhom(); veCapNut(); veDanhSach(); henGiai(); }, 80);
+  ban++; ve();
+}
+
+// ---------- Thẻ công trình ----------
+const mang = v => v == null ? [] : Array.isArray(v) ? v : [v];
+function chonCt(p, dua) {
+  chon = p; diem = null; docDiem(null);
+  if (dua) { mo(false); const s = Math.max(nhin.s, .3); bayToi(p.x, p.z, s); }
+  veThe(); veDanhSach(); ve();
+}
+function dongThe() { chon = null; $('the').hidden = true; anHien(); veDanhSach(); ve(); map.focus({ preventScroll: true }); }
+// thẻ mở che chỗ của nút thu phóng và ô thông tin điểm
+function anHien() { const che = !$('the').hidden; $('app').classList.toggle('xemthe', che); $('thuphong').hidden = che; $('giai').hidden = che && W < 900; if (che) $('doc').hidden = true; }
+function veThe() {
+  const box = $('the'), p = chon;
+  if (!p) { box.hidden = true; anHien(); return; }
+  const m = ct.ct[p.id], ho = m && ct.ho?.[m.ho], tc = p.cap >= 0 ? ct.toiThieu?.[p.cap] : null;
+  const cu = box.dataset.k === p.id + p.x + ',' + p.z ? box.querySelector('.than')?.scrollTop : 0;
+  box.dataset.k = p.id + p.x + ',' + p.z; box.textContent = ''; box.hidden = false;
+
+  const dau = el('div', null, 'dau'), giua = el('div'), nhan = el('div', null, 'hang');
+  giua.style.flex = '1';
+  const capChu = el('span', p.cap < 0 ? 'Chưa phân cấp' : 'Cấp ' + p.cap + ' · ' + (ct.capTen?.[p.cap] || TEN_CAP[p.cap]), 'the-nhan');
+  if (p.cap >= 0) capChu.style.borderColor = MAU_CAP[p.cap];
+  nhan.append(capChu);
+  if (p.boss) nhan.append(el('span', 'BOSS', 'the-nhan xau'));
+  if (m && m.loot >= 0) {
+    const l = el('span', null, 'the-nhan'), n = kep(m.loot, 0, 4), cham = el('span', '●'.repeat(n), 'loot');
+    cham.append(el('i', '●'.repeat(4 - n)));
+    l.append('Loot', cham); l.setAttribute('aria-label', 'Bậc loot ' + n + ' trên 4'); l.title = 'Bậc loot ' + n + '/4'; nhan.append(l);
+  }
+  const h1 = el('h1', p.ten); h1.style.marginBottom = '6px';
+  giua.append(h1, nhan);
+  const x = nut('✕', dongThe, 'dong'); x.setAttribute('aria-label', 'Đóng thẻ');
+  dau.append(bieuTuong(p.cap, p.daSinh, p.boss, 34), giua, x);
+
+  const than = el('div', null, 'than'), muc = (ten, ...con) => { const s = el('div'); const h = el('h2', ten); h.style.marginBottom = '5px'; s.append(h, ...con); than.append(s); };
+  const c = info || p;
+  const vitri = el('div');
+  vitri.append(el('div', 'x ' + p.x + ', z ' + p.z + ' · cách tâm ' + trongSo(cach(p, c)) + ' khối, hướng ' + huong(p, c), 'so nho'),
+    el('div', (p.daSinh ? 'Vùng này đã có người tới, có thể đã bị khám phá.' : 'Chưa ai tới: công trình sẽ hiện ra khi bạn đến.') + (TEN_NHOM[p.nhom] ? ' Loại: ' + TEN_NHOM[p.nhom] + '.' : ''), 'nho mo'));
+  than.append(vitri);
+  if (mang(ho?.canhBao).length) than.append(el('div', '⚠ ' + mang(ho.canhBao).join(' '), 'canhbao'));
+
+  const quai = mang(m?.quai);
+  if (quai.length || m?.spawner) {
+    const q = el('div', null, 'quai'); for (const t of quai) q.append(el('span', t));
+    const long = [];
+    if (m?.spawner && m.thuThach !== 'chi') long.push('Có lồng sinh quái: phá hoặc thắp đuốc quanh lồng.');
+    if (m?.thuThach) long.push('Có lồng thử thách: đuốc không tắt được, đánh hết đợt để nhận thưởng.');
+    muc('Quái sẽ gặp', q, ...long.map(t => el('div', t, 'nho mo')));
+  }
+  if (tc) {
+    const l = el('dl', null, 'toithieu');
+    for (const [a, b] of [['Giáp', tc.giap], ['Vũ khí', tc.vuKhi], ['Đồ mang', tc.mang], ['Số người', tc.nguoi]]) if (b != null) l.append(el('dt', a), el('dd', mang(b).join(', ')));
+    muc('Yêu cầu tối thiểu', l);
+  }
+  const lietKe = (tag, arr) => { const u = el(tag); for (const t of arr) u.append(el('li', t)); return u; };
+  if (mang(ho?.mang).length) muc('Nên mang', lietKe('ul', mang(ho.mang)));
+  if (mang(ho?.cach).length) muc('Cách đánh và lấy đồ' + (ho.ten ? ' · ' + ho.ten : ''), lietKe('ol', mang(ho.cach)));
+  if (m?.ghiChu) muc('Ghi chú', el('div', m.ghiChu, 'nho'));
+  if (!m) than.append(el('div', 'Chưa có hướng dẫn riêng cho công trình này. Đi chậm, mang đồ ăn và đuốc.', 'mo nho'));
+  else than.append(el('div', 'Cấp và yêu cầu là ước tính từ dữ liệu mod.', 'mo nho'));
+
+  const hd = el('div', null, 'hanhdong'), ghi = el('div', null, 'ghi'), at = p.x + ' ' + p.z;
+  ghi.setAttribute('role', 'status');
+  hd.append(nut('Chép toạ độ', async () => { try { await navigator.clipboard.writeText(at); ghi.textContent = 'Đã chép ' + at; } catch { prompt('Chép toạ độ:', at); } }));
+  if (QT) {
+    const ai = el('select'); ai.setAttribute('aria-label', 'Người chơi được đưa tới');
+    const ten = new Set((tt?.nguoi || info?.nguoi || []).map(q => q.ten));
+    for (const n of ten) { const o = el('option', n); o.value = n; ai.append(o); }
+    if (ten.has(tpCho)) ai.value = tpCho;
+    ai.onchange = () => { tpCho = ai.value; };
+    const di = nut('Đưa tới đó', () => duaToi(p, ai.value, ghi).catch(e => { ghi.textContent = e.message; }));
+    di.disabled = !ten.size;
+    if (ten.size) hd.append(ai, di); else hd.append(el('span', 'Chưa ai đang chơi để đưa tới.', 'nho mo'));
+  }
+  hd.append(ghi);
+  box.append(dau, than, hd);
+  than.scrollTop = cu || 0;
+  anHien();
+}
+// giữ đúng cách gọi của panel cũ
+async function duaToi(p, ten, ghi) {
+  const dim = chieu;
+  if (!/^\w{1,16}$/.test(ten)) { ghi.textContent = 'Tên này không dùng trong lệnh được.'; return; }
+  if (!confirm('Đưa ' + ten + ' tới ' + p.ten + ' (' + p.x + ', ' + p.z + ')?')) return;
+  ghi.textContent = 'Đang đưa đi…';
+  await goi('/api/cmd', null, { cmd: 'effect give ' + ten + ' minecraft:slow_falling 90 0 true' });
+  // thế giới thường: thả từ trên cao cho rơi chậm; nơi khác (trần địa ngục, hư không): để game tìm chỗ đứng được
+  const c = dim === 'minecraft:overworld' ? 'tp ' + ten + ' ' + p.x + ' 320 ' + p.z
+    : 'spreadplayers ' + p.x + ' ' + p.z + ' 0 24 ' + (dim === 'minecraft:the_nether' ? 'under 120 ' : '') + 'false ' + ten;
+  const j = await goi('/api/cmd', null, { cmd: 'execute in ' + dim + ' run ' + c });
+  ghi.textContent = j.ok ? 'Đã đưa ' + ten + ' tới' : 'Không đưa được: ' + (j.output || 'không có chỗ đứng an toàn');
+}
+
+// ---------- Thông tin một điểm ----------
+function mauTai(x, z) {
+  for (const buoc of [16, 32, 64]) {
+    const co = 64 * buoc, a = Math.floor(x / co), b = Math.floor(z / co), o = O.get(chieu + '|' + buoc + '|' + a + '|' + b);
+    if (!o?.pal) continue;
+    const i = Math.floor((z - b * co) / buoc) * 64 + Math.floor((x - a * co) / buoc);
+    return { biome: o.pal[o.biome[i]] || null, y: o.cao[i] === -32768 ? null : o.cao[i], toi: !!o.toi[i] };
+  }
+  return null;
+}
+function docDiem(p) {
+  const box = $('doc');
+  if (!p || !$('the').hidden) { box.hidden = true; return; }
+  const x = Math.floor(p.x), z = Math.floor(p.z), m = mauTai(x, z), biome = p.biome || m?.biome;
+  box.hidden = false; box.textContent = '';
+  box.append(el('b', biome ? tenBiome(biome) : p.daToi === false && !QT ? 'Chưa khám phá' : 'Chưa có dữ liệu biome'),
+    el('div', 'x ' + x + ' · z ' + z + (p.y != null ? ' · y ' + p.y : m?.y != null && chieu !== 'minecraft:the_nether' ? ' · y ≈ ' + m.y : ''), 'so'));
+  if (biome) {
+    const d = nguyHiem(x, z, biome), o = oNhiet(x, z);
+    box.append(el('div', 'Nguy hiểm ' + chuNguy(d) + ' (' + d + '/100, ước tính)'));
+    if (o) box.append(el('div', (QT ? 'Quái đang sống quanh đây: ' + o.song + (o.hang ? ' (' + o.hang + ' hạng cao)' : '') : 'Trung bình ' + o.su + ' quái quanh đây') + (o.chet ? ' · đã chết ' + o.chet + ' lần' : ''), 'mo'));
+    const da = p.daToi ?? m?.toi;
+    if (da === false) box.append(el('div', 'Chưa ai tới đây', 'mo'));
+  }
+}
+async function hoiDiem(x, z) {
+  diem = { x: Math.floor(x), z: Math.floor(z) };
+  const d = diem, dim = chieu;
+  docDiem(d); ve();
+  if (sanSang === false) return;
+  try {
+    const j = await goi(API.diem, { chieu: dim, x: d.x, z: d.z });
+    if (diem !== d || dim !== chieu) return;
+    Object.assign(d, { y: j.y ?? undefined, biome: j.biome || undefined, daToi: j.daToi });
+    if (d.y === -32768) d.y = undefined;
+    docDiem(d);
+  } catch {}
+}
+
+// ---------- Chú giải ----------
+let henG = 0;
+function henGiai() { clearTimeout(henG); henG = setTimeout(veGiai, 250); }
+const daiCss = (dai, lo, hi) => 'linear-gradient(90deg,' + dai.map(d => d[1] + ' ' + ((d[0] - lo) / (hi - lo) * 100).toFixed(1) + '%').join(',') + ')';
+function veGiai() {
+  const box = $('giaithan'); box.textContent = '';
+  const tieu = t => box.append(el('h2', t));
+  const dai = (css, vach) => { const d = el('div', null, 'dai'); d.style.background = css; const v = el('div', null, 'vach'); for (const t of vach) v.append(el('span', t)); box.append(d, v); };
+  const ghi = t => box.append(el('div', t, 'mo'));
+  if (lop.dia) {
+    if (lop.kieu === 'cao') {
+      tieu('Độ cao (Y, ước tính)');
+      if (chieu === 'minecraft:the_nether') ghi('Địa ngục có trần nên không có bản đồ độ cao.');
+      else { dai(daiCss(DAI_CAO, -64, 256), ['-64', '63 biển', '150', '256+']); if (lop.biome) ghi('Đang chồng lên biome: sáng là cao, tối là thấp và sườn khuất.'); }
+    } else if (lop.kieu === 'kho') {
+      tieu('Mức nguy hiểm (ước tính)');
+      dai(daiCss(DAI_KHO, 0, 100), ['0 thấp', '35', '65', '100 rất cao']);
+      ghi('Tính từ biome, công trình trong 96 khối và số lần người chết.' + (tt?.doKho ? ' Bậc thế giới hôm nay: ' + tt.doKho.bac + '/' + tt.doKho.toiDa + ' (giống nhau mọi nơi; bậc của riêng bạn có thể thấp hơn).' : ''));
+    } else {
+      tieu(lop.nguon === 'tiem' ? 'Khả năng sinh quái (đồng bằng = 1)' : lop.nguon === 'song' ? 'Quái đang sống mỗi ô 64×64' : 'Trung bình quái mỗi ô (lịch sử)');
+      if (lop.nguon === 'tiem') dai(daiCss(DAI_QUAI, 0, 3), ['ít', '×1', '×2', '×3+']);
+      else { dai(daiCss(DAI_QUAI, 0, 3), ['1', '4', '8', '12+']); ghi('Chỉ có quái quanh người chơi; ô trống là chưa nạp, không phải không có quái.'); }
+    }
+  }
+  if (lop.biome && nenXam()) { tieu('Biome'); ghi('Đang tô xám để màu phía trên chỉ nói về nguy hiểm hoặc quái. Rê hoặc chạm để xem tên biome.'); }
+  else if (lop.biome) {
+    const dem = new Map();
+    let tong = 0;
+    for (const q of can) {
+      const o = O.get(q.k);
+      if (!o?.pal) continue;
+      for (let i = 0; i < 4096; i += 9) {
+        const x = sx((q.tx * 64 + (i & 63)) * q.buoc), y = sz((q.tz * 64 + (i >> 6)) * q.buoc), id = o.pal[o.biome[i]];
+        if (id && x >= 0 && y >= 0 && x < W && y < H) { dem.set(id, (dem.get(id) || 0) + 1); tong++; }
+      }
+    }
+    tieu('Biome đang thấy');
+    if (!tong) ghi('Chưa có dữ liệu trong khung nhìn.');
+    else {
+      const m = el('div', null, 'mau'), xep = [...dem].sort((a, b) => b[1] - a[1]);
+      for (const [id] of xep.slice(0, 10)) { const r = el('div'), i = el('i'); i.style.background = rgb(mauBiome(id)); r.title = tenBiome(id); r.append(i, el('span', tenBiome(id))); m.append(r); }
+      box.append(m);
+      if (xep.length > 10) ghi('và ' + (xep.length - 10) + ' biome khác; rê hoặc chạm để xem tên.');
+    }
+  }
+  if (lop.ct) {
+    tieu('Công trình (số = cấp khó)');
+    const k = el('div', null, 'kh'), hang = (cv, t) => { const r = el('div'); r.append(cv, el('span', t)); k.append(r); };
+    for (let c = 0; c <= 5; c++) hang(bieuTuong(c, true, false, 18), ct.capTen?.[c] || TEN_CAP[c]);
+    hang(bieuTuong(3, false, false, 18), 'Chưa ai tới');
+    hang(bieuTuong(3, true, true, 18), 'Có boss');
+    box.append(k);
+  }
+  if (veNen()) ghi('Vân chéo: chưa có dữ liệu' + (QT ? '.' : ' (chưa khám phá).'));
+  if (!lop.dia && !lop.biome && !lop.ct) ghi('Bật ít nhất một lớp ở phía trên.');
+}
+
+// ---------- Trạng thái trên màn hình ----------
+let nhacMuc = null, nhacHan = 0;
+function baoHieu() {
+  let t = '', quay = false;
+  if (sanSang && !saiKhoa) {
+    if (veNen() && demCho) { t = 'Đang tính ' + demCho + ' ô bản đồ'; quay = true; }
+    else if (lop.ct && anBot > 5 && $('the').hidden) {
+      // chỉ nhắc vài giây sau mỗi lần đổi mức phóng, khỏi nằm đè lên bản đồ mãi
+      const muc = Math.round(Math.log2(nhin.s) * 2);
+      if (muc !== nhacMuc) { nhacMuc = muc; nhacHan = Date.now() + 4000; }
+      if (Date.now() < nhacHan) t = 'Ẩn bớt ' + trongSo(anBot) + ' dấu chồng nhau, phóng to để thấy';
+    }
+  }
+  const b = $('baohieu');
+  if (b.textContent !== t) b.textContent = t;
+  b.classList.toggle('quay', quay);
+}
+let nutPhu = null;
+function capNhatPhu() {
+  let dau = '', chuP = '', nutChu = '';
+  nutPhu = null;
+  if (saiKhoa || (QT && !khoa(false))) {
+    dau = saiKhoa ? 'Sai khóa quản trị' : 'Cần khóa quản trị'; chuP = 'Nhập khóa để xem bản đồ đầy đủ.'; nutChu = 'Nhập khóa';
+    nutPhu = () => { saiKhoa = false; localStorage.removeItem('mckey'); if (khoa(true)) { O.clear(); batDau(); } capNhatPhu(); };
+  } else if (sanSang === false) {
+    // còn bản đồ đã tải thì vẫn cho xem, chỉ báo ở dòng trạng thái
+    if (!ds.length && ![...O.values()].some(o => o.pal)) { dau = 'Server đang tắt'; chuP = QT ? 'Bản đồ tính bằng chính server. Bật server ở tab Điều khiển, trang này tự tải khi server chạy.' : 'Bản đồ tính bằng chính server. Khi có người bật server, trang này tự tải lại.'; }
+  } else if (sanSang === null && loiCuoi) { dau = 'Không nối được'; chuP = loiCuoi + '. Đang thử lại…'; }
+  $('phu').hidden = !dau;
+  $('phudau').textContent = dau; $('phuchu').textContent = chuP;
+  $('phunut').hidden = !nutChu; $('phunut').textContent = nutChu;
+}
+$('phunut').onclick = () => nutPhu?.();
+function dongTrangThai() {
+  const t = $('tt');
+  t.textContent = sanSang ? (tt?.ngay != null ? 'Ngày ' + tt.ngay : '● đang chạy') + (tt?.doKho ? ' · bậc thế giới ' + tt.doKho.bac + '/' + tt.doKho.toiDa : '') + (tt?.kyQuan?.ten ? ' · ★ Kỳ Quan: ' + tt.kyQuan.ten.join(', ') : '') : sanSang === false ? '○ server đang tắt' : '…';
+  const k = $('tk'), bar = $('tiendo');
+  bar.hidden = !info || info.xong || !sanSang;
+  if (info) {
+    bar.firstChild.style.width = Math.floor(info.tienDo * 100) + '%';
+    k.textContent = (info.xong ? 'Đã quét xong' : 'Đang quét ' + Math.floor(info.tienDo * 100) + '%') + ' · ' + trongSo(ds.length) + ' công trình trong ' + trongSo(info.r) + ' khối quanh ' + info.x + ', ' + info.z + (QT && (tt?.hatGiong || info.seed) ? ' · hạt giống ' + (tt?.hatGiong || info.seed) : '') + (QT ? '' : ' · chỉ vùng đã khám phá, cập nhật trễ 30-60 phút');
+    if (info.cat) k.append(el('div', 'Danh sách bị cắt bớt vì quá nhiều. Giảm bán kính để thấy đủ.', 'xau'));
+  } else k.textContent = sanSang === false ? 'Cần server chạy để quét.' : loiCuoi || 'Đang tìm tâm quét…';
+}
+
+// ---------- Vòng cập nhật ----------
+const luc = { tt: 0, tam: 0, ds: 0, nhiet: 0 }, dangHoi = {};
+async function mot(ten, fn) {
+  if (dangHoi[ten]) return;
+  dangHoi[ten] = true;
+  try { await fn(); } catch (e) { loiCuoi = e.message; dongTrangThai(); capNhatPhu(); } finally { dangHoi[ten] = false; }
+}
+async function hoiTrangThai() {
+  let moi = null;
+  try { const s = await (await fetch(QT ? '/api/status' : '/bd/status', { signal: AbortSignal.timeout(10000) })).json(); moi = !!s.ready; loiCuoi = ''; }
+  catch (e) { loiCuoi = 'Không gọi được máy chủ'; }
+  if (moi !== sanSang) {
+    sanSang = moi;
+    if (sanSang) { luc.tam = luc.nhiet = 0; if (info) info.xong = false; }
+    dongTrangThai(); veDanhSach(); ve();
+  }
+  capNhatPhu();
+}
+async function hoiTam() {
+  const j = await goi(API.tam);
+  const lanDau = !tt, cu = JSON.stringify([tt?.nguoi, tt?.canCu, tt?.khanhThanh, tt?.kyQuan, tt?.doKho, tt?.ngay]);
+  tt = j;
+  const s = $('chieu'), ids = (j.chieuCo || []).filter(id => !id.startsWith('mcendgame:'));
+  if (ids.length && ids.join() !== [...s.options].map(o => o.value).join()) {
+    s.textContent = '';
+    for (const id of ids) { const o = el('option', TEN_CHIEU[id] || id); o.value = id; s.append(o); }
+    s.value = chieu;
+  }
+  if (QT) {
+    const sel = $('tam'), ten = new Map((j.nguoi || []).map(p => [p.ten, p]));
+    for (const o of [...sel.options]) if (o.value.startsWith('p:') && !ten.has(o.value.slice(2)) && !o.selected) o.remove();
+    for (const n of ten.keys()) if (![...sel.options].some(o => o.value === 'p:' + n)) { const o = el('option', 'Quanh ' + n); o.value = 'p:' + n; sel.append(o); }
+  }
+  if (lanDau) batDauQuet();
+  if (cu !== JSON.stringify([j.nguoi, j.canCu, j.khanhThanh, j.kyQuan, j.doKho, j.ngay])) {
+    dongTrangThai(); ve(); henGiai();
+    if (chon && !$('the').contains(document.activeElement)) veThe();
+  }
+}
+/** Tâm quét theo lựa chọn, rồi bắt đầu hỏi danh sách từ đầu. */
+function batDauQuet() {
+  if (!tt) return;
+  const kieu = $('tam').value, sinh = tt.diemSinh || { x: 0, z: 0 };
+  let p = chieu === 'minecraft:overworld' ? sinh : chieu === 'minecraft:the_nether' ? { x: sinh.x / 8, z: sinh.z / 8 } : { x: 0, z: 0 };
+  if (QT) {
+    if (kieu === 'xz') p = { x: Number($('qx').value) || 0, z: Number($('qz').value) || 0 };
+    else if (kieu === 'base' && canCuTam().length) { const c = canCuTam()[0]; p = { x: (c.x1 + c.x2) / 2, z: (c.z1 + c.z2) / 2 }; }
+    else if (kieu.startsWith('p:')) p = (tt.nguoi || []).find(q => q.ten === kieu.slice(2)) || p;
+  }
+  // công khai: mod tự chọn tâm và bán kính, gửi kèm cho đủ tham số
+  quet = { x: Math.round(p.x), z: Math.round(p.z), r: QT ? Number($('qr').value) || 3000 : 8000 };
+  if (QT) { $('qx').value = quet.x; $('qz').value = quet.z; }
+  the++; ds = []; info = null; chon = null; veThe(); capNhatDs();
+  nhin.x = quet.x; nhin.z = quet.z; khopKhung(); luc.ds = 0;
+  dongTrangThai(); ve();
+}
+function khopKhung() {
+  const w = map.clientWidth || 800, h = map.clientHeight || 600;
+  nhin.s = kep(Math.min(w, h) / (w < 600 ? 1400 : 2600), .06, 1);
+}
+async function hoiDs() {
+  // đã xong mà còn hỏi (bản công khai, mỗi phút) thì lấy lại cả danh sách, danh sách cũ vẫn hiện trong lúc chờ
+  const n = the, tu0 = info?.xong ? 0 : ds.length;
+  const j = await goi(API.ds, { chieu, x: quet.x, z: quet.z, r: quet.r, tu: tu0 });
+  if (n !== the || j.cho) return;
+  // server bắt đầu quét lại (người khác đổi vùng, khởi động lại) thì nhận lại từ đầu
+  if (tu0 && (j.tong < tu0 || (info && j.tienDo < info.tienDo))) { ds = []; info = null; luc.ds = 0; capNhatDs(); return; }
+  const tu = j.tong == null ? 0 : tu0; // mod cũ trả cả danh sách
+  const lanDau = !info;
+  const moi = (j.ds || []).map(p => lamGiau({ id: p.id, tenGoc: p.ten, nhom: p.nhom, x: p.x, z: p.z, boss: p.boss, daSinh: !!p.daSinh }));
+  if (tu === 0) ds = moi; else ds.push(...moi);
+  info = { x: j.x, z: j.z, r: j.r, xong: j.xong, tienDo: j.xong ? 1 : j.tienDo || 0, cat: !!j.cat, seed: j.seed, canCu: j.canCu, nguoi: j.nguoi, diemSinh: j.diemSinh, luc: Date.now() };
+  if (lanDau && !QT) { nhin.x = j.x; nhin.z = j.z; }
+  if (chon) chon = ds.find(p => p.id === chon.id && p.x === chon.x && p.z === chon.z) || chon;
+  if (moi.length || lanDau || tu === 0) capNhatDs(); else if (info.xong) veDanhSach();
+  dongTrangThai(); capNhatPhu();
+}
+async function hoiNhiet() {
+  // chỉ phụ thuộc chiều: quét lại vùng khác không làm số liệu này cũ đi
+  const dim = chieu, j = await goi(API.nhiet, { chieu: dim });
+  if (dim !== chieu) return;
+  if (j.cho) return;
+  const o = new Map();
+  for (const [cx, cz, song, hang, su, chet] of j.o || []) o.set(cx + ',' + cz, { cx, cz, song, hang, su, chet });
+  // chỉ đổi phiên bản tô khi dữ liệu thật sự khác, khỏi vẽ lại mọi ô mỗi 10 giây
+  const dau = JSON.stringify([j.o, j.biome]);
+  if (dau !== nhiet.dau) { nhiet = { o, biome: j.biome || {}, co: true, dau, luc: ++ban, chieu: dim }; ve(); henGiai(); }
+}
+const dangXem = () => !document.hidden && map.clientWidth > 0;
+function nhip() {
+  if (!dangXem() || saiKhoa || (QT && !khoa(false))) return;
+  const now = Date.now();
+  if (now - luc.tt > 6000) { luc.tt = now; mot('tt', hoiTrangThai); }
+  if (!sanSang) return;
+  // công khai không có vị trí người chơi nên hỏi thưa hơn
+  if (now - luc.tam > (QT ? 5000 : 20000)) { luc.tam = now; mot('tam', hoiTam); }
+  // quét xong rồi thì công khai hỏi lại mỗi phút để thấy vùng mới khám phá
+  if (quet && (!info || !info.xong ? now - luc.ds > 2000 : !QT && now - info.luc > 60000 && now - luc.ds > 60000)) {
+    luc.ds = now;
+    mot('ds', hoiDs);
+  }
+  if (now - luc.nhiet > (lop.dia && lop.kieu !== 'cao' ? 10000 : 60000)) { luc.nhiet = now; mot('nhiet', hoiNhiet); }
+  bomO();
+}
+function batDau() { tt = null; info = null; ds = []; quet = null; luc.tt = luc.tam = luc.ds = luc.nhiet = 0; nhip(); }
+
+// ---------- Kéo, chụm, lăn ----------
+const ngon = new Map();
+let di = 0, vt = [], bay = 0;
+const giam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function phong(k, px, py) {
+  const s = kep(nhin.s * k, .025, 8);
+  nhin.x += (px - W / 2) * (1 / nhin.s - 1 / s); nhin.z += (py - H / 2) * (1 / nhin.s - 1 / s); nhin.s = s;
+  ve(); henGiai();
+}
+function dungBay() { cancelAnimationFrame(bay); bay = 0; }
+function hoatHinh(ms, buoc) {
+  dungBay();
+  if (giam) { buoc(1); ve(); henGiai(); return; }
+  const t0 = performance.now();
+  const chay = t => { const p = kep((t - t0) / ms, 0, 1); buoc(1 - Math.pow(1 - p, 3)); ve(); if (p < 1) bay = requestAnimationFrame(chay); else { bay = 0; henGiai(); } };
+  bay = requestAnimationFrame(chay);
+}
+function bayToi(x, z, s) {
+  const x0 = nhin.x, z0 = nhin.z, s0 = nhin.s;
+  // chừa chỗ cho thẻ: máy tính thẻ che bên phải, điện thoại che phía dưới
+  const hep = matchMedia('(max-width:760px)').matches;
+  const xd = x + (hep ? 0 : Math.min(380, W * .5) / 2 / s), zd = z + (hep ? H * .3 / s : 0);
+  hoatHinh(350, p => { nhin.s = s0 * Math.pow(s / s0, p); nhin.x = x0 + (xd - x0) * p; nhin.z = z0 + (zd - z0) * p; });
+}
+function phongEm(k, px, py) {
+  const s0 = nhin.s, s1 = kep(s0 * k, .025, 8), wx = tx(px), wz = tz(py);
+  hoatHinh(160, p => { nhin.s = s0 * Math.pow(s1 / s0, p); nhin.x = wx - (px - W / 2) / nhin.s; nhin.z = wz - (py - H / 2) / nhin.s; });
+}
+const cho = e => { const b = map.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
+const batDauNgon = new Map();
+map.onpointerdown = e => {
+  if (e.button > 0) return;
+  map.setPointerCapture(e.pointerId); dungBay();
+  di = ngon.size ? 99 : 0; const p = cho(e); ngon.set(e.pointerId, p); batDauNgon.set(e.pointerId, p); vt = [];
+  map.classList.add('keo');
+};
+map.onpointermove = e => {
+  const nay = cho(e), truoc = ngon.get(e.pointerId);
+  if (!truoc) { if (e.pointerType === 'mouse' && !chon) docDiem({ x: tx(nay.x), z: tz(nay.y) }); return; }
+  if (ngon.size === 1) {
+    const g0 = batDauNgon.get(e.pointerId);
+    di = Math.max(di, Math.hypot(nay.x - g0.x, nay.y - g0.y));
+    nhin.x -= (nay.x - truoc.x) / nhin.s; nhin.z -= (nay.y - truoc.y) / nhin.s;
+    vt.push({ t: performance.now(), x: nay.x, y: nay.y }); if (vt.length > 6) vt.shift();
+  } else {
+    const kia = [...ngon].find(f => f[0] !== e.pointerId)[1];
+    const a = Math.hypot(truoc.x - kia.x, truoc.y - kia.y), b = Math.hypot(nay.x - kia.x, nay.y - kia.y);
+    nhin.x -= (nay.x - truoc.x) / 2 / nhin.s; nhin.z -= (nay.y - truoc.y) / 2 / nhin.s;
+    if (a > 0 && b > 0) phong(b / a, (nay.x + kia.x) / 2, (nay.y + kia.y) / 2);
+  }
+  ngon.set(e.pointerId, nay); ve();
+};
+map.onpointerup = e => {
+  if (!ngon.has(e.pointerId)) return;
+  const cham = ngon.size === 1 && di < (e.pointerType === 'mouse' ? 5 : 10);
+  ngon.delete(e.pointerId);
+  if (!ngon.size) map.classList.remove('keo');
+  if (cham) { chamBanDo(cho(e), e.pointerType); return; }
+  henGiai();
+  // thả tay đang vuốt thì trượt thêm một đoạn như bản đồ trong game
+  const a = vt[0], b = vt[vt.length - 1];
+  if (ngon.size || giam || !a || b.t - a.t < 8 || performance.now() - b.t > 60) return;
+  let vx = (b.x - a.x) / (b.t - a.t), vy = (b.y - a.y) / (b.t - a.t), t0 = performance.now();
+  if (Math.hypot(vx, vy) < .25) return;
+  const truot = t => {
+    const dt = Math.max(0, Math.min(40, t - t0)); t0 = t;
+    nhin.x -= vx * dt / nhin.s; nhin.z -= vy * dt / nhin.s; const h = Math.pow(.994, dt); vx *= h; vy *= h; ve();
+    if (Math.hypot(vx, vy) > .03) bay = requestAnimationFrame(truot); else { bay = 0; henGiai(); }
+  };
+  bay = requestAnimationFrame(truot);
+};
+map.onpointercancel = e => { ngon.delete(e.pointerId); map.classList.remove('keo'); };
+map.onpointerleave = e => { if (e.pointerType === 'mouse' && !ngon.size) docDiem(diem); };
+function chamBanDo(at, loai) {
+  let gan = null, xa = loai === 'mouse' ? 16 : 24;
+  for (const q of dauVe) { const d = Math.hypot(q.x - at.x, q.y - at.y); if (d < xa) { gan = q.p; xa = d; } }
+  mo(false);
+  if (gan) { chonCt(gan, false); if (Math.abs(sx(gan.x) - W / 2) > W * .2 || matchMedia('(max-width:760px)').matches) bayToi(gan.x, gan.z, nhin.s); return; }
+  if (chon) { dongThe(); return; }
+  if (matchMedia('(max-width:760px)').matches) $('giai').open = false;
+  hoiDiem(tx(at.x), tz(at.y));
+}
+map.addEventListener('wheel', e => {
+  e.preventDefault();
+  const at = cho(e), d = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
+  // bàn di chuột gửi nhiều bước nhỏ, chuột thường gửi bước lớn
+  if (Math.abs(d) < 50) { dungBay(); phong(Math.exp(-d * .006), at.x, at.y); } else phongEm(d < 0 ? 1.45 : 1 / 1.45, at.x, at.y);
+}, { passive: false });
+map.ondblclick = e => { const at = cho(e); phongEm(2, at.x, at.y); };
+map.onkeydown = e => {
+  const b = 80 / nhin.s, m = { ArrowLeft: [-b, 0], ArrowRight: [b, 0], ArrowUp: [0, -b], ArrowDown: [0, b] }[e.key];
+  if (m) { e.preventDefault(); dungBay(); nhin.x += m[0]; nhin.z += m[1]; ve(); henGiai(); }
+  else if (e.key === '+' || e.key === '=') phongEm(1.5, W / 2, H / 2);
+  else if (e.key === '-') phongEm(1 / 1.5, W / 2, H / 2);
+  else if (e.key === 'Enter') hoiDiem(nhin.x, nhin.z);
+};
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (chon) dongThe(); else { diem = null; docDiem(null); mo(false); ve(); } } });
+
+// ---------- Nút ----------
+function mo(v) { $('ben').classList.toggle('mo-ra', v); $('tay').setAttribute('aria-expanded', v); $('taymui').textContent = v ? '▼' : '▲'; }
+$('tay').onclick = () => { const v = !$('ben').classList.contains('mo-ra'); mo(v); if (v && chon) dongThe(); };
+function capNhatLop() {
+  document.querySelectorAll('[data-lop]').forEach(b => b.setAttribute('aria-pressed', !!lop[b.dataset.lop]));
+  document.querySelectorAll('[data-kieu]').forEach(b => {
+    b.setAttribute('aria-pressed', lop.kieu === b.dataset.kieu);
+    if (b.dataset.kieu === 'cao') { b.disabled = chieu === 'minecraft:the_nether'; b.title = b.disabled ? 'Địa ngục không có bản đồ độ cao' : ''; }
+  });
+  document.querySelectorAll('[data-nguon]').forEach(b => b.setAttribute('aria-pressed', lop.nguon === b.dataset.nguon));
+  $('kieu').hidden = !lop.dia; $('nguon').hidden = !lop.dia || lop.kieu !== 'quai';
+  for (const id of ['mbiome', 'mdia']) { $(id).value = lop[id]; $(id).nextElementSibling.textContent = lop[id] + '%'; }
+  $('mbiome').disabled = !lop.biome; $('mdia').disabled = !lop.dia;
+  $('toi').checked = lop.toi;
+  luu(); luc.nhiet = 0; ve(); henGiai();
+}
+document.querySelectorAll('[data-lop]').forEach(b => b.onclick = () => { lop[b.dataset.lop] = !lop[b.dataset.lop]; capNhatLop(); });
+document.querySelectorAll('[data-kieu]').forEach(b => b.onclick = () => { lop.kieu = b.dataset.kieu; capNhatLop(); });
+document.querySelectorAll('[data-nguon]').forEach(b => b.onclick = () => { lop.nguon = b.dataset.nguon; capNhatLop(); });
+$('mbiome').oninput = $('mdia').oninput = e => { lop[e.target.id] = Number(e.target.value); capNhatLop(); };
+$('toi').onchange = () => { lop.toi = $('toi').checked; capNhatLop(); };
+$('tim').oninput = () => { loc.tim = $('tim').value; locLai(false); };
+$('tim').onfocus = () => mo(true);
+$('boss').onclick = () => { loc.boss = !loc.boss; $('boss').setAttribute('aria-pressed', loc.boss); locLai(false); };
+$('nhom').onchange = () => { loc.nhom = $('nhom').value; locLai(false); };
+$('to').onclick = () => phongEm(1.6, W / 2, H / 2);
+$('nho').onclick = () => phongEm(1 / 1.6, W / 2, H / 2);
+$('vetam').onclick = () => { if (!quet) return; dungBay(); nhin.x = info?.x ?? quet.x; nhin.z = info?.z ?? quet.z; khopKhung(); ve(); henGiai(); };
+$('chieu').onchange = () => {
+  chieu = $('chieu').value; diem = null; docDiem(null);
+  nhiet = { o: new Map(), biome: {}, co: false }; luc.nhiet = 0;
+  batDauQuet(); capNhatLop(); nhip();
+};
+$('fquet').onsubmit = e => { e.preventDefault(); if (!$('qr').checkValidity()) { $('qr').reportValidity(); return; } mo(false); batDauQuet(); nhip(); };
+$('tam').onchange = () => { if ($('tam').value !== 'xz') { batDauQuet(); nhip(); } };
+$('qx').oninput = $('qz').oninput = () => { $('tam').value = 'xz'; };
+$('giai').ontoggle = () => { if ($('giai').open) veGiai(); };
+new ResizeObserver(() => { ve(); henGiai(); }).observe(map);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { luc.tt = 0; nhip(); ve(); } });
+
+// ---------- Khởi động ----------
+(async () => {
+  $('fquet').hidden = !QT;
+  $('ktoi').hidden = !QT;
+  document.querySelector('[data-nguon="song"]').hidden = !QT;
+  if (!QT) lop.toi = false;
+  for (const [id, t] of Object.entries(TEN_CHIEU)) { const o = el('option', t); o.value = id; $('chieu').append(o); }
+  $('giai').open = matchMedia('(min-width:761px)').matches;
+  capNhatLop(); veCapNut(); veDanhSach(); veGiai();
+  if (QT) khoa(true);
+  capNhatPhu();
+  try {
+    const r = await fetch('/ban-do/ct.json', { signal: AbortSignal.timeout(15000) });
+    if (r.ok) { const j = await r.json(); ct = { capTen: j.capTen || TEN_CAP, ho: j.ho || {}, ct: j.ct || {}, toiThieu: j.toiThieu || [] }; }
+  } catch {}
+  ds.forEach(lamGiau);
+  veCapNut(); veGiai();
+  batDau();
+  setInterval(nhip, 500);
+})();
+</script></body></html>

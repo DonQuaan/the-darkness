@@ -1,7 +1,9 @@
 package dqraid;
 
+import dqchung.SoDo;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -25,13 +27,21 @@ import net.minecraft.world.phys.Vec3;
 
 /** Thưởng: đồ rơi thêm và kinh nghiệm mỗi con, túi tiếp tế mỗi 3 đợt, quà thắng raid theo đóng góp. */
 final class Thuong {
-	/** Phần thưởng thắng raid còn nợ người vắng mặt. */
-	record No(int dot, double phan) {}
+	/**
+	 * Mốc đợt của luật chuông: netherite thỏi và sách bậc 3, rồi táo vàng phù phép. Luật cũ (trận tới 60 phút): 9 và 12.
+	 * Đo 23/12/2026 bằng 3 người giả (dqraid-do): hết 20 phút tới đợt 8-12 ở raid 4, đợt 10-15 ở raid 1.
+	 * Đội thường có thỏi; táo phù phép cần đội đánh nhanh hoặc một lần đánh tiếp.
+	 */
+	static final int MOC_NETHERITE = 10;
+	static final int MOC_TAO = 13;
+
+	/** Phần thưởng còn nợ người vắng mặt: tới đợt dot, trừ phần đã trả tới đợt tu; moi = theo mốc của luật chuông. */
+	record No(int dot, double phan, int tu, boolean moi) {}
 
 	private Thuong() {}
 
 	/** Gọi khi người chơi hạ một quái raid. */
-	static void haQuai(ServerLevel w, Mob m, int soRaid, int dot) {
+	static void haQuai(ServerPlayer ke, ServerLevel w, Mob m, int soRaid, int dot) {
 		ExperienceOrb.award(w, m.position(), kinhNghiem(soRaid, dot, m.getMaxHealth()));
 		RandomSource r = m.getRandom();
 		if (r.nextInt(100) < 12) m.spawnAtLocation(w, switch (r.nextInt(4)) {
@@ -40,7 +50,31 @@ final class Thuong {
 			case 2 -> new ItemStack(Items.ARROW, 4 + r.nextInt(5));
 			default -> new ItemStack(Items.COOKED_BEEF, 1 + r.nextInt(2));
 		});
-		if (r.nextInt(100) < 2 + Math.min(4, dot / 3)) m.spawnAtLocation(w, new ItemStack(Items.DIAMOND));
+		if (r.nextInt(100) < 2 + Math.min(4, dot / 3)) {
+			m.spawnAtLocation(w, new ItemStack(Items.DIAMOND));
+			monQuy(ke, "minecraft:diamond", 1);
+		}
+	}
+
+	private static void monQuy(ServerPlayer p, String mon, int so) {
+		if (so > 0) SoDo.ghi("monquy", p.getUUID(), Map.of("nguon", "raid", "mon", mon, "so", so));
+	}
+
+	/** Số lượng từng món theo đợt và hệ số: kim cương, táo vàng, mảnh netherite, thỏi netherite, táo phù phép, sách, kinh nghiệm. */
+	static int[] dem(int dot, double he, boolean moi) {
+		int thoi = moi ? MOC_NETHERITE : 9;
+		return new int[] {
+			tron((2 + dot / 2.0) * he),
+			tron(4 * he),
+			tron((1 + dot / 4.0) * he),
+			dot >= thoi ? tron(dot / (double) thoi * he) : 0,
+			dot >= (moi ? MOC_TAO : 12) ? 1 : 0,
+			1 + (int) (dot / 6.0 * he),
+			(int) Math.min(8000, (400 + 220 * dot) * he)};
+	}
+
+	private static int tron(double n) {
+		return (int) Math.clamp(Math.round(n), 1, 64);
 	}
 
 	/** Kinh nghiệm thêm mỗi con, con trâu (từ 40 máu) được gấp ba. */
@@ -60,22 +94,25 @@ final class Thuong {
 	static void trao(ServerPlayer p, No n) {
 		double he = 0.5 + 0.5 * Math.clamp(n.phan(), 0, 1);
 		int dot = n.dot();
+		int[] co = dem(dot, he, n.moi());
+		if (n.tu() > 0) { // đã nhận ở mốc trước: chỉ phần chênh
+			int[] cu = dem(n.tu(), he, n.moi());
+			for (int i = 0; i < co.length; i++) co[i] = Math.max(0, co[i] - cu[i]);
+		}
 		List<ItemStack> qua = new ArrayList<>();
-		qua.add(chong(Items.DIAMOND, (2 + dot / 2.0) * he));
-		qua.add(chong(Items.GOLDEN_APPLE, 4 * he));
-		qua.add(chong(Items.NETHERITE_SCRAP, (1 + dot / 4.0) * he));
-		if (dot >= 9) qua.add(chong(Items.NETHERITE_INGOT, dot / 9.0 * he));
-		if (dot >= 12) qua.add(new ItemStack(Items.ENCHANTED_GOLDEN_APPLE));
-		int bac = dot >= 9 ? 3 : dot >= 5 ? 2 : 1;
-		for (int i = 0, c = 1 + (int) (dot / 6.0 * he); i < c; i++) qua.addAll(sach(p, bac));
+		ItemLike[] mon = {Items.DIAMOND, Items.GOLDEN_APPLE, Items.NETHERITE_SCRAP, Items.NETHERITE_INGOT, Items.ENCHANTED_GOLDEN_APPLE};
+		for (int i = 0; i < mon.length; i++) if (co[i] > 0) qua.add(new ItemStack(mon[i], co[i]));
+		int bac = dot >= (n.moi() ? MOC_NETHERITE : 9) ? 3 : dot >= 5 ? 2 : 1;
+		for (int i = 0; i < co[5]; i++) qua.addAll(sach(p, bac));
+		int xp = co[6];
+		if (qua.isEmpty() && xp == 0) return;
 		for (ItemStack s : qua) if (!s.isEmpty()) dua(p, s);
-		int xp = (int) Math.min(8000, (400 + 220 * dot) * he);
+		monQuy(p, "minecraft:diamond", co[0]);
+		monQuy(p, "minecraft:netherite_scrap", co[2]);
+		monQuy(p, "minecraft:netherite_ingot", co[3]);
+		monQuy(p, "minecraft:enchanted_golden_apple", co[4]);
 		p.giveExperiencePoints(xp);
-		p.sendSystemMessage(Raid.hien("🏆 Quà thắng raid: kim cương, netherite, sách phù phép và " + xp + " kinh nghiệm. Túi đầy thì đồ nằm dưới chân.", ChatFormatting.GOLD), false);
-	}
-
-	private static ItemStack chong(ItemLike i, double n) {
-		return new ItemStack(i, (int) Math.clamp(Math.round(n), 1, 64));
+		p.sendSystemMessage(Raid.hien("🏆 " + (n.tu() > 0 ? "Quà thêm" : "Quà thắng raid") + ": đồ quý, sách phù phép và " + xp + " kinh nghiệm. Túi đầy thì đồ nằm dưới chân.", ChatFormatting.GOLD), false);
 	}
 
 	/** Sách phù phép từ datapack phuphep; chưa có bảng thì trả chai kinh nghiệm. */
@@ -98,11 +135,22 @@ final class Thuong {
 		p.level().addFreshEntity(e);
 	}
 
+	/** sau nối tiếp truoc (chỉ trả phần chênh của cùng trận) thì gộp, tính lại từ đầu món trước. */
+	static No gop(No truoc, No sau) {
+		return sau.tu() > 0 && sau.tu() == truoc.dot() ? new No(sau.dot(), sau.phan(), truoc.tu(), sau.moi()) : sau;
+	}
+
+	/** Đưa quà và còn nhớ trong sổ tới khi túi được ghi xuống đĩa (Raid.daLuu). */
+	static void traoChoLuu(ServerPlayer p, No n) {
+		trao(p, n);
+		Raid.so.choLuu.merge(p.getStringUUID(), n, Thuong::gop);
+	}
+
 	static void traNo(ServerPlayer p) {
 		if (!p.isAlive()) return; // đang ở màn hình chết: chờ hồi sinh, kẻo đồ mất theo xác
 		No n = Raid.so.no.remove(p.getStringUUID());
 		if (n == null) return;
-		trao(p, n);
+		traoChoLuu(p, n);
 		Raid.luu();
 	}
 }

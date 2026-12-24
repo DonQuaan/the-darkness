@@ -1,0 +1,24 @@
+{
+ "ten": "may-quai",
+ "chieu": "overworld",
+ "kichThuoc": [
+  42,
+  138,
+  46
+ ],
+ "choDung": [
+  22,
+  134,
+  24
+ ],
+ "congTac": [
+  19,
+  134,
+  23
+ ],
+ "kho": "4 kho lọc x 6 loại (Xương, Mũi tên, Thuốc súng, Thịt thối, Đá đỏ, Đồ khác) x 2 rương đôi = 48 rương đôi; đầy thì tràn sang 'Đồ khác' rồi huỷ bằng lava",
+ "yeuCauCho": "Giữa đại dương sâu, trong 128 khối quanh chỗ treo không có đất liền; góc nhỏ nhất của file ở y=63 (ngay trên mặt biển, đỉnh tới y=200) hoặc y=175 nếu muốn phòng XP (đỉnh tới y=312); rộng 42 x 46, cao 138; cách căn cứ trên 200 khối; một người treo, không dùng chunk loader. /place template chạy HAI lần (lần đầu dây và linh kiện rụng)",
+ "nangSuat": "đặt thấp (đáy y=63): 16.200-17.300 món/giờ (4 lần đo 12.000-72.000 tick), phòng XP gần như vô dụng vì quái hang chiếm chỗ; đặt cao (đáy y=175): khoảng 13.200 món/giờ (18.000 tick), phòng XP cho cấp 0 lên 16 trong 5 phút (đo 6.000 tick)",
+ "msptThem": 2.4,
+ "cachDung": "Lên chỗ treo bằng thang bong bóng, đứng ở biển 'TREO MÁY Ở ĐÂY', gạt cần tổng bên cạnh LÊN. Đứng yên là đồ tự vào kho. Lấy đồ: nhảy xuống giếng cạnh thang, bốn kho xoè bốn phía. Lấy XP: leo thang ở đầu nam kho lên phòng chém, gạt cần XP, chém qua khe (kiếm Quét Ngang); xong gạt tắt để đồ rơi xuống kho (đồ trên sàn biến mất sau 5 phút). Tắt máy: gạt cần tổng XUỐNG (sàn ngập nước, không sinh quái)."
+}

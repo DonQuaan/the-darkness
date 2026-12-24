@@ -1,0 +1,16 @@
+version = 0
+
+[mainSection]
+	doBloodMoons = true
+	daysUntilBloodMoon = 13
+	# 3 lần thì 10 người chơi có ~2.100 quái, quá sức một luồng game (đo 23/12/2026)
+	monsterMultiplier = 2
+	experienceMultiplier = 2
+	# 128 khối: cả nghìn con cùng tìm đường xa mỗi tick
+	aggroBlockRange = 48
+	creepersGriefDuringBloodMoon = false
+	preventSleep = true
+
+[clientSection]
+	screenTint = true
+	playAmbience = true

@@ -1,0 +1,40 @@
+{
+ "ten": "blaze",
+ "tenHien": "Máy quỷ lửa",
+ "chieu": "minecraft:overworld",
+ "kichThuoc": [
+  21,
+  29,
+  13
+ ],
+ "canGat": [
+  10,
+  11,
+  7
+ ],
+ "cho": [
+  8,
+  10,
+  6
+ ],
+ "choDung": [
+  8,
+  10,
+  6
+ ],
+ "cot": [
+  8,
+  10,
+  8
+ ],
+ "bien": [
+  "Gạt cần để chạy",
+  "Cầm kiếm chém",
+  "Đồ: xuống thang"
+ ],
+ "msptThem": 0.5,
+ "yeuCauCho": "Overworld (Nether không dùng được: nước bay hơi), tránh sông/biển. Hộp 21 x 29 x 13 (x, y, z); sàn phòng đánh ở cao 9 tính từ góc dán, kho nằm dưới sàn đó. Đặt ngầm được (file chỉ dọn ruột máy).",
+ "cachDung": "1) Vào cửa gỗ, gạt cần cạnh cửa: đèn trong buồng tắt, máy chạy. 2) Đứng ô vàng, chém vào khe. Kiếm có Looting III và Lưỡi Quét thì ra nhiều nhất. 3) Lấy que lửa: xuống thang ở góc phòng, có 25 rương đôi. 4) Nghỉ thì gạt cần tắt rồi chém nốt con còn lại. Đừng đặt đuốc gần buồng quỷ.",
+ "nangSuat": "khoảng 2.350-2.600 que quỷ lửa/giờ khi chém liên tục bằng kiếm Looting III + Lưỡi Quét (đo 2.353 trong 18.000 tick, 2.589 trong 72.000 tick, 2.643 sau nạp lại chunk, bằng người chơi giả; người thật chém thưa hơn thì ít hơn); khoảng 70 cấp XP trong giờ đầu",
+ "kho": "25 rương đôi que quỷ lửa dưới phòng đánh (xuống bằng thang), đồ lạ và đồ tràn huỷ bằng lava"
+}

@@ -2,11 +2,13 @@
 """Tải và dựng lệnh chạy client Minecraft 26.4.1 + Fabric 0.20.1 (không cửa sổ). Chỉ dùng thư viện chuẩn; chạy trong WSL/container.
   thu_client.py tai <cache>                                  tải client, thư viện, assets, Fabric (kiểm sha1)
   thu_client.py lenh <cache> <gamedir> <host:port> <tên> <ram>   in lệnh java, mỗi đối số cách nhau bằng NUL
-  thu_client.py giainen <zip> <gamedir>                      xoá mods/ cũ trong gamedir rồi giải nén mods/, resourcepacks/, shaderpacks/, config/ từ gói
+  thu_client.py giainen <zip|mrpack> <gamedir>               xoá mods/ cũ trong gamedir rồi giải nén mods/, resourcepacks/, shaderpacks/, config/ từ gói
+                                                             (.mrpack: cài như Prism: tải tệp theo modrinth.index.json, kiểm sha512, rồi chép overrides/)
   thu_client.py relay <cổng> <host:port>                     thay Cloudflare Worker khi thử: nhận WebSocket của mod duongham rồi chuyển byte tới server thử
-Biến môi trường cho "lenh": DUONGHAM_URL (mặc định một địa chỉ chết, để không bao giờ nối ra ngoài), DUONGHAM_GOI (địa chỉ goi.json cục bộ).
+Biến môi trường cho "lenh": DUONGHAM_URL (mặc định một địa chỉ chết, để không bao giờ nối ra ngoài), DUONGHAM_GOI (địa chỉ goi.json cục bộ), XMS (mặc định bằng <ram>), JVM_THEM (cờ JVM thêm).
 """
 import asyncio, base64, hashlib, json, os, pathlib, shutil, struct, sys, urllib.request, uuid, zipfile
+from concurrent.futures import ThreadPoolExecutor
 
 MC, LOADER = "26.4.1", "0.20.1"
 MANIFEST = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"
@@ -74,11 +76,11 @@ def tai(cache):
     j = version_json(cache)
     c = j["downloads"]["client"]
     tai_file(c["url"], cache / "versions" / MC / f"{MC}.jar", c["sha1"])
-    n = 0
+    can = []  # (url, đích, sha1): gom lại rồi tải song song
     for lib in j["libraries"]:
         if cho_phep(lib.get("rules")):
             a = lib["downloads"]["artifact"]
-            n += tai_file(a["url"], cache / "libraries" / a["path"], a["sha1"])
+            can.append((a["url"], cache / "libraries" / a["path"], a["sha1"]))
     lg = j["logging"]["client"]["file"]
     tai_file(lg["url"], cache / "assets" / "log_configs" / lg["id"], lg["sha1"])
     ai = j["assetIndex"]
@@ -92,14 +94,17 @@ def tai(cache):
             bo += 1
             continue
         h = o["hash"]
-        n += tai_file(f"https://resources.download.minecraft.net/{h[:2]}/{h}", cache / "assets" / "objects" / h[:2] / h, h)
+        can.append((f"https://resources.download.minecraft.net/{h[:2]}/{h}", cache / "assets" / "objects" / h[:2] / h, h))
     f = json.loads(get(FABRIC))
     (cache / "versions" / f"fabric-{LOADER}-{MC}.json").write_text(json.dumps(f), encoding="utf-8")
     for lib in f["libraries"]:
         p = maven_path(lib["name"])
         base = lib["url"].rstrip("/") + "/" + p
         sha1 = get(base + ".sha1").decode().split()[0]
-        n += tai_file(base, cache / "libraries" / p, sha1)
+        can.append((base, cache / "libraries" / p, sha1))
+    can = {c[1]: c for c in can}.values()  # hai tên asset có thể chung một tệp
+    with ThreadPoolExecutor(16) as tp:
+        n = sum(tp.map(lambda c: tai_file(*c), can))
     print(f"tai xong: {n} file moi, bo qua {bo} file .ogg, cache {cache}")
 
 
@@ -135,7 +140,8 @@ def lenh(cache, game, addr, ten, ram):
                     s = s.replace("${" + k + "}", v)
                 out.append(s)
         return out
-    jvm = [f"-Xmx{ram}", f"-Xms{ram}", "-XX:+UseG1GC", f"-Xlog:gc:file={game}/gc.log"]  # kiểu launcher thường: Xms=Xmx, G1
+    jvm = [f"-Xmx{ram}", f"-Xms{os.environ.get('XMS', ram)}", "-XX:+UseG1GC", f"-Xlog:gc:file={game}/gc.log"]  # kiểu launcher thường: Xms=Xmx, G1
+    jvm += os.environ.get("JVM_THEM", "").split()
     jvm += dung(j["arguments"]["jvm"]) + dung(f["arguments"].get("jvm", []))
     # an toàn: mod đường hầm không bao giờ nối ra ngoài trong lúc thử
     jvm += [f"-Dduongham.url={os.environ.get('DUONGHAM_URL', 'ws://127.0.0.1:9/khong-ton-tai')}",
@@ -149,16 +155,37 @@ def giainen(zip_path, game):
     n = 0
     for loai in ("mods", "resourcepacks", "shaderpacks", "config"):
         shutil.rmtree(game / loai, ignore_errors=True)
+    def ghi(ten, data):
+        nonlocal n
+        loai = ten.split("/")[0]
+        if loai not in ("mods", "resourcepacks", "shaderpacks", "config"):
+            return
+        dst = (game / ten).resolve()
+        if (game / loai).resolve() not in dst.parents:
+            raise SystemExit(f"duong dan la: {ten}")
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_bytes(data)
+        n += 1
+
     with zipfile.ZipFile(zip_path) as z:
+        dau = ""
+        if "modrinth.index.json" in z.namelist():
+            dau = "overrides/"
+            kho = pathlib.Path(os.environ.get("KHO_MRPACK", "/opt/cache/mr"))
+
+            def lay(f):
+                tep = kho / f["hashes"]["sha512"][:40]
+                tai_file(f["downloads"][0], tep, f["hashes"]["sha1"])
+                data = tep.read_bytes()
+                if hashlib.sha512(data).hexdigest() != f["hashes"]["sha512"]:
+                    raise SystemExit(f"sai sha512: {f['path']}")
+                return f["path"], data
+            with ThreadPoolExecutor(8) as tp:
+                for ten, data in tp.map(lay, json.loads(z.read("modrinth.index.json"))["files"]):
+                    ghi(ten, data)
         for i in z.infolist():
-            loai = i.filename.split("/")[0]
-            if loai in ("mods", "resourcepacks", "shaderpacks", "config") and not i.is_dir():
-                dst = (game / i.filename).resolve()
-                if (game / loai).resolve() not in dst.parents:
-                    raise SystemExit(f"duong dan la: {i.filename}")
-                dst.parent.mkdir(parents=True, exist_ok=True)
-                dst.write_bytes(z.read(i))
-                n += 1
+            if i.filename.startswith(dau) and not i.is_dir():
+                ghi(i.filename[len(dau):], z.read(i))
     print(f"da giai nen {n} tep vao {game}")
 
 

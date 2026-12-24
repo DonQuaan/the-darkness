@@ -1,8 +1,11 @@
 package quantri;
 
+import dqchung.CongTac;
 import java.util.List;
 import java.util.Locale;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -36,6 +39,8 @@ public enum Sach {
 		if (!GiapHenXui.laGiap(mon)) return sach == CUONG_HOA ? cuongHoaVuKhi(mon, chongSach.getCount()) : null;
 		List<Dong> ds = GiapHenXui.doc(mon);
 		if (ds.contains(Dong.AN)) return null;
+		// g12: không bốc lại; Thanh Tẩy, Khoá còn trong túi dùng như Đổi Mệnh
+		if (sach != CUONG_HOA && CongTac.bat("g12")) return veKieuMoi(mon, ds);
 		int soSach = 1;
 		int xp = 5;
 		switch (sach) {
@@ -69,6 +74,24 @@ public enum Sach {
 		}
 		GiapHenXui.ghi(mon, ds);
 		return new KetQua(mon, soSach, xp);
+	}
+
+	/** Đổi Mệnh khi bật g12: về dòng có sẵn của kiểu mới và được chọn lại, giữ cấp Cường Hoá cao nhất. */
+	private static @Nullable KetQua veKieuMoi(ItemStack mon, List<Dong> ds) {
+		if (ds.isEmpty()) return null; // đồ huyền thoại, giáp mua hay nhặt không có dòng
+		boolean moi = GiapHenXui.laKieuMoi(mon);
+		var goc = GiapHenXui.doiDuoc(mon)[0];
+		if (moi && !GiapHenXui.daDoi(mon) && ds.getFirst().loai() == goc) return null; // còn lượt đổi thì sách không thêm được gì
+		GiapHenXui.ghiMoi(mon, goc, ds.stream().mapToInt(Dong::cap).max().getAsInt(), false);
+		if (!moi) { // chỉ ở ô xem trước, lấy ra thì OKetQua xoá dòng này
+			Dong con = GiapHenXui.doc(mon).getFirst();
+			GiapHenXui.ghiLore(mon, List.of(con.lore(), canhBao("Lấy ra là mất " + ds.size() + " dòng cũ."), canhBao("Món này chỉ còn 1 dòng trên.")));
+		}
+		return new KetQua(mon, 1, 5);
+	}
+
+	private static Component canhBao(String t) {
+		return Component.literal(t).withStyle(s -> s.withItalic(false).withColor(ChatFormatting.YELLOW).withInsertion(GiapHenXui.DAU_LORE));
 	}
 
 	private static @Nullable KetQua cuongHoaVuKhi(ItemStack mon, int coSach) {

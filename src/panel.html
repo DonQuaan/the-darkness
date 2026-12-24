@@ -43,12 +43,16 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .o b{font-weight:normal;max-height:24px;overflow:hidden}.o.uncommon{border-color:#ffd83d}.o.rare{border-color:#5ff}.o.epic{border-color:#f5f}
 button.o:hover{background:#222;color:#fff}button.o.on{background:#fff;color:#000}
 #kfoot{position:sticky;bottom:-12px;background:#000;border-top:1px solid var(--line);margin-top:8px;padding:8px 0 12px}#kinfo{max-height:18vh;overflow:auto}
-/* raid và bản đồ */
+/* raid */
 .bar{border:1px solid #fff;height:14px;max-width:480px;margin:4px 0}.bar i{display:block;height:100%;background:#fff}
-#map{display:block;width:100%;height:60vh;min-height:320px;border:1px solid #fff;touch-action:none;cursor:grab}
 input[type=number]{width:110px}
-#mgroups button{padding:2px 8px;font-size:12px;opacity:.4}#mgroups button.on{opacity:1;background:#000}
-#msel{margin:8px 0;border:1px solid #fff;padding:8px}#msel:empty{display:none}
+#bando{display:block;width:100%;height:80vh;min-height:480px;border:1px solid #fff}
+/* máy farm, công tắc */
+.the{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:8px;margin-top:8px}
+.may{border:1px solid #fff;padding:10px;min-width:0;overflow-wrap:anywhere}.may h3{font-size:14px}
+.may .dat{border-top:1px solid var(--line);margin-top:8px;padding-top:6px}.may button{padding:3px 10px}.may ol{list-style:none;margin:6px 0}
+.may .row{margin-top:6px}.may select{flex:1 1 100%}.may details{margin-top:8px}.may summary{cursor:pointer}.may input[type=number]{width:90px}.may input[type=checkbox]{width:auto;height:auto;appearance:auto}.may input[type=checkbox]::before{content:none}
+.ct{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}.ct button{flex:none;min-width:64px}
 @media(max-width:600px){form.grid label{flex-wrap:wrap}form.grid label>input:not([type=checkbox]),form.grid label>select{flex:1 1 100%}}
 </style></head><body>
 <div class="row" style="justify-content:space-between"><h1>QUẢN TRỊ SERVER</h1><span id="st">…</span></div>
@@ -146,21 +150,20 @@ input[type=number]{width:110px}
 <div class="wrap"><table id="rtable" hidden><thead><tr><th>Người chơi</th><th>Hạ quái</th><th>Chết</th></tr></thead><tbody id="rnguoi"></tbody></table></div>
 </section>
 
-<section data-tab="Bản đồ"><h2>Bản đồ công trình</h2>
-<form id="mf" class="row">
-<select id="mdim" aria-label="Chiều"><option value="minecraft:overworld">Thế giới thường</option><option value="minecraft:the_nether">Địa ngục</option><option value="minecraft:the_end">The End</option></select>
-<select id="mcenter" aria-label="Tâm quét"><option value="base">Quanh căn cứ</option><option value="spawn">Quanh điểm sinh</option><option value="xz">Toạ độ nhập tay</option></select>
-<label>X <input type="number" id="mx" value="0" step="1"></label><label>Z <input type="number" id="mz" value="0" step="1"></label>
-<label>Bán kính <input type="number" id="mr" value="3000" min="64" max="8000" step="1" required></label>
-<button>Quét</button></form>
-<div id="mstat" class="dim" style="margin:6px 0" role="status"></div>
-<canvas id="map" aria-label="Bản đồ: kéo để di chuyển, lăn chuột hoặc chụm hai ngón để thu phóng"></canvas>
-<div class="row" style="margin-top:6px"><button type="button" id="min">Phóng to</button><button type="button" id="mout">Thu nhỏ</button><button type="button" id="mfit">Về tâm</button><span class="dim">Đặc: vùng đã có người tới · Rỗng: chưa ai tới · Vòng ngoài: có boss</span></div>
-<div id="msel"></div>
-<div class="row" style="margin:8px 0"><input type="search" id="msearch" placeholder="tìm công trình theo tên" aria-label="Tìm công trình"><button type="button" id="mboss">Chỉ nơi có boss</button></div>
-<div class="row" id="mgroups" role="group" aria-label="Nhóm công trình"></div>
-<h2>Gần tâm nhất <span id="mcount" class="dim"></span></h2>
-<div class="wrap"><table><tbody id="mlist"></tbody></table></div>
+<section data-tab="Bản đồ"><h2>Bản đồ</h2>
+<iframe id="bando" src="/ban-do?qt=1" loading="lazy" title="Bản đồ thế giới"></iframe>
+</section>
+
+<section data-tab="Máy farm"><h2>Máy farm</h2>
+<p id="mayinfo" class="dim"></p>
+<div id="maymsg" role="status"></div>
+<div id="maylist" class="the"></div>
+</section>
+
+<section data-tab="Công tắc"><h2>Công tắc</h2>
+<p class="dim">Tắt một mục thì game chạy như khi chưa có mục đó. Có tác dụng ngay, không mất dữ liệu.</p>
+<div id="ctmsg" role="status"></div>
+<div id="switches"></div>
 </section>
 
 <dialog id="kho" aria-labelledby="ktitle">
@@ -585,7 +588,8 @@ function drawRaid(s) {
   boss.textContent = ''; t.textContent = ''; $('rtable').hidden = !s || !s.dangCo;
   $('rstart').disabled = !s || s.dangCo; $('rstop').disabled = !s || !s.dangCo;
   if (!s) return;
-  const next = 'Hôm nay là ngày ' + s.ngayNay + ' · raid kế tiếp: ngày ' + s.ngayKe;
+  const chuong = s.chuong ? '\nChuông: ' + ({ NGU: 'chưa sáng', SANG: 'đang sáng, đợi người rung', BAO: 'đã rung, đang đếm ngược', DANH: 'đang đánh' }[s.chuong] || s.chuong) : '';
+  const next = 'Hôm nay là ngày ' + s.ngayNay + ' · raid kế tiếp: ngày ' + s.ngayKe + chuong;
   if (!s.dangCo) { box.textContent = 'Đang yên bình.\n' + next; return; }
   box.textContent = ['Raid số ' + s.so + ' · đợt ' + s.dot + (s.tenDot ? ': ' + s.tenDot : ''),
     'Quái còn ' + s.conQuai + '/' + s.tongQuai,
@@ -618,228 +622,200 @@ const raidDo = (viec, ask, done) => async () => {
 $('rstart').onclick = raidDo('batdau', 'Thả raid ngay bây giờ? Người đang chơi sẽ bị đánh úp.', 'Đã thả raid');
 $('rstop').onclick = raidDo('xoa', 'Xoá raid đang diễn ra? Quái và boss của raid sẽ biến mất.', 'Đã xoá raid');
 
-// ---------- Bản đồ ----------
-const SHAPES = ['●', '■', '▲', '◆', '▼', '⬢', '★', '⬟'], SHADES = ['#fff', '#aaa', '#ddd', '#888'];
-const DIRS = ['Bắc', 'Đông Bắc', 'Đông', 'Đông Nam', 'Nam', 'Tây Nam', 'Tây', 'Tây Bắc'];
-const map = $('map'), view = { x: 0, z: 0, s: 0.1 };
-let mapData = null, mapSeq = 0, groups = [], hidden = new Set(), bossOnly = false, sel = null, tpTo = '';
-const plain = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
-const gStyle = g => { const i = Math.max(0, groups.indexOf(g)); return { shape: i % SHAPES.length, color: SHADES[i % SHADES.length] }; };
-const dist = (p, c) => Math.round(Math.hypot(p.x - c.x, p.z - c.z));
-const heading = (p, c) => DIRS[Math.round(Math.atan2(p.x - c.x, c.z - p.z) / (Math.PI / 4) + 8) % 8];
-const same = (a, b) => a.id === b.id && a.x === b.x && a.z === b.z;
-const shown = () => {
-  if (!mapData) return [];
-  const q = plain($('msearch').value.trim());
-  return mapData.ds.filter(p => !hidden.has(p.nhom) && (!bossOnly || p.boss) && (!q || plain(p.ten + ' ' + p.id).includes(q)));
+// ---------- Máy farm ----------
+const TEN_MAY = { sach: 'Sách phù phép', slime: 'Slime', blaze: 'Quỷ lửa', quylua: 'Quỷ lửa', da: 'Đá', cat: 'Cát', xuong: 'Bột xương', bot_xuong: 'Bột xương', quai: 'Quái', ngoc: 'Ngọc lục bảo', go: 'Gỗ' };
+const CHIEU_TEN = { 'minecraft:overworld': 'Thế giới thường', 'minecraft:the_nether': 'Nether', 'minecraft:the_end': 'End' };
+let mayData = null, maySeq = 0;
+const theMay = new Map(); // tên mẫu -> thẻ; chỉ vẽ lại phần trạng thái để ô đang gõ không mất
+const mayTen = t => mayData?.thongTin?.[t]?.tenHien || TEN_MAY[t] || t;
+function tinhTrang(m) {
+  // sổ còn «đang dán/gỡ» mà không việc nào chạy: server chết giữa chừng hoặc khôi phục bản lưu chụp lúc đó
+  if (m.dangLam === false && /^dang-/.test(m.trangThai)) return ['✕', 'Dán/gỡ dở dang, bấm «Gỡ và hoàn tác»'];
+  if (m.lyDo) return ['✕', m.lyDo];
+  if (m.trangThai === 'dang-chup' || m.trangThai === 'dang-dat') return ['◐', 'Đang dán'];
+  if (m.trangThai === 'dang-go') return ['◐', 'Đang gỡ'];
+  if (m.ngatLag && m.congTac !== 'bat') return ['✕', 'Bị ngắt: server lag nên máy tự tắt, hết lag sẽ bật lại'];
+  if (m.congTac === 'bat') return ['●', 'Đang chạy'];
+  if (m.congTac === 'tat') return ['○', 'Nghỉ: công tắc đang tắt'];
+  if (m.congTac === 'chua-nap') return ['○', 'Nghỉ: không ai ở gần nên khu máy chưa nạp'];
+  return ['●', 'Không có công tắc: chạy khi có người đứng đúng chỗ'];
+}
+// câu lỗi của mod dqmay không có dấu
+const LOI_MAY = {
+  'dang ban voi mot may khac': 'Đang bận với một máy khác, chờ chút rồi bấm lại.', 'may chua dat xong': 'Máy chưa dán xong.',
+  'may khong co cong tac': 'Máy này không có công tắc.', 'chunk chua nap hoac mat can gat': 'Khu máy chưa nạp hoặc mất cần gạt. Lại gần máy rồi thử.',
+  'so may hong, xem log': 'Sổ máy bị hỏng, xem nhật ký.', 'co nguoi choi trong hop': 'Đang có người đứng trong hộp.',
+  'co khoi nguoi choi, ruong co do hoac can cu (them ep neu chac chan)': 'Chỗ này có đồ của người chơi. Xem thử rồi chọn «Dán đè».'
 };
-const fitView = () => { if (!mapData) return; view.x = mapData.x; view.z = mapData.z; view.s = Math.max(0.005, Math.min(map.clientWidth, map.clientHeight) / (2.2 * mapData.r)); };
-const mapQuery = (chieu, x, z, r) => api('bando?' + new URLSearchParams({ chieu, x, z, r }));
-
-async function mapScan() {
-  const n = ++mapSeq, stat = $('mstat');
-  if (!ready) { stat.textContent = 'Cần bật server để quét bản đồ.'; drawMap(); return; }
-  if (!$('mr').checkValidity()) { $('mr').reportValidity(); return; }
+function maySay(t, xau) { $('maymsg').textContent = t; $('maymsg').className = xau ? 'bad' : ''; }
+async function mayViec(body, xong) {
+  maySay('Đang xử lý…');
   try {
-    const dim = $('mdim').value, mode = $('mcenter').value, r = Number($('mr').value);
-    let x = Math.round(Number($('mx').value) || 0), z = Math.round(Number($('mz').value) || 0);
-    if (mode !== 'xz') {
-      // hỏi một vùng nhỏ trước để biết căn cứ, điểm sinh, người chơi đang ở đâu
-      stat.textContent = 'Đang tìm tâm quét…';
-      const p = await mapQuery(dim, 0, 0, 64);
-      if (n !== mapSeq) return;
-      let at = p.diemSinh || { x: 0, z: 0 };
-      if (mode === 'base' && p.canCu.length) at = { x: (p.canCu[0].x1 + p.canCu[0].x2) / 2, z: (p.canCu[0].z1 + p.canCu[0].z2) / 2 };
-      else if (mode.startsWith('p:')) at = p.nguoi.find(q => q.ten === mode.slice(2)) || at;
-      x = Math.round(at.x); z = Math.round(at.z); $('mx').value = x; $('mz').value = z;
+    const j = await api('may', body);
+    if (!j.ok) throw new Error(LOI_MAY[j.loi] || j.loi || 'Không làm được');
+    maySay(xong);
+  } catch (e) { maySay(e.message, true); }
+  await mayfarm();
+}
+// cách dùng: mỗi bước một dòng, ba dòng đầu hiện ngay
+const dongDung = t => String(t || '').split(/\n|\s+(?=\d\) )/).map(x => x.trim()).filter(Boolean);
+function taoThe(ten) {
+  const tt = mayData.thongTin?.[ten] || {}, goc = el('div', null, 'may'), dat = el('div'), dung = dongDung(tt.cachDung), ol = el('ol');
+  goc.append(el('h3', mayTen(ten)));
+  for (const d of dung.slice(0, 3)) ol.append(el('li', d));
+  if (!dung.length) ol.append(el('li', 'Mẫu này chưa ghi cách dùng.', 'dim'));
+  goc.append(ol);
+  const them = [...dung.slice(3), tt.kho && 'Kho: ' + tt.kho, tt.nangSuat && 'Năng suất: ' + tt.nangSuat, tt.yeuCauCho && 'Chỗ đặt: ' + tt.yeuCauCho].filter(Boolean);
+  if (them.length) { const d = el('details'); d.append(el('summary', 'Thông tin thêm'), ...them.map(x => el('p', x, 'dim'))); goc.append(d); }
+  goc.append(dat);
+  if (!(mayData.mau || []).includes(ten)) return { goc, dat, cu: '' };
+
+  // dán máy: chọn chỗ, xem thử, rồi mới xác nhận
+  const f = el('details'), chieu = el('select'), o = {}, ra = el('pre'), ep = el('input'), epNhan = el('label'), hang = el('div', null, 'row');
+  chieu.setAttribute('aria-label', 'Chiều');
+  for (const [v, l] of Object.entries(CHIEU_TEN)) { const x = el('option', l); x.value = v; chieu.append(x); }
+  if (CHIEU_TEN[tt.chieu]) chieu.value = tt.chieu;
+  hang.append(chieu);
+  for (const k of ['x', 'y', 'z']) { const i = el('input'); i.type = 'number'; i.step = 1; i.placeholder = k; i.setAttribute('aria-label', 'Toạ độ ' + k); o[k] = i; hang.append(i); }
+  ep.type = 'checkbox'; epNhan.append(ep, ' Dán đè (tôi chắc chắn)'); epNhan.hidden = true; ra.hidden = true;
+  let xem = null; // chỗ đã xem thử
+  const ok = btn('Xác nhận dán', async () => {
+    const b = xem;
+    if (!b || !confirm('Dán máy «' + mayTen(ten) + '» tại ' + b.x + ' ' + b.y + ' ' + b.z + ' (' + CHIEU_TEN[b.chieu] + ')? Khối trong hộp ' + (tt.kichThuoc || []).join('×') + ' sẽ bị thay. Gỡ máy thì trả lại như cũ.')) return;
+    const de = ep.checked;
+    boXem();
+    await mayViec({ ...b, viec: 'dat', ep: de }, 'Đã bắt đầu dán');
+  });
+  ok.disabled = true;
+  let goi = null; // nút điền chỗ mod gợi ý
+  const boXem = () => { goi?.remove(); goi = null; xem = null; ok.disabled = true; ra.hidden = true; epNhan.hidden = true; ep.checked = false; };
+  chieu.onchange = boXem;
+  for (const i of Object.values(o)) i.oninput = boXem;
+  const thu = btn('Xem thử', async () => {
+    boXem();
+    if (Object.values(o).some(i => !/^-?\d+$/.test(i.value))) { maySay('Nhập đủ x, y, z là số nguyên', true); return; }
+    const b = { viec: 'thu', ten, chieu: chieu.value, x: +o.x.value, y: +o.y.value, z: +o.z.value };
+    maySay('Đang xem thử…');
+    try {
+      const j = await api('may', b);
+      if (chieu.value !== b.chieu || ['x', 'y', 'z'].some(k => +o[k].value !== b[k])) return;
+      maySay('');
+      const chan = j.vuotDoCao || j.deMay || j.nguoiChoi > 0 || j.khoiNguoiChoi == null;
+      ra.hidden = false; ra.className = j.ok ? '' : 'bad';
+      ra.textContent = [
+        j.ok ? 'Chỗ này dán được.' : chan ? 'Không dán được ở đây.' : 'Cần chọn «Dán đè» mới dán được.',
+        j.vuotDoCao ? 'Máy vượt quá độ cao của thế giới.' : null,
+        j.deMay ? 'Đè lên máy ' + j.deMay + '.' : null,
+        j.nguoiChoi > 0 ? 'Đang có người đứng trong hộp.' : null,
+        j.khoiNguoiChoi != null ? 'Khối có thể do người đặt: ' + j.khoiNguoiChoi + ' · rương có đồ: ' + j.ruongCoDo : null,
+        j.deCanCu ? 'Hộp đè lên căn cứ.' : null,
+        j.thucThe > 0 ? 'Thú nuôi, dân làng, khung, xe có đồ trong hộp: ' + j.thucThe + '. Dán thì được cất đi, gỡ máy mới trả lại.' : null,
+        Array.isArray(j.goiY) ? 'Chỗ gợi ý: ' + j.goiY.join(' ') : null,
+        j.khoiNguoiChoi == null && !j.vuotDoCao && j.loi ? j.loi : null
+      ].filter(Boolean).join('\n');
+      if (Array.isArray(j.goiY) && j.goiY.length === 3) nut.append(goi = btn('Điền chỗ gợi ý', () => { ['x', 'y', 'z'].forEach((k, i) => o[k].value = j.goiY[i]); boXem(); }));
+      if (chan) return;
+      xem = b; epNhan.hidden = j.ok; ok.disabled = !j.ok;
+    } catch (e) { maySay(e.message, true); }
+  });
+  ep.onchange = () => { ok.disabled = !xem || !ep.checked; };
+  const nut = el('div', null, 'row'); nut.append(thu, ok);
+  f.append(el('summary', 'Dán máy này'), hang, ra, epNhan, nut);
+  goc.append(f);
+  return { goc, dat, cu: '' };
+}
+function veDat(ten, the, ds) {
+  const moi = JSON.stringify(ds);
+  if (the.cu === moi) return;
+  the.cu = moi; the.dat.textContent = '';
+  if (!ds.length) { the.dat.append(el('div', '○ Chưa dán', 'dim dat')); return; }
+  const tt = mayData.thongTin?.[ten] || {};
+  for (const m of ds) {
+    const d = el('div', null, 'dat'), [dau, chu] = tinhTrang(m), h = m.hop, c = tt.choDung, nut = el('div', null, 'row');
+    d.append(el('div', dau + ' ' + chu, dau === '✕' ? 'bad' : ''), el('div', m.id + ' · ' + (CHIEU_TEN[m.chieu] || m.chieu) + ' · từ ' + h.slice(0, 3).join(' ') + ' tới ' + h.slice(3).join(' '), 'dim'));
+    if (c) d.append(el('div', 'Chỗ đứng: ' + c.map((v, i) => v + h[i]).join(' '), 'dim'));
+    const gat = m.trangThai === 'xong' && (m.congTac === 'bat' || m.congTac === 'tat');
+    const bat = btn('Bật', () => mayViec({ viec: 'bat', id: m.id }, 'Đã bật')), tat = btn('Tắt', () => mayViec({ viec: 'tat', id: m.id }, 'Đã tắt'));
+    bat.disabled = tat.disabled = !gat;
+    nut.append(bat, tat, btn('Gỡ và hoàn tác', () => {
+      if (confirm('Gỡ máy «' + mayTen(ten) + '» (' + m.id + ') và trả đất về như trước khi dán? Đồ còn trong rương của máy sẽ mất, lấy ra trước.')) mayViec({ viec: 'go', id: m.id }, 'Đã bắt đầu gỡ');
+    }));
+    d.append(nut); the.dat.append(d);
+  }
+}
+// không hỏi được server: chỉ báo và khoá thẻ; không dựng lại để ô đang gõ và kết quả xem thử còn nguyên
+function khoaMay(chu) { $('maylist').inert = true; $('maylist').style.opacity = .5; $('mayinfo').textContent = chu; }
+async function mayfarm() {
+  const n = ++maySeq;
+  if (!ready) { khoaMay('Cần bật server để xem và điều khiển máy farm.'); return; }
+  try {
+    const j = await api('may');
+    if (n !== maySeq) return;
+    if (!j.ok) throw new Error(j.loi || 'Không đọc được danh sách máy');
+    // thêm bớt mẫu (server vừa lên bản mới) thì dựng lại thẻ
+    if (mayData && String(mayData.mau) !== String(j.mau)) { theMay.clear(); $('maylist').textContent = ''; }
+    mayData = j;
+    $('maylist').inert = false; $('maylist').style.opacity = '';
+    $('mayinfo').textContent = 'Mỗi tick ' + j.mspt + ' ms (mượt khi dưới 50)' + (j.van ? ' · Van quái: ' + j.van : '') + (j.loiCuoi ? ' · Lỗi lần trước: ' + j.loiCuoi : '');
+    for (const ten of new Set([...j.mau, ...j.may.map(m => m.ten)])) {
+      let the = theMay.get(ten);
+      if (!the) { the = taoThe(ten); theMay.set(ten, the); $('maylist').append(the.goc); }
+      veDat(ten, the, j.may.filter(m => m.ten === ten));
     }
-    let first = true;
-    for (;;) {
-      const j = await mapQuery(dim, x, z, r);
-      if (n !== mapSeq) return;
-      const fresh = !mapData || mapData.chieu !== j.chieu || mapData.x !== j.x || mapData.z !== j.z || mapData.r !== j.r;
-      mapData = j;
-      groups = [...new Set([...groups, ...j.ds.map(p => p.nhom)])];
-      if (first && fresh) { sel = null; fitView(); }
-      first = false;
-      if (sel) sel = j.ds.find(p => same(p, sel)) || null;
-      stat.textContent = 'Hạt giống: ' + j.seed + ' · tâm ' + j.x + ', ' + j.z + ' · bán kính ' + j.r + ' · ' + j.ds.length + ' công trình · ' + (j.xong ? 'đã quét xong' : 'đang quét ' + Math.floor(j.tienDo * 100) + '%');
-      // đang chọn người chơi hay bấm trong bảng chọn thì không dựng lại bảng, kẻo mất thao tác
-      mapOptions(); drawList(); drawMap();
-      if (!$('msel').contains(document.activeElement)) drawSel();
-      if (j.xong) return;
-      do { await new Promise(res => setTimeout(res, 2000)); } while (n === mapSeq && (document.hidden || tab !== 8));
-      if (n !== mapSeq) return;
-    }
-  } catch (e) { if (n === mapSeq) stat.textContent = e.message; }
-}
-// thêm chiều của mod và người chơi vào hai ô chọn, dựng nút bật/tắt nhóm
-function mapOptions() {
-  const fill = (select, value, label) => { if (![...select.options].some(o => o.value === value)) { const o = el('option', label); o.value = value; select.append(o); } };
-  for (const id of mapData.chieuCo || []) fill($('mdim'), id, id);
-  const names = new Set(mapData.nguoi.map(p => p.ten));
-  for (const o of [...$('mcenter').options]) if (o.value.startsWith('p:') && !names.has(o.value.slice(2)) && !o.selected) o.remove();
-  for (const t of names) fill($('mcenter'), 'p:' + t, 'Quanh ' + t);
-  const box = $('mgroups'); box.textContent = '';
-  for (const g of groups) {
-    const st = gStyle(g), b = btn(SHAPES[st.shape] + ' ' + g, () => { if (!hidden.delete(g)) hidden.add(g); mapOptions(); drawList(); drawMap(); });
-    b.style.color = st.color; b.className = hidden.has(g) ? '' : 'on'; b.setAttribute('aria-pressed', !hidden.has(g)); box.append(b);
-  }
-}
-// đường viền dấu công trình, cùng thứ tự với SHAPES
-function path(g, shape, x, y, r) {
-  g.beginPath();
-  if (shape === 0) g.arc(x, y, r, 0, 7);
-  else if (shape === 1) g.rect(x - r * .85, y - r * .85, r * 1.7, r * 1.7);
-  else {
-    const [sides, turn] = { 2: [3, 0], 3: [4, 0], 4: [3, Math.PI], 5: [6, 0], 6: [10, 0], 7: [5, 0] }[shape];
-    for (let i = 0; i < sides; i++) { const a = turn + i * 2 * Math.PI / sides, k = r * (shape === 6 ? (i % 2 ? .6 : 1.5) : 1.2); g[i ? 'lineTo' : 'moveTo'](x + Math.sin(a) * k, y - Math.cos(a) * k); }
-    g.closePath();
-  }
-}
-function drawMap() {
-  const W = map.clientWidth, H = map.clientHeight, dpr = window.devicePixelRatio || 1;
-  if (!W) return;
-  if (map.width !== Math.round(W * dpr) || map.height !== Math.round(H * dpr)) { map.width = Math.round(W * dpr); map.height = Math.round(H * dpr); }
-  const g = map.getContext('2d');
-  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-  g.font = '11px ui-monospace,Consolas,monospace';
-  const sx = x => W / 2 + (x - view.x) * view.s, sz = z => H / 2 + (z - view.z) * view.s;
-  let step = 16; while (step * view.s < 70) step *= 2;
-  g.lineWidth = 1; g.strokeStyle = '#222'; g.fillStyle = '#777';
-  for (let x = Math.ceil((view.x - W / 2 / view.s) / step) * step; sx(x) < W; x += step) { g.beginPath(); g.moveTo(sx(x), 0); g.lineTo(sx(x), H); g.stroke(); g.fillText(x, sx(x) + 3, 11); }
-  for (let z = Math.ceil((view.z - H / 2 / view.s) / step) * step; sz(z) < H; z += step) { g.beginPath(); g.moveTo(0, sz(z)); g.lineTo(W, sz(z)); g.stroke(); g.fillText(z, 3, sz(z) - 3); }
-  if (!mapData) return;
-  g.strokeStyle = '#555'; g.setLineDash([4, 4]); g.beginPath(); g.arc(sx(mapData.x), sz(mapData.z), mapData.r * view.s, 0, 7); g.stroke();
-  g.strokeStyle = '#fff'; g.fillStyle = '#fff';
-  for (const c of mapData.canCu) {
-    const x = sx(Math.min(c.x1, c.x2)), z = sz(Math.min(c.z1, c.z2));
-    g.strokeRect(x, z, Math.max(6, Math.abs(c.x2 - c.x1) * view.s), Math.max(6, Math.abs(c.z2 - c.z1) * view.s));
-    g.fillText('Căn cứ', x, z - 4);
-  }
-  g.setLineDash([]);
-  const list = shown();
-  for (const p of list) {
-    const x = sx(p.x), y = sz(p.z);
-    if (x < -10 || y < -10 || x > W + 10 || y > H + 10) continue;
-    const st = gStyle(p.nhom);
-    g.strokeStyle = g.fillStyle = st.color; g.lineWidth = 1.5;
-    path(g, st.shape, x, y, 5); if (p.daSinh) g.fill(); g.stroke();
-    if (p.boss) { g.beginPath(); g.arc(x, y, 10, 0, 7); g.stroke(); }
-    if (view.s > 0.45 || list.length < 25) g.fillText(p.ten, x + 13, y + 4);
-  }
-  g.lineWidth = 1; g.strokeStyle = g.fillStyle = '#fff';
-  const spawn = mapData.diemSinh;
-  if (spawn) { const x = sx(spawn.x), y = sz(spawn.z); g.beginPath(); g.moveTo(x - 7, y); g.lineTo(x + 7, y); g.moveTo(x, y - 7); g.lineTo(x, y + 7); g.stroke(); g.fillText('Điểm sinh', x + 9, y - 6); }
-  for (const p of mapData.nguoi) {
-    const x = sx(p.x), y = sz(p.z);
-    g.fillStyle = '#000'; g.fillRect(x - 4, y - 4, 8, 8); g.lineWidth = 2; g.strokeRect(x - 4, y - 4, 8, 8);
-    g.fillStyle = '#fff'; g.fillText(p.ten, x + 7, y + 13);
-  }
-  if (sel) { g.lineWidth = 2; g.strokeRect(sx(sel.x) - 13, sz(sel.z) - 13, 26, 26); g.fillText(sel.ten, sx(sel.x) + 16, sz(sel.z) - 9); }
-}
-function drawList() {
-  const t = $('mlist'), c = mapData; t.textContent = '';
-  if (!c) return;
-  const list = shown().sort((a, b) => dist(a, c) - dist(b, c));
-  $('mcount').textContent = list.length > 100 ? '100/' + list.length : String(list.length);
-  for (const p of list.slice(0, 100)) {
-    const r = t.insertRow(), st = gStyle(p.nhom);
-    const name = btn(SHAPES[st.shape] + ' ' + p.ten + (p.boss ? ' [BOSS]' : ''), () => choose(p, true)); name.className = 'name';
-    r.insertCell().append(name);
-    r.insertCell().textContent = p.x + ' ' + p.z;
-    r.insertCell().textContent = dist(p, c) + ' khối, ' + heading(p, c);
-    r.insertCell().append(el('span', p.daSinh ? 'đã sinh' : 'chưa ai tới', 'dim'));
-  }
-}
-function choose(p, center) {
-  sel = p;
-  if (center) { view.x = p.x; view.z = p.z; view.s = Math.max(view.s, 0.25); }
-  drawSel(); drawMap();
-  if (center) map.scrollIntoView({ block: 'nearest' });
-}
-function drawSel() {
-  const box = $('msel'); box.textContent = '';
-  if (!sel) return;
-  const p = sel, at = p.x + ' ' + p.z;
-  box.append(el('div', p.ten + (p.boss ? ' [BOSS]' : '') + ' · ' + p.nhom),
-    el('div', 'x ' + p.x + ', z ' + p.z + ' · cách tâm ' + dist(p, mapData) + ' khối, hướng ' + heading(p, mapData)),
-    el('div', p.daSinh ? 'Đã sinh: vùng này đã có người tới, có thể đã bị khám phá.' : 'Chưa ai tới vùng này: công trình sẽ hiện ra khi bạn đến.', 'dim'));
-  const row = el('div', null, 'row'), who = el('select'), note = el('span'); note.setAttribute('role', 'status');
-  who.setAttribute('aria-label', 'Người chơi được đưa tới');
-  // người trong chiều đang xem lẫn người đang chơi ở chiều khác
-  for (const n of new Set([...mapData.nguoi.map(q => q.ten), ...people.members.filter(m => m.online && m.name).map(m => m.name)])) { const o = el('option', n); o.value = n; who.append(o); }
-  if ([...who.options].some(o => o.value === tpTo)) who.value = tpTo;
-  who.onchange = () => { tpTo = who.value; };
-  const go = btn('Đưa tới đó', guard(() => teleport(p, who.value, note)));
-  go.disabled = !who.options.length;
-  row.append(btn('Chép "' + at + '"', async () => { try { await navigator.clipboard.writeText(at); note.textContent = 'Đã chép'; } catch { prompt('Chép toạ độ:', at); } }), who, go, note);
-  box.append(row);
-  if (!who.options.length) box.append(el('div', 'Chưa có ai đang chơi để đưa tới.', 'dim'));
-}
-async function teleport(p, name, note) {
-  const dim = mapData.chieu;
-  if (!/^\w{1,16}$/.test(name)) { note.textContent = 'Tên này không dùng trong lệnh được.'; return; }
-  if (!confirm('Đưa ' + name + ' tới ' + p.ten + ' (' + p.x + ', ' + p.z + ')?')) return;
-  note.textContent = 'Đang đưa đi…';
-  await api('cmd', { cmd: 'effect give ' + name + ' minecraft:slow_falling 90 0 true' });
-  // thế giới thường: thả từ trên cao cho rơi chậm; nơi khác (trần địa ngục, hư không): để game tìm chỗ đứng được
-  const c = dim === 'minecraft:overworld' ? 'tp ' + name + ' ' + p.x + ' 320 ' + p.z
-    : 'spreadplayers ' + p.x + ' ' + p.z + ' 0 24 ' + (dim === 'minecraft:the_nether' ? 'under 120 ' : '') + 'false ' + name;
-  const j = await api('cmd', { cmd: 'execute in ' + dim + ' run ' + c });
-  note.textContent = j.ok ? 'Đã đưa ' + name + ' tới' : 'Không đưa được: ' + (j.output || 'không có chỗ đứng an toàn');
+    if (!theMay.size) $('mayinfo').textContent += ' · Chưa có mẫu máy nào.';
+  } catch (e) { if (n === maySeq) khoaMay(e.message); }
 }
 
-// kéo bằng một con trỏ, chụm hai ngón hoặc lăn chuột để thu phóng, chạm để chọn
-const fingers = new Map();
-let moved = 0;
-function zoom(k, px, py) {
-  const W = map.clientWidth, H = map.clientHeight, s = Math.max(0.005, Math.min(8, view.s * k));
-  view.x += (px - W / 2) / view.s - (px - W / 2) / s; view.z += (py - H / 2) / view.s - (py - H / 2) / s; view.s = s;
-  drawMap();
-}
-const spot = e => { const b = map.getBoundingClientRect(); return { x: e.clientX - b.left - map.clientLeft, y: e.clientY - b.top - map.clientTop }; };
-map.onpointerdown = e => { map.setPointerCapture(e.pointerId); moved = fingers.size ? 99 : 0; fingers.set(e.pointerId, spot(e)); };
-map.onpointermove = e => {
-  const was = fingers.get(e.pointerId); if (!was) return;
-  const now = spot(e);
-  if (fingers.size === 1) {
-    moved += Math.hypot(now.x - was.x, now.y - was.y);
-    view.x -= (now.x - was.x) / view.s; view.z -= (now.y - was.y) / view.s;
-  } else {
-    const other = [...fingers].find(f => f[0] !== e.pointerId)[1];
-    const before = Math.hypot(was.x - other.x, was.y - other.y), after = Math.hypot(now.x - other.x, now.y - other.y);
-    view.x -= (now.x - was.x) / 2 / view.s; view.z -= (now.y - was.y) / 2 / view.s;
-    if (before > 0 && after > 0) zoom(after / before, (now.x + other.x) / 2, (now.y + other.y) / 2);
+// ---------- Công tắc ----------
+const CONG_TAC = {
+  'g1.the': 'Phím G: các thẻ gợi ý việc nên làm.', 'g1.ru': 'Nút Rủ: gọi bạn tới chơi cùng.',
+  'g2': 'Bảng Dự Án Chung: cả nhóm góp đồ, tìm, xây để mở thưởng.', 'g2.bay': 'Thưởng được bay trong vùng nhà.',
+  'g3': 'Raid đợi người chơi rung chuông mới bắt đầu.', 'g3.danhtiep': 'Bỏ phiếu đánh tiếp raid để thêm quà.',
+  'g4.nha': 'Lệnh /nha đưa về nhà sau vài giây đứng yên.', 'g4.quaylai': 'Quay lại chỗ vừa rời hoặc vừa chết.',
+  'g5.veinminer': 'Giữ Shift đào một quặng là rơi cả mạch.',
+  'g5.may': 'Server quá nặng kéo dài thì tắt hết máy farm cùng lúc; máy bị ngắt hai lần trong tối thì nghỉ tới 6 giờ sáng. Tắt mục này, máy vẫn chạy và vẫn bị ngắt từng cái khi lag.',
+  'g5.van': 'Van số quái mở lại sớm hơn sau khi server nhẹ bớt (dưới 38 ms mỗi tick thay vì 34).',
+  'g5.itquai': 'Người đứng ở máy farm không cần quái thì quanh họ chỉ còn vài con quái, và máy quái, máy slime không bị van số quái chặn.', 'g7': 'Đồng hồ ngày đêm dừng khi vắng người hoặc ai cũng treo máy.',
+  'g8': 'Độ khó theo số ngày từng người đã chơi.', 'g8.tui': 'Người mới được nhận túi đồ khởi đầu một lần.',
+  'g9': 'Bớt đồ hiếm khi đứng mãi một chỗ giết quái.', 'g10': 'Dìu bạn đánh boss: boss bớt máu, quà lặp có giới hạn.',
+  'g10.gopchung': 'Nhiều người góp chung lễ vật gọi boss.', 'g11.loc': 'Màn hình tiến độ (phím L) chỉ hiện cây Hành trình DQ, ẩn cây của game và của mod.',
+  'toiuu': 'Các bản sửa cho đỡ tốn máy: thú ở xa mọi người chạy thưa, đồ rơi nằm yên chạy thưa, dơi và cá thử sinh so le, bốn mod Ender Zoology, Lootr, Lost Relics, Fighting Styles.', 'g12': 'Giáp mới chỉ có một dòng tốt, đổi được.',
+  'discord': 'Gửi tin lên Discord khi chuông sáng và khi có người rủ.', 'sodo': 'Ghi sổ đo (vào ra, phút chơi) để chỉnh game.'
+};
+function veCongTac(ds) {
+  const box = $('switches'), bat = new Map(ds.map(x => [x.khoa, x.bat])); box.textContent = '';
+  for (const x of ds) {
+    const d = el('div', null, 'ct'), chu = el('div'), cha = x.khoa.split('.')[0];
+    const theoCha = cha !== x.khoa && bat.get(cha) === false;
+    chu.append(el('div', x.khoa), el('div', (CONG_TAC[x.khoa] || '') + (theoCha ? ' Đang tắt theo ' + cha + '.' : ''), 'dim'));
+    const b = btn(x.bat ? 'BẬT' : 'TẮT', async () => {
+      if (x.bat && !confirm('Tắt «' + x.khoa + '»? ' + (CONG_TAC[x.khoa] || ''))) return;
+      b.disabled = true; $('ctmsg').className = ''; $('ctmsg').textContent = 'Đang đổi…';
+      try {
+        const j = await api('congtac', { khoa: x.khoa, bat: !x.bat });
+        if (!j.ok) throw new Error(j.loi || 'Không đổi được');
+        $('ctmsg').textContent = 'Đã ' + (x.bat ? 'tắt ' : 'bật ') + x.khoa; veCongTac(j.ds);
+      } catch (e) { $('ctmsg').className = 'bad'; $('ctmsg').textContent = e.message; b.disabled = false; }
+    });
+    b.className = x.bat ? 'on' : ''; b.setAttribute('aria-pressed', x.bat); b.setAttribute('aria-label', x.khoa); b.disabled = theoCha;
+    d.append(chu, b); box.append(d);
   }
-  fingers.set(e.pointerId, now); drawMap();
-};
-map.onpointerup = e => {
-  const tapped = fingers.size === 1 && moved < 8; fingers.delete(e.pointerId);
-  if (!tapped || !mapData) return;
-  const at = spot(e), W = map.clientWidth, H = map.clientHeight;
-  let best = null, near = 16;
-  for (const p of shown()) { const d = Math.hypot(W / 2 + (p.x - view.x) * view.s - at.x, H / 2 + (p.z - view.z) * view.s - at.y); if (d < near) { best = p; near = d; } }
-  choose(best, false);
-};
-map.onpointercancel = e => fingers.delete(e.pointerId);
-map.addEventListener('wheel', e => { e.preventDefault(); const at = spot(e); zoom(e.deltaY < 0 ? 1.25 : 0.8, at.x, at.y); }, { passive: false });
-$('min').onclick = () => zoom(1.5, map.clientWidth / 2, map.clientHeight / 2);
-$('mout').onclick = () => zoom(1 / 1.5, map.clientWidth / 2, map.clientHeight / 2);
-$('mfit').onclick = () => { fitView(); drawMap(); };
-$('msearch').oninput = () => { drawList(); drawMap(); };
-$('mboss').onclick = () => { bossOnly = !bossOnly; $('mboss').className = bossOnly ? 'on' : ''; $('mboss').setAttribute('aria-pressed', bossOnly); drawList(); drawMap(); };
-$('mf').onsubmit = e => { e.preventDefault(); guard(mapScan)(); };
-$('mdim').onchange = () => guard(mapScan)();
-$('mcenter').onchange = () => { if ($('mcenter').value !== 'xz') guard(mapScan)(); };
-$('mx').oninput = $('mz').oninput = () => { $('mcenter').value = 'xz'; };
-window.addEventListener('resize', drawMap);
+}
+async function congTac() {
+  $('ctmsg').textContent = '';
+  if (!ready) { $('switches').textContent = 'Cần bật server để xem và đổi công tắc.'; return; }
+  try {
+    const j = await api('congtac');
+    if (!j.ok) throw new Error(j.loi || 'Không đọc được công tắc');
+    veCongTac(j.ds);
+  } catch (e) { $('switches').textContent = e.message; }
+}
 
 // ---------- Tab ----------
-const loaders = [null, members, rules, settings, backups, history, mods, raid, mapScan], sections = [...document.querySelectorAll('section')];
+const loaders = [null, members, rules, settings, backups, history, mods, raid, null, mayfarm, congTac], sections = [...document.querySelectorAll('section')];
 function show(i) { tab = i; sections.forEach((s, k) => s.classList.toggle('on', k === i)); [...$('nav').children].forEach((b, k) => b.classList.toggle('on', k === i)); if (loaders[i]) guard(loaders[i])(); }
 sections.forEach((s, i) => $('nav').append(btn(s.dataset.tab, () => show(i))));
 const every = (fn, ms) => (async () => { for (;;) { if (!document.hidden) await guard(fn)(); await new Promise(r => setTimeout(r, ms)); } })();
 key(); show(0);
-every(status, 3000); every(stats, 3000); every(async () => { if (tab === 1 && ready) await members(); }, 5000); every(async () => { if (tab === 7) await raid(); }, 3000); pumpLog();
+every(status, 3000); every(stats, 3000); every(async () => { if (tab === 1 && ready) await members(); }, 5000); every(async () => { if (tab === 7) await raid(); }, 3000); every(async () => { if (tab === 9) await mayfarm(); }, 3000); pumpLog();
 </script></body></html>

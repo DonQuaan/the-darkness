@@ -1,0 +1,41 @@
+{
+ "ten": "slime",
+ "chieu": "overworld",
+ "kichThuoc": [
+  28,
+  137,
+  35
+ ],
+ "choDung": [
+  25,
+  134,
+  18
+ ],
+ "congTac": [
+  24,
+  135,
+  1
+ ],
+ "kho": "25 rương đôi slimeball ở phòng kho y=-31..-25 (xuống bằng hố rơi vào nước), đồ lạ và đồ tràn huỷ bằng lava",
+ "yeuCauCho": "Thế giới thường, đúng 2 slime chunk liền nhau theo hướng bắc nam, đất khô cao 63-90, góc máy ở y=-33, cách Căn cứ từ 160 khối. Bấm Xem thử ở gần chỗ muốn đặt: nếu sai chỗ, máy tự chỉ toạ độ đúng gần nhất.",
+ "slimeChunk": [
+  [
+   4,
+   2
+  ],
+  [
+   4,
+   18
+  ]
+ ],
+ "yGoc": -33,
+ "chiSinh": "minecraft:slime",
+ "nangSuat": "Đặt bằng mod dqmay trên máy thử đúng hạt giống, một người đứng ở chỗ treo máy: ban ngày 6.015 slimeball/giờ (24.037 tick), ban đêm 6.519/giờ (24.045 tick). Đặt trên hang lưu huỳnh chỉ còn khoảng 3.630/giờ nên lệnh thử tự tránh vùng đó",
+ "msptThem": 0.6,
+ "cachDung": [
+  "Leo thang lên cao (hoặc tới bằng cột dịch chuyển), gạt cần ở đầu bắc lối đi: máy chạy",
+  "Đứng yên ở ô có biển ĐỨNG TREO MÁY. Đi xa quá 16 ô là máy nghỉ",
+  "Lấy đồ: nhảy xuống hố giữa hai cột kính (có nước đỡ), rương ở dưới; lên lại bằng cột bong bóng",
+  "Tắt: gạt cần lại, đợi khoảng 30 giây cho nước phủ kín sàn. Nếu kẹt ngược: phá cần, đặt lại, gạt 1 lần"
+ ]
+}

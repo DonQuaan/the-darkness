@@ -7,12 +7,15 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ExperienceOrb;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.animal.golem.AbstractGolem;
+import net.minecraft.world.entity.decoration.BlockAttachedEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.VehicleEntity;
 import org.jspecify.annotations.Nullable;
 
 /** Rào chắn: quái raid và boss không đổi khối nào, chỉ làm đau người chơi (và golem, thú đang đánh nó). Dọn đồ mồ côi. */
@@ -33,7 +36,7 @@ public final class Chan {
 	}
 
 	/** Của raid hoặc boss: đều không được đụng vào khối. */
-	private static boolean cam(Entity e) {
+	static boolean cam(Entity e) {
 		if (e == null) return false;
 		for (String t : e.entityTags()) if (t.startsWith(THE) || t.startsWith("dqboss")) return true;
 		return false;
@@ -56,6 +59,19 @@ public final class Chan {
 	/** Lửa, độc không mang tên kẻ gây ra nên duocDanh không chặn được: chặn ngay lúc châm, lúc dính. */
 	public static boolean camDot(Entity nan) {
 		return tac != null && tac != nan && !duocNham(nan);
+	}
+
+	/** Quái raid hay boss không được dời chỗ thứ nó không được đụng; dời quái với nhau thì vẫn được. */
+	public static boolean camDoiCho(Entity nan) {
+		return !cam(nan) && camDot(nan);
+	}
+
+	/**
+	 * Nổ, gạt, húc của quái raid hay boss đẩy cả thứ nó không làm đau được (game tính sát thương và lực đẩy riêng): giá treo, dân làng, thú trong nhà
+	 * bị hất đi vài khối, khung và tranh thì rớt luôn. Vật vừa tạo (chưa qua tick nào, đang được đặt vận tốc đầu), đạn và khối rơi không tính.
+	 */
+	public static boolean camDay(Entity nan) {
+		return tac != null && tac != nan && nan.tickCount > 0 && (nan instanceof LivingEntity || nan instanceof VehicleEntity || nan instanceof BlockAttachedEntity) && camDoiCho(nan);
 	}
 
 	/** Đạn, nanh, vex, khối ném... sinh ra trong lúc quái raid đang tick cũng là của raid. */

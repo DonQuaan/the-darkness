@@ -189,18 +189,27 @@ for khoi in re.split(r"^\t[A-Z_]+\(", ma_java, flags=re.M)[1:]:
                      than=re.search(r"EntityTypes\.(\w+)", khoi).group(1).lower()))
 assert len(BOSS) == 12, len(BOSS)
 
-cha = "root"
+# Boss chia 4 nhóm theo sức, con trong nhóm đứng ngang hàng để không ai tưởng phải đánh lần lượt.
+# Nút đầu nhóm tự sáng (tick): chỉ là đề mục, và cha đã xong thì các boss được tính là việc làm được ngay.
+NHOM = [("Boss dễ", 3, "wooden_sword", "Ba boss dễ nhất. Đánh con nào trước cũng được. Nên mặc đủ giáp sắt."),
+        ("Boss vừa", 2, "stone_sword", "Mạnh hơn nhóm dễ. Đánh con nào trước cũng được. Nên mặc đủ giáp sắt."),
+        ("Boss khó", 3, "iron_sword", "Đánh con nào trước cũng được. Nên rủ thêm bạn."),
+        ("Boss rất khó", 4, "diamond_sword", "Bốn boss mạnh nhất. Nên mặc giáp kim cương và rủ bạn đi cùng.")]
+assert sum(n[1] for n in NHOM) == len(BOSS)
+CHA_BOSS = []
+for k, (ten_n, so, kiem, mo_ta) in enumerate(NHOM, 1):
+    nut(f"nhom_boss_{k}", "root", ten_n, "minecraft:" + kiem, mo_ta, chi("tick"), 0)
+    CHA_BOSS += [f"nhom_boss_{k}"] * so
 for i, b in enumerate(BOSS):
     ma, ten_b = b["ma"], b["ten"]
     le = ", ".join(f"{n} {t}" for n, _, t in b["le"])
-    nut("boss_" + ma, cha, ten_b, "minecraft:" + b["cam"][0],
+    nut("boss_" + ma, CHA_BOSS[i], ten_b, "minecraft:" + b["cam"][0],
         f"Nơi: {b['noi']}. Đặt Obsidian Khóc, cầm {b['cam'][1]}, túi có {le}; ngồi (Shift) và chuột phải 2 lần. +{b['tim']:g} tim lần đầu.",
         [giet("minecraft:" + b["than"], "dqboss." + ma), {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"predicates": {"minecraft:custom_data": '{dq_boss:"%s"}' % ma}}]}}],  # góp công mà không ra đòn cuối: có món huyền thoại cũng tính
         min(100 + i * 25, 400), [("minecraft:golden_apple", 2 + i // 4)], "challenge" if i >= 8 else "goal")
-    cha = "boss_" + ma
 
-# -- Raid mỗi 10 ngày (quái raid mang tag "dqraid" do mod raid gắn)
-nut("raid_chuan_bi", "root", "Chuẩn bị đón raid", "minecraft:bell", "Cứ 10 ngày game có một raid quái đánh úp vào nhà. Dựng tường, thủ sẵn khiên, đồ ăn, mũi tên.", co("minecraft:bell", "minecraft:crossbow", "minecraft:totem_of_undying"), 20, [("minecraft:arrow", 64), ("minecraft:cooked_beef", 16)])
+# -- Raid theo chuông (quái raid mang tag "dqraid" do mod raid gắn)
+nut("raid_chuan_bi", "root", "Chuẩn bị đón raid", "minecraft:bell", "Chuông sáng thì cả nhóm rung để đánh raid. Dựng tường, thủ sẵn khiên, đồ ăn, mũi tên.", co("minecraft:bell", "minecraft:crossbow", "minecraft:totem_of_undying"), 20, [("minecraft:arrow", 64), ("minecraft:cooked_beef", 16)])
 RAID = {"trigger": "minecraft:player_killed_entity", "conditions": {"entity": {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"minecraft:entity_tags": {"any_of": ["dqraid"]}}}}}
 nut("raid_dau", "raid_chuan_bi", "Lính gác nhà", "minecraft:iron_sword", "Hạ một con quái trong raid. Diệt 80% đợt là qua đợt sau; cứ 3 đợt có 1 boss.", RAID, 150, [("minecraft:golden_apple", 4)], "goal")
 nut("totem", "raid_chuan_bi", "Lá bùa hộ mệnh", "minecraft:totem_of_undying", "Totem of Undying rơi từ Evoker (dinh thự rừng, đột kích làng). Cầm tay phụ để thoát chết.", co("minecraft:totem_of_undying"), 50, [("minecraft:golden_apple", 2)])
@@ -212,7 +221,7 @@ nut("rong", "the_end", "Rồng Enderia", "minecraft:dragon_head", "Rồng của 
 nut("cuoi_the_gioi", "rong", "Đảo End ngoài", "minecraft:chorus_fruit", "Ném ngọc vào cổng nhỏ sau khi hạ rồng, tìm End City.", [o_dau(structures="minecraft:end_city"), co("minecraft:elytra", "minecraft:shulker_shell")], 60, [("minecraft:ender_pearl", 8)])
 nut("elytra", "cuoi_the_gioi", "Đôi cánh", "minecraft:elytra", "Elytra ở tàu cạnh End City. Mặc vào chỗ áo giáp.", co("minecraft:elytra"), 100, [("minecraft:firework_rocket", 32)], "goal")
 nut("phao_hoa", "elytra", "Nhiên liệu bay", "minecraft:firework_rocket", "1 giấy + 1 thuốc súng. Đang lượn thì chuột phải để phóng.", co("minecraft:firework_rocket"), 20, [("minecraft:gunpowder", 16)])
-nut("hop_shulker", "cuoi_the_gioi", "Hộp Shulker", "minecraft:shulker_box", "2 vỏ Shulker + 1 rương. Chuột phải trên hộp trong túi để xem nhanh.", co("#minecraft:shulker_boxes"), 60, [("minecraft:chest", 4)])
+nut("hop_shulker", "cuoi_the_gioi", "Hộp Shulker", "minecraft:shulker_box", "2 vỏ Shulker + 1 rương. Rê chuột vào hộp trong túi là thấy đồ bên trong.", co("#minecraft:shulker_boxes"), 60, [("minecraft:chest", 4)])
 nut("hoi_sinh_rong", "rong", "Gọi lại Rồng", "minecraft:end_crystal", "Đặt 4 End Crystal quanh cổng bedrock để đấu lại (và lấy thêm Elytra).", co("minecraft:end_crystal"), 50, [("minecraft:experience_bottle", 16)])
 nut("wither", "que_lua", "Wither", "minecraft:wither_skeleton_skull", "4 cát linh hồn hình chữ T + 3 đầu lâu Wither. Rơi Sao Nether.", [giet("minecraft:wither"), co("minecraft:nether_star")], 300, [("minecraft:golden_apple", 8)], "challenge")
 nut("hau_ky", "wither", "Hầm ngục MCEndgame", "mcendgame:dungeon_device", "Dungeon Device: 4 thỏi Netherite, 4 obsidian, 1 Sao Nether. Cửa vào hầm ngục nhiều cấp.", co("mcendgame:dungeon_device"), 150, [("minecraft:diamond", 6)], "goal")
@@ -234,30 +243,38 @@ def mo_web(nhan, duoi=""):
 CHU_DE = [
     ("Bắt đầu", "Lấy gỗ, ghép bàn, làm cuốc đá, giường. Bấm L xem cây \"Hành trình DQ\": làm theo từng nút là không lạc."),
     ("Ăn uống", "Dao + thớt + nồi (nồi đặt trên lửa). Món Farmer's Delight no lâu, có hiệu ứng."),
-    ("Waystone, balo", "Warp Stone + gạch đá = cột mốc về nhà. Balo: da, tơ, rương; bấm B để mở."),
+    ("Waystone, balo", "Warp Stone + gạch đá = cột dịch chuyển, cả nhóm dùng chung. Balo: da, tơ, rương; bấm B để mở."),
     ("Kho đồ", "Inventory Connector áp dãy rương, thêm Storage Terminal: tìm mọi món một chỗ."),
     ("Vũ khí, giáp", "Katana, thương, lưỡi hái... Giáp Knight/Viking nâng từ giáp sắt. Rune Stone thêm dòng chỉ số."),
     ("Quặng mới", "Bronze, Silver, Steel nung ra thỏi. Đá quý ở sâu. Thiên thạch rơi ban đêm có Moonstone."),
     ("Phù phép mới", "30 phép. Bậc 1: bàn phù phép, thủ thư bậc 5. Bậc 2, 3: rương hiếm, boss."),
     ("Boss", "12 boss gọi bằng Obsidian Khóc, xem Sổ Tay Săn Boss. Hạ lần đầu được thêm tim vĩnh viễn."),
     ("Quái mạnh yếu", "Quái có hạng: yếu, thường, khoẻ, tinh nhuệ, hung thần. Càng mạnh càng nhiều XP và đồ."),
-    ("Độ khó", "Cứ 4-6 ngày game, độ khó tăng một bậc. Giáp xịn và đồ ăn ngon giúp bạn theo kịp."),
-    ("Raid", "Ngày 10, 20, 30... quái đánh úp nhà. Nhiều đợt, đợt sau mạnh hơn. Diệt 80% đợt là qua."),
-    ("Raid (tiếp)", "Kéo dài 1-3 ngày. Cứ 3 đợt có 1 boss; boss để quá 1 ngày là raid thất bại, không có đồ."),
+    ("Độ khó", "Mỗi người một bậc, theo số ngày game bạn có mặt: 4-6 ngày lên một bậc, không quá bậc thế giới."),
+    ("Raid", "Khoảng 10 ngày chuông ở căn cứ lại sáng. Raid không tự tới: ai rung chuông thì mới đánh. Diệt 80% đợt là qua."),
+    ("Raid (tiếp)", "Rung xong 2 phút quái tới. Trụ 20 phút là thắng. Cứ 3 đợt có 1 boss, không hạ kịp thì chỉ mất quà boss."),
     ("Nether, End", "Netherite nâng tiếp: sắt, vàng, lục bảo, kim cương. End: rồng Enderia rồi lấy Elytra."),
-    ("Phím tắt", "L: hành trình\nJ: bản đồ\nB: balo\nR: công thức món\nU: món dùng làm gì\nK: tắt shader"),
-    ("Dịch chuyển", "Gõ /tp <tên bạn> để tới chỗ bạn đó. Ví dụ: /tp Nam"),
+    ("Phím tắt", "G: giờ làm gì?\nL: hành trình\nJ: bản đồ\nB: balo\nR / U: công thức\nK: tắt shader\nY: bảng đũa xây\n; ' : chiêu cưỡi rồng\nChuột giữa: xếp túi\nAlt + chuột phải: xoa đầu thú"),
+    ("Dịch chuyển", "/tp <tên bạn>: tới chỗ bạn.\n/nha: về nhà, đứng yên 3 giây.\nBấm G, Quay lại: về chỗ cũ trong 15 phút."),
+    # ---- mới ở bản 1.0.0 ----
+    ("Bảng Dự Án", "Ở căn cứ. Góp đá, gỗ, cát, kính, khối slime, ngọc, xương vào thùng, không lấy lại được. Đầy 3 thanh là có thưởng."),
+    ("Quà boss", "Quà đủ mỗi boss 10 ngày game một lần: chọn 1 trong 3 sách. Có bạn hạ lần đầu thì cả đội được quà đủ."),
+    ("Giáp", "Giáp mới chế có 1 dòng tốt. Đổi miễn phí 1 lần: G, Của tôi. Sách Đổi Mệnh ở đe cho chọn lại."),
+    ("Máy farm", "Mở dần. Đọc biển ở máy. Đánh quái một chỗ lâu thì hết kim cương, sách; đi chỗ khác là có."),
+    ("Thang, nội thất", "Thang máy: 8 len quanh Ngọc Ender. Nhảy để lên, Shift để xuống. Bàn mộc: rìu, kéo, 4 ván."),
+    ("Bản đồ, giờ", "Bản đồ web hiện vùng đã khám phá (bấm dưới). Vắng người hoặc cả nhóm treo máy ban ngày thì trời đứng yên."),
 ]
-TRANG_SACH = []
-muc_luc = [t("CẨM NANG DQ\n", bold=True, color="dark_red")]
-for i, (tieu, _) in enumerate(CHU_DE):
-    if i not in (11,):  # trang nối không lên mục lục
-        muc_luc.append(nhay(tieu, i + 2))
-TRANG_SACH.append(["", *muc_luc])
+# một trang sách hiện được 14 dòng nên mục lục chia 2 trang; trang nối không lên mục lục
+MUC = [(i, tieu) for i, (tieu, _) in enumerate(CHU_DE) if tieu != "Raid (tiếp)"]
+TRANG_SACH = [["", t(dau + "\n", bold=True, color="dark_red"), *(nhay(tieu, i + 3) for i, tieu in muc)]
+              for dau, muc in (("CẨM NANG DQ", MUC[:13]), ("MỤC LỤC (tiếp)", MUC[13:]))]
 for i, (tieu, chu) in enumerate(CHU_DE):
     duoi = [t("\n\n"), nhay("« Mục lục", 1)]
     if tieu in ("Bắt đầu", "Phù phép mới", "Boss", "Dịch chuyển"):
         duoi = [t("\n\n"), mo_web("Mở trang hướng dẫn"), t("\n"), nhay("« Mục lục", 1)]
+    if tieu == "Bản đồ, giờ":
+        ban_do = t("Mở bản đồ web", color="blue", underlined=True, click_event={"action": "open_url", "url": "https://files.example.com/ban-do"})
+        duoi = [t("\n\n"), ban_do, t("\n"), nhay("« Mục lục", 1)]
     TRANG_SACH.append(["", t(tieu + "\n\n", bold=True, color="dark_red"), t(chu), *duoi])
 
 QUYEN = {
@@ -294,6 +311,8 @@ for ma, cha_, tieu_de, icon, mo_ta, tieu_chi, xp, qua, khung in NUT:
         adv["parent"] = "dqhd:" + cha_
     else:
         hien.update(background="minecraft:gui/advancements/backgrounds/adventure", show_toast=False)
+    if ma.startswith("nhom_"):
+        hien["show_toast"] = False  # người chơi cũ vào lại không bị bốn thông báo đề mục
     thuong = {"experience": xp} if xp else {}
     if qua:
         ghi(f"data/dqhd/loot_table/thuong/{ma}.json", {"type": "minecraft:advancement_reward", "pools": [
@@ -377,9 +396,11 @@ for n in NUT[1:]:
     goc = n[0]
     while next(x for x in NUT if x[0] == goc)[1] != "root":
         goc = next(x for x in NUT if x[0] == goc)[1]
-    cha_nut.setdefault(goc, []).append(n)
+    if not n[0].startswith("nhom_"):  # đề mục đã có ở tên nhánh
+        cha_nut.setdefault(goc, []).append(n)
 TEN_NHANH = {"go": "Sinh tồn", "giuong": "Bếp", "da_dich_chuyen": "Dịch chuyển", "balo": "Balo và kho", "vu_khi": "Vũ khí, giáp, phép", "dong_thau": "Khai khoáng", "kham_pha": "Khám phá",
-             "nether": "Nether và The End", "boss_moc_tinh": "Chuỗi boss", "raid_chuan_bi": "Raid"}
+             "nether": "Nether và The End", "raid_chuan_bi": "Raid",
+             **{f"nhom_boss_{k}": n[0] for k, n in enumerate(NHOM, 1)}}
 lo_trinh = "".join(f'<details class="nhom"><summary>{e(TEN_NHANH.get(g, n[0][2]))} ({len(n)} bước)</summary><ol>' +
                    "".join(f'<li class="muc"><b>{e(x[2])}</b>: {e(x[4])}</li>' for x in n) + "</ol></details>" for g, n in cha_nut.items())
 
@@ -389,6 +410,21 @@ PHAN = [
         "Bấm <b>L</b>, chọn tab <b>Hành trình DQ</b>. Làm xong một nút thì nút tiếp theo hiện ra, có thưởng XP và đồ.",
         "Không biết món này ghép sao? Mở túi, rê chuột vào món trong danh sách JEI rồi bấm <b>R</b> (công thức) hoặc <b>U</b> (dùng làm gì).",
         "Đồ bạn đã có từ trước: nút tương ứng tự sáng khi món còn trong người. Cất trong rương thì cầm ra lại.")),
+    ("moi", "Mới ở bản 1.0.0", ds(
+        "<b>Bấm G</b>: màn \"Giờ làm gì?\" (việc nên làm, rủ bạn, tới bạn, về nhà, quay lại, Của tôi). Không có mod thì gõ <code>/viec</code>.",
+        "<b>Bảng Dự Án Chung</b> ở căn cứ: cả nhóm góp đá, gỗ khúc, cát, kính, khối slime, ngọc, xương vào thùng (chuột phải; ngồi Shift để góp hết). <b>Đồ góp không lấy lại được.</b> Còn ba thanh nữa: tìm công trình, chiến tích (thắng raid, hạ boss), khánh thành công trình tự xây. Đầy 3 thanh là qua chương và có thưởng: bay trong căn cứ, thêm vùng nhà, bay ở vùng đó, tên Kỳ Quan lên bản đồ.",
+        "<b>Quay lại</b>: sau khi về nhà hoặc chết, bấm G rồi Quay lại để tới chỗ cũ, một lần, trong 15 phút.",
+        "<b>Cột dịch chuyển dùng chung</b>: cột mới đặt hoặc mới chạm thì cả nhóm dùng được, không phải ai cũng tới tự ghi nhớ.",
+        "<b>Quà boss</b>: mỗi boss cho quà đủ 10 ngày game một lần, kèm chọn 1 trong 3 cuốn sách (bấm dòng chat hoặc G, Của tôi). Trong đội có bạn hạ lần đầu (đã chơi từ 1 giờ) thì cả đội được quà đủ. Còn lại được nửa kinh nghiệm.",
+        "<b>Giáp một dòng</b>: giáp mới chế có sẵn một dòng tốt (mũ: đào nhanh, áo: máu, quần: sát thương, giày: chạy), đổi miễn phí một lần ở G, Của tôi. Sách <b>Đổi Mệnh</b> đặt ở đe đưa món về dòng gốc để chọn lại, giữ cấp Cường Hoá. Giáp cũ nhiều dòng dùng sách này sẽ còn một dòng.",
+        "<b>Độ khó từng người</b>: tính theo số ngày game bạn có mặt, không vượt bậc thế giới.",
+        "<b>Máy farm</b> mở dần. Biển ở mỗi máy ghi đứng đâu, cầm gì, lấy đồ ở đâu.",
+        "<b>Đồ hiếm</b>: đứng một chỗ đánh quái lâu thì chỗ đó không ra kim cương, sách nữa trong một lúc. Đi chỗ khác là có tiếp.",
+        "<b>Bản đồ web</b>: <a href=\"/ban-do\">files.example.com/ban-do</a>, hiện vùng đã khám phá, cập nhật trễ 30-60 phút.",
+        "<b>Đồng hồ nghỉ</b>: không ai online, hoặc cả nhóm treo máy ban ngày, thì trời đứng yên. Không phải server lỗi.",
+        "<b>Thang máy</b>: 8 len quanh 1 Ngọc Ender. Đặt hai khối thẳng cột, đứng lên nhảy để lên, Shift để xuống.",
+        "<b>Nội thất</b>: ghép Carpenter Bench (1 rìu, 1 kéo, 4 ván), đặt xuống rồi mở ra để làm bàn ghế.",
+        "<b>Túi đồ</b>: chuột giữa để sắp xếp túi hoặc rương. Rê chuột vào hộp Shulker là thấy đồ bên trong.")),
     ("lo-trinh", "Lộ trình", lo_trinh),
     ("cong-thuc", "Công thức đáng chú ý", "".join(f'<div class="nhom"><h3>{e(t_)}</h3><div class="ds-ct">{"".join(o)}</div></div>' for t_, o in BANG)),
     ("boss", "Boss gọi bằng Obsidian Khóc", '<p class="muc">Tới đúng nơi, đặt một khối Obsidian Khóc, để lễ vật trong túi, tay cầm vật dẫn, ngồi (Shift) và chuột phải vào khối đó hai lần. Máu tăng theo số người; góp từ 3% sát thương là có phần thưởng. Xếp từ dễ tới khó.</p>' +
@@ -397,19 +433,22 @@ PHAN = [
     ("phu-phep", "30 phù phép mới", '<p class="muc">Bậc 1 có ở bàn phù phép và thủ thư bậc 5. Bậc 2 và 3 là đồ quý: rương hiếm trong công trình và boss.</p>' + bang(("Bậc", "Phép", "Cấp tối đa", "Dùng cho", "Tác dụng"), PHEP)),
     ("quai", "Quái mạnh yếu", ds(
         "Quái ngoài tự nhiên có hạng: yếu, thường, khoẻ, tinh nhuệ, hung thần. Ngày càng dài thì quái hạng cao càng nhiều.",
-        "Càng mạnh càng nhiều XP; tinh nhuệ và hung thần còn hay rơi thêm đồ.",
+        "Càng mạnh càng nhiều XP; tinh nhuệ và hung thần còn hay rơi thêm đồ. Đứng một chỗ đánh lâu thì chỗ đó tạm hết kim cương và sách.",
         "Enderman, Zombified Piglin, Creeper và các loài hay làm farm chỉ có thể mạnh hơn chứ không yếu đi, farm vẫn chạy.",
         "Quái không phá được khối trong căn cứ của bạn.")),
     ("do-kho", "Độ khó và raid", ds(
-        "Độ khó tăng một bậc sau mỗi <b>4-6 ngày</b> trong game.",
-        "Mỗi <b>10 ngày</b> (ngày 10, 20, 30...) có một raid quái cực mạnh đánh úp vào nhà. Raid không phá nhà nhưng rất thử thách, đủ loại quái Overworld, Nether, End và quái của mod.",
-        "Raid kéo dài tối thiểu 1 ngày, tối đa 3 ngày (tính lúc có người trên mạng, ngủ không tua được), không giới hạn số đợt. Đợt sau mạnh hơn đợt trước.",
+        "Mỗi người một bậc khó, tăng sau mỗi <b>4-6 ngày</b> game bạn có mặt, không vượt bậc thế giới.",
+        "Raid <b>không tự tới</b>. Khoảng <b>10 ngày</b> game sau trận trước, chuông ở căn cứ sáng lên và đợi mãi tới khi có người rung (chuột phải vào chuông). Chơi một mình thì rung hai lần.",
+        "Rung xong <b>2 phút</b> quái tới. Người đang ở nhà bấm được <b>Để sau</b> (mỗi người một lần mỗi trận), người ở xa bấm <b>Tới căn cứ</b>.",
+        "Raid không phá nhà nhưng rất thử thách: đủ loại quái Overworld, Nether, End và quái của mod. Trụ <b>20 phút</b> là thắng. Sắp hết giờ, quá nửa người đồng ý thì đánh thêm 20 phút, tối đa hai lần.",
+        "Hơn nửa thời gian không ai giữ nhà là thua. Đợt sau mạnh hơn đợt trước.",
         "Diệt được 80% quái của đợt là qua đợt kế. Quái sót mất 75% máu và bị suy yếu, rồi đợt mới đầy máu ra ngay, có thể kèm boss.",
-        "Cứ 3 đợt chắc chắn có 1 boss. Boss ra mà sau 1 ngày chưa hạ được thì nó tự chết, không rơi đồ và raid tính là thất bại.",
+        "Cứ 3 đợt chắc chắn có 1 boss. Hết giờ mà boss còn thì được đánh thêm tối đa 5 phút; không hạ kịp thì boss bỏ đi, chỉ mất quà boss.",
         "Raid 1 và 2 vừa sức. Sau đó sức mạnh tăng theo tốc độ diệt quái. Diệt quá nhanh thì boss ra sớm, nhưng boss đó chậm hoặc yếu hơn một chút.")),
-    ("phim", "Phím tắt", bang(("Phím", "Việc"), [("L", "Thành tựu, tab Hành trình DQ"), ("J", "Bản đồ JourneyMap"), ("R / U", "Công thức của món / món dùng làm gì (JEI)"), ("B", "Mở balo đang đeo"),
+    ("phim", "Phím tắt", bang(("Phím", "Việc"), [("G", "Giờ làm gì? (việc nên làm, rủ bạn, tới bạn, về nhà, quay lại)"), ("L", "Thành tựu, tab Hành trình DQ"), ("J", "Bản đồ JourneyMap (nút điểm đánh dấu nằm trong bản đồ)"), ("R / U", "Công thức của món / món dùng làm gì (JEI)"), ("B", "Mở balo đang đeo"),
+                                                ("Chuột giữa", "Sắp xếp túi hoặc rương"), ("Ngồi + chuột phải, tay không", "Bế rương, thú, dân làng đi; chuột phải lần nữa để đặt xuống"), ("Alt + chuột phải, tay không", "Xoa đầu con vật"), ("Y / End / Home / ]", "Đũa xây: bảng, ghim, huỷ chọn, bảng khối (đặt 16-128 khối tuỳ đũa; không đặt cây trồng, tổ ong, thùng ủ, vạc đầy)"), ("Giữ \\", "Đũa xây: đổi chế độ"), ("Shift + đào", "Vỡ cả mạch quặng, tối đa 32 khối"), ("; và '", "Hai chiêu khi cưỡi rồng"),
                                                 ("K / O", "Tắt bật shader / đổi shader"), ("E", "Túi đồ (JEI hiện bên phải)")]) + '<p class="muc">Phím nào không ăn: Options, Controls để xem hoặc đổi.</p>'),
-    ("tp", "Lệnh /tp", ds("Người chơi dùng được đúng một kiểu: <code>/tp &lt;tên người chơi&gt;</code> để tới chỗ bạn đó.", "Không dùng được @a, @s, toạ độ hay kéo người khác tới mình.")),
+    ("tp", "Lệnh /tp và /nha", ds("<code>/tp &lt;tên người chơi&gt;</code> để tới chỗ bạn đó. Không dùng được @a, @s, toạ độ hay kéo người khác tới mình.", "Bấm G, <b>Quay lại</b>: tới chỗ vừa rời hoặc vừa chết, trong 15 phút.", "<code>/nha</code> về nhà, đứng yên 3 giây. <code>/viec</code> xem \"Giờ làm gì?\" bằng chữ.")),
 ]
 
 mau = (GOC / "cai-dat" / "index.html").read_text(encoding="utf-8")

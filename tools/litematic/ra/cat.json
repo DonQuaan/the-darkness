@@ -1,0 +1,24 @@
+{
+ "ten": "cat",
+ "chieu": "overworld (chiều nào cũng chạy)",
+ "kho": "30 rương đôi: 10 cát, 10 cát đỏ, 10 sỏi (34.560 món mỗi loại)",
+ "yeuCauCho": "Chỗ trống 18 x 12 x 6, mặt trước quay về nam (xoay được, KHÔNG lật gương). Máy chỉ chạy khi có người trong tầm mô phỏng (6 chunk). Server phải có datapack datapacks/mayfarm và gamerule command_blocks_work=true; dán bằng lệnh /place template (cần quyền quản trị vì có command block).",
+ "nangSuat": "57.600 món/giờ (64 món mỗi 4 giây) của loại đang chọn",
+ "msptThem": 0.2,
+ "cachDung": "1) Gạt cần ở trụ bên phải: máy chạy, gạt lại: tắt. 2) Bấm nút trên trụ bên trái mỗi dãy để đổi Cát / Cát đỏ / Sỏi (khối mẫu trên đỉnh ống đổi theo). 3) Lấy đồ ở rương của dãy đó. Dãy đầy thì phần dư tự huỷ. Dán một lần là đủ. Máy đứng im sau khi ai đó /kill mọi thực thể (mất marker) thì dán lại.",
+ "kichThuoc": [
+  18,
+  12,
+  6
+ ],
+ "choDung": [
+  8,
+  1,
+  5
+ ],
+ "congTac": [
+  16,
+  2,
+  3
+ ]
+}

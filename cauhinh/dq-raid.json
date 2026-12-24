@@ -1,5 +1,5 @@
 {
-  "_": "Mod dqraid. chuKyNgay: cứ chừng này ngày trong game (tính từ mốc /dokho) có một raid. tranQuaiSong: số quái raid sống cùng lúc tối đa. heSoMau, heSoSatThuong: nhân cho mọi quái và boss raid. boQua: loài không bao giờ cho vào raid.",
+  "_": "Mod dqraid. chuKyNgay: công tắc g3 bật thì chuông sáng sau chừng này ngày trong game kể từ lúc xong raid trước (không tính theo mốc /dokho), ai rung mới đánh; g3 tắt thì cứ chừng này ngày (tính từ mốc /dokho) tự có một raid. tranQuaiSong: số quái raid sống cùng lúc tối đa. heSoMau, heSoSatThuong: nhân cho mọi quái và boss raid. boQua: loài không bao giờ cho vào raid.",
   "chuKyNgay": 10,
   "tranQuaiSong": 45,
   "heSoMau": 1.0,

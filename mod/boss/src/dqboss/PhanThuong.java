@@ -1,19 +1,28 @@
 package dqboss;
 
+import com.google.gson.JsonElement;
+import dqchung.CongTac;
+import dqchung.Ngay;
+import dqchung.SoDo;
+import dqchung.SuKien;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -46,21 +55,44 @@ final class PhanThuong {
 
 	private PhanThuong() {}
 
+	/** DU: quà đủ. NUA_XP: chỉ nửa kinh nghiệm, không sách, không huyền thoại. */
+	enum Muc { DU, NUA_XP }
+
 	// ---------- Chia ----------
-	static void trao(LoaiBoss l, ServerLevel w, Vec3 cho, Set<UUID> duoc, @Nullable ServerPlayer cuoi) {
+	/** duoc: những người có phần. cong: những người đủ công thật (tính "dìu bạn mới"). trongRaid: giữ cách chia cũ. */
+	static void trao(LoaiBoss l, ServerLevel w, Vec3 cho, Set<UUID> duoc, Set<UUID> cong, boolean trongRaid) {
+		boolean moi = !trongRaid && CongTac.bat("g10");
+		Set<UUID> lanDau = duoc.stream().filter(u -> !SoTran.daHa(l, u)).collect(Collectors.toSet());
+		// Có bạn đủ công hạ lần đầu thì cả đội được quà đủ. Phải chơi từ 1 giờ: server không xác thực tài khoản, tên mới ai cũng tạo được.
+		boolean coBanMoi = cong.stream().anyMatch(u -> lanDau.contains(u) && daChoi(timNguoi(w, u)));
+		long homNay = Ngay.homNay(w.getServer());
 		List<String> ten = new ArrayList<>();
 		for (UUID u : duoc) {
 			boolean dau = SoTran.lanDau(l, u);
-			ServerPlayer p = w.getServer().getPlayerList().getPlayer(u);
-			if (p == null) for (ServerPlayer x : w.players()) if (x.getUUID().equals(u)) p = x;
-			if (p == null || p.isRemoved() || !p.isAlive()) SoTran.ghiNo(u, new SoTran.No(l, dau)); // ra ngoài hoặc đang chết: để dành
-			else traoCho(p, l, dau);
+			Muc muc = !moi ? null : coBanMoi || SoTran.conNgay(l, u, homNay) == 0 ? Muc.DU : Muc.NUA_XP;
+			if (muc == Muc.DU) SoTran.ghiQua(l, u, homNay);
+			SoTran.No n = new SoTran.No(l, dau, muc, muc == Muc.DU ? ChonSach.boc(w, cho, l) : List.of());
+			ServerPlayer p = timNguoi(w, u);
+			if (p == null || p.isRemoved() || !p.isAlive()) SoTran.ghiNo(u, n); // ra ngoài hoặc đang chết: để dành
+			else traoCho(p, n);
 			if (p != null) ten.add(p.getGameProfile().name());
 		}
 		SoTran.luu();
+		// sự kiện chỉ kể người đủ công: người chỉ chém nhát cuối không làm thành "dìu bạn" (họ vẫn có daHa, hỏi BossApi.daHa)
+		SuKien.bossHa(l.ma, cong, lanDau.stream().filter(cong::contains).collect(Collectors.toSet()), trongRaid);
 		if (ten.isEmpty()) return;
 		Component c = DqBoss.hien(String.join(", ", ten) + " vừa hạ gục ", ChatFormatting.GOLD).append(Component.literal(l.ten).withStyle(x -> x.withColor(l.rgb).withBold(true))).append(Component.literal("!"));
 		w.getServer().getPlayerList().broadcastSystemMessage(c, false);
+	}
+
+	private static @Nullable ServerPlayer timNguoi(ServerLevel w, UUID u) {
+		ServerPlayer p = w.getServer().getPlayerList().getPlayer(u);
+		if (p == null) for (ServerPlayer x : w.players()) if (x.getUUID().equals(u)) p = x;
+		return p;
+	}
+
+	private static boolean daChoi(@Nullable ServerPlayer p) {
+		return p != null && p.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME)) >= 20 * 3600;
 	}
 
 	static void traNo(ServerPlayer p) {
@@ -68,21 +100,67 @@ final class PhanThuong {
 		List<SoTran.No> ds = SoTran.no.remove(p.getUUID());
 		if (ds == null) return;
 		p.sendSystemMessage(DqBoss.hien("Bạn còn phần thưởng boss chưa nhận, gửi luôn đây!", ChatFormatting.GREEN), false);
-		for (SoTran.No n : ds) traoCho(p, n.loai(), n.dau());
-		SoTran.luu();
+		for (SoTran.No n : ds) traoCho(p, n);
 	}
 
-	private static void traoCho(ServerPlayer p, LoaiBoss l, boolean dau) {
-		if (dau || p.getRandom().nextDouble() < CauHinh.doLanSau) {
+	/** Trả lại lễ vật của những trận boss tan mà không bị hạ. */
+	static void traHoan(ServerPlayer p) {
+		if (SoTran.hoan.isEmpty() || !p.isAlive()) return;
+		List<JsonElement> ds = SoTran.hoan.get(p.getUUID());
+		if (ds == null) return;
+		List<String> ten = new ArrayList<>();
+		List<JsonElement> hong = new ArrayList<>();
+		List<JsonElement> tra = new ArrayList<>();
+		List<ItemStack> mon = new ArrayList<>();
+		for (JsonElement x : ds) {
+			ItemStack s = SoTran.docMon(x);
+			if (s.isEmpty()) hong.add(x);
+			else {
+				tra.add(x);
+				mon.add(s);
+			}
+		}
+		if (mon.isEmpty()) return;
+		if (hong.isEmpty()) SoTran.hoan.remove(p.getUUID());
+		else SoTran.hoan.put(p.getUUID(), hong);
+		SoTran.daTraLeVat(p.getUUID(), tra); // tệp còn ghi là đang nợ tới khi túi được ghi
+		for (ItemStack s : mon) {
+			ten.add(s.getCount() + " " + SachBoss.tenMon(s.getItem()));
+			dua(p, s);
+		}
+		p.sendSystemMessage(DqBoss.hien("Trận boss đã tan, bạn nhận lại lễ vật: " + String.join(", ", ten) + ".", ChatFormatting.YELLOW), false);
+	}
+
+	private static void traoCho(ServerPlayer p, SoTran.No n) {
+		LoaiBoss l = n.loai();
+		SoTran.daTrao(p.getUUID(), n); // tệp ghi như đang nợ tới khi túi được ghi
+		if (n.muc() == Muc.NUA_XP) {
+			int xp = kinhNghiem(l) / 2;
+			p.giveExperiencePoints(xp);
+			int con = SoTran.conNgay(l, p.getUUID(), Ngay.homNay(p.level().getServer()));
+			p.sendSystemMessage(DqBoss.hien("Bạn mới nhận quà đủ của " + l.ten + ". Lần này được +" + xp + " kinh nghiệm." + (con > 0 ? " Còn " + con + " ngày game nữa có quà đủ." : ""), ChatFormatting.GRAY), false);
+			return;
+		}
+		boolean chon = n.sach().size() > 1;
+		if (chon) SoTran.themChon(p.getUUID(), l, n.sach());
+		if (n.dau() || p.getRandom().nextDouble() < CauHinh.doLanSau) {
 			ItemStack mon = huyenThoai(l, p.registryAccess());
 			p.sendSystemMessage(DqBoss.hien("Bạn nhận được ", ChatFormatting.YELLOW).append(mon.getDisplayName()), false);
+			ghiSoDo(p, mon, l);
 			dua(p, mon);
 		} else {
 			p.sendSystemMessage(DqBoss.hien("Lần này " + l.ten + " giấu kỹ món huyền thoại rồi. Bạn vẫn có sách và kinh nghiệm.", ChatFormatting.GRAY), false);
 		}
-		for (ItemStack s : sach(p, l)) dua(p, s);
+		if (n.muc() == null) for (ItemStack s : sach(p, l)) dua(p, s);
+		else if (!chon) n.sach().forEach(x -> dua(p, SoTran.docMon(x)));
 		p.giveExperiencePoints(kinhNghiem(l));
 		p.sendSystemMessage(DqBoss.hien("+" + kinhNghiem(l) + " kinh nghiệm", ChatFormatting.GREEN), false);
+		if (chon) ChonSach.bao(p, l);
+	}
+
+	/** Sổ đo: nguồn món quý. */
+	static void ghiSoDo(ServerPlayer p, ItemStack s, LoaiBoss l) {
+		SoDo.ghi("monquy", p.getUUID(), Map.of("nguon", "boss", "mon", BuiltInRegistries.ITEM.getKey(s.getItem()).toString(), "so", s.getCount(), "boss", l.ma));
 	}
 
 	/** Theo máu cấu hình: con dễ nhất 800, con khó nhất 5000. Mỗi người góp sức nhận đủ phần, lần nào cũng có. */
@@ -100,7 +178,7 @@ final class PhanThuong {
 
 	/** Sách bậc cao từ datapack của máy chủ; bảng chưa có thì dùng bảng sách cũ, cuối cùng là chai kinh nghiệm. */
 	static List<ItemStack> sach(ServerPlayer p, LoaiBoss l) {
-		for (String ma : new String[] {l.cuoi() ? "dq:sach/bac3" : "dq:sach/bac2", "giap:sach/ngau_nhien"}) {
+		for (String ma : bangSach(l)) {
 			LootTable t = p.level().getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, Identifier.parse(ma)));
 			if (t == LootTable.EMPTY) continue;
 			LootParams g = new LootParams.Builder(p.level()).withParameter(LootContextParams.THIS_ENTITY, p).withParameter(LootContextParams.ORIGIN, p.position()).create(LootContextParamSets.GIFT);
@@ -109,6 +187,10 @@ final class PhanThuong {
 			if (!ra.isEmpty()) return ra;
 		}
 		return List.of(new ItemStack(Items.EXPERIENCE_BOTTLE, 16));
+	}
+
+	static String[] bangSach(LoaiBoss l) {
+		return new String[] {l.cuoi() ? "dq:sach/bac3" : "dq:sach/bac2", "giap:sach/ngau_nhien"};
 	}
 
 	// ---------- Món huyền thoại ----------

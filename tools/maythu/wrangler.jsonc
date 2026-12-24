@@ -1,0 +1,20 @@
+// Máy thử trên Cloudflare: cùng image và cấu hình với server thật nhưng không đụng tới Worker, R2 hay thế giới thật.
+// Đẩy: npx wrangler deploy -c tools/maythu/wrangler.jsonc   Xoá hẳn khi xong: npx wrangler delete -c tools/maythu/wrangler.jsonc
+{
+  "name": "your-test-worker",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-21",
+  "observability": { "enabled": false },
+  "containers": [
+    {
+      "class_name": "Hop",
+      "scheduling_policy": "durable_object",
+      "images": {
+        "base": { "image": "registry.cloudflare.com/YOUR_CLOUDFLARE_ACCOUNT_ID/your-game-worker-mcserver-base@sha256:YOUR_IMAGE_DIGEST" }
+      }
+    }
+  ],
+  "durable_objects": { "bindings": [{ "name": "HOP", "class_name": "Hop" }], "code_update_strategy": { "mode": "immediate" } },
+  "exports": { "Hop": { "type": "durable-object", "storage": "sqlite" } },
+  "workers_dev": true
+}

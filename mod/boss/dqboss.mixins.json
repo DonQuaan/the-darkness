@@ -2,6 +2,6 @@
   "required": true,
   "package": "dqboss.mixin",
   "compatibilityLevel": "JAVA_25",
-  "server": ["EndermanMixin", "LivingEntityMixin", "RuneforgedEliteMixin", "ZombieMixin"],
+  "server": ["ContainmentCircletDispenseMixin", "ContainmentCircletMixin", "EndermanMixin", "LassoTypeMixin", "LivingEntityMixin", "PickupHandlerMixin", "PlayerListMixin", "RuneforgedEliteMixin", "ZombieMixin"],
   "injectors": { "defaultRequire": 1 }
 }

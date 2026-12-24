@@ -5,6 +5,7 @@ import com.google.gson.JsonParser;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.commands.CommandSource;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
@@ -33,12 +34,23 @@ final class DotKich {
 			String t = dong.get(i).strip();
 			if (!t.startsWith("{")) continue;
 			try {
-				return JsonParser.parseString(t).getAsJsonObject();
+				return chuong(JsonParser.parseString(t).getAsJsonObject());
 			} catch (RuntimeException e) {
 				return loi("mod đột kích trả dữ liệu hỏng");
 			}
 		}
 		return loi("mod đột kích không trả lời: " + String.join(" ", dong));
+	}
+
+	/** Trạng thái chuông (NGU, SANG, BAO, DANH) nếu mod raid có chuông mà chưa tự ghi: nó đã báo khác NGU, hoặc khai cần dqchung. */
+	private static JsonObject chuong(JsonObject o) {
+		FabricLoader f = FabricLoader.getInstance();
+		if (o.has("chuong") || !f.isModLoaded("dqchung")) return o;
+		var t = dqchung.SuKien.trangThaiRaid();
+		boolean co = t != dqchung.SuKien.TrangThaiRaid.NGU || f.getModContainer("dqraid").stream()
+			.anyMatch(m -> m.getMetadata().getDependencies().stream().anyMatch(d -> d.getModId().equals("dqchung")));
+		if (co) o.addProperty("chuong", t.name());
+		return o;
 	}
 
 	private static boolean coLenh(MinecraftServer s) {

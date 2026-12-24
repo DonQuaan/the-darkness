@@ -1,0 +1,450 @@
+package dqtoiuu;
+
+import dqchung.CongTac;
+import dqchung.DungMay;
+import java.lang.reflect.Method;
+import java.lang.reflect.Proxy;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.List;
+import java.util.Map;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.entity.FakePlayer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.commands.CommandPermissionLevels;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.ai.goal.RangedBowAttackGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.pathfinder.Path;
+import noobanidus.mods.lootr.common.api.LootrAPI;
+import noobanidus.mods.lootr.common.api.data.ILootrContainerInstance;
+
+/** Bộ tự kiểm, chỉ có trên server thử: lệnh console dqtoiuu-tukiem (chạy lúc chưa ai online), kết quả ở log, dòng [Thu]. */
+final class TuKiemToiUu {
+	private static int dat;
+	private static int hong;
+
+	private TuKiemToiUu() {}
+
+	/** Phép thử cần qua nhiều tick: mỗi tick chạy một bước. */
+	private static final Deque<Buoc> VIEC = new ArrayDeque<>();
+
+	private interface Buoc {
+		void chay() throws Exception;
+	}
+
+	static void khoiDong() {
+		if (!"local-test-token-000000".equals(System.getenv("BRIDGE_TOKEN"))) return;
+		ServerTickEvents.END_SERVER_TICK.register(s -> {
+			Buoc b = VIEC.poll();
+			if (b == null) return;
+			try {
+				b.chay();
+			} catch (Throwable e) {
+				hong++;
+				DqToiUu.LOG.error("[Thu] HONG: nem loi", e);
+			}
+		});
+		// bật tắt ba chỗ tối ưu giữa lúc đang đo, để so trên cùng một thế giới cùng đàn quái
+		CommandRegistrationCallback.EVENT.register((d, r, moi) -> {
+			var goc = Commands.literal("dqtoiuu-nhanh").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_OWNERS));
+			for (String viec : new String[] {"bat", "tat"}) goc.then(Commands.literal(viec).executes(c -> {
+				CongTac.dat("toiuu", viec.equals("bat"));
+				c.getSource().sendSuccess(() -> Component.literal("toiuu " + CongTac.bat("toiuu")), false);
+				return 1;
+			}));
+			d.register(goc);
+		});
+		CommandRegistrationCallback.EVENT.register((d, r, moi) -> d.register(Commands.literal("dqtoiuu-tukiem")
+			.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_OWNERS)).executes(c -> {
+				if (c.getSource().getEntity() != null || !VIEC.isEmpty()) return 0;
+				dat = 0;
+				hong = 0;
+				MinecraftServer s = c.getSource().getServer();
+				VIEC.add(() -> thuVan(s));
+				VIEC.add(() -> dungMay(s));
+				VIEC.add(() -> oDangCam(s));
+				VIEC.add(() -> thuaLuot(s.overworld()));
+				VIEC.add(() -> doNam(s.overworld()));
+				if (co("enderzoology")) VIEC.add(() -> cungThu(s.overworld()));
+				if (co("lootr")) VIEC.add(() -> nhipLootr(s.overworld()));
+				if (co("lost_relics")) bua(s.overworld());
+				VIEC.add(() -> DqToiUu.LOG.info("[Thu] TONG: {} dat, {} hong", dat, hong));
+				c.getSource().sendSuccess(() -> Component.literal("da hen, xem log [Thu]"), false);
+				return 1;
+			})));
+	}
+
+	private static boolean co(String mod) {
+		boolean c = FabricLoader.getInstance().isModLoaded(mod);
+		if (!c) DqToiUu.LOG.warn("[Thu] BO QUA: khong co mod {}", mod);
+		return c;
+	}
+
+	/** Van chỉ được khép sau tick 400: server vừa bật thì đợi cho đủ rồi mới thử. */
+	private static void thuVan(MinecraftServer s) {
+		if (s.getTickCount() > 400) van(s);
+		else VIEC.addFirst(() -> thuVan(s));
+	}
+
+	private static void kiem(String ten, boolean ok, Object thay) {
+		if (ok) dat++;
+		else hong++;
+		DqToiUu.LOG.info("[Thu] {} {} ({})", ok ? "DAT " : "HONG", ten, thay);
+	}
+
+	private static List<MobCategory> ds() {
+		return new ArrayList<>(List.of(MobCategory.MONSTER, MobCategory.CREATURE));
+	}
+
+	/** Một nhịp van khi đang có ngần này quái mỗi người. */
+	private static List<MobCategory> nhip(MinecraftServer s, double quai, double ms) {
+		var ra = DqToiUu.loc(quai, ds());
+		DqToiUu.nhip(s, ms);
+		return ra;
+	}
+
+	private static void van(MinecraftServer s) {
+		var nguoi = s.getPlayerList();
+		int goc = nguoi.getSimulationDistance();
+		kiem("server moi bat: van mo het, khong khep", DqToiUu.muc() == Double.POSITIVE_INFINITY && !DqToiUu.dangKhep(), DqToiUu.trangThai());
+		kiem("tick > 400 de van duoc phep khep", s.getTickCount() > 400, s.getTickCount());
+
+		nhip(s, 100, 50);
+		double m = DqToiUu.muc();
+		kiem("nang: giu o 88% so quai dang co", Math.abs(m - 88) < 1e-9, m);
+		kiem("van vua dat muc, chua chan ai: chua tinh la khep", !DqToiUu.dangKhep(), DqToiUu.trangThai());
+		var ra = nhip(s, 100, 40);
+		kiem("qua muc: MONSTER bi loai, va tinh la dang khep", !ra.contains(MobCategory.MONSTER) && DqToiUu.dangKhep(), ra);
+		kiem("40 ms (giua 38 va 42): giu nguyen muc", DqToiUu.muc() == m, DqToiUu.muc());
+		ra = nhip(s, 10, 37);
+		kiem("37 ms: noi 8% (moc 38; ban cu doi duoi 34)", Math.abs(DqToiUu.muc() - m * 1.08) < 1e-9, DqToiUu.muc());
+		kiem("dang noi ma khong chan ai: khong tinh la khep", ra.contains(MobCategory.MONSTER) && !DqToiUu.dangKhep(), DqToiUu.trangThai());
+
+		m = DqToiUu.muc();
+		CongTac.dat("g5.van", false);
+		nhip(s, 10, 35);
+		kiem("tat g5.van: 35 ms khong noi (ve moc 34)", DqToiUu.muc() == m, DqToiUu.muc());
+		nhip(s, 10, 33);
+		kiem("tat g5.van: 33 ms thi noi", Math.abs(DqToiUu.muc() - m * 1.08) < 1e-9, DqToiUu.muc());
+		CongTac.dat("g5.van", true);
+
+		// xuống đáy rồi bớt tầm mô phỏng
+		for (int i = 0; i < 30; i++) nhip(s, 100, 60);
+		kiem("nang keo dai: dung o day 25", DqToiUu.muc() == 25, DqToiUu.muc());
+		kiem("o day ma van nang: tam mo phong bot 1", nguoi.getSimulationDistance() == goc - 1, nguoi.getSimulationDistance() + " / goc " + goc);
+		nhip(s, 0, 60);
+		kiem("bot tam mo phong thi tinh la khep du khong chan quai", DqToiUu.dangKhep(), DqToiUu.trangThai());
+
+		s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), "toiuu khoa");
+		kiem("/toiuu khoa: van mo het, tra tam mo phong, khong tinh la khep",
+			DqToiUu.muc() == Double.POSITIVE_INFINITY && nguoi.getSimulationDistance() == goc && !DqToiUu.dangKhep(), DqToiUu.trangThai());
+		for (int i = 0; i < 30; i++) ra = nhip(s, 200, 80);
+		kiem("dang khoa: nang may cung khong khep, khong bot tam, moi nhom duoc sinh",
+			DqToiUu.muc() == Double.POSITIVE_INFINITY && nguoi.getSimulationDistance() == goc && ra.size() == 2 && DqToiUu.trangThai().contains("khoá mở"), DqToiUu.trangThai());
+
+		s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), "toiuu tha");
+		nhip(s, 100, 50);
+		kiem("/toiuu tha: van khep lai nhu thuong", Math.abs(DqToiUu.muc() - 88) < 1e-9, DqToiUu.trangThai());
+
+		for (int i = 0; i < 30; i++) nhip(s, 100, 60);
+		kiem("lai xuong day va bot tam", nguoi.getSimulationDistance() == goc - 1, nguoi.getSimulationDistance());
+		for (int i = 0; i < 45; i++) nhip(s, 0, 39);
+		kiem("39 ms (tren 38): chua tra tam", nguoi.getSimulationDistance() == goc - 1, nguoi.getSimulationDistance());
+		for (int i = 0; i < 15; i++) nhip(s, 0, 35);
+		kiem("35 ms moi 45 giay: chua tra tam", nguoi.getSimulationDistance() == goc - 1, nguoi.getSimulationDistance());
+		for (int i = 0; i < 30; i++) nhip(s, 0, 35);
+		kiem("35 ms keo dai (ban cu doi duoi 30,4 nen giu mai): tra tam", nguoi.getSimulationDistance() == goc, nguoi.getSimulationDistance());
+		for (int i = 0; i < 40; i++) nhip(s, 100, 60);
+		for (int i = 0; i < 25; i++) nhip(s, 0, 35);
+		kiem("vua tra lai nang ngay: lan nay doi lau gap doi, chua tra", nguoi.getSimulationDistance() == goc - 1, nguoi.getSimulationDistance());
+		for (int i = 0; i < 60; i++) nhip(s, 0, 35);
+		kiem("doi du thi van tra", nguoi.getSimulationDistance() == goc, nguoi.getSimulationDistance());
+
+		for (int i = 0; i < 60 && DqToiUu.muc() != Double.POSITIVE_INFINITY; i++) nhip(s, 0, 20);
+		kiem("nhe han: van mo het tro lai", DqToiUu.muc() == Double.POSITIVE_INFINITY && !DqToiUu.dangKhep(), DqToiUu.trangThai());
+	}
+
+	/** Trần quái theo từng người: người đứng máy không cần quái, người đứng máy ăn quái, người chơi thường. */
+	private static void dungMay(MinecraftServer s) throws Exception {
+		var w = s.overworld();
+		var thuong = FakePlayer.get(w, new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "Thuong"));
+		var it = FakePlayer.get(w, new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "DungIt"));
+		var du = FakePlayer.get(w, new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "DungDu"));
+		try {
+			DungMay.dat(java.util.Set.of(it), java.util.Set.of());
+			DqToiUu.loc(10, ds());
+			kiem("nguoi thuong: khong dung toi tran cua game", DqToiUu.choSinh(thuong, MobCategory.MONSTER, 69) && DqToiUu.choSinh(thuong, MobCategory.AMBIENT, 14), "");
+			kiem("dung may khong can quai: du 12 con thi thoi, khong sinh doi", DqToiUu.choSinh(it, MobCategory.MONSTER, 11) && !DqToiUu.choSinh(it, MobCategory.MONSTER, 12) && !DqToiUu.choSinh(it, MobCategory.AMBIENT, 1), "");
+			kiem("dung may: thu nuoi duoc van sinh nhu thuong", DqToiUu.choSinh(it, MobCategory.CREATURE, 9), "");
+			// qua đúng đường của game: LocalMobCapCalculator.canSpawn với người giả ở gần chunk
+			var o = new net.minecraft.world.level.ChunkPos(0, 0);
+			kiem("duong cua game: nguoi thuong 12 quai van duoc sinh", quaGame(w, thuong, o, 12), "");
+			kiem("duong cua game: nguoi dung may 11 quai duoc, 12 thi thoi", quaGame(w, it, o, 11) && !quaGame(w, it, o, 12), "");
+			// van khép khi có người ở máy ăn quái
+			for (int i = 0; i < 3; i++) nhip(s, 100, 50);
+			var ra = nhip(s, 100, 50);
+			kiem("van khep, khong ai o may an quai: bo ca nhom MONSTER", !ra.contains(MobCategory.MONSTER), ra);
+			DungMay.dat(java.util.Set.of(it), java.util.Set.of(du));
+			ra = DqToiUu.loc(100, ds());
+			kiem("van khep, co nguoi o may an quai: chi quanh ho duoc sinh", ra.contains(MobCategory.MONSTER) && DqToiUu.choSinh(du, MobCategory.MONSTER, 40) && !DqToiUu.choSinh(thuong, MobCategory.MONSTER, 1) && !DqToiUu.choSinh(it, MobCategory.MONSTER, 1), ra);
+			DqToiUu.loc(1, ds());
+			kiem("quai it lai: nguoi thuong duoc sinh lai", DqToiUu.choSinh(thuong, MobCategory.MONSTER, 1), "");
+		} finally {
+			DungMay.dat(java.util.Set.of(), java.util.Set.of());
+			for (int i = 0; i < 60 && DqToiUu.muc() != Double.POSITIVE_INFINITY; i++) nhip(s, 0, 20);
+		}
+	}
+
+	/** Dơi, cá thử sinh 1 trong 4 tick; thú ở xa người chạy 1 trong 4 tick, còn lại chạy đủ. */
+	private static void thuaLuot(ServerLevel w) {
+		int doi = 0, quai = 0, thu = 0;
+		for (int x = -8; x < 8; x++) for (int z = -8; z < 8; z++) {
+			if (DqToiUu.toiLuot(MobCategory.AMBIENT, x, z)) doi++;
+			if (DqToiUu.toiLuot(MobCategory.MONSTER, x, z)) quai++;
+			if (DqToiUu.toiLuot(MobCategory.CREATURE, x, z)) thu++;
+		}
+		kiem("sinh so le: doi 1/4 so chunk moi tick, quai va thu nuoi moi chunk", doi == 64 && quai == 256 && thu == 256, doi + " " + quai + " " + thu);
+		var bo = EntityTypes.COW.create(w, EntitySpawnReason.COMMAND);
+		var xuong = EntityTypes.SKELETON.create(w, EntitySpawnReason.COMMAND);
+		var dan = EntityTypes.VILLAGER.create(w, EntitySpawnReason.COMMAND);
+		for (var e : List.of(bo, xuong, dan)) e.setPos(5000, 100, 5000);
+		kiem("bo o xa: chay thua", DqToiUu.chayThua(bo), "");
+		kiem("quai, dan lang o xa: chay du", !DqToiUu.chayThua(xuong) && !DqToiUu.chayThua(dan), "");
+		bo.setAge(-100);
+		kiem("be con: chay du de lon dung gio", !DqToiUu.chayThua(bo), "");
+		bo.setAge(0);
+		bo.setCustomName(Component.literal("Bo"));
+		kiem("thu co ten: chay du", !DqToiUu.chayThua(bo), "");
+		bo.setCustomName(null);
+		var soi = EntityTypes.WOLF.create(w, EntitySpawnReason.COMMAND);
+		soi.setPos(5000, 100, 5000);
+		boolean hoang = DqToiUu.chayThua(soi);
+		soi.setOwner(FakePlayer.get(w));
+		kiem("soi hoang chay thua, soi da thuan chay du", hoang && !DqToiUu.chayThua(soi), "");
+		var cuu = EntityTypes.SHEEP.create(w, EntitySpawnReason.COMMAND);
+		var ong = EntityTypes.BEE.create(w, EntitySpawnReason.COMMAND);
+		var ga = EntityTypes.CHICKEN.create(w, EntitySpawnReason.COMMAND);
+		for (var e : List.of(cuu, ong, ga)) e.setPos(5000, 100, 5000);
+		boolean day = DqToiUu.chayThua(cuu);
+		cuu.setSheared(true);
+		kiem("cuu con long chay thua, cuu da xen va ong chay du", day && !DqToiUu.chayThua(cuu) && !DqToiUu.chayThua(ong), day);
+		var vit = (net.minecraft.world.entity.Mob) net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(net.minecraft.resources.Identifier.parse("untitledduckmod:duck")).create(w, EntitySpawnReason.COMMAND);
+		vit.setPos(5000, 100, 5000);
+		kiem("vit o xa chay du de de trung dung gio", vit.getType() != EntityTypes.PIG && !DqToiUu.chayThua(vit), vit.getType());
+		ga.eggTime = 1000;
+		int bot = 0, du = 0;
+		for (int i = 0; i < 4; i++) {
+			ga.setId(4 + i); // số 0 là "chưa cấp", getId sẽ ném lỗi
+			int truoc = ga.eggTime;
+			if (DqToiUu.boLuot(ga)) bot += truoc - ga.eggTime;
+			else if (truoc == ga.eggTime) du++;
+		}
+		kiem("ga o xa bi bo luot van dem gio de trung, luot chay du thi khong dem hai lan", bot == 3 && du == 1, bot + " " + du);
+		CongTac.dat("toiuu", false);
+		kiem("tat toiuu: khong con nao chay thua", !DqToiUu.chayThua(bo) && DqToiUu.toiLuot(MobCategory.AMBIENT, 1, 0) && DqToiUu.toiLuot(MobCategory.AMBIENT, 2, 0), "");
+		CongTac.dat("toiuu", true);
+	}
+
+	/** Hai món đồ rơi giống hệt nhau, một chạy bản tối ưu, một chạy bản gốc: tuổi, thời gian chờ nhặt, chỗ nằm phải khớp. */
+	private static void doNam(ServerLevel w) {
+		var ds = new net.minecraft.world.entity.item.ItemEntity[2];
+		for (int k = 0; k < 2; k++) {
+			for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) w.setBlockAndUpdate(new BlockPos(8 + x + 6 * k, 199, 8 + z), Blocks.STONE.defaultBlockState());
+			ds[k] = new net.minecraft.world.entity.item.ItemEntity(w, 8.5 + 6 * k, 200.5, 8.5, new ItemStack(net.minecraft.world.item.Items.STICK), 0, 0, 0);
+			ds[k].setId(4_000_000); // cùng nhịp 4 tick
+			ds[k].setPickUpDelay(40);
+		}
+		int[] lech = new int[4];
+		chayDo(ds, 200, lech);
+		kiem("do nam yen 200 tick: tuoi va cho nam khop ban goc", ds[0].getAge() == ds[1].getAge() && ds[0].getAge() == 200 && ds[0].getY() == ds[1].getY() && ds[0].getY() == 200, ds[0].getAge() + " " + ds[1].getAge() + " y " + ds[0].getY());
+		kiem("het cho nhat cung luc", !ds[0].hasPickUpDelay() && !ds[1].hasPickUpDelay() && lech[0] == 0, "lech " + lech[0]);
+		for (var d : ds) d.setDeltaMovement(0.2, 0, 0);
+		chayDo(ds, 1, lech);
+		kiem("bi day: chay ngay trong tick do", ds[0].getX() > 8.6 && Math.abs(ds[0].getX() + 6 - ds[1].getX()) < 1e-9 && ds[0].getY() == ds[1].getY(), ds[0].getX() + " " + ds[1].getX());
+		chayDo(ds, 60, lech);
+		boolean conNam = ds[0].getY() == 200 && ds[1].getY() == 200;
+		for (int k = 0; k < 2; k++) for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) w.setBlockAndUpdate(new BlockPos(8 + x + 6 * k, 199, 8 + z), Blocks.AIR.defaultBlockState());
+		chayDo(ds, 4, lech);
+		kiem("mat khoi duoi chan: roi trong vong 4 tick", conNam && ds[0].getY() < 200 && ds[1].getY() < 200, ds[0].getY() + " " + ds[1].getY());
+	}
+
+	private static void chayDo(net.minecraft.world.entity.item.ItemEntity[] ds, int tick, int[] lech) {
+		for (int i = 0; i < tick; i++) {
+			for (int k = 0; k < 2; k++) {
+				CongTac.dat("toiuu", k == 0);
+				ds[k].tickCount++;
+				ds[k].tick();
+			}
+			if (ds[0].hasPickUpDelay() != ds[1].hasPickUpDelay()) lech[0]++;
+		}
+		CongTac.dat("toiuu", true);
+	}
+
+	/** Dựng bộ đếm của game với một người ở gần chunk và chừng này quái, rồi hỏi còn được sinh không. */
+	@SuppressWarnings("unchecked")
+	private static boolean quaGame(ServerLevel w, net.minecraft.server.level.ServerPlayer p, net.minecraft.world.level.ChunkPos o, int quai) throws Exception {
+		var c = new net.minecraft.world.level.LocalMobCapCalculator(w.getChunkSource().chunkMap);
+		var gan = net.minecraft.world.level.LocalMobCapCalculator.class.getDeclaredField("playersNearChunk");
+		gan.setAccessible(true);
+		((it.unimi.dsi.fastutil.longs.Long2ObjectMap<List<net.minecraft.server.level.ServerPlayer>>) gan.get(c)).put(o.pack(), List.of(p));
+		for (int i = 0; i < quai; i++) c.addMob(o, MobCategory.MONSTER);
+		return c.canSpawn(MobCategory.MONSTER, o);
+	}
+
+	/** Đọc tắt ô đang cầm phải cho đúng thứ bản gốc đọc từ NBT, và chỉ tắt đúng đường dẫn đó. */
+	private static void oDangCam(MinecraftServer s) throws Exception {
+		var p = FakePlayer.get(s.overworld());
+		var noi = new net.minecraft.server.commands.data.EntityDataAccessor(p);
+		var sai = new ArrayList<Integer>();
+		for (int i = 0; i < 9; i++) {
+			p.getInventory().setSelectedSlot(i);
+			Object[] kq = new Object[2];
+			for (int k = 0; k < 2; k++) {
+				CongTac.dat("toiuu", k == 1);
+				kq[k] = net.minecraft.server.commands.data.DataCommands.getSingleTag(net.minecraft.commands.arguments.NbtPathArgument.NbtPath.of("SelectedItemSlot"), noi);
+			}
+			if (!kq[0].equals(kq[1]) || !kq[1].equals(net.minecraft.nbt.IntTag.valueOf(i))) sai.add(i);
+		}
+		kiem("o dang cam: doc tat giong het doc NBT, ca 9 o", sai.isEmpty(), sai);
+		kiem("duong dan khac van doc NBT", net.minecraft.server.commands.data.DataCommands.getSingleTag(net.minecraft.commands.arguments.NbtPathArgument.NbtPath.of("foodLevel"), noi) != null, "");
+		p.getInventory().setSelectedSlot(0);
+	}
+
+	/** Cung thủ Ender Zoology đuổi một đích nhảy qua lại: đếm số lần đường đi được tính lại trong 100 tick. */
+	private static void cungThu(ServerLevel w) throws Exception {
+		for (int x = -26; x <= 26; x++) for (int z = -26; z <= 26; z++) {
+			w.getChunk(x >> 4, z >> 4);
+			w.setBlockAndUpdate(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState());
+			for (int y = 200; y < 203; y++) w.setBlockAndUpdate(new BlockPos(x, y, z), Blocks.AIR.defaultBlockState());
+		}
+		var xuong = EntityTypes.SKELETON.create(w, EntitySpawnReason.COMMAND);
+		var dich = EntityTypes.ZOMBIE.create(w, EntitySpawnReason.COMMAND);
+		xuong.setPos(0.5, 200, 0.5);
+		xuong.setOnGround(true);
+		xuong.setTarget(dich);
+		var goal = (RangedBowAttackGoal<?>) Class.forName("fuzs.enderzoology.common.world.entity.ai.goal.RangedBowEasyAttackGoal")
+			.getConstructor(Monster.class, double.class, int.class, int.class, float.class).newInstance(xuong, 1.0, 20, 60, 15f);
+		CongTac.dat("toiuu", false);
+		int goc = demDuong(xuong, dich, goal);
+		CongTac.dat("toiuu", true);
+		goal.stop();
+		int moi = demDuong(xuong, dich, goal);
+		kiem("cung thu, tat toiuu: tinh duong gan nhu moi tick nhu mod goc", goc >= 70 && goc >= 3 * moi, goc + "/100");
+		kiem("cung thu, bat toiuu: 3 toi 10 tick mot lan", moi >= 10 && moi <= 34, moi + "/100");
+		goal.stop();
+		Path cu = xuong.getNavigation().getPath();
+		dich.setPos(-19.5, 200, 0.5);
+		goal.tick();
+		kiem("cung thu: dung roi chay lai la tim duong ngay", xuong.getNavigation().getPath() != cu, xuong.getNavigation().getPath());
+		for (int x = -26; x <= 26; x++) for (int z = -26; z <= 26; z++) w.setBlock(new BlockPos(x, 199, z), Blocks.AIR.defaultBlockState(), 2 | 16); // sàn lơ lửng này từng chặn bài thả từ trên cao của mod duan
+	}
+
+	private static int demDuong(Monster xuong, LivingEntity dich, RangedBowAttackGoal<?> goal) {
+		int lan = 0;
+		Path truoc = xuong.getNavigation().getPath();
+		for (int i = 0; i < 100; i++) {
+			double goc = i * 0.11; // đích đi vòng quanh, tick nào cũng ở ô khác
+			dich.setPos(0.5 + 20 * Math.cos(goc), 200, 0.5 + 20 * Math.sin(goc));
+			goal.tick();
+			Path p = xuong.getNavigation().getPath();
+			if (p != truoc) lan++;
+			truoc = p;
+		}
+		return lan;
+	}
+
+	private static final class DaTraSo extends RuntimeException {}
+
+	/** Rương giả chỉ trả lời hai câu đầu; hỏi thêm câu nào nghĩa là Lootr đã đi tra sổ. */
+	private static boolean traSo(ServerLevel w, int lech) {
+		var ruong = (ILootrContainerInstance) Proxy.newProxyInstance(ILootrContainerInstance.class.getClassLoader(), new Class<?>[] {ILootrContainerInstance.class},
+			(p, m, a) -> switch (m.getName()) {
+				case "getRandomOffset" -> lech;
+				case "getDataLevel" -> w;
+				default -> throw new DaTraSo();
+			});
+		try {
+			LootrAPI.handleInstanceTick(ruong);
+			return false;
+		} catch (DaTraSo e) {
+			return true;
+		}
+	}
+
+	private static void nhipLootr(ServerLevel w) {
+		int t = LootrAPI.getCurrentTicks(), tre = LootrAPI.getTickDelay();
+		kiem("lootr: bo dem tick da chay", t > 0 && tre > 0, "tick " + t + ", nhip " + tre);
+		var sai = new ArrayList<String>();
+		int trung = 0;
+		// t - tre: đúng nhịp (t chia hết cho t); t + 5 - tre: chắc chắn trật
+		for (int lech : new int[] {t - tre, t + 5 - tre, 0, 1, 7, 19}) {
+			boolean mong = t % (tre + lech) == 0;
+			if (mong) trung++;
+			if (traSo(w, lech) != mong) sai.add("lech " + lech);
+			CongTac.dat("toiuu", false);
+			if (!traSo(w, lech)) sai.add("tat toiuu, lech " + lech);
+			CongTac.dat("toiuu", true);
+		}
+		kiem("lootr: chi tra so dung nhip (nhu ban goc moi lam tiep); tat toiuu thi tra moi tick", sai.isEmpty() && trung >= 1 && trung < 6, sai + " trung " + trung);
+	}
+
+	/** Bùa bị nguyền: nhớ trong một tick, tick sau thấy đúng như mod gốc. */
+	private static void bua(ServerLevel w) {
+		var nho = new Object[4];
+		VIEC.add(() -> {
+			var lop = Class.forName("moriyashiine.lostrelics.common.event.CursedAmuletEvent$UndeadNeutrality");
+			var tao = lop.getDeclaredConstructor();
+			tao.setAccessible(true);
+			Method hoi = lop.getMethod("preventsTargeting", LivingEntity.class, LivingEntity.class);
+			hoi.setAccessible(true);
+			var nguoi = FakePlayer.get(w);
+			var thayMa = EntityTypes.ZOMBIE.create(w, EntitySpawnReason.COMMAND);
+			Object ta = Class.forName("eu.pb4.trinkets.api.TrinketsApi").getMethod("getAttachment", LivingEntity.class).invoke(null, nguoi);
+			var kho = (Map<?, ?>) Class.forName("eu.pb4.trinkets.api.TrinketAttachment").getMethod("getInventories").invoke(ta);
+			Container o = (Container) kho.get("chest/necklace"); // ô của bùa theo mod
+			o.setItem(0, ItemStack.EMPTY);
+			nho[0] = tao.newInstance();
+			nho[1] = hoi;
+			nho[3] = Class.forName("moriyashiine.lostrelics.common.util.LostRelicsUtil").getMethod("hasRelic", LivingEntity.class, net.minecraft.world.item.Item.class);
+			nho[2] = new Object[] {thayMa, nguoi, o};
+		});
+		VIEC.add(() -> {
+			Container o = (Container) ((Object[]) nho[2])[2];
+			kiem("bua: khong deo thi quai duoc nham", hoiBua(nho).equals("DEFAULT"), hoiBua(nho));
+			o.setItem(0, new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse("lost_relics:cursed_amulet"))));
+			kiem("bua: trong cung tick con nho ket qua cu", hoiBua(nho).equals("DEFAULT"), hoiBua(nho));
+			CongTac.dat("toiuu", false);
+			kiem("bua: tat toiuu thi thay ngay nhu mod goc", hoiBua(nho).equals("TRUE"), hoiBua(nho));
+			CongTac.dat("toiuu", true);
+		});
+		VIEC.add(() -> {
+			Container o = (Container) ((Object[]) nho[2])[2];
+			Object[] a = (Object[]) nho[2];
+			Object that = ((Method) nho[3]).invoke(null, a[1], BuiltInRegistries.ITEM.getValue(Identifier.parse("lost_relics:cursed_amulet")));
+			kiem("bua: sang tick sau thi thay bua", hoiBua(nho).equals("TRUE"), hoiBua(nho) + ", mod goc " + that);
+			o.setItem(0, ItemStack.EMPTY);
+		});
+		VIEC.add(() -> kiem("bua: thao ra, sang tick sau quai lai nham", hoiBua(nho).equals("DEFAULT"), hoiBua(nho)));
+	}
+
+	private static String hoiBua(Object[] nho) throws Exception {
+		Object[] a = (Object[]) nho[2];
+		return ((Method) nho[1]).invoke(nho[0], a[0], a[1]).toString();
+	}
+}

@@ -1,0 +1,40 @@
+{
+ "ten": "cat",
+ "tenHien": "Máy cát",
+ "chieu": "minecraft:overworld",
+ "kichThuoc": [
+  18,
+  12,
+  6
+ ],
+ "canGat": [
+  16,
+  2,
+  3
+ ],
+ "cho": [
+  8,
+  1,
+  5
+ ],
+ "choDung": [
+  8,
+  1,
+  5
+ ],
+ "cot": [
+  6,
+  1,
+  5
+ ],
+ "bien": [
+  "Gạt cần để chạy",
+  "Bấm nút đổi cát",
+  "Rương trước mặt"
+ ],
+ "msptThem": 0.2,
+ "yeuCauCho": "Chỗ trống 18 x 12 x 6, mặt trước quay về nam (xoay được, KHÔNG lật gương). Máy chỉ chạy khi có người trong tầm mô phỏng (6 chunk). Server phải có datapack datapacks/mayfarm và gamerule command_blocks_work=true; dán bằng lệnh",
+ "cachDung": "1) Gạt cần ở trụ bên phải: máy chạy. 2) Bấm nút trên trụ bên trái mỗi dãy để đổi Cát, Cát đỏ, Sỏi. 3) Lấy đồ ở rương của dãy đó. 4) Gạt cần lại là tắt. Dãy đầy thì phần thừa tự mất.",
+ "nangSuat": "57.600 món/giờ (64 món mỗi 4 giây) của loại đang chọn",
+ "kho": "30 rương đôi: 10 cát, 10 cát đỏ, 10 sỏi (34.560 món mỗi loại)"
+}

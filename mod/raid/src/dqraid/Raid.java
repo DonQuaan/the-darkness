@@ -5,17 +5,21 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import dqboss.RaidApi;
+import dqboss.RaidApi; // cửa gọi boss của mod dqboss, khác dqraid.RaidApi
+import dqchung.Ngay;
+import dqchung.SuKien;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
@@ -65,10 +69,17 @@ import org.jspecify.annotations.Nullable;
 /** Lịch raid, các đợt, boss, độ khó tự chỉnh, lưu và nối lại. */
 final class Raid {
 	static final int NGAY = 24000;
-	static final int TRAN_GIO = 3 * NGAY;
-	/** Đếm ngược trước khi quái ập tới: 6 phút. */
-	static final int BAO_TRUOC = 7200;
-	private static final double TAM_NHA = 96;
+	/** Đủ hai lần đánh tiếp và 5 phút thêm cho boss. */
+	static final int TRAN_GIO = 3 * NGAY + 6000;
+	/** Đếm lùi sau khi rung chuông: 2 phút. */
+	static final int BAO_TRUOC = 2400;
+	/** Luật cũ (công tắc g3 tắt): trần ba ngày, đếm ngược 6 phút. */
+	static final int TRAN_GIO_CU = 3 * NGAY;
+	static final int BAO_CU = 7200;
+	/** Boss không ra trong 5 phút cuối; ra rồi thì được đánh thêm tối đa chừng này sau hạn. */
+	static final int PHUT_BOSS = 6000;
+	static final long CHUA = Long.MIN_VALUE;
+	static final double TAM_NHA = 96;
 	private static final Gson GSON = new Gson();
 
 	/** Phần được lưu xuống world/quantri/raid.json. */
@@ -78,7 +89,15 @@ final class Raid {
 		/** Sức mạnh tự chỉnh, giữ qua các raid. */
 		double tiLe = 1;
 		Map<String, Thuong.No> no = new HashMap<>();
+		/** Quà đã vào túi mà túi chưa xuống đĩa. Đọc lại sổ thì thành nợ: sập trước lần lưu thì trả lại. */
+		Map<String, Thuong.No> choLuu = new HashMap<>();
 		Phien phien;
+		/** Ngày game (đồng hồ gốc) trận trước kết thúc; CHUA = chưa lên bản có chuông. */
+		long ngayXong = CHUA;
+		boolean sang;
+		/** uuid -> số của trận người đó đã bấm Để sau. */
+		Map<String, Integer> deSau = new HashMap<>();
+		Chuong.ViTri chuong;
 	}
 
 	static final class Nguoi {
@@ -87,6 +106,13 @@ final class Raid {
 		int chet;
 		/** Sát thương đã gây lên quái và boss. */
 		float don;
+		/** Số giây có mặt trong chiến trường. */
+		int coMat;
+		/** Số lần đánh trúng quái raid, số đòn đã chịu từ chúng. */
+		int trung;
+		int biTrung;
+		/** Đợt đã được trả quà ở mốc trước. */
+		int dotDaTra;
 	}
 
 	static final class Trum {
@@ -94,6 +120,8 @@ final class Raid {
 		boolean mod;
 		boolean som;
 		boolean canGoi = true;
+		/** Đã ra sân ít nhất một lần: bị gỡ nạp thì vẫn được gọi lại dù đã muộn. */
+		boolean daRa;
 		long con = NGAY;
 		float tyLeMau = 1;
 	}
@@ -124,6 +152,13 @@ final class Raid {
 		long vien;
 		Trum trum;
 		Map<String, Nguoi> nguoi = new LinkedHashMap<>();
+		/** Theo luật chuông (g3). Phiên đang dở giữ nguyên luật lúc nó bắt đầu. */
+		boolean chuong;
+		/** Đánh tiếp: số lần đã cộng giờ, giờ sẽ cộng ở mốc này, đã hỏi chưa, ai đồng ý. */
+		int lanThem;
+		long them;
+		boolean hoi;
+		Set<String> phieu = new HashSet<>();
 	}
 
 	static final class Con {
@@ -152,6 +187,8 @@ final class Raid {
 	static @Nullable List<ServerPlayer> nguoiThu;
 	/** Chỉ cho bộ tự kiểm: ngày ép. */
 	static long ngayEp = -1;
+	/** Chỉ cho bộ tự kiểm: ngày game ép (đồng hồ gốc). */
+	static long homNayEp = -1;
 	static @Nullable Path tep;
 	private static @Nullable MinecraftServer may;
 	private static final RandomSource r = RandomSource.create();
@@ -174,6 +211,13 @@ final class Raid {
 		tep = s.getWorldPath(LevelResource.ROOT).resolve("quantri/raid.json");
 		docMoc(s);
 		doc();
+		if (Chuong.choDat != null) {
+			so.chuong = Chuong.choDat;
+			Chuong.choDat = null;
+			luu();
+		}
+		if (Chuong.bat() && so.ngayXong == CHUA) Chuong.lenBan(s);
+		SuKien.napTrangThaiRaid(Chuong.hienTai()); // bật lại server không báo "chuông sáng" lần nữa
 	}
 
 	/** Đọc sổ rồi nối lại: quái cũ đã dọn, thả lại số còn thiếu. */
@@ -183,10 +227,13 @@ final class Raid {
 			try {
 				So d = GSON.fromJson(Files.readString(tep), So.class);
 				if (d != null) so = d;
+				else giuBanHong("tep rong");
 			} catch (Exception e) {
-				DqRaid.LOG.error("[Raid] {} hong, bat dau lai: {}", tep, e.toString());
+				giuBanHong(e.toString());
 			}
 		}
+		so.choLuu.forEach((u, n) -> so.no.merge(u, n, (sau, truoc) -> Thuong.gop(truoc, sau)));
+		so.choLuu.clear();
 		Phien p = so.phien;
 		if (p == null) return;
 		p.hang.addAll(p.song);
@@ -194,6 +241,21 @@ final class Raid {
 		if (p.trum != null) p.trum.canGoi = true;
 		p.choDot = Math.max(p.choDot, 200);
 		DqRaid.LOG.info("[Raid] noi lai raid {} dot {} ({}, con tha {})", p.so, p.dot, p.gd, p.hang.size());
+	}
+
+	/** Sổ đọc không được thì lần ghi sau đè mất: chép ra tệp .hong để còn cứu quà nợ, chuông, số raid. */
+	private static void giuBanHong(String vi) {
+		DqRaid.LOG.error("[Raid] {} hong, bat dau lai, giu ban hong o .hong: {}", tep, vi);
+		try {
+			Files.copy(tep, tep.resolveSibling(tep.getFileName() + ".hong"), StandardCopyOption.REPLACE_EXISTING);
+		} catch (IOException x) {
+			DqRaid.LOG.error("[Raid] khong chep duoc ban hong: {}", x.toString());
+		}
+	}
+
+	/** Game vừa ghi túi người này xuống đĩa (tự lưu, save-all, thoát): quà đã đưa thôi là nợ. */
+	static void daLuu(ServerPlayer p) {
+		if (!tat && so.choLuu.remove(p.getStringUUID()) != null) luu();
 	}
 
 	static void luu() {
@@ -207,7 +269,7 @@ final class Raid {
 			Files.createDirectories(tep.getParent());
 			Path tam = tep.resolveSibling("raid.json.tmp");
 			Files.writeString(tam, GSON.toJson(so));
-			Files.move(tam, tep, StandardCopyOption.REPLACE_EXISTING);
+			Files.move(tam, tep, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
 		} catch (IOException e) {
 			DqRaid.LOG.error("[Raid] khong ghi duoc {}: {}", tep, e.toString());
 		}
@@ -216,10 +278,12 @@ final class Raid {
 
 	/** Server tắt: ghi sổ rồi dọn quái để không bị lưu vào thế giới. */
 	static void dong() {
+		so.choLuu.clear(); // tắt tử tế: ngay sau đây game ghi túi của mọi người
 		luu();
 		tat = true;
 		donSach();
 		so = new So();
+		tep = null;
 	}
 
 	private static void docMoc(MinecraftServer s) {
@@ -231,8 +295,8 @@ final class Raid {
 		}
 	}
 
-	private static long homNay(MinecraftServer s) {
-		return Math.floorDiv(s.overworld().getOverworldClockTime(), 24000L);
+	static long homNay(MinecraftServer s) {
+		return homNayEp >= 0 ? homNayEp : Ngay.homNay(s);
 	}
 
 	/** 1 = ngày đầu tiên kể từ mốc /dokho. */
@@ -250,11 +314,11 @@ final class Raid {
 		return p.level().dimension().identifier().toString();
 	}
 
-	private static @Nullable ServerLevel san(MinecraftServer s, String chieu) {
+	static @Nullable ServerLevel san(MinecraftServer s, String chieu) {
 		return s.getLevel(ResourceKey.create(Registries.DIMENSION, Identifier.parse(chieu)));
 	}
 
-	private static boolean gan(ServerPlayer p, double tam) {
+	static boolean gan(ServerPlayer p, double tam) {
 		return CauHinh.vung.stream().anyMatch(v -> v.chieu().equals(chieu(p)) && v.cach(p.getX(), p.getZ()) <= tam);
 	}
 
@@ -293,8 +357,20 @@ final class Raid {
 	// ---------- Mỗi tick ----------
 	static void tick(MinecraftServer s) {
 		if (tat) return;
+		tickPhien(s);
+		baoTrangThai();
+	}
+
+	/** dqchung tự bỏ qua nếu trạng thái không đổi. */
+	static void baoTrangThai() {
+		SuKien.raidDoiTrangThai(Chuong.hienTai());
+	}
+
+	private static void tickPhien(MinecraftServer s) {
 		Chan.don();
 		if (++demTick % 1200 == 0) docMoc(s);
+		// chuông sáng cả khi vắng người, để tin Discord gọi được bạn bè vào
+		if (Chuong.bat() && so.phien == null && demTick % 20 == 0) Chuong.xet(s);
 		List<ServerPlayer> ds = online(s);
 		if (ds.isEmpty()) { // không ai trên mạng thì đồng hồ raid đứng yên
 			// quái đã cất theo chunk: quên đi để lúc nạp lại bị dọn, quet() sẽ thả bù; không thì mỗi con thành hai
@@ -304,7 +380,7 @@ final class Raid {
 		}
 		Phien p = so.phien;
 		if (p == null) {
-			if (demTick % 20 == 0) lich(s);
+			if (demTick % 20 == 0 && !Chuong.bat()) lich(s);
 			return;
 		}
 		switch (p.gd) {
@@ -315,7 +391,11 @@ final class Raid {
 				else if (p.dem == 200) bao(s, "10 giây", "10 giây... chúng tới rồi!");
 				else if (p.dem <= 0) {
 					if (ds.stream().anyMatch(x -> gan(x, TAM_NHA))) danh(s, true);
-					else {
+					else if (p.chuong) { // về lại chuông sáng, không mất lượt
+						so.phien = null;
+						noi(s, "Không ai ở nhà nên quái chưa tới. Chuông vẫn sáng, rung lại khi sẵn sàng.", ChatFormatting.GRAY);
+						luu();
+					} else {
 						p.gd = "CHO";
 						p.dem = NGAY;
 						noi(s, "Lũ quái đứng trước nhà mà chẳng có ai. Chúng ngồi chờ bạn về đấy.", ChatFormatting.GRAY);
@@ -328,6 +408,8 @@ final class Raid {
 				else if (p.dem <= 0) {
 					noi(s, "Chờ cả ngày không ai về, lũ quái chán quá bỏ đi.", ChatFormatting.GRAY);
 					so.phien = null;
+					so.ngayXong = homNay(s);
+					so.sang = false;
 					luu();
 				} else if (p.dem % 2400 == 0) noi(s, "Quái vẫn đang rình ở nhà. Về đi kẻo chúng tủi thân.", ChatFormatting.GRAY);
 			}
@@ -335,7 +417,12 @@ final class Raid {
 		}
 	}
 
+	/** Một nhịp lịch: luật chuông thì xét chuông, luật cũ thì tự hẹn raid theo mốc /dokho. */
 	static void lich(MinecraftServer s) {
+		if (Chuong.bat()) {
+			Chuong.xet(s);
+			return;
+		}
 		long ngay = ngayNay(s);
 		long k = ngay / CauHinh.chuKy;
 		if (so.kXong < 0 || so.kXong > k) { // lần đầu, hoặc admin đặt lại mốc
@@ -345,7 +432,7 @@ final class Raid {
 		if (k <= so.kXong || s.overworld().getDifficulty() == Difficulty.PEACEFUL) return;
 		so.kXong = k;
 		Phien p = new Phien();
-		p.dem = BAO_TRUOC;
+		p.dem = BAO_CU;
 		so.phien = p;
 		bao(s, "Ngày raid", "Ngày " + ngay + ": quái đang kéo quân tới nhà! Còn 6 phút.");
 		luu();
@@ -368,23 +455,29 @@ final class Raid {
 		p.gd = "DANH";
 		p.so = ++so.soRaid;
 		p.oNha = oNha;
+		p.chuong = Chuong.bat();
+		so.sang = false;
 		List<ServerPlayer> ds = online(s);
 		datCho(p, oNha ? ds.stream().filter(x -> gan(x, TAM_NHA)).toList() : nhomDong(ds));
-		p.han = hanCua(p.so);
+		p.han = p.chuong ? NGAY : hanCua(p.so);
 		p.tuoi = 0;
 		p.dot = 0;
 		p.somKe = false;
-		noi(s, "⚔ RAID " + p.so + " BẮT ĐẦU! Trụ đủ " + p.han / NGAY + " ngày là thắng. Hạ 80 % mỗi đợt để qua đợt kế.", ChatFormatting.RED);
+		noi(s, "⚔ RAID " + p.so + " BẮT ĐẦU! Trụ đủ " + (p.chuong ? "20 phút" : p.han / NGAY + " ngày") + " là thắng. Hạ 80 % mỗi đợt để qua đợt kế.", ChatFormatting.RED);
 		dotMoi(s, p);
 	}
 
 	static long hanCua(int soRaid) {
-		return soRaid <= 2 ? NGAY : soRaid == 3 ? 2L * NGAY : TRAN_GIO;
+		return soRaid <= 2 ? NGAY : soRaid == 3 ? 2L * NGAY : TRAN_GIO_CU;
 	}
 
 	static @Nullable String xoa() {
 		boolean co = so.phien != null;
 		so.phien = null;
+		if (co && may != null) {
+			so.ngayXong = homNay(may); // gỡ raid cũng tính là đã xong lượt, không thì chuông sáng lại ngay
+			so.sang = false;
+		}
 		donSach();
 		luu();
 		if (co && may != null) noi(may, "Raid đã được gỡ bỏ. Thở đi nào.", ChatFormatting.GREEN);
@@ -409,7 +502,7 @@ final class Raid {
 		thanh.removeAllPlayers();
 	}
 
-	private static void tanBoss() {
+	static void tanBoss() {
 		if (bossDq != null) bossDq.tan();
 		bossDq = null;
 		if (bossMod != null) bossMod.discard();
@@ -419,16 +512,40 @@ final class Raid {
 	private static void thang(MinecraftServer s, Phien p) {
 		noi(s, "🏆 RAID " + p.so + " THẮNG! Cầm cự tới đợt " + p.dot + ". Nhà vẫn còn nguyên.", ChatFormatting.GOLD);
 		tieuDe(s, Component.literal("CHIẾN THẮNG").withStyle(ChatFormatting.GOLD), "Raid " + p.so + ", đợt " + p.dot);
-		double max = p.nguoi.values().stream().mapToDouble(Raid::diem).max().orElse(0);
 		so.phien = null; // đặt trước: thưởng chỉ trả một lần
-		p.nguoi.forEach((u, n) -> {
-			if (diem(n) <= 0 && n.chet == 0) return;
-			Thuong.No q = new Thuong.No(p.dot, max <= 0 ? 1 : diem(n) / max);
-			ServerPlayer x = tim(s, u);
-			if (x != null && x.isAlive()) Thuong.trao(x, q);
-			else so.no.put(u, q); // vắng hoặc đang chết: nợ lại
-		});
+		Set<UUID> ai = traQua(s, p);
+		Chuong.ghiKetQua(p, true);
 		ketThuc();
+		SuKien.raidThang(ai);
+	}
+
+	/** Trả quà tới đợt hiện tại cho ai đủ điều kiện; đã nhận ở mốc trước thì chỉ nhận phần chênh. Trả về những người đó. */
+	private static Set<UUID> traQua(MinecraftServer s, Phien p) {
+		double max = p.nguoi.values().stream().mapToDouble(Raid::diem).max().orElse(0);
+		Set<UUID> ai = new HashSet<>();
+		p.nguoi.forEach((u, n) -> {
+			boolean du = p.chuong && duNuaTran(p, n);
+			if (diem(n) <= 0 && n.chet == 0 && !du) return;
+			double phan = max <= 0 ? 1 : diem(n) / max;
+			if (du) phan = Math.max(phan, 0.6); // hệ số quà 0,5 + 0,5 x phần, nên 0,6 là hệ số 0,8
+			// quà mốc trước của trận này còn nợ thì gộp: tính lại từ đợt mà món nợ đó bắt đầu
+			boolean conNo = n.dotDaTra > 0 && so.no.containsKey(u);
+			int tu = conNo ? so.no.get(u).tu() : n.dotDaTra;
+			Thuong.No q = new Thuong.No(p.dot, phan, tu, p.chuong);
+			n.dotDaTra = p.dot;
+			ai.add(UUID.fromString(u));
+			ServerPlayer x = tim(s, u);
+			if (x != null && x.isAlive()) {
+				if (conNo) so.no.remove(u);
+				Thuong.traoChoLuu(x, q);
+			} else so.no.put(u, q); // vắng hoặc đang chết: nợ lại
+		});
+		return ai;
+	}
+
+	/** Có mặt từ nửa trận và đã đánh trúng 1 lần hoặc chịu 5 đòn. */
+	static boolean duNuaTran(Phien p, Nguoi n) {
+		return n.coMat * 40L >= p.tuoi && (n.trung >= 1 || n.biTrung >= 5);
 	}
 
 	private static double diem(Nguoi n) {
@@ -437,12 +554,15 @@ final class Raid {
 
 	private static void thatBai(MinecraftServer s, Phien p, String vi) {
 		noi(s, "💀 RAID " + p.so + " THẤT BẠI ở đợt " + p.dot + ": " + vi, ChatFormatting.DARK_RED);
-		tieuDe(s, Component.literal("RAID THẤT BẠI").withStyle(ChatFormatting.DARK_RED), "Hẹn " + CauHinh.chuKy + " ngày nữa");
+		tieuDe(s, Component.literal("RAID THẤT BẠI").withStyle(ChatFormatting.DARK_RED), p.chuong ? "Lần sau phục thù nhé" : "Hẹn " + CauHinh.chuKy + " ngày nữa");
+		Chuong.ghiKetQua(p, false);
 		ketThuc();
 	}
 
 	private static void ketThuc() {
 		so.phien = null;
+		if (may != null) so.ngayXong = homNay(may);
+		so.sang = false;
 		donSach();
 		luu();
 	}
@@ -501,7 +621,8 @@ final class Raid {
 		p.somKe = false;
 		p.trum = null;
 		// boss: mỗi 3 đợt chắc chắn; đánh nhanh thì ra sớm; từ raid 3 thỉnh thoảng ra bất ngờ
-		if ((p.dot % 3 == 0 || som || p.so >= 3 && p.dot > 1 && r.nextInt(100) < 8) && p.tuoi < TRAN_GIO - 6000) {
+		boolean conGio = p.chuong ? p.tuoi + p.choDot < p.han - PHUT_BOSS : p.tuoi < TRAN_GIO_CU - PHUT_BOSS;
+		if ((p.dot % 3 == 0 || som || p.so >= 3 && p.dot > 1 && r.nextInt(100) < 8) && conGio) {
 			Trum t = new Trum();
 			t.som = som && p.dot % 3 != 0;
 			chonBoss(t, p);
@@ -553,11 +674,15 @@ final class Raid {
 			moiGiay(s, p);
 		}
 		Trum t = p.trum;
-		if (t != null && t.canGoi && p.tuoi >= p.han) t = p.trum = null; // hết giờ rồi thì boss chưa ra khỏi ra
-		if (p.tuoi >= TRAN_GIO && t != null) { // hết ba ngày mà boss chưa được đủ một ngày: cho nó rút, không tính thua
-			noi(s, "Hết ba ngày, boss quay lưng bỏ đi, chẳng để lại gì.", ChatFormatting.GRAY);
-			tanBoss();
-			t = p.trum = null;
+		if (Chuong.duocDanhTiep(p) && !p.hoi && p.tuoi >= p.han - Chuong.HOI_TRUOC && p.tuoi < p.han) Chuong.hoiDanhTiep(s, p);
+		if (p.them > 0 && p.tuoi >= p.han && p.vang <= p.tuoi / 2) moc(s, p);
+		if (p.chuong) {
+			if (t != null && !t.daRa && p.tuoi >= p.han - PHUT_BOSS) t = p.trum = null; // 5 phút cuối không thả boss mới
+			if (t != null && p.tuoi >= p.han + PHUT_BOSS) t = bossRut(s, p, "Hết giờ, boss quay lưng bỏ đi. Nhà vẫn giữ được!");
+		} else {
+			if (t != null && t.canGoi && p.tuoi >= p.han) t = p.trum = null; // hết giờ rồi thì boss chưa ra khỏi ra
+			// hết ba ngày mà boss chưa được đủ một ngày: cho nó rút, không tính thua
+			if (p.tuoi >= TRAN_GIO_CU && t != null) t = bossRut(s, p, "Hết ba ngày, boss quay lưng bỏ đi, chẳng để lại gì.");
 		}
 		if (p.tuoi >= p.han && t == null) {
 			if (p.vang > p.tuoi / 2) thatBai(s, p, "hơn nửa thời gian chẳng có ai giữ nhà.");
@@ -566,10 +691,12 @@ final class Raid {
 		}
 		if (t != null && !t.canGoi) {
 			if (--t.con <= 0) {
-				thatBai(s, p, "quá một ngày không hạ được boss. Nó tự tan biến, chẳng để lại gì.");
-				return;
-			}
-			if (bossDq != null && !bossDq.conDau()) {
+				if (p.chuong) bossRut(s, p, "Boss đợi mãi không ai hạ nên bỏ đi, chẳng để lại gì.");
+				else {
+					thatBai(s, p, "quá một ngày không hạ được boss. Nó tự tan biến, chẳng để lại gì.");
+					return;
+				}
+			} else if (bossDq != null && !bossDq.conDau()) {
 				if (bossDq.biHa()) haBoss(s, p, bossDq.gop());
 				else { // bị lệnh hay mod khác xoá: gọi lại
 					bossDq = null;
@@ -594,6 +721,30 @@ final class Raid {
 		}
 		if (p.tuoi % 10 == 0) tha(s, p);
 		if (p.daGiet >= canGiet(p.tong) && p.trum == null) quaDot(s, p);
+	}
+
+	private static @Nullable Trum bossRut(MinecraftServer s, Phien p, String vi) {
+		noi(s, vi, ChatFormatting.GRAY);
+		tanBoss();
+		vienHang.clear();
+		return p.trum = null;
+	}
+
+	/** Tới mốc mà đã đồng ý đánh tiếp: trả quà tới đây rồi cộng giờ. Ghi sổ ngay: phần đã đưa nằm ở choLuu. */
+	private static void moc(MinecraftServer s, Phien p) {
+		p.han += p.them;
+		p.them = 0;
+		p.lanThem++;
+		p.hoi = false;
+		p.phieu.clear();
+		noi(s, "Qua mốc! Quà tới đợt " + p.dot + " đã trao. Trụ thêm 20 phút.", ChatFormatting.GOLD);
+		traQua(s, p);
+		luu();
+	}
+
+	/** Số tick còn lại để hạ boss. */
+	private static long conBoss(Phien p) {
+		return p.chuong ? Math.max(0, Math.min(p.trum.con, p.han + PHUT_BOSS - p.tuoi)) : p.trum.con;
 	}
 
 	private static void tha(MinecraftServer s, Phien p) {
@@ -691,7 +842,7 @@ final class Raid {
 		ServerLevel w = san(s, p.chieu);
 		if (w == null) return;
 		List<ServerPlayer> song = ds.stream().filter(x -> x.isAlive() && !x.isCreative()).toList();
-		for (ServerPlayer x : ds) nguoi(p, x);
+		for (ServerPlayer x : ds) nguoi(p, x).coMat++;
 		quet(p, quai, w, song, true);
 		quet(p, sot, w, song, false);
 		if (bossMod != null && !bossMod.isRemoved() && !song.isEmpty() && bossMod.getTarget() == null) nham(bossMod, song.getFirst());
@@ -774,8 +925,9 @@ final class Raid {
 			if (t.tyLeMau < 1) bossDq.datTyLeMau(t.tyLeMau);
 		}
 		t.canGoi = false;
+		t.daRa = true;
 		am(s, SoundEvents.WITHER_SPAWN, 1);
-		noi(s, "☠ BOSS " + tenBoss(p) + " đã nhập cuộc! Còn " + t.con / 1200 + " phút để hạ nó.", ChatFormatting.LIGHT_PURPLE);
+		noi(s, "☠ BOSS " + tenBoss(p) + " đã nhập cuộc! Còn " + conBoss(p) / 1200 + " phút để hạ nó.", ChatFormatting.LIGHT_PURPLE);
 		luu();
 	}
 
@@ -877,16 +1029,24 @@ final class Raid {
 		if (c == null) return;
 		Chan.song.remove(e.getUUID());
 		if (ke instanceof ServerPlayer x && e.level() instanceof ServerLevel w) {
-			nguoi(p, x).ha++;
-			Thuong.haQuai(w, c.m, p.so, p.dot);
+			Nguoi n = nguoi(p, x);
+			n.ha++;
+			n.trung++; // chết ngay một đòn thì sauDon không được gọi
+			Thuong.haQuai(x, w, c.m, p.so, p.dot);
 		}
 	}
 
 	/** Đánh mà không kết liễu cũng được tính công. */
-	static void sauDon(LivingEntity e, DamageSource s, float nhan) {
+	static void sauDon(LivingEntity e, DamageSource s, float nhan, boolean do_) {
 		Phien p = so.phien;
-		if (p != null && nhan > 0 && s.getEntity() instanceof ServerPlayer x && (quai.containsKey(e.getUUID()) || sot.containsKey(e.getUUID()) || e == bossMod))
-			nguoi(p, x).don += Math.min(nhan, e.getMaxHealth());
+		if (p == null || !p.gd.equals("DANH") || may == null || nhan <= 0 && !do_) return;
+		if (e instanceof ServerPlayer x) {
+			if ((Chan.cam(s.getEntity()) || Chan.cam(s.getDirectEntity())) && trongTran(may).contains(x)) nguoi(p, x).biTrung++;
+		} else if (s.getEntity() instanceof ServerPlayer x && (quai.containsKey(e.getUUID()) || sot.containsKey(e.getUUID()) || e == bossMod || bossDq != null && e == bossDq.than())) {
+			Nguoi n = nguoi(p, x);
+			n.trung++;
+			if (nhan > 0 && (bossDq == null || e != bossDq.than())) n.don += Math.min(nhan, e.getMaxHealth()); // sát thương lên boss dqboss cộng lúc hạ
+		}
 	}
 
 	/** Quái raid hoá con khác (zombie ngâm nước...): con mới thay chỗ. */
@@ -923,7 +1083,7 @@ final class Raid {
 		return Component.literal(t).withStyle(x -> x.withColor(mau).withInsertion("qt:hien"));
 	}
 
-	private static void noi(MinecraftServer s, String t, ChatFormatting mau) {
+	static void noi(MinecraftServer s, String t, ChatFormatting mau) {
 		for (ServerPlayer p : online(s)) p.sendSystemMessage(hien(t, mau), false);
 		DqRaid.LOG.info("[Raid] {}", t);
 	}
@@ -936,7 +1096,7 @@ final class Raid {
 		}
 	}
 
-	private static void am(MinecraftServer s, SoundEvent a, float cao) {
+	static void am(MinecraftServer s, SoundEvent a, float cao) {
 		for (ServerPlayer p : online(s)) p.level().playSound(null, p.blockPosition(), a, SoundSource.HOSTILE, 4, cao);
 	}
 
@@ -953,7 +1113,7 @@ final class Raid {
 
 	private static void veThanh(MinecraftServer s, Phien p) {
 		int con = Math.max(0, canGiet(p.tong) - p.daGiet);
-		String duoi = p.trum != null && !p.trum.canGoi ? "  |  boss còn " + gio(p.trum.con) : "  |  còn " + gio(p.han - p.tuoi);
+		String duoi = p.trum != null && !p.trum.canGoi ? "  |  boss còn " + gio(conBoss(p)) : "  |  còn " + gio(p.han - p.tuoi);
 		thanh.setName(Component.literal("Đợt " + p.dot + " • " + tenDot(p) + "  |  cần hạ " + con + duoi));
 		thanh.setProgress(Math.clamp(1f - (float) p.daGiet / Math.max(1, canGiet(p.tong)), 0, 1));
 		List<ServerPlayer> ds = trongTran(s);
@@ -981,7 +1141,7 @@ final class Raid {
 			b.addProperty("ten", tenBoss(p));
 			b.addProperty("mau", Math.round(max * p.trum.tyLeMau));
 			b.addProperty("mauToiDa", Math.round(max));
-			b.addProperty("conGiay", p.trum.con / 20);
+			b.addProperty("conGiay", conBoss(p) / 20);
 			o.add("boss", b);
 		} else o.add("boss", JsonNull.INSTANCE);
 		o.addProperty("daGiay", danh ? p.tuoi / 20 : 0);
@@ -996,7 +1156,8 @@ final class Raid {
 		});
 		o.add("nguoi", ds);
 		o.addProperty("ngayNay", ngay);
-		o.addProperty("ngayKe", (Math.max(so.kXong, (ngay - 1) / CauHinh.chuKy) + 1) * CauHinh.chuKy);
+		o.addProperty("ngayKe", Chuong.bat() ? Chuong.ngayKe(s) : (Math.max(so.kXong, (ngay - 1) / CauHinh.chuKy) + 1) * CauHinh.chuKy);
+		o.addProperty("chuong", Chuong.hienTai().name());
 		if (danh) {
 			JsonObject n = new JsonObject();
 			n.addProperty("chieu", p.chieu);

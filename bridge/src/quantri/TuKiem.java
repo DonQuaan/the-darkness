@@ -2,6 +2,7 @@ package quantri;
 
 import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.CommandDispatcher;
+import dqchung.CongTac;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -73,6 +74,8 @@ final class TuKiem {
 	private static final boolean BAT = "local-test-token-000000".equals(System.getenv("BRIDGE_TOKEN"));
 	private static final BlockPos CHO = new BlockPos(8, 250, 8);
 	private static boolean dangCho;
+	private static int choGio;
+	private static long gioCu;
 	private static int dat;
 	private static int hong;
 
@@ -89,15 +92,33 @@ final class TuKiem {
 			.executes(c -> {
 				if (c.getSource().getEntity() != null) return 0; // chỉ console và rcon
 				c.getSource().getServer().overworld().setChunkForced(CHO.getX() >> 4, CHO.getZ() >> 4, true);
+				// đêm trăng máu (ngày 0, 13, 26...) ssbm cấm mọi creeper phá khối, đối chứng nổ ngoài vùng vô nghĩa: sang trưa hôm sau, xong thì trả đồng hồ
+				gioCu = c.getSource().getServer().overworld().getOverworldClockTime();
+				datGio(c.getSource().getServer(), (gioCu / 24000 + 1) * 24000 + 6000);
+				choGio = 20;
 				dangCho = true;
 				c.getSource().sendSuccess(() -> Component.literal("da hen gio, xem log [TuKiem]"), false);
-				return 1;
-			}));
+					return 1;
+				})
+				// riêng bản đồ: nặng (sinh thêm chunk) nên tách khỏi bộ chính
+				.then(Commands.literal("bando").executes(c -> {
+					if (c.getSource().getEntity() != null) return 0;
+					dat = 0;
+					hong = 0;
+					TuKiemMoi.banDoNen(c.getSource().getServer());
+					Bridge.LOG.info("[TuKiem] XONG: {} dat, {} HONG", dat, hong);
+					return 1;
+				})));
 		ServerTickEvents.END_SERVER_TICK.register(s -> {
-			if (!dangCho || !s.overworld().isPositionEntityTicking(CHO)) return;
+			if (!dangCho || --choGio > 0 || !s.overworld().isPositionEntityTicking(CHO)) return;
 			dangCho = false;
 			new TuKiem(s.overworld()).chay();
+			datGio(s, gioCu);
 		});
+	}
+
+	private static void datGio(net.minecraft.server.MinecraftServer s, long gio) {
+		s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), "time set " + gio);
 	}
 
 	// ---------- Khung ----------
@@ -108,6 +129,8 @@ final class TuKiem {
 	private void chay() {
 		dat = 0;
 		hong = 0;
+		boolean g12 = CongTac.bat("g12");
+		CongTac.dat("g12", false); // các bài giáp bên dưới thử cách quay cũ, cũng là phép thử "tắt g12"
 		bai("ty le quay", this::tyLe);
 		bai("che tao", this::cheTao);
 		bai("may crafter", this::crafter);
@@ -131,6 +154,8 @@ final class TuKiem {
 		bai("xp boss", moi::xpBoss);
 		bai("quai pha can cu", moi::quaiPha);
 		bai("ban do, dot kich", moi::khac);
+		bai("giap mot dong", new TuKiemGiap(w)::chay);
+		CongTac.dat("g12", g12);
 		w.getEntities((Entity) null, new AABB(CHO).inflate(30), e -> !(e instanceof net.minecraft.world.entity.player.Player)).forEach(Entity::discard);
 		w.setBlock(CHO, Blocks.AIR.defaultBlockState(), 2);
 		w.setChunkForced(CHO.getX() >> 4, CHO.getZ() >> 4, false);
@@ -336,7 +361,7 @@ final class TuKiem {
 		}
 		Map<Sach, Integer> n = new EnumMap<>(Sach.class);
 		for (int i = 0; i < 4000; i++) n.merge(Sach.cua(sach("ngau_nhien", 1)), 1, Integer::sum);
-		kiem("loot giap:sach/ngau_nhien 35/35/10/20", gan(n.get(Sach.THANH_TAY), 1400, 130) && gan(n.get(Sach.KHOA), 400, 90) && gan(n.get(Sach.CUONG_HOA), 800, 110), n);
+		kiem("loot giap:sach/ngau_nhien 80/20, khong con Thanh Tay, Khoa", n.size() == 2 && gan(n.get(Sach.DOI_MENH), 3200, 130) && gan(n.get(Sach.CUONG_HOA), 800, 110), n);
 	}
 
 	private boolean deSapVo;
@@ -359,6 +384,16 @@ final class TuKiem {
 		m.getSlot(0).set(mon);
 		m.getSlot(1).set(sach);
 		return m;
+	}
+
+	/**
+	 * Đe sứt (12 % mỗi lần lấy) làm Easy Anvils thả sách xuống đất hoặc đóng ô, bài đếm sách hỏng ngẫu nhiên: các bài không thử đe sứt
+	 * thì làm lại trên đe mới. Đe sứt có bài riêng ("de sut khong mat sach", "de vo").
+	 */
+	private boolean sut(boolean easy) {
+		if (w.getBlockState(CHO).is(khoiDe(easy))) return false;
+		w.getEntitiesOfClass(ItemEntity.class, new AABB(CHO).inflate(6)).forEach(Entity::discard);
+		return true;
 	}
 
 	private void de(boolean easy) {
@@ -384,26 +419,34 @@ final class TuKiem {
 		Dong tot = dong(Loai.MAU, true, 1);
 		Supplier<ItemStack> ao = () -> giap(Items.DIAMOND_CHESTPLATE, xauNhe, xauNang, tot);
 
-		Nguoi p = nguoi(30);
-		AnvilMenu m = datDe(easy, p, ao.get(), sach("thanh_tay", 3));
+		Nguoi p;
+		AnvilMenu m;
+		do {
+			p = nguoi(30);
+			m = datDe(easy, p, ao.get(), sach("thanh_tay", 3));
+			bam(m, 2, ContainerInput.PICKUP, p);
+		} while (sut(easy));
 		Bridge.LOG.info("[TuKiem] menu {}", m.getClass().getName());
-		bam(m, 2, ContainerInput.PICKUP, p);
 		kiem("Thanh Tay xoa dong xau nang nhat", GiapHenXui.doc(m.getCarried()).equals(List.of(xauNhe, tot)) && m.getSlot(1).getItem().getCount() == 2 && !m.getSlot(0).hasItem() && p.experienceLevel == 25,
 			GiapHenXui.doc(m.getCarried()) + " con " + m.getSlot(1).getItem().getCount() + " sach, xp " + p.experienceLevel);
 
-		p = nguoi(30);
-		m = datDe(easy, p, ao.get(), sach("khoa", 1));
-		bam(m, 2, ContainerInput.QUICK_MOVE, p);
+		do {
+			p = nguoi(30);
+			m = datDe(easy, p, ao.get(), sach("khoa", 1));
+			bam(m, 2, ContainerInput.QUICK_MOVE, p);
+		} while (sut(easy));
 		int coKhoa = dem(p, s -> GiapHenXui.doc(s).stream().anyMatch(d -> d.khoa() && d.loai() == Loai.MAU));
 		kiem("Khoa (shift-click)", coKhoa == 1 && !m.getSlot(0).hasItem() && !m.getSlot(1).hasItem() && !m.getSlot(2).hasItem() && p.experienceLevel == 22, coKhoa + " mon, xp " + p.experienceLevel);
 
-		p = nguoi(60);
-		m = datDe(easy, p, ao.get(), sach("cuong_hoa", 15));
-		for (int cap = 1; cap <= 5; cap++) {
-			if (cap > 1) m.getSlot(0).set(m.getCarried());
-			m.setCarried(ItemStack.EMPTY);
-			bam(m, 2, ContainerInput.PICKUP, p);
-		}
+		do {
+			p = nguoi(60);
+			m = datDe(easy, p, ao.get(), sach("cuong_hoa", 15));
+			for (int cap = 1; cap <= 5; cap++) {
+				if (cap > 1) m.getSlot(0).set(m.getCarried());
+				m.setCarried(ItemStack.EMPTY);
+				bam(m, 2, ContainerInput.PICKUP, p);
+			}
+		} while (sut(easy));
 		var d5 = GiapHenXui.doc(m.getCarried()).get(2);
 		kiem("Cuong Hoa +5 ton 1+2+3+4+5 cuon", d5.cap() == 5 && gan(d5.gia(), 4, 1e-6) && !m.getSlot(1).hasItem() && p.experienceLevel == 15, d5 + " xp " + p.experienceLevel);
 		m = datDe(easy, p, m.getCarried().copy(), sach("cuong_hoa", 16));
@@ -413,9 +456,11 @@ final class TuKiem {
 		m = datDe(easy, p, giap(Items.DIAMOND_CHESTPLATE, new Dong(Loai.MAU, true, 1, 2, false)), sach("cuong_hoa", 2));
 		kiem("thieu sach thi khong ra", !m.getSlot(2).hasItem(), m.getSlot(2).getItem());
 
-		p = nguoi(30);
-		m = datDe(easy, p, new ItemStack(Items.IRON_SWORD), sach("cuong_hoa", 1));
-		bam(m, 2, ContainerInput.PICKUP, p);
+		do {
+			p = nguoi(30);
+			m = datDe(easy, p, new ItemStack(Items.IRON_SWORD), sach("cuong_hoa", 1));
+			bam(m, 2, ContainerInput.PICKUP, p);
+		} while (sut(easy));
 		ItemStack kiemCao = m.getCarried().copy();
 		ItemStack kiemThuong = new ItemStack(kiemCao.getItem());
 		ItemStack kiemGhep = new net.minecraft.world.item.crafting.RepairItemRecipe().assemble(net.minecraft.world.item.crafting.CraftingInput.of(2, 1, List.of(kiemThuong, kiemCao)));
@@ -431,6 +476,11 @@ final class TuKiem {
 		bam(m, 2, ContainerInput.QUICK_MOVE, p);
 		kiem("Doi Menh day tui: van che, khong mat sach/xp", GiapHenXui.doc(m.getSlot(2).getItem()).equals(che) && m.getSlot(1).getItem().getCount() == 2 && p.experienceLevel == 30, GiapHenXui.doc(m.getSlot(2).getItem()));
 		bam(m, 2, ContainerInput.PICKUP, p);
+		while (sut(easy)) {
+			p = nguoi(30);
+			m = datDe(easy, p, ao.get(), sach("doi_menh", 2));
+			bam(m, 2, ContainerInput.PICKUP, p);
+		}
 		var moi = GiapHenXui.doc(m.getCarried());
 		kiem("Doi Menh lay ra: quay that", moi.size() == 3 && !moi.contains(Dong.AN) && moi.contains(xauNhe) && moi.contains(tot) && m.getSlot(1).getItem().getCount() == 1 && !m.getSlot(2).hasItem(), moi);
 
@@ -439,10 +489,12 @@ final class TuKiem {
 		bam(m, 2, ContainerInput.PICKUP, p);
 		kiem("thieu xp: khong lay duoc, van che", m.getCarried().isEmpty() && GiapHenXui.doc(m.getSlot(2).getItem()).equals(che), p.experienceLevel);
 
-		p = nguoi(30);
-		p.getInventory().setItem(0, ItemStack.EMPTY);
-		m = datDe(easy, p, ao.get(), sach("doi_menh", 1));
-		bam(m, 2, ContainerInput.SWAP, p);
+		do {
+			p = nguoi(30);
+			p.getInventory().setItem(0, ItemStack.EMPTY);
+			m = datDe(easy, p, ao.get(), sach("doi_menh", 1));
+			bam(m, 2, ContainerInput.SWAP, p);
+		} while (sut(easy));
 		kiem("phim so 1", GiapHenXui.doc(p.getInventory().getItem(0)).size() == 3 && !GiapHenXui.coDongAn(p.getInventory().getItem(0)) && !m.getSlot(0).hasItem(), GiapHenXui.doc(p.getInventory().getItem(0)));
 
 		p = nguoi(30);
@@ -490,18 +542,24 @@ final class TuKiem {
 
 	/** Hai người mở chung một đe Easy Anvils: người kia bấm lấy với số liệu cũ vẫn phải trả đủ sách và xp. */
 	private void deChung() {
-		w.setBlock(CHO, Blocks.AIR.defaultBlockState(), 2);
-		Nguoi a = nguoi(30);
-		Nguoi b = nguoi(30);
-		AnvilMenu mb = moDe(true, b);
-		AnvilMenu ma = moDe(true, a);
-		ItemStack kiemSat = new ItemStack(Items.IRON_SWORD);
-		ma.getSlot(0).set(kiemSat);
-		ma.getSlot(1).set(sach("cuong_hoa", 16));
-		bam(ma, 2, ContainerInput.PICKUP, a);
-		ma.getSlot(0).set(ma.getCarried());
-		ma.setCarried(ItemStack.EMPTY);
-		bam(mb, 2, ContainerInput.PICKUP, b);
+		Nguoi a;
+		Nguoi b;
+		AnvilMenu mb;
+		AnvilMenu ma;
+		do { // cả hai lần lấy phải trên đe còn nguyên, xem sut()
+			w.setBlock(CHO, Blocks.AIR.defaultBlockState(), 2);
+			a = nguoi(30);
+			b = nguoi(30);
+			mb = moDe(true, b);
+			ma = moDe(true, a);
+			ma.getSlot(0).set(new ItemStack(Items.IRON_SWORD));
+			ma.getSlot(1).set(sach("cuong_hoa", 16));
+			bam(ma, 2, ContainerInput.PICKUP, a);
+			if (sut(true)) continue;
+			ma.getSlot(0).set(ma.getCarried());
+			ma.setCarried(ItemStack.EMPTY);
+			bam(mb, 2, ContainerInput.PICKUP, b);
+		} while (sut(true));
 		kiem("nguoi thu hai tra du", Sach.capVuKhi(mb.getCarried()) == 2 && mb.getSlot(1).getItem().getCount() == 13 && b.experienceLevel == 24, "cap " + Sach.capVuKhi(mb.getCarried()) + ", con " + mb.getSlot(1).getItem().getCount() + " sach, xp " + b.experienceLevel);
 		bam(ma, 2, ContainerInput.PICKUP, a);
 		kiem("nguoi thu nhat khong lay them duoc", ma.getCarried().isEmpty(), ma.getCarried());

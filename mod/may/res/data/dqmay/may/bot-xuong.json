@@ -1,0 +1,40 @@
+{
+ "ten": "bot-xuong",
+ "tenHien": "Máy bột xương",
+ "chieu": "minecraft:overworld",
+ "kichThuoc": [
+  91,
+  17,
+  141
+ ],
+ "canGat": [
+  31,
+  2,
+  139
+ ],
+ "cho": [
+  31,
+  11,
+  73
+ ],
+ "choDung": [
+  31,
+  11,
+  73
+ ],
+ "cot": [
+  29,
+  11,
+  73
+ ],
+ "bien": [
+  "Gạt cần để chạy",
+  "Đứng bệ kính",
+  "Đồ: rương dưới"
+ ],
+ "msptThem": 5.1,
+ "yeuCauCho": "Thế giới thường, quần xã nào cũng được. Vùng 91 x 17 x 141 (đông-tây x cao x bắc-nam), máy tự dọn khi dán. Đặt góc thấp nhất ngay trên mặt đất bằng (lối đi trước kho nằm ở lớp đó). Cả máy nằm trong tầm mô phỏng 6 chunk của người đứng ở bệ. Đất tự nhiên dưới máy không được đốt đèn sẵn: ban đêm có thể sinh quái.",
+ "cachDung": "1) Gạt cần cạnh kho (đèn sáng là chạy). 2) Leo thang phía nam bệ kính giữa máy và đứng đó; rời khỏi tầm mô phỏng thì máy đứng, quay lại tự chạy tiếp. 3) Lấy bột ở 3 kho (mỗi kho 15 rương đôi); thùng 'BỘT CHO MÁY GỖ' ở đầu tây. Đầy thì đồ thừa rơi vào lava. 4) Tắt: gạt lại cần. Không phải nạp gì. Thấy đá cuội trên sàn rêu thì đập bỏ (hiếm, do nạp chunk dở dang).",
+ "nangSuat": "Đo trên máy thử (tick sprint): 8.600-9.160 bột xương ròng/giờ (nhiều đợt 8.000 tick); người chơi giả đứng ở bệ, không forceload: 8.590-8.630. Khoảng 1.450/giờ trong số đó dồn vào đường cấp bột (đầy sau khoảng 65 giờ, ước tính), nên lúc đầu rương và thùng nhận khoảng 7.200/giờ (đo 7.170-7.190). Thùng cho máy gỗ được cấp trước, đầy rồi mới vào kho dãy tây.",
+ "kho": ""
+}

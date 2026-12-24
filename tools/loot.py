@@ -5,23 +5,32 @@ Mỗi rương thuộc một thế giới (o = Overworld, n = Nether, e = End) v�
 Loot gốc của mod mới (NEW) bị gọt ở rương dễ: bậc 1-2 bỏ đồ quá hào phóng (netherite, giáp/đồ kim cương, táo phép, elytra, totem...),
 bậc 3 bỏ nhóm netherite/táo phép/elytra/totem và giảm nửa đồ kim cương.
 Dùng: python -I tools/loot.py [thư mục ra]
+      (DQ_MODS=server-mods-moi: bộ đang thử; --thieu-mod: cố ý dựng khi bộ mod không có đủ các mod trong FIXED)
       python -I tools/loot.py --uoc-tinh quet_o.json [quet_n.json quet_e.json]   ước số rương một người cần (kết quả của quet_cong_trinh.py)
 """
 import collections, io, itertools, json, os, pathlib, re, shutil, sys, urllib.request, zipfile
 
+sys.stdout.reconfigure(encoding="utf-8")  # chạy qua ống trên Windows thì mặc định cp1252, in tiếng Việt là sập
+sys.stderr.reconfigure(encoding="utf-8")
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PACK = ROOT / "datapacks" / "bonusloot"
 MODS = ROOT / os.environ.get("DQ_MODS", "server-mods")  # DQ_MODS=server-mods-moi: bộ mod đang thử
 MANIFEST = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"
 SKIP = ("dispenser", "pot", "spawn_bonus_chest", "trial_chambers/spawner", "trial_chambers/entrance", "archaeology", "archaelogy",
-        "mvs:empty", "barrel_empty")
+        "mvs:empty", "barrel_empty", "mtr:empty",
+        "mss:empty", "mss:junk", "mss:sparse")  # thùng độn của Moog's: hàng trăm cái, thưởng thêm là phát đồ miễn phí
+# chữ "pot" trong SKIP nhằm bình gốm; ba rương hầm mỏ này chỉ tình cờ chứa chữ đó (potion, potato)
+KEEP = {"hopo:chests/mineshaft/base/potions", "hopo:chests/mineshaft/big_rooms/potion", "hopo:chests/mineshaft/big_rooms/farm_potato"}
+# phần thưởng sau thử thách (hai loại vault của đảo đấu trường, mỗi người một lần, cần chìa): vẫn là rương dù tên khớp NOT_CHEST
+REWARD = {"mss:arena/vault", "mss:arena/vault_ominous"}
 # bảng chức năng của mod hỗ trợ (Lootr: cánh End ship, cúp; rương trong làng của Arcana Novum...): không đụng
 SKIP_NS = {"lootr", "farmingforblockheads", "arcananovum"}
 # mod mới: bảng không phải rương (chìa khoá, bản đồ, đạn spawner, phần thưởng spawner thử thách có thể cày lặp)
 NOT_CHEST = re.compile(r"keys/|special_items|charts?/|maps?/|villagers/|spawner|trial_reward|gameplay|entities|blocks/|vault|gift|"
                        r"^(archeology|dispensers|pots|trial)/|cartographer/|equipment/|/spear/|two_rings|proof/")
 NEW = {"nova_structures", "ddd", "mns", "mos", "structory_towers", "structory", "friendsandfoes", "icewarrior", "magicalscepter",
-       "relics_artifacts", "ecologics", "illager_arena", "roguelike", "rnt", "elkonia", "elkonia_pc"}
+       "relics_artifacts", "ecologics", "illager_arena", "roguelike", "rnt", "elkonia", "elkonia_pc",
+       "mmv", "mtr", "mss", "hopo"}
 TIERS = {
     4: ("ancient_city", "ancient_cities", "end_city", "treasure", "ominous", "reward_rare", "reward_unique", "mansion"),
     3: ("bastion", "stronghold", "nether", "fortress", "trial_chambers", "reward", "end", "cities"),
@@ -48,6 +57,25 @@ FIXED = {
                    "ice_castle/fortress/chests/lab ice_castle/fortress/chests/library ice_castle/fortress/chests/tower",
                 2: "ice_castle/chests/deadend ice_castle/chests/supplies ice_castle/fortress/chests/barracks ice_castle/fortress/chests/supplies"},
     "elkonia_pc": {4: "chests/treasury", 3: "chests/arcane chests/armory", 2: "chests/maze"},
+    # v1.0.0, bảng không ghi ở đây là bậc 1
+    "mmv": {},  # làng rừng rậm, đầm lầy, rừng tối: nhà nhỏ, không quái canh
+    "mtr": {4: "nether_temple_rare",  # đền Nether lớn: rất hiếm, piglin brute canh
+            3: "nether_temple_uncommon desert_temple_crypt_chest desert_temple_lower_chamber "  # hầm kho có TNT, lồng quái
+               "jungle_temple_puzzle_treasure jungle_temple_lava_chamber "  # phòng đố và phòng dung nham
+               "stronghold_library_chest stronghold_library_trapped_chest stronghold_corridor_rare",  # thành trì đang tắt, để ngang bản gốc
+            2: "nether_temple_common desert_temple_pillar_chest desert_temple_wall_chest badlands_temple_rare "  # rương thường của đền
+               "jungle_temple_main_common jungle_temple_main_double jungle_temple_upper_chest jungle_temple_upper_double "
+               "jungle_temple_crypt_chest stronghold_corridor_uncommon stronghold_mossy_special"},
+    "mss": {4: "arena/vault_ominous",  # vault ominous: cần chìa ominous, ngang vault ominous của trial chamber gốc
+            3: "arena arena_mossy_hallway_chest arena_dungeon_chest arena_amethyst_cove arena/vault "  # đảo đấu trường
+               "castle_tower_top",  # đỉnh tháp treo trên không, có lồng quái
+            2: "rare houses_rare"},  # rương quý dùng chung cho tháp, núi lửa, nhà nhỏ; còn lại (nhà, thùng đồ) bậc 1
+    # chests/small_ruin_* để bậc 1: phế tích nhỏ mọc dày, và một thành phố có tới khoảng 60 thùng loại này (đo trên máy thử)
+    "hopo": {3: "chests/coral chests/food chests/prismarine",  # thành phố dưới nước: phòng lớn có Drowned, lồng thử thách
+             2: "chests/mineshaft/base/armor chests/mineshaft/base/tools chests/mineshaft/base/weapons chests/mineshaft/base/diamond "
+                "chests/mineshaft/deepslate/copper chests/mineshaft/deepslate/diamond chests/mineshaft/deepslate/emerald "
+                "chests/mineshaft/deepslate/gold chests/mineshaft/deepslate/iron chests/mineshaft/deepslate/lapis "
+                "chests/mineshaft/deepslate/redstone"},  # phòng kho và tầng đá sâu; phòng thường của hầm mỏ bậc 1
 }
 # công trình khó (theo tên trong đường dẫn bảng loot) của mod mới: bậc nền; cộng/trừ theo từ khoá của rương
 BASE4 = ("end_castle", "lone_citadel", "trident_trial", "dungeon_liv4", "dungeon_7", "large_arena", "dragon_hoard", "royalty", "boss")
@@ -104,7 +132,7 @@ def chest_tables(z):
             kind = (table.get("type") or "").removeprefix("minecraft:")
             # bảng không ghi "type" hoặc "generic" của mod mới thường là rương; lọc bằng tên
             chest = kind == "chest" or (kind in ("", "generic") and (ns in FIXED or ns in NEW) and not NOT_CHEST.search(path))
-            if chest and not (ns in NEW and NOT_CHEST.search(path)):
+            if chest and not (ns in NEW and NOT_CHEST.search(path) and f"{ns}:{path}" not in REWARD):
                 yield f"{ns}:{path}", name, table
 
 
@@ -160,7 +188,7 @@ def place_of(table_id):
 
 
 TOP = re.compile(r"minecraft:(netherite_|enchanted_golden_apple|elytra|totem_of_undying|nether_star|beacon|heavy_core|dragon_head|mace$|trident$)")
-GEAR = re.compile(r"minecraft:diamond_(helmet|chestplate|leggings|boots|sword|axe|pickaxe|shovel|hoe)$")
+GEAR = re.compile(r"minecraft:diamond_(helmet|chestplate|leggings|boots|sword|axe|pickaxe|shovel|hoe|spear)$")
 
 
 def trim(node, tier):
@@ -180,6 +208,18 @@ def trim(node, tier):
     if isinstance(node, dict):
         return {k: trim(v, tier) if k in ("pools", "entries", "children", "value") else v for k, v in node.items()}
     return node
+
+
+def inline(node, raw):
+    """Thay dòng gọi bảng trong `raw` ({id: bảng}) bằng chính nội dung bảng đó, viết thẳng tại chỗ."""
+    if isinstance(node, list):
+        return [inline(v, raw) for v in node]
+    if not isinstance(node, dict):
+        return node
+    ref = node.get("value") or node.get("name")
+    if node.get("type", "").removeprefix("minecraft:") == "loot_table" and isinstance(ref, str) and ref in raw:
+        return {**{k: v for k, v in node.items() if k != "name"}, "value": raw[ref]}
+    return {k: inline(v, raw) for k, v in node.items()}
 
 
 def fn(kind, **args):
@@ -537,7 +577,7 @@ def build():
             for tid, name, table in chest_tables(z):
                 tables.setdefault(tid, (name, table))
     inner = {r for _, t in tables.values() for r in referenced(t)}
-    outer = {tid for tid in tables if (tid not in inner or tid in DIRECT) and not any(s in tid for s in SKIP)}
+    outer = {tid for tid in tables if (tid not in inner or tid in DIRECT) and (tid in KEEP or not any(s in tid for s in SKIP))}
     tier_of = {tid: place_of(tid)[1] for tid in outer}
     # bảng con (được bảng khác gọi) lấy bậc dễ nhất trong các bảng gọi nó để gọt đúng mức
     sub, todo = {}, list(outer)
@@ -557,20 +597,36 @@ def build():
             trimmed += tid in outer and json.dumps(patched, sort_keys=True) != before
         if tid in outer:
             dim, tier = place_of(tid)
-            if not set(referenced(table)) & DIRECT:
+            called = set(referenced(table)) & DIRECT
+            # gọi rương chung cao hơn hẳn bậc mình (tháp End cấp 2 gọi rương End City cấp 4): gọi thẳng thì ăn luôn thưởng bậc 4 của rương đó.
+            # Chép nội dung gốc (chưa nối thưởng) vào tại chỗ, gọt theo bậc của mình
+            high = {r for r in called if place_of(r)[1] >= tier + 2}
+            if high:
+                patched["pools"] = inline(patched["pools"], {r: {"pools": trim(modernize(tables[r][1]), tier)["pools"]} for r in high})
+            if not called - high:
                 patched["pools"] = patched.get("pools", []) + [
                     {"rolls": 1, "entries": [{"type": "minecraft:loot_table", "value": f"bonus:{dim}/bac{tier}"}]}]
             done.append(f"{dim}{tier} {tid}")
         elif not (ns in NEW and tid in sub):  # bảng con của mod mới thì ghi bản đã gọt, còn lại không đụng
             continue
         patched_all[tid] = (name, patched)
+    vang = []
     for ns, tiers in FIXED.items():  # tên viết sai thì báo ngay
-        assert not (bad := {n for t in tiers.values() for n in t.split()} - {d.split(":", 1)[1] for d in done if f" {ns}:" in d}), (ns, bad)
+        have = {d.split(":", 1)[1] for d in done if f" {ns}:" in d}
+        if have:
+            assert not (bad := {n for t in tiers.values() for n in t.split()} - have), (ns, bad)
+        else:
+            vang.append(ns)
+    if vang:  # thiếu cả một mod: gần như chắc là quên DQ_MODS, gói ghi ra sẽ mất bảng của mod đó
+        print(f"CẢNH BÁO: {MODS.name} không có bảng loot của: {', '.join(vang)}")
+        if "--thieu-mod" not in sys.argv:
+            raise SystemExit("dừng, chưa ghi gì. Bộ mod đang thử: đặt DQ_MODS=server-mods-moi. Cố ý dựng khi thiếu mod: thêm --thieu-mod")
     return vanilla, patched_all, done, trimmed
 
 
 def main():
-    out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else PACK
+    args = [a for a in sys.argv[1:] if a != "--thieu-mod"]
+    out = pathlib.Path(args[0]) if args else PACK
     vanilla, patched, done, trimmed = build()
 
     def dump(rel, data):

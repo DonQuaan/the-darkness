@@ -1,0 +1,29 @@
+{
+ "ten": "Máy đá cuội TNT (da)",
+ "chieu": "overworld",
+ "kichThuoc": [
+  17,
+  38,
+  13
+ ],
+ "choDung": [
+  12,
+  1,
+  11
+ ],
+ "congTac": [
+  14,
+  2,
+  11
+ ],
+ "kho": "28 rương đôi (7 cột x 4 tầng, có lọc đá cuội); đá lọt hoặc kho đầy rơi vào hố lava",
+ "yeuCauCho": "Overworld, khối rộng 17 (x) x cao 38 (y) x sâu 13 (z). Đặt góc nhỏ nhất trùng góc chunk. Cách căn cứ và công trình ít nhất 32 ô (TNT của máy không được vùng bảo vệ chặn); nên thêm vùng máy vào vùng bảo vệ chống quái nổ",
+ "nangSuat": "khoảng 45.000-47.000 đá cuội/giờ vào kho (đo bằng tick sprint trên máy thử); kho đầy sau khoảng 2 giờ",
+ "msptThem": 0.3,
+ "cachDung": [
+  "Dán MỘT lần; dán đè lên máy cũ thì xoá máy cũ trước",
+  "Đứng ở lối đi trước rương (gần máy trong 6 chunk thì máy mới chạy)",
+  "Gạt cần cạnh lối đi: xuống = BẬT, gạt lại = TẮT",
+  "Lấy đá cuội ở 28 rương đôi; đầy kho thì đá thừa tự cháy, không dùng thì tắt máy"
+ ]
+}

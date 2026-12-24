@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dqchung.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "server": ["LootTableMixin", "ServerClockManagerMixin", "ServerClockInstanceMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

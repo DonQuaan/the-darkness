@@ -16,12 +16,12 @@
        },
        "minecraft:lore": [
         {
-         "text": "Quay lại 1 dòng chưa khoá, ưu tiên dòng xấu.",
+         "text": "Giáp: về 1 dòng tốt, rồi chọn lại ở phím G.",
          "color": "gray",
          "italic": false
         },
         {
-         "text": "Lấy ra khỏi đe mới biết được gì.",
+         "text": "Giáp cũ nhiều dòng chỉ còn 1 dòng.",
          "color": "gray",
          "italic": false
         },

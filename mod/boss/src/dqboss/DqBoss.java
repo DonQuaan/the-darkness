@@ -1,6 +1,7 @@
 package dqboss;
 
 import java.util.List;
+import java.util.UUID;
 import net.fabricmc.api.DedicatedServerModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -74,14 +75,23 @@ public final class DqBoss implements DedicatedServerModInitializer {
 			var so = SachBoss.moSo(p, w, tay);
 			return so != net.minecraft.world.InteractionResult.PASS ? so : NghiThuc.dungDo(p, w);
 		});
+		ChonSach.dangKy();
+		ThuBoss.khoiDong();
 		ServerPlayConnectionEvents.JOIN.register((h, gui, s) -> s.execute(() -> {
 			PhanThuong.traNo(h.player);
+			PhanThuong.traHoan(h.player);
 			SachBoss.phatLanDau(h.player);
+			ChonSach.nhac(h.player);
 		}));
 		CommandRegistrationCallback.EVENT.register((d, r, moi) -> {
 			SachBoss.lenh(d);
 			ThuBoss.lenh(d);
 		});
+	}
+
+	/** Mixin gọi ngay sau khi game ghi túi của một người. */
+	public static void daGhiTui(UUID u) {
+		SoTran.chot(u);
 	}
 
 	private static void tick(MinecraftServer s) {
@@ -98,6 +108,8 @@ public final class DqBoss implements DedicatedServerModInitializer {
 		TuNhien.tick(s);
 		SoTran.don();
 		if (s.getTickCount() % 100 == 0 && !SoTran.no.isEmpty()) for (ServerPlayer p : s.getPlayerList().getPlayers()) if (p.isAlive() && SoTran.no.containsKey(p.getUUID())) PhanThuong.traNo(p);
+		if (s.getTickCount() % 200 == 0 && SoTran.hetHan()) SoTran.luu();
+		if (s.getTickCount() % 20 == 0 && !SoTran.hoan.isEmpty()) for (ServerPlayer p : s.getPlayerList().getPlayers()) PhanThuong.traHoan(p);
 		long x = System.nanoTime() - a;
 		ton += x;
 		nang = Math.max(nang, x);

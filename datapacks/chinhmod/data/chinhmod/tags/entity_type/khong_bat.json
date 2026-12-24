@@ -1,0 +1,124 @@
+{
+  "values": [
+    {
+      "id": "minecraft:wither",
+      "required": false
+    },
+    {
+      "id": "minecraft:ender_dragon",
+      "required": false
+    },
+    {
+      "id": "minecraft:warden",
+      "required": false
+    },
+    {
+      "id": "minecraft:elder_guardian",
+      "required": false
+    },
+    {
+      "id": "minecraft:giant",
+      "required": false
+    },
+    {
+      "id": "minecraft:ravager",
+      "required": false
+    },
+    {
+      "id": "mutantmonsters:mutant_zombie",
+      "required": false
+    },
+    {
+      "id": "mutantmonsters:mutant_skeleton",
+      "required": false
+    },
+    {
+      "id": "mutantmonsters:mutant_creeper",
+      "required": false
+    },
+    {
+      "id": "mutantmonsters:mutant_enderman",
+      "required": false
+    },
+    {
+      "id": "mutantmonsters:mutant_snow_golem",
+      "required": false
+    },
+    {
+      "id": "mcendgame:arachne",
+      "required": false
+    },
+    {
+      "id": "mcendgame:bonecrusher",
+      "required": false
+    },
+    {
+      "id": "mcendgame:beakburn",
+      "required": false
+    },
+    {
+      "id": "mcendgame:beastweaver",
+      "required": false
+    },
+    {
+      "id": "mcendgame:scarred_one",
+      "required": false
+    },
+    {
+      "id": "mcendgame:thar_zul",
+      "required": false
+    },
+    {
+      "id": "mcendgame:thal_veyra",
+      "required": false
+    },
+    {
+      "id": "mcendgame:swamp_golem",
+      "required": false
+    },
+    {
+      "id": "mcendgame:elf_duelist",
+      "required": false
+    },
+    {
+      "id": "lost_relics:doppelganger",
+      "required": false
+    },
+    {
+      "id": "magicalscepter:sorcerer",
+      "required": false
+    },
+    {
+      "id": "arcananovum:nul_guardian",
+      "required": false
+    },
+    {
+      "id": "arcananovum:nul_construct",
+      "required": false
+    },
+    {
+      "id": "arcananovum:dragon_phantom",
+      "required": false
+    },
+    {
+      "id": "arcananovum:dragon_wizard",
+      "required": false
+    },
+    {
+      "id": "new_ores_26_3_neo:star_guardian",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:wildfire",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:iceologer",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:illusioner",
+      "required": false
+    }
+  ]
+}

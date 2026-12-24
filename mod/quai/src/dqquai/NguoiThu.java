@@ -1,8 +1,11 @@
 package dqquai;
 
 import com.mojang.authlib.GameProfile;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 import net.fabricmc.fabric.api.entity.FakePlayer;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -15,6 +18,8 @@ final class NguoiThu extends FakePlayer {
 	/** Trong trận đấu thử: chết thì chỉ ghi lại. */
 	boolean chiGhi;
 	boolean thua;
+	/** Các dòng chat gửi cho người giả. */
+	final List<Component> tin = new ArrayList<>();
 
 	NguoiThu(ServerLevel w, Vec3 o) {
 		this(w, o, UUID.randomUUID());
@@ -48,6 +53,11 @@ final class NguoiThu extends FakePlayer {
 	void nhip() {
 		attackStrengthTicker++;
 		if (damageCooldownTime > 0) damageCooldownTime--;
+	}
+
+	@Override
+	public void sendSystemMessage(Component c) {
+		tin.add(c);
 	}
 
 	@Override

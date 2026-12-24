@@ -4,15 +4,18 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import dqchung.CongTac;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Stream;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -32,6 +35,7 @@ import net.minecraft.world.level.block.TntBlock;
 import net.minecraft.world.level.block.FarmlandBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.level.storage.LevelResource;
 
 /**
  * Vùng bảo vệ căn cứ (config/quantri-vungbaove.json): quái và sinh vật không phá, không đổi khối; người chơi, máy redstone, TNT của người chơi như thường.
@@ -45,7 +49,12 @@ public final class VungBaoVe {
 		}
 	}
 
+	/** Đang bảo vệ: vùng trong tệp cấu hình đứng trước, rồi tới vùng nhà mới. */
 	private static List<Vung> vung = List.of();
+	private static List<Vung> goc = List.of();
+	/** world/quantri/vungnha.json do mod duan ghi (cùng khung tệp cấu hình); đọc ở luồng riêng. */
+	private static volatile List<Vung> nha = List.of();
+	private static String dauNha = "", dauHong = "";
 	/** Mod có thực thể không phải Mob vẫn phá khối (đầu lâu, sóng chấn động...). */
 	private static Set<String> modPha = Set.of();
 	/** Dấu trên đạn và TNT do quái tạo ra: chủ chết rồi thì trò chơi quên mất ai bắn. */
@@ -60,25 +69,81 @@ public final class VungBaoVe {
 	}
 
 	static void doc(Path file) {
-		vung = List.of();
+		goc = List.of();
 		modPha = Set.of();
+		gop();
 		if (!Files.exists(file)) return;
 		try {
-			JsonObject goc = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
-			List<Vung> v = new ArrayList<>();
-			for (JsonElement e : goc.getAsJsonArray("vung")) {
-				JsonObject o = e.getAsJsonObject();
-				int[] a = so(o.getAsJsonArray("tu")), b = so(o.getAsJsonArray("den"));
-				v.add(new Vung(o.get("chieu").getAsString(), Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.min(a[2], b[2]), Math.max(a[0], b[0]), Math.max(a[1], b[1]), Math.max(a[2], b[2])));
-			}
+			JsonObject json = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+			List<Vung> v = phan(json);
 			Set<String> m = new HashSet<>();
-			if (goc.has("modPha")) goc.getAsJsonArray("modPha").forEach(e -> m.add(e.getAsString()));
-			vung = List.copyOf(v);
+			if (json.has("modPha")) json.getAsJsonArray("modPha").forEach(e -> m.add(e.getAsString()));
+			goc = v;
 			modPha = Set.copyOf(m);
-			Bridge.LOG.info("[VungBaoVe] {} vung", vung.size());
+			gop();
+			Bridge.LOG.info("[VungBaoVe] {} vung", goc.size());
 		} catch (Exception e) {
 			Bridge.LOG.error("[VungBaoVe] khong doc duoc {}, CAN CU KHONG DUOC BAO VE: {}", file, e.toString());
 		}
+	}
+
+	private static List<Vung> phan(JsonObject json) {
+		List<Vung> v = new ArrayList<>();
+		for (JsonElement e : json.getAsJsonArray("vung")) {
+			JsonObject o = e.getAsJsonObject();
+			int[] a = so(o.getAsJsonArray("tu")), b = so(o.getAsJsonArray("den"));
+			v.add(new Vung(o.get("chieu").getAsString(), Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.min(a[2], b[2]), Math.max(a[0], b[0]), Math.max(a[1], b[1]), Math.max(a[2], b[2])));
+		}
+		return List.copyOf(v);
+	}
+
+	static Path tepNha(MinecraftServer s) {
+		return s.getWorldPath(LevelResource.ROOT).resolve("quantri/vungnha.json");
+	}
+
+	/** Đọc lại khi tệp đổi; đọc không được thì giữ bản đang có, báo một lần và lần sau thử lại (lúc mới bật thì chưa có bản nào). */
+	static synchronized void docNha(Path file) {
+		String dau = "?";
+		try {
+			if (!Files.exists(file)) {
+				nha = List.of();
+				dauNha = dauHong = "";
+				return;
+			}
+			dau = Files.getLastModifiedTime(file).toMillis() + ":" + Files.size(file);
+			if (dau.equals(dauNha)) return;
+			nha = phan(JsonParser.parseString(Files.readString(file)).getAsJsonObject());
+			dauNha = dau; // chỉ nhớ khi đọc xong: lỗi thoáng qua thì không bỏ luôn tệp này
+			dauHong = "";
+			Bridge.LOG.info("[VungBaoVe] {} vung nha", nha.size());
+		} catch (Exception e) {
+			if (dau.equals(dauHong)) return;
+			dauHong = dau;
+			Bridge.LOG.error("[VungBaoVe] khong doc duoc {}, vung nha dang bao ve: {}: {}", file, nha.size(), e.toString());
+		}
+	}
+
+	/** Lúc mở thế giới: đọc ngay, và để mod duan bảo đọc lại liền sau khi nó ghi tệp. */
+	static void moNha(MinecraftServer s) {
+		Path f = tepNha(s);
+		docNha(f);
+		gop();
+		FabricLoader.getInstance().getObjectShare().put("dqquantri:docVungNha", (Runnable) () -> Thread.startVirtualThread(() -> docNha(f)));
+	}
+
+	/** Ghép hai nguồn; công tắc g2 tắt thì chỉ còn vùng trong tệp cấu hình. */
+	static void gop() {
+		List<Vung> n = CongTac.bat("g2") ? nha : List.of();
+		vung = n.isEmpty() ? goc : Stream.concat(goc.stream(), n.stream()).toList();
+	}
+
+	/** Gọi mỗi giây ở luồng game; 20 giây một lần ngó tệp vùng nhà ở luồng riêng. */
+	static void moiGiay(MinecraftServer s) {
+		if (s.getTickCount() % 400 == 0) {
+			Path f = tepNha(s);
+			Thread.startVirtualThread(() -> docNha(f));
+		}
+		gop();
 	}
 
 	private static int[] so(JsonArray a) {

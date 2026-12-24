@@ -1,15 +1,23 @@
 package dqquai;
 
+import dqchung.CongTac;
+import dqchung.SoDo;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -38,6 +46,7 @@ import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
@@ -62,6 +71,17 @@ public final class XepHang {
 
 	/** Người chơi -> thời điểm nhận món hiếm gần nhất (giờ game). */
 	static final Map<UUID, Long> lanHiem = new HashMap<>();
+
+	/** Một chỗ đã ra món hiếm (chỗ con quái chết) và lúc đó theo getGameTime, vì đồng hồ ngày có thể đứng. */
+	record ChoHiem(ResourceKey<Level> chieu, double x, double y, double z, long luc) {}
+
+	/** Tối đa CHO_TOI_DA chỗ mỗi người, cũ nhất ở đầu. */
+	static final Map<UUID, ArrayDeque<ChoHiem>> choHiem = new HashMap<>();
+	static final int CHO_TOI_DA = 8;
+	static final int CHO_NHO = 24_000;
+	private static final double CHO_GAN = 64;
+	/** Thẻ trên người chơi: đã được báo một lần (lưu cùng dữ liệu người chơi). */
+	static final String DA_BAO = "dqquai.hethiem";
 
 	private XepHang() {}
 
@@ -234,21 +254,44 @@ public final class XepHang {
 		quaHiem(w, m, (ServerPlayer) s.getEntity(), h);
 	}
 
-	/** Kim cương, sách phù phép. Mỗi người nghỉ một lúc sau mỗi món để farm không thành máy in. */
-	private static void quaHiem(ServerLevel w, Mob m, ServerPlayer p, Hang h) {
+	/** Kim cương, sách phù phép. Mỗi người nghỉ một lúc sau mỗi món, và một chỗ không ra hai món liền, để farm không thành máy in. */
+	static void quaHiem(ServerLevel w, Mob m, ServerPlayer p, Hang h) {
 		long nay = w.getGameTime();
 		Long truoc = lanHiem.get(p.getUUID());
 		if (truoc != null && nay - truoc < CauHinh.hiemNghiGiay * 20L) return;
 		double x = m.getRandom().nextDouble();
-		if (x < h.kimCuong) {
-			m.spawnAtLocation(w, new ItemStack(Items.DIAMOND));
-		} else if (x < h.kimCuong + h.sach && h.sachBang != null) {
-			var bang = w.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, h.sachBang));
-			bang.getRandomItems(new LootParams.Builder(w).create(LootContextParamSets.EMPTY)).forEach(i -> m.spawnAtLocation(w, i));
-		} else {
+		boolean kimCuong = x < h.kimCuong;
+		if (!kimCuong && !(x < h.kimCuong + h.sach && h.sachBang != null)) return;
+		// quay trúng rồi mới xét chỗ: trúng mà chỗ còn "nghỉ" thì không rơi và không tính lượt nghỉ của người đó
+		boolean theoCho = CongTac.bat("g9");
+		if (theoCho && vuaRaQuanhDay(w, m, p.getUUID(), nay)) {
+			if (p.addTag(DA_BAO)) p.sendSystemMessage(Component.literal("Chỗ này hết đồ hiếm một lúc rồi, đi chỗ khác là có tiếp.")
+				.withStyle(t -> t.withColor(ChatFormatting.YELLOW).withInsertion("qt:hien")));
 			return;
 		}
+		List<ItemStack> ra = new ArrayList<>();
+		if (kimCuong) {
+			ra.add(new ItemStack(Items.DIAMOND));
+		} else {
+			var bang = w.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, h.sachBang));
+			ra.addAll(bang.getRandomItems(new LootParams.Builder(w).create(LootContextParamSets.EMPTY)));
+		}
+		for (ItemStack s : ra) { // sổ đo nguồn "quai": ghi trước khi thả, thả rồi chồng đồ có thể bị người nhặt làm rỗng
+			SoDo.ghi("monquy", p.getUUID(), Map.of("nguon", "quai", "mon", BuiltInRegistries.ITEM.getKey(s.getItem()).toString(), "so", s.getCount()));
+			m.spawnAtLocation(w, s);
+		}
 		lanHiem.put(p.getUUID(), nay);
+		if (!theoCho) return;
+		var ds = choHiem.computeIfAbsent(p.getUUID(), k -> new ArrayDeque<>());
+		ds.addLast(new ChoHiem(w.dimension(), m.getX(), m.getY(), m.getZ(), nay));
+		if (ds.size() > CHO_TOI_DA) ds.removeFirst();
+	}
+
+	private static boolean vuaRaQuanhDay(ServerLevel w, Mob m, UUID ai, long nay) {
+		var ds = choHiem.get(ai);
+		if (ds == null) return false;
+		for (ChoHiem c : ds) if (nay - c.luc <= CHO_NHO && c.chieu == w.dimension() && m.distanceToSqr(c.x, c.y, c.z) <= CHO_GAN * CHO_GAN) return true;
+		return false;
 	}
 
 	// ---------- Hạt cho creeper ----------
@@ -264,6 +307,7 @@ public final class XepHang {
 
 	static void quenHet() {
 		lanHiem.clear();
+		choHiem.clear();
 		creeper.clear();
 	}
 

@@ -1,8 +1,11 @@
 package dqboss;
 
+import com.google.gson.JsonElement;
+import dqchung.CongTac;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -98,16 +101,27 @@ final class NghiThuc {
 		if (SoTran.dang.values().stream().filter(t -> !t.raid).count() + hen.size() >= CauHinh.toiDaTran) return "Đang có " + CauHinh.toiDaTran + " trận đánh boss rồi, chờ bớt một trận đã.";
 		for (Tran t : SoTran.dang.values()) if (t.w == w && t.nha.distanceTo(Vec3.atCenterOf(o)) < 96) return "Gần đây đang có " + t.loai.ten + ", xử nó xong đã.";
 		for (Hen x : hen) if (x.w == w && x.o.closerThan(o, 96)) return "Gần đây đang có nghi thức khác.";
-		String thieu = thieu(p, l);
+		String thieu = thieu(nguoiGop(p, w, o), l);
 		return thieu == null ? null : "Còn thiếu lễ vật: " + thieu + ".";
 	}
 
-	private static @Nullable String thieu(ServerPlayer p, LoaiBoss l) {
-		if (p.isCreative()) return null;
+	/** Những túi được tính lễ vật: người gọi trước, rồi (nếu bật góp chung) bạn đang ngồi Shift trong 8 khối quanh bàn, gần trước. */
+	private static List<ServerPlayer> nguoiGop(ServerPlayer p, ServerLevel w, BlockPos o) {
+		List<ServerPlayer> ra = new ArrayList<>();
+		ra.add(p);
+		if (!CongTac.bat("g10.gopchung")) return ra;
+		Vec3 ban = Vec3.atCenterOf(o);
+		w.players().stream().filter(x -> x != p && x.isShiftKeyDown() && Tran.hopLe(x) && x.position().distanceTo(ban) <= 8)
+			.sorted(java.util.Comparator.comparingDouble((ServerPlayer x) -> x.position().distanceTo(ban))).forEach(ra::add);
+		return ra;
+	}
+
+	private static @Nullable String thieu(List<ServerPlayer> ds, LoaiBoss l) {
+		if (ds.getFirst().isCreative()) return null;
 		StringBuilder b = new StringBuilder();
-		if (dem(p.getInventory(), l.camTay) < 1) b.append("1 ").append(SachBoss.tenMon(l.camTay));
+		if (dem(ds, l.camTay) < 1) b.append("1 ").append(SachBoss.tenMon(l.camTay));
 		for (LoaiBoss.LeVat v : l.leVat) {
-			int co = dem(p.getInventory(), v.mon());
+			int co = dem(ds, v.mon());
 			if (co < v.so()) b.append(b.isEmpty() ? "" : ", ").append(v.so() - co).append(' ').append(SachBoss.tenMon(v.mon()));
 		}
 		return b.isEmpty() ? null : b.toString();
@@ -125,6 +139,9 @@ final class NghiThuc {
 		if (h == null || h.loai != l || !h.o.equals(o) || nay - h.luc > XAC_NHAN) {
 			hoi.put(p.getUUID(), new Hoi(l, o, nay));
 			noi(p, "Bạn sắp gọi " + l.ten + " (" + (int) CauHinh.cua(l).mau() + " máu). Lễ vật sẽ mất: " + SachBoss.leVat(l) + ". Chuột phải lần nữa trong 8 giây nếu đã sẵn sàng.", ChatFormatting.YELLOW);
+			if (CongTac.bat("g10.gopchung")) noi(p, "Bạn bè ngồi (Shift) quanh bàn 8 khối thì góp chung. Boss bỏ đi thì ai góp gì nhận lại nấy.", ChatFormatting.GRAY);
+			int con = BossApi.conNgayQuaDu(l.ma, p.getUUID(), w.getServer());
+			if (con > 0) noi(p, "Còn " + con + " ngày game nữa bạn mới có quà đủ của boss này. Dìu bạn hạ lần đầu thì có ngay.", ChatFormatting.GRAY);
 			Ve.am(w, Vec3.atCenterOf(o), SoundEvents.RESPAWN_ANCHOR_CHARGE, 1, 0.8);
 			Ve.vong(w, Ve.bui(l.rgb, 1.4), Vec3.atCenterOf(o).add(0, 0.6, 0), 1);
 			return;
@@ -171,7 +188,8 @@ final class NghiThuc {
 			if (p != null) noi(p, "Nghi thức bị huỷ vì người gọi bỏ đi. Lễ vật vẫn còn nguyên.", ChatFormatting.GRAY);
 			return false;
 		}
-		String thieu = thieu(p, h.loai);
+		List<ServerPlayer> ds = nguoiGop(p, h.w, h.o);
+		String thieu = thieu(ds, h.loai);
 		if (thieu != null) {
 			noi(p, "Nghi thức bị huỷ: thiếu " + thieu + ".", ChatFormatting.RED);
 			return false;
@@ -180,8 +198,24 @@ final class NghiThuc {
 			noi(p, "Nghi thức bị huỷ: chỗ boss đứng vừa bị chặn. Lễ vật vẫn còn nguyên.", ChatFormatting.RED);
 			return false;
 		}
-		if (DqBoss.goi(h.loai, h.w, h.cho) != null) tru(p, h.loai);
-		else noi(p, "Nghi thức hỏng, lễ vật vẫn còn nguyên. Thử lại chỗ khác nhé.", ChatFormatting.RED);
+		Tran t = DqBoss.goi(h.loai, h.w, h.cho);
+		if (t == null) {
+			noi(p, "Nghi thức hỏng, lễ vật vẫn còn nguyên. Thử lại chỗ khác nhé.", ChatFormatting.RED);
+			return false;
+		}
+		Map<ServerPlayer, List<ItemStack>> lay = tru(ds, h.loai);
+		if (CongTac.bat("g10")) {
+			lay.forEach((x, mon) -> {
+				List<JsonElement> mat = mon.stream().map(SoTran::ghiMon).toList();
+				t.leVat.put(x.getUUID(), mat);
+				SoTran.daLayLeVat(x.getUUID(), mat);
+			});
+			SoTran.luu();
+		}
+		ServerPlayer chu = p;
+		lay.forEach((x, mon) -> {
+			if (x != chu) noi(x, "Bạn đã góp " + mon.stream().map(m -> m.getCount() + " " + SachBoss.tenMon(m.getItem())).collect(java.util.stream.Collectors.joining(", ")) + " để gọi " + h.loai.ten + ".", ChatFormatting.GRAY);
+		});
 		return false;
 	}
 
@@ -191,26 +225,36 @@ final class NghiThuc {
 		return s.is(i) && s.getComponentsPatch().isEmpty();
 	}
 
-	private static int dem(Inventory v, Item i) {
+	private static int dem(List<ServerPlayer> ds, Item i) {
 		int n = 0;
-		for (int k = 0; k < v.getContainerSize(); k++) if (laMon(v.getItem(k), i)) n += v.getItem(k).getCount();
+		for (ServerPlayer p : ds) {
+			Inventory v = p.getInventory();
+			for (int k = 0; k < v.getContainerSize(); k++) if (laMon(v.getItem(k), i)) n += v.getItem(k).getCount();
+		}
 		return n;
 	}
 
-	private static void tru(ServerPlayer p, LoaiBoss l) {
-		if (p.isCreative()) return;
-		bot(p.getInventory(), l.camTay, 1);
-		for (LoaiBoss.LeVat v : l.leVat) bot(p.getInventory(), v.mon(), v.so());
-		p.containerMenu.broadcastChanges();
+	/** Lấy đúng số cần, trừ người đứng đầu danh sách trước. Trả về ai đã mất những gì. */
+	private static Map<ServerPlayer, List<ItemStack>> tru(List<ServerPlayer> ds, LoaiBoss l) {
+		Map<ServerPlayer, List<ItemStack>> lay = new LinkedHashMap<>();
+		if (ds.getFirst().isCreative()) return lay;
+		bot(ds, l.camTay, 1, lay);
+		for (LoaiBoss.LeVat v : l.leVat) bot(ds, v.mon(), v.so(), lay);
+		lay.keySet().forEach(p -> p.containerMenu.broadcastChanges());
+		return lay;
 	}
 
-	private static void bot(Inventory v, Item i, int so) {
-		for (int k = 0; k < v.getContainerSize() && so > 0; k++) {
-			ItemStack s = v.getItem(k);
-			if (!laMon(s, i)) continue;
-			int n = Math.min(so, s.getCount());
-			s.shrink(n);
-			so -= n;
+	private static void bot(List<ServerPlayer> ds, Item i, int so, Map<ServerPlayer, List<ItemStack>> lay) {
+		for (ServerPlayer p : ds) {
+			Inventory v = p.getInventory();
+			for (int k = 0; k < v.getContainerSize() && so > 0; k++) {
+				ItemStack s = v.getItem(k);
+				if (!laMon(s, i)) continue;
+				int n = Math.min(so, s.getCount());
+				lay.computeIfAbsent(p, x -> new ArrayList<>()).add(s.copyWithCount(n));
+				s.shrink(n);
+				so -= n;
+			}
 		}
 	}
 }

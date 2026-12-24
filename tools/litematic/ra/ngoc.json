@@ -1,0 +1,25 @@
+{
+ "ten": "ngoc",
+ "tenHien": "Máy ngọc lục bảo",
+ "chieu": "overworld",
+ "kho": "25 rương đôi lọc bí (86.400 bí), đầy thì bí thừa rơi vào lava",
+ "yeuCauCho": "Chỗ trống 35 x 16 x 18 trên mặt đất phẳng (dán sẽ dọn sạch thể tích), overworld, biome nào cũng được. Máy chỉ chạy khi có người trong tầm mô phỏng (6 chunk) và random_tick_speed mặc định 3.",
+ "nangSuat": "khoảng 490 bí = 490 ngọc/giờ (đo 4 lần 72.000 tick: 463, 498, 485, 527)",
+ "msptThem": 0.2,
+ "cachDung": "1) Bấm nút vào cửa sắt, gạt cần cạnh tường tây: máy chạy. 2) Đứng trước quầy, mở rương sau lưng (tầng dưới, phía tây), shift+chuột lấy bí. 3) Chuột phải nông dân, chọn giao dịch bí, shift+chuột ô ngọc: 1 bí = 1 ngọc, không hết lượt. 4) Gạt lại cần để tắt.",
+ "kichThuoc": [
+  35,
+  16,
+  18
+ ],
+ "choDung": [
+  20,
+  1,
+  8
+ ],
+ "congTac": [
+  15,
+  2,
+  10
+ ]
+}

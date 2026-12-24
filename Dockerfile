@@ -26,10 +26,15 @@ COPY server-mods/[I-Pi-p]* /mods/
 COPY server-mods/[Q-Zq-z]* /mods/
 # Mod quản trị tự viết (mã nguồn: bridge/)
 COPY bridge/dist /mods
+# dq-chung là thư viện chung: thiếu nó thì Fabric không bật server
+COPY mod/chung/dist /mods
 COPY mod/boss/dist /mods
 COPY mod/quai/dist /mods
 COPY mod/canbang/dist /mods
 COPY mod/raid/dist /mods
+COPY mod/may/dist /mods
+COPY mod/toiuu/dist /mods
+COPY mod/duan/dist /mods
 COPY datapacks /datapacks
 # Cấu hình mod của mình, đè lên /data/config mỗi lần bật
 COPY cauhinh /cauhinh

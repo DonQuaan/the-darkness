@@ -2,9 +2,11 @@
 interface EnvTai {
 	TAI: Fetcher;
 	KHO: R2Bucket;
+	MC: Fetcher; // Worker your-game-worker: trang bản đồ công khai và /bd/*
 }
 
 const ZIP = "mods-cho-ban-be.zip";
+const BAN_DO = /^\/(ban-do(\/ct\.json)?|bd\/[a-z]+)$/; // không có /api: khu quản trị không mở ở tên miền này
 const TAI_XUONG = /\/([\w.+-]+\.(?:bat|ps1|mrpack|zip|jar))$/;
 
 export default {
@@ -16,6 +18,12 @@ export default {
 			return Response.redirect(url.href, 301);
 		}
 		const duong = url.pathname;
+		if (BAN_DO.test(duong)) {
+			if (url.searchParams.has("qt")) return Response.redirect(url.origin + "/ban-do", 302);
+			// chỉ chuyển địa chỉ và IP người gọi (để giới hạn tần suất): khoá hay cookie gửi kèm không đi qua cửa này
+			const ip = request.headers.get("cf-connecting-ip");
+			return env.MC.fetch(new Request(url, { method: request.method, headers: ip ? { "cf-connecting-ip": ip } : {} }));
+		}
 		const res = duong === `/${ZIP}` ? await tuKho(request, env.KHO) : await env.TAI.fetch(request);
 		const out = new Response(res.body, res);
 		out.headers.set("cache-control", "no-cache"); // luôn hỏi lại để có bộ mod mới nhất

@@ -1,5 +1,6 @@
 package quantri;
 
+import dqchung.CongTac;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
@@ -29,8 +30,11 @@ final class GiapHenXui {
 	static final int SO_DONG = 3;
 	static final int CAP_TOI_DA = 5;
 	private static final String KHOA_DATA = "giap_hx";
+	/** giap_moi: kiểu mới (một dòng tốt, trị số cố định); giap_doi: đã dùng lượt đổi miễn phí. */
+	private static final String KHOA_MOI = "giap_moi";
+	private static final String KHOA_DOI = "giap_doi";
 	/** Dấu trên dòng lore do mod này viết, để viết lại mà không đụng lore của mod khác. */
-	private static final String DAU_LORE = "qt:giap";
+	static final String DAU_LORE = "qt:giap";
 
 	private GiapHenXui() {}
 
@@ -141,10 +145,15 @@ final class GiapHenXui {
 			return tot && loai.donVi != null && cap < CAP_TOI_DA;
 		}
 
+		/** Tên dòng kèm trị số và cấp, không có mũi tên. */
+		String chu() {
+			return loai.ten + (loai.donVi == null ? "" : " " + so(gia() * loai.nhan) + loai.donVi) + (cap > 0 ? " (+" + cap + ")" : "");
+		}
+
 		Component lore() {
 			var c = Component.empty().withStyle(s -> s.withItalic(false).withInsertion(DAU_LORE));
 			if (loai == null) return c.append(Component.literal("? ??? (lấy ra mới biết)").withStyle(ChatFormatting.GRAY));
-			String t = (tot ? "▲ " : "▼ ") + loai.ten + (loai.donVi == null ? "" : " " + so(gia() * loai.nhan) + loai.donVi) + (cap > 0 ? " (+" + cap + ")" : "");
+			String t = (tot ? "▲ " : "▼ ") + chu();
 			c.append(Component.literal(t).withStyle(tot ? ChatFormatting.GREEN : ChatFormatting.RED));
 			return khoa ? c.append(Component.literal(" [Khoá]").withStyle(ChatFormatting.GOLD)) : c;
 		}
@@ -202,8 +211,11 @@ final class GiapHenXui {
 			l.add(c);
 		}
 		CustomData.update(DataComponents.CUSTOM_DATA, s, tag -> {
-			if (l.isEmpty()) tag.remove(KHOA_DATA);
-			else tag.put(KHOA_DATA, l);
+			if (l.isEmpty()) {
+				tag.remove(KHOA_DATA);
+				tag.remove(KHOA_MOI);
+				tag.remove(KHOA_DOI);
+			} else tag.put(KHOA_DATA, l);
 		});
 		ghiLore(s, ds.stream().map(Dong::lore).toList());
 	}
@@ -228,20 +240,77 @@ final class GiapHenXui {
 		return new Dong(chon.get(r.nextInt(chon.size())), tot, b.he * r.nextDouble(0.75, 1.25), 0, false);
 	}
 
+	// ---------- Kiểu mới (g12): một dòng tốt, tự chọn, không quay ----------
+	/** Ba dòng của ô đó; phần tử đầu là dòng có sẵn. */
+	static Loai[] doiDuoc(ItemStack s) {
+		return switch (s.get(DataComponents.EQUIPPABLE).slot()) {
+			case HEAD -> new Loai[] {Loai.DAO, Loai.DEM, Loai.MAY};
+			case CHEST -> new Loai[] {Loai.MAU, Loai.CUNG, Loai.LUA};
+			case LEGS -> new Loai[] {Loai.DANH, Loai.TOC_DANH, Loai.HOI};
+			default -> new Loai[] {Loai.CHAY, Loai.ROI, Loai.DAY};
+		};
+	}
+
+	static boolean laKieuMoi(ItemStack s) {
+		return co(s, KHOA_MOI);
+	}
+
+	static boolean daDoi(ItemStack s) {
+		return co(s, KHOA_DOI);
+	}
+
+	private static boolean co(ItemStack s, String khoa) {
+		var d = s.get(DataComponents.CUSTOM_DATA);
+		return d != null && d.copyTag().getBooleanOr(khoa, false);
+	}
+
+	/** Ghi món thành kiểu mới: một dòng tốt, trị số theo chất liệu. */
+	static void ghiMoi(ItemStack s, Loai loai, int cap, boolean daDoi) {
+		ghi(s, List.of(new Dong(loai, true, Bac.cua(s).he, cap, false)));
+		datCo(s, daDoi);
+	}
+
+	private static void datCo(ItemStack s, boolean daDoi) {
+		CustomData.update(DataComponents.CUSTOM_DATA, s, tag -> {
+			tag.putBoolean(KHOA_MOI, true);
+			if (daDoi) tag.putBoolean(KHOA_DOI, true);
+			else tag.remove(KHOA_DOI);
+		});
+	}
+
+	/** Sửa, ghép, nhuộm: mang dòng và cả hai dấu từ món cũ sang, để không hồi lượt đổi. */
+	static void chep(ItemStack mon, ItemStack cu) {
+		ghi(mon, doc(cu));
+		if (laKieuMoi(cu)) datCo(mon, daDoi(cu));
+	}
+
+	/** Viết lại lore từ dữ liệu, bỏ dòng cảnh báo chỉ dành cho ô xem trước ở đe. */
+	static void boCanhBao(ItemStack s) {
+		if (laKieuMoi(s)) ghi(s, doc(s));
+	}
+
+	// ---------- Kiểu cũ ----------
 	/** Quay mới đủ 3 dòng (món vừa chế tạo). */
 	static void quay(ItemStack s) {
-		ghi(s, List.of(Dong.AN, Dong.AN, Dong.AN));
-		quayDongAn(s);
+		lat(s, new ArrayList<>(List.of(Dong.AN, Dong.AN, Dong.AN)));
 	}
 
 	static boolean coDongAn(ItemStack s) {
 		return doc(s).contains(Dong.AN);
 	}
 
-	/** Quay thật các dòng "???"; các dòng khác giữ nguyên. */
+	/** Quay thật các dòng "???"; các dòng khác giữ nguyên. Bật g12 thì không quay: dòng "???" còn sót bị bỏ. */
 	static void quayDongAn(ItemStack s) {
 		List<Dong> ds = doc(s);
 		if (!ds.contains(Dong.AN)) return;
+		if (CongTac.bat("g12")) {
+			ds.removeIf(Dong.AN::equals);
+			ghi(s, ds);
+		} else lat(s, ds);
+	}
+
+	/** Bốc ngẫu nhiên vào các chỗ "???". Đã bốc thì món không còn là kiểu mới. */
+	private static void lat(ItemStack s, List<Dong> ds) {
 		List<Loai> daCo = new ArrayList<>();
 		for (Dong d : ds) if (d.loai != null) daCo.add(d.loai);
 		Bac b = Bac.cua(s);
@@ -252,10 +321,20 @@ final class GiapHenXui {
 			ds.set(i, moi);
 		}
 		ghi(s, ds);
+		CustomData.update(DataComponents.CUSTOM_DATA, s, tag -> {
+			tag.remove(KHOA_MOI);
+			tag.remove(KHOA_DOI);
+		});
 	}
 
-	/** Nâng chất liệu ở bàn rèn: giữ dòng đã khoá, phần còn lại thành "???". */
+	/** Nâng chất liệu ở bàn rèn. Kiểu mới: giữ loại và cấp, trị số theo chất liệu mới. Giáp cũ: bật g12 thì giữ nguyên, tắt thì giữ dòng đã khoá, phần còn lại thành "???". */
 	static void cheKhiNang(ItemStack s) {
+		if (laKieuMoi(s)) { // món đã là kiểu mới thì tắt g12 cũng không được làm mất dòng đã chọn
+			double he = Bac.cua(s).he;
+			ghi(s, doc(s).stream().map(d -> new Dong(d.loai, d.tot, he, d.cap, d.khoa)).toList());
+			return;
+		}
+		if (CongTac.bat("g12")) return;
 		List<Dong> ds = new ArrayList<>(doc(s).stream().filter(Dong::khoa).toList());
 		while (ds.size() < SO_DONG) ds.add(Dong.AN);
 		ghi(s, ds);

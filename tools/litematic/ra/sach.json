@@ -1,0 +1,20 @@
+{
+ "ten": "sach",
+ "chieu": "overworld",
+ "kichThuoc": [
+  77,
+  8,
+  17
+ ],
+ "choDung": [
+  3,
+  1,
+  8
+ ],
+ "congTac": null,
+ "kho": null,
+ "yeuCauCho": "Thế giới thường, khoảng trống 77x8x17 (đông-tây x cao x bắc-nam), máy tự dọn khi dán. Sàn là lớp dưới cùng: đặt góc thấp nhất thấp hơn mặt đất 1 khối để sàn ngang mặt đất, cửa quay về hướng tây. Không cần nước, redstone hay người treo máy; nên đặt trong vùng Căn cứ.",
+ "nangSuat": "151 phù phép ở cấp cao nhất, 43 thủ thư; mua vô hạn, giá cố định (xem biển).",
+ "msptThem": 0.9,
+ "cachDung": "1) Bấm nút đá cạnh cửa sắt phía tây để vào. 2) Quầy đầu bên trái đổi 24 giấy = 1 ngọc, 4 sách thường = 1 ngọc; quầy đầu bên phải bán Tu sửa (Mending). 3) Đứng sát quầy, bấm chuột phải vào thủ thư, mỗi cuốn tốn ngọc + 1 sách thường. 4) Dãy trái: giáp, công cụ, cung nỏ, đồ Xerca; dãy phải: vũ khí, gậy phép; biển trên mỗi quầy ghi tên, cấp, giá. 5) Phép dq bậc 2, 3 lấy từ boss (bảng cuối nhà). Admin dán: chép sach.nbt vào world/generated/thu/structure/, chạy /place template thu:sach <x> <y> <z> đúng MỘT lần (chạy hai lần sẽ nhân đôi dân làng)."
+}

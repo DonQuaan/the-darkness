@@ -1,0 +1,41 @@
+[
+  {
+    "name": "Ores",
+    "blocks": [
+      "#c:ores",
+      "minecraft:ancient_debris",
+      "new_ores_26_3_neo:angelite_ore",
+      "new_ores_26_3_neo:bronze_ore",
+      "new_ores_26_3_neo:deepslate_bronze_ore",
+      "new_ores_26_3_neo:moonstone_ore",
+      "new_ores_26_3_neo:onyx_ore",
+      "new_ores_26_3_neo:platinum_ore",
+      "new_ores_26_3_neo:ruby_ore",
+      "new_ores_26_3_neo:sapphire_ore",
+      "new_ores_26_3_neo:silver_ore",
+      "new_ores_26_3_neo:steel_ore",
+      "new_ores_26_3_neo:sunstone_ore",
+      "new_ores_26_3_neo:tanzanite_ore",
+      "new_ores_26_3_neo:topaz_ore",
+      "new_ores_26_3_neo:turmaline_ore",
+      "new_ores_26_3_neo:uranium_ore"
+    ],
+    "tools": [
+      "#minecraft:pickaxes"
+    ],
+    "override": {
+      "cooldown": null,
+      "mustSneak": null,
+      "delay": null,
+      "maxChain": null,
+      "needCorrectTool": null,
+      "searchRadius": null,
+      "permissionRestricted": null,
+      "decreaseDurability": null,
+      "hungerPerBlock": null,
+      "miningSpeedModifier": null,
+      "separateGroupMining": null,
+      "minEnchantLevel": null
+    }
+  }
+]

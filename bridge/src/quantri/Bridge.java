@@ -112,7 +112,13 @@ public final class Bridge implements DedicatedServerModInitializer {
 		route("/kho/banluu", b -> onServer(io(kho::banLuu)));
 		route("/kho/hoantac", b -> onServer(io(() -> kho.hoanTac(str(b, "id")))));
 		route("/dotkich", b -> new CoNull(onServer(() -> DotKich.chay(s, b.has("viec") ? str(b, "viec") : "trangthai"))));
-		route("/bando", b -> onServer(() -> banDo.xem(str(b, "chieu").isEmpty() ? "minecraft:overworld" : str(b, "chieu"), so(b, "x", 0), so(b, "z", 0), so(b, "r", 3000))));
+		route("/may", b -> may(b));
+		route("/congtac", b -> onServer(() -> TrangQt.congTac(s, b)));
+		route("/bando", b -> onServer(() -> banDo.xem(b)));
+		route("/bando/tam", b -> onServer(() -> banDo.tam(b)));
+		route("/bando/o", banDo::o);
+		route("/bando/nhiet", b -> onServer(() -> banDo.nhiet(b)));
+		route("/bando/diem", banDo::diem);
 		route("/health", b -> Map.of("players", s.getPlayerCount(), "draining", Files.exists(Path.of("/tmp/draining"))));
 		route("/chat", b -> onServer(() -> {
 			boolean before = CleanChat.isOn("client");
@@ -130,6 +136,26 @@ public final class Bridge implements DedicatedServerModInitializer {
 		LOG.info("Cong quan tri da mo");
 	}
 
+	/** Thẻ "Máy farm". Xem thử và dán: chặn sai chiều, rồi nạp sẵn chunk của hộp máy để game không đứng chờ sinh đất. Luồng HTTP. */
+	private JsonObject may(JsonObject b) throws Exception {
+		String viec = str(b, "viec"), chieu = str(b, "chieu");
+		if (!viec.equals("thu") && !viec.equals("dat")) return TrangQt.moTa(onServer(() -> TrangQt.may(server, b)));
+		JsonObject mau = TrangQt.mau(str(b, "ten")), sai = TrangQt.saiChieu(b, mau);
+		if (sai != null) return sai;
+		var chunk = TrangQt.chunkHop(b, mau);
+		try {
+			onServer(() -> TrangQt.nap(server, chieu, chunk)).get(45, TimeUnit.SECONDS);
+			return onServer(() -> TrangQt.may(server, b));
+		} catch (java.util.concurrent.TimeoutException e) {
+			throw new IllegalStateException("vùng đó tải lâu quá, thử lại sau vài giây");
+		} finally {
+			onServer(() -> {
+				TrangQt.nha(server, chieu, chunk);
+				return null;
+			});
+		}
+	}
+
 	/** Chạy trên luồng chính của game để không đụng dữ liệu đang tick. */
 	private <T> T onServer(Supplier<T> job) throws Exception {
 		CompletableFuture<T> f = new CompletableFuture<>();
@@ -143,7 +169,7 @@ public final class Bridge implements DedicatedServerModInitializer {
 		return f.get(120, TimeUnit.SECONDS); // save-all flush có thể lâu
 	}
 
-	private static int so(JsonObject b, String k, int macDinh) {
+	static int so(JsonObject b, String k, int macDinh) {
 		return b.has(k) && !b.get(k).isJsonNull() && !b.get(k).getAsString().isEmpty() ? (int) b.get(k).getAsDouble() : macDinh;
 	}
 
@@ -160,7 +186,7 @@ public final class Bridge implements DedicatedServerModInitializer {
 		};
 	}
 
-	private static String str(JsonObject b, String k) {
+	static String str(JsonObject b, String k) {
 		return b.has(k) ? b.get(k).getAsString() : "";
 	}
 

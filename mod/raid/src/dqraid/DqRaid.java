@@ -1,6 +1,7 @@
 package dqraid;
 
 import com.mojang.brigadier.CommandDispatcher;
+import dqchung.LenhChoi;
 import net.fabricmc.api.DedicatedServerModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -8,18 +9,29 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.level.block.BellBlock;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/** Raid quái mỗi 10 ngày trong game. */
+/** Raid quái: đủ 10 ngày trong game thì chuông ở nhà sáng, rung chuông là đánh. */
 public final class DqRaid implements DedicatedServerModInitializer {
 	static final Logger LOG = LoggerFactory.getLogger("dqraid");
+
+	/** Cho LuuNguoiMixin. */
+	public static void daLuuNguoi(ServerPlayer p) {
+		Raid.daLuu(p);
+	}
 
 	@Override
 	public void onInitializeServer() {
@@ -40,7 +52,16 @@ public final class DqRaid implements DedicatedServerModInitializer {
 		});
 		ServerEntityEvents.ENTITY_LOAD.register((e, w) -> Chan.khiNap(e));
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register((e, nguon, st) -> Chan.duocDanh(e, nguon));
-		ServerLivingEntityEvents.AFTER_DAMAGE.register((e, nguon, goc, nhan, chan) -> Raid.sauDon(e, nguon, nhan));
+		ServerLivingEntityEvents.AFTER_DAMAGE.register((e, nguon, goc, nhan, chan) -> Raid.sauDon(e, nguon, nhan, chan));
+		UseBlockCallback.EVENT.register((p, w, tay, cham) -> {
+			// chỉ tay chính (tay kia gửi thêm một lần); cúi mà bấm là đang đặt khối. Trả PASS để chuông vẫn kêu.
+			if (tay == InteractionHand.MAIN_HAND && p instanceof ServerPlayer x && !x.isSpectator() && !x.isSecondaryUseActive()
+				&& RaidApi.chuongSang() && Chuong.laChuong(x.level(), cham.getBlockPos())) Chuong.rung(x);
+			return InteractionResult.PASS;
+		});
+		LenhChoi.dang("dq cancu", (p, a) -> Chuong.toiCanCu(p, false));
+		LenhChoi.dang("dq desau", (p, a) -> Chuong.deSau(p));
+		LenhChoi.dang("dq danhtiep", (p, a) -> Chuong.danhTiep(p));
 		ServerLivingEntityEvents.AFTER_DEATH.register(Raid::khiChet);
 		ServerLivingEntityEvents.MOB_CONVERSION.register((cu, moi, p) -> Raid.doiXac(cu, moi));
 		ServerPlayConnectionEvents.JOIN.register((h, gui, s) -> s.execute(() -> Thuong.traNo(h.player)));
@@ -65,5 +86,16 @@ public final class DqRaid implements DedicatedServerModInitializer {
 			return loi == null ? 1 : 0;
 		}));
 		d.register(goc);
+		d.register(Commands.literal("raid").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)).then(Commands.literal("chuong").executes(c -> {
+			ServerPlayer p = c.getSource().getPlayerOrException();
+			HitResult nhin = p.pick(6, 1, false);
+			if (!(nhin instanceof BlockHitResult b) || !(p.level().getBlockState(b.getBlockPos()).getBlock() instanceof BellBlock)) {
+				c.getSource().sendFailure(Raid.hien("Hãy nhìn vào một cái chuông rồi gõ lại.", net.minecraft.ChatFormatting.RED));
+				return 0;
+			}
+			Chuong.dat(p.level(), b.getBlockPos());
+			c.getSource().sendSuccess(() -> Raid.hien("Đã đặt chuông raid ở " + b.getBlockPos().toShortString() + ".", net.minecraft.ChatFormatting.GREEN), false);
+			return 1;
+		})));
 	}
 }

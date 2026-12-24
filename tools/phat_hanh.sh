@@ -32,7 +32,7 @@ kiem(){ # đợi sẵn sàng rồi kiểm; trả về khác 0 nếu có gì sai
   for p in mods members "log?from=-1"; do A "$U/api/$p" > "$T/${p%%\?*}.json"; done
   A -d '{"cmd":"datapack list enabled","silent":true}' "$U/api/cmd" > "$T/datapack.json"
   A -d '{"cmd":"gamerule keep_inventory","silent":true}' "$U/api/cmd" > "$T/rule.json"
-  python -I -X utf8 - "$T" "$(cat "$T/members.truoc" 2>/dev/null)" <<'P' || sai=1
+  python -I -X utf8 - "$(cygpath -m "$T")" "$(cat "$T/members.truoc" 2>/dev/null)" <<'P' || sai=1
 import glob, json, os, sys
 t, truoc = sys.argv[1], sys.argv[2]
 doc = lambda n: json.load(open(f"{t}/{n}.json", encoding="utf8"))
@@ -68,6 +68,7 @@ can_docker(){ docker version >/dev/null 2>&1 || { echo "Docker trong WSL chua ch
 case "$1" in
 chuan-bi)
   can_docker; npx tsc --noEmit || exit 2
+  python -I -X utf8 tools/kiem_bo_mod.py || exit 2 # datapack trỏ tới công trình không mod nào có thì server không lên
   rm -f "$T/san-sang"; h=$(dau); I="mc-chuan-bi:v$V"
   npx wrangler containers build . -t "$I" > "$T/build.log" 2>&1 || { tail -20 "$T/build.log"; echo "KHONG dung duoc image"; exit 2; }
   can=$(ls server-mods/*.jar bridge/dist/*.jar mod/*/dist/*.jar | wc -l)

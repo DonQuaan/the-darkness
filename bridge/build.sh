@@ -12,9 +12,13 @@ unzip -q -j "$LIB"/fabric-loader-*.jar 'META-INF/jars/mixinextras-*.jar' -d "$EX
 CP="$(cygpath -m "$EXTRA"/mixinextras-*.jar);$CP"
 # Trinkets (kho đồ đọc được ô phụ kiện) lấy thẳng từ bộ mod của server
 for j in ../server-mods/trinkets-*.jar; do CP="$CP;$(cygpath -m "$j")"; done
+# phần dùng chung (công tắc, lệnh người chơi, màn hình): dựng trước bằng mod/build.sh chung
+for j in ../mod/chung/dist/*.jar; do CP="$CP;$(cygpath -m "$j")"; done
 javac -proc:none -encoding UTF-8 --release 25 -Xlint:deprecation -cp "$CP" -d "$OUT" $(find src -name '*.java')
 cp fabric.mod.json quantri.mixins.json "$OUT/"
+# bảng công trình dùng chung với trang bản đồ (tên Việt, cờ boss)
+cp ../src/congtrinh.json "$OUT/"
 rm -f dist/*.jar
-jar --create --file dist/quantri-1.4.0.jar -C "$OUT" .
+jar --create --file dist/quantri-1.6.0.jar -C "$OUT" .
 rm -rf "$OUT" "$EXTRA"
 ls -l dist

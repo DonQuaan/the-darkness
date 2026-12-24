@@ -1,0 +1,36 @@
+{
+ "ten": "sach",
+ "tenHien": "Nhà sách phép",
+ "chieu": "minecraft:overworld",
+ "kichThuoc": [
+  77,
+  8,
+  17
+ ],
+ "canGat": null,
+ "cho": [
+  3,
+  1,
+  8
+ ],
+ "choDung": [
+  3,
+  1,
+  8
+ ],
+ "cot": [
+  5,
+  1,
+  7
+ ],
+ "bien": [
+  "Đứng sát quầy",
+  "Cầm ngọc + sách",
+  "Bấm vào dân"
+ ],
+ "msptThem": 0.9,
+ "yeuCauCho": "Thế giới thường, chỗ trống 77 x 8 x 17, cửa quay về tây. Đặt góc máy thấp hơn mặt đất 1 khối để sàn ngang mặt đất. Nên đặt gần Căn cứ.",
+ "cachDung": "1) Bấm nút đá cạnh cửa sắt phía tây để vào. 2) Quầy đầu bên trái: 24 giấy hoặc 4 sách đổi 1 ngọc. Quầy đầu bên phải: Tu sửa (Mending). 3) Đứng sát quầy, bấm chuột phải vào thủ thư. Mỗi cuốn tốn ngọc và 1 sách thường. 4) Dãy trái: giáp, công cụ, cung nỏ. Dãy phải: vũ khí, gậy phép. Biển trên quầy ghi tên, cấp, giá.",
+ "nangSuat": "151 phù phép ở cấp cao nhất, 43 thủ thư; mua vô hạn, giá cố định (xem biển).",
+ "kho": ""
+}

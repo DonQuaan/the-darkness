@@ -6,7 +6,7 @@ Gói hình/shader đi kèm (nếu có): đặt vào them-client/resourcepacks ho
 """
 import datetime, hashlib, html, json, pathlib, shutil, urllib.request, zipfile
 
-from goi_client import MC, LOADER as FABRIC, bo_cai, goi_lech
+from goi_client import GOI_TUY_CHON, MC, LOADER as FABRIC, bo_cai, goi_lech
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT, SRC = ROOT / "tai", ROOT / "cai-dat"
@@ -47,11 +47,13 @@ for tep in sorted(cau_hinh.rglob("*")):
 with urllib.request.urlopen(f"https://meta.fabricmc.net/v2/versions/loader/{MC}/{FABRIC}/profile/json", timeout=60) as r:
     fabric = json.load(r)
 # Thứ tự bật gói hình (sau đè trước): gói từ Modrinth theo GOI_NGOAI, rồi gói của server
-goi_hinh = [f["path"].split("/")[1] for f in files if f["path"].startswith("resourcepacks/")]
-lech = [t for t in goi_hinh if goi_lech(next(p for p in (ROOT / "client-goi" / t, ROOT / "them-client" / "resourcepacks" / t) if p.is_file()))]
+ten_goi = {slug: f["filename"] for _, slug, f in lock["goi"]}
+goi_nang = {ten_goi[nhe]: ten_goi[nang] for nang, nhe in GOI_TUY_CHON.items()}  # {gói nhẹ đang bật: gói 64x cho máy nhiều RAM}
+goi_hinh = [t for t in (f["path"].split("/")[1] for f in files if f["path"].startswith("resourcepacks/")) if t not in goi_nang.values()]
+lech = [t for t in goi_hinh + list(goi_nang.values()) if goi_lech(next(p for p in (ROOT / "client-goi" / t, ROOT / "them-client" / "resourcepacks" / t) if p.is_file()))]
 files.sort(key=lambda f: f["path"])
 ma = hashlib.sha256("".join(f["path"] + f["sha512"] for f in files + cau_hinh_ds).encode()).hexdigest()[:12]
-(OUT / "goi.json").write_text(json.dumps({"id": ma, "minecraft": MC, "fabric": FABRIC, "files": files, "cauHinh": cau_hinh_ds, "goiHinh": goi_hinh, "goiLech": lech, "fabricJson": fabric}), encoding="utf-8")
+(OUT / "goi.json").write_text(json.dumps({"id": ma, "minecraft": MC, "fabric": FABRIC, "files": files, "cauHinh": cau_hinh_ds, "goiHinh": goi_hinh, "goiNang": goi_nang, "goiLech": lech, "fabricJson": fabric}), encoding="utf-8")
 
 for ten, data in bo_cai().items():
     (OUT / ten).write_bytes(data)

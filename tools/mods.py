@@ -11,33 +11,43 @@ VERSION = "26.4.1"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Nhóm mod: cả hai phía (nội dung), chỉ server, chỉ máy người chơi.
 BOTH = """fabric-api appleskin clumps trade-cycling farmers-delight-refabricated travelersbackpack waystones
-true-ending trims-overhaul daily-quests useless-reptile lost-relics ecologics rechiseled shippy-ships yet-another-minecraft-bingo little-joys
+true-ending trims-overhaul daily-quests useless-reptile lost-relics ecologics rechiseled shippy-ships little-joys
 farming-for-blockheads weaponsexpanded runeforged shields xercas-tools four-elemental-swords fighting-styles enchantable-staffs
 magical-scepter nycto ender-zoology relics-artifacts mcendgame friends-and-foes variants-and-ventures the-ice-warrior
 redstone-golem pumpkillagers-quest biomes-o-plenty deadly-deadly-dungeon illager-arena lootr easy-anvils
 enchantments-plus jei jade enchantment-descriptions
 enhancedvisuals mutant-monsters ruins-and-towers neworesandarmors server-side-blood-moon zombified-player advanced-netherite bow-infinity-fix
 balkons-weaponmod-legacy knight-armor-and-weapons viking-armor-and-weapons sharpenedswords nether-chested easy-shulker-boxes toms-storage carry-on
-hang-glider elytra-contrails-mod ping-wheel visible-traders respawnable-pets armor-statues medieval-glass music-maker-mod toil-and-trouble""".split()
-SERVER = BOTH + """collective tree-harvester quickleafdecay lithium ferrite-core chunky infinite-trading blossomtpa
+hang-glider elytra-contrails-mod ping-wheel visible-traders respawnable-pets armor-statues medieval-glass music-maker-mod toil-and-trouble
+patpat emotecraft inventory-essentials
+building-wands vehicle-upgrade elevatormod joy-of-painting netherite-compass blockus ketkets-furnicraft extended-drawers superb-steeds mob-lassos untitled-duck-mod trading-post
+companion""".split()
+SERVER = BOTH + """collective tree-harvester quickleafdecay lithium ferrite-core chunky infinite-trading
 repurposed-structures-fabric structory structory-towers nullscape formations-nether mes-moogs-end-structures moogs-voyager-structures
 dungeons-and-taverns roguelikedungeons mns-moogs-nether-structures mos-moogs-ocean-structures arcana-novum
 spark skinrestorer netherportalfix double-doors rightclickharvest followers-teleport-too catenary easy-elytra-takeoff
-c2me-fabric structure-layout-optimizer""".split()
-DA_BO = {"from-the-fog"}  # gỡ khỏi file khoá đang có
+c2me-fabric structure-layout-optimizer
+veinminer stack-refill wits mmv-moogs-missing-villages mtr-moogs-temples-reimagined mss-moogs-soaring-structures hopo-better-mineshaft hopo-better-underwater-ruins""".split()
+# companion: Modrinth ghi "client unsupported" nhưng đăng ký 3 game rule đồng bộ; thiếu ở client là bị đá ("companion:immortal_pets ... unknown", thử 23/12)
+# v1.0.0 (23/12/2026): gỡ bingo (ít dùng, in hàng nghìn WARN thiếu hình) và blossomtpa kèm thư viện blossomlib (đã có lệnh dịch chuyển riêng).
+# punchy-fpa: với heap 4 GB thì client hết bộ nhớ (đo 23/12: có mod 3/3 lần, không có 0/2). rrls: client cảnh báo xung đột với dark-loading-screen.
+DA_BO = {"from-the-fog", "yet-another-minecraft-bingo", "blossomtpa", "blossomlib", "punchy-fpa", "rrls"}  # gỡ khỏi file khoá đang có
 # roguelikedungeons: dù là mod "chỉ server", nó đăng ký mục registry đồng bộ; thiếu nó client bị đá ("unknown registry entry: roguelike", thử 22/12)
 CLIENT = BOTH + """sodium iris mouse-tweaks buildprint journeymap ferrite-core roguelikedungeons
-new-health-bars particular-reforged visuality punchy-fpa continuity entitytexturefeatures entity-model-features lambdynamiclights fallingleaves
+new-health-bars particular-reforged visuality continuity entitytexturefeatures entity-model-features lambdynamiclights fallingleaves
 particle-rain wavify explosive-enhancement euphoria-patches elytra-physics better-biome-blend
 ambientsounds sound-physics-remastered presence-footsteps sound coolrain
 entityculling immediatelyfast dynamic-fps badoptimizations obe sodium-extra reeses-sodium-options particle-core modernfix-mvus modmenu
-advancements-fullscreen advancements-search""".split()
+advancements-fullscreen advancements-search
+not-enough-animations 3dskinlayers itemphysic-lite particle-interactions fancy-door-animations chat-heads locator-heads immersive-overlays
+status-effect-bars armor-hud pick-up-notifier effect-insights horsestatsvanilla immersive-hotbar smooth-gui fancy-toasts ok-zoomer renice-shot
+particle-effects make_bubbles_pop dripsounds sound-controller music-notification controlling debugify moreculling crash-assistant dark-loading-screen
+chatanimation smooth-scroll chunks-fade-in better-end-sky lambdabettergrass wavey-capes drop-confirm""".split()
 # Có trong danh sách phụ thuộc nhưng người chơi không cần (lọc sau khi giải phụ thuộc, nên --moi cũng không kéo lại):
 CLIENT_BO = {
     "launch-command": "chỉ chạy ở server (Modrinth: client unsupported)",
     "lithium": "tối ưu máy chủ; client ở server nhiều người chơi không dùng",
     "clumps": "gộp XP ở server",
-    "yet-another-minecraft-bingo": "Modrinth: cài ở server thì người chơi không cần mod; bản client 33 MB (kèm kotlin+sqlite) chỉ thêm tính năng ván chơi riêng",
 }
 # Mod datapack: client chỉ cần hình (assets/), không cần data/ nặng. Gom thành gói hình trong them-client/resourcepacks (bộ cài tai/ cũng lấy ở đó).
 # Slug đứng sau thắng khi trùng (riêng định nghĩa vật phẩm được ghép lại, xem goi_client.gop).
@@ -46,7 +56,9 @@ TAI_NGUYEN = {slug for slugs in GOI_HINH.values() for slug in slugs}
 # Gói hình Polymer của Arcana Novum do server dựng (server để Polymer không tự phát): chép vào them-client nếu có bản mới.
 GOI_POLYMER = (ROOT / ".ai-tmp" / "cauhinh" / "polymer-pack.zip", "dq-hinh-arcana-polymer.zip")
 # Gói hình và shader lấy thẳng từ Modrinth (không đóng lại): người chơi tải từ CDN của Modrinth. Thứ tự gói hình: sau đè trước.
-GOI_NGOAI = {"resourcepacks": ["faithful-64x", "wrf", "fresh-animations"], "shaderpacks": ["complementary-unbound", "solas-shader", "reverie_shader", "light-shaders"]}
+# faithful-64x tải kèm nhưng để tắt (goi_client.GOI_TUY_CHON). wrf đã bỏ: khai sai metadata, 26.4.1 tự gỡ khỏi danh sách (log client 23/12).
+GOI_NGOAI = {"resourcepacks": ["faithful-32x", "faithful-64x", "fresh-animations", "fresh-animations-extensions", "low-on-fire", "3d-ladders", "better-lanterns",
+    "enchanted-books-re-covered", "gentler-weather-sounds", "dungeons-crit-sound", "vvi", "no-cave-ambience"], "shaderpacks": ["complementary-unbound", "solas-shader", "reverie_shader", "light-shaders"]}
 # Datapack lấy từ Modrinth cho server (file chính), bọc thành mod dq-<slug>.jar để datapack của mình (thế giới) luôn đè được; gói hình kèm theo, nếu có, là file thứ hai của cùng phiên bản và đi vào gói người chơi.
 DATAPACK = ["elkonia-frosts-curse", "elkonia-pillagers-conclave"]
 LOCK = ROOT / ("mods.lock.moi.json" if "--thu" in sys.argv else "mods.lock.json")  # bản đã thử; chạy với --moi để lấy bản mới nhất
@@ -87,7 +99,7 @@ def giai_goi(nhom):
     ra = []
     for thu_muc, slugs in nhom.items():
         for slug in slugs:
-            for v in (VERSION, "26.4"):
+            for v in (VERSION, "26.4", "26.4-rc-1"):  # Faithful 32x đánh dấu bản 26.4 là 26.4-rc-1
                 ds = api(f"project/{slug}/version", game_versions=[v])
                 if ds:
                     break
