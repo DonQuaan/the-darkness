@@ -137,6 +137,8 @@ const TUOI_BANDO: Record<string, number> = { status: 5000, tam: 10_000, o: 20_00
 const LUOT = { o: { ip: 400, chung: 1200 }, khac: { ip: 200, chung: 500 } };
 const NHO_BANDO = 400;
 const CT_JSON = JSON.stringify(CONGTRINH);
+// cùng hình với cai-dat/favicon.svg (trang tải)
+const FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#000"/><path d="M16 4 27 10 16 16 5 10z" fill="#fff"/><path d="M5 10 16 16v12L5 22z" fill="#999"/><path d="M27 10 16 16v12l11-6z" fill="#5c5c5c"/><path d="M5 10l11 6v4l-3-1v-3l-3-1v3l-5-3z" fill="#fff"/></svg>`;
 const CSP_BANDO = "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-ancestors 'self'"; // trang quản trị nhúng được
 
 /** Chỉ lấy đúng những tham số đã biết (không bao giờ có congKhai của người gọi); sai thì null. */
@@ -166,11 +168,15 @@ const STARTUP_GRACE_MS = 10 * 60_000; // quá 10 phút không phản hồi thì 
 export default {
 	async fetch(request: Request, env: Env): Promise<Response> {
 		// trang bản đồ và bảng công trình là dữ liệu tĩnh: trả ngay ở đây, không làm phiền Durable Object
-		const duong = new URL(request.url).pathname;
-		if (request.method === "GET" && duong === "/ban-do") {
-			return new Response(BANDO_HTML, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-security-policy": CSP_BANDO, "x-content-type-options": "nosniff" } });
+		const url = new URL(request.url), duong = url.pathname;
+		const doc = request.method === "GET" || request.method === "HEAD";
+		if (doc && duong === "/favicon.svg") return new Response(FAVICON, { headers: { "content-type": "image/svg+xml", "cache-control": "public, max-age=86400" } });
+		if (doc && duong === "/ban-do/") return Response.redirect(url.origin + "/ban-do" + url.search, 301);
+		if (doc && duong === "/ban-do") {
+			// no-transform: Cloudflare không chèn script đo lượt xem (CSP chặn nó, console báo lỗi)
+			return new Response(BANDO_HTML, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store, no-transform", "content-security-policy": CSP_BANDO, "x-content-type-options": "nosniff" } });
 		}
-		if (request.method === "GET" && duong === "/ban-do/ct.json") {
+		if (doc && duong === "/ban-do/ct.json") {
 			return new Response(CT_JSON, { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=3600" } });
 		}
 		return env.MC.getByName("main").fetch(request);
@@ -199,7 +205,7 @@ export class McServer extends DurableObject<Env> {
 			return new Response(PANEL_HTML, {
 				headers: {
 					"content-type": "text/html; charset=utf-8",
-					"cache-control": "no-store",
+					"cache-control": "no-store, no-transform",
 					"content-security-policy": "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-ancestors 'none'",
 				},
 			});
@@ -457,7 +463,8 @@ export class McServer extends DurableObject<Env> {
 				return this.viecGhiSo(y.nhan, "/may", y.than, 60_000);
 			}
 			case "/api/congtac": {
-				if (request.method === "GET") return json(await this.bridge("/congtac"));
+				// webhook: chỉ cho biết đã đặt secret chưa, không bao giờ trả giá trị
+				if (request.method === "GET") return json({ ...(await this.bridge<Record<string, unknown>>("/congtac")), webhook: !!this.env.DISCORD_WEBHOOK });
 				if (request.method !== "POST") return json({ error: "chỉ GET hoặc POST" }, 405);
 				const { khoa, bat } = body ?? {};
 				if (typeof khoa !== "string" || !/^[a-z0-9.]{1,40}$/.test(khoa) || typeof bat !== "boolean") return json({ error: "công tắc không hợp lệ" }, 400);

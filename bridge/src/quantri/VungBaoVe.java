@@ -36,6 +36,7 @@ import net.minecraft.world.level.block.FarmlandBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.storage.LevelResource;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Vùng bảo vệ căn cứ (config/quantri-vungbaove.json): quái và sinh vật không phá, không đổi khối; người chơi, máy redstone, TNT của người chơi như thường.
@@ -57,6 +58,10 @@ public final class VungBaoVe {
 	private static String dauNha = "", dauHong = "";
 	/** Mod có thực thể không phải Mob vẫn phá khối (đầu lâu, sóng chấn động...). */
 	private static Set<String> modPha = Set.of();
+	/** Chỗ cố định ở Căn cứ cho /nha ("nha" trong tệp cấu hình); null = tệp không ghi. */
+	record ChoNha(Vec3 cho, float yaw) {}
+
+	private static ChoNha choNha;
 	/** Dấu trên đạn và TNT do quái tạo ra: chủ chết rồi thì trò chơi quên mất ai bắn. */
 	private static final String DAU = "dq_do_quai";
 	/** Quái chịu trách nhiệm cho thực thể đang tick (null nếu không phải quái) và chính thực thể đó. */
@@ -71,6 +76,7 @@ public final class VungBaoVe {
 	static void doc(Path file) {
 		goc = List.of();
 		modPha = Set.of();
+		choNha = null;
 		gop();
 		if (!Files.exists(file)) return;
 		try {
@@ -82,9 +88,19 @@ public final class VungBaoVe {
 			modPha = Set.copyOf(m);
 			gop();
 			Bridge.LOG.info("[VungBaoVe] {} vung", goc.size());
+			// đọc sau cùng: dòng này viết sai thì vùng bảo vệ vẫn đã có hiệu lực
+			if (json.has("nha")) {
+				JsonObject n = json.getAsJsonObject("nha");
+				JsonArray c = n.getAsJsonArray("cho");
+				choNha = new ChoNha(new Vec3(c.get(0).getAsDouble(), c.get(1).getAsDouble(), c.get(2).getAsDouble()), n.has("yaw") ? n.get("yaw").getAsFloat() : 0);
+			}
 		} catch (Exception e) {
 			Bridge.LOG.error("[VungBaoVe] khong doc duoc {}, CAN CU KHONG DUOC BAO VE: {}", file, e.toString());
 		}
+	}
+
+	static ChoNha choNha() {
+		return choNha;
 	}
 
 	private static List<Vung> phan(JsonObject json) {

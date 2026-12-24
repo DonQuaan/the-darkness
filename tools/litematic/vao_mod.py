@@ -35,8 +35,9 @@ BANG = {
     "slime": {"tenHien": "Máy slime", "bien": [GAT, "Đứng yên ở đây", "Đồ: xuống hố"]},
     "sach": {"tenHien": "Nhà sách phép", "bien": ["Đứng sát quầy", "Cầm ngọc + sách", "Bấm vào dân"], "cachDung": [
         "Bấm nút đá cạnh cửa sắt phía tây để vào", "Quầy đầu bên trái: 24 giấy hoặc 4 sách đổi 1 ngọc. Quầy đầu bên phải: Tu sửa (Mending)",
-        "Đứng sát quầy, bấm chuột phải vào thủ thư. Mỗi cuốn tốn ngọc và 1 sách thường", "Dãy trái: giáp, công cụ, cung nỏ. Dãy phải: vũ khí, gậy phép. Biển trên quầy ghi tên, cấp, giá"],
-        "yeuCauCho": "Thế giới thường, chỗ trống 77 x 8 x 17, cửa quay về tây. Đặt góc máy thấp hơn mặt đất 1 khối để sàn ngang mặt đất. Nên đặt gần Căn cứ."},
+        "Đứng sát quầy, bấm chuột phải vào thủ thư. Mỗi cuốn tốn ngọc và 1 sách thường", "Dãy trái: giáp, công cụ, cung nỏ, đồ Xerca, cuối dãy là đồ hiếm. Dãy phải: vũ khí, gậy phép, cuối dãy là vũ khí hiếm",
+        "Biển trên quầy ghi tên, cấp, giá. Bán đủ mọi phép, trừ phép boss"],
+        "yeuCauCho": "Thế giới thường, chỗ trống 86 x 8 x 17, cửa quay về tây. Đặt góc máy thấp hơn mặt đất 1 khối để sàn ngang mặt đất. Nên đặt gần Căn cứ."},
     "ngoc": {"tenHien": "Máy ngọc lục bảo", "bien": [GAT, "Bí đổi ra ngọc", "Rương sau lưng"], "cachDung": [
         "Bấm nút vào cửa sắt, gạt cần cạnh tường tây: máy chạy", "Đứng trước quầy, mở rương sau lưng lấy bí",
         "Bấm chuột phải vào nông dân: 1 bí đổi 1 ngọc, đổi mãi không hết lượt", "Gạt cần lại là tắt"]},

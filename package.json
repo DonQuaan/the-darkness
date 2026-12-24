@@ -1,7 +1,7 @@
 {
   "name": "the-darkness",
   "private": true,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "scripts": {
     "deploy": "wrangler deploy",
     "deploy:tai": "python -X utf8 tools/mods.py --chi-client && python -X utf8 tools/goi_cai.py && node tools/tai_len.mjs && wrangler deploy -c wrangler.tai.jsonc",

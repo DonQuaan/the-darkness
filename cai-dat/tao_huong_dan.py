@@ -4,7 +4,7 @@ Công thức, boss, phù phép đọc thẳng từ jar mod, mã mod boss và c�
 
 Dùng: python -X utf8 cai-dat/tao_huong_dan.py   (cần server-mods/ và bridge/lib/server-*.jar)
 """
-import html, io, json, pathlib, re, shutil, zipfile
+import html, io, json, pathlib, re, shutil, sys, zipfile
 
 GOC = pathlib.Path(__file__).resolve().parent.parent
 GOI = GOC / "datapacks" / "huongdan"
@@ -227,6 +227,70 @@ nut("wither", "que_lua", "Wither", "minecraft:wither_skeleton_skull", "4 cát li
 nut("hau_ky", "wither", "Hầm ngục MCEndgame", "mcendgame:dungeon_device", "Dungeon Device: 4 thỏi Netherite, 4 obsidian, 1 Sao Nether. Cửa vào hầm ngục nhiều cấp.", co("mcendgame:dungeon_device"), 150, [("minecraft:diamond", 6)], "goal")
 nut("tuyet_dinh", "hau_ky", "Chúa tể hầm ngục", "mcendgame:crystal_forge", "Hạ boss trong hầm ngục, mang Crystal về ghép Crystal Forge để độ trang bị.", [co("mcendgame:crystal_forge")], 250, [("minecraft:netherite_scrap", 3)], "challenge")
 
+# ---------- Chín máy farm ----------
+# Tên (cũng là tên cột dịch chuyển), biển, cách dùng, công suất đọc từ json của mod dqmay nên sửa máy là trang đổi theo.
+# mã máy: (ra món gì, đứng ở đâu, tay cầm gì, bật tắt, một dòng cho sách trong game)
+MAY_VIET = {
+    "da": ("Đá cuội", "Lối đi ngay trước rương", "Không cần cầm gì", "Gạt cần để chạy, gạt lại để tắt", "Đứng trước rương."),
+    "cat": ("Cát, cát đỏ, sỏi (bấm nút ở mỗi dãy để chọn)", "Gần máy, trước rương", "Không cần cầm gì", "Gạt cần ở trụ bên phải, gạt lại để tắt", "Bấm nút đổi loại."),
+    "go": ("Gỗ nhiều loại và tre", "Hố đứng trước quầy của loại gỗ muốn chặt",
+           "Rìu ở tay chính, mầm cây ở tay phụ (sồi đen, sồi nhạt: để trống tay phụ)", "Gạt cần ở đầu tây lối đi; rời hố là quầy dừng", "Cầm rìu và mầm."),
+    "bot-xuong": ("Bột xương", "Bệ kính giữa máy (leo thang phía nam)", "Cầm gì cũng được", "Gạt cần cạnh kho: đèn sáng là chạy", "Đứng bệ kính."),
+    "blaze": ("Que quỷ lửa và kinh nghiệm", "Ô vàng trong phòng, chém vào khe", "Kiếm (có Looting III và Lưỡi Quét thì ra nhiều nhất)",
+              "Gạt cần cạnh cửa; nghỉ thì gạt tắt rồi chém nốt", "Cầm kiếm chém."),
+    "may-quai": ("Xương, mũi tên, thuốc súng, thịt thối, đá đỏ", "Chỗ trên cao có biển TREO MÁY Ở ĐÂY", "Không cần cầm gì", "Gạt cần cạnh biển, gạt lại để tắt", "Đứng yên ở biển."),
+    "slime": ("Cục slime (Slimeball)", "Ô có biển ĐỨNG TREO MÁY; đi xa quá 16 ô là máy nghỉ", "Cầm gì cũng được", "Gạt cần ở đầu bắc lối đi, gạt lại để tắt", "Đứng ô có biển."),
+    "ngoc": ("Bí ngô, đổi thành ngọc lục bảo (1 bí đổi 1 ngọc)", "Trước quầy, rương bí ở sau lưng", "Bí ngô, rồi bấm chuột phải vào nông dân",
+             "Gạt cần cạnh tường tây, gạt lại để tắt", "Đem bí đổi ngọc."),
+    "sach": ("Sách phù phép (mua bằng ngọc lục bảo)", "Sát quầy của thủ thư", "Ngọc lục bảo và 1 cuốn sách thường", "Không cần bật; bấm nút đá cạnh cửa sắt phía tây để vào", ""),
+}
+MAY = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in (GOC / "mod" / "may" / "res" / "data" / "dqmay" / "may").glob("*.json")}
+assert set(MAY) == set(MAY_VIET), f"máy lệch: {sorted(set(MAY) ^ set(MAY_VIET))}"
+TEN_MAY = {m: MAY[m]["tenHien"] for m in MAY_VIET}
+
+
+def gon(s):
+    """Bỏ phần đo đạc và phần dành cho người dựng máy, giữ câu người chơi cần. Ngoặc có "ước tính" thì giữ: bỏ đi số thành chắc chắn."""
+    s = re.sub(r"\s*\((?![^()]*ước tính)[^()]*(?:đo |theo công thức|do nạp|tick)[^()]*\)", "", s).replace("file ", "máy ")
+    return " ".join(c for c in re.split(r"(?<=\.)\s+", s) if not re.search(r"Chép đè|server|/place|[Dd]án ", c)).strip()
+
+
+# Số của mấy máy này chỉ đúng kèm điều kiện đo, nên viết lại câu và giữ điều kiện. Số vẫn đọc từ json.
+CONG_SUAT = {
+    "bot-xuong": (r"khoảng (\d+) giờ, ước tính.*?rương và thùng nhận khoảng ([\d.]+)/giờ",
+                  "Lúc đầu khoảng {1} bột xương vào rương; sau chừng {0} giờ chạy (ước tính) thì nhiều hơn"),
+    "blaze": (r"khoảng ([\d.\-]+) que quỷ lửa/giờ.*?khoảng (\d+) cấp XP",
+              "Khoảng {0} que quỷ lửa nếu chém liên tục bằng kiếm Looting III và Lưỡi Quét (đo bằng người chơi giả); "
+              "người thật chém thưa hơn thì ít hơn. Khoảng {1} cấp XP trong giờ đầu"),
+    "may-quai": (r"đặt thấp[^:]*: ([\d.\-]+) món/giờ", "Khoảng {0} món"),
+    "slime": (r"ban ngày ([\d.]+).*?ban đêm ([\d.]+)", "Khoảng {0} tới {1} cục slime, một người đứng ở ô treo máy"),
+    "ngoc": (r"khoảng ([\d.]+) bí", "Khoảng {0} bí, tự đem đổi được {0} ngọc"),
+}
+
+
+def cong_suat(ma):
+    s = MAY[ma].get("nangSuat", "")
+    if ma == "sach":
+        return "Mua bao nhiêu cũng được, giá không đổi"
+    if ma in CONG_SUAT:
+        m = re.search(CONG_SUAT[ma][0], s)
+        assert m, f"json máy {ma} đổi câu công suất, sửa lại CONG_SUAT"
+        return CONG_SUAT[ma][1].format(*m.groups())
+    s = gon(s)
+    return s[:1].upper() + s[1:]
+
+
+def buoc(ma):
+    return [g for b in re.split(r"(?:^|\s)\d\) ", MAY[ma].get("cachDung", "")) if (g := gon(b))]
+
+
+# Nhà sách: giá và danh sách đọc thẳng từ script dựng máy, không chép tay
+sys.path.insert(0, str(GOC / "tools" / "litematic"))
+import may_sach
+
+GIA_MENDING = may_sach.MENDING[0][3]
+DOI = " hoặc ".join(f"{n} {ten(x)}" for (x, n), _ in may_sach.DOI_NGOC).replace("Giấy", "giấy").replace("Sách", "sách")
+
 # ---------- Cẩm nang (written_book) ----------
 def t(s, **kieu):
     return {"text": s, **kieu}
@@ -254,18 +318,21 @@ CHU_DE = [
     ("Raid", "Khoảng 10 ngày chuông ở căn cứ lại sáng. Raid không tự tới: ai rung chuông thì mới đánh. Diệt 80% đợt là qua."),
     ("Raid (tiếp)", "Rung xong 2 phút quái tới. Trụ 20 phút là thắng. Cứ 3 đợt có 1 boss, không hạ kịp thì chỉ mất quà boss."),
     ("Nether, End", "Netherite nâng tiếp: sắt, vàng, lục bảo, kim cương. End: rồng Enderia rồi lấy Elytra."),
-    ("Phím tắt", "G: giờ làm gì?\nL: hành trình\nJ: bản đồ\nB: balo\nR / U: công thức\nK: tắt shader\nY: bảng đũa xây\n; ' : chiêu cưỡi rồng\nChuột giữa: xếp túi\nAlt + chuột phải: xoa đầu thú"),
+    ("Phím tắt", "G: giờ làm gì?\nL: hành trình\nJ: bản đồ, B: balo\nR / U: công thức\nK: tắt shader\nY: bảng đũa xây\n; ' : chiêu cưỡi rồng\nChuột giữa: xếp túi\nAlt+chuột phải: xoa thú"),
     ("Dịch chuyển", "/tp <tên bạn>: tới chỗ bạn.\n/nha: về nhà, đứng yên 3 giây.\nBấm G, Quay lại: về chỗ cũ trong 15 phút."),
     # ---- mới ở bản 1.0.0 ----
     ("Bảng Dự Án", "Ở căn cứ. Góp đá, gỗ, cát, kính, khối slime, ngọc, xương vào thùng, không lấy lại được. Đầy 3 thanh là có thưởng."),
     ("Quà boss", "Quà đủ mỗi boss 10 ngày game một lần: chọn 1 trong 3 sách. Có bạn hạ lần đầu thì cả đội được quà đủ."),
     ("Giáp", "Giáp mới chế có 1 dòng tốt. Đổi miễn phí 1 lần: G, Của tôi. Sách Đổi Mệnh ở đe cho chọn lại."),
-    ("Máy farm", "Mở dần. Đọc biển ở máy. Đánh quái một chỗ lâu thì hết kim cương, sách; đi chỗ khác là có."),
+    *((tieu, dau + "\n".join(f"• {TEN_MAY[m].removeprefix('Máy ').capitalize()}: {MAY_VIET[m][4]}" for m in ds)) for tieu, dau, ds in (
+        ("Máy farm", "Tới bằng cột cùng tên. Gạt cần để chạy.\n\n", ("da", "cat", "go", "bot-xuong")),
+        ("Máy farm (tiếp)", "", ("blaze", "may-quai", "slime", "ngoc")))),
+    ("Nhà sách", f"Cột {TEN_MAY['sach']}. {DOI} đổi 1 ngọc. Đứng sát quầy, cầm ngọc và 1 sách. Tu sửa (Mending): {GIA_MENDING} ngọc. Phép boss không bán."),
     ("Thang, nội thất", "Thang máy: 8 len quanh Ngọc Ender. Nhảy để lên, Shift để xuống. Bàn mộc: rìu, kéo, 4 ván."),
     ("Bản đồ, giờ", "Bản đồ web hiện vùng đã khám phá (bấm dưới). Vắng người hoặc cả nhóm treo máy ban ngày thì trời đứng yên."),
 ]
 # một trang sách hiện được 14 dòng nên mục lục chia 2 trang; trang nối không lên mục lục
-MUC = [(i, tieu) for i, (tieu, _) in enumerate(CHU_DE) if tieu != "Raid (tiếp)"]
+MUC = [(i, tieu) for i, (tieu, _) in enumerate(CHU_DE) if not tieu.endswith("(tiếp)")]
 TRANG_SACH = [["", t(dau + "\n", bold=True, color="dark_red"), *(nhay(tieu, i + 3) for i, tieu in muc)]
               for dau, muc in (("CẨM NANG DQ", MUC[:13]), ("MỤC LỤC (tiếp)", MUC[13:]))]
 for i, (tieu, chu) in enumerate(CHU_DE):
@@ -345,7 +412,8 @@ def cong_thuc(ma, ghi_chu="", ten_ra=None):
     if "pattern" in r:
         hang = [h.ljust(3) for h in r["pattern"]] + ["   "] * (3 - len(r["pattern"]))
         o = "".join(f'<i>{e(ten(r["key"][c])) if c != " " else ""}</i>' for h in hang for c in h)
-        than = f'<div class="luoi" role="img" aria-label="Lưới chế tạo {e(ten_ra)}">{o}</div>'
+        nl = [ten(r["key"][c]) for h in hang for c in h if c != " "]
+        than = f'<div class="luoi" role="img" aria-label="Lưới chế tạo {e(ten_ra)}: {e(", ".join(f"{nl.count(k)} {k}" for k in dict.fromkeys(nl)))}">{o}</div>'
     elif "smithing" in loai:
         than = f'<p>Bàn rèn: {e(ten(r["template"]))} + {e(ten(r["base"]))} + {e(ten(r["addition"]))}</p>'
     else:
@@ -404,13 +472,41 @@ TEN_NHANH = {"go": "Sinh tồn", "giuong": "Bếp", "da_dich_chuyen": "Dịch ch
 lo_trinh = "".join(f'<details class="nhom"><summary>{e(TEN_NHANH.get(g, n[0][2]))} ({len(n)} bước)</summary><ol>' +
                    "".join(f'<li class="muc"><b>{e(x[2])}</b>: {e(x[4])}</li>' for x in n) + "</ol></details>" for g, n in cha_nut.items())
 
+def the_may(ma):
+    _, dung, cam, bat, _ = MAY_VIET[ma]
+    hang = (("Ra món", MAY_VIET[ma][0]), ("Mỗi giờ", cong_suat(ma)), ("Đứng ở đâu", dung), ("Tay cầm", cam), ("Bật, tắt", bat),
+            ("Tới bằng cột", TEN_MAY[ma]))
+    return (f'<div class="may muc"><h3>{e(TEN_MAY[ma])}</h3><dl>' + "".join(f"<dt>{k}</dt><dd>{e(v)}</dd>" for k, v in hang) + "</dl>" +
+            f'<p class="nho">Biển ở máy ghi: {e(" · ".join(MAY[ma].get("bien", [])))}</p>' +
+            "<details><summary>Cách dùng từng bước</summary><ol>" + "".join(f"<li>{e(b)}</li>" for b in buoc(ma)) + "</ol></details></div>")
+
+
+def nha_sach():
+    ban = may_sach.danh_sach()
+    nhom = "".join(f'<details class="nhom"><summary>{e(t_.capitalize())} ({len(ds_)} cuốn)</summary><ul class="gia">' +
+                   "".join(f'<li class="muc">{e(n)} {may_sach.LA_MA[c]}: <b>{g}</b> ngọc</li>' for _, c, n, g in ds_) + "</ul></details>"
+                   for _, t_, _, ds_ in may_sach.NHOM_BAC + may_sach.NHOM_NAM)
+    return (ds(f"Tới bằng cột <b>{e(TEN_MAY['sach'])}</b>. Có {len(ban)} loại sách, đều ở cấp cao nhất, mua bao nhiêu cũng được.",
+               f"Chưa có ngọc: ở quầy đổi ngọc, {e(DOI)} đổi 1 ngọc lục bảo.",
+               f"<b>Tu sửa (Mending)</b>: {GIA_MENDING} ngọc và 1 sách thường, ở quầy đầu bên phải.",
+               "Mua: đứng sát quầy, cầm ngọc và sách thường, bấm chuột phải vào thủ thư. Biển trên quầy ghi tên, cấp, giá.") +
+            "<h3>Phép boss, nhà sách không bán</h3>" + ds(*(f"<b>{e(t_)}</b>: {e(', '.join(x))}." for t_, x in may_sach.CHUA_BAN)) +
+            "<h3>Bảng giá (mỗi cuốn thêm 1 sách thường)</h3>" + nhom)
+
+
 PHAN = [
     ("bat-dau", "Bắt đầu thế nào", ds(
         "Vào server lần đầu bạn nhận quyển <b>Cẩm nang DQ</b> và Sổ Tay Săn Boss.",
         "Bấm <b>L</b>, chọn tab <b>Hành trình DQ</b>. Làm xong một nút thì nút tiếp theo hiện ra, có thưởng XP và đồ.",
         "Không biết món này ghép sao? Mở túi, rê chuột vào món trong danh sách JEI rồi bấm <b>R</b> (công thức) hoặc <b>U</b> (dùng làm gì).",
         "Đồ bạn đã có từ trước: nút tương ứng tự sáng khi món còn trong người. Cất trong rương thì cầm ra lại.")),
-    ("moi", "Mới ở bản 1.0.0", ds(
+    ("moi", "Mới ở bản 1.0.3", ds(
+        "<b>Ai chưa cài lại gói mod từ chiều 24/12/2026 thì cài lại</b> ở <a href=\"/\">files.example.com</a>: gói cũ không vào được server, hoặc văng game khi có bạn khác vào cùng.",
+        "<b>Tới bạn</b>: bạn đứng ngay cạnh, quay mặt về phía bạn ấy. Bạn ấy đang ở trên cao thì bạn đứng ngay bên dưới. Tới xong bấm Quay lại được; nếu bạn vừa chết thì Quay lại vẫn đưa về chỗ chết.",
+        "<b>/nha khi chưa có giường</b>: về một chỗ cố định ở căn cứ.",
+        "<b>Nhà sách phép</b> có thêm quầy Đồ hiếm và Vũ khí hiếm.",
+        "<b>Máy gỗ</b>: thêm 2 thợ đổi gỗ, 16 gỗ sồi lấy 16 gỗ lạ.")),
+    ("co-tu-1", "Có từ bản 1.0", ds(
         "<b>Bấm G</b>: màn \"Giờ làm gì?\" (việc nên làm, rủ bạn, tới bạn, về nhà, quay lại, Của tôi). Không có mod thì gõ <code>/viec</code>.",
         "<b>Bảng Dự Án Chung</b> ở căn cứ: cả nhóm góp đá, gỗ khúc, cát, kính, khối slime, ngọc, xương vào thùng (chuột phải; ngồi Shift để góp hết). <b>Đồ góp không lấy lại được.</b> Còn ba thanh nữa: tìm công trình, chiến tích (thắng raid, hạ boss), khánh thành công trình tự xây. Đầy 3 thanh là qua chương và có thưởng: bay trong căn cứ, thêm vùng nhà, bay ở vùng đó, tên Kỳ Quan lên bản đồ.",
         "<b>Quay lại</b>: sau khi về nhà hoặc chết, bấm G rồi Quay lại để tới chỗ cũ, một lần, trong 15 phút.",
@@ -418,13 +514,15 @@ PHAN = [
         "<b>Quà boss</b>: mỗi boss cho quà đủ 10 ngày game một lần, kèm chọn 1 trong 3 cuốn sách (bấm dòng chat hoặc G, Của tôi). Trong đội có bạn hạ lần đầu (đã chơi từ 1 giờ) thì cả đội được quà đủ. Còn lại được nửa kinh nghiệm.",
         "<b>Giáp một dòng</b>: giáp mới chế có sẵn một dòng tốt (mũ: đào nhanh, áo: máu, quần: sát thương, giày: chạy), đổi miễn phí một lần ở G, Của tôi. Sách <b>Đổi Mệnh</b> đặt ở đe đưa món về dòng gốc để chọn lại, giữ cấp Cường Hoá. Giáp cũ nhiều dòng dùng sách này sẽ còn một dòng.",
         "<b>Độ khó từng người</b>: tính theo số ngày game bạn có mặt, không vượt bậc thế giới.",
-        "<b>Máy farm</b> mở dần. Biển ở mỗi máy ghi đứng đâu, cầm gì, lấy đồ ở đâu.",
+        "<b>Chín máy farm</b> dùng chung, miễn phí. Xem mục <a href=\"#may-farm\">Chín máy farm</a> và <a href=\"#nha-sach\">Nhà sách phép</a>.",
         "<b>Đồ hiếm</b>: đứng một chỗ đánh quái lâu thì chỗ đó không ra kim cương, sách nữa trong một lúc. Đi chỗ khác là có tiếp.",
         "<b>Bản đồ web</b>: <a href=\"/ban-do\">files.example.com/ban-do</a>, hiện vùng đã khám phá, cập nhật trễ 30-60 phút.",
         "<b>Đồng hồ nghỉ</b>: không ai online, hoặc cả nhóm treo máy ban ngày, thì trời đứng yên. Không phải server lỗi.",
         "<b>Thang máy</b>: 8 len quanh 1 Ngọc Ender. Đặt hai khối thẳng cột, đứng lên nhảy để lên, Shift để xuống.",
         "<b>Nội thất</b>: ghép Carpenter Bench (1 rìu, 1 kéo, 4 ván), đặt xuống rồi mở ra để làm bàn ghế.",
         "<b>Túi đồ</b>: chuột giữa để sắp xếp túi hoặc rương. Rê chuột vào hộp Shulker là thấy đồ bên trong.")),
+    ("may-farm", "Chín máy farm", '<p class="muc">Cả chín máy đã dựng sẵn, ai cũng dùng được. Mở một cột dịch chuyển bất kỳ rồi chọn tên máy. Số mỗi giờ đo trên máy thử, trên server thật có thể khác.</p><div class="ds-may">' + "".join(map(the_may, MAY_VIET)) + "</div>"),
+    ("nha-sach", "Nhà sách phép", nha_sach()),
     ("lo-trinh", "Lộ trình", lo_trinh),
     ("cong-thuc", "Công thức đáng chú ý", "".join(f'<div class="nhom"><h3>{e(t_)}</h3><div class="ds-ct">{"".join(o)}</div></div>' for t_, o in BANG)),
     ("boss", "Boss gọi bằng Obsidian Khóc", '<p class="muc">Tới đúng nơi, đặt một khối Obsidian Khóc, để lễ vật trong túi, tay cầm vật dẫn, ngồi (Shift) và chuột phải vào khối đó hai lần. Máu tăng theo số người; góp từ 3% sát thương là có phần thưởng. Xếp từ dễ tới khó.</p>' +
@@ -468,6 +566,15 @@ h4{margin:0 0 .4rem;font-size:.95rem}
 .ct small{display:block;margin-top:.4rem;color:var(--nho)}
 .luoi{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;max-width:14rem}
 .luoi i{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border:1px solid var(--vach);font-style:normal;font-size:.7rem;line-height:1.2;text-align:center;overflow-wrap:anywhere;padding:1px}
+.ds-may{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(20rem,100%),1fr));gap:.75rem}
+.may{border:1px solid var(--vach);padding:.8rem;min-width:0;font-size:.92rem}
+.may h3{margin:0 0 .5rem}
+.may dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem .75rem;margin:0}
+.may dt{color:var(--nho)}.may dd{margin:0;min-width:0}
+.may p{margin:.5rem 0 0}.may summary{margin-top:.5rem}.may ol{margin:.5rem 0 0}
+section ul.gia{columns:13rem;font-size:.92rem}section ul.gia li{margin:.2rem 0;break-inside:avoid}
+#len{position:fixed;right:1rem;bottom:1rem;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--chu);color:var(--nen);text-decoration:none;font-size:1.3rem;border:1px solid var(--nen)}
+section{scroll-margin-top:.5rem}
 .cuon{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:.88rem;line-height:1.4}
 th,td{border-bottom:1px solid var(--vach);padding:.45rem .5rem;text-align:left;vertical-align:top}
@@ -479,16 +586,30 @@ code{font-family:ui-monospace,monospace}
 JS = """
 const o = document.getElementById("tim"), rong = document.getElementById("khong-thay");
 const bo = s => s.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/đ/g, "d");
-o.addEventListener("input", () => {
-	const q = bo(o.value.trim());
-	for (const m of document.querySelectorAll(".muc")) m.hidden = q !== "" && !bo(m.textContent).includes(q);
-	for (const n of document.querySelectorAll(".nhom")) {
-		n.hidden = q !== "" && !n.querySelector(".muc:not([hidden])");
-		if (n.tagName === "DETAILS") n.open = q !== "";
+const loc = () => {
+	const q = bo(o.value.trim()), trung = x => q !== "" && bo(x.textContent).includes(q);
+	for (const s of document.querySelectorAll("section")) {
+		const caPhan = trung(s.querySelector("h2")); // trùng tiêu đề mục hay nhóm thì hiện cả mục, cả nhóm
+		for (const m of s.querySelectorAll(".muc")) {
+			const n = m.closest(".nhom");
+			m.hidden = q !== "" && !caPhan && !(n && trung(n.querySelector("h3,summary"))) && !trung(m);
+		}
+		for (const n of s.querySelectorAll(".nhom")) {
+			n.hidden = q !== "" && !n.querySelector(".muc:not([hidden])");
+			if (n.tagName === "DETAILS") n.open = q !== "";
+		}
+		s.hidden = q !== "" && !s.querySelector(".muc:not([hidden])");
 	}
-	for (const s of document.querySelectorAll("section")) s.hidden = q !== "" && !s.querySelector(".muc:not([hidden])");
 	rong.hidden = q === "" || !!document.querySelector("section:not([hidden])");
+};
+o.addEventListener("input", loc);
+// đang lọc mà bấm mục lục thì bỏ lọc trước, trình duyệt cuộn tới ngay sau đó
+document.addEventListener("click", ev => {
+	if (o.value && ev.target.closest('a[href^="#"]:not(#len)')) { o.value = ""; loc(); }
 });
+const len = document.getElementById("len"), cuon = () => { len.hidden = scrollY < 600; };
+addEventListener("scroll", cuon, { passive: true });
+cuon();
 """
 
 TRANG.write_text(f"""<!doctype html>
@@ -497,6 +618,7 @@ TRANG.write_text(f"""<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Hướng dẫn chơi server example.com</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
 {css}
 </style>
@@ -505,10 +627,11 @@ TRANG.write_text(f"""<!doctype html>
 <h1>Hướng dẫn chơi server example.com</h1>
 <p class="nho">Đi từ ngày đầu tới True Ending. Gõ vào ô dưới để tìm món, boss hay phép (không cần dấu).</p>
 <nav aria-label="Mục lục">{"".join(f'<a href="#{i}">{e(t_)}</a>' for i, t_, _ in PHAN)}</nav>
-<input id="tim" type="search" placeholder="Tìm: balo, waystone, raid..." aria-label="Tìm trong trang">
+<input id="tim" type="search" placeholder="Tìm: balo, máy farm, mending..." aria-label="Tìm trong trang">
 <p id="khong-thay" hidden>Không thấy gì. Thử từ ngắn hơn nhé.</p>
 {"".join(f'<section id="{i}"><h2>{e(t_)}</h2>{n}</section>' for i, t_, n in PHAN)}
 </main>
+<a id="len" href="#top" aria-label="Về đầu trang" hidden>↑</a>
 <script>{JS}</script>
 </html>
 """, encoding="utf-8", newline="\n")

@@ -54,6 +54,7 @@ public final class Bridge implements DedicatedServerModInitializer {
 
 	@Override
 	public void onInitializeServer() {
+		KhoaTen.dangKy(); // trước mọi lối thoát sớm: thiếu BRIDGE_TOKEN vẫn phải khoá
 		String t = System.getenv("BRIDGE_TOKEN");
 		if (t == null || t.length() < 16) {
 			LOG.warn("Thieu BRIDGE_TOKEN, khong mo cong quan tri");
@@ -270,6 +271,7 @@ public final class Bridge implements DedicatedServerModInitializer {
 			on.add(q);
 		});
 		o.add("online", on);
+		o.add("choMay", KhoaTen.dangCho(server.getPlayerList()));
 		return o;
 	}
 

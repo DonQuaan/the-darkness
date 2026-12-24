@@ -101,13 +101,25 @@ public final class LenhNguoiChoi {
 			return;
 		}
 		ServerLevel w = q.level();
-		Vec3 cho = choDung(w, p, q.position());
+		Vec3 cho = canhBan(w, p, q);
+		float yaw = q.getYRot(), pitch = q.getXRot();
+		if (cho != null) { // đứng lệch ra thì quay mặt về phía bạn
+			yaw = (float) Math.toDegrees(Math.atan2(cho.x - q.getX(), q.getZ() - cho.z));
+			pitch = 0;
+		} else if (p.getAbilities().mayfly) cho = choDung(w, p, q.position(), o -> DiChuyen.yen(w, o));
+		else cho = DiChuyen.choQuayLai(w, p, q.position()); // bạn đang bay cao thì xuống sàn bên dưới: Rơi chậm không đỡ nổi quá chừng 70 khối
 		if (cho == null) {
-			bao(p, q.getGameProfile().name() + " đang ở chỗ chật quá, chờ chút rồi thử lại nhé.", ChatFormatting.RED);
+			String ly = choDung(w, p, q.position(), o -> true) == null ? " đang ở chỗ chật quá" : " đang ở sát lửa, dung nham hoặc trên vực";
+			bao(p, q.getGameProfile().name() + ly + ", chưa tới được. Chờ bạn ấy sang chỗ khác rồi thử lại nhé.", ChatFormatting.RED);
 			return;
 		}
-		den(p, w, cho, q.getYRot(), q.getXRot());
+		boolean giuChet = DiChuyen.choChet(p.getUUID());
+		if (!giuChet) DiChuyen.ghiDiem(p); // để nút Quay lại đưa về chỗ vừa rời
+		boolean xuong = !p.getAbilities().mayfly && q.getY() - cho.y > DiChuyen.ROI_DUOC;
+		den(p, w, cho, yaw, pitch);
 		bao(p, "✦ Đã tới chỗ " + q.getGameProfile().name() + ".", ChatFormatting.GREEN);
+		if (xuong) bao(p, "Bạn ấy đang ở trên cao, bạn đứng ngay bên dưới.", ChatFormatting.YELLOW);
+		if (giuChet) bao(p, "Quay lại vẫn đưa bạn về chỗ vừa chết.", ChatFormatting.GRAY);
 		bao(q, "✦ " + p.getGameProfile().name() + " vừa tp tới chỗ bạn.", ChatFormatting.GREEN);
 		Bridge.LOG.info("[Tp] {} -> {}", p.getGameProfile().name(), q.getGameProfile().name());
 	}
@@ -125,12 +137,28 @@ public final class LenhNguoiChoi {
 		}
 	}
 
-	/** Chỗ gần đích mà người này đứng lọt, không kẹt trong khối (đích có thể đang bò hoặc bơi trong khe hẹp). */
-	private static Vec3 choDung(ServerLevel w, ServerPlayer p, Vec3 goc) {
-		return choDung(w, p, goc, o -> true);
+	/** Hướng đứng cạnh bạn, tính theo góc so với mặt bạn: sau lưng, rồi hai bên, rồi chéo sau. */
+	private static final float[] LECH = {180, 90, -90, 135, -135};
+
+	/**
+	 * Cách bạn 1-2 khối, cùng mặt sàn, từ chỗ bạn đi thẳng tới được (không xuyên tường) và an toàn. null = không có chỗ nào như vậy.
+	 */
+	private static Vec3 canhBan(ServerLevel w, ServerPlayer p, ServerPlayer q) {
+		var co = p.getDimensions(net.minecraft.world.entity.Pose.STANDING);
+		for (double xa : new double[] {1.5, 1}) {
+			for (float goc : LECH) {
+				Vec3 huong = Vec3.directionFromRotation(0, q.getYRot() + goc);
+				Vec3 v = q.position().add(huong.scale(xa));
+				AABB hop = co.makeBoundingBox(v).deflate(1e-7);
+				boolean thong = true;
+				for (double t = 0.25; t < xa; t += 0.25) thong &= w.noCollision(p, co.makeBoundingBox(q.position().add(huong.scale(t))).deflate(1e-7));
+				if (thong && w.noCollision(p, hop) && DiChuyen.coSan(w, p, v) && DiChuyen.yen(w, hop)) return v;
+			}
+		}
+		return null;
 	}
 
-	/** Như trên, thêm điều kiện cho hộp người đứng. */
+	/** Chỗ gần đích mà người này đứng lọt, không kẹt trong khối (đích có thể đang bò hoặc bơi trong khe hẹp), thêm điều kiện cho hộp người đứng. */
 	static Vec3 choDung(ServerLevel w, ServerPlayer p, Vec3 goc, Predicate<AABB> duoc) {
 		var co = p.getDimensions(net.minecraft.world.entity.Pose.STANDING);
 		for (int dy : new int[] {0, 1, -1, 2}) {

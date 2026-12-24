@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Thiếu mod thì hỏi trước khi nối, thay vì để game báo lỗi khó hiểu. */
+/** Gói mod khác bản mới nhất thì hỏi trước khi nối, thay vì để game báo lỗi khó hiểu. */
 @Mixin(ConnectScreen.class)
 abstract class ConnectScreenMixin {
 	@Inject(method = "startConnecting", at = @At("HEAD"), cancellable = true)
@@ -37,7 +37,7 @@ abstract class ConnectScreenMixin {
 				mc.gui.setScreen(parent);
 				ConnectScreen.startConnecting(parent, mc, address, data, quickPlay, transfer);
 			}
-		}, Component.literal("Thiếu " + thieu.size() + " mod để vào server"),
+		}, Component.literal(KiemMod.tieuDe(thieu.size())),
 				Component.literal(ds + "\n\nBấm Cài tự động rồi mở file vừa tải. Game sẽ tắt để cài, xong vào lại."),
 				Component.literal("Cài tự động"), Component.literal("Vẫn thử vào")));
 	}

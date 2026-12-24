@@ -7,6 +7,7 @@ import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.net.SocketAddress;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.WebSocket;
@@ -38,6 +39,11 @@ public final class Tunnel {
 		} catch (IOException e) {
 			return Optional.empty();
 		}
+	}
+
+	/** true: kết nối này đi qua cổng của đường hầm, tức là đang tới đúng server của mình. */
+	static synchronized boolean quaHam(SocketAddress xa) {
+		return listener != null && xa instanceof InetSocketAddress i && i.getAddress() != null && i.getAddress().isLoopbackAddress() && i.getPort() == listener.getLocalPort();
 	}
 
 	private static void accept(ServerSocket s) {

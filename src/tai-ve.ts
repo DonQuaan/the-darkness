@@ -6,6 +6,9 @@ interface EnvTai {
 }
 
 const ZIP = "mods-cho-ban-be.zip";
+const KHONG_CO = `<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Không có trang này</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>body{margin:0;padding:15vh 1.25rem;text-align:center;font:17px/1.6 system-ui,"Segoe UI",sans-serif;background:#fff;color:#111}a{color:inherit}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}}</style>
+<h1>Không có trang này</h1><p>Địa chỉ gõ sai hoặc trang đã đổi.</p><p><a href="/">Về trang tải mod</a></p></html>`;
 const BAN_DO = /^\/(ban-do(\/ct\.json)?|bd\/[a-z]+)$/; // không có /api: khu quản trị không mở ở tên miền này
 const TAI_XUONG = /\/([\w.+-]+\.(?:bat|ps1|mrpack|zip|jar))$/;
 
@@ -18,6 +21,7 @@ export default {
 			return Response.redirect(url.href, 301);
 		}
 		const duong = url.pathname;
+		if (duong === "/ban-do/") return Response.redirect(url.origin + "/ban-do" + url.search, 301);
 		if (BAN_DO.test(duong)) {
 			if (url.searchParams.has("qt")) return Response.redirect(url.origin + "/ban-do", 302);
 			// chỉ chuyển địa chỉ và IP người gọi (để giới hạn tần suất): khoá hay cookie gửi kèm không đi qua cửa này
@@ -25,7 +29,7 @@ export default {
 			return env.MC.fetch(new Request(url, { method: request.method, headers: ip ? { "cf-connecting-ip": ip } : {} }));
 		}
 		const res = duong === `/${ZIP}` ? await tuKho(request, env.KHO) : await env.TAI.fetch(request);
-		const out = new Response(res.body, res);
+		const out = res.status === 404 ? new Response(KHONG_CO, { status: 404, headers: { "content-type": "text/html; charset=utf-8" } }) : new Response(res.body, res);
 		out.headers.set("cache-control", "no-cache"); // luôn hỏi lại để có bộ mod mới nhất
 		out.headers.set("x-content-type-options", "nosniff");
 		out.headers.set("x-robots-tag", "noindex");

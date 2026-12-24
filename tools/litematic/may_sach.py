@@ -1,4 +1,4 @@
-"""Nhà sách phù phép: thủ thư đặt sẵn, bán đủ phép dân làng ở cấp cao nhất, kèm quầy đổi giấy/sách lấy ngọc.
+"""Nhà sách phù phép: thủ thư đặt sẵn, bán đủ mọi phép (trừ phép boss và phép nội bộ của mod) ở cấp cao nhất, kèm quầy đổi giấy/sách lấy ngọc.
 
     python tools/litematic/may_sach.py                 # xuất ra/sach.litematic, sach.nbt, sach.json
     python tools/litematic/thu.py tinh tools/litematic/may_sach.py lop
@@ -6,7 +6,9 @@
 Vì sao đứng yên mà không cần redstone: dân làng NoAI (không mất nghề, không đi, không tốn AI), Invulnerable (zombie, sét,
 boss không biến đổi được), giá cố định (priceMultiplier 0), quầy sâu 2 khối nên người chơi mua được mà Carry On không bê được.
 Ý tưởng "sảnh thủ thư" là thiết kế quen thuộc của cộng đồng; bố cục quầy này tự vẽ.
-Danh sách phép lấy từ registry server 26.4.1 (tag canbang:sach_thu_thu + dq:bac1 + 4 phép kho báu). Đổi mod thì sửa bảng dưới.
+Danh sách phép đối chiếu với registry server 26.4.1: mỗi phép hoặc đang bán, hoặc là phép boss (dq bậc 2-3), hoặc nội bộ
+(fate_anchor, function_only, rnt:internal, srg:explosion, svm_fs, blue:tr của Trims Overhaul,
+enchantable_staffs:magical_strengthening_weapon: mod gỡ ngay phép này nếu không phải do chính gậy phù lên, ép sách xong là mất). Đổi mod thì đối chiếu lại rồi sửa bảng dưới.
 """
 import json
 import sys
@@ -172,6 +174,31 @@ enchantable_staffs:reach 3 Reach 28
 enchantable_staffs:elemental_efficiency 2 Element Effic. 32
 magicalscepter:insight 3 Insight 32"""
 
+# Phép lấy từ công trình, đền, tháp và vài mod: giá cao hơn (56-64), lời nguyền vẫn 5 như các nguyền khác
+DO_HIEM = """moblassos:holding 3 Giữ dây lâu 60
+shields:evokering 3 Khiên gọi nanh 60
+shields:launching 3 Khiên hất bay 60
+shields:lifebound 2 Khiên hút máu 56
+nova_structures:antidote 1 Giải độc 56
+nova_structures:outreach 4 Tiếp cận xa 60
+nova_structures:traveler 3 Lữ khách 60
+nova_structures:wax_wings 1 Cánh sáp 56
+nova_structures:photosynthesis 1 Quang hợp 56
+enderzoology:repellent 4 Xua kẻ đánh 60
+nova_structures:hydro_veil 4 Màn che nước 60
+nova_structures:swift_soar 3 Bay nhanh 60
+nova_structures:conductivity_curse 1 Nguyền dẫn điện 5
+nova_structures:ghasted 3 Đạn Ghast 60
+nova_structures:gravity 3 Trọng lực 60
+nova_structures:power 5 Nỏ mạnh 64"""
+
+VU_KHI_HIEM = """nova_structures:aerials_bane 5 Diệt trên không 64
+nova_structures:illagers_bane 5 Diệt Illager 64
+nova_structures:spiteful 3 Hiềm khích 60
+nova_structures:wither_coated 3 Phủ Wither 60
+nova_structures:multishot 1 Bắn ba 56
+nova_structures:piercing 4 Tên xuyên thấu 60"""
+
 MENDING = [("minecraft:mending", 1, "Tu sửa", 56)]  # DanLang (quantri) tự nâng giá Mending dưới 48
 
 
@@ -186,8 +213,10 @@ def _bang(chu):
 
 # (mã nhóm, tên nhóm, màu sàn trước quầy, danh sách phép)
 NHOM_BAC = [("giap", "GIÁP", "light_blue_terracotta", _bang(GIAP)), ("cong_cu", "CÔNG CỤ", "lime_terracotta", _bang(CONG_CU)),
-            ("cung_no", "CUNG NỎ", "yellow_terracotta", _bang(CUNG_NO)), ("xerca", "ĐỒ XERCA", "orange_terracotta", _bang(XERCA))]
-NHOM_NAM = [("vu_khi", "VŨ KHÍ", "red_terracotta", _bang(VU_KHI)), ("gay", "GẬY PHÉP", "purple_terracotta", _bang(GAY))]
+            ("cung_no", "CUNG NỎ", "yellow_terracotta", _bang(CUNG_NO)), ("xerca", "ĐỒ XERCA", "orange_terracotta", _bang(XERCA)),
+            ("do_hiem", "ĐỒ HIẾM", "cyan_terracotta", _bang(DO_HIEM))]  # nhóm mới để cuối: nhà chỉ dài thêm về phía đông
+NHOM_NAM = [("vu_khi", "VŨ KHÍ", "red_terracotta", _bang(VU_KHI)), ("gay", "GẬY PHÉP", "purple_terracotta", _bang(GAY)),
+            ("vk_hiem", "VŨ KHÍ HIẾM", "pink_terracotta", _bang(VU_KHI_HIEM))]
 DOI_NGOC = [(("paper", 24), ("emerald", 1)), (("book", 4), ("emerald", 1))]
 LA_MA = {1: "I", 2: "II", 3: "III", 4: "IV", 5: "V"}
 CHUA_BAN = [("Bậc 2 (boss)", ["Huyết Khế", "Địa Chấn", "Mưa Sao", "Băng Lan", "Vòi Rồng", "Thiên Thạch", "Kỵ Sĩ", "Khiên Hồn",
@@ -303,19 +332,19 @@ def may():
         b.set((-1, 2, z), "stone_button[face=wall,facing=west,powered=false]")
         b.set((1, 2, z), "stone_button[face=wall,facing=east,powered=false]")
     b.sign((-1, 3, 7), ["", "NHÀ SÁCH", "PHÙ PHÉP", "bấm nút để vào"], huong="west", glow=True, mau="yellow")
-    b.sign((-1, 3, 8), ["Bán sách mọi", "phù phép", "Đổi giấy/sách", "lấy ngọc"], huong="west")
+    b.sign((-1, 3, 8), ["Bán đủ phép", "trừ phép boss", "Đổi giấy/sách", "lấy ngọc"], huong="west")
 
     # sảnh chờ: biển hướng dẫn hai bên (ô (1,2,6) và (1,2,10) đã là nút bấm)
     for (x, y), chu in zip(((2, 3), (2, 2), (3, 3), (3, 2)), (
             ["CÁCH MUA", "Đứng SÁT quầy", "bấm chuột phải", "vào thủ thư"],
             ["MỖI CUỐN TỐN", "ngọc + 1 sách", "thường (tự chế", "giấy + da)"],
-            ["DÃY TRÁI:", "giáp, công cụ,", "cung nỏ,", "đồ Xerca"],
+            ["DÃY TRÁI:", "giáp, công cụ,", "cung nỏ, Xerca,", "cuối: đồ hiếm"],
             ["◄ QUẦY ĐẦU", "bên trái:", "ĐỔI giấy/sách", "lấy ngọc"])):
         b.sign((x, y, 6), chu, huong="south")
     for (x, y), chu in zip(((2, 3), (2, 2), (3, 3), (3, 2)), (
             ["KHÔNG HẾT HÀNG", "giá không đổi,", "mua bao nhiêu", "cũng được"],
             ["GHÉP SÁCH", "bằng đe. Sách", "đã ở sẵn cấp", "cao nhất"],
-            ["DÃY PHẢI:", "vũ khí,", "gậy phép", ""],
+            ["DÃY PHẢI:", "vũ khí, gậy,", "cuối: vũ khí", "hiếm"],
             ["QUẦY ĐẦU ►", "bên phải:", "★ TU SỬA ★", "(Mending)"])):
         b.sign((x, y, 10), chu, huong="north")
 
@@ -327,7 +356,8 @@ def may():
     for tieu_de, ten_ds in CHUA_BAN:
         for k in range(0, len(ten_ds), 3):
             trang.append([tieu_de, *ten_ds[k:k + 3]])
-    trang.append(["Phép công trình", "(đền, tháp...):", "lấy từ rương,", "không bán"])
+    trang.append(["Magical", "Strengthening:", "gậy tự phù,", "không có sách"])  # phép tạm của gậy, ép từ sách thì mod gỡ ngay
+    assert len(trang) <= len(cho)
     for (y, z), chu in zip(cho, trang):
         b.sign((xb, y, z), chu, huong="west")
     for z in (6, 10):
@@ -346,11 +376,12 @@ def thong_tin(b):
             "yeuCauCho": (f"Thế giới thường, khoảng trống {'x'.join(map(str, b.size()))} (đông-tây x cao x bắc-nam), máy tự dọn khi dán. "
                           "Sàn là lớp dưới cùng: đặt góc thấp nhất thấp hơn mặt đất 1 khối để sàn ngang mặt đất, cửa quay về hướng tây. "
                           "Không cần nước, redstone hay người treo máy; nên đặt trong vùng Căn cứ."),
-            "nangSuat": f"{n_phep} phù phép ở cấp cao nhất, {n_dan} thủ thư; mua vô hạn, giá cố định (xem biển).",
+            "nangSuat": f"Bán {n_phep} phù phép ở cấp cao nhất (đủ mọi phép, trừ phép boss). Mua bao nhiêu cũng được, giá không đổi.",
             "msptThem": None,
             "cachDung": ("1) Bấm nút đá cạnh cửa sắt phía tây để vào. 2) Quầy đầu bên trái đổi 24 giấy = 1 ngọc, 4 sách thường = 1 ngọc; "
                          "quầy đầu bên phải bán Tu sửa (Mending). 3) Đứng sát quầy, bấm chuột phải vào thủ thư, mỗi cuốn tốn ngọc + 1 sách thường. "
-                         "4) Dãy trái: giáp, công cụ, cung nỏ, đồ Xerca; dãy phải: vũ khí, gậy phép; biển trên mỗi quầy ghi tên, cấp, giá. "
+                         "4) Dãy trái: giáp, công cụ, cung nỏ, đồ Xerca, cuối dãy là đồ hiếm; dãy phải: vũ khí, gậy phép, cuối dãy là vũ khí hiếm; "
+                         "biển trên mỗi quầy ghi tên, cấp, giá. "
                          "5) Phép dq bậc 2, 3 lấy từ boss (bảng cuối nhà). Admin dán: chép sach.nbt vào world/generated/thu/structure/, "
                          "chạy /place template thu:sach <x> <y> <z> đúng MỘT lần (chạy hai lần sẽ nhân đôi dân làng).")}
 

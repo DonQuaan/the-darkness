@@ -244,19 +244,7 @@
        }
       },
       {
-       "text": "Thang, nội thất\n",
-       "color": "dark_blue",
-       "click_event": {
-        "action": "change_page",
-        "page": 22
-       },
-       "hover_event": {
-        "action": "show_text",
-        "value": "Sang trang 22"
-       }
-      },
-      {
-       "text": "Bản đồ, giờ\n",
+       "text": "Nhà sách\n",
        "color": "dark_blue",
        "click_event": {
         "action": "change_page",
@@ -265,6 +253,30 @@
        "hover_event": {
         "action": "show_text",
         "value": "Sang trang 23"
+       }
+      },
+      {
+       "text": "Thang, nội thất\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 24
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 24"
+       }
+      },
+      {
+       "text": "Bản đồ, giờ\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 25
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 25"
        }
       }
      ],
@@ -662,7 +674,7 @@
        "color": "dark_red"
       },
       {
-       "text": "G: giờ làm gì?\nL: hành trình\nJ: bản đồ\nB: balo\nR / U: công thức\nK: tắt shader\nY: bảng đũa xây\n; ' : chiêu cưỡi rồng\nChuột giữa: xếp túi\nAlt + chuột phải: xoa đầu thú"
+       "text": "G: giờ làm gì?\nL: hành trình\nJ: bản đồ, B: balo\nR / U: công thức\nK: tắt shader\nY: bảng đũa xây\n; ' : chiêu cưỡi rồng\nChuột giữa: xếp túi\nAlt+chuột phải: xoa thú"
       },
       {
        "text": "\n\n"
@@ -808,7 +820,59 @@
        "color": "dark_red"
       },
       {
-       "text": "Mở dần. Đọc biển ở máy. Đánh quái một chỗ lâu thì hết kim cương, sách; đi chỗ khác là có."
+       "text": "Tới bằng cột cùng tên. Gạt cần để chạy.\n\n• Đá cuội: Đứng trước rương.\n• Cát: Bấm nút đổi loại.\n• Gỗ: Cầm rìu và mầm.\n• Bột xương: Đứng bệ kính."
+      },
+      {
+       "text": "\n\n"
+      },
+      {
+       "text": "« Mục lục\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 1
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 1"
+       }
+      }
+     ],
+     [
+      "",
+      {
+       "text": "Máy farm (tiếp)\n\n",
+       "bold": true,
+       "color": "dark_red"
+      },
+      {
+       "text": "• Quỷ lửa: Cầm kiếm chém.\n• Quái: Đứng yên ở biển.\n• Slime: Đứng ô có biển.\n• Ngọc lục bảo: Đem bí đổi ngọc."
+      },
+      {
+       "text": "\n\n"
+      },
+      {
+       "text": "« Mục lục\n",
+       "color": "dark_blue",
+       "click_event": {
+        "action": "change_page",
+        "page": 1
+       },
+       "hover_event": {
+        "action": "show_text",
+        "value": "Sang trang 1"
+       }
+      }
+     ],
+     [
+      "",
+      {
+       "text": "Nhà sách\n\n",
+       "bold": true,
+       "color": "dark_red"
+      },
+      {
+       "text": "Cột Nhà sách phép. 24 giấy hoặc 4 sách đổi 1 ngọc. Đứng sát quầy, cầm ngọc và 1 sách. Tu sửa (Mending): 56 ngọc. Phép boss không bán."
       },
       {
        "text": "\n\n"

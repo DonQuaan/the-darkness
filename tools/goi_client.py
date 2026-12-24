@@ -5,7 +5,7 @@ Gọi từ tools/mods.py. Chạy riêng để kiểm file đã đóng:  python t
 import hashlib, io, json, pathlib, random, struct, sys, urllib.request, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PACK_VERSION = "1.0.0"
+PACK_VERSION = "1.0.3"
 MC, LOADER = "26.4.1", "0.20.1"
 DATA_VERSION = 5141  # world_version của 26.4.1 (version.json trong client.jar)
 RP_FORMAT = (104, 0)  # pack_version.resource của 26.4.1
@@ -145,7 +145,7 @@ MỚI Ở BẢN NÀY
 * Cưỡi rồng: hai chiêu dời sang phím ; và ' (dấu chấm phẩy và dấu nháy).
 * Bản vẽ .litematic (BuildPrint): chép file vào thư mục schematics trong thư mục game, bấm Insert để mở bảng.
 * Bản đồ: bấm J. Danh sách điểm đánh dấu mở bằng nút ngay trong bản đồ đó.
-* Máy farm mở dần, đọc biển ở máy. Raid không tự tới: chuông sáng, ai rung thì mới đánh.
+* Chín máy farm dùng chung đã dựng sẵn, tới bằng cột dịch chuyển. Cách dùng: https://files.example.com/huong-dan . Raid không tự tới: chuông sáng, ai rung thì mới đánh.
 * Boss: vào lần đầu được phát Sổ Tay Săn Boss. Hạ boss lần đầu được thêm tim vĩnh viễn.
 * Hiệu ứng để mức nhẹ sẵn. Muốn tắt: Options > Video Settings > Particles = Minimal; máu và bụi trên màn hình tắt ở Mods > EnhancedVisuals; shader bật tắt bằng phím K.
 

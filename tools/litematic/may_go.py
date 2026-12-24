@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build import Build, ghep, tach  # noqa: E402
+from build import Build, Byte, Float, ghep, tach, trade  # noqa: E402
 import modun  # noqa: E402
 
 DE = "smooth_stone"
@@ -53,6 +53,11 @@ X_KHO = 62     # cột phễu đưa đồ hàng A xuống kho
 X_KHO_B = 39   # cột phễu đưa đồ hàng B xuống kho (khe giữa hai quầy)
 X_TRE = 67     # mép tây của tháp tre
 CAN = (-12, 1, BUS_Z)  # cần gạt tổng
+# Gỗ của mod không có quầy chặt: hai thợ ở đầu tây lối đi đổi gỗ sồi lấy chúng, mỗi thợ 10 loại
+GO_MOD = ([f"biomesoplenty:{t}_log" for t in ("fir", "pine", "maple", "redwood", "mahogany", "jacaranda", "palm", "willow", "dead", "magic")],
+          [f"biomesoplenty:{t}_log" for t in ("umbran", "empyreal", "origin_oak", "hellbark")]
+          + [f"ecologics:{t}_log" for t in ("coconut", "maple", "walnut", "azalea", "flowering_azalea")] + ["blockus:white_oak_log"])
+THO_Z = 13  # góc thợ đổi gỗ: sàn trống, không có mạch nổi, không chắn lối từ cần gạt tới quầy
 NGHI = Path(__file__).with_name("may_go_nghi.json")  # ô đổi khi gạt tắt: {"x,y,z": trạng thái | "air"}
 TANG_TRE = 6   # tầng tre; mỗi tầng 2 luống đôi x 14 cây
 
@@ -446,6 +451,57 @@ def ap_nghi(b):
             b.set(p, v, be=be if cu and cu[0] == tach(v)[0] else None)
 
 
+def tho_doi_go(b):
+    """Dân đứng yên, bất tử, im. Thẻ "dqmay." (mod tự thêm mã máy lúc đặt) nên không bế, không bắt đi được."""
+    for i, go in enumerate(GO_MOD):
+        x = -10 + 2 * i
+        b.villager((x, 1, THO_Z), "fletcher", level=5, noai=True, rot=180, name=f"Thợ đổi gỗ {i + 1}",
+                   offers=[trade(("oak_log", 16), (t, 16), toi_da=999999, xp=0, he_so=0.0) for t in go])
+        b.ent[-1]["nbt"].update(Invulnerable=Byte(1), Silent=Byte(1), Tags=["dqmay.go"])
+    for x, chu in ((-11, ["THỢ ĐỔI GỖ", "16 gỗ sồi =", "16 gỗ lạ, đổi", "mãi không hết"]),
+                   (-9, ["THỢ 1", "linh sam, thông", "phong, cọ, liễu", "và 5 loại nữa"]),
+                   (-7, ["THỢ 2", "dừa, óc chó", "sồi trắng", "và 7 loại nữa"])):
+        _bien(b, (x, 1, THO_Z), chu, rot=8)
+
+
+def _snbt(v):
+    if isinstance(v, dict):
+        return "{" + ",".join(f"{k}:{_snbt(x)}" for k, x in v.items()) + "}"
+    if isinstance(v, (list, tuple)):
+        return "[" + ",".join(map(_snbt, v)) + "]"
+    if isinstance(v, str):
+        return json.dumps(v, ensure_ascii=False)
+    duoi = {"Byte": "b", "Float": "f"}.get(type(v).__name__, "")
+    return f"{int(v) if duoi == 'b' else v}{duoi}"
+
+
+def lenh_them_goc(m, id_may="m8"):
+    """Thêm góc thợ đổi gỗ vào máy gỗ ĐÃ đặt (không gỡ máy): lệnh toạ độ tuyệt đối theo vi-tri.json, chạy lại không nhân đôi dân."""
+    goc = json.loads(Path(__file__).with_name("vi-tri.json").read_text(encoding="utf-8"))["go"]["goc"]
+    lo, _ = m.bbox()
+    that = lambda p: [goc[i] + p[i] - lo[i] for i in range(3)]
+    o = sorted(p for p, (ten, _) in m.o.items() if ten.endswith("_sign") and p[2] == THO_Z and -12 < p[0] < -6)
+    x, z = [that(p)[0] for p in o], that(o[0])[2]
+    vung = f"{min(x)} {z} {max(x)} {z}"
+    ra = [f"forceload add {vung}", "kill @e[type=minecraft:villager,tag=dqmay.go]"]
+    for p in o:
+        st = ghep(*m.o[p])
+        chu = {k: v for k, v in m.be[p].items() if k != "id"}
+        ra.append(f"setblock {' '.join(map(str, that(p)))} {st}{_snbt(chu)} keep") # keep: ô đã có khối của người chơi thì không đè
+    dan = [e for e in m.ent if "dqmay.go" in e["nbt"].get("Tags", ())]
+    for i, e in enumerate(dan, 1):
+        nbt = {k: v for k, v in e["nbt"].items() if k != "Offers"} | {"Rotation": [Float(e["yaw"]), Float(0)], "Tags": [f"dqmay.{id_may}", "dqmay.go", f"dqmay.go.{i}"]}
+        cho = " ".join(f"{goc[k] + e['pos'][k] - lo[k]:.1f}" for k in range(3))
+        ra.append(f"summon minecraft:villager {cho} {_snbt(nbt)}")
+        # mỗi trao đổi một dòng: gộp vào summon thì quá dài cho đường lệnh (rcon khoảng 1.400 byte)
+        for t in e["nbt"]["Offers"]["Recipes"]:
+            ra.append(f"data modify entity @e[type=minecraft:villager,tag=dqmay.go.{i},limit=1] Offers.Recipes append value {_snbt(t)}")
+    ra.append(f"forceload remove {vung}")
+    assert max(len(d.encode()) for d in ra) <= 1400, "lệnh quá dài"
+    Path(__file__).with_name("them-goc-go.txt").write_text("\n".join(ra) + "\n", encoding="utf-8", newline="\n")
+    return ra
+
+
 def may(nghi=True):
     b = Build("may-go", author="the-darkness", desc="12 quầy gỗ + tháp tre, chung phòng kho 57 rương đôi")
     # quầy
@@ -575,6 +631,7 @@ def may(nghi=True):
             for z in range(CACH + 6, CACH + 9):
                 if (x, y, z) not in b.o:
                     b.reserve((x, y, z), (x, y, z), "cây đước mọc lấn")
+    tho_doi_go(b)
     if nghi:
         ap_nghi(b)
     return b
@@ -607,10 +664,14 @@ def doc_nghi(host):
     ban.bo_bot()
 
 
-NANG_SUAT = ("Đo bằng client Minecraft thật giữ phím (rìu netherite Hiệu suất V, Không vỡ III, đủ mod), một người, khúc gỗ/giờ vào kho, "
-             "trong ngoặc là số tick đã đo: dương 7220 (9000), anh đào 6240 (3600), sồi nhạt 6030 (9900), sồi đen 5820 (9900), đước 5570 (25300) kèm khoảng 8000 rễ, "
-             "vân lam 5410 (8100), sồi 5360 (4500), đỏ thẫm 5180 (16200), rừng rậm 4630 (9000), vân sam 4020 (3600), "
-             "keo 3990 (3600), bạch dương 3720 (4500); tháp tre chạy kèm 5930 (111000). Từng cửa sổ 900 tick dao động mạnh (cây to nhỏ ngẫu nhiên; đước có lúc trồng chồng lên cây chưa đổ, chậm hẳn 1-2 phút rồi tự hết).")
+# Số đo bằng client thật giữ phím (rìu netherite Hiệu suất V, đủ mod), khúc/giờ (số tick đo): dương 7220 (9000), anh đào 6240 (3600),
+# sồi nhạt 6030 (9900), sồi đen 5820 (9900), đước 5570 (25300) kèm khoảng 8000 rễ, vân lam 5410 (8100), sồi 5360 (4500), đỏ thẫm 5180 (16200),
+# rừng rậm 4630 (9000), vân sam 4020 (3600), keo 3990 (3600), bạch dương 3720 (4500); tre chạy kèm 5930 (111000).
+# Số đo bằng client thật giữ phím (rìu netherite Hiệu suất V, đủ mod), khúc/giờ (số tick đo): dương 7220 (9000), anh đào 6240 (3600),
+# sồi nhạt 6030 (9900), sồi đen 5820 (9900), đước 5570 (25300) kèm khoảng 8000 rễ, vân lam 5410 (8100), sồi 5360 (4500), đỏ thẫm 5180 (16200),
+# rừng rậm 4630 (9000), vân sam 4020 (3600), keo 3990 (3600), bạch dương 3720 (4500); tre chạy kèm 5930 (111000).
+NANG_SUAT = ("Một người chặt được khoảng 3.700 đến 7.200 khúc gỗ mỗi giờ tùy loại gỗ; tháp tre tự chạy thêm khoảng 5.900 tre mỗi giờ. "
+             "Gỗ của mod (20 loại) thì đem gỗ sồi đổi ở thợ đổi gỗ, 16 đổi 16.")
 CACH_DUNG = (
     "1) Cần gạt tổng ở đầu tây lối đi: đặt xong máy đang TẮT, gạt cần để chạy, gạt lại để tắt (quầy đứng, tre ngừng lớn). "
     "2) Chọn quầy, lấy mầm (nấm) ở rương cạnh hố đứng: một chồng để tay phụ, vài chồng nữa bỏ trong túi (mod Stack Refill tự lấy thêm; "
@@ -625,7 +686,9 @@ CACH_DUNG = (
     "Sồi đen, sồi nhạt còn tốn khoảng 1.000 mầm/giờ: 3 chỗ rương mầm quanh cây đổ sẵn đủ khoảng 6 giờ (ước tính), vơi thì đổ thêm. "
     "6) Rìu gần hỏng thì mod thôi đổ cây (không làm vỡ rìu): khoảng 6.000 khúc mỗi rìu kim cương, 8.000 khúc mỗi rìu netherite (ước tính theo độ bền), nên có Sửa chữa hoặc rìu dự phòng. "
     "7) Kho ở tầng dưới, xuống bằng thang giữa lối đi: hàng bắc, hàng nam mỗi hàng một kho, đước có thêm kho riêng, tre riêng; đầy thì đồ thừa rơi vào lava. "
-    "Hai người chặt cùng lúc thì mỗi người một hàng. 8) Tháp tre ở đầu đông tự chạy khi có người trong tầm 96 khối.")
+    "Hai người chặt cùng lúc thì mỗi người một hàng. 8) Tháp tre ở đầu đông tự chạy khi có người trong tầm 96 khối. "
+    "9) Muốn gỗ lạ (linh sam, phong, cọ, dừa, sồi trắng...): ở đầu tây lối đi có 2 thợ đổi gỗ, bấm chuột phải vào thợ, "
+    "đưa 16 gỗ sồi lấy 16 gỗ lạ, đổi bao nhiêu lần cũng được.")
 YEU_CAU = ("Thế giới thường, ngoài trời. Khoảng trống 94 x 43 x 39 (đông-tây x cao x bắc-nam), máy tự dọn khi dán. Đặt góc thấp nhất "
            "ngay trên mặt đất: kho ở sát đất, sàn quầy cao hơn 12 khối. Cả máy nằm trong tầm mô phỏng 6 chunk của một người đứng ở quầy. "
            "Không đặt ván, phiến, bậc thang, cửa, cửa sập sát cây hay rễ: mod tưởng cây dính vào nhà nên không đổ.")
@@ -661,3 +724,4 @@ if __name__ == "__main__":
         print("đã chốt hướng nối:", ban.chot_state())
     print(m.stats())
     print("đã xuất:", xuat(m))
+    print("lệnh thêm góc thợ đổi gỗ tại chỗ:", len(lenh_them_goc(m)))

@@ -2,6 +2,7 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>Bản đồ server</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--nen:#000;--mat:#0c0d0f;--vien:#2c2f36;--vien2:#4a4f59;--chu:#f2f3f5;--mo:#9aa0ab;--do:#ff5a5a;--vang:#ffd54a;--mono:ui-monospace,Consolas,monospace}
@@ -32,8 +33,11 @@ h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mo);
 .kiem{display:flex;gap:8px;align-items:center;font-size:12px;cursor:pointer}.kiem input{width:16px;height:16px;accent-color:#fff}
 #tim{width:100%}
 #cap{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-#cap button{display:flex;align-items:center;gap:6px;padding:4px 8px;font-size:12px;text-align:left;opacity:.45}
-#cap button[aria-pressed=true]{opacity:1;background:var(--mat);color:var(--chu);border-color:var(--vien2)}
+#cap button{display:flex;align-items:center;gap:6px;padding:4px 8px;font-size:12px;text-align:left;color:var(--mo);border-style:dashed}
+#cap button[aria-pressed=true]{background:var(--mat);color:var(--chu);border-color:var(--vien2);border-style:solid}
+#cap button[aria-pressed=false] canvas{opacity:.4}
+#antt{font-size:12px;text-align:left}
+#lienket{gap:14px}#lienket a{color:var(--mo)}
 #cap canvas{width:20px;height:20px;flex:none}#cap span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cap em{font-style:normal;color:var(--mo);font-family:var(--mono);font-size:11px}
 #nhom{flex:1;min-width:0}
 #ds{list-style:none}
@@ -121,6 +125,7 @@ input[type=search],input[type=number],select{font-size:16px}
 <div id="than">
 <div class="muc">
 <div class="dau"><h2>Bản đồ</h2><span id="tt" class="nho mo" role="status">…</span></div>
+<div class="hang nho" id="lienket" hidden><a href="https://files.example.com/">Tải mod</a><a href="https://files.example.com/huong-dan">Hướng dẫn</a></div>
 <select id="chieu" aria-label="Chiều"></select>
 <form id="fquet" hidden>
 <select id="tam" aria-label="Tâm quét"><option value="base">Quanh căn cứ</option><option value="spawn">Quanh điểm sinh</option><option value="xz">Toạ độ nhập tay</option></select>
@@ -132,6 +137,7 @@ input[type=search],input[type=number],select{font-size:16px}
 </div>
 <div class="muc">
 <div class="dau"><h2>Công trình</h2><span id="dem" class="nho mo so"></span></div>
+<button type="button" id="antt" hidden></button>
 <input type="search" id="tim" placeholder="Tìm theo tên (không cần dấu)" aria-label="Tìm công trình theo tên">
 <div id="cap" role="group" aria-label="Lọc theo cấp độ khó"></div>
 <div class="hang"><button type="button" id="boss" aria-pressed="false">Chỉ nơi có boss</button><select id="nhom" aria-label="Loại công trình"><option value="">Mọi loại</option></select></div>
@@ -212,12 +218,16 @@ function khoa(hoi) {
   return k || '';
 }
 async function goi(duong, q, body) {
-  const dau = {};
-  if (QT) dau['x-admin-key'] = encodeURI(khoa(false));
+  const dau = {}, k = khoa(false);
+  if (QT) dau['x-admin-key'] = encodeURI(k);
   if (body) dau['content-type'] = 'application/json';
   const url = duong + (q ? '?' + new URLSearchParams(q) : '');
   const r = await fetch(url, { method: body ? 'POST' : 'GET', headers: dau, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(25000) });
-  if (r.status === 401) { saiKhoa = true; localStorage.removeItem('mckey'); capNhatPhu(); throw new Error('Sai khóa quản trị'); }
+  if (r.status === 401) {
+    // câu trả lời trễ của khoá cũ thì thôi, đừng xoá khoá mới vừa nhập
+    if (khoa(false) === k) { saiKhoa = true; localStorage.removeItem('mckey'); capNhatPhu(); }
+    throw new Error('Sai khóa quản trị');
+  }
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.error || 'Lỗi ' + r.status);
   return j;
@@ -746,6 +756,9 @@ function veDanhSach() {
   }
   $('dsdem').textContent = list.length > 100 ? '100 / ' + trongSo(list.length) : trongSo(list.length);
   $('dem').textContent = trongSo(list.length) + ' / ' + trongSo(ds.length);
+  // cảnh trang trí tắt sẵn: nói rõ đang ẩn bao nhiêu (tính cả ô tìm, loại, boss đang chọn)
+  const q = khongDau(loc.tim.trim()), an = loc.cap.has(0) ? 0 : ds.filter(p => p.cap === 0 && (!loc.boss || p.boss) && (!loc.nhom || p.nhom === loc.nhom) && (!q || p.khoaTim.includes(q))).length;
+  $('antt').hidden = !an; $('antt').textContent = 'đang ẩn ' + trongSo(an) + ' cảnh trang trí, bấm để hiện';
   const rong = $('dsrong');
   rong.hidden = list.length > 0;
   if (!list.length) rong.textContent = sanSang === false ? 'Server đang tắt nên chưa có danh sách.' : ds.length ? 'Không công trình nào khớp bộ lọc. Bật thêm cấp hoặc xoá chữ tìm.' : !info || !info.xong ? 'Đang quét, công trình sẽ hiện dần…' : QT ? 'Không có công trình nào trong vùng quét.' : 'Chưa công trình nào nằm trong vùng đã khám phá.';
@@ -972,7 +985,8 @@ function capNhatPhu() {
   nutPhu = null;
   if (saiKhoa || (QT && !khoa(false))) {
     dau = saiKhoa ? 'Sai khóa quản trị' : 'Cần khóa quản trị'; chuP = 'Nhập khóa để xem bản đồ đầy đủ.'; nutChu = 'Nhập khóa';
-    nutPhu = () => { saiKhoa = false; localStorage.removeItem('mckey'); if (khoa(true)) { O.clear(); batDau(); } capNhatPhu(); };
+    // khoá sai đã bị xoá lúc nhận 401, nên khoá còn lưu là khoá vừa nhập ở trang quản trị: thử nó trước, không có mới hỏi
+    nutPhu = () => { saiKhoa = false; if (khoa(true)) { O.clear(); batDau(); } capNhatPhu(); };
   } else if (sanSang === false) {
     // còn bản đồ đã tải thì vẫn cho xem, chỉ báo ở dòng trạng thái
     if (!ds.length && ![...O.values()].some(o => o.pal)) { dau = 'Server đang tắt'; chuP = QT ? 'Bản đồ tính bằng chính server. Bật server ở tab Điều khiển, trang này tự tải khi server chạy.' : 'Bản đồ tính bằng chính server. Khi có người bật server, trang này tự tải lại.'; }
@@ -1221,6 +1235,7 @@ $('mbiome').oninput = $('mdia').oninput = e => { lop[e.target.id] = Number(e.tar
 $('toi').onchange = () => { lop.toi = $('toi').checked; capNhatLop(); };
 $('tim').oninput = () => { loc.tim = $('tim').value; locLai(false); };
 $('tim').onfocus = () => mo(true);
+$('antt').onclick = () => { loc.cap.add(0); luu(); locLai(true); };
 $('boss').onclick = () => { loc.boss = !loc.boss; $('boss').setAttribute('aria-pressed', loc.boss); locLai(false); };
 $('nhom').onchange = () => { loc.nhom = $('nhom').value; locLai(false); };
 $('to').onclick = () => phongEm(1.6, W / 2, H / 2);
@@ -1241,6 +1256,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { lu
 // ---------- Khởi động ----------
 (async () => {
   $('fquet').hidden = !QT;
+  $('lienket').hidden = QT;
   $('ktoi').hidden = !QT;
   document.querySelector('[data-nguon="song"]').hidden = !QT;
   if (!QT) lop.toi = false;

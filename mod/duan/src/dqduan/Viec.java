@@ -17,27 +17,34 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.BooleanSupplier;
+import java.util.function.Consumer;
+import java.util.function.Function;
 import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.DisplayInfo;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import org.jspecify.annotations.Nullable;
 
 /** Phím G (màn "viec"): ba thẻ, năm nút, màn Của tôi, ba dòng lúc vào và Có gì mới. Chỉ tính khi có người mở hoặc vào game. */
 final class Viec {
 	/** Bản server đang chạy; đổi số này thì màn Có gì mới hiện lại một lần. */
-	static final String BAN = "1.0.0";
+	static final String BAN = "1.0.3";
 	/** Tối đa 6 dòng: người không có mod client nhận cả khối trong chat, dài hơn là dòng đầu trôi mất. */
 	static final List<String> CO_GI_MOI = List.of(
-		"Bấm G: xem giờ làm gì, rủ bạn, tới bạn. Gõ /nha để về nhà. Nút Quay lại đưa về chỗ cũ trong 15 phút.",
-		"Vắng người hoặc cả nhóm treo máy ban ngày thì trời đứng yên. Cột dịch chuyển ai đặt cũng dùng chung.",
-		"Căn cứ có Bảng Dự Án: cả nhóm góp đồ lấy thưởng, đồ góp không lấy lại được. Raid: ai rung chuông mới đánh.",
-		"Máy farm mở dần, đọc biển ở máy. Đánh quái một chỗ lâu thì hết đồ hiếm, đi chỗ khác là có tiếp.",
+		"Bấm G: xem giờ làm gì, rủ bạn, tới bạn. Gõ /nha để về nhà. Quay lại: về chỗ vừa rời hoặc chết, 1 lần, 15 phút.",
+		"Vắng người hoặc treo máy ban ngày thì trời đứng yên. Đánh quái một chỗ lâu thì hết đồ hiếm, đổi chỗ là có.",
+		"Bảng Dự Án ở căn cứ: góp đồ lấy thưởng, đã góp không lấy lại được. Raid: ai rung chuông mới đánh.",
+		"Máy farm đã đủ 9: tới bằng Cột dịch chuyển, gạt cần để bật, đi nhớ tắt. Nhà sách bán đủ phép, trừ phép boss.",
 		"Đũa xây: bảng Y, ghim End, huỷ chọn Home, bảng khối ]. Chiêu khi cưỡi rồng dời sang phím ; và '.",
-		"Chuột giữa để sắp xếp túi, rương. Đào quặng giữ Shift vỡ cả mạch. Boss: chọn 1 trong 3 sách. Giáp mới: một dòng tốt.");
+		"Chuột giữa xếp túi, rương. Đào quặng giữ Shift vỡ cả mạch. Boss: chọn 1 trong 3 sách. Giáp mới: một dòng tốt.");
 	private static final long HAN_RU = 5 * 60_000L;
 
 	/** Một thẻ: chữ, biểu tượng, nút. */
@@ -51,6 +58,10 @@ final class Viec {
 	private static final Map<UUID, Hen> HEN = new HashMap<>();
 	private static final Map<UUID, Long> LAN_RU = new HashMap<>();
 	private static final Map<UUID, String> XEM_BOSS = new HashMap<>();
+	/** Bộ tự kiểm thay: người giả không nằm trong danh sách người chơi, máy thử không có webhook. */
+	static Function<MinecraftServer, List<ServerPlayer>> dsNguoi = s -> s.getPlayerList().getPlayers();
+	static BooleanSupplier coDiscord = Discord::san;
+	static Consumer<ServerPlayer> chuong = p -> p.connection.send(new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_BELL, SoundSource.PLAYERS, p.getX(), p.getY(), p.getZ(), 0.8f, 1, 0));
 
 	private Viec() {}
 
@@ -84,7 +95,7 @@ final class Viec {
 	}
 
 	private static List<ServerPlayer> banBe(ServerPlayer p) {
-		return p.level().getServer().getPlayerList().getPlayers().stream().filter(x -> x != p && !x.getUUID().equals(p.getUUID()) && !x.isSpectator()).toList();
+		return dsNguoi.apply(p.level().getServer()).stream().filter(x -> x != p && !x.getUUID().equals(p.getUUID()) && !x.isSpectator()).toList();
 	}
 
 	/** Thanh chưa đầy có tỷ lệ thấp nhất: 0 góp, 1 tìm, 2 chiến tích, 3 xây; -1 nếu không còn. */
@@ -235,7 +246,7 @@ final class Viec {
 		ManHinh.dangKy("toi", (p, n) -> bam(p, "toi", n), p -> {
 			Man m = new Man("toi", "Tới bạn");
 			List<ServerPlayer> ban = banBe(p);
-			if (ban.isEmpty()) m.them(Khoi.dong("Chưa có bạn nào đang chơi. Bấm Rủ để gọi bạn."));
+			if (ban.isEmpty()) m.them(Khoi.dong("Chưa có bạn nào đang chơi. " + (coDiscord.getAsBoolean() ? "Bấm Quay về rồi bấm Rủ để nhắn lên Discord." : "Có bạn vào thì tên hiện ở đây.")));
 			ban.forEach(b -> m.them(Khoi.muc(b.getGameProfile().name()).nut("toi:" + b.getUUID(), "Tới")));
 			return m.nut("viec", "Quay về");
 		});
@@ -326,11 +337,22 @@ final class Viec {
 			DqDuan.bao(p, "Vừa rủ rồi. 5 phút mới rủ được một lần.", ChatFormatting.GRAY);
 			return;
 		}
+		List<ServerPlayer> ban = banBe(p);
+		// vắng mà không có Discord thì chẳng ai nhận được: nói thật và không tính vào hạn 5 phút
+		if (ban.isEmpty() && !coDiscord.getAsBoolean()) {
+			DqDuan.bao(p, "Chưa có ai khác đang chơi nên chưa rủ được ai.", ChatFormatting.GRAY);
+			return;
+		}
 		LAN_RU.put(p.getUUID(), System.currentTimeMillis());
 		String ten = p.getGameProfile().name();
-		for (ServerPlayer b : banBe(p)) b.sendSystemMessage(DqDuan.hien(ten + " rủ mọi người chơi cùng!", ChatFormatting.GOLD).append(DqDuan.nut("Tới ngay", "/dq toi " + ten)));
-		DqDuan.bao(p, "Đã rủ cả nhóm.", ChatFormatting.GREEN);
-		Discord.gui("Có người đang rủ chơi trên server!"); // không ghi tên ai
+		for (ServerPlayer b : ban) {
+			b.sendSystemMessage(DqDuan.hien(ten + " rủ mọi người chơi cùng!", ChatFormatting.GOLD).append(DqDuan.nut("Tới ngay", "/dq toi " + ten)));
+			// một dòng chat dễ trôi mất: thêm chữ trên thanh đồ và tiếng chuông
+			b.sendOverlayMessage(Component.literal(ten + " rủ bạn chơi cùng! Bấm T rồi bấm Tới ngay.").withStyle(ChatFormatting.GOLD));
+			chuong.accept(b);
+		}
+		DqDuan.bao(p, ban.isEmpty() ? "Chưa có ai đang chơi, đã nhắn lên Discord." : "Đã rủ cả nhóm.", ChatFormatting.GREEN);
+		if (coDiscord.getAsBoolean()) Discord.gui("Có người đang rủ chơi trên server!"); // không ghi tên ai
 		SoDo.ghi("ru", p.getUUID(), null);
 	}
 

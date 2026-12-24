@@ -14,9 +14,14 @@ public final class Discord {
 
 	private Discord() {}
 
+	/** Có gửi được không: công tắc "discord" bật và đã có webhook. */
+	public static boolean san() {
+		return CongTac.bat("discord") && hopLe(WEBHOOK);
+	}
+
 	/** Gửi ở luồng ảo; thiếu webhook hoặc tắt công tắc "discord" thì im lặng bỏ qua. */
 	public static void gui(String tin) {
-		if (!CongTac.bat("discord") || !hopLe(WEBHOOK) || tin == null || tin.isBlank()) return;
+		if (!san() || tin == null || tin.isBlank()) return;
 		Thread.ofVirtual().name("dqchung-discord").start(() -> {
 			try (HttpClient c = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build()) {
 				var yc = HttpRequest.newBuilder(URI.create(WEBHOOK.trim())).timeout(Duration.ofSeconds(10))

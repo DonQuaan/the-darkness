@@ -65,6 +65,13 @@ final class TuKiem {
 			if (tin != null) tin.add(c);
 		}
 
+		final List<String> tren = new ArrayList<>();
+
+		@Override
+		public void sendOverlayMessage(Component c) {
+			if (tren != null) tren.add(c.getString());
+		}
+
 		String cuoi() {
 			return tin.isEmpty() ? "" : tin.getLast().getString();
 		}
@@ -636,7 +643,7 @@ final class TuKiem {
 		CongTac.dat("g1.the", true);
 		String coGiMoi = String.join("\n", Viec.CO_GI_MOI);
 		List<String> phai = List.of("Bấm G", "Bảng Dự Án", "không lấy lại được", "chuông", "/nha", "Quay lại", "Máy farm", "1 trong 3", "một dòng tốt", "giữ Shift", "bảng Y", "ghim End",
-			"Home", "bảng khối ]", "; và '", "hết đồ hiếm", "trời đứng yên", "Cột dịch chuyển", "Chuột giữa");
+			"Home", "bảng khối ]", "; và '", "hết đồ hiếm", "trời đứng yên", "Cột dịch chuyển", "Chuột giữa", "đủ 9", "gạt cần", "nhớ tắt", "Nhà sách");
 		kiem("Co gi moi toi da 6 dong, du cac dieu phai noi", Viec.CO_GI_MOI.size() <= 6 && phai.stream().allMatch(coGiMoi::contains), Viec.CO_GI_MOI.size() + " dong, thieu "
 			+ phai.stream().filter(x -> !coGiMoi.contains(x)).toList());
 		nhatCuoi(a);
@@ -644,9 +651,7 @@ final class TuKiem {
 		Viec.chao(a, System.currentTimeMillis() - 4 * So.NGAY_MS);
 		kiem("vao sau 4 ngay: ba dong + ke nhom da lam gi", a.tin.size() >= 5 && a.tin.stream().anyMatch(c -> c.getString().contains("Lâu rồi mới gặp")), a.tin.size());
 		kiem("moi dong chat co dau qt:hien", a.tin.stream().allMatch(c -> "qt:hien".equals(c.getStyle().getInsertion())), a.tin.stream().map(c -> c.getStyle().getInsertion()).distinct().toList());
-		Viec.ru(a);
-		Viec.ru(a);
-		kiem("Ru: 5 phut mot lan", a.cuoi().contains("5 phút") && Viec.man(a).json().contains("{\"id\":\"ru\",\"chu\":\"Rủ\",\"tat\":true}"), a.cuoi());
+		ru(w);
 		a.tin.clear();
 		for (String n : new String[] {"cuatoi", "toiban", "goi:moc_tinh", "bang", "viec"}) Viec.bam(a, "viec", n);
 		dqchung.ManHinh.mo(a, "comoi");
@@ -654,6 +659,47 @@ final class TuKiem {
 		kiem("cac man Cua toi, Toi ban, Cach goi, Bang, Co gi moi mo duoc (khong co mod client thi ra chat)", man.contains("== Của tôi ==") && man.contains("Boss đã hạ 0/12")
 			&& man.contains("== Tới bạn ==") && man.contains("== Cách gọi Mộc Tinh Cổ Thụ ==") && man.contains("Obsidian Khóc") && man.contains("== Bảng Dự Án · Chương 1 ==") && man.contains("== Có gì mới =="), man.length());
 		kiem("ten boss lay tu cay Hanh trinh", Viec.tenBoss("moc_tinh").equals("Mộc Tinh Cổ Thụ") && Cau.bossMa().size() == 12, Cau.bossMa());
+	}
+
+	/** Rủ và màn Tới bạn: lúc vắng (có và không có Discord) và lúc có bạn. */
+	private static void ru(ServerLevel w) {
+		var ds = Viec.dsNguoi;
+		var coDiscord = Viec.coDiscord;
+		var chuong = Viec.chuong;
+		List<ServerPlayer> reo = new ArrayList<>();
+		String nutTat = "{\"id\":\"ru\",\"chu\":\"Rủ\",\"tat\":true}";
+		try {
+			Nguoi a = new Nguoi(w, "RuA"), b = new Nguoi(w, "RuB"), c = new Nguoi(w, "RuC");
+			chuong.accept(a); // gói tiếng chuông thật dựng được
+			Viec.chuong = reo::add;
+			Viec.coDiscord = () -> false;
+			Viec.dsNguoi = x -> List.of(a);
+			Viec.ru(a);
+			String cau = a.cuoi();
+			Viec.ru(a);
+			kiem("ru luc vang, khong Discord: noi that, khong tinh 5 phut", cau.equals("Chưa có ai khác đang chơi nên chưa rủ được ai.") && a.cuoi().equals(cau) && !Viec.man(a).json().contains(nutTat), a.cuoi());
+			a.tin.clear();
+			dqchung.ManHinh.mo(a, "toi");
+			String man = a.tin.stream().map(Component::getString).toList().toString();
+			kiem("man Toi ban luc vang, khong Discord: khong bao bam Ru", man.contains("Có bạn vào") && !man.contains("Rủ"), man);
+			Viec.coDiscord = () -> true;
+			a.tin.clear();
+			dqchung.ManHinh.mo(a, "toi");
+			man = a.tin.stream().map(Component::getString).toList().toString();
+			kiem("man Toi ban luc vang, co Discord: bao Ru de nhan Discord", man.contains("Discord"), man);
+			Viec.ru(a);
+			kiem("ru luc vang, co Discord: bao da nhan len Discord, tinh 5 phut", a.cuoi().equals("Chưa có ai đang chơi, đã nhắn lên Discord.") && Viec.man(a).json().contains(nutTat), a.cuoi());
+			Viec.coDiscord = () -> false;
+			Viec.dsNguoi = x -> List.of(b, c);
+			Viec.ru(b);
+			kiem("ru co ban: ban duoc chat, chu tren thanh do va tieng chuong", c.cuoi().contains("RuB rủ") && c.tren.stream().anyMatch(t -> t.contains("RuB rủ")) && reo.equals(List.of(c)) && b.tren.isEmpty(), c.tren + " " + reo.size());
+			Viec.ru(b);
+			kiem("Ru: 5 phut mot lan", b.cuoi().contains("5 phút") && Viec.man(b).json().contains(nutTat) && reo.size() == 1, b.cuoi());
+		} finally {
+			Viec.dsNguoi = ds;
+			Viec.coDiscord = coDiscord;
+			Viec.chuong = chuong;
+		}
 	}
 
 	/** Người chỉ chém nhát cuối không có trong sự kiện bossHa: thẻ Cùng nhau và Của tôi phải hỏi thêm mod boss. */

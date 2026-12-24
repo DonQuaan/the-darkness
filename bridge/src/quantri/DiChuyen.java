@@ -51,8 +51,12 @@ public final class DiChuyen {
 	private static final int CHO_NAP = 600;
 	static final long HAN_QUAY_LAI = 15 * 60_000;
 
-	/** Chỗ vừa rời hoặc vừa chết. */
-	record Diem(ResourceKey<Level> chieu, Vec3 cho, float yaw, float pitch, long luc) {}
+	/** Chỗ vừa rời hoặc vừa chết (chet). */
+	record Diem(ResourceKey<Level> chieu, Vec3 cho, float yaw, float pitch, long luc, boolean chet) {
+		Diem(ResourceKey<Level> chieu, Vec3 cho, float yaw, float pitch, long luc) {
+			this(chieu, cho, yaw, pitch, luc, false);
+		}
+	}
 
 	/** Đích: o để nạp trước; cho tính chỗ đứng sau khi đã nạp, null = không tới được và báo câu "hong". */
 	private record Dich(ServerLevel w, BlockPos o, Supplier<@Nullable Vec3> cho, float yaw, float pitch, String toi, String hong) {}
@@ -189,7 +193,7 @@ public final class DiChuyen {
 		}
 		Diem d = QUAY_LAI.get(p.getUUID());
 		if (!conHan(d)) {
-			bao(p, "Chưa có chỗ để quay lại. Chỉ đi được một lần, trong 15 phút sau khi về hoặc chết.", ChatFormatting.RED);
+			bao(p, "Chưa có chỗ để quay lại. Chỉ quay được một lần, trong 15 phút sau khi bạn về nhà, tới bạn, tới căn cứ hoặc chết.", ChatFormatting.RED);
 			return;
 		}
 		ServerLevel w = p.level().getServer().getLevel(d.chieu);
@@ -202,7 +206,7 @@ public final class DiChuyen {
 			bao(p, "Chỗ đó đang có trận đánh. Xong trận rồi quay lại nhé.", ChatFormatting.RED);
 			return;
 		}
-		Dich dich = new Dich(w, o, () -> choQuayLai(w, p, d.cho), d.yaw, d.pitch, "✦ Đã quay lại.",
+		Dich dich = new Dich(w, o, () -> choQuayLai(w, p, d.cho), d.yaw, d.pitch, d.chet ? "✦ Đã quay lại chỗ vừa chết." : "✦ Đã quay lại.",
 			"Chỗ đó nguy hiểm quá (dung nham, vực hoặc bị lấp), không đưa bạn tới được.");
 		DANG.put(p.getUUID(), new Chuyen(p, dich, null, false, true));
 	}
@@ -238,8 +242,13 @@ public final class DiChuyen {
 		return choAnToan(w, p, san.orElse(Vec3.atBottomCenterOf(o)), 0);
 	}
 
-	/** Tâm vùng Căn cứ (vùng overworld đầu tiên trong tệp vùng bảo vệ). */
+	/** Chỗ cố định ghi trong tệp vùng bảo vệ; tệp không ghi thì tâm vùng Căn cứ (vùng overworld đầu tiên). */
 	private static @Nullable Dich canCu(ServerPlayer p) {
+		var co = VungBaoVe.choNha();
+		if (co != null) {
+			ServerLevel w = p.level().getServer().overworld();
+			return new Dich(w, BlockPos.containing(co.cho()), () -> ganDat(w, p, co.cho()), co.yaw(), 0, "✦ Đã về Căn cứ.", "Căn cứ đang chật quá, chưa tới được.");
+		}
 		List<int[]> v = VungBaoVe.cacVung("minecraft:overworld");
 		if (v.isEmpty()) return null;
 		int[] a = v.get(0);
@@ -247,6 +256,39 @@ public final class DiChuyen {
 		ServerLevel w = p.level().getServer().overworld();
 		return new Dich(w, new BlockPos(x, 64, z), () -> choAnToan(w, p, new Vec3(x + 0.5, w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z + 0.5), 0),
 			p.getYRot(), p.getXRot(), "✦ Đã về Căn cứ.", "Căn cứ đang chật quá, chưa tới được.");
+	}
+
+	/**
+	 * Chỗ có sàn gần điểm đã chọn nhất: ưu tiên cùng tầng hoặc lệch một khối, rồi mới tới hai khối. Không dò từ đỉnh cột xuống,
+	 * nên có nhà hay tháp dựng đè lên cũng không đưa người lên nóc.
+	 */
+	private static @Nullable Vec3 ganDat(ServerLevel w, ServerPlayer p, Vec3 goc) {
+		var co = p.getDimensions(Pose.STANDING);
+		for (int[] tang : new int[][] {{0, -1, 1}, {-2, 2}}) {
+			for (int r = 0; r <= 6; r++) {
+				for (int dy : tang) {
+					for (int dx = -r; dx <= r; dx++) {
+						for (int dz = -r; dz <= r; dz++) {
+							if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
+							Vec3 v = goc.add(dx, dy, dz);
+							AABB hop = co.makeBoundingBox(v).deflate(1e-7);
+							if (w.noCollision(p, hop) && coSan(w, p, v) && yenChan(w, hop, 0)) return v;
+						}
+					}
+				}
+			}
+		}
+		return null;
+	}
+
+	/** Ngay dưới giữa bàn chân có khối đỡ (chỉ chạm mép hộp thì như đứng cheo leo, không tính). */
+	static boolean coSan(ServerLevel w, ServerPlayer p, Vec3 v) {
+		return !w.noCollision(p, new AABB(v.x - 0.05, v.y - 0.1, v.z - 0.05, v.x + 0.05, v.y - 1e-7, v.z + 0.05));
+	}
+
+	/** Tới bạn: không lửa, dung nham quanh chân, và bên dưới (bạn đang bay) không phải dung nham, lửa hay vực không đáy. */
+	static boolean yen(ServerLevel w, AABB o) {
+		return yenChan(w, o, 1) && !Double.isNaN(sanDuoi(w, o));
 	}
 
 	/**
@@ -266,13 +308,13 @@ public final class DiChuyen {
 	}
 
 	/** Rơi quá chừng này khối là mất máu. */
-	private static final int ROI_DUOC = 3;
+	static final int ROI_DUOC = 3;
 
 	/**
-	 * Chỗ vừa chết hay vừa rời có thể ở giữa trời (bị hất khỏi cầu, đang bay): dò thẳng xuống mặt đỡ đầu tiên. Dung nham, lửa hay không có
+	 * Chỗ vừa chết, vừa rời hay chỗ bạn đang đứng có thể ở giữa trời (bị hất khỏi cầu, đang bay): dò thẳng xuống mặt đỡ đầu tiên. Dung nham, lửa hay không có
 	 * sàn tới đáy thế giới thì thử ô bên; cao quá thì đặt thẳng xuống sàn (đồ cũng rơi xuống đó), Rơi chậm chỉ đỡ được chừng 70 khối.
 	 */
-	private static @Nullable Vec3 choQuayLai(ServerLevel w, ServerPlayer p, Vec3 goc) {
+	static @Nullable Vec3 choQuayLai(ServerLevel w, ServerPlayer p, Vec3 goc) {
 		Vec3 v = LenhNguoiChoi.choDung(w, p, goc, o -> {
 			if (!yenChan(w, o, 1)) return false;
 			double san = sanDuoi(w, o);
@@ -317,7 +359,7 @@ public final class DiChuyen {
 		ServerPlayer p = c.p;
 		if (!p.isAlive() || p.hasDisconnected()) return false;
 		if (c.dungYen && lech(c)) {
-			bao(p, "Bạn nhúc nhích rồi, thôi không về nữa.", ChatFormatting.RED);
+			bao(p, "Bạn bị xê dịch, đứng chỗ vắng rồi thử lại nhé.", ChatFormatting.RED);
 			return false;
 		}
 		if (c.dem > 0) {
@@ -364,12 +406,22 @@ public final class DiChuyen {
 
 	static void khiChet(ServerPlayer p) {
 		DANG.remove(p.getUUID());
-		ghiDiem(p);
+		ghiDiem(p, true);
 	}
 
 	/** Nhớ chỗ đang đứng làm điểm Quay lại (sắp rời đi, hoặc vừa chết). */
 	static void ghiDiem(ServerPlayer p) {
-		QUAY_LAI.put(p.getUUID(), new Diem(p.level().dimension(), p.position(), p.getYRot(), p.getXRot(), System.currentTimeMillis()));
+		ghiDiem(p, false);
+	}
+
+	private static void ghiDiem(ServerPlayer p, boolean chet) {
+		QUAY_LAI.put(p.getUUID(), new Diem(p.level().dimension(), p.position(), p.getYRot(), p.getXRot(), System.currentTimeMillis(), chet));
+	}
+
+	/** Đang giữ chỗ chết còn hạn (đồ còn nằm đó): tới bạn không được ghi đè. */
+	static boolean choChet(UUID id) {
+		Diem d = QUAY_LAI.get(id);
+		return conHan(d) && d.chet;
 	}
 
 	private static void bao(ServerPlayer p, String t, ChatFormatting mau) {

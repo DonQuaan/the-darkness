@@ -11,6 +11,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -43,6 +44,7 @@ final class Members {
 	private final MinecraftServer server;
 	private final Path file;
 	private final Map<String, Entry> all = new LinkedHashMap<>();
+	private static volatile Members dang;
 
 	Members(MinecraftServer server) {
 		this.server = server;
@@ -52,6 +54,15 @@ final class Members {
 		importOld(server.getWorldPath(LevelResource.PLAYER_DATA_DIR));
 		importNames();
 		save();
+		dang = this;
+	}
+
+	/** Người từng vào có tên này, không kể hoa thường (nhiều người thì ai vào gần nhất); chưa ai thì trả lại nguyên. */
+	static NameAndId tim(NameAndId ai) {
+		Members m = dang;
+		if (m == null || m.all.containsKey(ai.id().toString())) return ai;
+		return m.all.entrySet().stream().filter(e -> ai.name().equalsIgnoreCase(e.getValue().name)).max(Comparator.comparingLong(e -> e.getValue().last))
+			.map(e -> new NameAndId(UUID.fromString(e.getKey()), e.getValue().name)).orElse(ai);
 	}
 
 	// ---------- Nạp / lưu ----------
@@ -169,7 +180,9 @@ final class Members {
 			if (live != null) o.addProperty("ping", live.connection.latency());
 			if (m.name != null) {
 				NameAndId who = new NameAndId(uuid, m.name);
-				o.addProperty("op", pl.isOp(who));
+				o.addProperty("op", KhoaTen.laOp(pl, who));
+				o.addProperty("may", KhoaTen.trangThai(pl, who));
+				o.addProperty("maMay", KhoaTen.maCho(pl, who));
 				o.addProperty("banned", pl.getBans().isBanned(who));
 				o.addProperty("white", pl.isWhiteListed(who) && pl.getWhiteList().get(who) != null);
 			}

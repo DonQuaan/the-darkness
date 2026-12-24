@@ -22,6 +22,9 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.core.BlockPos;
+import org.jspecify.annotations.Nullable;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.util.Mth;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -44,6 +47,8 @@ final class TuKiemG4 {
 	private static final boolean BAT = "local-test-token-000000".equals(System.getenv("BRIDGE_TOKEN"));
 	/** Bệ thử giữa trời, ngoài vùng Căn cứ. */
 	private static final BlockPos A = new BlockPos(8, 200, 320);
+	private static final BlockPos NHA = A.offset(-3, 0, 2);
+	private static final String CAN_CU = "\"tu\":[-166,-64,-102],\"den\":[173,319,91]";
 	private static final Deque<Buoc> VIEC = new ArrayDeque<>();
 	private static int cho;
 	private static BooleanSupplier doi;
@@ -226,8 +231,25 @@ final class TuKiemG4 {
 	}
 
 	private static boolean oCanCu(Nguoi p) {
-		BlockPos b = p.blockPosition();
-		return VungBaoVe.cacVung("minecraft:overworld").stream().limit(1).anyMatch(v -> Math.abs(b.getX() - (v[0] + v[2]) / 2) <= 2 && Math.abs(b.getZ() - (v[1] + v[3]) / 2) <= 2);
+		return gan(p, NHA, 1);
+	}
+
+	/** Tệp vùng bảo vệ thử: Căn cứ thật, thêm "nha" trên bệ đá (máy thử có thể không có đất ở chỗ thật). */
+	private static void docThu(String vung, @Nullable BlockPos nha) throws Exception {
+		Path f = Files.createTempDirectory("vungthu").resolve("quantri-vungbaove.json");
+		Files.writeString(f, "{\"vung\":[{\"chieu\":\"minecraft:overworld\"," + vung + "}]"
+			+ (nha == null ? "" : ",\"nha\":{\"cho\":[" + (nha.getX() + 0.5) + "," + nha.getY() + "," + (nha.getZ() + 0.5) + "],\"yaw\":180}") + "}");
+		VungBaoVe.doc(f);
+	}
+
+	private static double ngang(Entity a, Entity b) {
+		return Math.hypot(a.getX() - b.getX(), a.getZ() - b.getZ());
+	}
+
+	/** Đang quay mặt về phía kia (lệch dưới 2 độ). */
+	private static boolean nhin(Entity ai, Entity kia) {
+		float yaw = (float) Math.toDegrees(Math.atan2(ai.getX() - kia.getX(), kia.getZ() - ai.getZ()));
+		return Math.abs(Mth.wrapDegrees(ai.getYRot() - yaw)) < 2;
 	}
 
 	private static boolean gan(Nguoi p, BlockPos o, double xa) {
@@ -242,6 +264,10 @@ final class TuKiemG4 {
 		DiChuyen.dangKyTran((level, pos) -> tranThu && pos.closerThan(A, 16));
 
 		VIEC.add(() -> {
+			VungBaoVe.doc();
+			var that = VungBaoVe.choNha();
+			kiem("tep cau hinh that co cho /nha", that != null && that.cho().equals(new Vec3(-10.5, 70, -3.5)) && that.yaw() == 180, that);
+			docThu(CAN_CU, NHA);
 			w.setChunkForced(A.getX() >> 4, A.getZ() >> 4, true);
 			for (int x = -6; x <= 6; x++) for (int z = -3; z <= 10; z++) {
 				w.setBlock(A.offset(x, -1, z), Blocks.STONE.defaultBlockState(), 2);
@@ -296,7 +322,7 @@ final class TuKiemG4 {
 			sau(3);
 		});
 		VIEC.add(() -> {
-			kiem("nhuc nhich 0,3 khoi thi huy", !DiChuyen.dangDi(p.getUUID()) && p.nghe("nhúc nhích"), p.position());
+			kiem("nhuc nhich 0,3 khoi thi huy", !DiChuyen.dangDi(p.getUUID()) && p.nghe("xê dịch"), p.position());
 			sau(80);
 		});
 		VIEC.add(() -> {
@@ -352,6 +378,32 @@ final class TuKiemG4 {
 			w.setBlock(neo, Blocks.AIR.defaultBlockState(), 18);
 			p.setRespawnPosition(null, false);
 		});
+		// ---- /nha: chỗ ghi trong cấu hình, chỗ bị xây lấp, tệp không ghi
+		VIEC.add(() -> {
+			p.dat(dau);
+			go(p, "nha");
+			doiDi(p);
+		});
+		VIEC.add(() -> {
+			kiem("/nha dung dung cho trong cau hinh, quay yaw 180", p.position().distanceTo(Vec3.atBottomCenterOf(NHA)) < 0.1 && Math.abs(Mth.wrapDegrees(p.getYRot() - 180)) < 1, p.position() + " " + p.getYRot());
+			for (int y = 0; y < 8; y++) w.setBlock(NHA.above(y), Blocks.STONE.defaultBlockState(), 2);
+			p.dat(dau);
+			go(p, "nha");
+			doiDi(p);
+		});
+		VIEC.add(() -> {
+			kiem("cho /nha bi xay thap de len: dung ben canh, cung mat dat, khong len noc", gan(p, NHA, 1.5) && p.getY() == A.getY() && w.noCollision(p, p.getBoundingBox().deflate(1e-6)), p.position());
+			for (int y = 0; y < 8; y++) w.setBlock(NHA.above(y), Blocks.AIR.defaultBlockState(), 2);
+			BlockPos tam = A.offset(0, 0, 6);
+			docThu("\"tu\":[" + (tam.getX() - 2) + "," + (A.getY() - 2) + "," + (tam.getZ() - 2) + "],\"den\":[" + (tam.getX() + 2) + "," + (A.getY() + 2) + "," + (tam.getZ() + 2) + "]", null);
+			p.dat(dau);
+			go(p, "nha");
+			doiDi(p);
+		});
+		VIEC.add(() -> {
+			kiem("tep khong ghi \"nha\": van ve tam vung nhu cu", gan(p, A.offset(0, 0, 6), 1.5), p.position());
+			docThu(CAN_CU, NHA);
+		});
 		// ---- Quay lại: trận, hạn, chỗ nguy hiểm
 		VIEC.add(() -> {
 			DiChuyen.QUAY_LAI.put(p.getUUID(), diem(w, dau, 0));
@@ -385,18 +437,82 @@ final class TuKiemG4 {
 			DiChuyen.QUAY_LAI.remove(chet.getUUID());
 			chet.kill(w);
 			var d = DiChuyen.QUAY_LAI.get(chet.getUUID());
-			kiem("chet thi ghi cho chet", d != null && d.cho().distanceTo(dau.add(2, 0, 2)) < 1, d);
+			kiem("chet thi ghi cho chet", d != null && d.chet() && d.cho().distanceTo(dau.add(2, 0, 2)) < 1, d);
 		});
 		// ---- Tới bạn, và hai cửa cho mod khác
 		VIEC.add(() -> {
 			Nguoi q = new Nguoi(w, "KiemBan");
-			q.dat(dau.add(3, 0, 3));
+			BlockPos choBan = A.offset(3, 0, 3);
+			q.dat(Vec3.atBottomCenterOf(choBan));
+			q.setYRot(0); // mặt hướng +z, sau lưng là -z (thực thể mới quay hướng ngẫu nhiên)
 			var cu = LenhNguoiChoi.dsNguoi;
 			LenhNguoiChoi.dsNguoi = x -> List.of(p, q);
 			try {
 				p.dat(dau);
+				DiChuyen.QUAY_LAI.remove(p.getUUID());
 				go(p, "dq toi KiemBan");
-				kiem("dq toi: toi cho ban", p.position().distanceTo(q.position()) < 0.1, p.position());
+				kiem("dq toi: dung sau lung ban 1-2 khoi, cung san", ngang(p, q) >= 1 && ngang(p, q) <= 2 && p.getY() == q.getY() && p.getZ() < q.getZ() - 0.9, p.position());
+				kiem("dq toi: quay mat ve phia ban", nhin(p, q), p.getYRot());
+				var d = DiChuyen.QUAY_LAI.get(p.getUUID());
+				kiem("toi ban thi ghi cho vua roi cho Quay lai", d != null && d.cho().distanceTo(dau) < 0.1 && DiChuyen.quayLaiDuoc(p), d);
+				p.dat(dau);
+				DiChuyen.QUAY_LAI.remove(p.getUUID());
+				go(p, "tp KiemBan");
+				d = DiChuyen.QUAY_LAI.get(p.getUUID());
+				kiem("/tp cung ghi cho vua roi", d != null && d.cho().distanceTo(dau) < 0.1, d);
+				for (int y = 0; y < 2; y++) w.setBlock(choBan.offset(0, y, -1), Blocks.STONE.defaultBlockState(), 2);
+				p.dat(dau);
+				go(p, "tp KiemBan");
+				kiem("sau lung bi tuong: dung ben canh, khong xuyen tuong", Math.abs(p.getZ() - q.getZ()) < 0.5 && ngang(p, q) >= 1 && ngang(p, q) <= 2, p.position());
+				for (int y = 0; y < 2; y++) w.setBlock(choBan.offset(0, y, -1), Blocks.AIR.defaultBlockState(), 2);
+				BlockPos cot = A.offset(0, 6, 0);
+				w.setBlock(cot.below(), Blocks.STONE.defaultBlockState(), 2);
+				q.dat(Vec3.atBottomCenterOf(cot));
+				p.dat(dau);
+				go(p, "tp KiemBan");
+				kiem("ban dung tren cot mot khoi: khong co san quanh thi dung trung", p.position().distanceTo(q.position()) < 0.1, p.position());
+				w.setBlock(cot.below(), Blocks.AIR.defaultBlockState(), 2);
+				w.setBlock(choBan, Blocks.LAVA.defaultBlockState(), 18);
+				q.dat(Vec3.atBottomCenterOf(choBan));
+				p.dat(dau);
+				DiChuyen.QUAY_LAI.remove(p.getUUID());
+				go(p, "tp KiemBan");
+				kiem("ban dang trong dung nham: tu choi co cau ro, khong ghi diem", p.position().equals(dau) && p.nghe("dung nham") && !DiChuyen.QUAY_LAI.containsKey(p.getUUID()), p.position() + " " + p.tin);
+				w.setBlock(choBan, Blocks.FIRE.defaultBlockState(), 18);
+				go(p, "dq toi KiemBan");
+				kiem("ban dang dung trong lua: tu choi", p.position().equals(dau) && p.nghe("lửa"), p.position());
+				w.setBlock(choBan, Blocks.AIR.defaultBlockState(), 18);
+				// bạn đang bay cao 150 khối: xuống sàn ngay bên dưới, không ở giữa trời
+				Vec3 caoBan = Vec3.atBottomCenterOf(choBan).add(0, 150, 0);
+				q.dat(caoBan);
+				p.dat(dau);
+				go(p, "tp KiemBan");
+				kiem("ban bay cao 150 khoi: dung tren san ngay ben duoi", p.getY() == A.getY() && ngang(p, q) < 0.1 && p.nghe("trên cao"), p.position() + " " + p.tin);
+				w.setBlock(choBan.below(), Blocks.LAVA.defaultBlockState(), 18);
+				p.dat(dau);
+				DiChuyen.QUAY_LAI.remove(p.getUUID());
+				go(p, "tp KiemBan");
+				kiem("ban bay cao tren dung nham: tu choi", p.position().equals(dau) && p.nghe("dung nham") && !DiChuyen.QUAY_LAI.containsKey(p.getUUID()), p.position() + " " + p.tin);
+				w.setBlock(choBan.below(), Blocks.STONE.defaultBlockState(), 2);
+				p.getAbilities().mayfly = true;
+				go(p, "tp KiemBan");
+				kiem("nguoi toi bay duoc: toi dung cho ban tren cao", p.position().distanceTo(caoBan) < 0.1, p.position());
+				p.getAbilities().mayfly = false;
+				// vừa chết rồi tới bạn: điểm Quay lại vẫn là chỗ chết
+				q.dat(Vec3.atBottomCenterOf(choBan));
+				Vec3 choNga = dau.add(-2, 0, 2);
+				p.dat(choNga);
+				DiChuyen.khiChet(p);
+				p.dat(dau);
+				go(p, "tp KiemBan");
+				boolean bao = p.nghe("chỗ vừa chết");
+				var dc = DiChuyen.QUAY_LAI.get(p.getUUID());
+				kiem("toi ban khong ghi de cho chet", bao && dc != null && dc.chet() && dc.cho().distanceTo(choNga) < 0.1, dc);
+				DiChuyen.QUAY_LAI.put(p.getUUID(), new DiChuyen.Diem(w.dimension(), choNga, 0, 0, System.currentTimeMillis() - 16 * 60_000, true));
+				p.dat(dau);
+				go(p, "tp KiemBan");
+				dc = DiChuyen.QUAY_LAI.get(p.getUUID());
+				kiem("cho chet het han thi ghi cho vua roi", dc != null && !dc.chet() && dc.cho().distanceTo(dau) < 0.1, dc);
 			} finally {
 				LenhNguoiChoi.dsNguoi = cu;
 			}
@@ -433,7 +549,7 @@ final class TuKiemG4 {
 			doi = () -> p.position().distanceTo(dau) > 10;
 			conDoi = 800;
 			VIEC.addFirst(() -> {
-				kiem("Quay lai sau khi mod raid dua ve can cu", DiChuyen.quayLaiDuoc(p), p.position());
+				kiem("Quay lai sau khi mod raid dua ve can cu", DiChuyen.quayLaiDuoc(p), p.position() + " " + p.tin);
 				go(p, "dq quaylai");
 				doiDi(p);
 				VIEC.addFirst(() -> kiem("ve dung cho truoc khi toi can cu", gan(p, A, 1.5), p.position()));
@@ -488,12 +604,13 @@ final class TuKiemG4 {
 			for (int x = -6; x <= 6; x++) for (int z = -3; z <= 10; z++) w.setBlock(A.offset(x, -1, z), Blocks.AIR.defaultBlockState(), 2);
 			w.setChunkForced(A.getX() >> 4, A.getZ() >> 4, false);
 			DiChuyen.QUAY_LAI.clear();
+			VungBaoVe.doc(); // trả lại tệp cấu hình thật
 			Bridge.LOG.info("[TuKiem] XONG G4: {} dat, {} HONG", dat, hong);
 		});
 	}
 
 	private static DiChuyen.Diem diem(ServerLevel w, Vec3 v, long cuMs) {
-		return new DiChuyen.Diem(w.dimension(), v, 0, 0, System.currentTimeMillis() - cuMs);
+		return new DiChuyen.Diem(w.dimension(), v, 0, 0, System.currentTimeMillis() - cuMs, false);
 	}
 
 	private static String vungJson(BlockPos o) {

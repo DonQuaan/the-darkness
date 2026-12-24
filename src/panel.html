@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quản trị server</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bad:#ff4d4d;--dim:#999;--line:#444}
@@ -54,12 +55,23 @@ input[type=number]{width:110px}
 .may .row{margin-top:6px}.may select{flex:1 1 100%}.may details{margin-top:8px}.may summary{cursor:pointer}.may input[type=number]{width:90px}.may input[type=checkbox]{width:auto;height:auto;appearance:auto}.may input[type=checkbox]::before{content:none}
 .ct{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}.ct button{flex:none;min-width:64px}
 @media(max-width:600px){form.grid label{flex-wrap:wrap}form.grid label>input:not([type=checkbox]),form.grid label>select{flex:1 1 100%}}
-</style></head><body>
+/* chưa có khoá: chỉ hiện màn nhập khoá, che hết bảng */
+#khoaman{display:none}body.khoa>:not(#khoaman){display:none!important}
+body.khoa>#khoaman{display:flex!important;flex-direction:column;gap:10px;max-width:340px;margin:18vh auto 0}
+</style></head><body class="khoa">
+<form id="khoaman">
+<h1>QUẢN TRỊ SERVER</h1>
+<label for="khoao">Khóa quản trị</label>
+<input type="password" id="khoao" autocomplete="current-password" required>
+<button>Vào</button>
+<div id="khoaloi" class="bad" role="alert"></div>
+</form>
 <div class="row" style="justify-content:space-between"><h1>QUẢN TRỊ SERVER</h1><span id="st">…</span></div>
 <div class="row" style="margin-top:8px">
 <button data-api="start">Bật</button><button data-api="restart">Khởi động lại</button><button data-api="save">Lưu ngay</button><button data-api="stop">Tắt</button>
 <span id="msg" role="status"></span></div>
 <div id="stats" class="dim" style="margin-top:8px"></div>
+<div id="chomay" role="status" style="margin-top:8px" hidden></div>
 <nav id="nav"></nav>
 
 <section data-tab="Điều khiển">
@@ -151,7 +163,7 @@ input[type=number]{width:110px}
 </section>
 
 <section data-tab="Bản đồ"><h2>Bản đồ</h2>
-<iframe id="bando" src="/ban-do?qt=1" loading="lazy" title="Bản đồ thế giới"></iframe>
+<iframe id="bando" data-src="/ban-do?qt=1" title="Bản đồ thế giới"></iframe>
 </section>
 
 <section data-tab="Máy farm"><h2>Máy farm</h2>
@@ -191,14 +203,20 @@ const span = ticks => { const m = Math.floor(ticks / 1200); return m < 60 ? m + 
 let running = false, ready = false, tab = 0;
 
 // ---------- Gọi API ----------
-function key() {
-  let k = localStorage.getItem('mckey');
-  if (!k) { k = (prompt('Khóa quản trị:') || '').trim(); if (k) localStorage.setItem('mckey', k); }
-  return k || '';
+const key = () => localStorage.getItem('mckey') || '';
+function khoaLai(loi) {
+  if ($('kho').open) $('kho').close();
+  document.body.classList.add('khoa'); $('khoaloi').textContent = loi || ''; $('khoao').focus();
 }
 async function call(path, body, method) {
-  const r = await fetch('/api/' + path, { method: method || (body ? 'POST' : 'GET'), headers: { 'x-admin-key': encodeURI(key()), 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
-  if (r.status === 401) { localStorage.removeItem('mckey'); throw new Error('Sai khóa, tải lại trang để nhập lại'); }
+  const k = key();
+  // chưa có khoá thì không gọi gì cả
+  if (!k) { if (!document.body.classList.contains('khoa')) khoaLai(); throw new Error('Cần nhập khóa'); }
+  const r = await fetch('/api/' + path, { method: method || (body ? 'POST' : 'GET'), headers: { 'x-admin-key': encodeURI(k), 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  if (r.status === 401) {
+    if (key() === k) { localStorage.removeItem('mckey'); khoaLai('Khóa đã đổi hoặc sai, nhập lại.'); }
+    throw new Error('Sai khóa');
+  }
   return r;
 }
 async function api(path, body, method) {
@@ -214,9 +232,17 @@ async function status() {
   running = s.running; ready = s.ready;
   $('st').textContent = (ready ? '● ĐANG CHẠY' : running ? '◐ ĐANG KHỞI ĐỘNG' : '○ ĐÃ TẮT') + ' · ' + s.players + ' người · ' + (s.address || '') + (s.lastSaveAt ? ' · lưu lúc ' + when(s.lastSaveAt) : '');
 }
+/** Quản trị đang chơi ở máy chưa xác nhận: nhắc ở đầu trang, đang mở tab nào cũng thấy. */
+function nhacMay(ds) {
+  const d = $('chomay'), t = ds.join(', ');
+  if (d.dataset.ten === t) return; // khỏi dựng lại nút mỗi 3 giây
+  d.dataset.ten = t; d.hidden = !t; d.textContent = '';
+  if (t) d.append(el('span', t + ' đang chơi ở máy chưa xác nhận nên quyền op tạm tắt. ', 'bad'), btn('Mở thẻ Thành viên', () => show(1)));
+}
 async function stats() {
-  if (!ready) { $('stats').textContent = ''; return; }
+  if (!ready) { $('stats').textContent = ''; nhacMay([]); return; }
   const s = await api('stats');
+  nhacMay(s.choMay || []);
   $('stats').textContent = 'TPS ' + s.tps + '/20 · mỗi tick ' + s.mspt + ' ms (95%: ' + s.mspt95 + ', cao nhất: ' + s.msptMax + '; mượt khi dưới 50) · CPU ' + s.cpu + '% · RAM game ' + (s.heapMB / 1024).toFixed(1) + '/' + (s.heapMaxMB / 1024).toFixed(1) + ' GB · máy ' + s.ramGB + '/' + s.ramTotalGB + ' GB' + (s.online.length ? ' · ping: ' + s.online.map(p => p.name + ' ' + p.ping + ' ms').join(', ') : '');
   const day = Math.floor(s.time / 24000), h = (Math.floor(s.time % 24000 / 1000) + 6) % 24;
   $('world').textContent = 'Hạt giống: ' + s.seed + '\nNgày ' + day + ', ' + h + ' giờ · thời tiết: ' + ({ clear: 'quang', rain: 'mưa', thunder: 'giông' })[s.weather] + ' · độ khó: ' + s.difficulty + '\nĐã chạy: ' + span(s.uptime / 50) + '\n' + s.worlds.map(w => w.id + ': ' + w.chunks + ' chunk, ' + w.entities + ' thực thể').join('\n');
@@ -358,6 +384,7 @@ for (const id of ['quick', 'wquick']) QUICK.slice(id === 'wquick' ? 1 : 0, id ==
 let people = { members: [], never: [] }, live = false;
 async function members() { const j = await api('members'); people = j.data; live = j.live; drawMembers(); await moves(); }
 const act = (c, ask) => guard(async () => { if (ask && !confirm(ask)) return; const ok = await command(c); say(ok ? 'Xong' : $('out').textContent); await members(); });
+const MAY = { gan: ' · máy đã xác nhận', cho: ' · máy chờ xác nhận', chua: ' · chưa có máy' };
 function drawMembers() {
   const t = $('members'), q = $('mfind').value.toLowerCase(), k = $('msort').value;
   $('mnote').textContent = people.members.length + ' người' + (live ? '' : ' · server đang tắt, đây là dữ liệu lần lưu gần nhất');
@@ -367,7 +394,7 @@ function drawMembers() {
   for (const m of rows) {
     const r = t.insertRow(), c = x => { const d = r.insertCell(); if (x != null) d.append(x); return d; };
     const nm = btn(m.name || '(không rõ tên) ' + m.id.slice(0, 8), () => detail(m.id)); nm.className = 'name'; nm.disabled = !live; c(nm);
-    c((m.online ? '● online ' + m.ping + ' ms' : '○') + (m.op ? ' [QUẢN TRỊ]' : '') + (m.white ? ' [DANH SÁCH]' : '') + (m.banned ? ' [CẤM]' : ''));
+    c((m.online ? '● online ' + m.ping + ' ms' : '○') + (m.op ? ' [QUẢN TRỊ' + (MAY[m.may] || '') + ']' : '') + (m.white ? ' [DANH SÁCH]' : '') + (m.banned ? ' [CẤM]' : ''));
     c(when(m.first)); c(m.online ? 'đang chơi' : when(m.last)); c(span(m.playTicks)); c(String(m.deaths)); c(String(m.mobKills));
     const a = c(); a.append(btn('Kho đồ', () => openKho(m))); if (m.name && live) tools(a, m);
   }
@@ -375,7 +402,9 @@ function drawMembers() {
 }
 function tools(a, m) {
   const n = m.name;
-  a.append(btn(m.op ? 'Bỏ quyền' : 'Trao quyền', act((m.op ? 'deop ' : 'op ') + n, m.op ? '' : 'Trao toàn quyền quản trị cho ' + n + '? Server không kiểm bản quyền nên ai mạo tên này cũng có quyền.')));
+  a.append(btn(m.op ? 'Bỏ quyền' : 'Trao quyền', act((m.op ? 'deop ' : 'op ') + n, m.op ? '' : 'Trao toàn quyền quản trị cho ' + n + '? Quyền chỉ bật ở máy đã xác nhận. ' + (m.online ? 'Máy ' + n + ' đang chơi sẽ được xác nhận luôn.' : 'Lần tới ' + n + ' vào, bạn mở thẻ này bấm Xác nhận máy.'))));
+  if (m.may === 'cho') a.append(btn('Xác nhận máy ' + m.maMay, act('khoaten duyet ' + n + ' ' + m.maMay, 'Mã máy hiện trong khung chat của ' + n + ' có đúng là ' + m.maMay + ' không? Đúng thì bấm OK. Từ giờ chỉ máy đó vào được bằng tên ' + n + '.')));
+  if (m.may === 'gan') a.append(btn('Đổi máy', act('khoaten go ' + n, 'Gỡ máy đang gắn với ' + n + '? Quyền op tạm tắt tới khi ' + n + ' vào bằng máy mới và bạn bấm Xác nhận máy.')));
   if (m.online) a.append(btn('Mời ra', act('kick ' + n, 'Mời ' + n + ' ra khỏi server?')));
   a.append(btn(m.white ? 'Bỏ khỏi danh sách' : 'Vào danh sách', act('whitelist ' + (m.white ? 'remove ' : 'add ') + n)));
   a.append(btn(m.banned ? 'Bỏ cấm' : 'Cấm', act((m.banned ? 'pardon ' : 'ban ') + n, m.banned ? '' : 'Cấm ' + n + ' vào server?')));
@@ -399,7 +428,7 @@ $('mfind').oninput = drawMembers; $('msort').onchange = drawMembers;
 $('pf').onsubmit = e => {
   e.preventDefault(); const n = $('name').value.trim(), c = e.submitter.value;
   if (!/^\w{3,16}$/.test(n)) { say('Tên gồm 3–16 chữ, số hoặc gạch dưới'); return; }
-  act(c + ' ' + n, c === 'whitelist add' ? '' : (c === 'op' ? 'Trao toàn quyền cho ' : 'Cấm ') + n + '?')(); $('name').value = '';
+  act(c + ' ' + n, c === 'whitelist add' ? '' : (c === 'op' ? 'Trao toàn quyền cho ' + n + '? Khi ' + n + ' vào chơi, bạn bấm Xác nhận máy thì quyền mới bật.' : 'Cấm ' + n + '?'))(); $('name').value = '';
 };
 
 // ---------- Luật chơi ----------
@@ -780,14 +809,17 @@ const CONG_TAC = {
   'g9': 'Bớt đồ hiếm khi đứng mãi một chỗ giết quái.', 'g10': 'Dìu bạn đánh boss: boss bớt máu, quà lặp có giới hạn.',
   'g10.gopchung': 'Nhiều người góp chung lễ vật gọi boss.', 'g11.loc': 'Màn hình tiến độ (phím L) chỉ hiện cây Hành trình DQ, ẩn cây của game và của mod.',
   'toiuu': 'Các bản sửa cho đỡ tốn máy: thú ở xa mọi người chạy thưa, đồ rơi nằm yên chạy thưa, dơi và cá thử sinh so le, bốn mod Ender Zoology, Lootr, Lost Relics, Fighting Styles.', 'g12': 'Giáp mới chỉ có một dòng tốt, đổi được.',
-  'discord': 'Gửi tin lên Discord khi chuông sáng và khi có người rủ.', 'sodo': 'Ghi sổ đo (vào ra, phút chơi) để chỉnh game.'
+  'discord': 'Gửi tin lên Discord khi chuông sáng và khi có người rủ.', 'sodo': 'Ghi sổ đo (vào ra, phút chơi) để chỉnh game.',
+  'khoaten': 'Khoá tên quản trị: quyền op chỉ bật ở máy đã xác nhận trong thẻ Thành viên. Tắt thì ai gõ đúng tên quản trị cũng có quyền op.'
 };
+let coWebhook = true;
 function veCongTac(ds) {
   const box = $('switches'), bat = new Map(ds.map(x => [x.khoa, x.bat])); box.textContent = '';
   for (const x of ds) {
     const d = el('div', null, 'ct'), chu = el('div'), cha = x.khoa.split('.')[0];
     const theoCha = cha !== x.khoa && bat.get(cha) === false;
     chu.append(el('div', x.khoa), el('div', (CONG_TAC[x.khoa] || '') + (theoCha ? ' Đang tắt theo ' + cha + '.' : ''), 'dim'));
+    if (x.khoa === 'discord' && !coWebhook) chu.append(el('div', 'Thiếu webhook, chưa gửi được. Trong thư mục dự án chạy: npx wrangler secret put DISCORD_WEBHOOK, rồi khởi động lại server.', 'bad'));
     const b = btn(x.bat ? 'BẬT' : 'TẮT', async () => {
       if (x.bat && !confirm('Tắt «' + x.khoa + '»? ' + (CONG_TAC[x.khoa] || ''))) return;
       b.disabled = true; $('ctmsg').className = ''; $('ctmsg').textContent = 'Đang đổi…';
@@ -807,15 +839,35 @@ async function congTac() {
   try {
     const j = await api('congtac');
     if (!j.ok) throw new Error(j.loi || 'Không đọc được công tắc');
-    veCongTac(j.ds);
+    coWebhook = j.webhook !== false; veCongTac(j.ds);
   } catch (e) { $('switches').textContent = e.message; }
 }
 
 // ---------- Tab ----------
 const loaders = [null, members, rules, settings, backups, history, mods, raid, null, mayfarm, congTac], sections = [...document.querySelectorAll('section')];
-function show(i) { tab = i; sections.forEach((s, k) => s.classList.toggle('on', k === i)); [...$('nav').children].forEach((b, k) => b.classList.toggle('on', k === i)); if (loaders[i]) guard(loaders[i])(); }
+function show(i) { tab = i; const khung = sections[i].querySelector('iframe[data-src]'); if (khung && !khung.src) khung.src = khung.dataset.src; sections.forEach((s, k) => s.classList.toggle('on', k === i)); [...$('nav').children].forEach((b, k) => b.classList.toggle('on', k === i)); if (loaders[i]) guard(loaders[i])(); }
 sections.forEach((s, i) => $('nav').append(btn(s.dataset.tab, () => show(i))));
 const every = (fn, ms) => (async () => { for (;;) { if (!document.hidden) await guard(fn)(); await new Promise(r => setTimeout(r, ms)); } })();
-key(); show(0);
-every(status, 3000); every(stats, 3000); every(async () => { if (tab === 1 && ready) await members(); }, 5000); every(async () => { if (tab === 7) await raid(); }, 3000); every(async () => { if (tab === 9) await mayfarm(); }, 3000); pumpLog();
+let daChay = false;
+function vao() {
+  document.body.classList.remove('khoa');
+  const khung = $('bando'); if (khung.src) khung.src = khung.dataset.src; // bản đồ đang mở thì nạp lại bằng khoá vừa nhập
+  show(tab);
+  if (daChay) return;
+  daChay = true;
+  every(status, 3000); every(stats, 3000); every(async () => { if (tab === 1 && ready) await members(); }, 5000); every(async () => { if (tab === 7) await raid(); }, 3000); every(async () => { if (tab === 9) await mayfarm(); }, 3000); pumpLog();
+}
+$('khoaman').onsubmit = async e => {
+  e.preventDefault();
+  const k = $('khoao').value.trim(), loi = $('khoaloi');
+  if (!k) return;
+  loi.textContent = '';
+  try {
+    const r = await fetch('/api/settings', { headers: { 'x-admin-key': encodeURI(k) } });
+    if (!r.ok) { loi.textContent = r.status === 401 ? 'Sai khóa.' : 'Server báo lỗi ' + r.status + ', thử lại.'; return; }
+  } catch { loi.textContent = 'Không gọi được máy chủ, thử lại.'; return; }
+  localStorage.setItem('mckey', k); $('khoao').value = '';
+  vao();
+};
+if (key()) vao(); else $('khoao').focus();
 </script></body></html>

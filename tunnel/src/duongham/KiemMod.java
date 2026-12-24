@@ -35,6 +35,7 @@ public final class KiemMod implements ClientModInitializer {
 	public void onInitializeClient() {
 		CauHinh.doc(FabricLoader.getInstance().getConfigDir().resolve("duongham.json"));
 		Goi.khoiDong();
+		KhoaTen.khoiDong();
 		Phim.khoiDong();
 		lamMoi();
 	}
@@ -75,6 +76,11 @@ public final class KiemMod implements ClientModInitializer {
 			return List.of();
 		}
 		return t;
+	}
+
+	/** Câu tiêu đề của màn cảnh báo. Không tách "thiếu" với "khác bản": tên tệp có số bản nên bản cũ nào cũng thành thiếu. */
+	public static String tieuDe(int tong) {
+		return "Gói mod của bạn chưa phải bản mới nhất (" + tong + " tệp cần cập nhật)";
 	}
 
 	public static void vanVao() {
