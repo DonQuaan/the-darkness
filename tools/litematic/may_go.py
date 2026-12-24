@@ -514,6 +514,7 @@ def may(nghi=True):
     b.set((-12, 0, BUS_Z), DE)
     b.set(CAN, "lever[face=floor,facing=east,powered=true]")  # mạch dựng lúc BẬT, ap_nghi() đưa về TẮT
     b.set((-11, 0, BUS_Z), "redstone_wall_torch[facing=east,lit=false]")
+    b.set((-11, 1, BUS_Z), "light_gray_carpet")  # đuốc nằm trong lỗ sâu 2 khối cạnh cần gạt: không đậy thì người rơi xuống là kẹt
     _day(b, (-11, -1, BUS_Z), east="side")
     _day(b, (-10, -2, BUS_Z), east="side", west="up")
     _day(b, (-9, -3, BUS_Z), east="side", west="up")
@@ -617,7 +618,7 @@ CACH_DUNG = (
     "(theo công thức đào thì chặt nhanh bằng netherite, netherite chỉ bền hơn). "
     "3) Đi thẳng tới quầy, bước qua khối chắn là tụt xuống hố (ra thì nhảy lùi); nhìn ngang vào nửa trên khối nâu (ancient debris) phía sau mầm, tâm ngắm nằm TRÊN ngọn mầm. "
     "Quầy đước: đi tới sát mép trước của hố (xa hơn là không với tới), ngắm góc trên bên PHẢI của khối nâu để tâm không chạm cây mầm. "
-    "4) Giữ Shift + chuột trái + chuột phải. RIÊNG sồi đen, sồi nhạt: tay phụ để trống, chỉ giữ Shift + chuột trái (chuột phải lỡ lột vỏ thân là cây kẹt). Muốn rảnh tay: Options > Controls đặt Sneak, Attack, Use thành Toggle, bấm mỗi phím một lần rồi để yên "
+    "4) Giữ Shift + chuột trái + chuột phải. RIÊNG sồi đen, sồi nhạt: tay phụ để trống, chỉ giữ Shift + chuột trái (chuột phải lỡ lột vỏ thân là cây kẹt). Quầy sồi đen, sồi nhạt đứng hẳn: chặt sạch cây dở, xem rương mầm còn không, rồi tự trồng lại 4 mầm. Muốn rảnh tay: Options > Controls đặt Sneak, Attack, Use thành Toggle, bấm mỗi phím một lần rồi để yên "
     "(F3+P để ra cửa sổ khác mà game không dừng). Rời hố là quầy tự dừng. "
     "Đói không chết: đèn hiệu dưới lối đi cho Hồi máu. "
     "5) Bột xương: 4 rương đôi sau quầy, file đổ sẵn 1 rương đôi, đầy cả 4 đủ khoảng 4 giờ (sồi, bạch dương bón nhanh gấp rưỡi nên hơn 2 giờ). "
