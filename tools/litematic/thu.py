@@ -80,7 +80,7 @@ class _Rcon:
 
 
 def _va_lop(b):
-    """Đổi lời gọi isRequiredOnClient() thành hằng false trong ComponentKey (Cardinal Components)."""
+    """Đổi lời gọi isRequiredOnClient() thành hằng false trong ComponentKey (Cardinal Components); bỏ lời gọi disconnect() trong VersionHandshake (Clutter's Bestiary)."""
     n = struct.unpack(">H", b[8:10])[0]
     i, k, utf, ref, nat = 10, 1, {}, {}, {}
     while k < n:
@@ -112,6 +112,10 @@ def _va_lop(b):
             mau = b"\xb9" + struct.pack(">H", so) + b"\x01\x00"
             dem += b.count(mau)
             b = b.replace(mau, b"\x57\x03\x00\x00\x00")  # pop; iconst_0; nop...
+        if utf.get(nat.get(nt)) == b"disconnect":
+            mau = b"\xb8" + struct.pack(">H", so)
+            dem += b.count(mau)
+            b = b.replace(mau, b"\x58\x00\x00")  # pop2; nop; nop
     return b, dem
 
 
@@ -121,7 +125,7 @@ def _va_jar(data):
     z = zipfile.ZipFile(io.BytesIO(data))
     doi, dem = {}, 0
     for n in z.namelist():
-        ham = _va_lop if n.endswith("/ComponentKey.class") and "ladysnake" in n else _va_jar if n.startswith("META-INF/jars/") and n.endswith(".jar") else None
+        ham = _va_lop if n.endswith("/ComponentKey.class") and "ladysnake" in n or n.endswith("clutterbestiary/network/VersionHandshake.class") else _va_jar if n.startswith("META-INF/jars/") and n.endswith(".jar") else None
         if ham:
             b, d = ham(z.read(n))
             if d:

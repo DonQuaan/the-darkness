@@ -31,6 +31,8 @@ final class Backup {
 	private static final List<String> EXTRA = List.of("ops.json", "whitelist.json", "banned-players.json", "banned-ips.json", "usercache.json");
 	private static final int MAX_PACKS_IDLE = 30;
 	private static final int MAX_PACKS = 400;
+	/** R2 nhận tối đa 5 GB một lần đẩy: bản lưu lớn hơn thì cắt thành nhiều gói. */
+	long tranGoi = 4_000_000_000L;
 
 	private final MinecraftServer server;
 	private Manifest last;
@@ -62,6 +64,13 @@ final class Backup {
 		try {
 			long stall = pauseSaving();
 			return build(id, stall, System.nanoTime());
+		} catch (Exception | Error e) { // bỏ gói dở trước khi game ghi đĩa lại, kẻo đĩa đầy vì chính bản lưu hỏng
+			try {
+				xoaTam();
+			} catch (IOException x) {
+				e.addSuppressed(x);
+			}
+			throw e;
 		} finally {
 			dangLuu = false;
 			server.executeIfPossible(() -> server.getAllLevels().forEach(l -> l.noSave = false));
@@ -121,21 +130,22 @@ final class Backup {
 		boolean idle = server.getPlayerList().getPlayers().isEmpty();
 		// Phần thừa của các bản cũ quá nhiều thì gom lại thành một gói mới, ưu tiên lúc không có ai chơi
 		boolean full = last.packs.isEmpty() || last.packs.size() > MAX_PACKS
-			|| idle && (last.packs.size() > MAX_PACKS_IDLE || stored > 2 * live + (32L << 20));
+			|| idle && (last.packs.size() > MAX_PACKS_IDLE + live / tranGoi || stored > 2 * live + (32L << 20));
 		if (full) known.clear();
 
 		Manifest m = new Manifest();
 		if (!full) m.packs.addAll(last.packs);
-		int packNo = m.packs.size();
-		Path pack = DIR.resolve("goi");
-		long off = 0;
+		JsonArray goi = new JsonArray();
+		long off = 0, tong = 0;
 		int changed = 0;
 		long total = 0;
 		MessageDigest sha = MessageDigest.getInstance("SHA-256");
 		Deflater z = new Deflater(Deflater.BEST_SPEED);
 		byte[] buf = new byte[Manifest.BLOCK];
 		byte[] out = new byte[Manifest.BLOCK + 1024];
-		try (OutputStream w = new BufferedOutputStream(Files.newOutputStream(pack), 1 << 20)) {
+		xoaTam();
+		OutputStream w = moGoi(1);
+		try {
 			for (Path p : listFiles()) {
 				String name = p.toString().replace('\\', '/');
 				Manifest.FileEntry e = new Manifest.FileEntry();
@@ -161,9 +171,16 @@ final class Backup {
 								z.finish();
 								int k = z.deflate(out);
 								if (!z.finished()) throw new IOException("khối nén vượt cỡ");
+								if (off > 0 && off + k > tranGoi) {
+									w.close();
+									tong += off;
+									xongGoi(m, goi, id, off, sha);
+									off = 0;
+									w = moGoi(goi.size() + 1);
+								}
 								w.write(out, 0, k);
 								sha.update(out, 0, k);
-								b = new Manifest.Block(h, packNo, off, k, n);
+								b = new Manifest.Block(h, m.packs.size(), off, k, n);
 								off += k;
 								known.put(h, b);
 							}
@@ -179,8 +196,10 @@ final class Backup {
 			}
 		} finally {
 			z.end();
+			w.close();
 		}
-		if (off > 0) m.packs.add(new Manifest.Pack(id, off));
+		tong += off;
+		if (off > 0) xongGoi(m, goi, id, off, sha);
 		byte[] enc = m.encode();
 		Files.write(DIR.resolve("mucluc"), enc);
 		next = m;
@@ -188,8 +207,8 @@ final class Backup {
 
 		JsonObject o = new JsonObject();
 		o.addProperty("id", id);
-		o.addProperty("packBytes", off);
-		o.addProperty("packSha256", HexFormat.of().formatHex(sha.digest()));
+		o.addProperty("packBytes", tong);
+		o.add("goi", goi);
 		o.addProperty("manifestBytes", enc.length);
 		o.addProperty("manifestSha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(enc)));
 		o.addProperty("changed", changed + (m.files.size() != last.files.size() ? 1 : 0));
@@ -204,6 +223,27 @@ final class Backup {
 		return o;
 	}
 
+	private static OutputStream moGoi(int so) throws IOException {
+		return new BufferedOutputStream(Files.newOutputStream(DIR.resolve("goi" + so)), 1 << 20);
+	}
+
+	/** Gói thứ nhất mang đúng mã bản lưu, gói sau thêm số. Đọc sha là đặt nó về đầu cho gói kế. */
+	private static void xongGoi(Manifest m, JsonArray goi, String id, long co, MessageDigest sha) {
+		String ten = goi.isEmpty() ? id : id + "_" + (goi.size() + 1);
+		m.packs.add(new Manifest.Pack(ten, co));
+		JsonObject g = new JsonObject();
+		g.addProperty("ten", ten);
+		g.addProperty("co", co);
+		g.addProperty("sha256", HexFormat.of().formatHex(sha.digest()));
+		goi.add(g);
+	}
+
+	private static void xoaTam() throws IOException {
+		try (Stream<Path> s = Files.list(DIR)) {
+			for (Path p : s.filter(x -> x.getFileName().toString().matches("goi\\d*|mucluc")).toList()) Files.delete(p);
+		}
+	}
+
 	private static List<Path> listFiles() throws IOException {
 		List<Path> out = new ArrayList<>();
 		try (Stream<Path> s = Files.walk(Path.of("world"))) {
@@ -216,8 +256,11 @@ final class Backup {
 		return out;
 	}
 
+	/** "mucluc" hoặc số thứ tự gói, tính từ 1. */
 	Path file(String what) {
-		return DIR.resolve(what.equals("pack") ? "goi" : "mucluc");
+		if (what.equals("mucluc")) return DIR.resolve(what);
+		if (what.matches("[1-9]\\d{0,3}")) return DIR.resolve("goi" + what);
+		throw new IllegalArgumentException("tệp lạ: " + what);
 	}
 
 	/** Chỉ khi R2 đã giữ đủ gói và mục lục thì bản này mới thành gốc cho bản sau. */
@@ -232,8 +275,7 @@ final class Backup {
 		}
 		next = null;
 		nextId = null;
-		Files.deleteIfExists(DIR.resolve("goi"));
-		Files.deleteIfExists(DIR.resolve("mucluc"));
+		xoaTam();
 		JsonObject o = new JsonObject();
 		o.addProperty("ok", true);
 		return o;

@@ -53,7 +53,7 @@ d = doc("datapack")["output"]
 for x in sorted(os.listdir("datapacks")):
     if os.path.isdir("datapacks/" + x): kiem("datapack " + x, x in d)
 kiem("giu do khi chet", "true" in doc("rule")["output"], doc("rule")["output"])
-QUEN = ("true_ending:other/enter_portal", "Tried to get pref item")  # hai lỗi vô hại có sẵn của mod
+QUEN = ("true_ending:other/enter_portal", "Tried to get pref item", "datasync:entitlements")  # ba lỗi vô hại có sẵn của mod (dòng cuối: hỏi đồ trang trí của tài khoản không bản quyền)
 log = doc("log")["text"].splitlines()
 la = [x for x in log if ("/ERROR]" in x or "/FATAL]" in x) and not any(q in x for q in QUEN)]
 kiem("log khong co loi la", not la, "\n     ".join([""] + [x[:220] for x in la[:12]]))
@@ -98,7 +98,7 @@ len)
   DANG="luu va tat"; [ "$(st 'd["running"]')" = False ] || { A -X POST "$U/api/stop"; echo; }
   [ "$(st 'd["running"]')" = False ] || { echo "DUNG: chua tat duoc, ban cu van chay"; huy; exit 4; }
   KEY=$(A "$U/api/backups" | J 'd["current"]'); [[ "$KEY" =~ ^inc/man/[0-9A-Za-z-]+\.gz$ ]] || { echo "DUNG: khong doc duoc ban luu"; A -X POST "$U/api/start"; huy; exit 4; }
-  moc "da luu va tat"; echo "$V $OLD $KEY" >> "$T/moc-lui.txt"; tail -1 "$T/moc-lui.txt"
+  moc "da luu va tat"; echo "$V $OLD $KEY" >> "$D/tai-lieu/moc-lui.txt"; tail -1 "$D/tai-lieu/moc-lui.txt"
   DANG="chuyen ban"
   for i in 1 2 3; do npx wrangler versions deploy "$MOI@100" -y --message "v$V" > "$T/deploy.log" 2>&1; [ "$(dang_chay)" = "$MOI" ] && break; done
   if [ "$(dang_chay)" != "$MOI" ] || ! doi 'd.get("ban")' "$V" 40; then
@@ -110,7 +110,7 @@ len)
   if kiem; then huy; moc "XONG v$V, vao choi duoc"
   else DANG=; echo "BAN MOI CO LOI. Bao moi nguoi dung vao, roi chay: tools/phat_hanh.sh lui"; exit 1; fi;;
 lui)
-  read -r v OLD KEY < <(tail -1 "$T/moc-lui.txt" 2>/dev/null); [[ "$OLD" =~ $UUID && "$KEY" =~ ^inc/man/ ]] || { echo "khong co moc de lui"; exit 2; }
+  read -r v OLD KEY < <(tail -1 "$D/tai-lieu/moc-lui.txt" 2>/dev/null); [[ "$OLD" =~ $UUID && "$KEY" =~ ^inc/man/ ]] || { echo "khong co moc de lui"; exit 2; }
   echo "lui ve worker $OLD, ban luu $KEY (moi thu choi tu luc len v$v se mat)"; [ "$2" = "chac-chan" ] || { echo "them tu 'chac-chan' de chay that"; exit 2; }
   tu_bat false; A -X POST "$U/api/stop"; echo; [ "$(st 'd["running"]')" = False ] || { echo "chua tat duoc"; exit 4; }
   A -d "{\"action\":\"restore\",\"key\":\"$KEY\"}" "$U/api/backups"; echo

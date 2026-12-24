@@ -21,7 +21,8 @@ balkons-weaponmod-legacy knight-armor-and-weapons viking-armor-and-weapons sharp
 hang-glider elytra-contrails-mod ping-wheel visible-traders respawnable-pets armor-statues medieval-glass music-maker-mod toil-and-trouble
 patpat emotecraft inventory-essentials
 building-wands vehicle-upgrade elevatormod joy-of-painting netherite-compass blockus ketkets-furnicraft extended-drawers superb-steeds mob-lassos untitled-duck-mod trading-post
-companion""".split()
+companion
+seamless-sleep clutterbestiary bl4cks-sit shutter-up blaha-replushed""".split()
 SERVER = BOTH + """collective tree-harvester quickleafdecay lithium ferrite-core chunky infinite-trading
 repurposed-structures-fabric structory structory-towers nullscape formations-nether mes-moogs-end-structures moogs-voyager-structures
 dungeons-and-taverns roguelikedungeons mns-moogs-nether-structures mos-moogs-ocean-structures arcana-novum
@@ -42,8 +43,10 @@ advancements-fullscreen advancements-search
 not-enough-animations 3dskinlayers itemphysic-lite particle-interactions fancy-door-animations chat-heads locator-heads immersive-overlays
 status-effect-bars armor-hud pick-up-notifier effect-insights horsestatsvanilla immersive-hotbar smooth-gui fancy-toasts ok-zoomer renice-shot
 particle-effects make_bubbles_pop dripsounds sound-controller music-notification controlling debugify moreculling crash-assistant dark-loading-screen
-chatanimation smooth-scroll chunks-fade-in better-end-sky lambdabettergrass wavey-capes drop-confirm""".split()
+chatanimation smooth-scroll chunks-fade-in better-end-sky lambdabettergrass wavey-capes drop-confirm
+imprint sb-enchantment-effects chest-tracker-port leave-my-bars-alone""".split()
 # Có trong danh sách phụ thuộc nhưng người chơi không cần (lọc sau khi giải phụ thuộc, nên --moi cũng không kéo lại):
+SERVER_BO = {"modmenu", "placeholder-api"}  # seamless-sleep khai cần modmenu (kéo theo placeholder-api), nhưng đó là màn hình cấu hình của client
 CLIENT_BO = {
     "launch-command": "chỉ chạy ở server (Modrinth: client unsupported)",
     "lithium": "tối ưu máy chủ; client ở server nhiều người chơi không dùng",
@@ -58,9 +61,9 @@ GOI_POLYMER = (ROOT / ".ai-tmp" / "cauhinh" / "polymer-pack.zip", "dq-hinh-arcan
 # Gói hình và shader lấy thẳng từ Modrinth (không đóng lại): người chơi tải từ CDN của Modrinth. Thứ tự gói hình: sau đè trước.
 # faithful-64x tải kèm nhưng để tắt (goi_client.GOI_TUY_CHON). wrf đã bỏ: khai sai metadata, 26.4.1 tự gỡ khỏi danh sách (log client 23/12).
 GOI_NGOAI = {"resourcepacks": ["faithful-32x", "faithful-64x", "fresh-animations", "fresh-animations-extensions", "low-on-fire", "3d-ladders", "better-lanterns",
-    "enchanted-books-re-covered", "gentler-weather-sounds", "dungeons-crit-sound", "vvi", "no-cave-ambience"], "shaderpacks": ["complementary-unbound", "solas-shader", "reverie_shader", "light-shaders"]}
+    "enchanted-books-re-covered", "gentler-weather-sounds", "dungeons-crit-sound", "vvi", "no-cave-ambience", "fresh-moon", "fresh-sun"], "shaderpacks": ["complementary-unbound", "solas-shader", "reverie_shader", "light-shaders"]}
 # Datapack lấy từ Modrinth cho server (file chính), bọc thành mod dq-<slug>.jar để datapack của mình (thế giới) luôn đè được; gói hình kèm theo, nếu có, là file thứ hai của cùng phiên bản và đi vào gói người chơi.
-DATAPACK = ["elkonia-frosts-curse", "elkonia-pillagers-conclave"]
+DATAPACK = ["elkonia-frosts-curse", "elkonia-pillagers-conclave", "banner-flags"]
 LOCK = ROOT / ("mods.lock.moi.json" if "--thu" in sys.argv else "mods.lock.json")  # bản đã thử; chạy với --moi để lấy bản mới nhất
 
 def get(url):
@@ -194,7 +197,7 @@ if __name__ == "__main__":
         for slug, f in resolve([s for s in slugs if s not in co and s not in CLIENT_BO.keys() | TAI_NGUYEN or side == "server" and s not in co], co):
             lock[side].append([slug, ban.setdefault(slug, rut(f))])
             print("them", side, slug, ban[slug]["filename"])
-    lock["server"].sort(key=lambda e: e[0])
+    lock["server"] = sorted((e for e in lock["server"] if e[0] not in SERVER_BO), key=lambda e: e[0])
     lock["client"] = sorted(loc_client(lock["client"]), key=lambda e: e[0])
     if [[a, b] for a, b, _ in lock.get("goi", [])] != [[a, b] for a, ds in GOI_NGOAI.items() for b in ds]:
         lock["goi"] = giai_goi(GOI_NGOAI)

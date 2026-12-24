@@ -305,7 +305,7 @@ final class TuKiemSoat {
 		var tep = m.files.get("world/quantri/may/so.json");
 		if (tep == null) return "khong co so";
 		var ra = new java.io.ByteArrayOutputStream();
-		try (var goi = new RandomAccessFile(bk.file("pack").toFile(), "r")) {
+		try (var goi = new RandomAccessFile(bk.file("1").toFile(), "r")) {
 			for (var k : tep.blocks) {
 				byte[] nen = new byte[k.packed()], that = new byte[k.len()];
 				goi.seek(k.off());
@@ -403,6 +403,86 @@ final class TuKiemSoat {
 			// "da-go": khối đã gỡ xong, sổ giữ mục tới khi thế giới lưu xong để nếu mở lại bản cũ thì gỡ tiếp
 			kiem("ban luu chup luc dang go: may da go han", luu[0].isDone() && !luu[0].isCompletedExceptionally() && (t.equals("khong co") || t.equals("da-go")), t);
 			bk[0].commit("tukiem-soat-go", false);
+			luu[0] = CompletableFuture.supplyAsync(() -> {
+				try { // gốc một gói (như bản lưu cũ), rồi lần sau thêm 5 MB không nén được với trần 2 MB: gói mới phải nối đúng số sau gói cũ
+					bk[0].prepare("tukiem-soat-goc", Set.of());
+					Files.copy(bk[0].file("1"), GOC, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+					bk[0].commit("tukiem-soat-goc", true);
+					byte[] la = new byte[5_000_000];
+					new java.util.Random(7).nextBytes(la);
+					Files.write(THEM, la);
+					bk[0].tranGoi = 2_000_000;
+					return bk[0].prepare("tukiem-soat-nhieu", Set.of("tukiem-soat-goc"));
+				} catch (Exception e) {
+					throw new java.util.concurrent.CompletionException(e);
+				}
+			}, r -> Thread.startVirtualThread(r));
+			doiToi(luu[0]::isDone, 3600);
 		});
+		String[] kq = {""};
+		VIEC.add(() -> {
+			var viec = CompletableFuture.supplyAsync(() -> {
+				try {
+					return dungLai(bk[0], luu[0].join());
+				} catch (Exception e) {
+					return "loi " + e;
+				}
+			}, r -> Thread.startVirtualThread(r)).thenAccept(x -> kq[0] = x);
+			doiToi(viec::isDone, 3600);
+		});
+		VIEC.add(() -> {
+			kiem("ban luu cat nhieu goi noi tiep goc mot goi: tung goi dung co, dung ma bam, khoi phuc lai khop tung khoi", kq[0].startsWith("ok"), kq[0]);
+			bk[0].commit("tukiem-soat-nhieu", false);
+			Files.deleteIfExists(THEM);
+			Files.deleteIfExists(GOC);
+		});
+	}
+
+	private static final java.nio.file.Path GOC = java.nio.file.Path.of("backup-tukiem-goc.bin"), THEM = java.nio.file.Path.of("world/quantri/tukiem-ngaunhien.bin");
+
+	/** Đi đúng đường của Worker: mục lục rồi các gói nối tiếp đổ vào Restore chạy riêng, sau đó băm lại từng tệp dựng được. */
+	private static String dungLai(Backup bk, JsonObject p) throws Exception {
+		var goi = p.getAsJsonArray("goi");
+		if (goi.size() < 3 || p.get("full").getAsBoolean()) return "chi co " + goi.size() + " goi moi, luu lai tu dau = " + p.get("full");
+		byte[] raw = Files.readAllBytes(bk.file("mucluc"));
+		Manifest m = Manifest.decode(raw);
+		if (m.packs.size() != goi.size() + 1 || !m.packs.getFirst().name().equals("tukiem-soat-goc")) return "muc luc co " + m.packs.size() + " goi";
+		for (int i = 0; i < goi.size(); i++) {
+			var g = goi.get(i).getAsJsonObject();
+			var sha = java.security.MessageDigest.getInstance("SHA-256");
+			long co = 0;
+			try (var in = Files.newInputStream(bk.file("" + (i + 1)))) {
+				byte[] buf = new byte[1 << 16];
+				for (int n; (n = in.read(buf)) > 0; co += n) sha.update(buf, 0, n);
+			}
+			if (co != g.get("co").getAsLong() || co > bk.tranGoi || !m.packs.get(i + 1).name().equals(g.get("ten").getAsString()) || m.packs.get(i + 1).size() != co) return "goi " + (i + 1) + " sai co: " + co + " " + g;
+			if (!java.util.HexFormat.of().formatHex(sha.digest()).equals(g.get("sha256").getAsString())) return "goi " + (i + 1) + " sai ma bam";
+		}
+		java.nio.file.Path dich = Files.createTempDirectory("tukiem-khoiphuc");
+		try {
+			var jar = net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("quantri").orElseThrow().getOrigin().getPaths().getFirst();
+			Process con = new ProcessBuilder(java.nio.file.Path.of(System.getProperty("java.home"), "bin", "java").toString(), "-cp", jar.toString(), "quantri.Restore", dich.toString()).redirectErrorStream(true).redirectOutput(dich.resolveSibling("tukiem-khoiphuc.log").toFile()).start();
+			try (var out = new java.io.DataOutputStream(new java.io.BufferedOutputStream(con.getOutputStream()))) {
+				out.writeLong(raw.length);
+				out.write(raw);
+				Files.copy(GOC, out);
+				for (int i = 0; i < goi.size(); i++) Files.copy(bk.file("" + (i + 1)), out);
+			}
+			if (con.waitFor() != 0) return "Restore thoat " + con.exitValue() + ": " + Files.readString(dich.resolveSibling("tukiem-khoiphuc.log"));
+			byte[] buf = new byte[Manifest.BLOCK];
+			for (var e : m.files.entrySet()) {
+				var tep = dich.resolve(e.getKey());
+				if (Files.size(tep) != e.getValue().size) return "sai co tep " + e.getKey();
+				try (var in = Files.newInputStream(tep)) {
+					for (var k : e.getValue().blocks) if (!Manifest.hash(buf, in.readNBytes(buf, 0, k.len())).equals(k.hash())) return "sai khoi trong " + e.getKey();
+				}
+			}
+			return "ok goc + " + goi.size() + " goi, " + m.files.size() + " tep, " + p.get("packBytes") + " byte";
+		} finally {
+			try (var s = Files.walk(dich)) {
+				for (var x : s.sorted(java.util.Comparator.reverseOrder()).toList()) Files.delete(x);
+			}
+			Files.deleteIfExists(dich.resolveSibling("tukiem-khoiphuc.log"));
+		}
 	}
 }

@@ -22,7 +22,7 @@ const BACKUP_KEY = /^(world\/[\w-]+\.tar\.gz|inc\/man\/[\w-]+\.gz)$/; // kiểu 
 const packKey = (name: string) => `inc/pack/${name}.bin`;
 const manKey = (id: string) => `inc/man/${id}.gz`;
 interface Saved { id: string; at: number; size: number; added: number; packs: string[]; pin?: boolean; ban?: string } // ban: bản lưu ngay trước khi lên bản này
-interface Prepared { id: string; packBytes: number; packSha256: string; manifestBytes: number; manifestSha256: string; changed: number; size: number; full: boolean; stallMs: number; ms: number; packs: string[] }
+interface Prepared { id: string; packBytes: number; goi: { ten: string; co: number; sha256: string }[]; manifestBytes: number; manifestSha256: string; changed: number; size: number; full: boolean; stallMs: number; ms: number; packs: string[] }
 
 /** Giữ dày ở gần, thưa dần về xa: mọi bản trong 1 giờ, mỗi giờ một bản trong 24 giờ, mỗi ngày một bản trong `days` ngày. */
 function keepSaved(list: Saved[], days: number, now: number): Saved[] {
@@ -329,7 +329,7 @@ export class McServer extends DurableObject<Env> {
 		return out;
 	}
 
-	private async bridgeFile(what: "pack" | "manifest", size: number): Promise<ReadableStream> {
+	private async bridgeFile(what: string, size: number): Promise<ReadableStream> {
 		const token = (await this.ctx.storage.get<string>("bridgeToken")) ?? "";
 		const r = await this.ctx.container!.getTcpPort(BRIDGE_PORT).fetch("http://container/backup/file", {
 			method: "POST", headers: { "x-bridge-token": token }, body: JSON.stringify({ what }),
@@ -935,15 +935,18 @@ export class McServer extends DurableObject<Env> {
 		if (!(await this.metrics())?.healthy) throw new Error("server đang khởi động, chưa lưu được");
 		const id = new Date().toISOString().replace(/[:.]/g, "-");
 		const before = (await this.ctx.storage.get<Saved[]>("saved")) ?? [];
-		const p = await this.bridge<Prepared>("/backup/prepare", { id, stored: [...new Set(before.flatMap((x) => x.packs))] }, 300_000);
+		const p = await this.bridge<Prepared>("/backup/prepare", { id, stored: [...new Set(before.flatMap((x) => x.packs))] }, 900_000);
 		let ok = false;
+		let bo: string[] = []; // tệp đã đẩy mà chưa bản lưu nào ghi nhận: hỏng giữa chừng thì xoá, không thì nằm lại R2 mãi
 		try {
 			if (p.changed > 0 || force) {
-				if (p.packBytes > 0) await this.env.WORLD.put(packKey(id), await this.bridgeFile("pack", p.packBytes), { sha256: p.packSha256 });
-				await this.env.WORLD.put(manKey(id), await this.bridgeFile("manifest", p.manifestBytes), { sha256: p.manifestSha256 });
+				bo = [...p.goi.map((g) => packKey(g.ten)), manKey(id)];
+				for (const [i, g] of p.goi.entries()) await this.env.WORLD.put(packKey(g.ten), await this.bridgeFile(String(i + 1), g.co), { sha256: g.sha256 });
+				await this.env.WORLD.put(manKey(id), await this.bridgeFile("mucluc", p.manifestBytes), { sha256: p.manifestSha256 });
 				const now = Date.now();
 				const saved = (await this.ctx.storage.get<Saved[]>("saved")) ?? [];
 				saved.push({ id, at: now, size: p.size, added: p.packBytes + p.manifestBytes, packs: p.packs });
+				bo = [];
 				await this.ctx.storage.put({ saved, backupKey2: manKey(id), savedAt: now, lastSaveInfo: { changed: p.changed, added: p.packBytes, stallMs: p.stallMs, ms: p.ms, full: p.full } });
 				// đã lưu được thế giới mới thì mã này không chạy lại, kể cả khi khôi phục bản cũ
 				const sent = await this.ctx.storage.get<string>("resetSent");
@@ -951,6 +954,7 @@ export class McServer extends DurableObject<Env> {
 				ok = true;
 			}
 		} finally {
+			if (bo.length) await this.env.WORLD.delete(bo).catch((e) => console.error("dọn gói dở lỗi:", e));
 			await this.bridge("/backup/commit", { id, ok }).catch((e) => console.error("commit lỗi:", e));
 		}
 		await this.ctx.storage.put("lastSnapshotAt", Date.now());

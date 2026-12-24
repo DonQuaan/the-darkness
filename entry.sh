@@ -2,9 +2,9 @@
 # Khởi động: (0) nạp thế giới lần đầu, (1) cổng trạng thái cho Worker, (2) Minecraft. Người chơi vào qua Worker (/play), không cần đường hầm riêng.
 set -u
 
-# Chờ Worker đổ bản lưu từ R2 vào /data (nếu có) rồi mới khởi động
+# Chờ Worker đổ bản lưu từ R2 vào /data (nếu có) rồi mới khởi động. Khôi phục hỏng thì Worker tự tắt máy này, nên chờ lâu không hại gì
 if [ "${WAIT_RESTORE:-}" = "1" ]; then
-  for _ in $(seq 1 600); do [ -f /tmp/restore-done ] && break; sleep 1; done
+  for _ in $(seq 1 3000); do [ -f /tmp/restore-done ] && break; sleep 1; done
   [ -f /tmp/restore-done ] || { echo "khong nhan duoc ban luu, dung"; exit 1; }
   rm -f /tmp/restore-done
 fi

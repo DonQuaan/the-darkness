@@ -368,8 +368,8 @@ function Chinh {
 	Buoc '4/4 Đặt mod vào game'
 	$may = if ($Thu -and $env:DQ_MAY) { [int]$env:DQ_MAY } else { [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB) }
 	$script:May = $may
-	# đo 23/12 (182 mod): lúc nạp cần gần 4 GB (3 GB là hết bộ nhớ), vào game dùng khoảng 2 GB
-	$ram = if ($may -ge 15) { 6144 } elseif ($may -ge 11) { 5120 } else { 4096 }
+	# đo 24/12 (194 mod, tầm nhìn 16, đi 24 vùng đất mới): 3 GB vẫn đủ, sau dọn còn 1,6-2,8 GB; để dư nửa GB
+	$ram = if ($may -ge 15) { 6144 } elseif ($may -ge 11) { 4608 } else { 3584 }
 	if ($may -lt 11) { Noi "   Máy có $may GB RAM: đóng bớt trình duyệt khi chơi, giảm tầm nhìn xuống 8." Yellow }
 	$ma = $null; $loi = @()
 	if ($prism) { try { $ma = CaiPrism $prism $goi $kho $ram } catch { $loi += "Prism: $($_.Exception.Message)" } }

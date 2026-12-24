@@ -22,7 +22,7 @@ import net.minecraft.world.level.storage.LevelResource;
 public final class CongTac {
 	static final List<String> KHOA = List.of("g1.the", "g1.ru", "g2", "g2.bay", "g3", "g3.danhtiep", "g4.nha", "g4.quaylai",
 		"g5.veinminer", "g5.may", "g5.van", "g5.itquai", "g7", "g8", "g8.tui", "g9", "g10", "g10.gopchung",
-		"g11.loc", "g12", "discord", "toiuu", "sodo", "khoaten");
+		"g11.loc", "g12", "discord", "toiuu", "sodo", "khoaten", "tencongtrinh");
 	/** Thay cả bảng mỗi lần đổi nên đọc được từ mọi luồng. */
 	private static volatile Map<String, Boolean> so = Map.of();
 	private static Path tep;

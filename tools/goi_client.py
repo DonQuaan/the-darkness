@@ -5,7 +5,7 @@ Gọi từ tools/mods.py. Chạy riêng để kiểm file đã đóng:  python t
 import hashlib, io, json, pathlib, random, struct, sys, urllib.request, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PACK_VERSION = "1.0.4"
+PACK_VERSION = "1.1.0"
 MC, LOADER = "26.4.1", "0.20.1"
 DATA_VERSION = 5141  # world_version của 26.4.1 (version.json trong client.jar)
 RP_FORMAT = (104, 0)  # pack_version.resource của 26.4.1
@@ -93,8 +93,8 @@ def huong_dan(so_mod, tunnel, packs):
     return f"""HƯỚNG DẪN VÀO SERVER BẠN BÈ  (Minecraft {MC}, Fabric {LOADER}, Java 25)
 Địa chỉ server: {DIA_CHI}
 Gói này có {so_mod} mod. Dùng ĐÚNG một trong ba cách dưới đây, không trộn. Bản mới nhất luôn ở {TRANG}
-Máy nên có từ 8 GB RAM trở lên. Cấp cho game theo RAM máy: máy 8 GB thì cấp 4 GB, máy 12 GB thì 5 GB, máy từ 16 GB thì 6 GB.
-Đo trên máy thử: lúc nạp game cần gần 4 GB (cấp 3 GB là hết bộ nhớ), vào game rồi dùng khoảng 2 GB. Máy 8 GB nên đóng trình duyệt khi chơi.
+Máy nên có từ 8 GB RAM trở lên. Cấp cho game theo RAM máy: máy 8 GB thì cấp 3,5 GB, máy 12 GB thì 4,5 GB, máy từ 16 GB thì 6 GB.
+Đo trên máy thử với bản 1.1.0: cấp 3 GB vẫn nạp được và đi 24 vùng đất mới ở tầm nhìn 16 không hết bộ nhớ, nên mức trên đã có dư. Máy 8 GB nên đóng trình duyệt khi chơi.
 
 ======================================================================
 CÁCH NHANH NHẤT - TỰ CÀI (Windows, dùng được với Prism, Legacy, TLauncher, launcher chính thức)
@@ -110,7 +110,7 @@ CÁCH A - PRISM LAUNCHER (dễ nhất: tự tải mod, tự cài Fabric)
 2. Bật tự tải Java: Settings (thanh trên cùng) > Java > tick "Autodetect Java version" và "Auto-download Mojang Java". Prism sẽ tự tải Java 25 lúc chạy game. (Muốn cài tay: Temurin 25 tại https://adoptium.net)
 3. Bấm "Add Instance" > cột trái chọn "Import" > chọn file mods-cho-ban-be.mrpack (có sẵn trong file zip này) > OK. Chờ launcher tải mod (khoảng {TONG_MB} MB, cần mạng).
    Prism tự dùng Minecraft {MC} + Fabric Loader {LOADER}, có sẵn mục server "{TEN_SERVER}" ({DIA_CHI}) và bật sẵn gói hình.
-4. Cấp RAM: chuột phải instance > Edit > Settings > tick "Java" > "Memory" > "Maximum memory allocation" = 4096 (máy 8 GB), 5120 (12 GB) hoặc 6144 (từ 16 GB).
+4. Cấp RAM: chuột phải instance > Edit > Settings > tick "Java" > "Memory" > "Maximum memory allocation" = 3584 (máy 8 GB), 4608 (12 GB) hoặc 6144 (từ 16 GB).
    Cùng chỗ đó, tick "Java arguments" rồi dán: {CO_GON}  (bớt khoảng 0,5 GB bộ nhớ).
 5. Bấm Launch. Vào Multiplayer > {TEN_SERVER}.
 
@@ -126,7 +126,7 @@ CÁCH B - LEGACY LAUNCHER (hoặc launcher thường khác)
 3. Mở lại launcher, chọn phiên bản fabric-loader-{LOADER}-{MC} (không thấy thì vào Preferences > Minecraft > Version list, tick "Modified" và bỏ tick "Only installed").
 4. Mở thư mục game (nút hình thư mục). Nếu launcher đang bật Subfolders thì dùng thư mục của phiên bản đó. Xoá hoặc đổi tên thư mục "mods" cũ, rồi chép các thư mục "mods", "resourcepacks", "shaderpacks" trong file zip này vào đó.
    Chép tiếp thư mục "config": Windows hỏi trùng tệp thì chọn "Bỏ qua" (Skip), đừng chọn thay thế, kẻo mất cài đặt bạn đã chỉnh.
-5. Cấp RAM: Preferences > Launcher & game preferences > Minecraft > "Memory (RAM)" = 4096 (máy 8 GB), 5120 (12 GB) hoặc 6144 (từ 16 GB). Mục Java để "Recommended".
+5. Cấp RAM: Preferences > Launcher & game preferences > Minecraft > "Memory (RAM)" = 3584 (máy 8 GB), 4608 (12 GB) hoặc 6144 (từ 16 GB). Mục Java để "Recommended".
    Có ô "JVM arguments" thì dán thêm: {CO_GON}
 6. Mở game > Options > Resource Packs: bấm lần lượt từng gói theo đúng thứ tự này để chuyển sang cột bên phải (gói bấm sau nằm trên): {ds}. Gói nào báo "made for another version" cứ bấm Yes. Bấm Done.
    Faithful 64x (nét gấp đôi, tốn bộ nhớ hơn) để tắt sẵn. Máy từ 16 GB muốn dùng: bật nó vào đúng chỗ Faithful 32x (ngay dưới Fresh Animations), tắt 32x.

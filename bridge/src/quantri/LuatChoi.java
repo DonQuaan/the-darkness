@@ -26,6 +26,7 @@ public final class LuatChoi implements DedicatedServerModInitializer {
 		// màn "Của tôi" (mod dqduan) hỏi bậc riêng qua ObjectShare, không cần jar của nhau
 		net.fabricmc.loader.api.FabricLoader.getInstance().getObjectShare().put("dqquantri:bacCua", (java.util.function.ToIntFunction<ServerPlayer>) DoKho::bacCua);
 		ManGiap.dangKy();
+		TenCongTrinh.dangKy();
 		ServerLifecycleEvents.SERVER_STARTED.register(DonTheGioi::datDiemHoiSinh);
 		ServerTickEvents.END_SERVER_TICK.register(s -> {
 			if (s.getTickCount() % 20 != 0) return;

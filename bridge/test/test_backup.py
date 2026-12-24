@@ -16,13 +16,14 @@ def call(path, body, raw=False):
 def save(n, ok=True):
     i = "thu-nghiem-%02d" % n
     p = call("/backup/prepare", {"id": i, "stored": stored})
-    man = call("/backup/file", {"what": "manifest"}, True)
+    man = call("/backup/file", {"what": "mucluc"}, True)
     assert hashlib.sha256(man).hexdigest() == p["manifestSha256"]
-    if p["packBytes"]:
-        b = call("/backup/file", {"what": "pack"}, True)
-        assert len(b) == p["packBytes"] and hashlib.sha256(b).hexdigest() == p["packSha256"]
+    assert sum(g["co"] for g in p["goi"]) == p["packBytes"]
+    for so, g in enumerate(p["goi"], 1):
+        b = call("/backup/file", {"what": str(so)}, True)
+        assert len(b) == g["co"] and hashlib.sha256(b).hexdigest() == g["sha256"]
         if ok:
-            packs[i] = b
+            packs[g["ten"]] = b
     call("/backup/commit", {"id": i, "ok": ok})
     if ok:
         stored[:] = p["packs"]

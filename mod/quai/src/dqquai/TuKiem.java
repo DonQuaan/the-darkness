@@ -1224,6 +1224,7 @@ final class TuKiem {
 			ItemStack s = new ItemStack(i);
 			var cs = s.get(DataComponents.ATTRIBUTE_MODIFIERS);
 			if (cs == null || cs.modifiers().stream().noneMatch(m -> m.attribute().equals(Attributes.ATTACK_DAMAGE) && (m.slot() == EquipmentSlotGroup.MAINHAND || m.slot() == EquipmentSlotGroup.HAND || m.slot() == EquipmentSlotGroup.ANY))) continue;
+			if (cs.modifiers().stream().anyMatch(m -> m.attribute().equals(Attributes.ATTACK_DAMAGE) && m.modifier().operation() == net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL && m.modifier().amount() <= -1)) continue; // thú bông: cầm lên là đánh không đau, không phải vũ khí
 			String id = BuiltInRegistries.ITEM.getKey(i).toString();
 			tong++;
 			try {

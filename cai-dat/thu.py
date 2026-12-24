@@ -53,7 +53,7 @@ for _ in range(2): # chạy lại lần hai không được đổi thêm gì
 h=g0/'config/iris.properties'; h.write_text(h.read_text('utf8').replace('enableShaders='+I['enableShaders'],'enableShaders=nguoi-choi-doi'),'utf8'); assert chay(a)==0 and iris(g0)['enableShaders']=='nguoi-choi-doi'
 # RAM: máy dưới 15 GB thì mức đặt tay cao hơn mức đích bị hạ (hướng dẫn cũ khuyên 6 GB cho mọi máy); từ 15 GB giữ mức người chơi tự đặt
 def so(f,k): return int(next(l.split('=',1)[1] for l in f.read_text('utf8').splitlines() if l.startswith(k+'=')))
-for may,san,dich,bao in ((8,6144,4096,2),(12,6144,5120,2),(8,3072,4096,0),(16,8192,8192,0)): # (GB máy, MB đặt sẵn, MB sau khi cài, số dòng báo hạ)
+for may,san,dich,bao in ((8,6144,3584,2),(12,6144,4608,2),(8,3072,3584,0),(16,8192,8192,0)): # (GB máy, MB đặt sẵn, MB sau khi cài, số dòng báo hạ)
     d=moi(f'g ram {may} {san}'); ins=prism(d)/'instances/dq-server'; ins.mkdir(parents=True); (ins/'instance.cfg').write_text(f'[General]\nOverrideMemory=true\nMaxMemAlloc={san}\n','utf8')
     (d/'Roaming/.minecraft/versions').mkdir(parents=True); lg=d/'Roaming/.tlauncher/legacy.properties'; lg.parent.mkdir(); lg.write_text(f'minecraft.xmx={san}\n','utf8')
     assert chay(d,may=may)==0

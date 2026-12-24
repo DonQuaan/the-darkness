@@ -500,8 +500,16 @@ PHAN = [
         "Bấm <b>L</b>, chọn tab <b>Hành trình DQ</b>. Làm xong một nút thì nút tiếp theo hiện ra, có thưởng XP và đồ.",
         "Không biết món này ghép sao? Mở túi, rê chuột vào món trong danh sách JEI rồi bấm <b>R</b> (công thức) hoặc <b>U</b> (dùng làm gì).",
         "Đồ bạn đã có từ trước: nút tương ứng tự sáng khi món còn trong người. Cất trong rương thì cầm ra lại.")),
-    ("moi", "Mới ở bản 1.0.4", ds(
-        "<b>Ai chưa cài lại gói mod từ tối 24/12/2026 thì cài lại</b> ở <a href=\"/\">files.example.com</a>: gói cũ không vào được server, hoặc văng game khi có bạn khác vào cùng.",
+    ("moi", "Mới ở bản 1.1.0", ds(
+        "<b>Mọi người cài lại gói mod</b> ở <a href=\"/\">files.example.com</a>: bản này thêm khối và thú mới nên gói cũ không vào được server.",
+        "<b>Hơn 20 loài thú</b>: hải ly, capybara, gấu trúc đỏ, bướm, cá đuối, sứa, chim cánh cụt hoàng đế, tắc kè hoa... Thú chỉ có nhiều ở vùng đất mới. Cá sấu ở đầm lầy cắn đau, đừng đứng gần.",
+        "<b>Vào công trình</b> là hiện tên, độ khó và giáp nên có.",
+        "<b>Ngồi</b>: tay không, chuột phải vào <b>mặt trên</b> của bậc thang hoặc tấm lát đặt sát đất, phía trên trống. Shift để đứng dậy.",
+        "<b>Tìm đồ trong rương</b>: rê chuột vào một món trong túi hoặc danh sách JEI rồi bấm <b>Y</b>, rương nào có món đó thì sáng lên. Phím <b>`</b> (trên Tab) mở danh sách mọi thứ bạn đã cất. Chỉ nhớ những rương bạn từng mở, trong khoảng 256 khối quanh bạn.",
+        "<b>Cờ treo ngang</b>: Shift rồi cắm cờ hiệu lên hàng rào, xích hoặc song sắt. Đứng sát cờ, giữ Shift: cầm lông vũ thì cờ bay, cầm kim cương thì cờ to ra (mất 1 viên, đập cờ thì trả lại). Đừng để đồ rơi cạnh chỗ cắm.",
+        "<b>Ngủ</b>: trời chuyển dần tới sáng. Đi trên tuyết, cát để lại dấu chân.",
+        "<b>Cửa chớp</b> cho cửa sổ và <b>cá mập bông</b>: xem cách ghép bằng phím R.")),
+    ("ban-104", "Có từ bản 1.0.4", ds(
         "<b>Tới bạn</b>: bạn đứng ngay cạnh, quay mặt về phía bạn ấy. Bạn ấy đang ở trên cao thì bạn đứng ngay bên dưới. Tới xong bấm Quay lại được; nếu bạn vừa chết thì Quay lại vẫn đưa về chỗ chết.",
         "<b>/nha khi chưa có giường</b>: về một chỗ cố định ở căn cứ.",
         "<b>Rương lớn</b>: rương sắt 54 ô, vàng 72, kim cương 90, netherite 108. Ghép sắt từ 8 thỏi sắt quanh 1 rương; các bậc sau xem bằng phím R. <b>Ngồi rồi bấm chuột phải</b> vào rương, thùng cũ bằng rương mới là nâng cấp tại chỗ, đồ giữ nguyên.",
@@ -545,7 +553,7 @@ PHAN = [
         "Cứ 3 đợt chắc chắn có 1 boss. Hết giờ mà boss còn thì được đánh thêm tối đa 5 phút; không hạ kịp thì boss bỏ đi, chỉ mất quà boss.",
         "Raid 1 và 2 vừa sức. Sau đó sức mạnh tăng theo tốc độ diệt quái. Diệt quá nhanh thì boss ra sớm, nhưng boss đó chậm hoặc yếu hơn một chút.")),
     ("phim", "Phím tắt", bang(("Phím", "Việc"), [("G", "Giờ làm gì? (việc nên làm, rủ bạn, tới bạn, về nhà, quay lại)"), ("L", "Thành tựu, tab Hành trình DQ"), ("J", "Bản đồ JourneyMap (nút điểm đánh dấu nằm trong bản đồ)"), ("R / U", "Công thức của món / món dùng làm gì (JEI)"), ("B", "Mở balo đang đeo"),
-                                                ("Chuột giữa", "Sắp xếp túi hoặc rương"), ("Ngồi + chuột phải, tay không", "Bế rương, thú, dân làng đi; chuột phải lần nữa để đặt xuống"), ("Alt + chuột phải, tay không", "Xoa đầu con vật"), ("Y / End / Home / ]", "Đũa xây: bảng, ghim, huỷ chọn, bảng khối (đặt 16-128 khối tuỳ đũa; không đặt cây trồng, tổ ong, thùng ủ, vạc đầy)"), ("Giữ \\", "Đũa xây: đổi chế độ"), ("Shift + đào", "Vỡ cả mạch quặng, tối đa 32 khối"), ("; và '", "Hai chiêu khi cưỡi rồng"),
+                                                ("Chuột giữa", "Sắp xếp túi hoặc rương"), ("Ngồi + chuột phải, tay không", "Bế rương, thú, dân làng đi; chuột phải lần nữa để đặt xuống"), ("Alt + chuột phải, tay không", "Xoa đầu con vật"), ("Y (trong túi, JEI)", "Tìm món đang rê chuột nằm ở rương nào"), ("` (trên Tab)", "Danh sách đồ đã cất trong các rương"), ("Y / End / Home / ]", "Cầm đũa xây: bảng, ghim, huỷ chọn, bảng khối (đặt 16-128 khối tuỳ đũa; không đặt cây trồng, tổ ong, thùng ủ, vạc đầy)"), ("Giữ \\", "Đũa xây: đổi chế độ"), ("Shift + đào", "Vỡ cả mạch quặng, tối đa 32 khối"), ("; và '", "Hai chiêu khi cưỡi rồng"),
                                                 ("K / O", "Tắt bật shader / đổi shader"), ("E", "Túi đồ (JEI hiện bên phải)")]) + '<p class="muc">Phím nào không ăn: Options, Controls để xem hoặc đổi.</p>'),
     ("tp", "Lệnh /tp và /nha", ds("<code>/tp &lt;tên người chơi&gt;</code> để tới chỗ bạn đó. Không dùng được @a, @s, toạ độ hay kéo người khác tới mình.", "Bấm G, <b>Quay lại</b>: tới chỗ vừa rời hoặc vừa chết, trong 15 phút.", "<code>/nha</code> về nhà, đứng yên 3 giây. <code>/viec</code> xem \"Giờ làm gì?\" bằng chữ.")),
 ]

@@ -109,6 +109,30 @@
    }
   ],
   [
+   "bl4cks-sit",
+   {
+    "filename": "sit-fabric-26.4.1-1.5.3.jar",
+    "url": "https://cdn.modrinth.com/data/VKXzIykF/versions/QuhCT2SB/sit-fabric-26.4.1-1.5.3.jar",
+    "size": 71301,
+    "hashes": {
+     "sha1": "e94d5d971adad8982ec958787a78d1ac499e456f",
+     "sha512": "3d48aa69ca22d82400133599ddce78ce337672f6fa18354f8e5600a31b46607667f49b54b3249444a51ff11854976c1122f0725ed98a7a8b2df2854298ff496f"
+    }
+   }
+  ],
+  [
+   "blaha-replushed",
+   {
+    "filename": "blahaj-replushed-4.0.0+26.4.jar",
+    "url": "https://cdn.modrinth.com/data/5bb5rG4b/versions/HnC4GOLp/blahaj-replushed-4.0.0%2B26.4.jar",
+    "size": 177064,
+    "hashes": {
+     "sha512": "72f7f65d14e0a122304fa6dee81708bfc024f8be5d30fbb734e5c55cc427156c7817da07e441e5b71e32f1cbb85ab41f8cfec0648ef9b9860cc82517a220a553",
+     "sha1": "e15c94c89f93a83ab35a31abfeff9db7b5c3ff2b"
+    }
+   }
+  ],
+  [
    "blockus",
    {
     "filename": "blockus-2.19.0+26.4.jar",
@@ -213,6 +237,18 @@
     "hashes": {
      "sha512": "8c54d75f4610e911bb87b80137e676af80ca1460a7ef46d2f3a109672c3fae799692dbb57c54dfe746fdea7584372dc630501de81023b7c010daff9fc976943e",
      "sha1": "5459f3639b239563aed35ae32378686ab4da6b2f"
+    }
+   }
+  ],
+  [
+   "clutterbestiary",
+   {
+    "filename": "clutterbestiary-1.2.4-fabric-26.4-26.4.1.jar",
+    "url": "https://cdn.modrinth.com/data/FkbDiLgR/versions/5MkG93g9/clutterbestiary-1.2.4-fabric-26.4-26.4.1.jar",
+    "size": 1639783,
+    "hashes": {
+     "sha1": "773b29d863432b732114a532e2f2a291a871a7a2",
+     "sha512": "320b5b382544d681100d4e212e69f5e44a3d724c56f129064123f12831644d7ff430bba89c08e314851308a8735aa4b711ab0ad3bd48f1719783d8150f93107e"
     }
    }
   ],
@@ -1357,6 +1393,18 @@
    }
   ],
   [
+   "seamless-sleep",
+   {
+    "filename": "seamlesssleep-fabric-26.4-2.6.3.jar",
+    "url": "https://cdn.modrinth.com/data/IyHq05yB/versions/O72qq0Ki/seamlesssleep-fabric-26.4-2.6.3.jar",
+    "size": 510500,
+    "hashes": {
+     "sha1": "9ee12aa75b69ab42f9ed5f4baeaf62339e64f9df",
+     "sha512": "1daed75732c87def9a25b6c8082e2b3ced6db80d40b848847feef7f775a9ce96f294195b955c084eb88b2e228ecc0dad3d9bf9cf819369458a7657d54334efbf"
+    }
+   }
+  ],
+  [
    "server-side-blood-moon",
    {
     "filename": "ssbm-1.5.1.jar",
@@ -1401,6 +1449,18 @@
     "hashes": {
      "sha1": "72145f5022e5cce02f1a66f84a982e33353dbd44",
      "sha512": "6867e935ef8cf8311966a27668fecc411026b8828b5258ffd40845a8a919dd070732405bba3c9a033531e0838c8cbd0c5864e332ff2880da22de56b954bddf59"
+    }
+   }
+  ],
+  [
+   "shutter-up",
+   {
+    "filename": "shutterup-fabric-26.4-2.0.0.jar",
+    "url": "https://cdn.modrinth.com/data/xaH4PQRj/versions/Bpiaw1xf/shutterup-fabric-26.4-2.0.0.jar",
+    "size": 299527,
+    "hashes": {
+     "sha512": "3078f3432015abb2ae5e5eadc2073b1b722d0d069d244e3e6eac7ecaa3cdcd396ad04f8eab226ec5f63a5c8147af7634b3a45f561c3129fbb4b1b265a69d95d1",
+     "sha1": "2f47181e98fba220381f26463c01568cfb86b1b4"
     }
    }
   ],
@@ -2019,6 +2079,30 @@
    }
   ],
   [
+   "bl4cks-sit",
+   {
+    "filename": "sit-fabric-26.4.1-1.5.3.jar",
+    "url": "https://cdn.modrinth.com/data/VKXzIykF/versions/QuhCT2SB/sit-fabric-26.4.1-1.5.3.jar",
+    "size": 71301,
+    "hashes": {
+     "sha1": "e94d5d971adad8982ec958787a78d1ac499e456f",
+     "sha512": "3d48aa69ca22d82400133599ddce78ce337672f6fa18354f8e5600a31b46607667f49b54b3249444a51ff11854976c1122f0725ed98a7a8b2df2854298ff496f"
+    }
+   }
+  ],
+  [
+   "blaha-replushed",
+   {
+    "filename": "blahaj-replushed-4.0.0+26.4.jar",
+    "url": "https://cdn.modrinth.com/data/5bb5rG4b/versions/HnC4GOLp/blahaj-replushed-4.0.0%2B26.4.jar",
+    "size": 177064,
+    "hashes": {
+     "sha512": "72f7f65d14e0a122304fa6dee81708bfc024f8be5d30fbb734e5c55cc427156c7817da07e441e5b71e32f1cbb85ab41f8cfec0648ef9b9860cc82517a220a553",
+     "sha1": "e15c94c89f93a83ab35a31abfeff9db7b5c3ff2b"
+    }
+   }
+  ],
+  [
    "blockus",
    {
     "filename": "blockus-2.19.0+26.4.jar",
@@ -2103,6 +2187,18 @@
    }
   ],
   [
+   "chest-tracker-port",
+   {
+    "filename": "chesttracker-2.8.4+26.4.1.jar",
+    "url": "https://cdn.modrinth.com/data/VC2NohMN/versions/zCNB1xB6/chesttracker-2.8.4%2B26.4.1.jar",
+    "size": 3451472,
+    "hashes": {
+     "sha512": "cd32fb97535a9d713cd7e02b6bc0521d8943c2404377813ccaccdafe265d99392d4f648ef69cf2980f5b1b941969888992a2f8f9755f4ec89b9ebaf4375a2a7b",
+     "sha1": "674ea2401d7de3a93a32ce2455ca8a8e18ec301a"
+    }
+   }
+  ],
+  [
    "chunks-fade-in",
    {
     "filename": "chunksfadein-fabric-3.0.31-26.4.jar",
@@ -2123,6 +2219,18 @@
     "hashes": {
      "sha1": "44656f1ca921a2847c18b8e4ae09cd5f6372b4c3",
      "sha512": "8531e02454f7385ed74e94045ec4e67752d229d28e6486c0b4a51b37a2acb61394427fef2613772212f0fbdb8b10d5822fc96d8c7d7ca72cffee3f9f46a6c4a1"
+    }
+   }
+  ],
+  [
+   "clutterbestiary",
+   {
+    "filename": "clutterbestiary-1.2.4-fabric-26.4-26.4.1.jar",
+    "url": "https://cdn.modrinth.com/data/FkbDiLgR/versions/5MkG93g9/clutterbestiary-1.2.4-fabric-26.4-26.4.1.jar",
+    "size": 1639783,
+    "hashes": {
+     "sha1": "773b29d863432b732114a532e2f2a291a871a7a2",
+     "sha512": "320b5b382544d681100d4e212e69f5e44a3d724c56f129064123f12831644d7ff430bba89c08e314851308a8735aa4b711ab0ad3bd48f1719783d8150f93107e"
     }
    }
   ],
@@ -2775,6 +2883,18 @@
    }
   ],
   [
+   "imprint",
+   {
+    "filename": "imprint-fabric-2.0.0+26.4.jar",
+    "url": "https://cdn.modrinth.com/data/vej1VqC3/versions/akT7UgeJ/imprint-fabric-2.0.0%2B26.4.jar",
+    "size": 100252,
+    "hashes": {
+     "sha1": "6396c1633a41c7908a69e13dee2d0d8bd49d4d89",
+     "sha512": "d65d0f6478d62636475fd0ca4eb6a65e07089e7ffe0700b24198f8f91174a7e592c902186aa2cb91a9085ee04a68ea343fc6bba3f31a587d7f2bf38706c0c47f"
+    }
+   }
+  ],
+  [
    "ingeniumapi",
    {
     "filename": "ingeniumapi-1.1-FABRIC-MC-26.X.jar",
@@ -2927,6 +3047,18 @@
     "hashes": {
      "sha512": "9f52e496d89869ef23d307f9a7074bab547868bede750edf926572ece71fd6877c7cc700856c9336079098a0f75c0ecdca0c01d20175ff546d473bc5f830d89c",
      "sha1": "92a00d7d4c283525d4c872313c30081ade8a5f95"
+    }
+   }
+  ],
+  [
+   "leave-my-bars-alone",
+   {
+    "filename": "leavemybarsalone-v26.4.1-mc26.4.x+fabric.jar",
+    "url": "https://cdn.modrinth.com/data/gK9mebQg/versions/uZZxh5lI/leavemybarsalone-v26.4.1-mc26.4.x%2Bfabric.jar",
+    "size": 28354,
+    "hashes": {
+     "sha512": "11776035a37dd6aa4407e50e7fbfb02bc7f86d666a40c92e97845165c6e8a5f6c3a3ac74817629bb7edaf37eb431090a2da6d3b03bada097bb02545769ad73f3",
+     "sha1": "ac56332ccc549d3e184d0c558411172af03c07ef"
     }
    }
   ],
@@ -3519,6 +3651,30 @@
    }
   ],
   [
+   "sb-enchantment-effects",
+   {
+    "filename": "enchantment-effects-1.1.0+26.4.jar",
+    "url": "https://cdn.modrinth.com/data/pXo36Na4/versions/4MeeqRwd/enchantment-effects-1.1.0%2B26.4.jar",
+    "size": 126300,
+    "hashes": {
+     "sha1": "93a2ceaf1cb382336dfb2bd7d3b533b260a90948",
+     "sha512": "df6874814becc92a48afe543b1157cc0c6baf1170b2924b3db95962d772e9cb325a32db8419babd5022b0e121165cc75b459338bf9e218d7c4b6f596fe56b09d"
+    }
+   }
+  ],
+  [
+   "seamless-sleep",
+   {
+    "filename": "seamlesssleep-fabric-26.4-2.6.3.jar",
+    "url": "https://cdn.modrinth.com/data/IyHq05yB/versions/O72qq0Ki/seamlesssleep-fabric-26.4-2.6.3.jar",
+    "size": 510500,
+    "hashes": {
+     "sha1": "9ee12aa75b69ab42f9ed5f4baeaf62339e64f9df",
+     "sha512": "1daed75732c87def9a25b6c8082e2b3ced6db80d40b848847feef7f775a9ce96f294195b955c084eb88b2e228ecc0dad3d9bf9cf819369458a7657d54334efbf"
+    }
+   }
+  ],
+  [
    "searchables",
    {
     "filename": "Searchables-fabric-26.4.1-1.0.1.jar",
@@ -3575,6 +3731,18 @@
     "hashes": {
      "sha1": "72145f5022e5cce02f1a66f84a982e33353dbd44",
      "sha512": "6867e935ef8cf8311966a27668fecc411026b8828b5258ffd40845a8a919dd070732405bba3c9a033531e0838c8cbd0c5864e332ff2880da22de56b954bddf59"
+    }
+   }
+  ],
+  [
+   "shutter-up",
+   {
+    "filename": "shutterup-fabric-26.4-2.0.0.jar",
+    "url": "https://cdn.modrinth.com/data/xaH4PQRj/versions/Bpiaw1xf/shutterup-fabric-26.4-2.0.0.jar",
+    "size": 299527,
+    "hashes": {
+     "sha512": "3078f3432015abb2ae5e5eadc2073b1b722d0d069d244e3e6eac7ecaa3cdcd396ad04f8eab226ec5f63a5c8147af7634b3a45f561c3129fbb4b1b265a69d95d1",
+     "sha1": "2f47181e98fba220381f26463c01568cfb86b1b4"
     }
    }
   ],
@@ -4008,8 +4176,8 @@
     "url": "https://cdn.modrinth.com/data/w0TnApzs/versions/8vqfzmpV/Faithful%2032x%20-%2026.4.zip",
     "size": 12400101,
     "hashes": {
-     "sha1": "15f57bbc31d0ed0127048c833a551fa09b7f08d8",
-     "sha512": "993f9e11010f28ba764a44d57df5c0ce70822974024e9533f0f65ad6bd9ca06c96c98b445d32c6d82d2b8b1b2f746ba92c874c9d875a3a0a4983bf19494b73b5"
+     "sha512": "993f9e11010f28ba764a44d57df5c0ce70822974024e9533f0f65ad6bd9ca06c96c98b445d32c6d82d2b8b1b2f746ba92c874c9d875a3a0a4983bf19494b73b5",
+     "sha1": "15f57bbc31d0ed0127048c833a551fa09b7f08d8"
     }
    }
   ],
@@ -4034,8 +4202,8 @@
     "url": "https://cdn.modrinth.com/data/50dA9Sha/versions/xfE3qfr5/FreshAnimations_v1.11.2_26.1%2B.zip",
     "size": 778725,
     "hashes": {
-     "sha1": "8176a3c13963aac2adc1f12214ceabfc45127ab2",
-     "sha512": "c0a529479b9e43465d8b5c5f939711fded92d92fd26053b75fcbe0560046e23655f2d429d108b286cbfceb0470960b5a519ac2311ab108899b7529b76a9e9e30"
+     "sha512": "c0a529479b9e43465d8b5c5f939711fded92d92fd26053b75fcbe0560046e23655f2d429d108b286cbfceb0470960b5a519ac2311ab108899b7529b76a9e9e30",
+     "sha1": "8176a3c13963aac2adc1f12214ceabfc45127ab2"
     }
    }
   ],
@@ -4086,8 +4254,8 @@
     "url": "https://cdn.modrinth.com/data/PGGrfcvL/versions/WinXZxj9/Better%20Lanterns%20v1.4.1%20-%2026.4.zip",
     "size": 83773,
     "hashes": {
-     "sha1": "2e3c6dfcac543daed9a6f29285f5018dbbe0b24e",
-     "sha512": "daeeffeba48169d9d2cea0196bdffdf96067ca48d8a25ed43774cdb1d2e4e6e651bbe1cef4d7548afe1e0f7e7720042657ae6eb16c27fb71ebe2fa453cfeae26"
+     "sha512": "daeeffeba48169d9d2cea0196bdffdf96067ca48d8a25ed43774cdb1d2e4e6e651bbe1cef4d7548afe1e0f7e7720042657ae6eb16c27fb71ebe2fa453cfeae26",
+     "sha1": "2e3c6dfcac543daed9a6f29285f5018dbbe0b24e"
     }
    }
   ],
@@ -4099,8 +4267,8 @@
     "url": "https://cdn.modrinth.com/data/6gN7YVi7/versions/6JpG9oNx/Re-covered.zip",
     "size": 175321,
     "hashes": {
-     "sha512": "c220c3369dddf18671f752409131643adac4ed287499fb62d66ea06013054688fc816db21250aef97db270ee5cfa15f7677e56cb190cdeb9b06aa0ee190f8a36",
-     "sha1": "59571d3e7f626fe7ef00b39bfa32400fdff4d7e3"
+     "sha1": "59571d3e7f626fe7ef00b39bfa32400fdff4d7e3",
+     "sha512": "c220c3369dddf18671f752409131643adac4ed287499fb62d66ea06013054688fc816db21250aef97db270ee5cfa15f7677e56cb190cdeb9b06aa0ee190f8a36"
     }
    }
   ],
@@ -4112,8 +4280,8 @@
     "url": "https://cdn.modrinth.com/data/GB2EXKpD/versions/VmBTRwCD/Gentler%20Weather%20Sounds%202.3.0.zip",
     "size": 2626782,
     "hashes": {
-     "sha1": "33245e4e5b9c81651310a34453d63f92ad479c7d",
-     "sha512": "c74924b17d42e6f0ffdcc4d44f93408d11e912bd992f1582af19bb4a13ae514794621e2ec1d8e5c9642ef9edee568011041115db1350875e1f2d7359c6e70aff"
+     "sha512": "c74924b17d42e6f0ffdcc4d44f93408d11e912bd992f1582af19bb4a13ae514794621e2ec1d8e5c9642ef9edee568011041115db1350875e1f2d7359c6e70aff",
+     "sha1": "33245e4e5b9c81651310a34453d63f92ad479c7d"
     }
    }
   ],
@@ -4138,8 +4306,8 @@
     "url": "https://cdn.modrinth.com/data/SEt2q8cl/versions/dYoh6GWk/%C2%A7a%C2%A7lVocal%20Villagers%20%C2%A7r%C2%A771.5.zip",
     "size": 1148267,
     "hashes": {
-     "sha1": "1f1022ee1a87b6524dce5fa7b6c51188ea161d38",
-     "sha512": "a23021136442512a150a06c557ffd995763d6a4ced24e6b9e2c6ab0c185b243d24bbcafd6a81064d8abdcb4063c59957e2e7efbc70d55f1a93182f3181079c56"
+     "sha512": "a23021136442512a150a06c557ffd995763d6a4ced24e6b9e2c6ab0c185b243d24bbcafd6a81064d8abdcb4063c59957e2e7efbc70d55f1a93182f3181079c56",
+     "sha1": "1f1022ee1a87b6524dce5fa7b6c51188ea161d38"
     }
    }
   ],
@@ -4151,8 +4319,34 @@
     "url": "https://cdn.modrinth.com/data/5HbyqtEc/versions/ANY5n7r8/NoCaveAmbience-Legacy.zip",
     "size": 3019,
     "hashes": {
-     "sha1": "1499bbf488d3f5012e3055529dc74977040d2a76",
-     "sha512": "94ea5949623b537ea41eca19e2d38969ba3178bee0d9a5fe03f70f9861ce17a26248af823b1845e217d4f600c8dac4653c865247479fb61be333e2208d31ad9c"
+     "sha512": "94ea5949623b537ea41eca19e2d38969ba3178bee0d9a5fe03f70f9861ce17a26248af823b1845e217d4f600c8dac4653c865247479fb61be333e2208d31ad9c",
+     "sha1": "1499bbf488d3f5012e3055529dc74977040d2a76"
+    }
+   }
+  ],
+  [
+   "resourcepacks",
+   "fresh-moon",
+   {
+    "filename": "Fresh Moon.zip",
+    "url": "https://cdn.modrinth.com/data/yaCytmYp/versions/w0FSgtKR/Fresh%20Moon.zip",
+    "size": 8512,
+    "hashes": {
+     "sha512": "49936c5dcbac48bfe98f46c85462fa22155c775577e73f7f78418b52b09be3c727c0f08cecc604b69e758666128474c8b1ed8750a88c209fef71b64ab5dd74aa",
+     "sha1": "d7c34dc2cbb9595486e14e4fefadf780e8b13b2b"
+    }
+   }
+  ],
+  [
+   "resourcepacks",
+   "fresh-sun",
+   {
+    "filename": "Fresh Sun.zip",
+    "url": "https://cdn.modrinth.com/data/4NcZ1Y96/versions/lx6cfRXi/Fresh%20Sun.zip",
+    "size": 2045,
+    "hashes": {
+     "sha512": "3df80675e320b7d0c7c3880d4cfcb5b03753db600eacf9b7858696db14f5d4897e1a3093aa0772cd7e0c4f9a61e521d129297de14277f51a6c9d93e4337a5ffd",
+     "sha1": "337712883d04cd1712f95ac65dcc93208f1a5e03"
     }
    }
   ],
@@ -4164,8 +4358,8 @@
     "url": "https://cdn.modrinth.com/data/R6NEzAwj/versions/6R8q1g3h/ComplementaryUnbound_r5.10.1.zip",
     "size": 567670,
     "hashes": {
-     "sha1": "25b3b06a6101c1e401e1d4074beaa9b23fe77cc5",
-     "sha512": "a4dd92aad49c96db70c12e5958febb45aea39db9d05705b9e7cab564c3e24c7b41ed39ce900a955747f2505728198b996320117429a26854781ec47264dbad02"
+     "sha512": "a4dd92aad49c96db70c12e5958febb45aea39db9d05705b9e7cab564c3e24c7b41ed39ce900a955747f2505728198b996320117429a26854781ec47264dbad02",
+     "sha1": "25b3b06a6101c1e401e1d4074beaa9b23fe77cc5"
     }
    }
   ],
@@ -4240,6 +4434,19 @@
     "hashes": {
      "sha1": "88913b41cd43b75bbbe320b47b0da4fad2d39e94",
      "sha512": "75a16069d29faca6d656db2190ae1880defe8bf7fcd18ece47d866e780646984e9b3fdbcf8997a7e6b2209c5eeccbb32b842b034af87f4c6e72a9dcbbb4af730"
+    }
+   },
+   null
+  ],
+  [
+   "banner-flags",
+   {
+    "filename": "banner-flags-3.3.jar",
+    "url": "https://cdn.modrinth.com/data/cCStmVIN/versions/gmBXkQbz/banner-flags-3.3.jar",
+    "size": 61848,
+    "hashes": {
+     "sha512": "29d1966aac00b9c7afead5fdee136e61c5969f73786f6a4701d8a26803012e40cca953ef8ea1faf50f82329244e2aade7b42926cd45a2e7469956251746f9541",
+     "sha1": "0dcfd01249220516c3f80342d26452dc1e1dbf89"
     }
    },
    null

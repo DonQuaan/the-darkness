@@ -36,14 +36,14 @@ import org.jspecify.annotations.Nullable;
 /** Phím G (màn "viec"): ba thẻ, năm nút, màn Của tôi, ba dòng lúc vào và Có gì mới. Chỉ tính khi có người mở hoặc vào game. */
 final class Viec {
 	/** Bản server đang chạy; đổi số này thì màn Có gì mới hiện lại một lần. */
-	static final String BAN = "1.0.4";
+	static final String BAN = "1.1.0";
 	/** Tối đa 6 dòng: người không có mod client nhận cả khối trong chat, dài hơn là dòng đầu trôi mất. */
 	static final List<String> CO_GI_MOI = List.of(
+		"Mới: tay không chuột phải vào mặt trên bậc thang để ngồi. Rê chuột vào một món rồi bấm Y: rương nào có món đó thì sáng lên. Shift + chuột phải cắm cờ hiệu lên hàng rào thành cờ treo. Hơn 20 loài thú mới.",
 		"Bấm G: xem giờ làm gì, rủ bạn, tới bạn. Gõ /nha để về nhà. Quay lại: về chỗ vừa rời hoặc chết, 1 lần, 15 phút.",
 		"Vắng người hoặc treo máy ban ngày thì trời đứng yên. Đánh quái một chỗ lâu thì hết đồ hiếm, đổi chỗ là có.",
 		"Bảng Dự Án ở căn cứ: góp đồ lấy thưởng, đã góp không lấy lại được. Raid: ai rung chuông mới đánh.",
-		"Máy farm đã đủ 9: tới bằng Cột dịch chuyển, gạt cần để bật, đi nhớ tắt. Nhà sách bán đủ phép, trừ phép boss.",
-		"Đũa xây: bảng Y, ghim End, huỷ chọn Home, bảng khối ]. Chiêu khi cưỡi rồng dời sang phím ; và '.",
+		"Máy farm đủ 9, Nhà sách bán đủ phép (trừ phép boss): tới bằng Cột dịch chuyển, gạt cần để bật, đi nhớ tắt. Đũa xây: bảng Y, ghim End, huỷ chọn Home, bảng khối ]. Cưỡi rồng: chiêu ở phím ; và '.",
 		"Rương sắt, vàng, kim cương, netherite: Shift + chuột phải vào rương cũ là nâng cấp. Chuột giữa xếp túi. Đào quặng giữ Shift vỡ cả mạch. Boss: chọn 1 trong 3 sách. Giáp mới: một dòng tốt.");
 	private static final long HAN_RU = 5 * 60_000L;
 
