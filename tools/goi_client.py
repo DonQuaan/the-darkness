@@ -5,7 +5,7 @@ Gọi từ tools/mods.py. Chạy riêng để kiểm file đã đóng:  python t
 import hashlib, io, json, pathlib, random, struct, sys, urllib.request, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PACK_VERSION = "1.0.3"
+PACK_VERSION = "1.0.4"
 MC, LOADER = "26.4.1", "0.20.1"
 DATA_VERSION = 5141  # world_version của 26.4.1 (version.json trong client.jar)
 RP_FORMAT = (104, 0)  # pack_version.resource của 26.4.1
@@ -212,8 +212,9 @@ def dong_goi(client_dir, client_lock, tunnel_dir, them_client, goi_dir, goi_lock
     if len(tunnel) != 1:
         raise SystemExit("tunnel/dist phai co dung 1 jar duongham")
     them = {"mods/" + tunnel[0].name: tunnel[0]}  # jar không có trên Modrinth: nằm trong overrides
-    for t in sorted((ROOT / "mod" / "canbang" / "dist").glob("*.jar")):  # chỉ số đồ đã chỉnh: hai phía phải cùng bản để dòng chữ trên món đồ đúng
-        them["mods/" + t.name] = t
+    for m in ("canbang", "ruong"):  # mod tự viết phải cùng bản ở hai phía: chỉ số đồ đã chỉnh, bốn rương mới
+        for t in sorted((ROOT / "mod" / m / "dist").glob("*.jar")):
+            them["mods/" + t.name] = t
     for loai in ("resourcepacks", "shaderpacks"):
         for t in sorted((pathlib.Path(them_client) / loai).glob("*.zip")):
             them[f"{loai}/{t.name}"] = t

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "dqruong",
+  "version": "1.0.0",
+  "name": "DQ Ruong",
+  "description": "Rương sắt, vàng, kim cương, netherite; ngồi rồi bấm vào rương cũ để nâng cấp, đồ giữ nguyên. Cài cả server lẫn máy người chơi.",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "environment": "*",
+  "entrypoints": { "main": ["dqruong.DqRuong"], "client": ["dqruong.RuongClient"] },
+  "depends": { "minecraft": "26.4.1", "fabric-api": "*" }
+}

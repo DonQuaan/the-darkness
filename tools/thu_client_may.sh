@@ -1,5 +1,5 @@
 #!/bin/bash
-# Thử client thật trên máy thử Cloudflare (không tốn RAM máy này). Đặt CUM=2 như với maythu.sh. Phần trong container: tools/maythu/client.sh.
+# Thử client thật trên máy thử Cloudflare (không tốn RAM máy này). Cụm máy: như maythu.sh (mặc định 3). Phần trong container: tools/maythu/client.sh.
 #   thu_client_may.sh dung <h>                      bật máy standard-4 (nếu chưa), cài gói, tải client + Fabric
 #   thu_client_may.sh chay <h> [--goi <zip|thư mục mods>] [--them <jar>]... [--url <URL .jar Modrinth|file danh sách>]...
 #                             [--bot <chữ trong tên jar>]... [--ten Bot1] [--lai-server]

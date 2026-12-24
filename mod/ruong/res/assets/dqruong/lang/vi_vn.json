@@ -1,0 +1,13 @@
+{
+  "block.dqruong.iron_chest": "Rương sắt",
+  "block.dqruong.gold_chest": "Rương vàng",
+  "block.dqruong.diamond_chest": "Rương kim cương",
+  "block.dqruong.netherite_chest": "Rương netherite",
+  "dqruong.meo": "Ngồi rồi bấm vào rương cũ để nâng cấp, đồ giữ nguyên",
+  "dqruong.tu_choi.khong_duoc": "Bạn không được phép sửa rương ở đây.",
+  "dqruong.tu_choi.may": "Rương của máy farm nên không nâng cấp được.",
+  "dqruong.tu_choi.chua_mo": "Rương này chưa mở lần nào, hãy mở nó trước đã.",
+  "dqruong.tu_choi.khoa": "Rương đang bị khoá nên không nâng cấp được.",
+  "dqruong.tu_choi.dang_mo": "Đang có người mở rương, đóng lại rồi nâng cấp.",
+  "dqruong.tu_choi.gan_them": "Rương đang gắn thứ của mod khác (như bộ lọc Tom's Storage), gỡ ra rồi nâng cấp."
+}

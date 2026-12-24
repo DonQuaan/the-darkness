@@ -35,6 +35,7 @@ COPY mod/raid/dist /mods
 COPY mod/may/dist /mods
 COPY mod/toiuu/dist /mods
 COPY mod/duan/dist /mods
+COPY mod/ruong/dist /mods
 COPY datapacks /datapacks
 # Cấu hình mod của mình, đè lên /data/config mỗi lần bật
 COPY cauhinh /cauhinh

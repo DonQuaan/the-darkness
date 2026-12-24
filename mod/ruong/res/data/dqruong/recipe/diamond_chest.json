@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "#c:glass_blocks/colorless",
+    "D": "minecraft:diamond",
+    "C": "dqruong:gold_chest"
+  },
+  "pattern": [
+    "GDG",
+    "DCD",
+    "GDG"
+  ],
+  "result": {
+    "id": "dqruong:diamond_chest"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "dqmay",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "name": "May farm dan san",
   "description": "Dán sẵn máy farm lớn vào thế giới, hoàn tác được, tự tắt máy khi server lag. Chỉ chạy ở server.",
   "license": "PolyForm-Noncommercial-1.0.0",

@@ -500,12 +500,13 @@ PHAN = [
         "Bấm <b>L</b>, chọn tab <b>Hành trình DQ</b>. Làm xong một nút thì nút tiếp theo hiện ra, có thưởng XP và đồ.",
         "Không biết món này ghép sao? Mở túi, rê chuột vào món trong danh sách JEI rồi bấm <b>R</b> (công thức) hoặc <b>U</b> (dùng làm gì).",
         "Đồ bạn đã có từ trước: nút tương ứng tự sáng khi món còn trong người. Cất trong rương thì cầm ra lại.")),
-    ("moi", "Mới ở bản 1.0.3", ds(
-        "<b>Ai chưa cài lại gói mod từ chiều 24/12/2026 thì cài lại</b> ở <a href=\"/\">files.example.com</a>: gói cũ không vào được server, hoặc văng game khi có bạn khác vào cùng.",
+    ("moi", "Mới ở bản 1.0.4", ds(
+        "<b>Ai chưa cài lại gói mod từ tối 24/12/2026 thì cài lại</b> ở <a href=\"/\">files.example.com</a>: gói cũ không vào được server, hoặc văng game khi có bạn khác vào cùng.",
         "<b>Tới bạn</b>: bạn đứng ngay cạnh, quay mặt về phía bạn ấy. Bạn ấy đang ở trên cao thì bạn đứng ngay bên dưới. Tới xong bấm Quay lại được; nếu bạn vừa chết thì Quay lại vẫn đưa về chỗ chết.",
         "<b>/nha khi chưa có giường</b>: về một chỗ cố định ở căn cứ.",
+        "<b>Rương lớn</b>: rương sắt 54 ô, vàng 72, kim cương 90, netherite 108. Ghép sắt từ 8 thỏi sắt quanh 1 rương; các bậc sau xem bằng phím R. <b>Ngồi rồi bấm chuột phải</b> vào rương, thùng cũ bằng rương mới là nâng cấp tại chỗ, đồ giữ nguyên.",
         "<b>Nhà sách phép</b> có thêm quầy Đồ hiếm và Vũ khí hiếm.",
-        "<b>Máy gỗ</b>: thêm 2 thợ đổi gỗ, 16 gỗ sồi lấy 16 gỗ lạ.")),
+        "<b>Máy gỗ</b>: thêm 2 thợ đổi gỗ, 16 gỗ sồi lấy 16 gỗ của mod, đủ 22 loại.")),
     ("co-tu-1", "Có từ bản 1.0", ds(
         "<b>Bấm G</b>: màn \"Giờ làm gì?\" (việc nên làm, rủ bạn, tới bạn, về nhà, quay lại, Của tôi). Không có mod thì gõ <code>/viec</code>.",
         "<b>Bảng Dự Án Chung</b> ở căn cứ: cả nhóm góp đá, gỗ khúc, cát, kính, khối slime, ngọc, xương vào thùng (chuột phải; ngồi Shift để góp hết). <b>Đồ góp không lấy lại được.</b> Còn ba thanh nữa: tìm công trình, chiến tích (thắng raid, hạ boss), khánh thành công trình tự xây. Đầy 3 thanh là qua chương và có thưởng: bay trong căn cứ, thêm vùng nhà, bay ở vùng đó, tên Kỳ Quan lên bản đồ.",

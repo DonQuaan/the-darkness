@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "dqruong:block/diamond_chest"
+    },
+    "facing=east": {
+      "model": "dqruong:block/diamond_chest",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "dqruong:block/diamond_chest",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "dqruong:block/diamond_chest",
+      "y": 270
+    }
+  }
+}

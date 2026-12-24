@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "co_ruong": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:chest"
+          }
+        ]
+      }
+    },
+    "co_vat_lieu": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:iron_ingot"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": "dqruong:iron_chest"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "co_ruong",
+      "co_vat_lieu"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "dqruong:iron_chest"
+    ]
+  }
+}

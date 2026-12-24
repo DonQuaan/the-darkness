@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "O": "minecraft:obsidian",
+    "N": "minecraft:netherite_ingot",
+    "C": "dqruong:diamond_chest"
+  },
+  "pattern": [
+    "ONO",
+    "OCO",
+    "OOO"
+  ],
+  "result": {
+    "id": "dqruong:netherite_chest"
+  }
+}

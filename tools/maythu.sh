@@ -5,7 +5,7 @@
 #   maythu.sh day <h> <file ở máy> </đường/dẫn/trong/container>   |  lay <h> </đường/dẫn> <file ở máy>
 #   maythu.sh cong <h> <cổng> </đường/dẫn> '<json>'       gọi HTTP vào cổng trong container (mod quantri: 8081)
 set -u
-D="$(cd "$(dirname "$0")/.." && pwd)"; U=https://your-test-worker${CUM:+-$CUM}.your-subdomain.workers.dev.invalid # CUM=2: cụm máy thứ hai, h1..h7 riêng
+D="$(cd "$(dirname "$0")/.." && pwd)"; U=https://your-test-worker-${CUM:-3}.your-subdomain.workers.dev.invalid # chỉ còn cụm 3 (h1..h7); cần thêm máy thì đẩy lại wrangler.2.jsonc rồi đặt CUM=2
 K="$D/.secrets/thu-key.txt"; H="$(mktemp)"; trap 'rm -f "$H"' EXIT
 printf 'x-thu-key: %s\n' "$(tr -d '\r\n' < "$K")" > "$H"
 C(){ curl -sS -m "${GIAY:-900}" -H @"$(cygpath -m "$H")" "$@"; }

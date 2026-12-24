@@ -53,10 +53,10 @@ X_KHO = 62     # cột phễu đưa đồ hàng A xuống kho
 X_KHO_B = 39   # cột phễu đưa đồ hàng B xuống kho (khe giữa hai quầy)
 X_TRE = 67     # mép tây của tháp tre
 CAN = (-12, 1, BUS_Z)  # cần gạt tổng
-# Gỗ của mod không có quầy chặt: hai thợ ở đầu tây lối đi đổi gỗ sồi lấy chúng, mỗi thợ 10 loại
+# Gỗ của mod không có quầy chặt: hai thợ ở đầu tây lối đi đổi gỗ sồi lấy chúng (10 và 12 loại, đủ 22 loại khúc gỗ mod)
 GO_MOD = ([f"biomesoplenty:{t}_log" for t in ("fir", "pine", "maple", "redwood", "mahogany", "jacaranda", "palm", "willow", "dead", "magic")],
           [f"biomesoplenty:{t}_log" for t in ("umbran", "empyreal", "origin_oak", "hellbark")]
-          + [f"ecologics:{t}_log" for t in ("coconut", "maple", "walnut", "azalea", "flowering_azalea")] + ["blockus:white_oak_log"])
+          + [f"ecologics:{t}_log" for t in ("coconut", "maple", "walnut", "azalea", "flowering_azalea", "sappy_maple")] + ["blockus:white_oak_log", "blockus:legacy_log"])
 THO_Z = 13  # góc thợ đổi gỗ: sàn trống, không có mạch nổi, không chắn lối từ cần gạt tới quầy
 NGHI = Path(__file__).with_name("may_go_nghi.json")  # ô đổi khi gạt tắt: {"x,y,z": trạng thái | "air"}
 TANG_TRE = 6   # tầng tre; mỗi tầng 2 luống đôi x 14 cây
@@ -460,7 +460,7 @@ def tho_doi_go(b):
         b.ent[-1]["nbt"].update(Invulnerable=Byte(1), Silent=Byte(1), Tags=["dqmay.go"])
     for x, chu in ((-11, ["THỢ ĐỔI GỖ", "16 gỗ sồi =", "16 gỗ lạ, đổi", "mãi không hết"]),
                    (-9, ["THỢ 1", "linh sam, thông", "phong, cọ, liễu", "và 5 loại nữa"]),
-                   (-7, ["THỢ 2", "dừa, óc chó", "sồi trắng", "và 7 loại nữa"])):
+                   (-7, ["THỢ 2", "dừa, óc chó", "sồi trắng", "và 9 loại nữa"])):
         _bien(b, (x, 1, THO_Z), chu, rot=8)
 
 
@@ -671,7 +671,7 @@ def doc_nghi(host):
 # sồi nhạt 6030 (9900), sồi đen 5820 (9900), đước 5570 (25300) kèm khoảng 8000 rễ, vân lam 5410 (8100), sồi 5360 (4500), đỏ thẫm 5180 (16200),
 # rừng rậm 4630 (9000), vân sam 4020 (3600), keo 3990 (3600), bạch dương 3720 (4500); tre chạy kèm 5930 (111000).
 NANG_SUAT = ("Một người chặt được khoảng 3.700 đến 7.200 khúc gỗ mỗi giờ tùy loại gỗ; tháp tre tự chạy thêm khoảng 5.900 tre mỗi giờ. "
-             "Gỗ của mod (20 loại) thì đem gỗ sồi đổi ở thợ đổi gỗ, 16 đổi 16.")
+             "Gỗ của mod (22 loại) thì đem gỗ sồi đổi ở thợ đổi gỗ, 16 đổi 16.")
 CACH_DUNG = (
     "1) Cần gạt tổng ở đầu tây lối đi: đặt xong máy đang TẮT, gạt cần để chạy, gạt lại để tắt (quầy đứng, tre ngừng lớn). "
     "2) Chọn quầy, lấy mầm (nấm) ở rương cạnh hố đứng: một chồng để tay phụ, vài chồng nữa bỏ trong túi (mod Stack Refill tự lấy thêm; "

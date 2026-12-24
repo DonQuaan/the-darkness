@@ -1,0 +1,13 @@
+{
+  "block.dqruong.iron_chest": "Iron Chest",
+  "block.dqruong.gold_chest": "Gold Chest",
+  "block.dqruong.diamond_chest": "Diamond Chest",
+  "block.dqruong.netherite_chest": "Netherite Chest",
+  "dqruong.meo": "Sneak and click an older chest to upgrade it, items stay in place",
+  "dqruong.tu_choi.khong_duoc": "You are not allowed to change the chest here.",
+  "dqruong.tu_choi.may": "This chest belongs to a farm machine and cannot be upgraded.",
+  "dqruong.tu_choi.chua_mo": "This chest has never been opened. Open it first.",
+  "dqruong.tu_choi.khoa": "This chest is locked and cannot be upgraded.",
+  "dqruong.tu_choi.dang_mo": "Someone has this chest open. Close it, then upgrade.",
+  "dqruong.tu_choi.gan_them": "Another mod has something attached to this chest (such as a Tom's Storage filter). Remove it first."
+}

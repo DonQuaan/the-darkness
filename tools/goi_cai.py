@@ -34,8 +34,9 @@ tunnel = list((ROOT / "tunnel" / "dist").glob("duongham-*.jar"))
 if len(tunnel) != 1:
     raise SystemExit("can dung 1 jar trong tunnel/dist")
 kem(tunnel[0], "mods/" + tunnel[0].name)
-for tep in sorted((ROOT / "mod" / "canbang" / "dist").glob("*.jar")):
-    kem(tep, "mods/" + tep.name)
+for m in ("canbang", "ruong"):  # mod tự viết phải có ở cả hai phía
+    for tep in sorted((ROOT / "mod" / m / "dist").glob("*.jar")):
+        kem(tep, "mods/" + tep.name)
 for loai in ("resourcepacks", "shaderpacks"):
     for tep in sorted((ROOT / "them-client" / loai).glob("*.zip")):
         kem(tep, f"{loai}/{tep.name}")

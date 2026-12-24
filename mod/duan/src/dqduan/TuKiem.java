@@ -643,7 +643,7 @@ final class TuKiem {
 		CongTac.dat("g1.the", true);
 		String coGiMoi = String.join("\n", Viec.CO_GI_MOI);
 		List<String> phai = List.of("Bấm G", "Bảng Dự Án", "không lấy lại được", "chuông", "/nha", "Quay lại", "Máy farm", "1 trong 3", "một dòng tốt", "giữ Shift", "bảng Y", "ghim End",
-			"Home", "bảng khối ]", "; và '", "hết đồ hiếm", "trời đứng yên", "Cột dịch chuyển", "Chuột giữa", "đủ 9", "gạt cần", "nhớ tắt", "Nhà sách");
+			"Home", "bảng khối ]", "; và '", "hết đồ hiếm", "trời đứng yên", "Cột dịch chuyển", "Chuột giữa", "đủ 9", "gạt cần", "nhớ tắt", "Nhà sách", "Rương sắt");
 		kiem("Co gi moi toi da 6 dong, du cac dieu phai noi", Viec.CO_GI_MOI.size() <= 6 && phai.stream().allMatch(coGiMoi::contains), Viec.CO_GI_MOI.size() + " dong, thieu "
 			+ phai.stream().filter(x -> !coGiMoi.contains(x)).toList());
 		nhatCuoi(a);

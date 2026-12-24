@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "co_ruong": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "dqruong:gold_chest"
+          }
+        ]
+      }
+    },
+    "co_vat_lieu": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:diamond"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": "dqruong:diamond_chest"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "co_ruong",
+      "co_vat_lieu"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "dqruong:diamond_chest"
+    ]
+  }
+}
