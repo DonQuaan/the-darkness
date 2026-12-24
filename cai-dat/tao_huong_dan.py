@@ -325,7 +325,7 @@ CHU_DE = [
     ("Raid (tiếp)", "Rung xong 2 phút quái tới. Trụ 20 phút là thắng. Cứ 3 đợt có 1 boss, không hạ kịp thì chỉ mất quà boss."),
     ("Nether, End", "Netherite nâng tiếp: sắt, vàng, lục bảo, kim cương. End: rồng Enderia rồi lấy Elytra."),
     ("Phím tắt", "G: giờ làm gì?\nL: hành trình\nJ: bản đồ, B: balo\nR / U: công thức\nK: tắt shader\nY: bảng đũa xây\n; ' : chiêu cưỡi rồng\nChuột giữa: xếp túi\nAlt+chuột phải: xoa thú"),
-    ("Dịch chuyển", "/tp <tên bạn>: tới chỗ bạn.\n/nha: về nhà, đứng yên 3 giây.\nBấm G, Quay lại: về chỗ cũ trong 15 phút."),
+    ("Dịch chuyển", "/tp <tên bạn>: tới chỗ bạn.\n/nha: về nhà, đứng yên 3 giây.\n/skin <tên>: đổi ngoại hình.\nBấm G, Quay lại: về chỗ cũ trong 15 phút."),
     # ---- mới ở bản 1.0.0 ----
     ("Bảng Dự Án", "Ở căn cứ. Góp đá, gỗ, cát, kính, khối slime, ngọc, xương vào thùng, không lấy lại được. Đầy 3 thanh là có thưởng."),
     ("Quà boss", "Quà đủ mỗi boss 10 ngày game một lần: chọn 1 trong 3 sách. Có bạn hạ lần đầu thì cả đội được quà đủ."),
@@ -565,7 +565,7 @@ PHAN = [
     ("phim", "Phím tắt", bang(("Phím", "Việc"), [("G", "Giờ làm gì? (việc nên làm, rủ bạn, tới bạn, về nhà, quay lại)"), ("L", "Thành tựu, tab Hành trình DQ"), ("J", "Bản đồ JourneyMap (nút điểm đánh dấu nằm trong bản đồ)"), ("R / U", "Công thức của món / món dùng làm gì (JEI)"), ("B", "Mở balo đang đeo"),
                                                 ("Chuột giữa", "Sắp xếp túi hoặc rương"), ("Ngồi + chuột phải, tay không", "Bế rương, thú, dân làng đi; chuột phải lần nữa để đặt xuống"), ("Alt + chuột phải, tay không", "Xoa đầu con vật"), ("Y (trong túi, JEI)", "Tìm món đang rê chuột nằm ở rương nào"), ("` (trên Tab)", "Danh sách đồ đã cất trong các rương"), ("Y / End / Home / ]", "Cầm đũa xây: bảng, ghim, huỷ chọn, bảng khối (đặt 16-128 khối tuỳ đũa; không đặt cây trồng, tổ ong, thùng ủ, vạc đầy)"), ("Giữ \\", "Đũa xây: đổi chế độ"), ("Shift + đào", "Vỡ cả mạch quặng, tối đa 32 khối"), ("; và '", "Hai chiêu khi cưỡi rồng"),
                                                 ("K / O", "Tắt bật shader / đổi shader"), ("E", "Túi đồ (JEI hiện bên phải)")]) + '<p class="muc">Phím nào không ăn: Options, Controls để xem hoặc đổi.</p>'),
-    ("tp", "Lệnh /tp và /nha", ds("<code>/tp &lt;tên người chơi&gt;</code> để tới chỗ bạn đó. Không dùng được @a, @s, toạ độ hay kéo người khác tới mình.", "Bấm G, <b>Quay lại</b>: tới chỗ vừa rời hoặc vừa chết, trong 15 phút.", "<code>/nha</code> về nhà, đứng yên 3 giây. <code>/viec</code> xem \"Giờ làm gì?\" bằng chữ.")),
+    ("tp", "Lệnh /tp, /nha, /skin", ds("<code>/tp &lt;tên người chơi&gt;</code> để tới chỗ bạn đó. Không dùng được @a, @s, toạ độ hay kéo người khác tới mình.", "Bấm G, <b>Quay lại</b>: tới chỗ vừa rời hoặc vừa chết, trong 15 phút.", "<code>/nha</code> về nhà, đứng yên 3 giây. <code>/viec</code> xem \"Giờ làm gì?\" bằng chữ.", "<code>/skin &lt;tên Minecraft&gt;</code> mang skin của tên đó, ai cũng thấy. Dùng Ely.by thì <code>/skin ely &lt;tên&gt;</code>. <code>/skin bo</code> để bỏ skin đang mang, vào lại server là về như cũ.")),
 ]
 
 mau = (GOC / "cai-dat" / "index.html").read_text(encoding="utf-8")

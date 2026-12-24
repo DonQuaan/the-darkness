@@ -282,6 +282,50 @@ final class TuKiemG4 {
 			kiem("lenh la bi chan, cau nhac co /nha", p.tin.stream().anyMatch(t -> t.contains("/tp") && t.contains("/nha")), p.tin);
 			var goiY = LenhNguoiChoi.goiY(p, "/n").getList().stream().map(x -> x.getText()).toList();
 			kiem("goi y ten lenh, khong co dq", goiY.contains("nha") && LenhNguoiChoi.goiY(p, "/d").isEmpty() && LenhNguoiChoi.goiY(p, "/t").getList().stream().anyMatch(x -> x.getText().equals("tp")), goiY);
+			// /skin: chỉ ba dạng cho chính mình, tên lạ và địa chỉ web không lọt xuống SkinRestorer
+			var gocSkin = Skin.chay;
+			List<String> daChay = new java.util.ArrayList<>();
+			try {
+				Skin.chay = (ng, l) -> daChay.add(l);
+				for (String l : new String[] {"skin", "skin web classic http://a.b/c.png", "skin set web slim http://a.b/c.png", "skin Notch Alex", "skin set mojang Notch @a", "skin reset @a", "skin clear KiemB", "skin a\"b", "skin set", "skin ely", "skin config reload", "skin refresh"}) go(p, l);
+				kiem("/skin: dang la, dia chi web, nguoi khac deu bi chan", daChay.isEmpty() && p.nghe("/skin <tên Minecraft>"), daChay);
+				go(p, "skin Notch");
+				kiem("/skin <ten>: bao dang tai", p.nghe("Đang tải skin"), "");
+				go(p, "skin Alex_1");
+				kiem("/skin <ten>: chay dung lenh, doi lien thi phai nghi", daChay.equals(List.of("skin set mojang Notch")) && p.nghe("giây nữa"), daChay);
+				Skin.xoaNghi(p.getUUID());
+				go(p, "skin ely Alex_1");
+				Skin.xoaNghi(p.getUUID());
+				go(p, "skin bo");
+				kiem("/skin ely, /skin bo", daChay.equals(List.of("skin set mojang Notch", "skin set ely.by Alex_1", "skin reset")), daChay);
+				CongTac.dat("skin", false);
+				Skin.xoaNghi(p.getUUID());
+				go(p, "skin Notch");
+				kiem("/skin: cong tac tat thi khong chay", daChay.size() == 3 && p.nghe("tạm tắt"), daChay);
+			} finally {
+				CongTac.dat("skin", true);
+				Skin.chay = gocSkin;
+				Skin.xoaNghi(p.getUUID());
+			}
+			// CleanChat giấu trả lời của lệnh gốc: người chơi phải nghe được lời của server, kể cả khi hỏng
+			go(p, "skin bo");
+			Skin.xoaNghi(p.getUUID());
+			kiem("/skin bo that: nghe duoc cau tra loi cua SkinRestorer", p.nghe("không mang skin nào"), p.tin);
+			java.util.function.BiFunction<String, Boolean, String> noi = (k, bo) -> {
+				var l = Skin.traLoi(net.minecraft.network.chat.Component.empty().append(net.minecraft.network.chat.Component.translatable("skinrestorer.command.skin." + k, "x")), bo);
+				return l == null ? "" : l.chu();
+			};
+			kiem("/skin: du cau cho doi duoc, hong, bo xong; cau la thi im", noi.apply("ok", false).startsWith("Đã đổi skin") && noi.apply("failed", false).startsWith("Không lấy được")
+				&& noi.apply("no_changes", false).contains("đúng skin này") && noi.apply("ok", true).contains("vào lại") && noi.apply("config_reloaded", false).isEmpty(), "");
+			kiem("/skin: goi y va SkinRestorer nhan dung lenh", LenhNguoiChoi.goiY(p, "/skin ").getList().stream().map(x -> x.getText()).toList().equals(List.of("bo", "ely")) && LenhNguoiChoi.goiY(p, "/skin ely ").isEmpty()
+				&& java.util.stream.Stream.of("skin set mojang Notch", "skin set ely.by Alex_1", "skin reset", "skin clear").allMatch(l -> {
+					try { // nút thứ hai mang đúng tên nghĩa là vào nhánh của SkinRestorer, không phải nhánh chữ tự do của LenhChoi
+						var nut = p.level().getServer().getCommands().parseBox().parse(l, net.minecraft.commands.ParseContext.of(p.createCommandSourceStack())).unpack().getTopContext().getNodes();
+						return nut.size() == l.split(" ").length && nut.get(1).getNode().getName().equals(l.split(" ")[1]);
+					} catch (com.mojang.brigadier.exceptions.CommandSyntaxException e) {
+						return false;
+					}
+				}), "");
 			kiem("cac lenh co trong LenhChoi", LenhChoi.co("nha") && LenhChoi.co("dq quaylai") && LenhChoi.co("dq toi"), "");
 			go(p, "dq quaylai");
 			kiem("chua di dau thi khong quay lai duoc", !DiChuyen.dangDi(p.getUUID()) && p.nghe("Chưa có chỗ"), p.position());

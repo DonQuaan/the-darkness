@@ -12,6 +12,7 @@ public final class LuatChoi implements DedicatedServerModInitializer {
 	@Override
 	public void onInitializeServer() {
 		DonTheGioi.run(); // phải trước khi thế giới được nạp
+		Skin.dangKy();
 		DiChuyen.dangKy(); // /nha phải có trong LenhChoi trước khi dựng cây lệnh
 		TuKiemG4.khoiDong();
 		TuKiemSoat.khoiDong();

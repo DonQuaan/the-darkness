@@ -37,11 +37,11 @@ import org.jspecify.annotations.Nullable;
 /** Phím G (màn "viec"): ba thẻ, năm nút, màn Của tôi, ba dòng lúc vào và Có gì mới. Chỉ tính khi có người mở hoặc vào game. */
 final class Viec {
 	/** Bản server đang chạy; đổi số này thì màn Có gì mới hiện lại một lần. */
-	static final String BAN = "1.1.1";
+	static final String BAN = "1.1.2";
 	/** Tối đa 6 dòng: người không có mod client nhận cả khối trong chat, dài hơn là dòng đầu trôi mất. */
 	static final List<String> CO_GI_MOI = List.of(
 		"Mới: tay không chuột phải vào mặt trên bậc thang để ngồi. Rê chuột vào một món rồi bấm Y: rương nào có món đó thì sáng lên. Shift + chuột phải cắm cờ hiệu lên hàng rào thành cờ treo. Hơn 20 loài thú mới.",
-		"Bấm G: xem giờ làm gì, rủ bạn, tới bạn. Gõ /nha để về nhà. Quay lại: về chỗ vừa rời hoặc chết, 1 lần, 15 phút.",
+		"Gõ /skin <tên Minecraft> để đổi ngoại hình. Bấm G: xem giờ làm gì, rủ bạn, tới bạn. Gõ /nha để về nhà. Quay lại: về chỗ vừa rời hoặc chết, 1 lần, 15 phút.",
 		"Vắng người hoặc treo máy ban ngày thì trời đứng yên. Đánh quái một chỗ lâu thì hết đồ hiếm, đổi chỗ là có.",
 		"Bảng Dự Án ở căn cứ: góp đồ lấy thưởng, đã góp không lấy lại được. Raid: ai rung chuông mới đánh.",
 		"Máy farm đủ 9, Nhà sách bán đủ phép (trừ phép boss): tới bằng Cột dịch chuyển, gạt cần để bật, đi nhớ tắt. Đũa xây: bảng Y, ghim End, huỷ chọn Home, bảng khối ]. Cưỡi rồng: chiêu ở phím ; và '.",
@@ -49,6 +49,8 @@ final class Viec {
 	private static final long HAN_RU = 5 * 60_000L;
 	/** Chơi chưa tới 10 phút (tính bằng tick) thì còn là người mới. */
 	static final int MOI_CHOI = 10 * 60 * 20;
+	/** Trọn bộ giáp sắt là 15; dưới mức này thì chưa mời đi raid. */
+	static final int GIAP_RAID = 12;
 
 	/** Một thẻ: chữ, biểu tượng, nút. */
 	record The(String chu, String mon, List<Nut> nut) {}
@@ -145,9 +147,25 @@ final class Viec {
 	}
 
 	// ---------- Ba thẻ ----------
+	/** Giáp của người yếu nhất đang chơi (tính cả mình). */
+	private static int giapYeu(ServerPlayer p) {
+		return banBe(p).stream().mapToInt(ServerPlayer::getArmorValue).reduce(p.getArmorValue(), Math::min);
+	}
+
+	private static boolean chuongSang() {
+		return SuKien.trangThaiRaid() == SuKien.TrangThaiRaid.SANG;
+	}
+
+	/**
+	 * Chuông sáng tới khi có người rung, nên nó có thẻ riêng: chiếm luôn thẻ Cùng nhau thì cả tuần không ai thấy gợi ý boss hay công trình.
+	 * Có người chưa đủ giáp thì null, màn hình chỉ thêm một dòng nhắc ở cuối.
+	 */
+	static @Nullable The raid(ServerPlayer p) {
+		if (!chuongSang() || giapYeu(p) < GIAP_RAID) return null;
+		return new The("Chuông đang sáng! Về rung chuông để đánh raid.", "minecraft:bell", List.of(new Nut("cancu", "Tới căn cứ để rung")));
+	}
+
 	static The cungNhau(ServerPlayer p) {
-		if (SuKien.trangThaiRaid() == SuKien.TrangThaiRaid.SANG)
-			return new The("Chuông đang sáng! Về rung chuông để đánh raid.", "minecraft:bell", List.of(new Nut("cancu", "Tới căn cứ để rung")));
 		List<ServerPlayer> ban = banBe(p);
 		for (ServerPlayer b : ban) {
 			int giap = Math.min(p.getArmorValue(), b.getArmorValue()); // tính theo người yếu giáp hơn
@@ -156,7 +174,7 @@ final class Viec {
 					return new The("Rủ " + b.getGameProfile().name() + " đánh " + tenBoss(ma) + ": bạn ấy chưa hạ nó lần nào.", "minecraft:iron_sword", List.of(new Nut("goi:" + ma, "Xem cách gọi")));
 			}
 		}
-		int yeu = ban.stream().mapToInt(ServerPlayer::getArmorValue).reduce(p.getArmorValue(), Math::min);
+		int yeu = giapYeu(p);
 		var ct = CongTac.bat("g2") ? Tim.ganNhat(p, yeu) : null;
 		if (ct != null) {
 			Tim.Ct b = Tim.BANG.get(ct.getKey());
@@ -227,10 +245,13 @@ final class Viec {
 	static Man man(ServerPlayer p) {
 		Man m = new Man("viec", "Giờ làm gì?");
 		if (CongTac.bat("g1.the")) {
+			The r = raid(p);
+			if (r != null) m.them(Khoi.the(r.chu()).mon(r.mon()).mau("red").nut(r.nut().getFirst()));
 			them(m, "Cùng nhau: ", cungNhau(p));
 			them(m, "Một mình: ", motMinh(p));
 			The d = duAn();
 			if (d != null) them(m, "", d);
+			if (r == null && chuongSang()) m.them(Khoi.dong("Chuông raid đang sáng. Cả nhóm có giáp sắt rồi hãy rung.").mon("minecraft:bell"));
 		}
 		dongNang(m);
 		return m.nut(new Nut("ru", "Rủ", !CongTac.bat("g1.ru") || !choRu(p)))
@@ -404,7 +425,8 @@ final class Viec {
 	static void chao(ServerPlayer p, long truoc) {
 		if (!CongTac.bat("g1.the")) return;
 		p.sendSystemMessage(DqDuan.hien("Chào " + p.getGameProfile().name() + "! Bấm G hoặc gõ /viec để xem giờ làm gì.", ChatFormatting.GOLD).append(DqDuan.nut("Xem", "/viec")));
-		DqDuan.bao(p, "Cùng nhau: " + cungNhau(p).chu(), ChatFormatting.YELLOW);
+		The r = raid(p);
+		DqDuan.bao(p, "Cùng nhau: " + (r == null ? cungNhau(p) : r).chu(), ChatFormatting.YELLOW);
 		boolean moi = laMoi(p);
 		int i = !moi && CongTac.bat("g2") ? thanhThap() : -1;
 		if (i < 0) DqDuan.bao(p, "Một mình: " + motMinh(p).chu(), ChatFormatting.AQUA);

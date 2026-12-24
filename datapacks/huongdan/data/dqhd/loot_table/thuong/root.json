@@ -703,7 +703,7 @@
             "color": "dark_red"
            },
            {
-            "text": "/tp <tên bạn>: tới chỗ bạn.\n/nha: về nhà, đứng yên 3 giây.\nBấm G, Quay lại: về chỗ cũ trong 15 phút."
+            "text": "/tp <tên bạn>: tới chỗ bạn.\n/nha: về nhà, đứng yên 3 giây.\n/skin <tên>: đổi ngoại hình.\nBấm G, Quay lại: về chỗ cũ trong 15 phút."
            },
            {
             "text": "\n\n"

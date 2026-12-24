@@ -30,7 +30,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Người không phải op chỉ dùng được /tp tới một người đang chơi và các lệnh đăng ký ở dqchung.LenhChoi (/nha, /viec...). Chặn ở gói tin
+ * Người không phải op chỉ dùng được /tp tới một người đang chơi và các lệnh đăng ký ở dqchung.LenhChoi (/nha, /viec, /skin...). Chặn ở gói tin
  * từ client, nên op, console, function, command block và mod chạy lệnh phía server giữ nguyên quyền.
  */
 public final class LenhNguoiChoi {
@@ -182,7 +182,11 @@ public final class LenhNguoiChoi {
 		CommandNode<CommandSourceStack> tp = Commands.literal("tp").build();
 		tp.addChild(Commands.argument("ten", StringArgument.word()).suggests(hoiServer).executes(c -> 0).build());
 		goc.addChild(tp);
-		for (String n : LenhChoi.goiY()) goc.addChild(Commands.literal(n).executes(c -> 0).build());
+		for (String n : LenhChoi.goiY()) {
+			CommandNode<CommandSourceStack> nut = Commands.literal(n).executes(c -> 0).build();
+			if (n.equals("skin")) nut.addChild(Commands.argument("ten", StringArgument.greedyString()).suggests(hoiServer).executes(c -> 0).build());
+			goc.addChild(nut);
+		}
 		ArgumentCommandNode<CommandSourceStack, String> khac = Commands.argument("lenh", StringArgument.greedyString()).suggests(hoiServer).executes(c -> 0).build();
 		goc.addChild(khac);
 		return new ClientboundCommandsPacket(goc, new ClientboundCommandsPacket.NodeInspector<CommandSourceStack>() {
@@ -205,6 +209,11 @@ public final class LenhNguoiChoi {
 		if (s.indexOf(' ') < 0) {
 			SuggestionsBuilder b = new SuggestionsBuilder(dong, dau);
 			Stream.concat(Stream.of("tp"), LenhChoi.goiY().stream()).filter(n -> n.startsWith(s)).forEach(b::suggest);
+			return b.build();
+		}
+		if (s.startsWith("skin ") && s.indexOf(' ', 5) < 0 && LenhChoi.co("skin")) {
+			SuggestionsBuilder b = new SuggestionsBuilder(dong, dau + 5);
+			Skin.goiY().stream().filter(n -> n.startsWith(s.substring(5))).forEach(b::suggest);
 			return b.build();
 		}
 		if (!s.startsWith("tp ") || s.indexOf(' ', 3) >= 0) return Suggestions.empty().join();

@@ -652,9 +652,29 @@ final class TuKiem {
 		kiem("het nut thi la mot phan nho cua du an", m.chu().equals("Góp 64 đá cho Dự án."), m.chu());
 		var d = Viec.duAn();
 		kiem("the Du an thieu", d != null && d.chu().startsWith("Dự án thiếu nhất: "), d == null ? null : d.chu());
+		var giap = a.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR);
 		SuKien.raidDoiTrangThai(SuKien.TrangThaiRaid.SANG);
-		kiem("chuong sang len dau", Viec.cungNhau(a).nut().getFirst().id().equals("cancu"), Viec.cungNhau(a).chu());
+		String tay = Viec.man(a).json();
+		kiem("chuong sang, chua co giap: khong moi di raid, chi nhac o cuoi", Viec.raid(a) == null && !tay.contains("\"cancu\"") && tay.indexOf("Chuông raid đang sáng") > tay.indexOf("Một mình: "), tay);
+		a.tin.clear();
+		Viec.chao(a, 0);
+		kiem("chuong sang, chua co giap: loi chao noi viec khac", a.tin.stream().noneMatch(c -> c.getString().contains("rung chuông để đánh raid")) && a.tin.stream().anyMatch(c -> c.getString().contains("Cùng nhau: Góp ")), a.tin.size());
+		giap.setBaseValue(15);
+		String du = Viec.man(a).json();
+		kiem("chuong sang, du giap: the raid len dau, the Cung nhau van con goi y khac", du.contains("\"cancu\"") && du.indexOf("Chuông đang sáng!") < du.indexOf("Cùng nhau: ") && Viec.cungNhau(a).chu().equals(t.chu()), du);
+		var dsCu = Viec.dsNguoi;
+		Nguoi yeu = new Nguoi(w, "PhimB");
+		Viec.dsNguoi = x -> List.of(a, yeu);
+		kiem("chuong sang, mot ban chua co giap: chua moi", Viec.raid(a) == null, "");
+		yeu.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR).setBaseValue(12);
+		kiem("chuong sang, ca hai tu 12 giap: moi", Viec.raid(a) != null, "");
+		Viec.dsNguoi = dsCu;
+		a.tin.clear();
+		Viec.chao(a, 0);
+		kiem("chuong sang, du giap: loi chao moi rung chuong", a.tin.stream().anyMatch(c -> c.getString().contains("Cùng nhau: Chuông đang sáng!")), a.tin.size());
+		giap.setBaseValue(0);
 		SuKien.raidDoiTrangThai(SuKien.TrangThaiRaid.NGU);
+		kiem("chuong tat: khong nhac chuong", !Viec.man(a).json().contains("huông"), "");
 		String json = Viec.man(a).json();
 		kiem("man viec: ba the, nam nut, duoi 30 KB", json.contains("Cùng nhau: ") && json.contains("Một mình: ") && json.contains("Dự án thiếu") && json.contains("\"ru\"")
 			&& json.contains("\"toiban\"") && json.contains("\"venha\"") && json.contains("\"quaylai\"") && json.contains("\"cuatoi\"") && json.length() < 30_000, json.length());
@@ -662,7 +682,7 @@ final class TuKiem {
 		kiem("cong tac g1.the tat: khong co the", !Viec.man(a).json().contains("Cùng nhau: "), "");
 		CongTac.dat("g1.the", true);
 		String coGiMoi = String.join("\n", Viec.CO_GI_MOI);
-		List<String> phai = List.of("Bấm G", "Bảng Dự Án", "không lấy lại được", "chuông", "/nha", "Quay lại", "Máy farm", "1 trong 3", "một dòng tốt", "giữ Shift", "bảng Y", "ghim End",
+		List<String> phai = List.of("Bấm G", "Bảng Dự Án", "không lấy lại được", "chuông", "/nha", "Quay lại", "Máy farm", "1 trong 3", "một dòng tốt", "/skin", "giữ Shift", "bảng Y", "ghim End",
 			"Home", "bảng khối ]", "; và '", "hết đồ hiếm", "trời đứng yên", "Cột dịch chuyển", "Chuột giữa", "đủ 9", "gạt cần", "nhớ tắt", "Nhà sách", "Rương sắt");
 		kiem("Co gi moi toi da 6 dong, du cac dieu phai noi", Viec.CO_GI_MOI.size() <= 6 && phai.stream().allMatch(coGiMoi::contains), Viec.CO_GI_MOI.size() + " dong, thieu "
 			+ phai.stream().filter(x -> !coGiMoi.contains(x)).toList());
