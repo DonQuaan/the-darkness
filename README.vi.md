@@ -1,5 +1,9 @@
 # The Darkness
 
+<p align="center"><img src="thuong-hieu/banner.png" alt="The Darkness Modpack" width="760"></p>
+
+<p align="center"><img src="thuong-hieu/logo-512.png" alt="Logo The Darkness: lâu đài gothic trước vầng trăng lớn" width="200"></p>
+
 [English](README.md) | **Tiếng Việt**
 
 Gói mod Minecraft **Fabric 26.4.1** dựng quanh một mod tự viết, *The Darkness*, cùng khoảng 220 mod của các tác giả khác. Gói thêm boss có cơ chế riêng, raid theo chuông ở căn cứ, bảng dự án chung, máy farm dựng sẵn và rương từ sắt tới netherite. Kho này có đủ mọi thứ để tự chạy gói trên server riêng, kể cả cách đặt server trên Cloudflare Workers + Containers: không thuê VPS, không mở cổng ở nhà.

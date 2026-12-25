@@ -107,6 +107,8 @@ for k, v in {"BAN": PACK_VERSION, "CAN": BAN_CAN, "MC": MC, "FABRIC": FABRIC, "N
 if "@@" in trang:
     raise SystemExit("index.html con cho chua dien")
 (OUT / "index.html").write_text(trang, encoding="utf-8")
-shutil.copyfile(SRC / "favicon.svg", OUT / "favicon.svg")
+shutil.copyfile(SRC / "favicon.svg", OUT / "favicon.svg")  # trang báo lỗi của Worker còn dùng
+for nguon, dich in (("banner.png", "banner.png"), ("logo-128.png", "logo.png")):  # chữ tiêu đề và logo của thương hiệu
+    shutil.copyfile(ROOT / "thuong-hieu" / nguon, OUT / dich)
 shutil.copyfile(SRC / "huong-dan.html", OUT / "huong-dan.html")  # sinh bởi cai-dat/tao_huong_dan.py; sách trong game trỏ tới /huong-dan
 print(f"goi {ma}: {len(files)} tep, {sum(f['size'] for f in files) / 1e6:.0f} MB")

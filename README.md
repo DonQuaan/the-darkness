@@ -1,5 +1,9 @@
 # The Darkness
 
+<p align="center"><img src="thuong-hieu/banner.png" alt="The Darkness Modpack" width="760"></p>
+
+<p align="center"><img src="thuong-hieu/logo-512.png" alt="The Darkness logo: a gothic castle in front of a huge moon" width="200"></p>
+
 **English** | [Tiếng Việt](README.vi.md)
 
 A Minecraft **Fabric 26.4.1** modpack built around one custom mod, *The Darkness*, plus about 220 mods by other authors. It adds bosses with their own mechanics, bell-triggered base raids, a shared project board, ready-made farm machines and iron-to-netherite chests, and it ships everything needed to run the pack on a dedicated server, including a setup that hosts the server on Cloudflare Workers + Containers with no VPS and no open port at home.
