@@ -36,6 +36,11 @@ public final class Guc {
 		if (CO && s.getTickCount() % 10 == 0) bao(s.getPlayerList().getPlayers());
 	}
 
+	/** Đòn làm gục chỉ ghi ở log máy chủ. */
+	public static void ghiDo(Component cau) {
+		DqChung.LOG.info("[Guc] do: {}", cau.getString());
+	}
+
 	/** Ai vừa gục thì mỗi người khác nhận một dòng. Đứng dậy, chết hẳn hoặc thoát thì ra khỏi sổ, lần sau báo lại. */
 	static void bao(List<ServerPlayer> ds) {
 		DA_BAO.removeIf(id -> ds.stream().noneMatch(p -> p.getUUID().equals(id) && dangGuc(p)));
@@ -50,7 +55,7 @@ public final class Guc {
 		String ten = p.getGameProfile().name();
 		if (p.level() == q.level() && p.distanceTo(q) <= GAN) {
 			return DqChung.hien("⚠ " + ten + " vừa gục, cách bạn " + Math.max(1, Math.round(p.distanceTo(q))) + " khối về phía " + huong(q, p)
-				+ ". Tới sát, giữ chuột phải 2 giây để đỡ dậy (còn " + Math.ceilDiv(HardcoreRevivalAPI.getKnockoutTicksLeft(p), 20) + " giây).", ChatFormatting.GOLD);
+				+ ". Tới sát, nhìn vào người nằm, giữ chuột phải 2 giây để đỡ dậy (còn " + Math.ceilDiv(HardcoreRevivalAPI.getKnockoutTicksLeft(p), 20) + " giây).", ChatFormatting.GOLD);
 		}
 		MutableComponent c = DqChung.hien("⚠ " + ten + " vừa gục ở xa.", ChatFormatting.GOLD);
 		if (LenhChoi.co("dq toi") && q.isAlive() && !dangGuc(q)) { // "dq toi" không cấm lúc raid hay đánh boss, chỉ từ chối người đã chết hoặc đang gục

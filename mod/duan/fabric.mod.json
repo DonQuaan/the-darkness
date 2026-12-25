@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "dqduan",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "name": "Du an chung",
   "description": "Phím G (giờ làm gì), Bảng Dự Án Chung: góp đồ, tìm công trình, chiến tích, xây; mở bay trong căn cứ. Chỉ chạy ở server.",
   "license": "PolyForm-Noncommercial-1.0.0",

@@ -330,7 +330,7 @@ CHU_DE = [
     ("Nether, End", "Netherite nâng tiếp: sắt, vàng, lục bảo, kim cương. End: rồng Enderia rồi lấy Elytra."),
     ("Phím tắt", "G: giờ làm gì?\nL: hành trình\nJ: bản đồ, B: balo\nR / U: công thức\nK: tắt shader\nY: bảng đũa xây\n; ' : chiêu cưỡi rồng\nChuột giữa: xếp túi\nAlt+chuột phải: xoa thú"),
     ("Dịch chuyển", "/tp <tên bạn>: tới chỗ bạn.\n/nha: về nhà, đứng yên 3 giây.\n/skin <tên>: đổi ngoại hình.\nBấm G, Quay lại: về chỗ cũ trong 15 phút."),
-    ("Gục, cứu bạn", "Hết máu là gục, 60 giây sau mới chết hẳn. Đứng sát bạn đang gục, giữ chuột phải 2 giây là đỡ dậy. Chơi một mình hoặc rơi dung nham thì chết luôn."),
+    ("Gục, cứu bạn", "Hết máu là gục, 60 giây sau mới chết hẳn. Tới sát, nhìn vào bạn đang gục, giữ chuột phải 2 giây là đỡ dậy. Chơi một mình hoặc rơi dung nham thì chết luôn."),
     ("Máy ảnh", "Ngồi + chuột phải để lắp phim. Chuột phải: ngắm, bấm lần nữa: chụp. Phim đen trắng rửa bằng 1 chai nước, in ở Lightroom (cắm đuốc trên nóc), cần giấy và thuốc nhuộm đen."),
     # ---- mới ở bản 1.0.0 ----
     ("Bảng Dự Án", "Ở căn cứ. Góp đá, gỗ, cát, kính, khối slime, ngọc, xương vào thùng, không lấy lại được. Đầy 3 thanh là có thưởng."),
@@ -518,7 +518,7 @@ PHAN = [
         "Đồ bạn đã có từ trước: nút tương ứng tự sáng khi món còn trong người. Cất trong rương thì cầm ra lại.")),
     ("moi", "Mới ở bản 1.2.0", ds(
         "<b>Cài lại gói mod</b> ở <a href=\"/\">files.example.com</a>: bản cũ hơn " + BAN_CAN + " không vào được server.",
-        "<b>Gục rồi mới chết</b>: hết máu thì bạn gục xuống, còn 60 giây. Bạn khác đứng sát, <b>giữ chuột phải 2 giây</b> là đỡ dậy, còn 8 máu. Không ai tới được thì bấm nút chấp nhận trên màn hình để hồi sinh luôn. Chơi một mình hoặc rơi vào dung nham thì chết ngay như cũ. Đang gục thì không gõ lệnh, không dịch chuyển được.",
+        "<b>Gục rồi mới chết</b>: hết máu thì bạn gục xuống, còn 60 giây. Bạn khác tới sát, nhìn vào người nằm, <b>giữ chuột phải 2 giây</b> là đỡ dậy, còn 8 máu. Không ai tới được thì bấm nút Chịu thua để hồi sinh luôn. Chơi một mình hoặc rơi vào dung nham thì chết ngay như cũ. Đang gục thì không gõ lệnh, không dịch chuyển được.",
         "<b>Máy ảnh phim</b>: cầm máy, ngồi (Shift) rồi chuột phải để lắp phim, ống kính, đèn. Đứng dậy chuột phải để ngắm, bấm lần nữa là chụp. Lấy phim ra ghép với <b>1 chai nước</b> (phim đen trắng) hoặc 3 chai Awkward, Thick, Mundane (phim màu), rồi bỏ vào khối <b>Lightroom</b> cùng giấy và thuốc nhuộm để in: ảnh đen trắng cần màu đen; ảnh màu cần đủ xanh lơ, hồng cánh sen, vàng, đen. Lightroom cần sáng ở ô ngay trên nóc: <b>cắm đuốc lên nóc</b>, hoặc để ngoài trời lúc ban ngày. Treo ảnh lên tường bằng Photograph Frame (dán được 1x1 tới 3x3) hoặc xếp vào Photo Album.",
         "<b>Đặt tên khu nhà</b>: cắm biển, dòng đầu ghi <code>[Area] 12</code> (12 là bán kính tính bằng khối), dòng dưới ghi tên. Ai bước vào cũng thấy \"Đang vào ...\".",
         "<b>Thuyền gỗ chở 6 người</b>: thuyền tự dài ra theo số người ngồi. Happy Ghast bay nhanh gần gấp đôi khi có người cưỡi.",

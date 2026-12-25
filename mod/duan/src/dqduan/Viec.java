@@ -40,7 +40,7 @@ final class Viec {
 	static final String BAN = "1.2.0";
 	/** Tối đa 6 dòng: người không có mod client nhận cả khối trong chat, dài hơn là dòng đầu trôi mất. */
 	static final List<String> CO_GI_MOI = List.of(
-		"Mới: hết máu là gục 60 giây, bạn đứng sát giữ chuột phải 2 giây là đỡ dậy. Máy ảnh phim, tượng mang skin bạn bè, thuyền 6 người, đèn đeo hông, lửa trại hồi máu. Biển ghi [Area] 12, dòng dưới ghi tên là đặt tên khu nhà. Giao thừa có pháo hoa.",
+		"Mới: hết máu là gục 60 giây, bạn tới nhìn vào, giữ chuột phải 2 giây là đỡ dậy. Máy ảnh phim, tượng mang skin bạn bè, thuyền 6 người, đèn đeo hông, lửa trại hồi máu. Biển ghi [Area] 12, dòng dưới ghi tên là đặt tên khu nhà. Giao thừa có pháo hoa.",
 		"Tay không chuột phải lên bậc thang để ngồi. Rê chuột vào món, bấm Y: rương có món đó sáng lên. /skin <tên Minecraft>: đổi ngoại hình. Bấm G: giờ làm gì, rủ bạn, tới bạn. /nha: về nhà. Quay lại: về chỗ vừa rời hoặc chết, 1 lần, 15 phút.",
 		"Vắng người hoặc treo máy ban ngày thì trời đứng yên. Đánh quái một chỗ lâu thì hết đồ hiếm, đổi chỗ là có.",
 		"Bảng Dự Án ở căn cứ: góp đồ lấy thưởng, đã góp không lấy lại được. Raid: ai rung chuông mới đánh.",

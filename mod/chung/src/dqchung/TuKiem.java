@@ -442,7 +442,7 @@ final class TuKiem {
 		for (ServerPlayer q : ds) ((Nguoi) q).tin.clear();
 		Guc.ep(p, true);
 		Guc.bao(ds);
-		kiem("co nguoi guc o gan: ten, so khoi, huong, giay con lai", gan.chu().equals("⚠ ThuGuc vừa gục, cách bạn 50 khối về phía đông bắc. Tới sát, giữ chuột phải 2 giây để đỡ dậy (còn 60 giây)."), gan.chu());
+		kiem("co nguoi guc o gan: ten, so khoi, huong, giay con lai", gan.chu().equals("⚠ ThuGuc vừa gục, cách bạn 50 khối về phía đông bắc. Tới sát, nhìn vào người nằm, giữ chuột phải 2 giây để đỡ dậy (còn 60 giây)."), gan.chu());
 		boolean coLenh = LenhChoi.co("dq toi");
 		String bam = String.valueOf(xa.tin.stream().flatMap(c -> c.getSiblings().stream()).map(c -> c.getStyle().getClickEvent()).toList());
 		kiem("o xa hoac khac the gioi: mot dong kem nut Toi cuu", coLenh && xa.chu().equals("⚠ ThuGuc vừa gục ở xa. [Tới cứu]") && khac.chu().equals(xa.chu()) && bam.contains("/dq toi ThuGuc"), xa.chu() + " | " + khac.chu() + " | " + bam);
