@@ -32,10 +32,12 @@ public final class Phim {
 	private static void tick(Minecraft mc) {
 		if (mc.player == null) {
 			Goi.quen();
+			MayCham.quen();
 			return;
 		}
 		DonPhim.motLan(mc); // vào thế giới thì mọi mod đã đăng ký phím xong
 		Goi.tick(mc);
+		MayCham.tick(mc);
 		boolean bam = false;
 		while (VIEC.consumeClick()) bam = true; // nhiều lần bấm trong một tick cũng chỉ hỏi một lần
 		if (bam && mc.gui.screen() == null && !Goi.mo()) mc.player.sendOverlayMessage(Component.literal("Server này chưa có màn \"Giờ làm gì?\""));

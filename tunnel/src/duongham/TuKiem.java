@@ -37,6 +37,7 @@ final class TuKiem {
 		if (mc.gui.overlay() != null || ++tick != 60) return;
 		try {
 			phim(mc);
+			mayCham();
 			duLieu();
 			manHinh(mc);
 			coGiMoi(mc);
@@ -162,6 +163,20 @@ final class TuKiem {
 		int n = 0;
 		while (Phim.VIEC.consumeClick()) n++;
 		return n;
+	}
+
+	private static void mayCham() {
+		int[] f = new int[MayCham.SO_MAU];
+		java.util.Arrays.fill(f, 60);
+		java.util.Arrays.fill(f, 0, 25, 5);
+		kiem(MayCham.cau(f, true, 8) == null, "may cham: 25 giay khung lan trong 60 giay thi khong nhac");
+		java.util.Arrays.fill(f, MayCham.CHAM);
+		kiem(MayCham.cau(f, false, 8) == null, "may cham: dung 30 thi khong nhac");
+		java.util.Arrays.fill(f, 22);
+		String sh = MayCham.cau(f, true, 8), xa = MayCham.cau(f, false, 8), gan = MayCham.cau(f, false, 6);
+		kiem(sh.contains("22") && sh.contains("Bấm K") && !sh.contains("Render"), "may cham: dang bat shader thi chi noi phim K: " + sh);
+		kiem(xa.contains("Render Distance để 6") && xa.contains("Minimal") && !xa.contains("shader"), "may cham: khong shader thi noi hai cho chinh: " + xa);
+		kiem(!gan.contains("Render") && gan.contains("Minimal"), "may cham: tam nhin da 6 thi khong bao giam nua: " + gan);
 	}
 
 	private static void duLieu() {

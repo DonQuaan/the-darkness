@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "duongham",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "name": "Duong ham server ban be",
   "description": "Khi vào địa chỉ example.com, đưa kết nối đi qua điểm Cloudflare gần nhất thay vì đường vòng. Không đụng tới server khác.",
   "license": "PolyForm-Noncommercial-1.0.0",

@@ -5,7 +5,7 @@ Gọi từ tools/mods.py. Chạy riêng để kiểm file đã đóng:  python t
 import hashlib, io, json, pathlib, random, struct, sys, urllib.request, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PACK_VERSION = "1.2.0"
+PACK_VERSION = "1.2.3"
 BAN_CAN = "1.2.0"  # bản cũ hơn bản này không vào được server (đổi khi thêm/bỏ mod mà cả hai phía phải có); trang tải và HUONG_DAN.txt lấy từ đây
 MC, LOADER = "26.4.1", "0.20.1"
 DATA_VERSION = 5141  # world_version của 26.4.1 (version.json trong client.jar)
@@ -180,7 +180,7 @@ LỖI HAY GẶP
 * Bị đá khỏi server với chữ "registry" hoặc "missing": thiếu một mod trong gói. Chép đủ thư mục mods, đừng bỏ bớt file nào.
 * "Out of memory", giật lag, game tự tắt: cấp đúng mức RAM ở bước cấp RAM, dán thêm cờ {CO_GON}, dùng gói Faithful 32x, đóng bớt chương trình khác.
 * Game báo cần Java mới hơn (Java 25): chọn Java "Recommended" (tự tải) trong launcher, hoặc cài Temurin 25.
-* Shader để tắt sẵn cho nhẹ (bộ cài .bat tự bật nếu máy có card rời). Bấm K để bật/tắt, O để chọn: Complementary Unbound (đẹp và cân bằng), Solas (fantasy), Reverie (rất đẹp, cần card mạnh), Light (nhẹ nhất). Vẫn giật: tắt bớt gói hình trong Options > Resource Packs.
+* Shader để tắt sẵn cho nhẹ (bộ cài .bat tự bật nếu máy có card rời). Bấm K để bật/tắt, O để chọn: Complementary Unbound (đẹp và cân bằng), Solas (fantasy), Reverie (rất đẹp, cần card mạnh), Light (nhẹ nhất). Vẫn giật: Options > Video Settings, để Render Distance 6; tắt bớt gói hình trong Options > Resource Packs. Máy dưới 30 khung hình mỗi giây thì game tự nhắc một dòng (không muốn nhắc: config/duongham.json, sửa nhacMayCham thành false).
 * Hình ảnh vỡ, đen hoặc game văng khi bật shader: bấm K để tắt, cập nhật driver card đồ hoạ.
 * Vật phẩm của mod hiện ô vuông tím đen hoặc sai hình: chưa bật gói hình ({ds}) trong Options > Resource Packs.
 
