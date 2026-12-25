@@ -1,6 +1,7 @@
 package dqtoiuu.mixin;
 
 import dqchung.CongTac;
+import dqtoiuu.DungHinh;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -19,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * dưới chân mất hay nước tràn tới thì chậm nhất ba tick sau thấy. Phễu hút đồ và người nhặt đồ không đi qua hàm này.
  */
 @Mixin(ItemEntity.class)
-abstract class ItemEntityMixin extends Entity {
+abstract class ItemEntityMixin extends Entity implements DungHinh {
 	@Shadow
 	private int age;
 	@Shadow
@@ -28,9 +29,21 @@ abstract class ItemEntityMixin extends Entity {
 	private Vec3 dqtoiuu$cho;
 	@Unique
 	private boolean dqtoiuu$yen;
+	@Unique
+	private long dqtoiuu$lucNhan;
 
 	private ItemEntityMixin(EntityType<?> loai, Level w) {
 		super(loai, w);
+	}
+
+	@Override
+	public long dqtoiuu$luc() {
+		return dqtoiuu$lucNhan;
+	}
+
+	@Override
+	public void dqtoiuu$luc(long luc) {
+		dqtoiuu$lucNhan = luc;
 	}
 
 	@Inject(method = "tick", at = @At("HEAD"), cancellable = true)

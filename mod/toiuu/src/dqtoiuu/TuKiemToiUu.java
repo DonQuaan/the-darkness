@@ -429,6 +429,7 @@ final class TuKiemToiUu {
 		tha(w, dung, new ItemStack(que), 32767);
 		c = dem(w, dung, que);
 		kiem("gop do: mon co ten, mon nguoi choi lam roi, mon cam nhat dung rieng", c[0] == 78 && c[1] == 5, c[0] + " mon, " + c[1] + " cuc");
+		hetHan(w, dung.above(20));
 		CongTac.dat("toiuu", false);
 		tha(w, dung, new ItemStack(que), 10);
 		CongTac.dat("toiuu", true);
@@ -436,6 +437,29 @@ final class TuKiemToiUu {
 		kiem("gop do: tat toiuu thi nhu game goc", c[0] == 79 && c[1] == 6, c[0] + " mon, " + c[1] + " cuc");
 		for (BlockPos o : new BlockPos[] {chay, dung}) w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(o).inflate(6)).forEach(net.minecraft.world.entity.Entity::discard);
 		w.setChunkForced(chay.getX() >> 4, chay.getZ() >> 4, false);
+	}
+
+	/** Đứng hình quá 5 phút: chỉ món do khối nhả, cùng loại với món đang rơi chồng lên mới tan. */
+	private static void hetHan(ServerLevel w, BlockPos o) {
+		var da = net.minecraft.world.item.Items.COBBLESTONE;
+		var dat = net.minecraft.world.item.Items.DIRT;
+		long cu = w.getGameTime() - GopDo.HAN - 1;
+		tha(w, o, new ItemStack(da, 64), 10);
+		tha(w, o, new ItemStack(dat, 64), 10);
+		w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(o).inflate(2)).forEach(x -> ((DungHinh) x).dqtoiuu$luc(cu));
+		tha(w, o, new ItemStack(da, 64), 40); // người chơi làm rơi, có nằm bao lâu cũng giữ
+		tha(w, o, new ItemStack(da, 64), 10);
+		int[] a = dem(w, o, da), b = dem(w, o, dat);
+		kiem("gop do: dung hinh qua 5 phut thi tan khi do cung loai roi chong len, do nguoi choi va do khac loai con nguyen", a[0] == 128 && a[1] == 2 && b[0] == 64, a[0] + " da, " + a[1] + " cuc, " + b[0] + " dat");
+		tha(w, o, new ItemStack(da, 64), 10);
+		a = dem(w, o, da);
+		kiem("gop do: chua du 5 phut thi khong tan", a[0] == 192 && a[1] == 3, a[0] + " da, " + a[1] + " cuc");
+		var que = net.minecraft.world.item.Items.STICK;
+		tha(w, o, new ItemStack(que, 3), 40);
+		tha(w, o, new ItemStack(que, 61), 10);
+		var chong = w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(o).inflate(2), x -> x.getItem().is(que));
+		kiem("gop do: chong co phan cua nguoi choi thi khong bao gio tan o day", chong.size() == 1 && chong.getFirst().getItem().getCount() == 64 && ((DungHinh) chong.getFirst()).dqtoiuu$luc() == 0, chong.size() + " cuc");
+		w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(o).inflate(6)).forEach(net.minecraft.world.entity.Entity::discard);
 	}
 
 	private static void tha(ServerLevel w, BlockPos o, ItemStack mon, int choNhat) {

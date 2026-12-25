@@ -521,7 +521,7 @@ PHAN = [
         "<b>Gục rồi mới chết</b>: hết máu thì bạn gục xuống, còn 60 giây. Bạn khác tới sát, nhìn vào người nằm, <b>giữ chuột phải 2 giây</b> là đỡ dậy, còn 8 máu. Không ai tới được thì bấm nút Chịu thua để hồi sinh luôn. Chơi một mình hoặc rơi vào dung nham thì chết ngay như cũ. Đang gục thì không gõ lệnh, không dịch chuyển được.",
         "<b>Máy ảnh phim</b>: cầm máy, ngồi (Shift) rồi chuột phải để lắp phim, ống kính, đèn. Đứng dậy chuột phải để ngắm, bấm lần nữa là chụp. Lấy phim ra ghép với <b>1 chai nước</b> (phim đen trắng) hoặc 3 chai Awkward, Thick, Mundane (phim màu), rồi bỏ vào khối <b>Lightroom</b> cùng giấy và thuốc nhuộm để in: ảnh đen trắng cần màu đen; ảnh màu cần đủ xanh lơ, hồng cánh sen, vàng, đen. Lightroom cần sáng ở ô ngay trên nóc: <b>cắm đuốc lên nóc</b>, hoặc để ngoài trời lúc ban ngày. Treo ảnh lên tường bằng Photograph Frame (dán được 1x1 tới 3x3) hoặc xếp vào Photo Album.",
         "<b>Đặt tên khu nhà</b>: cắm biển, dòng đầu ghi <code>[Area] 12</code> (12 là bán kính tính bằng khối), dòng dưới ghi tên. Ai bước vào cũng thấy \"Đang vào ...\".",
-        "<b>Thuyền gỗ chở 6 người</b>: thuyền tự dài ra theo số người ngồi. Happy Ghast bay nhanh gần gấp đôi khi có người cưỡi.",
+        "<b>Thuyền gỗ chở 6 người</b>: thuyền tự dài ra theo số người ngồi. Happy Ghast bay nhanh hơn gấp ba khi có người cưỡi.",
         "<b>Đèn đeo hông</b>: mở túi, rê chuột vào ô quần rồi đặt đèn lồng vào ô hiện ra bên trái (hoặc Shift + bấm vào đèn). Đèn chỉ giúp nhìn, <b>không chặn quái sinh ra</b>.",
         "<b>Lửa trại hồi máu</b>: ngồi trong vòng 5 khối quanh lửa đang cháy. Vừa trúng đòn thì đợi 15 giây.",
         "<b>Rơi xuống vực ở The End</b> thì rơi lại từ trên trời, mất 5 tim, không chết.",
