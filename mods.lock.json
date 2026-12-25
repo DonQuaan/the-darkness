@@ -229,6 +229,18 @@
    }
   ],
   [
+   "celestia-sky",
+   {
+    "filename": "celestia-fabric-26.4.1-1.2.5.jar",
+    "url": "https://cdn.modrinth.com/data/wNm4ZRCd/versions/4sUqH184/celestia-fabric-26.4.1-1.2.5.jar",
+    "size": 1528401,
+    "hashes": {
+     "sha1": "26f924416e74adba45a5ab3ae0fd2fa2a041972f",
+     "sha512": "980d14fd59143606223ef9c06b0d3209d4da764a98e2842325e6bef9de74a5d85ee6efbbb6472848930e19ffb582ce2c61aa6e7f1e1c6074a4415068134279b1"
+    }
+   }
+  ],
+  [
    "chunky",
    {
     "filename": "Chunky-Fabric-1.5.123.jar",
@@ -301,6 +313,18 @@
    }
   ],
   [
+   "cooking-for-blockheads",
+   {
+    "filename": "cookingforblockheads-fabric-26.4-26.4.0.1.jar",
+    "url": "https://cdn.modrinth.com/data/vJnhuDde/versions/VW8MYFy4/cookingforblockheads-fabric-26.4-26.4.0.1.jar",
+    "size": 1758787,
+    "hashes": {
+     "sha1": "8de1b11b12cbe924c9dfcb0e475ae0fddb91f8c7",
+     "sha512": "b0c572de1a32c0b45847a0ba858842672fe7a6b324cec8616751c260021b3dfba487330895937427d05a588391c3b463c40e3ed0f1cbd929f07f603fedcd2de5"
+    }
+   }
+  ],
+  [
    "creativecore",
    {
     "filename": "CreativeCore_FABRIC_v2.14.28_mc26.4.jar",
@@ -325,6 +349,18 @@
    }
   ],
   [
+   "dark-paintings",
+   {
+    "filename": "DarkPaintings-fabric-MC26.4.1-26.4.1.1.jar",
+    "url": "https://cdn.modrinth.com/data/lFGQ4Hnk/versions/75Z85ia9/DarkPaintings-fabric-MC26.4.1-26.4.1.1.jar",
+    "size": 59143,
+    "hashes": {
+     "sha1": "c4e90fae8b5ee9644ef80ac71bcedb14a2a1a9bf",
+     "sha512": "973efe7fba4fefe6a26abc8dc55dd56406c378eea044b7563f9b0c43b5264ba69d70d9c88e2696f3e53c8b3a2068caf5402bc3193afd6f96d2fb599682ab2ee2"
+    }
+   }
+  ],
+  [
    "deadly-deadly-dungeon",
    {
     "filename": "deadly-deadly-dungeon-1.0.6.jar",
@@ -333,6 +369,18 @@
     "hashes": {
      "sha1": "d5bf5aec067517184469f2762759bc40bcb2f839",
      "sha512": "33c1c2f22e867dbdd965bd1c8c324080add56b98979c9fcd3d32863a2109ab96ae2e1656850eeea2c090743a3bd760c55e549ba2714da1a19d667bc3bda37487"
+    }
+   }
+  ],
+  [
+   "delight-lib",
+   {
+    "filename": "delightlib-26.12.22-26.2-fabric.jar",
+    "url": "https://cdn.modrinth.com/data/rmDY6fYt/versions/66tlD6RI/delightlib-26.12.22-26.2-fabric.jar",
+    "size": 61227,
+    "hashes": {
+     "sha1": "8b5fa4d498ddbea2c045a1150b56027d7b38e830",
+     "sha512": "989d0638ec1e504c642296807cd5d776b6f86c9bbcae57045d05f90aa90b6a287170bbdeec05294fd4f936400559afe8846c512523431af1b1bf1944cbfc5fbc"
     }
    }
   ],
@@ -357,6 +405,18 @@
     "hashes": {
      "sha1": "217ef7708dfb5c32f10021ddde2dd723c1ed2cbe",
      "sha512": "50026030aad407fac8cb461d3bc334fd53fc938ead4d80d618fa71c8d020c91c66e77649dea2331e977831d0363e6a39cdb734b8d91060364528baf1ecfc9a0a"
+    }
+   }
+  ],
+  [
+   "dyed-flames",
+   {
+    "filename": "dyedflames-v26.4.2-mc26.4.x+fabric.jar",
+    "url": "https://cdn.modrinth.com/data/66H5fc9R/versions/EpBwW3si/dyedflames-v26.4.2-mc26.4.x%2Bfabric.jar",
+    "size": 164521,
+    "hashes": {
+     "sha1": "634adb04c3cbcba83ba84922b304f6f970ac1fd2",
+     "sha512": "77687319bd06997dd19cfc03a9927676ba49ba25f750510bba0d3c39bab88c0348882f058782d78ea8fd6681d149c75a4e74d984e96f2d8d143a2899a78f621f"
     }
    }
   ],
@@ -1125,6 +1185,18 @@
     "hashes": {
      "sha1": "95c33c5f4f0463031beba5aa810fd330126a7bd9",
      "sha512": "62709546b44966bd3e1ace4d2659c1852af0db2c74a5bd02ec8883e88b41867aeccac13aee0d7f27ef5106d071fda73397e7c42dc77ec85653a8245407458c09"
+    }
+   }
+  ],
+  [
+   "more-delight",
+   {
+    "filename": "moredelight-26.12.22-26.3-fabric.jar",
+    "url": "https://cdn.modrinth.com/data/znHQQtuU/versions/3nAHjMDh/moredelight-26.12.22-26.3-fabric.jar",
+    "size": 152539,
+    "hashes": {
+     "sha1": "a0589285f6e505e82404d19a69db873dfc8eee8d",
+     "sha512": "9d83319aa03a5cc07cf582cdaa7d6ebcc9eecf7168c2a890e218477df447f96e52403e2d4bb42c6d9834fa6d887e4da00479bc522355587931e0df0e13e67014"
     }
    }
   ],
@@ -2223,6 +2295,18 @@
    }
   ],
   [
+   "better-snow-coverage",
+   {
+    "filename": "better-snow-coverage-0.4.2+mc26.2.jar",
+    "url": "https://cdn.modrinth.com/data/hnruzXAw/versions/jUUjr5rX/better-snow-coverage-0.4.2%2Bmc26.2.jar",
+    "size": 104650,
+    "hashes": {
+     "sha512": "81a41e01e64394babf36113460e3e686c88aac20f8060bd486a7ffcec7d563abd6d68dc311a8cd8e67d723992904f1154d12bd66b396cebef54b4d049043810e",
+     "sha1": "7c978d79ee6f16dcdaf3c12663df3461a0886b56"
+    }
+   }
+  ],
+  [
    "bigger-boats",
    {
     "filename": "bigger-boats-1.3.0.jar",
@@ -2327,6 +2411,18 @@
     "hashes": {
      "sha512": "b6f296bfed4ce8c3409e983aeff1f5770486800965ea24836433378a3e3cb5227b5da529f46f4db84bf6c650f595e1e3a37418be3c305e7372af621d63f950bc",
      "sha1": "4c333179bba9e572a7fd10c63afa8c206582cb40"
+    }
+   }
+  ],
+  [
+   "celestia-sky",
+   {
+    "filename": "celestia-fabric-26.4.1-1.2.5.jar",
+    "url": "https://cdn.modrinth.com/data/wNm4ZRCd/versions/4sUqH184/celestia-fabric-26.4.1-1.2.5.jar",
+    "size": 1528401,
+    "hashes": {
+     "sha1": "26f924416e74adba45a5ab3ae0fd2fa2a041972f",
+     "sha512": "980d14fd59143606223ef9c06b0d3209d4da764a98e2842325e6bef9de74a5d85ee6efbbb6472848930e19ffb582ce2c61aa6e7f1e1c6074a4415068134279b1"
     }
    }
   ],
@@ -2463,6 +2559,18 @@
    }
   ],
   [
+   "cooking-for-blockheads",
+   {
+    "filename": "cookingforblockheads-fabric-26.4-26.4.0.1.jar",
+    "url": "https://cdn.modrinth.com/data/vJnhuDde/versions/VW8MYFy4/cookingforblockheads-fabric-26.4-26.4.0.1.jar",
+    "size": 1758787,
+    "hashes": {
+     "sha1": "8de1b11b12cbe924c9dfcb0e475ae0fddb91f8c7",
+     "sha512": "b0c572de1a32c0b45847a0ba858842672fe7a6b324cec8616751c260021b3dfba487330895937427d05a588391c3b463c40e3ed0f1cbd929f07f603fedcd2de5"
+    }
+   }
+  ],
+  [
    "coolrain",
    {
     "filename": "coolrain-1.4.0-26.4.jar",
@@ -2535,6 +2643,18 @@
    }
   ],
   [
+   "dark-paintings",
+   {
+    "filename": "DarkPaintings-fabric-MC26.4.1-26.4.1.1.jar",
+    "url": "https://cdn.modrinth.com/data/lFGQ4Hnk/versions/75Z85ia9/DarkPaintings-fabric-MC26.4.1-26.4.1.1.jar",
+    "size": 59143,
+    "hashes": {
+     "sha1": "c4e90fae8b5ee9644ef80ac71bcedb14a2a1a9bf",
+     "sha512": "973efe7fba4fefe6a26abc8dc55dd56406c378eea044b7563f9b0c43b5264ba69d70d9c88e2696f3e53c8b3a2068caf5402bc3193afd6f96d2fb599682ab2ee2"
+    }
+   }
+  ],
+  [
    "debugify",
    {
     "filename": "debugify-26.4.1.0.jar",
@@ -2543,6 +2663,18 @@
     "hashes": {
      "sha1": "17795114772771f97478c364c155f2af394259f3",
      "sha512": "d11136a07c72165d1e70a3f24c76622ce77c102b34bc69cd04416ae43cf6d4815e3bd16146145b667a8f78f9eb44ede03cb7e9036cec71502413fd70aa365b70"
+    }
+   }
+  ],
+  [
+   "delight-lib",
+   {
+    "filename": "delightlib-26.12.22-26.2-fabric.jar",
+    "url": "https://cdn.modrinth.com/data/rmDY6fYt/versions/66tlD6RI/delightlib-26.12.22-26.2-fabric.jar",
+    "size": 61227,
+    "hashes": {
+     "sha1": "8b5fa4d498ddbea2c045a1150b56027d7b38e830",
+     "sha512": "989d0638ec1e504c642296807cd5d776b6f86c9bbcae57045d05f90aa90b6a287170bbdeec05294fd4f936400559afe8846c512523431af1b1bf1944cbfc5fbc"
     }
    }
   ],
@@ -2567,6 +2699,18 @@
     "hashes": {
      "sha512": "ac411be7b579bb25a41ed648c0f2c5c8ad363118f281dade2f766dbb02da7b08d0b5e2b599963b34878d6da1073fb34d46b4b29e59774cf4ef0e018b0de317ac",
      "sha1": "e9baf7c4f6f3363580ba15c328694e1e21364218"
+    }
+   }
+  ],
+  [
+   "dyed-flames",
+   {
+    "filename": "dyedflames-v26.4.2-mc26.4.x+fabric.jar",
+    "url": "https://cdn.modrinth.com/data/66H5fc9R/versions/EpBwW3si/dyedflames-v26.4.2-mc26.4.x%2Bfabric.jar",
+    "size": 164521,
+    "hashes": {
+     "sha1": "634adb04c3cbcba83ba84922b304f6f970ac1fd2",
+     "sha512": "77687319bd06997dd19cfc03a9927676ba49ba25f750510bba0d3c39bab88c0348882f058782d78ea8fd6681d149c75a4e74d984e96f2d8d143a2899a78f621f"
     }
    }
   ],
@@ -2939,6 +3083,18 @@
     "hashes": {
      "sha512": "86c35f547c7f5c605b8450f5f2fe3f7d431e879dd61c80b2e78ed580a87bb71f8451efa784d1f431dd261068b8a2a86ca4e582b5e0f2177051de343ae4a43346",
      "sha1": "b78662b60419e36e1422eeecb2892f75e0920da8"
+    }
+   }
+  ],
+  [
+   "foodeffecttooltips",
+   {
+    "filename": "FoodEffectTooltips-2.1.2+26.4.jar",
+    "url": "https://cdn.modrinth.com/data/GGfyJWnG/versions/LijJyQAm/FoodEffectTooltips-2.1.2%2B26.4.jar",
+    "size": 17401,
+    "hashes": {
+     "sha512": "d3dd8b59bee81a39eabb32b64dbfdc27a99477bcbd8a0e81801e365808e3c128bfd1af49bfd5b5b20b6e2c2e104d92ad13749d9c839eed87758d01701f976e8a",
+     "sha1": "a48fdf0dffca09ada5caed60ebc584dab982f71b"
     }
    }
   ],
@@ -3411,6 +3567,18 @@
    }
   ],
   [
+   "minecraft-cursor",
+   {
+    "filename": "cursors_extended-fabric-4.2.1+26.4-1.jar",
+    "url": "https://cdn.modrinth.com/data/o5fhgLeQ/versions/dLGp1qKP/cursors_extended-fabric-4.2.1%2B26.4-1.jar",
+    "size": 709456,
+    "hashes": {
+     "sha1": "a071d991bca091d37ce5f05e56200419e4689794",
+     "sha512": "d18b16b156fc1a34ceecb7e602ef10ec92238d391459c7ebd49641596070d79dca1f65c4db7f676c25d53044b17a43c7dee410afeded4c0f364a5716824fb02b"
+    }
+   }
+  ],
+  [
    "mob-lassos",
    {
     "filename": "moblassos-v26.4.1-mc26.4.x+fabric.jar",
@@ -3443,6 +3611,18 @@
     "hashes": {
      "sha512": "98e752119c77a9bc2ff455edfff0c011ca7de94f3fc3121fb9cd397addb920d5d5196b64cd2d37f9ee87df4fa59a515b80ae58b7aa1a97e63554ce49b36e9db3",
      "sha1": "631068e0ecc6f3f5a012dbb0f05ffcbf47bc7dd6"
+    }
+   }
+  ],
+  [
+   "more-delight",
+   {
+    "filename": "moredelight-26.12.22-26.3-fabric.jar",
+    "url": "https://cdn.modrinth.com/data/znHQQtuU/versions/3nAHjMDh/moredelight-26.12.22-26.3-fabric.jar",
+    "size": 152539,
+    "hashes": {
+     "sha1": "a0589285f6e505e82404d19a69db873dfc8eee8d",
+     "sha512": "9d83319aa03a5cc07cf582cdaa7d6ebcc9eecf7168c2a890e218477df447f96e52403e2d4bb42c6d9834fa6d887e4da00479bc522355587931e0df0e13e67014"
     }
    }
   ],
@@ -3627,6 +3807,18 @@
    }
   ],
   [
+   "overflowing-bars",
+   {
+    "filename": "overflowingbars-v26.4.1-mc26.4.x+fabric.jar",
+    "url": "https://cdn.modrinth.com/data/XD7XOrAF/versions/NvqmsRW1/overflowingbars-v26.4.1-mc26.4.x%2Bfabric.jar",
+    "size": 108525,
+    "hashes": {
+     "sha512": "a3c9f9a2a06300dff30facbb678442a22ca1bf776b3d6b9454c24a850f78728d77002e6bae53382fd72358f2c6facfe7e95c8f3a7adc7f1a5832f567f71e18df",
+     "sha1": "cae589b5728aea1bd6e221a7b99304fdeec435dd"
+    }
+   }
+  ],
+  [
    "particle-core",
    {
     "filename": "particle_core-0.3.3+26.4.jar",
@@ -3795,6 +3987,18 @@
    }
   ],
   [
+   "real-arrow-tip",
+   {
+    "filename": "real-arrow-tip-0.3.1+mc26.4.jar",
+    "url": "https://cdn.modrinth.com/data/vgVfk0m2/versions/o5P9DCY4/real-arrow-tip-0.3.1%2Bmc26.4.jar",
+    "size": 45279,
+    "hashes": {
+     "sha512": "ce66b92e10bdfe66cdf3903cd8ba7d0357922b0d8a3ca6cf8b264262f701205ee84fa112df030b55b9971ff73aac328cdda879056a8425efb60740f85cc0eae9",
+     "sha1": "308f23b525228d0d0088bbd7ff077f5c221265b5"
+    }
+   }
+  ],
+  [
    "rechiseled",
    {
     "filename": "rechiseled-1.3.0-fabric-mc26.4.jar",
@@ -3875,6 +4079,18 @@
     "hashes": {
      "sha512": "d89bfc0ca16b5eb031ef6e93a435359e823baf6cc304368c9c5dbf34ba2cbd86d9bf716ae5ad2bef39cab39eeef817cceb18237fb96dc5d8dc8697fc3806a076",
      "sha1": "1a59bd534aef1ec4691a7881c79b5478c6da610d"
+    }
+   }
+  ],
+  [
+   "rsls",
+   {
+    "filename": "rsls-1.5.0.jar",
+    "url": "https://cdn.modrinth.com/data/SKW62Pht/versions/Vu2VXiBo/rsls-1.5.0.jar",
+    "size": 51628,
+    "hashes": {
+     "sha512": "ee9085c6bcffb5a0ff8c9696ca75c2a708a352961bee2d5acdf3551677882bfc357dce3abb0d338488453299951e0c5f4e5cd76f68f1b5af4d79ee83d3d1b4fb",
+     "sha1": "66c2a60513ae730b1331cd1c395a1fcdfcdfdf1d"
     }
    }
   ],
@@ -4055,6 +4271,18 @@
     "hashes": {
      "sha512": "dadfdc81397fdf105a86660021f61a0c61fa92b3ffca4353926326a963be73ca28c4315348ccfab95653235596d16b29f42912a74035bf4c109dab4f686c93cc",
      "sha1": "1cea8228f15d83980513ec838bad65ca911cd4d0"
+    }
+   }
+  ],
+  [
+   "sodium-shadowy-path-blocks",
+   {
+    "filename": "sodium-shadowy-path-blocks-fabric-8.1.0.jar",
+    "url": "https://cdn.modrinth.com/data/EIa1eiMm/versions/EQRZPfUE/sodium-shadowy-path-blocks-fabric-8.1.0.jar",
+    "size": 73489,
+    "hashes": {
+     "sha512": "7dee505670df2564f42cb14147c8b0d0ac90c7a8858ef6a4caa73a1cd5557fe452050c558e87b1e5b854b6ce0fabde67bc9853abd1bd07fcfc3048dca00cab2b",
+     "sha1": "c2495fb63919a2b2e0d4f7d6de8d12315bd47f00"
     }
    }
   ],

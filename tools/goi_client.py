@@ -5,8 +5,8 @@ Gọi từ tools/mods.py. Chạy riêng để kiểm file đã đóng:  python t
 import hashlib, io, json, pathlib, random, struct, sys, urllib.request, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PACK_VERSION = "1.2.3"
-BAN_CAN = "1.2.0"  # bản cũ hơn bản này không vào được server (đổi khi thêm/bỏ mod mà cả hai phía phải có); trang tải và HUONG_DAN.txt lấy từ đây
+PACK_VERSION = "1.3.0"
+BAN_CAN = "1.3.0"  # bản cũ hơn bản này không vào được server (đổi khi thêm/bỏ mod mà cả hai phía phải có); trang tải và HUONG_DAN.txt lấy từ đây
 MC, LOADER = "26.4.1", "0.20.1"
 DATA_VERSION = 5141  # world_version của 26.4.1 (version.json trong client.jar)
 RP_FORMAT = (104, 0)  # pack_version.resource của 26.4.1

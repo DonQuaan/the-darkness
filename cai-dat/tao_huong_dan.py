@@ -516,8 +516,11 @@ PHAN = [
         "Bấm <b>L</b>, chọn tab <b>Hành trình DQ</b>. Làm xong một nút thì nút tiếp theo hiện ra, có thưởng XP và đồ.",
         "Không biết món này ghép sao? Mở túi, rê chuột vào món trong danh sách JEI rồi bấm <b>R</b> (công thức) hoặc <b>U</b> (dùng làm gì).",
         "Đồ bạn đã có từ trước: nút tương ứng tự sáng khi món còn trong người. Cất trong rương thì cầm ra lại.")),
-    ("moi", "Mới ở bản 1.2.0", ds(
+    ("moi", "Mới ở bản 1.2 và 1.3", ds(
         "<b>Cài lại gói mod</b> ở <a href=\"/\">files.example.com</a>: bản cũ hơn " + BAN_CAN + " không vào được server.",
+        "<b>Bếp chung</b>: đặt bàn bếp (<b>Cooking Table</b>), tủ lạnh, lò nướng, bồn rửa, tủ và kệ sát nhau thành một dãy. Chuột phải vào bàn bếp là thấy mọi món nấu được từ đồ trong túi và trong cả dãy bếp; bấm vào món, bấm lần nữa là nấu. Cách ghép bàn: nung 1 quyển sách ra sách nấu ăn, ghép sách đó với 2 kim cương và 2 bàn chế tạo, rồi thêm 3 đá và 5 đất nung. Tìm bằng JEI: <code>@cooking</code>.",
+        "<b>Sao băng</b>: đêm trời quang nhìn lên, cả nhóm thấy cùng một ngôi. Sao bay qua giữa màn hình là được ước, May mắn 1 phút, mỗi đêm một lần.",
+        "<b>Thêm món ăn</b>: bánh mì kẹp, bánh mì nướng, món hầm mới, dao gỗ và dao đá. Rê chuột vào món là thấy hiệu ứng khi ăn.",
         "<b>Gục rồi mới chết</b>: hết máu thì bạn gục xuống, còn 60 giây. Bạn khác tới sát, nhìn vào người nằm, <b>giữ chuột phải 2 giây</b> là đỡ dậy, còn 8 máu. Không ai tới được thì bấm nút Chịu thua để hồi sinh luôn. Chơi một mình hoặc rơi vào dung nham thì chết ngay như cũ. Đang gục thì không gõ lệnh, không dịch chuyển được.",
         "<b>Máy ảnh phim</b>: cầm máy, ngồi (Shift) rồi chuột phải để lắp phim, ống kính, đèn. Đứng dậy chuột phải để ngắm, bấm lần nữa là chụp. Lấy phim ra ghép với <b>1 chai nước</b> (phim đen trắng) hoặc 3 chai Awkward, Thick, Mundane (phim màu), rồi bỏ vào khối <b>Lightroom</b> cùng giấy và thuốc nhuộm để in: ảnh đen trắng cần màu đen; ảnh màu cần đủ xanh lơ, hồng cánh sen, vàng, đen. Lightroom cần sáng ở ô ngay trên nóc: <b>cắm đuốc lên nóc</b>, hoặc để ngoài trời lúc ban ngày. Treo ảnh lên tường bằng Photograph Frame (dán được 1x1 tới 3x3) hoặc xếp vào Photo Album.",
         "<b>Đặt tên khu nhà</b>: cắm biển, dòng đầu ghi <code>[Area] 12</code> (12 là bán kính tính bằng khối), dòng dưới ghi tên. Ai bước vào cũng thấy \"Đang vào ...\".",
@@ -528,7 +531,7 @@ PHAN = [
         "<b>Trang trí</b>: rèm kéo, dây thừng leo được, chậu treo, chồng sách, khung ảnh, đèn chùm, tấm lát dựng đứng, <b>tượng rơm</b> (tay không, Shift + chuột phải vào tượng để tạo dáng; thẻ khối vàng có ô gõ tên: tên bạn đang online hoặc tên Minecraft thật, tượng mang skin của người đó). Tìm bằng JEI: <code>blinds</code>, <code>rope</code>, <code>vertical</code>, <code>straw statue</code>.",
         "<b>Rương sau biển</b>: bấm thẳng vào tấm biển hay khung dán trước rương là rương mở. Muốn sửa biển thì ngồi rồi bấm.",
         "<b>Máy cắt đá</b> hiện nhiều công thức hơn và nhớ món vừa cắt.",
-        "<b>Nhìn đẹp hơn</b>: bạn bè có dáng chạy, bơi, leo thang riêng; hoa mọc thành khóm; lửa đuốc nhảy múa; mỗi vùng một màu nước; mũi tên cắm lại trên quái; cửa, cần gạt chuyển động mượt.",
+        "<b>Nhìn đẹp hơn</b>: bạn bè có dáng chạy, bơi, leo thang riêng; hoa mọc thành khóm; lửa đuốc nhảy múa; mỗi vùng một màu nước; mũi tên cắm lại trên quái; cửa, cần gạt chuyển động mượt; quái cháy lửa linh hồn thì lửa màu xanh; tim, giáp nhiều hơn một hàng thì gộp lại kèm số hàng (3x là 3 hàng); tuyết phủ kín dưới chân rào; 46 bức tranh mới.",
         "<b>Giao thừa 31/12</b>: đúng 0 giờ có pháo hoa ở phía bắc điểm hồi sinh. Vào trước vài phút nhé.")),
     ("ban-11", "Có từ bản 1.1", ds(
         "<b>Bản 1.1.1</b>: bấm G gợi ý công trình hợp với giáp của nhóm; Về nhà không còn làm mất chỗ vừa chết.",

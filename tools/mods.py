@@ -23,7 +23,8 @@ patpat emotecraft inventory-essentials
 building-wands vehicle-upgrade elevatormod joy-of-painting netherite-compass blockus ketkets-furnicraft extended-drawers superb-steeds mob-lassos untitled-duck-mod trading-post
 companion
 seamless-sleep clutterbestiary bl4cks-sit shutter-up blaha-replushed
-hardcore-revival exposure-new-port bigger-boats useful-lanterns straw-statues beautify-refabricated enchanted-vertical-slabs""".split()
+hardcore-revival exposure-new-port bigger-boats useful-lanterns straw-statues beautify-refabricated enchanted-vertical-slabs
+cooking-for-blockheads more-delight dark-paintings dyed-flames celestia-sky""".split()
 SERVER = BOTH + """collective tree-harvester quickleafdecay lithium ferrite-core chunky infinite-trading
 repurposed-structures-fabric structory structory-towers nullscape formations-nether mes-moogs-end-structures moogs-voyager-structures
 dungeons-and-taverns roguelikedungeons mns-moogs-nether-structures mos-moogs-ocean-structures arcana-novum
@@ -33,9 +34,10 @@ veinminer stack-refill wits mmv-moogs-missing-villages mtr-moogs-temples-reimagi
 simple-fast-happy-ghasts forgiving-void healing-campfire""".split()
 # companion: Modrinth ghi "client unsupported" nhưng đăng ký 3 game rule đồng bộ; thiếu ở client là bị đá ("companion:immortal_pets ... unknown", thử 23/12)
 # v1.0.0 (23/12/2026): gỡ bingo (ít dùng, in hàng nghìn WARN thiếu hình) và blossomtpa kèm thư viện blossomlib (đã có lệnh dịch chuyển riêng).
+# perception (kèm shatterbyte-lib): vệt sáng sau mũi tên đẹp, chạy tốt, nhưng giữ mọi quyền và không nói gì về modpack (25/12/2026).
 # fancy-door-animations: fwa làm cả cửa lẫn hơn 20 khối khác (v1.2.0).
 # punchy-fpa: với heap 4 GB thì client hết bộ nhớ (đo 23/12: có mod 3/3 lần, không có 0/2). rrls: client cảnh báo xung đột với dark-loading-screen.
-DA_BO = {"from-the-fog", "yet-another-minecraft-bingo", "blossomtpa", "blossomlib", "punchy-fpa", "rrls", "fancy-door-animations"}  # gỡ khỏi file khoá đang có
+DA_BO = {"from-the-fog", "yet-another-minecraft-bingo", "blossomtpa", "blossomlib", "punchy-fpa", "rrls", "fancy-door-animations", "perception", "shatterbyte-lib"}  # gỡ khỏi file khoá đang có
 # roguelikedungeons: dù là mod "chỉ server", nó đăng ký mục registry đồng bộ; thiếu nó client bị đá ("unknown registry entry: roguelike", thử 22/12)
 CLIENT = BOTH + """sodium iris mouse-tweaks buildprint journeymap ferrite-core roguelikedungeons
 new-health-bars particular-reforged visuality continuity entitytexturefeatures entity-model-features lambdynamiclights fallingleaves
@@ -48,7 +50,8 @@ status-effect-bars armor-hud pick-up-notifier effect-insights horsestatsvanilla 
 particle-effects make_bubbles_pop dripsounds sound-controller music-notification controlling debugify moreculling crash-assistant dark-loading-screen
 chatanimation smooth-scroll chunks-fade-in better-end-sky lambdabettergrass wavey-capes drop-confirm
 imprint sb-enchantment-effects chest-tracker-port leave-my-bars-alone
-entity-pin-cushions shut-up-dead-entities natural-waters cut-through clickthrough-plus adaptive-tooltips stonecutting-upgrade areas""".split()
+entity-pin-cushions shut-up-dead-entities natural-waters cut-through clickthrough-plus adaptive-tooltips stonecutting-upgrade areas
+overflowing-bars sodium-shadowy-path-blocks better-snow-coverage foodeffecttooltips rsls real-arrow-tip minecraft-cursor""".split()
 # Có trong danh sách phụ thuộc nhưng người chơi không cần (lọc sau khi giải phụ thuộc, nên --moi cũng không kéo lại):
 SERVER_BO = {"modmenu", "placeholder-api", "lambdynamiclights"}  # useful-lanterns: ánh sáng chỉ vẽ ở client (jar chỉ "suggests"). seamless-sleep khai cần modmenu (kéo theo placeholder-api), nhưng đó là màn hình cấu hình của client
 CLIENT_BO = {
