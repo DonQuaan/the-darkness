@@ -145,7 +145,7 @@ def lenh(cache, game, addr, ten, ram):
     jvm += dung(j["arguments"]["jvm"]) + dung(f["arguments"].get("jvm", []))
     # an toàn: mod đường hầm không bao giờ nối ra ngoài trong lúc thử
     jvm += [f"-Dduongham.url={os.environ.get('DUONGHAM_URL', 'ws://127.0.0.1:9/khong-ton-tai')}",
-            f"-Dduongham.goi={os.environ.get('DUONGHAM_GOI', 'http://127.0.0.1:9/khong-ton-tai.json')}",  # không bao giờ hỏi files.example.com thật
+            f"-Dduongham.goi={os.environ.get('DUONGHAM_GOI', 'http://127.0.0.1:9/khong-ton-tai.json')}",  # không bao giờ hỏi pack.example.com thật
             f"-Dlog4j.configurationFile={sub['path']}"]
     args = ["java"] + jvm + [f["mainClass"]] + dung(j["arguments"]["game"]) + dung(f["arguments"].get("game", []))
     sys.stdout.write("\0".join(args))

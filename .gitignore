@@ -20,9 +20,10 @@ them-client/*
 !them-client/lang-phuphep/
 !them-client/lang-mod/
 !them-client/assets/
+!them-client/schematics/
 *.mrpack
-bridge/lib/
-tunnel/clib/
+mod/lib/
+mod/clib/
 logs/
 mods.lock.moi.json
 .secrets/

@@ -27,18 +27,6 @@
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
-             "page": 3
-            },
-            "hover_event": {
-             "action": "show_text",
-             "value": "Sang trang 3"
-            }
-           },
-           {
-            "text": "Ăn uống\n",
-            "color": "dark_blue",
-            "click_event": {
-             "action": "change_page",
              "page": 4
             },
             "hover_event": {
@@ -47,7 +35,7 @@
             }
            },
            {
-            "text": "Waystone, balo\n",
+            "text": "Ăn uống\n",
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
@@ -59,7 +47,7 @@
             }
            },
            {
-            "text": "Kho đồ\n",
+            "text": "Waystone, balo\n",
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
@@ -71,7 +59,7 @@
             }
            },
            {
-            "text": "Vũ khí, giáp\n",
+            "text": "Kho đồ\n",
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
@@ -83,7 +71,7 @@
             }
            },
            {
-            "text": "Quặng mới\n",
+            "text": "Vũ khí, giáp\n",
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
@@ -95,7 +83,7 @@
             }
            },
            {
-            "text": "Phù phép mới\n",
+            "text": "Quặng mới\n",
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
@@ -107,7 +95,7 @@
             }
            },
            {
-            "text": "Boss\n",
+            "text": "Phù phép mới\n",
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
@@ -119,7 +107,7 @@
             }
            },
            {
-            "text": "Quái mạnh yếu\n",
+            "text": "Boss\n",
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
@@ -131,7 +119,7 @@
             }
            },
            {
-            "text": "Độ khó\n",
+            "text": "Quái mạnh yếu\n",
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
@@ -143,7 +131,7 @@
             }
            },
            {
-            "text": "Raid\n",
+            "text": "Độ khó\n",
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
@@ -155,19 +143,19 @@
             }
            },
            {
-            "text": "Nether, End\n",
+            "text": "Raid\n",
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
-             "page": 15
+             "page": 14
             },
             "hover_event": {
              "action": "show_text",
-             "value": "Sang trang 15"
+             "value": "Sang trang 14"
             }
            },
            {
-            "text": "Phím tắt\n",
+            "text": "Nether, End\n",
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
@@ -176,6 +164,18 @@
             "hover_event": {
              "action": "show_text",
              "value": "Sang trang 16"
+            }
+           },
+           {
+            "text": "Phím tắt\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 17
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 17"
             }
            }
           ],
@@ -191,18 +191,6 @@
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
-             "page": 17
-            },
-            "hover_event": {
-             "action": "show_text",
-             "value": "Sang trang 17"
-            }
-           },
-           {
-            "text": "Gục, cứu bạn\n",
-            "color": "dark_blue",
-            "click_event": {
-             "action": "change_page",
              "page": 18
             },
             "hover_event": {
@@ -211,7 +199,7 @@
             }
            },
            {
-            "text": "Máy ảnh\n",
+            "text": "Gục, cứu bạn\n",
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
@@ -223,7 +211,7 @@
             }
            },
            {
-            "text": "Bảng Dự Án\n",
+            "text": "Máy ảnh\n",
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
@@ -235,7 +223,7 @@
             }
            },
            {
-            "text": "Quà boss\n",
+            "text": "Bảng Dự Án\n",
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
@@ -247,7 +235,7 @@
             }
            },
            {
-            "text": "Giáp\n",
+            "text": "Quà boss\n",
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
@@ -259,7 +247,7 @@
             }
            },
            {
-            "text": "Máy farm\n",
+            "text": "Giáp\n",
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
@@ -271,19 +259,19 @@
             }
            },
            {
-            "text": "Nhà sách\n",
+            "text": "Máy farm\n",
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
-             "page": 26
+             "page": 24
             },
             "hover_event": {
              "action": "show_text",
-             "value": "Sang trang 26"
+             "value": "Sang trang 24"
             }
            },
            {
-            "text": "Thang, nội thất\n",
+            "text": "Nhà sách\n",
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
@@ -295,7 +283,7 @@
             }
            },
            {
-            "text": "Bản đồ, giờ\n",
+            "text": "Thang, nội thất\n",
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
@@ -304,6 +292,86 @@
             "hover_event": {
              "action": "show_text",
              "value": "Sang trang 28"
+            }
+           },
+           {
+            "text": "Bản đồ, giờ\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 29
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 29"
+            }
+           },
+           {
+            "text": "Xem công thức\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 30
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 30"
+            }
+           },
+           {
+            "text": "Nâng Netherite\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 32
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 32"
+            }
+           },
+           {
+            "text": "Thanh máu\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 34
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 34"
+            }
+           }
+          ],
+          [
+           "",
+           {
+            "text": "MỤC LỤC (tiếp)\n",
+            "bold": true,
+            "color": "dark_red"
+           },
+           {
+            "text": "Tự xây máy farm\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 35
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 35"
+            }
+           },
+           {
+            "text": "Khó quá thì sao?\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 37
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 37"
             }
            }
           ],
@@ -326,11 +394,11 @@
             "underlined": true,
             "click_event": {
              "action": "open_url",
-             "url": "https://files.example.com/huong-dan"
+             "url": "https://pack.example.com/huong-dan"
             },
             "hover_event": {
              "action": "show_text",
-             "value": "https://files.example.com/huong-dan"
+             "value": "https://pack.example.com/huong-dan"
             }
            },
            {
@@ -498,11 +566,11 @@
             "underlined": true,
             "click_event": {
              "action": "open_url",
-             "url": "https://files.example.com/huong-dan"
+             "url": "https://pack.example.com/huong-dan"
             },
             "hover_event": {
              "action": "show_text",
-             "value": "https://files.example.com/huong-dan"
+             "value": "https://pack.example.com/huong-dan"
             }
            },
            {
@@ -540,11 +608,11 @@
             "underlined": true,
             "click_event": {
              "action": "open_url",
-             "url": "https://files.example.com/huong-dan"
+             "url": "https://pack.example.com/huong-dan"
             },
             "hover_event": {
              "action": "show_text",
-             "value": "https://files.example.com/huong-dan"
+             "value": "https://pack.example.com/huong-dan"
             }
            },
            {
@@ -738,11 +806,11 @@
             "underlined": true,
             "click_event": {
              "action": "open_url",
-             "url": "https://files.example.com/huong-dan"
+             "url": "https://pack.example.com/huong-dan"
             },
             "hover_event": {
              "action": "show_text",
-             "value": "https://files.example.com/huong-dan"
+             "value": "https://pack.example.com/huong-dan"
             }
            },
            {
@@ -1040,11 +1108,245 @@
             "underlined": true,
             "click_event": {
              "action": "open_url",
-             "url": "https://files.example.com/ban-do"
+             "url": "https://pack.example.com/map"
             }
            },
            {
             "text": "\n"
+           },
+           {
+            "text": "« Mục lục\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 1
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 1"
+            }
+           }
+          ],
+          [
+           "",
+           {
+            "text": "Xem công thức\n\n",
+            "bold": true,
+            "color": "dark_red"
+           },
+           {
+            "text": "Mở túi (E), gõ tên món vào ô góc dưới bên phải.\nChuột trái: cách làm.\nChuột phải: món đó dùng làm gì."
+           },
+           {
+            "text": "\n\n"
+           },
+           {
+            "text": "« Mục lục\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 1
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 1"
+            }
+           }
+          ],
+          [
+           "",
+           {
+            "text": "Công thức (tiếp)\n\n",
+            "bold": true,
+            "color": "dark_red"
+           },
+           {
+            "text": "Đồ bàn rèn: công thức thật ở TRANG CUỐI (bấm mũi tên phải).\nTừ bản 1.4, rê chuột vào món là thấy 3 thứ cần đặt, trái sang phải."
+           },
+           {
+            "text": "\n\n"
+           },
+           {
+            "text": "« Mục lục\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 1
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 1"
+            }
+           }
+          ],
+          [
+           "",
+           {
+            "text": "Nâng Netherite\n\n",
+            "bold": true,
+            "color": "dark_red"
+           },
+           {
+            "text": "Bàn rèn: Mẫu nâng cấp Netherite + đồ bậc trước + phôi bậc mới.\nKim cương > Netherite > Sắt > Vàng > Ngọc Lục Bảo > Kim Cương."
+           },
+           {
+            "text": "\n\n"
+           },
+           {
+            "text": "« Mục lục\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 1
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 1"
+            }
+           }
+          ],
+          [
+           "",
+           {
+            "text": "Netherite (tiếp)\n\n",
+            "bold": true,
+            "color": "dark_red"
+           },
+           {
+            "text": "Phôi mới = phôi bậc trước + 4 sắt, vàng, ngọc lục bảo hoặc kim cương.\nPhôi Netherit Kim Cương KHÔNG gắn thẳng lên giáp kim cương: phải đi đủ từng bậc."
+           },
+           {
+            "text": "\n\n"
+           },
+           {
+            "text": "« Mục lục\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 1
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 1"
+            }
+           }
+          ],
+          [
+           "",
+           {
+            "text": "Thanh máu\n\n",
+            "bold": true,
+            "color": "dark_red"
+           },
+           {
+            "text": "Quá 10 tim thì các tim chồng thành một hàng. Số nhỏ bên trái (3x) là số lớp tim, mỗi lớp một màu.\nGiáp, đói, hấp thụ cũng vậy."
+           },
+           {
+            "text": "\n\n"
+           },
+           {
+            "text": "« Mục lục\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 1
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 1"
+            }
+           }
+          ],
+          [
+           "",
+           {
+            "text": "Tự xây máy farm\n\n",
+            "bold": true,
+            "color": "dark_red"
+           },
+           {
+            "text": "Bấm Insert, thẻ Local, bấm bản vẽ tên \"TD-\", bấm Load.\nBóng xanh là khối còn thiếu. Không thấy: thẻ Loaded, bấm con mắt."
+           },
+           {
+            "text": "\n\n"
+           },
+           {
+            "text": "« Mục lục\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 1
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 1"
+            }
+           }
+          ],
+          [
+           "",
+           {
+            "text": "Bản vẽ (tiếp)\n\n",
+            "bold": true,
+            "color": "dark_red"
+           },
+           {
+            "text": "Position: dời.\nRotation: xoay.\nMaterials: vật liệu cần.\n9 máy chung đã dựng sẵn, tới bằng cột. Bản vẽ để xây thêm máy riêng."
+           },
+           {
+            "text": "\n\n"
+           },
+           {
+            "text": "« Mục lục\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 1
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 1"
+            }
+           }
+          ],
+          [
+           "",
+           {
+            "text": "Khó quá thì sao?\n\n",
+            "bold": true,
+            "color": "dark_red"
+           },
+           {
+            "text": "Chết từ lần 2 trong một trận: quái trận đó đánh bạn nhẹ dần, tối đa 50%.\nĐánh một mình: nhẹ 20%."
+           },
+           {
+            "text": "\n\n"
+           },
+           {
+            "text": "« Mục lục\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 1
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 1"
+            }
+           }
+          ],
+          [
+           "",
+           {
+            "text": "Khó quá (tiếp)\n\n",
+            "bold": true,
+            "color": "dark_red"
+           },
+           {
+            "text": "Hồi sinh quay lại sân: 5 giây quái không đụng, đánh trúng nó là hết.\nWarden: raid đủ 2 người, 1 con.\nRủ bạn: G, nút Rủ."
+           },
+           {
+            "text": "\n\n"
            },
            {
             "text": "« Mục lục\n",

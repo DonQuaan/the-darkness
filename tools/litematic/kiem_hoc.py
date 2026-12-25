@@ -11,7 +11,7 @@ from build import doc_nbt
 NGAM = {"slime": 96}
 RONG=("air","torch","lever","button","sign","carpet","redstone_wire","tripwire","rail","sapling","propagule","mushroom","fungus","flower","short_grass","tall_grass","fern","light","water","ladder","vine","bubble_column","string","moss_carpet","azalea_","banner","pressure_plate","repeater","comparator","scaffolding","bamboo_sapling","lava","snow","cave_air","structure_void")
 def chay(ten):
-    d=doc_nbt(DAY/"ra"/f"{ten}.nbt"); tt=json.loads((DAY.parent.parent/"mod/may/res/data/dqmay/may"/f"{ten}.json").read_text(encoding="utf8"))
+    d=doc_nbt(DAY/"ra"/f"{ten}.nbt"); tt=json.loads((DAY.parent.parent/"mod/res/data/dqmay/may"/f"{ten}.json").read_text(encoding="utf8"))
     pal=[]
     for p in d["palette"]:
         n=p["id"].replace("minecraft:",""); q=p.get("properties",{})

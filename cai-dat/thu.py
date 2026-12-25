@@ -1,6 +1,6 @@
 """Thử bộ cài trong hồ sơ người dùng giả (tên có dấu), không đụng máy thật. Chạy sau tools/goi_cai.py: python -X utf8 cai-dat/thu.py
 --nguon: chỉ thử nguồn khi chưa dựng lại gói (bỏ phép so với tai/ và mods-cho-ban-be.zip); vẫn cần tai/ để lấy danh sách mod."""
-import html,json,os,pathlib,re,shutil,subprocess,sys,threading,http.server,functools,zipfile
+import hashlib,html,json,os,pathlib,re,shutil,subprocess,sys,threading,http.server,functools,zipfile
 R=pathlib.Path(__file__).resolve().parent.parent; T=R/'.ai-tmp'/'thu-cai'/'Nguyễn Test'; W=R/'.ai-tmp'/'thu-cai'/'web'
 NGUON='--nguon' in sys.argv
 # trang tải và trang hướng dẫn ai cũng mở được: không được có toạ độ hay chỉ đường tới căn cứ, máy farm, nhà ai. Toạ độ chỉ ghi trong sách trong game
@@ -12,11 +12,12 @@ for ten in('huong-dan.html','index.html'):
 shutil.rmtree(T.parent,ignore_errors=True); shutil.copytree(R/'tai',W)
 sys.dont_write_bytecode=True; sys.path.insert(0,str(R/'tools')); from goi_client import BAN_CAN,LOADER,MC,PACK_VERSION,bo_cai,phan_kem
 lock=json.loads((R/'mods.lock.json').read_text('utf8'))
-hd_nguon=phan_kem(lock['client'],[['resourcepacks',s,f] for s,_,f in lock['datapack'] if f]+lock['goi'],R/'tunnel'/'dist',R/'them-client')[2]
+hd_nguon=phan_kem(lock['client'],[['resourcepacks',s,f] for s,_,f in lock['datapack'] if f]+lock['goi'],R/'mod'/'dist',R/'them-client')[2]
 for ten,data in bo_cai().items(): (W/ten).write_bytes(data) # thử đúng cai-dat.ps1 đang sửa, không phải bản đã dựng sẵn trong tai/
 g=json.loads((W/'goi.json').read_text('utf8'))
 nho=lambda loai,k:sorted([f for f in g['files'] if f['path'].startswith(loai)],key=lambda f:f['size'])[:k] # vài tệp nhỏ nhất là đủ thử, khỏi tải cả bộ 5 lần
-g['files']=nho('mods/',5)+[f for f in g['files'] if 'duongham' in f['path']]+nho('resourcepacks/',3)+nho('shaderpacks/',1)
+g['files']=nho('mods/',5)+[f for f in g['files'] if f['path'].startswith('mods/the-darkness-')]+nho('resourcepacks/',3)+nho('shaderpacks/',1)
+assert sum(f['path'].startswith('mods/the-darkness-') for f in g['files'])>=1,'gói thử thiếu jar the-darkness'
 co={f['path'].split('/')[1] for f in g['files'] if f['path'].startswith('resourcepacks/')}
 for k in('goiHinh','goiLech'):g[k]=[t for t in g[k] if t in co]
 (W/'goi.json').write_text(json.dumps(g),'utf8')
@@ -38,6 +39,8 @@ def la(d,jar='sodium-khac.jar'):
     m=d/'Roaming/.minecraft/mods'; m.mkdir(parents=True); (m/jar).write_bytes(b'x'); (m.parent/'versions').mkdir(); return m
 def prism(d):
     p=d/'Roaming/PrismLauncher'; p.mkdir(); (p/'prismlauncher.cfg').write_text('[General]\nInstanceDir=instances\n'); (p/'prismlauncher.exe').write_bytes(b''); return p
+bv=b'ban ve thu'; (W/'schematics').mkdir(exist_ok=True); (W/'schematics/thu.litematic').write_bytes(bv) # chưa có bản vẽ thật vẫn phải thử đường này
+g['banVe']=g.get('banVe',[])+[{'path':'schematics/thu.litematic','url':'schematics/thu.litematic','size':len(bv),'sha512':hashlib.sha512(bv).hexdigest(),'tuyChon':True}]
 g['files']=list({f['path']:f for f in g['files']}.values()); (W/'goi.json').write_text(json.dumps(g),'utf8'); n=len([f for f in g['files'] if f['path'].startswith('mods/')])
 a=moi('a prism+modpack'); prism(a); m=la(a); assert chay(a)==0
 assert [x.name for x in m.iterdir()]==['sodium-khac.jar'] and not (m.parent/'mods-cu').exists(); i=a/'Roaming/PrismLauncher/instances/dq-server/minecraft/mods'; assert len(list(i.iterdir()))==n
@@ -56,6 +59,38 @@ for ten,co_tep in (('s chỉ Store',HS[1:]),('t cả hai',HS)):
         p=json.loads((mc/x).read_text('utf8'))['profiles']; v=p['dq-server']['lastVersionId']
         assert p['cu']==cu['profiles']['cu'] and (mc/'versions'/v/f'{v}.json').is_file() and json.loads((mc/(x+'.truoc-dq')).read_text('utf8'))==cu
 c=moi('c prism + đã cài'); prism(c); m=la(c,'duongham-1.0.0.jar'); assert chay(c)==0 and len(list(m.iterdir()))==n
+# cập nhật từ gói cũ (nhiều jar riêng) và từ jar gộp: nhận ra đúng bản đang chơi, gỡ hết jar cũ kẻo trùng mod, đổi tên tại chỗ
+def chu(s): b=s.encode(); return len(b).to_bytes(2,'big')+b
+for ten,cac_jar in (('h gói cũ',('duongham-1.6.1.jar','dq-canbang-1.0.jar','dq-ruong-1.0.jar')),('i jar gộp',('the-darkness-1.0.0.jar',))):
+    d=moi(ten); ins=prism(d)/'instances/cua-toi'; m=ins/'minecraft/mods'; m.mkdir(parents=True)
+    for x in cac_jar:(m/x).write_bytes(b'x')
+    (ins/'instance.cfg').write_text('[General]\nname=Server bạn bè (example.com)\n','utf8')
+    sd=m.parent/'servers.dat'; sd.write_bytes(b'\x0a\x00\x00\x09'+chu('servers')+b'\x0a\x00\x00\x00\x01\x08'+chu('name')+chu('Server bạn bè')+b'\x08'+chu('ip')+chu('example.com')+b'\x00\x00'); cu_sd=sd.read_bytes()
+    assert chay(d)==0 and not (ins.parent/'dq-server').exists() and len(list(m.iterdir()))==n and not any((m/x).exists() for x in cac_jar)
+    assert sorted(x.name for x in (m.parent/'mods-cu').rglob('*.jar'))==sorted(cac_jar)
+    assert 'name=The Darkness (example.com)' in (ins/'instance.cfg').read_text('utf8') and ins.is_dir() # chỉ đổi tên hiển thị, thư mục giữ nguyên
+    assert sd.read_bytes()==cu_sd # tên mục server giữ nguyên: JourneyMap đặt thư mục bản đồ theo tên đó
+    assert (m.parent/'schematics/thu.litematic').read_bytes()==bv
+# bộ cài CŨ (bản 1.3.0, còn trên máy bạn bè) đọc goi.json ở tên miền cũ, chạy HAI lần: không được sinh instance thứ hai hay bỏ .minecraft
+ps_cu=subprocess.run(['git','-C',str(R),'show','v1.3.0:cai-dat/cai-dat.ps1'],capture_output=True,check=True,timeout=60).stdout.decode('utf8')
+dau_ps='# Chuột phải vào file này, chọn Run with PowerShell. #--PS--#\n$env:DQ_FILE = $PSCommandPath\n#--PS--#\n'
+goi_moi=(W/'goi.json').read_bytes(); ps_moi=(W/'CaiMod-DQ.ps1').read_bytes()
+(W/'CaiMod-DQ.ps1').write_bytes(b'\xef\xbb\xbf'+(dau_ps+ps_cu.replace('@@GOC@@','https://files.example.com')).replace('\r\n','\n').replace('\n','\r\n').encode('utf8'))
+them=json.loads((W/'goi-cu-them.json').read_text('utf8'))
+def may_cu(ten):
+    d=moi(ten); ins=prism(d)/'instances/cua-toi'; m=ins/'minecraft/mods'; m.mkdir(parents=True); (m/'duongham-1.6.1.jar').write_bytes(b'x')
+    (ins/'instance.cfg').write_text('[General]\nname=Của tôi\n','utf8'); return d,m,la(d,'duongham-1.6.1.jar')
+def goi_cu(co_them):
+    x=json.loads(goi_moi); x['files']+=[them] if co_them else []; (W/'goi.json').write_text(json.dumps(x),'utf8')
+goi_cu(False); d,m,chung=may_cu('j cũ không giữ chỗ') # đối chứng: không có jar giữ chỗ thì lần hai đẻ instance thứ hai
+assert chay(d,True)==0 and chay(d,True)==0 and (d/'Roaming/PrismLauncher/instances/dq-server').is_dir(),'đối chứng không còn tái hiện lỗi'
+goi_cu(True); d,m,chung=may_cu('k cũ có giữ chỗ')
+for _ in range(2):
+    assert chay(d,True)==0 and not (d/'Roaming/PrismLauncher/instances/dq-server').exists()
+    for x in (m,chung): assert (x/'duongham-da-gop.jar').is_file() and len(list(x.glob('the-darkness-*.jar')))==1 and len(list(x.iterdir()))==n+1
+(W/'goi.json').write_bytes(goi_moi); (W/'CaiMod-DQ.ps1').write_bytes(ps_moi)
+assert chay(d)==0 and not (d/'Roaming/PrismLauncher/instances/dq-server').exists()
+for x in (m,chung): assert not (x/'duongham-da-gop.jar').exists() and len(list(x.glob('the-darkness-*.jar')))==1 and len(list(x.iterdir()))==n and (x.parent/'mods-cu').is_dir()
 d=moi('d không có gì'); assert chay(d)==1
 e=moi('e bản ps1'); prism(e); m=la(e); assert chay(e,True)==0 and len(list((e/'Roaming/PrismLauncher/instances/dq-server/minecraft/mods').iterdir()))==n
 # gói hình, cấu hình, shader: đặt đúng lần đầu, lần sau không đè lên thứ người chơi đã chỉnh

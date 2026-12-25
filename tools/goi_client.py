@@ -5,14 +5,14 @@ Gọi từ tools/mods.py. Chạy riêng để kiểm file đã đóng:  python t
 import hashlib, io, json, pathlib, random, struct, sys, urllib.request, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PACK_VERSION = "1.3.0"
+PACK_VERSION = "1.4.0"
 BAN_CAN = "1.3.0"  # bản cũ hơn bản này không vào được server (đổi khi thêm/bỏ mod mà cả hai phía phải có); trang tải và HUONG_DAN.txt lấy từ đây
 MC, LOADER = "26.4.1", "0.20.1"
 DATA_VERSION = 5141  # world_version của 26.4.1 (version.json trong client.jar)
 RP_FORMAT = (104, 0)  # pack_version.resource của 26.4.1
 DIA_CHI = "example.com"
-TRANG = "https://files.example.com"
-TEN_SERVER = "Server bạn bè"
+TRANG = "https://pack.example.com"
+TEN_SERVER = "The Darkness"
 # Gói tải kèm nhưng để tắt {nặng: bản nhẹ đang bật}: bộ cài tự đổi sang bản nặng trên máy từ 16 GB RAM
 GOI_TUY_CHON = {"faithful-64x": "faithful-32x"}
 CO_GON = "-XX:+UseCompactObjectHeaders"  # Java 25, bớt khoảng 0,5 GB bộ nhớ game (đo 23/12); cai-dat.ps1 cũng đặt
@@ -95,7 +95,7 @@ def servers_dat():
 
 def huong_dan(so_mod, tunnel, packs):
     ds = ", ".join(packs)
-    return f"""HƯỚNG DẪN VÀO SERVER BẠN BÈ  (Minecraft {MC}, Fabric {LOADER}, Java 25)
+    return f"""HƯỚNG DẪN VÀO THE DARKNESS  (Minecraft {MC}, Fabric {LOADER}, Java 25)
 Địa chỉ server: {DIA_CHI}
 Gói này có {so_mod} mod. Dùng ĐÚNG một trong ba cách dưới đây, không trộn. Bản mới nhất luôn ở {TRANG}
 Máy nên có từ 8 GB RAM trở lên. Cấp cho game theo RAM máy: máy 8 GB thì cấp 3,5 GB, máy 12 GB thì 4,5 GB, máy từ 16 GB thì 6 GB.
@@ -117,7 +117,7 @@ CÁCH A - PRISM LAUNCHER (dễ nhất: tự tải mod, tự cài Fabric)
    Prism tự dùng Minecraft {MC} + Fabric Loader {LOADER}, có sẵn mục server "{TEN_SERVER}" ({DIA_CHI}) và bật sẵn gói hình.
 4. Cấp RAM: chuột phải instance > Edit > Settings > tick "Java" > "Memory" > "Maximum memory allocation" = 3584 (máy 8 GB), 4608 (12 GB) hoặc 6144 (từ 16 GB).
    Cùng chỗ đó, tick "Java arguments" rồi dán: {CO_GON}  (bớt khoảng 0,5 GB bộ nhớ).
-5. Bấm Launch. Vào Multiplayer > {TEN_SERVER}.
+5. Bấm Launch. Vào Multiplayer > {TEN_SERVER} (máy cài từ trước vẫn hiện tên Server bạn bè).
 
 ======================================================================
 CÁCH B - LEGACY LAUNCHER (hoặc launcher thường khác)
@@ -131,6 +131,7 @@ CÁCH B - LEGACY LAUNCHER (hoặc launcher thường khác)
 3. Mở lại launcher, chọn phiên bản fabric-loader-{LOADER}-{MC} (không thấy thì vào Preferences > Minecraft > Version list, tick "Modified" và bỏ tick "Only installed").
 4. Mở thư mục game (nút hình thư mục). Nếu launcher đang bật Subfolders thì dùng thư mục của phiên bản đó. Xoá hoặc đổi tên thư mục "mods" cũ, rồi chép các thư mục "mods", "resourcepacks", "shaderpacks" trong file zip này vào đó.
    Chép tiếp thư mục "config": Windows hỏi trùng tệp thì chọn "Bỏ qua" (Skip), đừng chọn thay thế, kẻo mất cài đặt bạn đã chỉnh.
+   Có thư mục "schematics" (bản vẽ máy farm) thì chép luôn; thiếu nó vẫn vào được server.
 5. Cấp RAM: Preferences > Launcher & game preferences > Minecraft > "Memory (RAM)" = 3584 (máy 8 GB), 4608 (12 GB) hoặc 6144 (từ 16 GB). Mục Java để "Recommended".
    Có ô "JVM arguments" thì dán thêm: {CO_GON}
 6. Mở game > Options > Resource Packs: bấm lần lượt từng gói theo đúng thứ tự này để chuyển sang cột bên phải (gói bấm sau nằm trên): {ds}. Gói nào báo "made for another version" cứ bấm Yes. Bấm Done.
@@ -166,7 +167,7 @@ CÓ TỪ BẢN 1.0
 * Cưỡi rồng: hai chiêu dời sang phím ; và ' (dấu chấm phẩy và dấu nháy).
 * Bản vẽ .litematic (BuildPrint): chép file vào thư mục schematics trong thư mục game, bấm Insert để mở bảng.
 * Bản đồ: bấm J. Danh sách điểm đánh dấu mở bằng nút ngay trong bản đồ đó.
-* Chín máy farm dùng chung đã dựng sẵn, tới bằng cột dịch chuyển. Cách dùng: https://files.example.com/huong-dan . Raid không tự tới: chuông sáng, ai rung thì mới đánh.
+* Chín máy farm dùng chung đã dựng sẵn, tới bằng cột dịch chuyển. Cách dùng: https://pack.example.com/huong-dan . Raid không tự tới: chuông sáng, ai rung thì mới đánh.
 * Boss: vào lần đầu được phát Sổ Tay Săn Boss. Hạ boss lần đầu được thêm tim vĩnh viễn.
 * Hiệu ứng để mức nhẹ sẵn. Muốn tắt: Options > Video Settings > Particles = Minimal; máu và bụi trên màn hình tắt ở Mods > EnhancedVisuals; shader bật tắt bằng phím K.
 
@@ -207,16 +208,13 @@ exit /b %errorlevel%
     return {"CaiMod-DQ.bat": crlf(bat), "CaiMod-DQ.ps1": crlf(ps1, b"\xef\xbb\xbf")}  # PowerShell 5.1 cần BOM để đọc đúng tiếng Việt
 
 
-def phan_kem(client_lock, goi_lock, tunnel_dir, them_client):
+def phan_kem(client_lock, goi_lock, mod_dir, them_client):
     """Phần gói không tải từ Modrinth, tên các gói hình bật sẵn và byte của HUONG_DAN.txt. Chỉ đọc khoá mod và tệp nguồn (cai-dat/thu.py dùng lại)."""
     global TONG_MB
-    tunnel = sorted(pathlib.Path(tunnel_dir).glob("duongham-*.jar"))
-    if len(tunnel) != 1:
-        raise SystemExit("tunnel/dist phai co dung 1 jar duongham")
-    them = {"mods/" + tunnel[0].name: tunnel[0]}  # jar không có trên Modrinth: nằm trong overrides
-    for m in ("canbang", "ruong"):  # mod tự viết phải cùng bản ở hai phía: chỉ số đồ đã chỉnh, bốn rương mới
-        for t in sorted((ROOT / "mod" / m / "dist").glob("*.jar")):
-            them["mods/" + t.name] = t
+    mod = sorted(pathlib.Path(mod_dir).glob("the-darkness-*.jar"))
+    if len(mod) != 1:
+        raise SystemExit("mod/dist phai co dung 1 jar the-darkness")
+    them = {"mods/" + mod[0].name: mod[0]}  # mod tự viết, cùng một jar với server; không có trên Modrinth nên nằm trong overrides
     packs = [f["filename"] for loai, slug, f in goi_lock if loai == "resourcepacks" and slug not in GOI_TUY_CHON]
     for loai in ("resourcepacks", "shaderpacks"):
         for t in sorted((pathlib.Path(them_client) / loai).glob("*.zip")):
@@ -227,13 +225,16 @@ def phan_kem(client_lock, goi_lock, tunnel_dir, them_client):
     for t in sorted(cau_hinh.rglob("*")):
         if t.is_file():
             them["config/" + t.relative_to(cau_hinh).as_posix()] = t
+    ban_ve = pathlib.Path(them_client) / "schematics"  # bản vẽ máy farm, tuỳ chọn
+    for t in sorted(ban_ve.rglob("*.litematic")):
+        them["schematics/" + t.relative_to(ban_ve).as_posix()] = t
     tong = sum(f["size"] for f in [f for _, f in client_lock] + [f for _, _, f in goi_lock]) + sum(p.stat().st_size for p in them.values())
     TONG_MB = int(tong / 1e6 + 0.5)
     so_mod = len(client_lock) + sum(k.startswith("mods/") for k in them)
-    return them, packs, huong_dan(so_mod, tunnel[0].name, packs).replace("\n", "\r\n").encode("utf-8-sig")
+    return them, packs, huong_dan(so_mod, mod[0].name, packs).replace("\n", "\r\n").encode("utf-8-sig")
 
 
-def dong_goi(client_dir, client_lock, tunnel_dir, them_client, goi_dir, goi_lock):
+def dong_goi(client_dir, client_lock, mod_dir, them_client, goi_dir, goi_lock):
     """client_lock: [[slug, file]] đã lọc. Mọi tệp có cùng đường dẫn/kích thước với tai/goi.json của bộ cài (tools/goi_cai.py)."""
     jars, index_files = {}, []
     for slug, f in sorted(client_lock, key=lambda x: x[1]["filename"].lower()):
@@ -253,10 +254,10 @@ def dong_goi(client_dir, client_lock, tunnel_dir, them_client, goi_dir, goi_lock
         ngoai[f"{loai}/{p.name}"] = p
         index_files.append({"path": f"{loai}/{p.name}", "hashes": {"sha1": f["hashes"]["sha1"], "sha512": f["hashes"]["sha512"]},
                             "env": {"client": "required", "server": "unsupported"}, "downloads": [f["url"]], "fileSize": f["size"]})
-    them, packs, text = phan_kem(client_lock, goi_lock, tunnel_dir, them_client)
+    them, packs, text = phan_kem(client_lock, goi_lock, mod_dir, them_client)
     so_mod = len(jars) + sum(k.startswith("mods/") for k in them)
 
-    index = {"formatVersion": 1, "game": "minecraft", "versionId": PACK_VERSION, "name": "Server bạn bè",
+    index = {"formatVersion": 1, "game": "minecraft", "versionId": PACK_VERSION, "name": TEN_SERVER,
              "summary": f"Mod cho server {DIA_CHI} (Minecraft {MC}, Fabric {LOADER}, Java 25)",
              "files": index_files, "dependencies": {"minecraft": MC, "fabric-loader": LOADER}}
     mr_path = ROOT / "mods-cho-ban-be.mrpack"
@@ -328,10 +329,10 @@ def kiem(mr_path, mau=6):
 def so_sanh(mr_path, zip_path):
     """Giải nén mô phỏng .mrpack (file có url lấy theo mã băm đã khai, overrides giải nén) rồi so với thư mục mods/resourcepacks/shaderpacks của .zip."""
     z, mr = zipfile.ZipFile(zip_path), zipfile.ZipFile(mr_path)
-    ben_zip = {i.filename: sha(z.read(i), "sha512") for i in z.infolist() if i.filename.split("/")[0] in ("mods", "resourcepacks", "shaderpacks", "config") and not i.is_dir()}
+    ben_zip = {i.filename: sha(z.read(i), "sha512") for i in z.infolist() if i.filename.split("/")[0] in ("mods", "resourcepacks", "shaderpacks", "config", "schematics") and not i.is_dir()}
     ben_mr = {f["path"]: f["hashes"]["sha512"] for f in json.loads(mr.read("modrinth.index.json"))["files"]}
     for i in mr.infolist():
-        if i.filename.startswith("overrides/") and not i.is_dir() and i.filename.split("/")[1] in ("mods", "resourcepacks", "shaderpacks", "config"):
+        if i.filename.startswith("overrides/") and not i.is_dir() and i.filename.split("/")[1] in ("mods", "resourcepacks", "shaderpacks", "config", "schematics"):
             ben_mr[i.filename[len("overrides/"):]] = sha(mr.read(i), "sha512")
     khac = {k for k in ben_zip.keys() | ben_mr.keys() if ben_zip.get(k) != ben_mr.get(k)}
     assert not khac, f"khac nhau: {sorted(khac)[:5]}"

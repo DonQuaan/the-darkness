@@ -164,7 +164,7 @@ body.khoa>#khoaman{display:flex!important;flex-direction:column;gap:10px;max-wid
 </section>
 
 <section data-tab="Bản đồ"><h2>Bản đồ</h2>
-<iframe id="bando" data-src="/ban-do?qt=1" title="Bản đồ thế giới"></iframe>
+<iframe id="bando" data-src="/map?qt=1" title="Bản đồ thế giới"></iframe>
 </section>
 
 <section data-tab="Máy farm"><h2>Máy farm</h2>
@@ -836,7 +836,8 @@ const CONG_TAC = {
   'discord': 'Gửi tin lên Discord khi chuông sáng và khi có người rủ.', 'sodo': 'Ghi sổ đo (vào ra, phút chơi) để chỉnh game.',
   'khoaten': 'Khoá tên quản trị: quyền op chỉ bật ở máy đã xác nhận trong thẻ Thành viên. Tắt thì ai gõ đúng tên quản trị cũng có quyền op.',
   'tencongtrinh': 'Bước vào công trình thì hiện tên tiếng Việt, độ khó và giáp nên có.',
-  'skin': 'Lệnh /skin: ai cũng tự đổi ngoại hình của mình theo một tên Minecraft hoặc Ely.by.'
+  'skin': 'Lệnh /skin: ai cũng tự đổi ngoại hình của mình theo một tên Minecraft hoặc Ely.by.',
+  'bandomo': 'Bản đồ công khai hiện toàn bộ biome và công trình, kể cả vùng chưa ai tới. Vẫn không hiện người chơi, căn cứ, chỗ chết. Tắt thì chỉ hiện vùng đã tới, trễ 30-60 phút.'
 };
 let coWebhook = true;
 function veCongTac(ds) {

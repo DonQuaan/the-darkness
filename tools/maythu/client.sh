@@ -11,7 +11,7 @@ while IFS= read -r -d '' e; do case $e in PATH=*|JAVA_HOME=*) export "$e";; esac
 export DISPLAY=:99
 export LC_ALL=C.UTF-8   # locale POSIX thì Java không đọc được tên tệp có dấu §, gói hình bị coi là mất
 C=/opt/client; CACHE=/opt/cache; G=$C/game; V=$C/vao
-GOI_URL=https://files.example.com/mods-cho-ban-be.zip
+GOI_URL=https://pack.example.com/mods-cho-ban-be.zip
 T0=$(date +%s)
 moc(){ echo "[$(( $(date +%s) - T0 ))s] $*"; }
 
@@ -24,7 +24,8 @@ cai_goi(){
 # tải lại chỉ khi bản trên mạng mới hơn
 tai_goi(){
   mkdir -p $CACHE
-  curl -fsSL -R -z $CACHE/goi.zip -o $CACHE/goi.zip.moi $GOI_URL || { echo "khong tai duoc $GOI_URL"; return 1; }
+  # tên miền cũ còn trả tệp (không chuyển hướng) cho bộ cài đã phát: dùng làm đường dự phòng
+  curl -fsSL -R -z $CACHE/goi.zip -o $CACHE/goi.zip.moi $GOI_URL || curl -fsSL -R -z $CACHE/goi.zip -o $CACHE/goi.zip.moi ${GOI_URL/the-darkness./download.} || { echo "khong tai duoc $GOI_URL"; return 1; }
   [ -s $CACHE/goi.zip.moi ] && mv $CACHE/goi.zip.moi $CACHE/goi.zip
   rm -f $CACHE/goi.zip.moi; [ -s $CACHE/goi.zip ]
 }

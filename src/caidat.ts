@@ -1,5 +1,5 @@
 /** Lời báo cho người vào bằng bộ mod cũ. Trang tải mod là Worker riêng: src/tai-ve.ts. */
-const CAI_HOST = "files.example.com";
+const CAI_HOST = "pack.example.com";
 const LINK = `https://${CAI_HOST}`;
 
 // ---------- Trả lời bằng giao thức Minecraft ----------

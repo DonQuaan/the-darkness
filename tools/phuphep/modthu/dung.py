@@ -36,12 +36,12 @@ t=re.sub(r'private static final String AM = .*?""".strip\(\);','private static f
 k.write_text(t,encoding='utf8',newline='\n')
 # hai mixin giao cho mod canbang: dịch kèm vào mod kiểm (chỉ đổi tên gói) để thử đúng mã sẽ giao; canbang có rồi thì thôi
 MX=O/'src/dqthu/mixin'; shutil.rmtree(MX,ignore_errors=True); MX.mkdir(parents=True)
-mx=[f for f in sorted((O.parent/'ghep-canbang').glob('*.java')) if not (G/'mod/canbang/src/dqcanbang/mixin'/f.name).exists()]
+mx=[f for f in sorted((O.parent/'ghep-canbang').glob('*.java')) if not (G/'mod/src/dqcanbang/mixin'/f.name).exists()]
 for f in mx: (MX/f.name).write_text(f.read_text(encoding='utf8').replace('package dqcanbang.mixin;','package dqthu.mixin;'),encoding='utf8',newline='\n')
 (O/'dqthu.mixins.json').write_text(json.dumps({"required":True,"package":"dqthu.mixin","compatibilityLevel":"JAVA_25","mixins":[f.stem for f in mx],"injectors":{"defaultRequire":1}}),encoding='utf8')
 (O/'fabric.mod.json').write_text(json.dumps({"schemaVersion":1,"id":"dq_kiemphep","version":"0.0.1","name":"Kiem phep","environment":"server","entrypoints":{"server":["dqthu.KiemPhep"]},"mixins":["dqthu.mixins.json"],"depends":{"fabric-api":"*"}}),encoding='utf8')
 J='C:/Program Files/Java/jdk-25.0.5/bin/'
-cp=';'.join(str(x) for x in (G/'bridge/lib').glob('*.jar'))
+cp=';'.join(str(x) for x in (G/'mod/lib').glob('*.jar'))
 out=O/'out'; shutil.rmtree(out,ignore_errors=True); out.mkdir()
 r=subprocess.run([J+'javac.exe','-proc:none','-encoding','UTF-8','--release','25','-cp',cp,'-d',str(out),str(k),str(O/'src/dqthu/Du.java'),*map(str,MX.glob('*.java'))],capture_output=True,text=True,encoding='utf8',timeout=300)
 print(r.stderr[-6000:]);

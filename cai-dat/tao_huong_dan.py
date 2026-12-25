@@ -1,8 +1,8 @@
 """Sinh hướng dẫn chơi từ một nguồn dữ liệu: datapack datapacks/huongdan (cây thành tựu "Hành trình DQ",
-quyển "Cẩm nang DQ", công thức ghép sách) và trang cai-dat/huong-dan.html (files.example.com/huong-dan).
+quyển "Cẩm nang DQ", công thức ghép sách) và trang cai-dat/huong-dan.html (pack.example.com/huong-dan).
 Công thức, boss, phù phép đọc thẳng từ jar mod, mã mod boss và cấu hình nên không chép tay.
 
-Dùng: python -X utf8 cai-dat/tao_huong_dan.py   (cần server-mods/ và bridge/lib/server-*.jar)
+Dùng: python -X utf8 cai-dat/tao_huong_dan.py   (cần server-mods/ và mod/lib/server-*.jar)
 """
 import html, io, json, pathlib, re, shutil, sys, zipfile
 
@@ -11,7 +11,7 @@ sys.path.insert(0, str(GOC / "tools"))
 from goi_client import BAN_CAN  # noqa: E402
 GOI = GOC / "datapacks" / "huongdan"
 TRANG = GOC / "cai-dat" / "huong-dan.html"
-LINK = "https://files.example.com/huong-dan"
+LINK = "https://pack.example.com/huong-dan"
 
 # ---------- Đọc công thức, tag, tên món trong jar ----------
 CT, THE, TEN_EN, MON_MOD = {}, {}, {}, set()
@@ -33,7 +33,7 @@ def doc_zip(z):
                 MON_MOD.add(f"{p[1]}:{'/'.join(p[3:])[:-5]}")
 
 
-for jar in [*(GOC / "bridge" / "lib").glob("server-*.jar"), *sorted((GOC / "server-mods").glob("*.jar"))]:
+for jar in [*(GOC / "mod" / "lib").glob("server-*.jar"), *sorted((GOC / "server-mods").glob("*.jar"))]:
     doc_zip(zipfile.ZipFile(jar))
 
 # Tên tiếng Việt cho món hay nhắc; món khác giữ tên tiếng Anh như JEI hiển thị
@@ -172,9 +172,9 @@ nut("nether_ngoc", "nether_vang", "Netherite Lục Bảo", f"{ADV}:netherite_eme
 nut("nether_kim", "nether_ngoc", "Netherite Kim Cương", f"{ADV}:netherite_diamond_ingot", "1 thỏi Netherite Lục Bảo + 4 kim cương. Đỉnh của trang bị.", co(f"{ADV}:netherite_diamond_ingot"), 200, [("minecraft:diamond", 4)], "challenge")
 
 # -- Boss gọi bằng Obsidian Khóc (thứ tự dễ tới khó): đọc thẳng từ mod boss
-ma_java = (GOC / "mod" / "boss" / "src" / "dqboss" / "LoaiBoss.java").read_text(encoding="utf-8")
-dia = (GOC / "mod" / "boss" / "src" / "dqboss" / "DiaDiem.java").read_text(encoding="utf-8")
-sach_java = (GOC / "mod" / "boss" / "src" / "dqboss" / "SachBoss.java").read_text(encoding="utf-8")
+ma_java = (GOC / "mod" / "src" / "dqboss" / "LoaiBoss.java").read_text(encoding="utf-8")
+dia = (GOC / "mod" / "src" / "dqboss" / "DiaDiem.java").read_text(encoding="utf-8")
+sach_java = (GOC / "mod" / "src" / "dqboss" / "SachBoss.java").read_text(encoding="utf-8")
 NOI = dict(re.findall(r'^\t\t([A-Z_]+)\("([^"]+)"', dia, re.M))
 TEN_LE = {m: t for m, t in re.findall(r'Map\.entry\(Items\.([A-Z_]+)[^"]*?, "([^"]+)"\)', sach_java)}
 CH_BOSS = json.loads((GOC / "cauhinh" / "dq-boss.json").read_text(encoding="utf-8"))["boss"]
@@ -249,7 +249,7 @@ MAY_VIET = {
              "Gạt cần cạnh tường tây, gạt lại để tắt", "Đem bí đổi ngọc."),
     "sach": ("Sách phù phép (mua bằng ngọc lục bảo)", "Sát quầy của thủ thư", "Ngọc lục bảo và 1 cuốn sách thường", "Không cần bật; bấm nút đá cạnh cửa sắt phía tây để vào", ""),
 }
-MAY = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in (GOC / "mod" / "may" / "res" / "data" / "dqmay" / "may").glob("*.json")}
+MAY = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in (GOC / "mod" / "res" / "data" / "dqmay" / "may").glob("*.json")}
 assert set(MAY) == set(MAY_VIET), f"máy lệch: {sorted(set(MAY) ^ set(MAY_VIET))}"
 TEN_MAY = {m: MAY[m]["tenHien"] for m in MAY_VIET}
 
@@ -301,6 +301,14 @@ CHET = "Chết không mất đồ. Bấm G rồi Quay lại để về chỗ v�
 COT_GAN = ("cột tên Home gần Bảng Dự Án", "chuột phải vào cột là thấy tên các máy")
 
 
+# ---------- Lì Đòn: số đọc từ cấu hình boss và raid ----------
+CH_RAID = json.loads((GOC / "cauhinh" / "dq-raid.json").read_text(encoding="utf-8"))
+LI_DON = json.loads((GOC / "cauhinh" / "dq-boss.json").read_text(encoding="utf-8"))["liDon"]
+assert all(LI_DON[k] == CH_RAID["liDon"][k] for k in LI_DON if k != "_"), "liDon của boss và raid lệch nhau, sửa lại câu chữ"
+NHE_MOT_MINH = round((1 - LI_DON["motMinh"]) * 100)
+WARDEN_NGUOI, WARDEN_CON = CH_RAID["wardenTuNguoi"], CH_RAID["tranLoai"]["minecraft:warden"]
+
+
 # ---------- Cẩm nang (written_book) ----------
 def t(s, **kieu):
     return {"text": s, **kieu}
@@ -343,17 +351,27 @@ CHU_DE = [
     ("Nhà sách", f"Cột {TEN_MAY['sach']}. {DOI} đổi 1 ngọc. Đứng sát quầy, cầm ngọc và 1 sách. Tu sửa (Mending): {GIA_MENDING} ngọc. Phép boss không bán."),
     ("Thang, nội thất", "Thang máy: 8 len quanh Ngọc Ender. Nhảy để lên, Shift để xuống. Bàn mộc: rìu, kéo, 4 ván."),
     ("Bản đồ, giờ", "Bản đồ web hiện vùng đã khám phá (bấm dưới). Vắng người hoặc cả nhóm treo máy ban ngày thì trời đứng yên."),
+    ("Xem công thức", "Mở túi (E), gõ tên món vào ô góc dưới bên phải.\nChuột trái: cách làm.\nChuột phải: món đó dùng làm gì."),
+    ("Công thức (tiếp)", "Đồ bàn rèn: công thức thật ở TRANG CUỐI (bấm mũi tên phải).\nTừ bản 1.4, rê chuột vào món là thấy 3 thứ cần đặt, trái sang phải."),
+    ("Nâng Netherite", "Bàn rèn: Mẫu nâng cấp Netherite + đồ bậc trước + phôi bậc mới.\nKim cương > Netherite > Sắt > Vàng > Ngọc Lục Bảo > Kim Cương."),
+    ("Netherite (tiếp)", "Phôi mới = phôi bậc trước + 4 sắt, vàng, ngọc lục bảo hoặc kim cương.\nPhôi Netherit Kim Cương KHÔNG gắn thẳng lên giáp kim cương: phải đi đủ từng bậc."),
+    ("Thanh máu", "Quá 10 tim thì các tim chồng thành một hàng. Số nhỏ bên trái (3x) là số lớp tim, mỗi lớp một màu.\nGiáp, đói, hấp thụ cũng vậy."),
+    ("Tự xây máy farm", "Bấm Insert, thẻ Local, bấm bản vẽ tên \"TD-\", bấm Load.\nBóng xanh là khối còn thiếu. Không thấy: thẻ Loaded, bấm con mắt."),
+    ("Bản vẽ (tiếp)", "Position: dời.\nRotation: xoay.\nMaterials: vật liệu cần.\n9 máy chung đã dựng sẵn, tới bằng cột. Bản vẽ để xây thêm máy riêng."),
+    ("Khó quá thì sao?", f"Chết từ lần {LI_DON['tuLanChet']} trong một trận: quái trận đó đánh bạn nhẹ dần, tối đa {LI_DON['tranPhanTram']}%.\nĐánh một mình: nhẹ {NHE_MOT_MINH}%."),
+    ("Khó quá (tiếp)", f"Hồi sinh quay lại sân: {LI_DON['cheHoiSinhGiay']} giây quái không đụng, đánh trúng nó là hết.\nWarden: raid đủ {WARDEN_NGUOI} người, {WARDEN_CON} con.\nRủ bạn: G, nút Rủ."),
 ]
 # một trang sách hiện được 14 dòng nên mục lục chia 2 trang; trang nối không lên mục lục
 MUC = [(i, tieu) for i, (tieu, _) in enumerate(CHU_DE) if not tieu.endswith("(tiếp)")]
-TRANG_SACH = [["", t(dau + "\n", bold=True, color="dark_red"), *(nhay(tieu, i + 3) for i, tieu in muc)]
-              for dau, muc in (("CẨM NANG DQ", MUC[:13]), ("MỤC LỤC (tiếp)", MUC[13:]))]
+TRANG_MUC = [MUC[k:k + 13] for k in range(0, len(MUC), 13)]
+TRANG_SACH = [["", t(("MỤC LỤC (tiếp)" if k else "CẨM NANG DQ") + "\n", bold=True, color="dark_red"), *(nhay(tieu, i + len(TRANG_MUC) + 1) for i, tieu in muc)]
+              for k, muc in enumerate(TRANG_MUC)]
 for i, (tieu, chu) in enumerate(CHU_DE):
     duoi = [t("\n\n"), nhay("« Mục lục", 1)]
     if tieu in ("Bắt đầu", "Phù phép mới", "Boss", "Dịch chuyển"):
         duoi = [t("\n\n"), mo_web("Mở trang hướng dẫn"), t("\n"), nhay("« Mục lục", 1)]
     if tieu == "Bản đồ, giờ":
-        ban_do = t("Mở bản đồ web", color="blue", underlined=True, click_event={"action": "open_url", "url": "https://files.example.com/ban-do"})
+        ban_do = t("Mở bản đồ web", color="blue", underlined=True, click_event={"action": "open_url", "url": "https://pack.example.com/map"})
         duoi = [t("\n\n"), ban_do, t("\n"), nhay("« Mục lục", 1)]
     TRANG_SACH.append(["", t(tieu + "\n\n", bold=True, color="dark_red"), t(chu), *duoi])
 
@@ -509,6 +527,72 @@ def nha_sach():
             "<h3>Bảng giá (mỗi cuốn thêm 1 sách thường)</h3>" + nhom)
 
 
+# tệp bản vẽ: (nơi xây, thứ không tự kiếm được trong sinh tồn). Rút từ mod/res/data/dqmay/may/*.json và nội dung bản vẽ
+BAN_VE = {
+    "TD-May-da-cuoi": ("Overworld, góc nhỏ nhất trùng góc chunk, cách nhà ít nhất 32 ô (có TNT).", ""),
+    "TD-May-cat": ("Mặt trước quay về nam (xoay được, không lật gương); cần datapack mayfarm và khối lệnh đang bật.", "khối lệnh"),
+    "TD-May-go": ("Overworld, ngoài trời, ngay trên mặt đất; không đặt ván, cửa sát cây.", "phần đổi gỗ: 2 thợ đổi gỗ"),
+    "TD-May-bot-xuong": ("Overworld, quần xã nào cũng được, trên đất bằng.", ""),
+    "TD-May-quy-lua": ("Overworld (Nether không dùng được), tránh sông, biển.", "3 lồng sinh quái"),
+    "TD-May-quai": ("Giữa đại dương sâu, không có đất liền trong 128 khối, góc máy ở y=63.", ""),
+    "TD-May-slime": ("Overworld, đúng 2 slime chunk liền nhau bắc nam, đất khô cao 63-90, góc máy ở y=-33.", "20 Người sắt đứng yên trên không"),
+    "TD-May-ngoc-luc-bao": ("Overworld, mặt đất phẳng, quần xã nào cũng được.", "2 nông dân mua bí giá riêng"),
+    "TD-Nha-sach-phu-phep": ("Overworld, cửa quay về tây, góc máy thấp hơn mặt đất 1 khối.", "49 thủ thư bán sẵn sách"),
+    "TD-May-XP-piglin-Nether": ("Nether: trên nóc, biome Nether Wastes. Đứng ở độ cao y=231 mới ra đủ.", ""),
+}
+TEP_VE = {f.stem: f for f in (GOC / "them-client" / "schematics").glob("*.litematic")}
+assert set(TEP_VE) == set(BAN_VE), f"bản vẽ lệch: {sorted(set(TEP_VE) ^ set(BAN_VE))}"
+from build import doc_nbt  # noqa: E402  (tools/litematic đã có trong sys.path)
+
+
+def muc_ban_ve(ma):
+    noi, thieu = BAN_VE[ma]
+    co_ = doc_nbt(TEP_VE[ma])["Metadata"]["EnclosingSize"]
+    them = f" Không tự xây đủ được ({e(thieu)}): cần quản trị dựng (trang quản trị, thẻ Máy farm) hoặc tự kiếm phần đó." if thieu else ""
+    return f'<a href="/schematics/{ma}.litematic" download>{ma}.litematic</a> ({"×".join(str(int(co_[k])) for k in "xyz")}): {e(noi)}{them}'
+
+
+PHOI = (("Netherite", "Kim cương", "Phôi Netherite", "4 Netherite Scrap + 4 vàng"),
+        ("Netherit Sắt", "Netherite", "Phôi Netherit Sắt", "Phôi Netherite + 4 thỏi sắt"),
+        ("Netherit Vàng", "Netherit Sắt", "Phôi Netherit Vàng", "Phôi Netherit Sắt + 4 thỏi vàng"),
+        ("Netherit Ngọc Lục Bảo", "Netherit Vàng", "Phôi Netherit Ngọc Lục Bảo", "Phôi Netherit Vàng + 4 ngọc lục bảo"),
+        ("Netherit Kim Cương", "Netherit Ngọc Lục Bảo", "Phôi Netherit Kim Cương", "Phôi Netherit Ngọc Lục Bảo + 4 kim cương"))
+
+PHAN_MOI = [
+    ("xem-cong-thuc", "Xem công thức một món", ds(
+        "Mở túi đồ (<b>E</b>), gõ tên món vào ô tìm ở góc dưới bên phải.",
+        "Bấm <b>chuột trái</b> vào món: xem cách làm. <b>Chuột phải</b>: xem món đó dùng làm gì.",
+        "Món làm ở bàn rèn: các công thức gắn hoa văn xếp trước, công thức thật ở <b>trang cuối</b> (bấm mũi tên phải).",
+        "Từ bản 1.4, rê chuột vào món đó là thấy dòng \"Làm ở bàn rèn\": ba thứ cần đặt, theo thứ tự trái sang phải.")),
+    ("netherite", "Nâng đồ Netherite thêm 4 bậc", ds(
+        "Mỗi lần nâng ở <b>bàn rèn</b>: Mẫu nâng cấp Netherite + món đồ bậc trước + một phôi của bậc mới.",
+        "Thứ tự: Kim cương, Netherite, Netherit Sắt, Netherit Vàng, Netherit Ngọc Lục Bảo, Netherit Kim Cương.",
+        "Phôi ghép ở bàn chế tạo, không cần xếp hình.",
+        "Dùng cho cả giáp lẫn kiếm, cuốc, rìu, xẻng, cuốc đất, giáo.",
+        "<b>Phôi Netherit Kim Cương KHÔNG gắn thẳng lên giáp kim cương: phải đi đủ từng bậc.</b>") +
+        bang(("Bậc mới", "Rèn từ đồ", "Phôi cần", "Ghép phôi"), PHOI)),
+    ("thanh-mau", "Thanh máu khi có nhiều tim", ds(
+        "Hạ boss lần đầu được thêm tim vĩnh viễn.",
+        "Quá 10 tim thì các tim chồng thành một hàng.",
+        "Con số nhỏ bên trái (ví dụ <b>3x</b>) là số lớp tim đang có, mỗi lớp một màu.",
+        "Giáp, đói, hấp thụ cũng gộp kiểu đó.")),
+    ("ban-ve", "Tự xây máy farm theo bản vẽ", ds(
+        "Bấm <b>Insert</b>, thẻ <b>Local</b>, bấm một bản vẽ tên bắt đầu bằng \"TD-\", rồi <b>Load</b>. BuildPrint có sẵn trong gói từ bản 1.4.",
+        "Bóng mờ màu xanh hiện ngay chỗ bạn đứng là khối còn thiếu. Đặt đúng khối vào thì bóng mất.",
+        "Trong bảng đó: <b>Position</b> để dời, <b>Rotation</b> để xoay, <b>Materials</b> xem cần bao nhiêu vật liệu.",
+        "Không thấy bóng: Insert, thẻ <b>Loaded</b>, bấm hình con mắt cạnh tên bản vẽ.",
+        "9 máy dùng chung đã dựng sẵn, tới bằng cột dịch chuyển. Bản vẽ là để ai thích thì tự xây thêm máy riêng.") +
+        f"<h3>{len(BAN_VE)} bản vẽ (rộng × cao × dài)</h3>" +
+        '<p class="muc">Cài tay thì tải tệp rồi chép vào thư mục <code>schematics</code> trong thư mục game.</p>' +
+        ds(*map(muc_ban_ve, BAN_VE))),
+    ("kho-qua", "Boss, raid khó quá thì sao?", ds(
+        f"<b>Lì Đòn</b>: trong một trận, chết từ lần thứ {LI_DON['tuLanChet']} trở đi thì quái trận đó đánh riêng bạn nhẹ dần, mỗi lần {LI_DON['moiLanPhanTram']}%, tối đa {LI_DON['tranPhanTram']}%.",
+        f"Đánh một mình thì boss và raid đánh nhẹ hơn {NHE_MOT_MINH}%.",
+        f"Vừa hồi sinh quay lại sân: {LI_DON['cheHoiSinhGiay']} giây quái không đụng tới bạn, bạn đánh trúng nó là hết.",
+        f"Warden chỉ vào raid khi nhóm đủ {WARDEN_NGUOI} người, và chỉ {WARDEN_CON} con.",
+        "Mẹo: nên mặc đủ giáp sắt, boss rất khó thì giáp kim cương. Rủ bạn: bấm <b>G</b>, nút <b>Rủ</b>.")),
+]
+
 PHAN = [
     ("bat-dau", "Bắt đầu thế nào", ds(
         "Vào server lần đầu bạn nhận quyển <b>Cẩm nang DQ</b> và Sổ Tay Săn Boss.",
@@ -516,8 +600,9 @@ PHAN = [
         "Bấm <b>L</b>, chọn tab <b>Hành trình DQ</b>. Làm xong một nút thì nút tiếp theo hiện ra, có thưởng XP và đồ.",
         "Không biết món này ghép sao? Mở túi, rê chuột vào món trong danh sách JEI rồi bấm <b>R</b> (công thức) hoặc <b>U</b> (dùng làm gì).",
         "Đồ bạn đã có từ trước: nút tương ứng tự sáng khi món còn trong người. Cất trong rương thì cầm ra lại.")),
+    *PHAN_MOI,
     ("moi", "Mới ở bản 1.2 và 1.3", ds(
-        "<b>Cài lại gói mod</b> ở <a href=\"/\">files.example.com</a>: bản cũ hơn " + BAN_CAN + " không vào được server.",
+        "<b>Cài lại gói mod</b> ở <a href=\"/\">pack.example.com</a>: bản cũ hơn " + BAN_CAN + " không vào được server.",
         "<b>Bếp chung</b>: đặt bàn bếp (<b>Cooking Table</b>), tủ lạnh, lò nướng, bồn rửa, tủ và kệ sát nhau thành một dãy. Chuột phải vào bàn bếp là thấy mọi món nấu được từ đồ trong túi và trong cả dãy bếp; bấm vào món, bấm lần nữa là nấu. Cách ghép bàn: nung 1 quyển sách ra sách nấu ăn, ghép sách đó với 2 kim cương và 2 bàn chế tạo, rồi thêm 3 đá và 5 đất nung. Tìm bằng JEI: <code>@cooking</code>.",
         "<b>Sao băng</b>: đêm trời quang nhìn lên, cả nhóm thấy cùng một ngôi. Sao bay qua giữa màn hình là được ước, May mắn 1 phút, mỗi đêm một lần.",
         "<b>Thêm món ăn</b>: bánh mì kẹp, bánh mì nướng, món hầm mới, dao gỗ và dao đá. Rê chuột vào món là thấy hiệu ứng khi ăn.",
@@ -558,7 +643,7 @@ PHAN = [
         "<b>Độ khó từng người</b>: tính theo số ngày game bạn có mặt, không vượt bậc thế giới.",
         "<b>Chín máy farm</b> dùng chung, miễn phí. Xem mục <a href=\"#may-farm\">Chín máy farm</a> và <a href=\"#nha-sach\">Nhà sách phép</a>.",
         "<b>Đồ hiếm</b>: đứng một chỗ đánh quái lâu thì chỗ đó không ra kim cương, sách nữa trong một lúc. Đi chỗ khác là có tiếp.",
-        "<b>Bản đồ web</b>: <a href=\"/ban-do\">files.example.com/ban-do</a>, hiện vùng đã khám phá, cập nhật trễ 30-60 phút.",
+        "<b>Bản đồ web</b>: <a href=\"/map\">pack.example.com/map</a>, hiện vùng đã khám phá, cập nhật trễ 30-60 phút.",
         "<b>Đồng hồ nghỉ</b>: không ai online, hoặc cả nhóm treo máy ban ngày, thì trời đứng yên. Không phải server lỗi.",
         "<b>Thang máy</b>: 8 len quanh 1 Ngọc Ender. Đặt hai khối thẳng cột, đứng lên nhảy để lên, Shift để xuống.",
         "<b>Nội thất</b>: ghép Carpenter Bench (1 rìu, 1 kéo, 4 ván), đặt xuống rồi mở ra để làm bàn ghế.",

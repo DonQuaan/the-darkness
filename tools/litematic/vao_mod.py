@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Đưa máy trong ra/ vào mod dqmay: chép <ten>.nbt và sinh <ten>.json đúng khoá mà mod/may/src/dqmay/Mau.java đọc.
+"""Đưa máy trong ra/ vào mod dqmay: chép <ten>.nbt và sinh <ten>.json đúng khoá mà mod/src/dqmay/Mau.java đọc.
     python tools/litematic/vao_mod.py [ten ...]        # không ghi tên = mọi máy đang có trong ra/
 Sau đó dựng lại mod: bash mod/build.sh may. Thử trên máy thử: thu_vao_mod.py.
 Khoá nào có sẵn trong ra/<ten>.json (tenHien, bien, cot, hop2, lenhSauDan...) thì dùng luôn, thiếu mới lấy ở bảng dưới."""
@@ -13,7 +13,7 @@ DAY = Path(__file__).resolve().parent
 sys.path.insert(0, str(DAY))
 from build import _do_duoc, doc, doc_nbt, ngan
 
-RA, DICH = DAY / "ra", DAY.parent.parent / "mod" / "may" / "res" / "data" / "dqmay" / "may"
+RA, DICH = DAY / "ra", DAY.parent.parent / "mod" / "res" / "data" / "dqmay" / "may"
 GAT = "Gạt cần để chạy"
 # bien: bật tắt hoặc đứng đâu, cầm gì, lấy đồ ở đâu. cachDung để trống thì lấy trong ra/<ten>.json
 BANG = {

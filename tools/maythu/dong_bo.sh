@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")/../.."; H=${1:?h1..h7}; M=tools/maythu.sh; T=.ai-tmp/dong-bo-$H; rm -rf "$T"; mkdir -p "$T/mods" "$T/client/them"
 trap 'rm -rf "$T" "$T.tgz"' EXIT
 "$M" chay "$H" 'cd /mods && sha1sum *.jar' 120 > "$T/co.txt"
-find server-mods bridge/dist mod/*/dist -name '*.jar' -print0 | xargs -0 sha1sum > "$T/can.txt"
+find server-mods mod/dist -name '*.jar' -print0 | xargs -0 sha1sum > "$T/can.txt"
 python -I -X utf8 - "$T" <<'P'
 import re, shutil, sys
 t = sys.argv[1]

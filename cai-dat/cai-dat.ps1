@@ -221,12 +221,13 @@ function DatShader($game) { # chỉ đặt khi người chơi chưa tự chọn 
 }
 function ThemServer($f) { # servers.dat là NBT không nén: chèn example.com vào đầu danh sách
 	function Chu($s) { $b = $Utf8.GetBytes($s); [byte[]](@([byte]($b.Length -shr 8), [byte]($b.Length -band 255)) + $b) }
-	$muc = [byte[]](@([byte]8) + (Chu 'name') + (Chu 'Server bạn bè') + @([byte]8) + (Chu 'ip') + (Chu 'example.com') + @([byte]0))
+	$muc = [byte[]](@([byte]8) + (Chu 'name') + (Chu 'The Darkness') + @([byte]8) + (Chu 'ip') + (Chu 'example.com') + @([byte]0))
 	$dau = [byte[]](@([byte]9) + (Chu 'servers') + @([byte]10))
 	$cu = New-Object byte[] 0
 	if (CoTep $f) { $cu = [IO.File]::ReadAllBytes($f) }
 	$la1 = [Text.Encoding]::GetEncoding(28591)
 	$chuoi = $la1.GetString($cu)
+	# máy đã có mục này thì để nguyên cả tên: JourneyMap đặt thư mục bản đồ theo tên mục server, đổi tên là mất bản đồ và điểm đánh dấu
 	if ($chuoi.Contains('example.com')) { return }
 	$i = $chuoi.IndexOf($la1.GetString($dau), [StringComparison]::Ordinal)
 	if ($i -ge 0) {
@@ -249,18 +250,22 @@ function CanDatRam([int]$cu, [int]$ram) {
 	$true
 }
 
+# đã cài bộ này: jar đường hầm của gói cũ hoặc jar gộp The Darkness
+function CoGoi($mods) { [bool](@([IO.Directory]::GetFiles($mods, 'duongham-*.jar')) + @([IO.Directory]::GetFiles($mods, 'the-darkness-*.jar'))).Count }
+
 function CaiPrism($prism, $goi, $kho, $ram) {
 	$chon = $null
 	if (CoThuMuc $prism.Ins) { # đang có bản chơi server này thì cập nhật chính nó, giữ phím tắt, bản đồ, shader
 		$chon = [IO.Directory]::GetDirectories($prism.Ins) | Where-Object { CoTep "$_\instance.cfg" } | ForEach-Object {
 			$m = @("$_\minecraft\mods", "$_\.minecraft\mods") | Where-Object { CoThuMuc $_ } | Select-Object -First 1
-			if ($m -and @([IO.Directory]::GetFiles($m, 'duongham-*.jar')).Count) { @{ D = $_; T = [long]"0$((DocCauHinh "$_\instance.cfg")['lastLaunchTime'])" } }
+			if ($m -and (CoGoi $m)) { @{ D = $_; T = [long]"0$((DocCauHinh "$_\instance.cfg")['lastLaunchTime'])" } }
 		} | Sort-Object { $_.T } -Descending | Select-Object -First 1 | ForEach-Object { $_.D }
 	}
 	if (-not $chon) {
 		$chon = Join-Path $prism.Ins $MaBan
-		if (-not (CoTep "$chon\instance.cfg")) { Ghi "$chon\instance.cfg" "[General]`nConfigVersion=1.3`nInstanceType=OneSix`nname=Server bạn bè (example.com)`n" }
+		if (-not (CoTep "$chon\instance.cfg")) { Ghi "$chon\instance.cfg" "[General]`nConfigVersion=1.3`nInstanceType=OneSix`nname=The Darkness (example.com)`n" }
 	}
+	if ((DocCauHinh "$chon\instance.cfg")['name'] -eq 'Server bạn bè (example.com)') { DatDong "$chon\instance.cfg" ([ordered]@{ name = 'The Darkness (example.com)' }) }
 	$pack = "$chon\mmc-pack.json"
 	$cu = if (CoTep $pack) { Doc $pack | ConvertFrom-Json } else { $null }
 	$ban = @{}; if ($cu) { foreach ($c in $cu.components) { $ban[$c.uid] = $c.version } }
@@ -281,7 +286,7 @@ function ThuMucChoi($g, $ten) { switch ($g.Rieng) { 'version' { Join-Path $g.Goc
 function ModRieng($g) { # thư mục mod dùng chung đang chứa bộ mod khác, chưa từng cài bộ này
 	$m = Join-Path (ThuMucChoi $g '') 'mods'
 	if ($g.Rieng -in 'version', 'family', 'true' -or -not (CoThuMuc $m)) { return $false }
-	[bool][IO.Directory]::GetFiles($m, '*.jar').Count -and -not [IO.Directory]::GetFiles($m, 'duongham-*.jar').Count
+	[bool][IO.Directory]::GetFiles($m, '*.jar').Count -and -not (CoGoi $m)
 }
 function CaiThuong($g, $goi, $kho, $ram) {
 	$ten = "Server-DQ-$($goi.minecraft)"; $v = Join-Path $g.Goc "versions\$ten"
@@ -304,7 +309,7 @@ function CaiThuong($g, $goi, $kho, $ram) {
 			if ($p.profiles) {
 				[IO.File]::Copy($pf, "$pf.truoc-dq", $true)
 				$gio = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
-				$p.profiles | Add-Member $MaBan ([pscustomobject]@{ name = 'Server bạn bè (example.com)'; type = 'custom'; created = $gio; lastUsed = $gio; lastVersionId = $ten; javaArgs = "-Xmx${ram}M $CoGon" }) -Force
+				$p.profiles | Add-Member $MaBan ([pscustomobject]@{ name = 'The Darkness (example.com)'; type = 'custom'; created = $gio; lastUsed = $gio; lastVersionId = $ten; javaArgs = "-Xmx${ram}M $CoGon" }) -Force
 				Ghi $pf ($p | ConvertTo-Json -Depth 20)
 				$khai = $true
 			}
@@ -346,9 +351,9 @@ function Chinh {
 	Buoc '2/4 Tải mod mới nhất của server'
 	$w = New-Object Net.WebClient; $w.Encoding = $Utf8; $w.Headers['User-Agent'] = 'dq-cai-mod/1'
 	$goi = $w.DownloadString("$Goc/goi.json") | ConvertFrom-Json
-	$goi.files = @($goi.files) + @($goi.cauHinh | Where-Object { $_ })
+	$goi.files = @($goi.files) + @($goi.cauHinh | Where-Object { $_ }) + @($goi.banVe | Where-Object { $_ })
 	foreach ($t in $goi.files) {
-		if (($t.path -notmatch '^(mods|resourcepacks|shaderpacks)/[^/\\:*?"<>|]+$' -and $t.path -notmatch '^config/([\w-][\w.-]*/)*[\w-][\w.-]*$') -or $t.sha512 -notmatch '^[0-9a-f]{128}$') { throw "Danh sách mod lạ: $($t.path)" }
+		if (($t.path -notmatch '^(mods|resourcepacks|shaderpacks)/[^/\\:*?"<>|]+$' -and $t.path -notmatch '^config/([\w-][\w.-]*/)*[\w-][\w.-]*$' -and $t.path -notmatch '^schematics/([\w-][\w.-]*/)*[\w-][\w.-]*\.litematic$') -or $t.sha512 -notmatch '^[0-9a-f]{128}$') { throw "Danh sách mod lạ: $($t.path)" }
 		if ($t.url -notmatch '^https://') { $t.url = "$Goc/$($t.url)" }
 		if (-not ($t.url.StartsWith('https://cdn.modrinth.com/') -or $t.url.StartsWith("$Goc/"))) { throw "Địa chỉ lạ: $($t.url)" }
 	}
@@ -396,12 +401,12 @@ function Chinh {
 
 	Write-Host ''
 	if ($ma -or $script:DaKhai) { Noi 'XONG! Máy đã đủ mod.' Green } else { Noi 'Đã chép mod nhưng CHƯA thêm được vào launcher nào.' Yellow }
-	if ($script:DaKhai) { Noi "Legacy / launcher khác: mở lên, chọn phiên bản '$ten' (thường đã chọn sẵn), bấm chơi, vào Multiplayer > Server bạn bè." White }
+	if ($script:DaKhai) { Noi "Legacy / launcher khác: mở lên, chọn phiên bản '$ten' (thường đã chọn sẵn), bấm chơi, vào Multiplayer > The Darkness (máy cài từ trước vẫn hiện tên Server bạn bè)." White }
 	elseif (-not $ma) { Noi "Cài Prism, launcher chính thức hoặc Legacy, đăng nhập, mở lên một lần rồi chạy lại file này. Launcher khác: tự chọn phiên bản '$ten'." White }
 	if ($ma -and $prism.Exe) {
 		$lk = $null
 		try { $lk = LoiTat $prism.Exe "--launch `"$ma`" --server example.com" } catch { Noi 'Không tạo được biểu tượng ngoài màn hình, bỏ qua.' Yellow }
-		if (-not $lk) { Noi "Prism: mở lên, chọn bản '$ma', bấm Launch, vào Multiplayer > Server bạn bè." White; if (-not $Thu) { [void](Read-Host 'Nhấn Enter để đóng') }; return }
+		if (-not $lk) { Noi "Prism: mở lên, chọn bản '$ma', bấm Launch, vào Multiplayer > The Darkness (máy cài từ trước vẫn hiện tên Server bạn bè)." White; if (-not $Thu) { [void](Read-Host 'Nhấn Enter để đóng') }; return }
 		Noi "Prism: bấm biểu tượng 'Vào server DQ' ngoài màn hình là vào thẳng server." White
 		if (-not $Thu -and (Read-Host 'Gõ C rồi Enter để vào chơi luôn, hoặc chỉ Enter để đóng') -match '^c') { Start-Process explorer.exe "`"$lk`"" } # qua explorer để game không chạy quyền admin
 	} elseif (-not $Thu) { [void](Read-Host 'Nhấn Enter để đóng') }

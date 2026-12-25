@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Bản đồ server</title>
+<title>Bản đồ The Darkness</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -40,11 +40,14 @@ h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mo);
 #lienket{gap:14px}#lienket a{color:var(--mo)}
 #cap canvas{width:20px;height:20px;flex:none}#cap span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cap em{font-style:normal;color:var(--mo);font-family:var(--mono);font-size:11px}
 #nhom{flex:1;min-width:0}
-#ds{list-style:none}
-#ds li button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-radius:0;border-bottom:1px solid #17191d;padding:7px 12px;background:none;color:var(--chu)}
-#ds li button:hover{background:#15171b}#ds li button.chon{background:#22262d}
+#ds,#dsmay{list-style:none}
+#dsmay{margin:0 -12px}
+#dsmay canvas{width:22px;height:26px;flex:none}
+.chay{color:#6ee787}
+#ds li button,#dsmay li button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-radius:0;border-bottom:1px solid #17191d;padding:7px 12px;background:none;color:var(--chu)}
+#ds li button:hover,#dsmay li button:hover{background:#15171b}#ds li button.chon,#dsmay li button.chon{background:#22262d}
 #ds canvas{width:22px;height:22px;flex:none}
-#ds .ten{display:block;font-weight:500}#ds .phu{display:block;font-size:12px;color:var(--mo)}
+#ds .ten,#dsmay .ten{display:block;font-weight:500}#ds .phu,#dsmay .phu{display:block;font-size:12px;color:var(--mo)}
 #dsrong{padding:16px 12px;color:var(--mo)}
 
 #vung{position:relative;flex:1;min-width:0;min-height:0;overflow:hidden;background:#07080a}
@@ -52,7 +55,7 @@ h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mo);
 #map.keo{cursor:grabbing}#map:focus-visible{outline-offset:-3px}
 .noi{position:absolute;background:rgba(8,9,11,.88);border:1px solid var(--vien);border-radius:10px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 #lop{left:10px;top:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;z-index:3;max-width:calc(100% - 66px)}
-.doan{display:flex;gap:2px;padding:3px;background:rgba(8,9,11,.9);border:1px solid var(--vien);border-radius:11px;max-width:100%}
+.doan{display:flex;flex-wrap:wrap;gap:2px;padding:3px;background:rgba(8,9,11,.9);border:1px solid var(--vien);border-radius:11px;max-width:100%}
 .doan button{border-color:transparent;background:none;white-space:nowrap;min-height:30px;padding:4px 10px}
 .doan button[aria-pressed=true]{background:var(--chu);color:#000}
 .doan.phu button{font-size:12px;min-height:26px;padding:2px 9px}
@@ -125,7 +128,7 @@ input[type=search],input[type=number],select{font-size:16px}
 <div id="than">
 <div class="muc">
 <div class="dau"><h2>Bản đồ</h2><span id="tt" class="nho mo" role="status">…</span></div>
-<div class="hang nho" id="lienket" hidden><a href="https://files.example.com/">Tải mod</a><a href="https://files.example.com/huong-dan">Hướng dẫn</a></div>
+<div class="hang nho" id="lienket" hidden><a href="https://pack.example.com/">Tải mod</a><a href="https://pack.example.com/huong-dan">Hướng dẫn</a></div>
 <select id="chieu" aria-label="Chiều"></select>
 <form id="fquet" hidden>
 <select id="tam" aria-label="Tâm quét"><option value="base">Quanh căn cứ</option><option value="spawn">Quanh điểm sinh</option><option value="xz">Toạ độ nhập tay</option></select>
@@ -134,6 +137,10 @@ input[type=search],input[type=number],select{font-size:16px}
 <button>Quét lại</button></form>
 <div id="tiendo" role="progressbar" aria-label="Tiến độ quét" hidden><i></i></div>
 <div id="tk" class="nho mo" role="status"></div>
+</div>
+<div class="muc" id="mucmay" hidden>
+<div class="dau"><h2>Máy farm</h2><span id="demmay" class="nho mo so"></span></div>
+<ul id="dsmay"></ul>
 </div>
 <div class="muc">
 <div class="dau"><h2>Công trình</h2><span id="dem" class="nho mo so"></span></div>
@@ -158,7 +165,7 @@ input[type=search],input[type=number],select{font-size:16px}
 <canvas id="map" tabindex="0" aria-label="Bản đồ: kéo để di chuyển, lăn chuột hoặc chụm hai ngón để thu phóng, phím mũi tên và + − cũng dùng được"></canvas>
 <div id="lop" class="noi">
 <div class="doan" role="group" aria-label="Lớp bản đồ">
-<button type="button" data-lop="dia">Địa hình</button><button type="button" data-lop="biome">Biome</button><button type="button" data-lop="ct">Công trình</button></div>
+<button type="button" data-lop="dia">Địa hình</button><button type="button" data-lop="biome">Biome</button><button type="button" data-lop="ct">Công trình</button><button type="button" data-lop="may">Máy farm</button></div>
 <div class="doan phu" id="kieu" role="group" aria-label="Kiểu địa hình">
 <button type="button" data-kieu="cao">Độ cao</button><button type="button" data-kieu="quai">Mật độ quái</button><button type="button" data-kieu="kho">Độ khó</button></div>
 <div class="doan phu" id="nguon" role="group" aria-label="Nguồn mật độ quái">
@@ -169,7 +176,7 @@ input[type=search],input[type=number],select{font-size:16px}
 <div id="doc" class="noi" hidden></div>
 <div id="baohieu" class="noi" role="status"></div>
 <div id="phu" hidden><div><b id="phudau"></b><span id="phuchu" class="mo"></span><button type="button" id="phunut" hidden></button></div></div>
-<section id="the" class="noi" aria-label="Chi tiết công trình" hidden></section>
+<section id="the" class="noi" aria-label="Chi tiết" hidden></section>
 </main>
 </div>
 
@@ -178,7 +185,7 @@ input[type=search],input[type=number],select{font-size:16px}
 // Đường dẫn: ?qt=1 gọi /api/bando[/tam|/o|/nhiet|/diem] (cần khoá); không thì /bd/quet, /bd/tam, /bd/o, /bd/nhiet, /bd/diem (chỉ vùng đã có người tới)
 const QT = new URLSearchParams(location.search).get('qt') === '1';
 const GOC = QT ? '/api/bando' : '/bd';
-const API = { ds: QT ? GOC : GOC + '/quet', tam: GOC + '/tam', o: GOC + '/o', nhiet: GOC + '/nhiet', diem: GOC + '/diem' };
+const API = { ds: QT ? GOC : GOC + '/quet', tam: GOC + '/tam', o: GOC + '/o', nhiet: GOC + '/nhiet', diem: GOC + '/diem', may: GOC + '/may' };
 
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
@@ -196,7 +203,7 @@ const TEN_CAP = ['Cảnh trang trí', 'Dễ', 'Cẩn thận', 'Khó', 'Rất kh�
 
 // ---------- Tuỳ chọn, nhớ giữa các lần mở ----------
 const nho = (() => { try { return JSON.parse(localStorage.getItem('bd.opt')) || {}; } catch { return {}; } })();
-const lop = Object.assign({ dia: false, biome: true, ct: true, kieu: 'cao', nguon: 'tiem', mbiome: 100, mdia: 100, toi: false }, nho.lop);
+const lop = Object.assign({ dia: false, biome: true, ct: true, may: true, kieu: 'cao', nguon: 'tiem', mbiome: 100, mdia: 100, toi: false }, nho.lop);
 // bản công khai không có quái đang sống (sẽ lộ chỗ người chơi đứng)
 if (!QT && lop.nguon === 'song') lop.nguon = 'tiem';
 const loc = { cap: new Set(nho.cap || [1, 2, 3, 4, 5, -1]), boss: false, tim: '', nhom: '' };
@@ -209,6 +216,7 @@ let quet = null; // {x,z,r} đang hỏi; ketQua giữ phần đã nhận
 let ds = [], info = null, the = 0; // the: đổi chiều hoặc vùng quét thì bỏ câu trả lời cũ
 let nhiet = { o: new Map(), biome: {}, co: false }, ban = 0; // ban: tăng khi dữ liệu tô địa hình đổi
 let chon = null, diem = null, tpCho = '';
+let may = [], chonM = null, cumMay = []; // máy farm: của chung nên hiện cả ở vùng chưa ai tới
 const nhin = { x: 0, z: 0, s: 0.12 };
 
 // ---------- Gọi API ----------
@@ -620,6 +628,8 @@ function veThat() {
 
   dauVe = []; anBot = 0;
   for (const p of nguoiO()) nhanCoDinh.push([sx(p.x) - 30, sz(p.z) - 9, sx(p.x) + 30, sz(p.z) + 26]);
+  cumMay = lop.may ? gomMay() : [];
+  for (const c of cumMay) nhanCoDinh.push([c.x - 14, c.y - 34, c.x + 14, c.y + 2]);
   if (lop.ct) veCongTrinh(nhanCoDinh);
 
   const sinh = diemSinh();
@@ -647,6 +657,7 @@ function veThat() {
     g.font = '700 20px system-ui,sans-serif'; chu('★', x, y - 16, '#ffd54a');
     g.font = '700 12px system-ui,sans-serif'; chu(kq.ten.join(' · '), x, y - 36, '#ffd54a');
   }
+  veMay(nhanCoDinh);
   for (const p of nguoiO()) {
     const x = sx(p.x), y = sz(p.z);
     g.fillStyle = '#000'; g.fillRect(x - 8, y - 8, 16, 16);
@@ -701,6 +712,112 @@ function veCongTrinh(nhanCoDinh) {
     for (const [mau, day] of [['#000d', 6], ['#fff', 2.5]]) { g.strokeStyle = mau; g.lineWidth = day; g.beginPath(); g.arc(x, y, 19, 0, 7); g.stroke(); }
     g.font = '700 13px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; chu(chon.ten, x, y - 26);
   }
+}
+
+// ---------- Máy farm: ghim xanh ngọc có bánh răng, khác hẳn dấu công trình ----------
+const khoaMay = m => m.ten + '|' + m.chieu + '|' + m.x + ',' + m.z;
+// chuỗi rỗng = không có gì để nói (trang công khai không biết máy chạy hay tắt)
+const trangThaiMay = m => m.chuaNap ? 'chưa nạp, không ai ở gần' : m.chay != null ? (m.chay ? 'đang chạy' : 'đang tắt') : QT ? 'tự chạy khi có người' : '';
+const ghimMay = m => m.chuaNap ? false : m.chay;
+/** Ghim có mũi nhọn ở gốc toạ độ; đặc = đang chạy, rỗng = đang tắt. so > 1 là nhiều máy chụm một chỗ. */
+function veGhim(g, chay, so) {
+  const mau = '#00e5ff';
+  g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(-4, -8, -12, -11, -12, -19); g.arc(0, -19, 12, Math.PI, 0); g.bezierCurveTo(12, -11, 4, -8, 0, 0); g.closePath();
+  g.lineWidth = 4; g.strokeStyle = '#000d'; g.stroke();
+  g.fillStyle = chay === false ? '#0b0c0e' : mau; g.fill();
+  g.lineWidth = 2; g.strokeStyle = mau; g.stroke();
+  const net = chay === false ? mau : '#00252b';
+  if (so > 1) { g.fillStyle = net; g.font = '800 13px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(so, 0, -18.5); return; }
+  g.strokeStyle = net; g.lineWidth = 2.6;
+  g.beginPath(); g.arc(0, -19, 4.2, 0, 7); g.stroke();
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; g.beginPath(); g.moveTo(Math.cos(a) * 5, -19 + Math.sin(a) * 5); g.lineTo(Math.cos(a) * 8, -19 + Math.sin(a) * 8); g.stroke(); }
+}
+function bieuTuongMay(chay) {
+  const c = document.createElement('canvas'), d = DPR();
+  c.width = 28 * d; c.height = 34 * d;
+  const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 14 * d, 32 * d);
+  veGhim(g, chay, 1);
+  return c;
+}
+/** Máy đứng sát nhau trên màn hình thì gộp một ghim có số; máy đang chọn luôn đứng riêng. */
+function gomMay() {
+  const ra = [];
+  for (const m of may.filter(m => m.chieu === chieu).sort((a, b) => (b === chonM) - (a === chonM))) {
+    const x = sx(m.x), y = sz(m.z), c = ra.find(c => c.m[0] !== chonM && Math.hypot(c.x - x, c.y - y) < 24);
+    if (c) c.m.push(m); else ra.push({ x, y, m: [m] });
+  }
+  return ra;
+}
+function veMay(nhanCoDinh) {
+  const hop = [...nhanCoDinh];
+  for (let i = cumMay.length - 1; i >= 0; i--) {
+    const c = cumMay[i], m = c.m[0];
+    if (c.x < -20 || c.y < -20 || c.x > W + 20 || c.y > H + 40) continue;
+    g.save(); g.translate(c.x, c.y);
+    if (m === chonM) { g.beginPath(); g.arc(0, -19, 17, 0, 7); g.lineWidth = 5; g.strokeStyle = '#000d'; g.stroke(); g.lineWidth = 2.5; g.strokeStyle = '#fff'; g.stroke(); }
+    veGhim(g, c.m.some(q => ghimMay(q) !== false), c.m.length);
+    g.restore();
+    const ten = c.m.length > 1 ? c.m.length + ' máy farm' : m.ten;
+    g.font = '700 12px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    const rong = g.measureText(ten).width, h = [c.x - rong / 2 - 3, c.y + 4, c.x + rong / 2 + 3, c.y + 20];
+    if (m !== chonM && hop.some(q => h[0] < q[2] && h[2] > q[0] && h[1] < q[3] && h[3] > q[1])) continue;
+    hop.push(h); chu(ten, c.x, c.y + 16, '#7ff3ff');
+  }
+}
+function veDsMay() {
+  const t = $('dsmay'), giuFocus = document.activeElement?.closest('#dsmay') ? document.activeElement.dataset.k : null;
+  t.textContent = '';
+  for (const m of may) {
+    const b = nut(null, () => chonMay(m, true), chonM === m ? 'chon' : ''), c = el('span'), phu = el('span', null, 'phu');
+    b.dataset.k = khoaMay(m);
+    if (trangThaiMay(m)) phu.append(el('span', trangThaiMay(m), m.chay ? 'chay' : ''), ' · ');
+    phu.append(m.x + ', ' + m.y + ', ' + m.z + ' · ' + (TEN_CHIEU[m.chieu] || m.chieu));
+    c.append(el('span', m.ten, 'ten'), phu);
+    b.append(bieuTuongMay(ghimMay(m)), c);
+    const li = el('li'); li.append(b); t.append(li);
+    if (giuFocus === b.dataset.k) b.focus({ preventScroll: true });
+  }
+  $('mucmay').hidden = !may.length;
+  $('demmay').textContent = may.length;
+}
+function chonMay(m, dua) {
+  // máy ở chiều khác thì đổi chiều trước
+  if (m.chieu !== chieu) { $('chieu').value = m.chieu; if ($('chieu').value !== m.chieu) return; $('chieu').onchange(); }
+  if (!lop.may) { lop.may = true; capNhatLop(); }
+  chon = null; chonM = m; diem = null; docDiem(null);
+  veThe(); veDsMay(); veDanhSach();
+  if (dua) { mo(false); bayToi(m.x, m.z, Math.max(nhin.s, 1.5)); }
+  ve();
+}
+function veTheMay(m) {
+  const box = $('the');
+  box.dataset.k = khoaMay(m); box.textContent = ''; box.hidden = false;
+  const dau = el('div', null, 'dau'), giua = el('div'), nhan = el('div', null, 'hang');
+  giua.style.flex = '1';
+  const h1 = el('h1', m.ten); h1.style.marginBottom = '6px';
+  nhan.append(el('span', 'Máy farm dùng chung', 'the-nhan'));
+  if (trangThaiMay(m)) nhan.append(el('span', trangThaiMay(m), m.chay ? 'the-nhan chay' : 'the-nhan'));
+  giua.append(h1, nhan);
+  const x = nut('✕', dongThe, 'dong'); x.setAttribute('aria-label', 'Đóng thẻ');
+  dau.append(bieuTuongMay(ghimMay(m)), giua, x);
+  const than = el('div', null, 'than'), muc = (ten, con) => { const s = el('div'), h = el('h2', ten); h.style.marginBottom = '5px'; s.append(h, con); than.append(s); };
+  muc('Toạ độ', el('div', 'x ' + m.x + ', y ' + m.y + ', z ' + m.z + ' · ' + (TEN_CHIEU[m.chieu] || m.chieu), 'so nho'));
+  muc('Cách tới', el('div', m.cot ? 'Chuột phải vào một cột dịch chuyển bất kỳ rồi chọn «' + m.ten + '».' : 'Máy này chưa có cột dịch chuyển: đi tới toạ độ trên.', 'nho'));
+  if (m.cachDung.length) { const u = el('ol'); for (const d of m.cachDung) u.append(el('li', d)); muc('Cách dùng', u); }
+  const hd = el('div', null, 'hanhdong'), ghi = el('div', null, 'ghi'), at = m.x + ' ' + m.y + ' ' + m.z;
+  ghi.setAttribute('role', 'status');
+  hd.append(nut('Chép toạ độ', async () => { try { await navigator.clipboard.writeText(at); ghi.textContent = 'Đã chép ' + at; } catch { prompt('Chép toạ độ:', at); } }), ghi);
+  box.append(dau, than, hd);
+  anHien();
+}
+async function hoiMay() {
+  const j = await goi(API.may);
+  const moi = (j.may || []).sort((a, b) => a.ten.localeCompare(b.ten, 'vi'));
+  if (JSON.stringify(moi) === JSON.stringify(may)) return;
+  may = moi;
+  if (chonM) { const k = khoaMay(chonM); chonM = may.find(m => khoaMay(m) === k) || null; veThe(); }
+  veDsMay(); ve();
 }
 
 // ---------- Dữ liệu suy ra ----------
@@ -776,15 +893,17 @@ function capNhatDs() {
 // ---------- Thẻ công trình ----------
 const mang = v => v == null ? [] : Array.isArray(v) ? v : [v];
 function chonCt(p, dua) {
-  chon = p; diem = null; docDiem(null);
+  chon = p; chonM = null; diem = null; docDiem(null);
+  veDsMay();
   if (dua) { mo(false); const s = Math.max(nhin.s, .3); bayToi(p.x, p.z, s); }
   veThe(); veDanhSach(); ve();
 }
-function dongThe() { chon = null; $('the').hidden = true; anHien(); veDanhSach(); ve(); map.focus({ preventScroll: true }); }
+function dongThe() { chon = chonM = null; $('the').hidden = true; anHien(); veDanhSach(); veDsMay(); ve(); map.focus({ preventScroll: true }); }
 // thẻ mở che chỗ của nút thu phóng và ô thông tin điểm
 function anHien() { const che = !$('the').hidden; $('app').classList.toggle('xemthe', che); $('thuphong').hidden = che; $('giai').hidden = che && W < 900; if (che) $('doc').hidden = true; }
 function veThe() {
   const box = $('the'), p = chon;
+  if (chonM) { veTheMay(chonM); return; }
   if (!p) { box.hidden = true; anHien(); return; }
   const m = ct.ct[p.id], ho = m && ct.ho?.[m.ho], tc = p.cap >= 0 ? ct.toiThieu?.[p.cap] : null;
   const cu = box.dataset.k === p.id + p.x + ',' + p.z ? box.querySelector('.than')?.scrollTop : 0;
@@ -959,7 +1078,8 @@ function veGiai() {
     box.append(k);
   }
   if (veNen()) ghi('Vân chéo: chưa có dữ liệu' + (QT ? '.' : ' (chưa khám phá).'));
-  if (!lop.dia && !lop.biome && !lop.ct) ghi('Bật ít nhất một lớp ở phía trên.');
+  if (lop.may && may.length) { tieu('Máy farm'); const k = el('div', null, 'kh'); for (const [chay, t] of QT ? [[true, 'Đang chạy'], [false, 'Đang tắt hoặc chưa nạp']] : [[true, 'Máy farm']]) { const r = el('div'); r.append(bieuTuongMay(chay), el('span', t)); k.append(r); } box.append(k); }
+  if (!lop.dia && !lop.biome && !lop.ct && !lop.may) ghi('Bật ít nhất một lớp ở phía trên.');
 }
 
 // ---------- Trạng thái trên màn hình ----------
@@ -1003,13 +1123,13 @@ function dongTrangThai() {
   bar.hidden = !info || info.xong || !sanSang;
   if (info) {
     bar.firstChild.style.width = Math.floor(info.tienDo * 100) + '%';
-    k.textContent = (info.xong ? 'Đã quét xong' : 'Đang quét ' + Math.floor(info.tienDo * 100) + '%') + ' · ' + trongSo(ds.length) + ' công trình trong ' + trongSo(info.r) + ' khối quanh ' + info.x + ', ' + info.z + (QT && (tt?.hatGiong || info.seed) ? ' · hạt giống ' + (tt?.hatGiong || info.seed) : '') + (QT ? '' : ' · chỉ vùng đã khám phá, cập nhật trễ 30-60 phút');
+    k.textContent = (info.xong ? 'Đã quét xong' : 'Đang quét ' + Math.floor(info.tienDo * 100) + '%') + ' · ' + trongSo(ds.length) + ' công trình trong ' + trongSo(info.r) + ' khối quanh ' + info.x + ', ' + info.z + (QT && (tt?.hatGiong || info.seed) ? ' · hạt giống ' + (tt?.hatGiong || info.seed) : '') + (QT ? '' : tt?.mo ? ' · đang mở toàn bản đồ' : ' · chỉ vùng đã khám phá, cập nhật trễ 30-60 phút');
     if (info.cat) k.append(el('div', 'Danh sách bị cắt bớt vì quá nhiều. Giảm bán kính để thấy đủ.', 'xau'));
   } else k.textContent = sanSang === false ? 'Cần server chạy để quét.' : loiCuoi || 'Đang tìm tâm quét…';
 }
 
 // ---------- Vòng cập nhật ----------
-const luc = { tt: 0, tam: 0, ds: 0, nhiet: 0 }, dangHoi = {};
+const luc = { tt: 0, tam: 0, ds: 0, nhiet: 0, may: 0 }, dangHoi = {};
 async function mot(ten, fn) {
   if (dangHoi[ten]) return;
   dangHoi[ten] = true;
@@ -1028,6 +1148,8 @@ async function hoiTrangThai() {
 }
 async function hoiTam() {
   const j = await goi(API.tam);
+  // chủ server vừa đổi công tắc bản đồ: bỏ các ô đã tải để tải lại đúng luật mới
+  if (tt && tt.mo !== j.mo) O.clear();
   const lanDau = !tt, cu = JSON.stringify([tt?.nguoi, tt?.canCu, tt?.khanhThanh, tt?.kyQuan, tt?.doKho, tt?.ngay]);
   tt = j;
   const s = $('chieu'), ids = (j.chieuCo || []).filter(id => !id.startsWith('mcendgame:'));
@@ -1080,7 +1202,7 @@ async function hoiDs() {
   const moi = (j.ds || []).map(p => lamGiau({ id: p.id, tenGoc: p.ten, nhom: p.nhom, x: p.x, z: p.z, boss: p.boss, daSinh: !!p.daSinh }));
   if (tu === 0) ds = moi; else ds.push(...moi);
   info = { x: j.x, z: j.z, r: j.r, xong: j.xong, tienDo: j.xong ? 1 : j.tienDo || 0, cat: !!j.cat, seed: j.seed, canCu: j.canCu, nguoi: j.nguoi, diemSinh: j.diemSinh, luc: Date.now() };
-  if (lanDau && !QT) { nhin.x = j.x; nhin.z = j.z; }
+  if (lanDau && !QT && !chonM) { nhin.x = j.x; nhin.z = j.z; }
   if (chon) chon = ds.find(p => p.id === chon.id && p.x === chon.x && p.z === chon.z) || chon;
   if (moi.length || lanDau || tu === 0) capNhatDs(); else if (info.xong) veDanhSach();
   dongTrangThai(); capNhatPhu();
@@ -1109,10 +1231,11 @@ function nhip() {
     luc.ds = now;
     mot('ds', hoiDs);
   }
+  if (now - luc.may > 15000) { luc.may = now; mot('may', hoiMay); }
   if (now - luc.nhiet > (lop.dia && lop.kieu !== 'cao' ? 10000 : 60000)) { luc.nhiet = now; mot('nhiet', hoiNhiet); }
   bomO();
 }
-function batDau() { tt = null; info = null; ds = []; quet = null; luc.tt = luc.tam = luc.ds = luc.nhiet = 0; nhip(); }
+function batDau() { tt = null; info = null; ds = []; quet = null; luc.tt = luc.tam = luc.ds = luc.nhiet = luc.may = 0; nhip(); }
 
 // ---------- Kéo, chụm, lăn ----------
 const ngon = new Map();
@@ -1152,7 +1275,7 @@ map.onpointerdown = e => {
 };
 map.onpointermove = e => {
   const nay = cho(e), truoc = ngon.get(e.pointerId);
-  if (!truoc) { if (e.pointerType === 'mouse' && !chon) docDiem({ x: tx(nay.x), z: tz(nay.y) }); return; }
+  if (!truoc) { if (e.pointerType === 'mouse' && !chon && !chonM) docDiem({ x: tx(nay.x), z: tz(nay.y) }); return; }
   if (ngon.size === 1) {
     const g0 = batDauNgon.get(e.pointerId);
     di = Math.max(di, Math.hypot(nay.x - g0.x, nay.y - g0.y));
@@ -1189,10 +1312,17 @@ map.onpointercancel = e => { ngon.delete(e.pointerId); map.classList.remove('keo
 map.onpointerleave = e => { if (e.pointerType === 'mouse' && !ngon.size) docDiem(diem); };
 function chamBanDo(at, loai) {
   let gan = null, xa = loai === 'mouse' ? 16 : 24;
+  const c = cumMay.find(c => Math.hypot(c.x - at.x, c.y - 19 - at.y) < xa);
+  if (c) {
+    mo(false);
+    // ghim gộp: phóng vào cho tách ra; đã phóng hết cỡ mà vẫn chồng thì mở máy đầu
+    if (c.m.length > 1 && nhin.s < 4) phongEm(3, c.x, c.y); else chonMay(c.m[0], false);
+    return;
+  }
   for (const q of dauVe) { const d = Math.hypot(q.x - at.x, q.y - at.y); if (d < xa) { gan = q.p; xa = d; } }
   mo(false);
   if (gan) { chonCt(gan, false); if (Math.abs(sx(gan.x) - W / 2) > W * .2 || matchMedia('(max-width:760px)').matches) bayToi(gan.x, gan.z, nhin.s); return; }
-  if (chon) { dongThe(); return; }
+  if (chon || chonM) { dongThe(); return; }
   if (matchMedia('(max-width:760px)').matches) $('giai').open = false;
   hoiDiem(tx(at.x), tz(at.y));
 }
@@ -1210,11 +1340,11 @@ map.onkeydown = e => {
   else if (e.key === '-') phongEm(1 / 1.5, W / 2, H / 2);
   else if (e.key === 'Enter') hoiDiem(nhin.x, nhin.z);
 };
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (chon) dongThe(); else { diem = null; docDiem(null); mo(false); ve(); } } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (chon || chonM) dongThe(); else { diem = null; docDiem(null); mo(false); ve(); } } });
 
 // ---------- Nút ----------
 function mo(v) { $('ben').classList.toggle('mo-ra', v); $('tay').setAttribute('aria-expanded', v); $('taymui').textContent = v ? '▼' : '▲'; }
-$('tay').onclick = () => { const v = !$('ben').classList.contains('mo-ra'); mo(v); if (v && chon) dongThe(); };
+$('tay').onclick = () => { const v = !$('ben').classList.contains('mo-ra'); mo(v); if (v && (chon || chonM)) dongThe(); };
 function capNhatLop() {
   document.querySelectorAll('[data-lop]').forEach(b => b.setAttribute('aria-pressed', !!lop[b.dataset.lop]));
   document.querySelectorAll('[data-kieu]').forEach(b => {
@@ -1242,7 +1372,7 @@ $('to').onclick = () => phongEm(1.6, W / 2, H / 2);
 $('nho').onclick = () => phongEm(1 / 1.6, W / 2, H / 2);
 $('vetam').onclick = () => { if (!quet) return; dungBay(); nhin.x = info?.x ?? quet.x; nhin.z = info?.z ?? quet.z; khopKhung(); ve(); henGiai(); };
 $('chieu').onchange = () => {
-  chieu = $('chieu').value; diem = null; docDiem(null);
+  chieu = $('chieu').value; chonM = null; diem = null; docDiem(null); veDsMay();
   nhiet = { o: new Map(), biome: {}, co: false }; luc.nhiet = 0;
   batDauQuet(); capNhatLop(); nhip();
 };
@@ -1266,7 +1396,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { lu
   if (QT) khoa(true);
   capNhatPhu();
   try {
-    const r = await fetch('/ban-do/ct.json', { signal: AbortSignal.timeout(15000) });
+    const r = await fetch('/map/ct.json', { signal: AbortSignal.timeout(15000) });
     if (r.ok) { const j = await r.json(); ct = { capTen: j.capTen || TEN_CAP, ho: j.ho || {}, ct: j.ct || {}, toiThieu: j.toiThieu || [] }; }
   } catch {}
   ds.forEach(lamGiau);

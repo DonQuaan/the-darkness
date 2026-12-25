@@ -1,5 +1,5 @@
 #!/bin/bash
-# Client thật với gói tải từ files.example.com, vào thẳng example.com qua đường hầm thật. Chạy TRONG máy thử (standard-3 là đủ), cần client.sh và thu_client.py ở /opt/client:
+# Client thật với gói tải từ pack.example.com, vào thẳng example.com qua đường hầm thật. Chạy TRONG máy thử (standard-3 là đủ), cần client.sh và thu_client.py ở /opt/client:
 #   for f in client.sh:maythu/client.sh thu_client.py:thu_client.py; do tools/maythu.sh day h5 tools/${f#*:} /opt/client/${f%%:*}; done; tools/maythu.sh day h5 tools/maythu/that.sh /tmp/that.sh
 #   tools/maythu.sh chay h5 'URL_HAM=wss://your-game-worker.your-subdomain.workers.dev.invalid/play bash /tmp/that.sh KiemTraDQ' 900
 sed -i "s#http://\(archive\|security\).ubuntu.com#http://azure.archive.ubuntu.com#g" /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null

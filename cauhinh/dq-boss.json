@@ -2,6 +2,15 @@
   "_": "Mod dq-boss: 12 boss. Sửa xong gõ /boss tailai (op). heSo* nhân cho mọi boss. mauMoiNguoi: mỗi người đánh thêm thì máu cộng thêm bấy nhiêu lần máu gốc. mauMoiBanMoi: khi trong đội có người từng hạ boss đó, mỗi bạn chưa hạ chỉ cộng thêm bấy nhiêu lần máu gốc (công tắc g10). tranMoiDonPhanTram: một đòn không lấy quá chừng này phần trăm máu tối đa. boss.<mã>: bat = false để tắt hẳn, mau = máu gốc cho 1 người, satThuong = hệ số sát thương riêng.",
   "heSoMau": 1.0,
   "heSoSatThuong": 1.0,
+  "liDon": {
+    "_": "Lì Đòn. Trong MỘT trận boss, ai chết từ lần thứ tuLanChet trở đi thì quái của trận đó đánh riêng người ấy nhẹ đi moiLanPhanTram phần trăm, mỗi lần chết thêm lại cộng bấy nhiêu, không quá tranPhanTram; hết trận là hết, không đổi phần thưởng. motMinh: trận chỉ có một người thì đòn nhân với số này (1 = như cũ); motMinhSauGiay: từng có người thứ hai trong sân thì phải vắng họ chừng này giây mới tính là một mình. cheHoiSinhGiay: chết trong trận rồi trở lại sân thì chừng này giây quái của trận không nhắm, không làm đau; đánh trúng một đòn là hết (0 = tắt).",
+    "tuLanChet": 2,
+    "moiLanPhanTram": 8,
+    "tranPhanTram": 50,
+    "motMinh": 0.8,
+    "motMinhSauGiay": 60,
+    "cheHoiSinhGiay": 5
+  },
   "mauMoiNguoi": 0.45,
   "nguoiToiDa": 6,
   "toiDaTran": 3,

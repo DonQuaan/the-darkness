@@ -50,7 +50,7 @@ def doc_jar(nguon_cu):
             elif n.startswith("META-INF/jars/") and n.endswith(".jar"):
                 add(zipfile.ZipFile(io.BytesIO(z.read(n))))
 
-    add(zipfile.ZipFile(ROOT / "bridge/lib/server-26.4.1.jar"))
+    add(zipfile.ZipFile(ROOT / "mod/lib/server-26.4.1.jar"))
     for j in sorted((ROOT / MODS).glob("*.jar")) + sorted((ROOT / MODS.replace("mods", "datapacks")).glob("*.zip")):
         add(zipfile.ZipFile(j))
     for d in sorted((ROOT / "datapacks").iterdir()):

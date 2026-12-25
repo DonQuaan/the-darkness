@@ -16,7 +16,7 @@ sys.path.insert(0, str(DAY))
 import thu
 from build import doc, doc_nbt
 
-RES = DAY.parent.parent / "mod" / "may" / "res" / "data" / "dqmay" / "may"
+RES = DAY.parent.parent / "mod" / "res" / "data" / "dqmay" / "may"
 KIEM = 'netherite_sword[enchantments={"minecraft:sharpness":5,"minecraft:looting":3,"minecraft:sweeping_edge":3}]'
 # goc: góc máy (y None = lấy theo mặt đất, cộng dy). do: món đếm sản lượng. it: ít nhất bao nhiêu món mỗi giờ. tick: đo bao lâu. tu_doi: rêu, đá, cây trong máy tự đổi khối nên chỉ đếm, không chấm
 CHO = {

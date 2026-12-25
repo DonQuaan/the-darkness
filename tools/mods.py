@@ -231,4 +231,4 @@ if __name__ == "__main__":
         shutil.copyfile(nguon, thu_muc / ten)
     elif not (thu_muc / ten).is_file():
         raise SystemExit(f"thieu goi hinh Arcana: {nguon}")
-    dong_goi(client, lock["client"], ROOT / "tunnel" / "dist", ROOT / "them-client", goi, goi_lock)
+    dong_goi(client, lock["client"], ROOT / "mod" / "dist", ROOT / "them-client", goi, goi_lock)

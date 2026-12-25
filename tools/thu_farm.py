@@ -315,7 +315,7 @@ def prep():
     # gốc đối chứng: bản sao thu.sh + jar v0.11.0 + quantri của v0.11.0 + datapack v0.11.0
     if BASE.exists():
         shutil.rmtree(BASE)
-    for d in ("tools", "server-mods", "bridge/dist", "datapacks", "cauhinh", "seed"):
+    for d in ("tools", "server-mods", "mod/dist", "datapacks", "cauhinh", "seed"):
         (BASE / d).mkdir(parents=True, exist_ok=True)
     shutil.copy2(ROOT / "tools" / "thu.sh", BASE / "tools" / "thu.sh")
     shutil.copy2(ROOT / "entry.sh", BASE / "entry.sh")
@@ -342,7 +342,7 @@ def prep():
     for n in sorted(chosen):
         shutil.copy2(allj[n], BASE / "server-mods" / n)
     jar = run(["git", "-C", str(ROOT), "show", "v0.11.0:bridge/dist/quantri-1.2.0.jar"], binary=True, check=True).stdout
-    (BASE / "bridge" / "dist" / "quantri-1.2.0.jar").write_bytes(jar)
+    (BASE / "mod" / "dist" / "quantri-1.2.0.jar").write_bytes(jar)
     tar = run(["git", "-C", str(ROOT), "archive", "v0.11.0", "datapacks"], binary=True, check=True).stdout
     with __import__("tarfile").open(fileobj=io.BytesIO(tar)) as t:
         t.extractall(BASE, filter='data')
@@ -401,8 +401,8 @@ class Srv:
 
     def snapshot(self):
         mods = sorted(p.name for p in (self.root / "server-mods").glob("*.jar"))
-        info = {"server": self.name, "mods": len(mods), "quantri": [p.name for p in (self.root / "bridge" / "dist").glob("*.jar")],
-                "quantri_sha": [sh256(p)[:12] for p in (self.root / "bridge" / "dist").glob("*.jar")],
+        info = {"server": self.name, "mods": len(mods), "quantri": [p.name for p in (self.root / "mod" / "dist").glob("*.jar")],
+                "quantri_sha": [sh256(p)[:12] for p in (self.root / "mod" / "dist").glob("*.jar")],
                 "cauhinh_files": len(list((self.root / "cauhinh").rglob("*"))) if (self.root / "cauhinh").exists() else 0,
                 "time": time.strftime("%Y-%m-%d %H:%M:%S")}
         (RES / f"snapshot-{self.tag}.json").write_text(json.dumps(info, indent=1), encoding="utf-8")

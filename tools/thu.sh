@@ -38,7 +38,7 @@ up)
     ngu 10
   done
   [ "${OK:-0}" = 1 ] || { echo "het cho, goi lai sau"; exit 75; }
-  W bash -c 'set -e; d=/opt/thu/$1; r=$2; rm -rf "${d:?}"; mkdir -p "$d"/{mods,seed,datapacks,cauhinh}; cp "$r/${6:-server-mods}"/*.jar "$r"/bridge/dist/*.jar "$d/mods/"; for j in "$r"/mod/*/dist/*.jar; do [ -f "$j" ] && cp "$j" "$d/mods/"; done; cp -r "$r"/datapacks/. "$d/datapacks/"; cp -r "$r"/cauhinh/. "$d/cauhinh/"; cp "$r/entry.sh" "$d/"; chmod +x "$d/entry.sh"; [ "$3" = 1 ] || cp -r "${5:-$r/seed}"/. "$d/seed/"; [ -z "$4" ] || cp "$4"/*.jar "$d/mods/"' _ "$T" "$V" "$MOI" "$THEM" "$GOC" "${THU_MODS:-}" || { W rmdir /tmp/thu.khoa; exit 1; }
+  W bash -c 'set -e; d=/opt/thu/$1; r=$2; rm -rf "${d:?}"; mkdir -p "$d"/{mods,seed,datapacks,cauhinh}; cp "$r/${6:-server-mods}"/*.jar "$r"/mod/dist/*.jar "$d/mods/"; cp -r "$r"/datapacks/. "$d/datapacks/"; cp -r "$r"/cauhinh/. "$d/cauhinh/"; cp "$r/entry.sh" "$d/"; chmod +x "$d/entry.sh"; [ "$3" = 1 ] || cp -r "${5:-$r/seed}"/. "$d/seed/"; [ -z "$4" ] || cp "$4"/*.jar "$d/mods/"' _ "$T" "$V" "$MOI" "$THEM" "$GOC" "${THU_MODS:-}" || { W rmdir /tmp/thu.khoa; exit 1; }
   E=(); for x in ${THU_ENV:-}; do E+=(-e "$x"); done
   # Không dùng cờ Aikar khi thử: AlwaysPreTouch chiếm trọn heap ngay lúc bật
   D run -d "${E[@]}" -e USE_AIKAR_FLAGS=false -e JVM_XX_OPTS="-XX:+UseSerialGC -XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=25" -e INIT_MEMORY=1G -e MAX_MEMORY="${THU_HEAP:-3G}" --name "thu-$T" --label mcthu --memory "${THU_NHO:-5g}" --cpus 6 -e MEMORY="${THU_HEAP:-3G}" -e DIFFICULTY=normal -e SEED=0 -e BRIDGE_TOKEN=local-test-token-000000 \

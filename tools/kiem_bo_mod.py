@@ -29,11 +29,11 @@ dang = {p.name for p in (ROOT / "server-mods").glob("*.jar")}
 if can != dang:
     loi.append(f"server-mods/ khac mods.lock.json: thieu {sorted(can - dang)}, thua {sorted(dang - can)}")
 
-game = sorted((ROOT / "bridge" / "lib").glob("server-*.jar"))
+game = sorted((ROOT / "mod" / "lib").glob("server-*.jar"))
 if not game:
-    loi.append("thieu bridge/lib/server-*.jar (cong trinh cua Minecraft)")
+    loi.append("thieu mod/lib/server-*.jar (cong trinh cua Minecraft)")
 for p in [*game, *(ROOT / "server-mods").glob("*.jar"), *(ROOT / "server-datapacks").glob("*.zip"),
-          *(ROOT / "bridge" / "dist").glob("*.jar"), *ROOT.glob("mod/*/dist/*.jar")]:
+          *(ROOT / "mod" / "dist").glob("*.jar")]:
     with zipfile.ZipFile(p) as z:
         doc_zip(z)
 for p in (ROOT / "datapacks").rglob("*.json"):

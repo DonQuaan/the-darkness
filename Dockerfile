@@ -9,7 +9,7 @@ ENV EULA=TRUE TYPE=FABRIC VERSION=26.4.1 \
     DIFFICULTY=easy MODE=survival ALLOW_FLIGHT=true \
     ENABLE_WHITELIST=false ENFORCE_WHITELIST=false SPAWN_PROTECTION=0 ENFORCE_SECURE_PROFILE=false ONLINE_MODE=false \
     REMOVE_OLD_MODS=TRUE PAUSE_WHEN_EMPTY_SECONDS=-1 \
-    MOTD="Server ban be"
+    MOTD="The Darkness"
 
 # Tải sẵn Minecraft + Fabric vào image: lúc bật không phụ thuộc mạng ngoài. Chạy thử một lần với eula=false để launcher tải đủ rồi tự thoát.
 RUN mkdir -p /opt/san && cd /opt/san \
@@ -24,18 +24,8 @@ COPY server-mods/[A-Ca-c]* /mods/
 COPY server-mods/[D-Hd-h]* /mods/
 COPY server-mods/[I-Pi-p]* /mods/
 COPY server-mods/[Q-Zq-z]* /mods/
-# Mod quản trị tự viết (mã nguồn: bridge/)
-COPY bridge/dist /mods
-# dq-chung là thư viện chung: thiếu nó thì Fabric không bật server
-COPY mod/chung/dist /mods
-COPY mod/boss/dist /mods
-COPY mod/quai/dist /mods
-COPY mod/canbang/dist /mods
-COPY mod/raid/dist /mods
-COPY mod/may/dist /mods
-COPY mod/toiuu/dist /mods
-COPY mod/duan/dist /mods
-COPY mod/ruong/dist /mods
+# Mod tự viết của server, một jar duy nhất (mã nguồn: mod/)
+COPY mod/dist /mods
 COPY datapacks /datapacks
 # Cấu hình mod của mình, đè lên /data/config mỗi lần bật
 COPY cauhinh /cauhinh

@@ -1,10 +1,10 @@
-"""Dựng thư mục tai/ cho trang tải mod files.example.com: danh sách mod, bộ cài .bat/.ps1, mod đường hầm, .mrpack.
+"""Dựng thư mục tai/ cho trang tải mod pack.example.com: danh sách mod, bộ cài .bat/.ps1, mod đường hầm, .mrpack.
 Chạy lại mỗi khi đổi mod, sau tools/mods.py --chi-client; hoặc chạy cả chuỗi: npm run deploy:tai
 
 Dùng: python -X utf8 tools/goi_cai.py
 Gói hình/shader đi kèm (nếu có): đặt vào them-client/resourcepacks hoặc them-client/shaderpacks.
 """
-import datetime, hashlib, html, json, pathlib, shutil, urllib.request, zipfile
+import datetime, hashlib, html, io, json, pathlib, re, shutil, urllib.request, zipfile
 
 from goi_client import BAN_CAN, GOI_TUY_CHON, MC, PACK_VERSION, LOADER as FABRIC, bo_cai, goi_lech
 
@@ -24,19 +24,16 @@ def kem(tep, path, vao=files, **co):
     data = tep.read_bytes()
     if len(data) > GIOI_HAN:
         raise SystemExit(f"{tep.name} lon hon 25 MB")
-    url = path if path.startswith("config/") else tep.name
+    url = path if path.startswith(("config/", "schematics/")) else tep.name
     (OUT / url).parent.mkdir(parents=True, exist_ok=True)
     (OUT / url).write_bytes(data)
     vao.append({"path": path, "url": url, "size": len(data), "sha512": hashlib.sha512(data).hexdigest(), **co})
 
 
-tunnel = list((ROOT / "tunnel" / "dist").glob("duongham-*.jar"))
-if len(tunnel) != 1:
-    raise SystemExit("can dung 1 jar trong tunnel/dist")
-kem(tunnel[0], "mods/" + tunnel[0].name)
-for m in ("canbang", "ruong"):  # mod tự viết phải có ở cả hai phía
-    for tep in sorted((ROOT / "mod" / m / "dist").glob("*.jar")):
-        kem(tep, "mods/" + tep.name)
+mod = list((ROOT / "mod" / "dist").glob("the-darkness-*.jar"))
+if len(mod) != 1:
+    raise SystemExit("can dung 1 jar trong mod/dist")
+kem(mod[0], "mods/" + mod[0].name)
 for loai in ("resourcepacks", "shaderpacks"):
     for tep in sorted((ROOT / "them-client" / loai).glob("*.zip")):
         kem(tep, f"{loai}/{tep.name}")
@@ -44,6 +41,12 @@ cau_hinh, cau_hinh_ds = ROOT / "them-client" / "config", []  # trường riêng 
 for tep in sorted(cau_hinh.rglob("*")):
     if tep.is_file():
         kem(tep, "config/" + tep.relative_to(cau_hinh).as_posix(), cau_hinh_ds, tuyChon=True, neuChua=True)
+ban_ve, ban_ve_ds = ROOT / "them-client" / "schematics", []  # trường riêng "banVe", cùng lý do với "cauHinh"
+for tep in sorted(ban_ve.rglob("*.litematic")):
+    path = "schematics/" + tep.relative_to(ban_ve).as_posix()
+    if not re.fullmatch(r"schematics/([\w-][\w.-]*/)*[\w-][\w.-]*\.litematic", path):
+        raise SystemExit(f"ten ban ve chi duoc chu, so, gach, cham (khong dau cach): {path}")
+    kem(tep, path, ban_ve_ds, tuyChon=True)
 
 with urllib.request.urlopen(f"https://meta.fabricmc.net/v2/versions/loader/{MC}/{FABRIC}/profile/json", timeout=60) as r:
     fabric = json.load(r)
@@ -53,8 +56,17 @@ goi_nang = {ten_goi[nhe]: ten_goi[nang] for nang, nhe in GOI_TUY_CHON.items()}  
 goi_hinh = [t for t in (f["path"].split("/")[1] for f in files if f["path"].startswith("resourcepacks/")) if t not in goi_nang.values()]
 lech = [t for t in goi_hinh + list(goi_nang.values()) if goi_lech(next(p for p in (ROOT / "client-goi" / t, ROOT / "them-client" / "resourcepacks" / t) if p.is_file()))]
 files.sort(key=lambda f: f["path"])
-ma = hashlib.sha256("".join(f["path"] + f["sha512"] for f in files + cau_hinh_ds).encode()).hexdigest()[:12]
-(OUT / "goi.json").write_text(json.dumps({"id": ma, "minecraft": MC, "fabric": FABRIC, "files": files, "cauHinh": cau_hinh_ds, "goiHinh": goi_hinh, "goiNang": goi_nang, "goiLech": lech, "fabricJson": fabric}), encoding="utf-8")
+ma = hashlib.sha256("".join(f["path"] + f["sha512"] for f in files + cau_hinh_ds + ban_ve_ds).encode()).hexdigest()[:12]
+(OUT / "goi.json").write_text(json.dumps({"id": ma, "minecraft": MC, "fabric": FABRIC, "files": files, "cauHinh": cau_hinh_ds, "banVe": ban_ve_ds, "goiHinh": goi_hinh, "goiNang": goi_nang, "goiLech": lech, "fabricJson": fabric}), encoding="utf-8")
+
+# Bộ cài bản 1.3 còn trên máy bạn bè chỉ nhận ra bản đã cài qua duongham-*.jar. Worker trang tải nối mục này vào goi.json ở tên miền CŨ;
+# jar không có fabric.mod.json nên Fabric bỏ qua, bộ cài mới chạy sau thì cất nó đi như jar thừa.
+dem = io.BytesIO()
+with zipfile.ZipFile(dem, "w") as z:
+    z.writestr(zipfile.ZipInfo("doc.txt", (2026, 1, 1, 0, 0, 0)), "Mod cu da gop vao the-darkness. Tep giu cho de bo cai cu nhan ra may da cai, khong phai mod.\n")
+data = dem.getvalue()
+(OUT / "duongham-da-gop.jar").write_bytes(data)
+(OUT / "goi-cu-them.json").write_text(json.dumps({"path": "mods/duongham-da-gop.jar", "url": "duongham-da-gop.jar", "size": len(data), "sha512": hashlib.sha512(data).hexdigest()}), encoding="utf-8")
 
 for ten, data in bo_cai().items():
     (OUT / ten).write_bytes(data)
@@ -68,10 +80,11 @@ shutil.copy(goi_mr, OUT / goi_mr.name)
 # Ba đường tải phải cho cùng một bộ tệp: build lại jar mà quên đóng gói lại thì người cài tay cứ bị nhắc "Thiếu 1 mod"
 with zipfile.ZipFile(goi_zip) as z:
     co_zip = {i.filename: i for i in z.infolist()}
-    for f in files + cau_hinh_ds:
+    tat_ca = files + cau_hinh_ds + ban_ve_ds
+    for f in tat_ca:
         if f["path"] not in co_zip or hashlib.sha512(z.read(f["path"])).hexdigest() != f["sha512"]:
             raise SystemExit(f"{goi_zip.name} thieu hoac khac {f['path']}: chay lai tools/mods.py --chi-client")
-    thua = [n for n in co_zip if n.startswith(("mods/", "resourcepacks/", "shaderpacks/", "config/")) and not n.endswith("/") and n not in {f["path"] for f in files + cau_hinh_ds}]
+    thua = [n for n in co_zip if n.startswith(("mods/", "resourcepacks/", "shaderpacks/", "config/", "schematics/")) and not n.endswith("/") and n not in {f["path"] for f in tat_ca}]
     if thua or z.read(goi_mr.name) != goi_mr.read_bytes():
         raise SystemExit(f"{goi_zip.name} thua tep hoac mrpack cu: {thua}")
 

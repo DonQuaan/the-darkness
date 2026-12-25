@@ -23,7 +23,7 @@ doi(){ local i; for i in $(seq 1 "$3"); do [ "$(st "$1")" = "$2" ] && return 0; 
 dang_chay(){ npx wrangler deployments list --json 2>/dev/null | J 'd[-1]["versions"][0]["version_id"] if len(d[-1]["versions"])==1 else ""'; }
 tu_bat(){ A -d "{\"autoWake\":$1}" "$U/api/settings" | J 'd["autoWake"]'; }
 # dấu vết của mọi thứ đi vào image và Worker: đổi một byte là phải chuẩn bị lại
-dau(){ find Dockerfile .dockerignore entry.sh server-mods bridge/dist mod/*/dist datapacks cauhinh seed src wrangler.jsonc package.json package-lock.json tsconfig.json -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-16; }
+dau(){ find Dockerfile .dockerignore entry.sh server-mods mod/dist datapacks cauhinh seed src wrangler.jsonc package.json package-lock.json tsconfig.json -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-16; }
 
 kiem(){ # đợi sẵn sàng rồi kiểm; trả về khác 0 nếu có gì sai
   local sai=0 p c
@@ -43,7 +43,7 @@ def kiem(ten, ok, them=""):
     print("DAT " if ok else "HONG", ten, them)
 m = doc("mods"); song = {x["id"]: x["version"] for x in m["data"]}
 kiem("danh sach mod la so lieu song", m.get("live") is True, len(song))
-for f in ["bridge/fabric.mod.json", *glob.glob("mod/*/fabric.mod.json")]:
+for f in ["mod/fabric.mod.json"]:
     x = json.load(open(f, encoding="utf8"))
     kiem("mod " + x["id"], song.get(x["id"]) == x["version"], song.get(x["id"]))
 b = doc("members"); n = len(b["data"]["members"])
@@ -69,10 +69,11 @@ case "$1" in
 chuan-bi)
   can_docker; npx tsc --noEmit || exit 2
   python -I -X utf8 tools/kiem_bo_mod.py || exit 2 # datapack trỏ tới công trình không mod nào có thì server không lên
+  python -I -X utf8 tools/sinh_cach_lam.py --kiem || exit 2 # đổi bộ mod thì mẹo "Làm ở bàn rèn" phải sinh lại
   python -I -X utf8 tools/sua_loot.py --kiem || { echo "bang roi do lech voi bo mod: chay lai python -I -X utf8 tools/sua_loot.py"; exit 2; }
   rm -f "$T/san-sang"; h=$(dau); I="mc-chuan-bi:v$V"
   npx wrangler containers build . -t "$I" > "$T/build.log" 2>&1 || { tail -20 "$T/build.log"; echo "KHONG dung duoc image"; exit 2; }
-  can=$(ls server-mods/*.jar bridge/dist/*.jar mod/*/dist/*.jar | wc -l)
+  can=$(ls server-mods/*.jar mod/dist/*.jar | wc -l)
   # gọi docker trong WSL: docker.exe bản Windows nuốt đầu ra của run
   co=$(MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu-24.04 -u root -e docker run --rm --pull never --entrypoint sh "$I" -c 'ls /mods/*.jar | wc -l' | tr -cd 0-9)
   echo "mod trong image: $co, can $can"; [ "$co" = "$can" ] || { echo "image thieu mod"; exit 2; }

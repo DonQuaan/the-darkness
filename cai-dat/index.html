@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Tải mod vào server example.com</title>
+<title>The Darkness · tải mod vào server example.com</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
 :root{--nen:#fff;--chu:#111;--nho:#595959;--vach:#ddd}
@@ -27,29 +27,27 @@ summary{cursor:pointer;margin-top:1rem}
 details ul{font-size:.92rem}
 </style>
 <main>
-<h1>Tải mod vào server example.com</h1>
-<p class="nho">Gói bản @@BAN@@, Minecraft @@MC@@, Fabric @@FABRIC@@. Cập nhật @@NGAY@@.</p>
-<p><a href="/huong-dan">Hướng dẫn chơi: lộ trình, công thức, boss, raid</a></p>
-<p><a class="tai" href="/ban-do">Bản đồ</a></p>
+<h1>The Darkness</h1>
+<p class="nho">Server Minecraft của nhóm, địa chỉ <b>example.com</b>. Gói bản @@BAN@@, Minecraft @@MC@@, Fabric @@FABRIC@@. Cập nhật @@NGAY@@.</p>
+<ol>
+<li><b>Có launcher</b>: <a href="https://prismlauncher.org/download/">Prism</a>, launcher chính thức (cần tài khoản Microsoft có Minecraft) hoặc <a href="https://llaun.ch">Legacy Launcher</a> (không cần). Mở lên một lần.</li>
+<li><b>Tải file cài rồi mở</b>. Đợi chữ <b>XONG!</b></li>
+<li><b>Vào game</b>: Multiplayer, chọn <b>The Darkness</b> (máy cài từ trước vẫn hiện tên Server bạn bè) (không thấy thì Add Server, địa chỉ example.com).</li>
+</ol>
+<p><a class="tai" href="CaiMod-DQ.bat" download>Tải</a><a class="tai" href="/map">Bản đồ</a><a class="tai" href="/huong-dan">Hướng dẫn</a></p>
+<p><a href="/huong-dan#ban-ve">Bản vẽ máy farm: tải và cách tự xây</a></p>
+<p id="trang-thai" class="nho">File .bat cho Windows 10, 11: tự tìm launcher, tải đủ mod và gói hình rồi đặt đúng chỗ. Mod cũ được cất vào thư mục mods-cu, không bị xoá.</p>
+<p class="nho"><a href="CaiMod-DQ.ps1" download>Bản PowerShell (.ps1)</a>: chuột phải, chọn Run with PowerShell. File cài sẽ tắt Minecraft nên lưu game trước.</p>
 <p><b>Gói mod cũ hơn bản @@CAN@@ không vào được server: phải cài lại.</b></p>
 
-<h2>Chuẩn bị trước</h2>
-<ol>
-<li>Có launcher: <a href="https://prismlauncher.org/download/">Prism</a>, launcher chính thức hoặc <a href="https://llaun.ch">Legacy Launcher</a>. Đăng nhập và mở lên một lần.</li>
-<li>Prism và launcher chính thức cần tài khoản Microsoft có Minecraft. Không có thì dùng Legacy Launcher.</li>
-<li>Trình duyệt báo tệp tải về có thể gây hại thì bấm <b>Giữ lại</b> (Keep).</li>
-</ol>
-
-<h2>Cách 1: tự cài trên Windows</h2>
-<p id="trang-thai">Tải về, mở lên là xong. File tự tìm launcher, tải đủ mod và gói hình rồi đặt đúng chỗ.</p>
-<p><a class="tai" href="CaiMod-DQ.bat" download>Tải file cài (.bat)</a> <a href="CaiMod-DQ.ps1" download style="display:inline-block">Bản PowerShell (.ps1)</a></p>
-<ol>
-<li>Lưu game trước, vì file sẽ tắt Minecraft.</li>
-<li>Mở <b>CaiMod-DQ.bat</b>. Nếu dùng bản .ps1 thì chuột phải, chọn <b>Run with PowerShell</b>.</li>
-<li>Windows hiện bảng xanh "Windows protected your PC" thì bấm <b>More info</b>, rồi <b>Run anyway</b>. Hỏi quyền quản trị thì bấm <b>Yes</b>.</li>
-<li>Đợi chữ <b>XONG!</b> rồi vào chơi.</li>
-</ol>
-<p class="nho">Dùng được với Prism, Legacy, TLauncher và launcher chính thức trên Windows 10, 11. Mod cũ được cất vào thư mục mods-cu, không bị xoá.</p>
+<h2>Lỗi hay gặp</h2>
+<ul>
+<li><div><b>Trình duyệt báo tệp có thể gây hại</b><small>Bấm Giữ lại (Keep)</small></div></li>
+<li><div><b>Bảng xanh "Windows protected your PC"</b><small>Bấm More info, rồi Run anyway. Hỏi quyền quản trị thì bấm Yes</small></div></li>
+<li><div><b>Không vào được server</b><small>Chạy lại file cài để có bộ mod mới nhất, gõ đúng example.com (không thêm cổng)</small></div></li>
+<li><div><b>Game đóng ngay khi mở, báo trùng mod</b><small>Trong thư mục mods còn mod cũ. Chạy lại file cài</small></div></li>
+<li><div><b>Giật, hết bộ nhớ</b><small>Bấm K tắt shader, giảm Render Distance, đóng trình duyệt</small></div></li>
+</ul>
 
 <h2>Cách 2: tải về tự chép</h2>
 <ul>
@@ -60,7 +58,7 @@ details ul{font-size:.92rem}
 <ol>
 <li>Cài Fabric @@FABRIC@@ cho Minecraft @@MC@@ từ <a href="https://fabricmc.net/use/installer/">fabricmc.net</a>.</li>
 <li>Mở thư mục game, xoá hoặc đổi tên thư mục <b>mods</b> cũ.</li>
-<li>Giải nén, chép ba thư mục <b>mods</b>, <b>resourcepacks</b> và <b>shaderpacks</b> vào đó. Thư mục <b>config</b> thì chỉ chép những tệp máy chưa có, đừng đè cài đặt của bạn.</li>
+<li>Giải nén, chép ba thư mục <b>mods</b>, <b>resourcepacks</b> và <b>shaderpacks</b> vào đó. Thư mục <b>config</b> thì chỉ chép những tệp máy chưa có, đừng đè cài đặt của bạn. Có thư mục <b>schematics</b> (bản vẽ máy farm) thì chép luôn.</li>
 <li>Trong game, mở Options, Resource Packs rồi bật các gói hình.</li>
 </ol>
 <p>Gói hình Faithful chỉ bật bản <b>32x</b>. Bản 64x là tuỳ chọn cho máy từ 16 GB RAM; bật 64x thì tắt 32x.</p>

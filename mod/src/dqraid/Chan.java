@@ -1,0 +1,148 @@
+package dqraid;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.ExperienceOrb;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.animal.golem.AbstractGolem;
+import net.minecraft.world.entity.decoration.BlockAttachedEntity;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.VehicleEntity;
+import org.jspecify.annotations.Nullable;
+
+/** Rào chắn: quái raid và boss không đổi khối nào, chỉ làm đau người chơi (và golem, thú đang đánh nó). Dọn đồ mồ côi. */
+public final class Chan {
+	static final String THE = "dqraid";
+	static final String DO = "dqraid.do";
+	/** Thực thể của raid đang sống. Mang tag dqraid mà không ở đây là đồ mồ côi. */
+	static final Set<UUID> song = new HashSet<>();
+	static final Set<Entity> huy = new HashSet<>();
+	/** Quái do con khác gọi ra, nhân ra, thuộc loài có trần trong cả phiên. Sổ đợt không có chúng nên phải đếm riêng. */
+	private static final Set<Mob> keo = new HashSet<>();
+	/** Quái raid (hay boss) đang tick, đang chết. */
+	private static @Nullable Entity tac;
+
+	private Chan() {}
+
+	static boolean cuaRaid(Entity e) {
+		for (String t : e.entityTags()) if (t.startsWith(THE)) return true;
+		return false;
+	}
+
+	/** Của raid hoặc boss: đều không được đụng vào khối. */
+	static boolean cam(Entity e) {
+		if (e == null) return false;
+		for (String t : e.entityTags()) if (t.startsWith(THE) || t.startsWith("dqboss")) return true;
+		return false;
+	}
+
+	public static @Nullable Entity tac(Entity e) {
+		Entity cu = tac;
+		tac = !e.entityTags().isEmpty() && cam(e) ? e : null;
+		return cu;
+	}
+
+	public static void xong(@Nullable Entity cu) {
+		tac = cu;
+	}
+
+	public static boolean chanKhoi() {
+		return tac != null;
+	}
+
+	/** Lửa, độc không mang tên kẻ gây ra nên duocDanh không chặn được: chặn ngay lúc châm, lúc dính. */
+	public static boolean camDot(Entity nan) {
+		return tac != null && tac != nan && !duocNham(nan);
+	}
+
+	/** Quái raid hay boss không được dời chỗ thứ nó không được đụng; dời quái với nhau thì vẫn được. */
+	public static boolean camDoiCho(Entity nan) {
+		return !cam(nan) && camDot(nan);
+	}
+
+	/**
+	 * Nổ, gạt, húc của quái raid hay boss đẩy cả thứ nó không làm đau được (game tính sát thương và lực đẩy riêng): giá treo, dân làng, thú trong nhà
+	 * bị hất đi vài khối, khung và tranh thì rớt luôn. Vật vừa tạo (chưa qua tick nào, đang được đặt vận tốc đầu), đạn và khối rơi không tính.
+	 */
+	public static boolean camDay(Entity nan) {
+		return tac != null && tac != nan && nan.tickCount > 0 && (nan instanceof LivingEntity || nan instanceof VehicleEntity || nan instanceof BlockAttachedEntity) && camDoiCho(nan);
+	}
+
+	/** Đạn, nanh, vex, khối ném... sinh ra trong lúc quái raid đang tick cũng là của raid. */
+	static void khiNap(Entity e) {
+		if (e instanceof ItemEntity || e instanceof ExperienceOrb || e instanceof Player) return;
+		if (Raid.nhanLai(e)) return;
+		if (tac != null && cuaRaid(tac) && !cuaRaid(e)) {
+			e.addTag(DO);
+			if (e instanceof Mob m && CauHinh.tranLoai.containsKey(BeQuai.ma(m))) {
+				if (Raid.dayTran(BeQuai.ma(m))) { // shulker nhân đôi, tinh anh Runeforged gọi đồng loại: cũng không vượt trần
+					huy.add(e);
+					return;
+				}
+				keo.add(m);
+			}
+			song.add(e.getUUID());
+		} else if (!e.entityTags().isEmpty() && cuaRaid(e) && !song.contains(e.getUUID())) {
+			huy.add(e); // không xoá ngay giữa lúc chunk đang nạp
+		}
+	}
+
+	public static boolean duocDanh(Entity nan, DamageSource s) {
+		Entity ai = s.getEntity();
+		Entity dan = s.getDirectEntity();
+		// lửa còn cháy không mang tên ai (phép của quái mod, tên lửa): đang raid thì dân làng, thú, giá treo gần chiến trường không chết cháy
+		if (s.is(DamageTypes.ON_FIRE) && !(nan instanceof Player) && !(nan instanceof Enemy) && !cam(nan) && Raid.gianTran(nan)) {
+			nan.clearFire();
+			return false;
+		}
+		if (!cam(ai) && !cam(dan)) return true; // cả boss và lính của boss, không riêng quái raid
+		return duocNham(nan);
+	}
+
+	public static boolean duocNham(Entity nan) {
+		if (nan instanceof Player) return true;
+		if (cam(nan)) return false;
+		boolean phe = nan instanceof AbstractGolem || nan instanceof OwnableEntity o && o.getOwner() != null;
+		if (!phe || !(nan instanceof Mob m)) return false;
+		return m.getTarget() != null && cam(m.getTarget());
+	}
+
+	/**
+	 * Dọn đồ mồ côi. Xoá một con slime đang chết thì game tách nó thành các con nhỏ mang cùng dấu raid, chúng vào lại huy ngay giữa vòng duyệt
+	 * (lỗi huỷ raid tối 25/12): nên chép ra rồi mới duyệt, lặp tới khi hết. Mỗi lần tách nhỏ đi một nửa nên chỉ vài vòng.
+	 */
+	static void don() {
+		for (int i = 0; i < 16 && !huy.isEmpty(); i++) {
+			List<Entity> ds = List.copyOf(huy);
+			huy.clear();
+			for (Entity e : ds) if (!e.isRemoved()) e.discard();
+		}
+	}
+
+	/** Số con được gọi thêm của loài này còn sống. */
+	static int demKeo(String id) {
+		if (keo.isEmpty()) return 0;
+		keo.removeIf(m -> m.isRemoved() || m.isDeadOrDying());
+		return (int) keo.stream().filter(m -> BeQuai.ma(m).equals(id)).count();
+	}
+
+	/** Hết đợt: con hạng nguy hiểm được gọi thêm cũng không ở lại. */
+	static int boKeo() {
+		int n = 0;
+		for (Mob m : List.copyOf(keo)) if (!m.isRemoved() && !m.isDeadOrDying() && BeQuai.nguyHiem(BeQuai.ma(m))) {
+			song.remove(m.getUUID());
+			m.discard();
+			n++;
+		}
+		return n;
+	}
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "the-darkness",
+  "version": "1.4.0",
+  "name": "The Darkness",
+  "description": "Mod của server The Darkness: boss, raid, dự án chung, máy farm dán sẵn, rương lớn, cân bằng đồ, tối ưu server, bản đồ, đường hầm vào server. Một jar cho cả server lẫn máy người chơi; mỗi bên chỉ chạy phần của mình.",
+  "authors": ["Nguyễn Vũ Đông Quân"],
+  "contact": { "homepage": "https://pack.example.com", "sources": "https://github.com/DonQuaan/the-darkness" },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "icon": "assets/the-darkness/icon.png",
+  "environment": "*",
+  "provides": ["dqchung", "dqboss", "dqraid", "dqmay", "dqduan", "dqquai", "dqruong", "dqcanbang", "dqtoiuu", "quantri", "duongham"],
+  "entrypoints": {
+    "main": ["dqcanbang.DqCanBang", "dqruong.DqRuong"],
+    "server": ["dqchung.DqChung", "dqboss.DqBoss", "dqraid.DqRaid", "dqmay.DqMay", "dqduan.DqDuan", "dqquai.DqQuai", "dqtoiuu.DqToiUu", "quantri.Bridge", "quantri.LuatChoi"],
+    "client": ["duongham.KiemMod", "dqruong.RuongClient"]
+  },
+  "mixins": ["dqchung.mixins.json", "dqboss.mixins.json", "dqraid.mixins.json", "dqmay.mixins.json", "dqquai.mixins.json", "dqcanbang.mixins.json", "dqtoiuu.mixins.json", "quantri.mixins.json", "duongham.mixins.json"],
+  "depends": { "minecraft": "26.4.1", "fabricloader": ">=0.19", "fabric-api": "*", "mcendgame": "*" },
+  "recommends": { "hardcorerevival": "*", "waystones": "*", "lootr": "*", "zombifiedplayer": "*" }
+}

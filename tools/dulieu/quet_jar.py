@@ -15,7 +15,7 @@ def add(z, mod):
             files[n] = z.read(n); owner.setdefault(n, []).append(mod)
         elif n.startswith("META-INF/jars/") and n.endswith(".jar"):
             add(zipfile.ZipFile(io.BytesIO(z.read(n))), mod)
-add(zipfile.ZipFile(ROOT / "bridge/lib/server-26.4.1.jar"), "vanilla")
+add(zipfile.ZipFile(ROOT / "mod/lib/server-26.4.1.jar"), "vanilla")
 MODS = os.environ.get("DQ_MODS", "server-mods")  # server-mods-moi: bộ mod đang thử
 for j in sorted((ROOT / MODS).glob("*.jar")): add(zipfile.ZipFile(j), j.name)
 for j in sorted((ROOT / MODS.replace("mods", "datapacks")).glob("*.zip")): add(zipfile.ZipFile(j), j.name)

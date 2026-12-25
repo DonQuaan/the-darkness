@@ -1,8 +1,31 @@
 {
-  "_": "Mod dqraid. chuKyNgay: công tắc g3 bật thì chuông sáng sau chừng này ngày trong game kể từ lúc xong raid trước (không tính theo mốc /dokho), ai rung mới đánh; g3 tắt thì cứ chừng này ngày (tính từ mốc /dokho) tự có một raid. tranQuaiSong: số quái raid sống cùng lúc tối đa; một tick trung bình trên 38 ms thì chỉ còn 4/5, trên 42 ms còn 3/5, tổng quái mỗi đợt không đổi. heSoMau, heSoSatThuong: nhân cho mọi quái và boss raid. boQua: loài không bao giờ cho vào raid.",
+  "_": "Mod dqraid. chuKyNgay: công tắc g3 bật thì chuông sáng sau chừng này ngày trong game kể từ lúc xong raid trước (không tính theo mốc /dokho), ai rung mới đánh; g3 tắt thì cứ chừng này ngày (tính từ mốc /dokho) tự có một raid. tranQuaiSong: số quái raid sống cùng lúc tối đa; một tick trung bình trên 38 ms thì chỉ còn 4/5, trên 42 ms còn 3/5, tổng quái mỗi đợt không đổi. heSoMau, heSoSatThuong: nhân cho mọi quái và boss raid. boQua: loài không bao giờ cho vào raid. tranLoai: loài nặng đô, mỗi đợt và cả phiên raid không quá chừng này con sống cùng lúc (tính cả con sót, con được gọi thêm và trùm); con dữ (ravager, evoker, ghast, warden, piglin_brute, breeze, illusioner, guardian) còn sống khi qua đợt thì rút lui. wardenTuNguoi: từ chừng này người trong trận mới có Warden. doiNapLaiGiay: quái bị cất theo chunk (đánh một mình mà nằm ở màn hình chết) thì đợi chừng này giây cho nó trở lại rồi mới thả con khác thay.",
   "chuKyNgay": 10,
   "tranQuaiSong": 30,
   "heSoMau": 1.0,
   "heSoSatThuong": 1.0,
+  "tranLoai": {
+    "minecraft:warden": 1,
+    "minecraft:ravager": 2,
+    "minecraft:evoker": 2,
+    "minecraft:illusioner": 2,
+    "minecraft:guardian": 2,
+    "minecraft:ghast": 3,
+    "minecraft:shulker": 3,
+    "minecraft:piglin_brute": 3,
+    "minecraft:breeze": 3,
+    "minecraft:phantom": 6
+  },
+  "wardenTuNguoi": 2,
+  "doiNapLaiGiay": 10,
+  "liDon": {
+    "_": "Lì Đòn. Trong MỘT trận raid (kể cả trùm), ai chết từ lần thứ tuLanChet trở đi thì quái của trận đó đánh riêng người ấy nhẹ đi moiLanPhanTram phần trăm, mỗi lần chết thêm lại cộng bấy nhiêu, không quá tranPhanTram; hết trận là hết, không đổi phần thưởng. motMinh: trận chỉ có một người thì đòn nhân với số này (1 = như cũ); motMinhSauGiay: từng có người thứ hai trong sân thì phải vắng họ chừng này giây mới tính là một mình. cheHoiSinhGiay: chết trong trận rồi trở lại sân thì chừng này giây quái của trận không nhắm, không làm đau; đánh trúng một đòn là hết (0 = tắt).",
+    "tuLanChet": 2,
+    "moiLanPhanTram": 8,
+    "tranPhanTram": 50,
+    "motMinh": 0.8,
+    "motMinhSauGiay": 60,
+    "cheHoiSinhGiay": 5
+  },
   "boQua": ["minecraft:elder_guardian", "minecraft:wither", "minecraft:ender_dragon", "minecraft:giant"]
 }

@@ -118,7 +118,7 @@ const BRIDGE_PORT = 8081; // mod quantri trong server
 const GAME_PORT = 25565;
 const MAX_TUNNELS = 60;
 const HISTORY = 200;
-const ADMIN_PATHS = ["log", "logfile", "members", "member", "cmd", "check", "history", "stats", "rules", "mods", "settings", "backups", "kho", "kho/chuyen", "kho/banluu", "kho/hoantac", "dotkich", "bando", "bando/tam", "bando/o", "bando/nhiet", "bando/diem", "may", "congtac", "sodo"].map((n) => "/api/" + n);
+const ADMIN_PATHS = ["log", "logfile", "members", "member", "cmd", "check", "history", "stats", "rules", "mods", "settings", "backups", "kho", "kho/chuyen", "kho/banluu", "kho/hoantac", "dotkich", "bando", "bando/tam", "bando/o", "bando/nhiet", "bando/diem", "bando/may", "may", "congtac", "sodo"].map((n) => "/api/" + n);
 // kiểm đầu vào của kho đồ, raid và bản đồ
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CHIEU = /^[a-z0-9_.-]{1,64}:[a-z0-9_./-]{1,64}$/;
@@ -148,9 +148,9 @@ function yeuCauMay(b: Record<string, unknown> | null): { than: Record<string, un
 
 // ---------- Bản đồ ----------
 // việc (đuôi đường dẫn) -> đường của mod
-const MOD_BANDO: Record<string, string> = { quet: "/bando", tam: "/bando/tam", o: "/bando/o", nhiet: "/bando/nhiet", diem: "/bando/diem" };
+const MOD_BANDO: Record<string, string> = { quet: "/bando", tam: "/bando/tam", o: "/bando/o", nhiet: "/bando/nhiet", diem: "/bando/diem", may: "/may" };
 // người lạ xem bản đồ: mỗi câu trả lời dùng lại một lúc (ms), số lần thật sự hỏi server bị chặn theo cửa sổ 10 giây
-const TUOI_BANDO: Record<string, number> = { status: 5000, tam: 10_000, o: 20_000, nhiet: 10_000, diem: 10_000, quet: 5000 };
+const TUOI_BANDO: Record<string, number> = { status: 5000, tam: 10_000, o: 20_000, nhiet: 10_000, diem: 10_000, quet: 5000, may: 10_000 };
 // ô bản đồ đi theo loạt tới 80 cái mỗi khung nhìn (kể cả ô chưa ai tới và lần hỏi lại) nên đếm riêng, khỏi ăn hết lượt của tâm, danh sách, điểm bấm
 const LUOT = { o: { ip: 400, chung: 1200 }, khac: { ip: 200, chung: 500 } };
 const NHO_BANDO = 400;
@@ -162,6 +162,7 @@ const CSP_BANDO = "default-src 'self'; script-src 'unsafe-inline'; style-src 'un
 /** Chỉ lấy đúng những tham số đã biết (không bao giờ có congKhai của người gọi); sai thì null. */
 function thamSoBanDo(viec: string, q: URLSearchParams): Record<string, unknown> | null {
 	if (viec === "tam") return {};
+	if (viec === "may") return { viec: "ds" };
 	const chieu = q.get("chieu") ?? "";
 	if (!CHIEU.test(chieu)) return null;
 	if (viec === "nhiet") return { chieu };
@@ -178,6 +179,27 @@ function thamSoBanDo(viec: string, q: URLSearchParams): Record<string, unknown> 
 	const r = soNguyen(q.get("r"), 1, 8000), tu = soNguyen(q.get("tu") ?? "0", 0, 6000);
 	return r === null || tu === null ? null : { chieu, x, z, r, tu };
 }
+/**
+ * Máy farm cho lớp bản đồ: chỉ giữ thứ người xem cần (không mã máy, người đặt, số đo). Máy đang dán hoặc gỡ thì chưa hiện.
+ * Toạ độ là chân cột dịch chuyển, không có thì chỗ đứng, không nữa thì giữa máy.
+ */
+function mayChoBanDo(data: Record<string, unknown>, congKhai: boolean) {
+	type May = { ten: string; chieu: string; trangThai: string; congTac: string; hop: number[]; cho?: number[]; cot?: number[]; bien?: string[] };
+	if (!Array.isArray(data.may)) throw new Error("mod không trả danh sách máy");
+	const tt = (data.thongTin ?? {}) as Record<string, { tenHien?: string } | undefined>;
+	return {
+		may: (data.may as May[]).filter((m) => m.trangThai === "xong").map((m) => {
+			const giua = (i: number) => Math.floor((m.hop[i]! + m.hop[i + 3]!) / 2);
+			const [x, y, z] = m.cot ?? m.cho ?? [giua(0), giua(1), giua(2)];
+			return {
+				ten: tt[m.ten]?.tenHien ?? m.ten, chieu: m.chieu, x, y, z, cot: !!m.cot, cachDung: m.bien ?? [],
+				// công khai không nói máy chạy hay tắt: chunk vừa nạp mới đọc được cần gạt, nên đổi trạng thái là lộ có người vừa tới gần
+				chay: congKhai || (m.congTac !== "bat" && m.congTac !== "tat") ? null : m.congTac === "bat",
+				...(!congKhai && m.congTac === "chua-nap" && { chuaNap: true }),
+			};
+		}),
+	};
+}
 const METRICS_PORT = 8080;
 const TICK_MS = 30_000; // chu kỳ kiểm tra
 const KEEPALIVE_MS = 5 * 60_000; // an toàn: DO im lặng 5 phút thì container tự tắt
@@ -189,12 +211,13 @@ export default {
 		const url = new URL(request.url), duong = url.pathname;
 		const doc = request.method === "GET" || request.method === "HEAD";
 		if (doc && duong === "/favicon.svg") return new Response(FAVICON, { headers: { "content-type": "image/svg+xml", "cache-control": "public, max-age=86400" } });
-		if (doc && duong === "/ban-do/") return Response.redirect(url.origin + "/ban-do" + url.search, 301);
-		if (doc && duong === "/ban-do") {
+		if (doc && (duong === "/ban-do" || duong === "/ban-do/" || duong === "/map/")) return Response.redirect(url.origin + "/map" + url.search, 301);
+		if (doc && duong === "/ban-do/ct.json") return Response.redirect(url.origin + "/map/ct.json", 301);
+		if (doc && duong === "/map") {
 			// no-transform: Cloudflare không chèn script đo lượt xem (CSP chặn nó, console báo lỗi)
 			return new Response(BANDO_HTML, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store, no-transform", "content-security-policy": CSP_BANDO, "x-content-type-options": "nosniff" } });
 		}
-		if (doc && duong === "/ban-do/ct.json") {
+		if (doc && duong === "/map/ct.json") {
 			return new Response(CT_JSON, { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=3600" } });
 		}
 		return env.MC.getByName("main").fetch(request);
@@ -298,6 +321,7 @@ export class McServer extends DurableObject<Env> {
 		try {
 			const data = await muc.tra;
 			if (data.cho) this.nho.delete(khoa); // ô chưa tính xong: lần sau hỏi lại
+			if (viec === "may") return json(mayChoBanDo(data, true));
 			return json(viec === "quet" && Array.isArray(data.ds) ? { ...data, ds: data.ds.slice(tu) } : data);
 		} catch {
 			this.nho.delete(khoa);
@@ -477,6 +501,9 @@ export class McServer extends DurableObject<Env> {
 				if (!p) return json({ error: viec === "quet" ? "vùng quét không hợp lệ (bán kính tối đa 8000)" : "tham số bản đồ không hợp lệ" }, 400);
 				return json(await this.bridge(MOD_BANDO[viec]!, p));
 			}
+			case "/api/bando/may":
+				if (request.method !== "GET") return json({ error: "chỉ GET" }, 405);
+				return json(mayChoBanDo(await this.bridge("/may", { viec: "ds" }), false));
 			case "/api/may": {
 				if (request.method === "GET") return json(await this.bridge("/may", { viec: "ds" }));
 				if (request.method !== "POST") return json({ error: "chỉ GET hoặc POST" }, 405);
@@ -493,7 +520,9 @@ export class McServer extends DurableObject<Env> {
 				if (request.method !== "POST") return json({ error: "chỉ GET hoặc POST" }, 405);
 				const { khoa, bat } = body ?? {};
 				if (typeof khoa !== "string" || !/^[a-z0-9.]{1,40}$/.test(khoa) || typeof bat !== "boolean") return json({ error: "công tắc không hợp lệ" }, 400);
-				return this.viecGhiSo(`${bat ? "bật" : "tắt"} công tắc ${khoa}`, "/congtac", { khoa, bat });
+				const tra = await this.viecGhiSo(`${bat ? "bật" : "tắt"} công tắc ${khoa}`, "/congtac", { khoa, bat });
+				this.nho.clear(); // đổi luật bản đồ công khai thì không trả ô đã nhớ theo luật cũ
+				return tra;
 			}
 			case "/api/sodo": {
 				if (request.method !== "GET") return json({ error: "chỉ GET" }, 405);
@@ -582,17 +611,14 @@ export class McServer extends DurableObject<Env> {
 					if (!first) return close();
 					waiting = [first];
 				}
+				if (!open) return; // client đã rớt trong lúc chờ: đừng mở nối TCP không ai đóng
 				socket = c.getTcpPort(GAME_PORT).connect("container:" + GAME_PORT);
 				const w = socket.writable.getWriter();
 				for (const b of waiting) await w.write(b);
 				writer = w;
 				waiting = [];
-				const reader = (socket.readable as ReadableStream<Uint8Array>).getReader();
-				for (;;) {
-					const { done, value } = await reader.read();
-					if (done || !open) break;
-					ws.send(value);
-				}
+				const doc = docKhoi(socket.readable as ReadableStream<Uint8Array>);
+				for (let b = await doc(); b && open; b = await doc()) ws.send(b);
 			} catch { /* mất kết nối */ }
 			close();
 		})());
@@ -980,7 +1006,7 @@ export class McServer extends DurableObject<Env> {
 		const raw = new Uint8Array(await man.arrayBuffer());
 		const text = await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
 		const packs = text.split("\n").filter((l) => l.startsWith("P ")).map((l) => l.split(" ")[1]!);
-		await this.pipeInto(["sh", "-c", "exec java -cp /mods/quantri-*.jar quantri.Restore /data"], async (w) => {
+		await this.pipeInto(["sh", "-c", "exec java -cp /mods/the-darkness-*.jar quantri.Restore /data"], async (w) => {
 			const head = new Uint8Array(8);
 			new DataView(head.buffer).setBigUint64(0, BigInt(raw.length));
 			const out = w.getWriter();
@@ -1204,6 +1230,30 @@ export class McServer extends DurableObject<Env> {
 			this.busy = false;
 		}
 	}
+}
+
+/**
+ * Đọc mỗi lần tới 64 KB. getReader() thường chỉ trả tối đa 4 KB, nên một đợt chunk vỡ thành hàng chục khung WebSocket.
+ * Có bao nhiêu trả bấy nhiêu, không chờ gom thêm nên không cộng độ trễ.
+ */
+function docKhoi(s: ReadableStream<Uint8Array>): () => Promise<Uint8Array | null> {
+	const CO = 65536;
+	let r: ReadableStreamBYOBReader;
+	try {
+		r = s.getReader({ mode: "byob" });
+	} catch { // luồng không cho đọc vào bộ đệm có sẵn: đọc như cũ
+		const t = s.getReader();
+		return async () => (await t.read()).value ?? null;
+	}
+	let dem = new ArrayBuffer(CO);
+	return async () => {
+		const { done, value } = await r.read(new Uint8Array(dem));
+		if (done) return null;
+		// không dùng lại vùng nhớ đã giao cho ws.send: khung nhỏ thì chép ra, khung lớn thì giao luôn rồi cấp vùng mới
+		const nho = value.length * 2 <= CO;
+		dem = nho ? value.buffer as ArrayBuffer : new ArrayBuffer(CO);
+		return nho ? value.slice() : value;
+	};
 }
 
 // ---------- Khung gói tin Minecraft (trước khi nén) ----------
