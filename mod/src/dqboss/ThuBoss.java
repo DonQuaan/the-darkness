@@ -661,12 +661,14 @@ final class ThuBoss {
 				if (x.isEmpty()) continue;
 				var d = x.get(DataComponents.CUSTOM_DATA);
 				if (d != null && d.copyTag().getStringOr("dq_boss", "").equals(l.ma)) huyenThoai = true;
-				if (x.is(Items.ENCHANTED_BOOK)) sach++;
+				if (x.is(Items.ENCHANTED_BOOK) && !laCuongHoa(x)) sach++;
 				s.append(x.getCount()).append(' ').append(x.getHoverName().getString()).append("; ");
 			}
 			kiem(l.ma + " chet sau don thuc su", t.xong && !SoTran.dang.containsKey(t.id), demSo + " don cuoi");
 			var cho = SoTran.chonCua(a.getUUID());
 			kiem(l.ma + " thuong vao tui", huyenThoai && sach == 0 && cho.size() == 1 && cho.getFirst().sach().size() == 3, s + " sach trong tui: " + sach + ", luot chon: " + cho.size());
+			kiem(l.ma + " qua du kem Sach Cuong Hoa", cuongHoa(a) == (l.cuoi() ? 6 : 3), cuongHoa(a));
+			kiem(l.ma + " qua du kem da rune trong tui", daRune(a).equals(List.of(2, 1, l.cuoi() ? 1 : 0)), daRune(a));
 			kiem(l.ma + " boss khong roi do thuong", soDo() == (int) tam, (soDo() - (int) tam) + " vat pham tren dat " + doRoi());
 			kiem(l.ma + " don sach", soRac() == 0 && t.soThanh() == 0 && t.linh.isEmpty() && t.soVat() == 0, "entity sot " + soRac() + ", thanh mau " + t.soThanh());
 			kiem(l.ma + " khong pha khoi", soKhoi() == 0, soKhoi() + " khoi bi doi");
@@ -1510,8 +1512,25 @@ final class ThuBoss {
 
 	private int dem(Nguoi n, net.minecraft.world.item.Item i) {
 		int so = 0;
-		for (int k = 0; k < n.getInventory().getContainerSize(); k++) if (n.getInventory().getItem(k).is(i)) so += n.getInventory().getItem(k).getCount();
+		for (int k = 0; k < n.getInventory().getContainerSize(); k++) if (n.getInventory().getItem(k).is(i) && !laCuongHoa(n.getInventory().getItem(k))) so += n.getInventory().getItem(k).getCount();
 		return so;
+	}
+
+	private static boolean laCuongHoa(ItemStack s) {
+		var d = s.get(DataComponents.CUSTOM_DATA);
+		return d != null && d.copyTag().getStringOr("giap_sach", "").equals("cuong_hoa");
+	}
+
+	private static int cuongHoa(ServerPlayer p) {
+		int n = 0;
+		for (int k = 0; k < p.getInventory().getContainerSize(); k++) if (laCuongHoa(p.getInventory().getItem(k))) n += p.getInventory().getItem(k).getCount();
+		return n;
+	}
+
+	/** Số Đá Gia Cố, Tôi Luyện, Thăng Hoa trong túi. */
+	private static List<Integer> daRune(ServerPlayer p) {
+		return java.util.stream.Stream.of("reinforcement_stone", "tempering_stone", "ascension_stone")
+			.map(t -> dem(p, BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.Identifier.parse("runeforged:" + t)).orElseThrow())).toList();
 	}
 
 	private static int luot(Nguoi n) {
@@ -1824,6 +1843,8 @@ final class ThuBoss {
 		for (int i = 0; i < 3; i++) giet(LoaiBoss.MOC_TINH, () -> List.of(a));
 		lam(() -> {
 			kiem("g10 mot nguoi cu giet 3 lan: dung 1 luot sach", luot(a) == 1, luot(a));
+			kiem("g10 nua kinh nghiem khong kem Sach Cuong Hoa: ba lan van 3 cuon", cuongHoa(a) == 3, cuongHoa(a));
+			kiem("g10 nua kinh nghiem khong kem da rune: ba lan van 2, 1, 0", daRune(a).equals(List.of(2, 1, 0)), daRune(a));
 			kiem("g10 lan sau chi nua kinh nghiem: 800 + 400 + 400", a.totalExperience == 1600, a.totalExperience);
 			kiem("g10 bao con 10 ngay", SoTran.conNgay(LoaiBoss.MOC_TINH, a.getUUID(), homNay()) == 10 && BossApi.conNgayQuaDu("moc_tinh", a.getUUID(), w.getServer()) == 10, a.chu());
 		});
@@ -1864,6 +1885,8 @@ final class ThuBoss {
 		ketLieu(() -> a);
 		lam(() -> {
 			kiem("g10 boss trong raid giu cach chia cu: sach vao tui", dem(a, Items.ENCHANTED_BOOK) == 1 && luot(a) == 3 && suKien.equals("moc_tinh true"), "sach " + dem(a, Items.ENCHANTED_BOOK) + ", luot " + luot(a) + ", " + suKien);
+			kiem("g10 boss trong raid khong cho Sach Cuong Hoa", cuongHoa(a) == 0, cuongHoa(a));
+			kiem("g10 boss trong raid khong cho da rune", daRune(a).equals(List.of(0, 0, 0)), daRune(a));
 			a.getInventory().clearContent();
 			CongTac.dat("g10", false);
 		});
@@ -1891,6 +1914,15 @@ final class ThuBoss {
 			vao(b, new Vec3(0, 0, 6));
 			PhanThuong.traNo(b);
 			kiem("g10 doc lai so roi vao lai: dung ba cuon cu", luot(b) == 1 && SoTran.chonCua(b.getUUID()).getFirst().sach().toString().equals(truoc) && !SoTran.no.containsKey(b.getUUID()), b.chu());
+			kiem("g10 tra no qua du: 3 Sach Cuong Hoa", cuongHoa(b) == 3, cuongHoa(b));
+			kiem("g10 tra no qua du: da 2, 1, 0", daRune(b).equals(List.of(2, 1, 0)), daRune(b));
+			b.getInventory().clearContent();
+			SoTran.ghiNo(b.getUUID(), new SoTran.No(LoaiBoss.HU_KHONG, false, PhanThuong.Muc.DU, List.of()));
+			PhanThuong.traNo(b);
+			kiem("g10 tra no qua du boss hang cuoi: 6 Sach Cuong Hoa", cuongHoa(b) == 6, cuongHoa(b));
+			kiem("g10 tra no qua du boss hang cuoi: da 2, 1, 1", daRune(b).equals(List.of(2, 1, 1)), daRune(b));
+			b.getInventory().clearContent();
+			SoTran.quen(b.getUUID());
 			ra(b);
 		});
 	}
@@ -2195,7 +2227,7 @@ final class ThuBoss {
 
 	private static int dem(ServerPlayer p, net.minecraft.world.item.Item i) {
 		int n = 0;
-		for (int k = 0; k < p.getInventory().getContainerSize(); k++) if (p.getInventory().getItem(k).is(i)) n += p.getInventory().getItem(k).getCount();
+		for (int k = 0; k < p.getInventory().getContainerSize(); k++) if (p.getInventory().getItem(k).is(i) && !laCuongHoa(p.getInventory().getItem(k))) n += p.getInventory().getItem(k).getCount();
 		return n;
 	}
 

@@ -66,10 +66,12 @@ public enum Sach {
 				int i = GiapHenXui.tim(ds, Dong::cuongHoaDuoc, true);
 				if (i < 0) return null;
 				Dong d = ds.get(i);
-				soSach = d.cap() + 1;
+				int cap = d.cap() + 1;
+				KetQua gia = gia(mon, cap);
+				soSach = gia.soSach();
 				if (chongSach.getCount() < soSach) return null;
-				ds.set(i, new Dong(d.loai(), true, d.luc(), soSach, d.khoa()));
-				xp = 3 * soSach;
+				ds.set(i, new Dong(d.loai(), true, d.luc(), cap, d.khoa()));
+				xp = gia.xp();
 			}
 		}
 		GiapHenXui.ghi(mon, ds);
@@ -96,9 +98,15 @@ public enum Sach {
 
 	private static @Nullable KetQua cuongHoaVuKhi(ItemStack mon, int coSach) {
 		int cap = capVuKhi(mon) + 1;
-		if (!laVuKhi(mon) || cap > GiapHenXui.CAP_TOI_DA || coSach < cap) return null;
+		KetQua gia = gia(mon, cap);
+		if (!laVuKhi(mon) || cap > GiapHenXui.CAP_TOI_DA || coSach < gia.soSach()) return null;
 		ghiCapVuKhi(mon, cap);
-		return new KetQua(mon, cap, 3 * cap);
+		return gia;
+	}
+
+	/** Giá lên cấp này: cấp 1-5 tốn đúng số cuốn bằng cấp, từ cấp 6 mỗi cấp 5 cuốn; kinh nghiệm luôn 3 × cấp. */
+	private static KetQua gia(ItemStack mon, int cap) {
+		return new KetQua(mon, Math.min(cap, 5), 3 * cap);
 	}
 
 	/** Vũ khí cận chiến hoặc bắn xa; cuốc, xẻng, cuốc đất thì không. */

@@ -33,6 +33,11 @@ public final class RaidApi {
 			return t.loai.ten;
 		}
 
+		/** Màu chữ riêng của boss (RGB). */
+		public int mauChu() {
+			return t.loai.rgb;
+		}
+
 		public float mau() {
 			return t.xong ? 0 : t.tyLeMau() * mauToiDa();
 		}

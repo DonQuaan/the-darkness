@@ -5,6 +5,7 @@ Mọi bản của The Darkness, mới nhất ở trên. Mỗi bản mở đầu 
 
 | Bản | Ngày | Loại | Điểm chính | Mod của người khác |
 |---|---|---|---|---|
+| [v1.4.1](#v141--2026-12-26) | 2026-12-26 | Vừa | Cường Hoá tới +10, đá rune có tác dụng trở lại, boss và raid thưởng sách và đá, raid thưa dần. | server 172 (+0, −0) · client 219 (+0, −0) |
 | [v1.4.0](#v140--2026-12-26) | 2026-12-26 | Lớn | Một mod The Darkness thay 11 mod, thêm Lì Đòn, 10 bản vẽ, lớp máy farm. | server 172 (+0, −0) · client 219 (+0, −0) |
 | [v1.3.0](#v130--2026-12-25) | 2026-12-25 | Nhỏ | Thêm bếp nhiều khối, sao băng, món ăn, tranh và các mod hiển thị. | server 172 (+6, −0) · client 219 (+13, −0) |
 | [v1.2.3](#v123--2026-12-25) | 2026-12-25 | Nhỏ | Máy dưới 30 khung hình mỗi giây được game nhắc cách giảm tải. | server 166 (+0, −0) · client 206 (+0, −0) |
@@ -34,6 +35,75 @@ Mọi bản của The Darkness, mới nhất ở trên. Mỗi bản mở đầu 
 | [v0.4.0](#v040--2026-12-22) | 2026-12-22 | Nhỏ | Tạo sẵn 20 chunk quanh người chơi; sửa lỗi danh sách trắng làm container thoát. | không đếm được (danh sách mod không nằm trong kho ở bản này) |
 | [v0.3.0](#v030--2026-12-22) | 2026-12-22 | Lớn | Chuyển từ Paper sang Fabric 26.4.1 với bộ mod server, giữ thế giới cũ. | server 11 (theo lời ghi của bản; tệp mod không nằm trong kho) · client không ghi |
 | [v0.2.0](#v020--2026-12-22) | 2026-12-22 | Lớn | Server Paper 26.4.1 chạy trên Cloudflare Containers, nhập thế giới đang chơi, có trang quản trị bật, tắt, lưu. | server 1 (plugin Chunky) · client 0 |
+
+## v1.4.1 · 2026-12-26
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Vừa: phần chỉ chạy ở server của đợt nâng cấp 1.5. Bản mã nguồn, chưa phát hành lên server |
+| Điểm chính | Cường Hoá tới +10, đá rune có tác dụng trở lại, boss và raid thưởng sách và đá, raid thưa dần. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 172 (+0, −0) · client 219 (+0, −0) |
+| Mod tự viết | the-darkness 1.4.0 → 1.4.1 |
+| Mã nguồn | 311 tệp Java, 47.344 dòng (+2.088) |
+| Người chơi phải cài lại gói | Không |
+| Thế giới | Giữ nguyên |
+
+**English summary:** Server-side half of the 1.5 upgrade, no client reinstall. Enhancement books now go to +10, Runeforged damage-reduction and physical-damage affixes work again under MCEndgame (reduction capped at 30 %), bosses and raids reward enhancement books and rune stones, raid bells take longer after each raid, raid bosses glow in their own colour, vein mining gathers drops at the first block, and chunks around a teleport target are loaded ahead of arrival. This is a source milestone that has not been deployed to the server.
+
+### Thêm
+- Người chơi: Cường Hoá lên tới +10 (trước là +5). Cấp 1-5 tốn số cuốn bằng cấp như cũ, cấp 6-10 tốn 5 cuốn mỗi cấp; mỗi lần tốn 3 × cấp kinh nghiệm. Giáp +10 có dòng mạnh gấp 3, vũ khí +10 thêm 40 % sát thương, kể cả mũi tên bắn từ cung, nỏ đã Cường Hoá.
+- Người chơi: quà đủ của boss kèm 3 Sách Cường Hoá (bốn boss cuối: 6), 2 Đá Gia Cố và 1 Đá Tôi Luyện (bốn boss cuối thêm 1 Đá Thăng Hoa).
+- Người chơi: quà thắng raid kèm Sách Cường Hoá và Đá Gia Cố (số đợt chia 3), Đá Tôi Luyện (số đợt chia 6), nhân theo đóng góp; từ đợt 10 có 1 Đá Thăng Hoa.
+- Người chơi: giáp huyền thoại của boss có một dòng như giáp mới chế và Cường Hoá được, áp dụng cả cho món đang giữ.
+- Người chơi: dòng giảm sát thương của đá rune có tác dụng trở lại (cận chiến, tên, nổ, lửa, vật lý trên áo), tổng không quá 30 %; dòng sát thương vật lý của vũ khí có tác dụng trở lại cho đòn chém, đòn quét, cung và nỏ.
+- Người chơi: trùm trong raid phát sáng theo màu riêng, nhìn thấy qua tường; tên in đậm có màu; lúc trùm vào trận có chữ lớn giữa màn hình. Trùm của mod khác có thanh máu riêng.
+- Người chơi: đào cả mạch quặng thì đồ và kinh nghiệm gom về khối đầu tiên; mạch tối đa 64 khối (trước là 32).
+- Người chơi: `/nha`, Quay lại và cột dịch chuyển nạp sẵn 7×7 chunk quanh đích trước khi đưa người tới.
+- Người chơi: Cẩm nang thêm ba trang (Cường Hoá, Đá rune, Đào mạch); trang hướng dẫn thêm hai mục.
+- Server: sổ đo ghi độ trễ mạng của từng người mỗi phút.
+- Server: ba công tắc mới, mặc định bật: `g3.bosssang`, `g4.naptruoc`, `rune`.
+- Công cụ: kịch bản đo sát thương `tools/maythu/do_don.py`; ba bộ tự kiểm mới `dq15-tukiem-dao`, `dq15-tukiem-nap`, `dq15-tukiem-rune` và các ca mới trong bộ raid, boss, quản trị.
+
+### Thay đổi
+- Người chơi: chuông raid sáng lại sau 10 ngày cho raid đầu, mỗi raid đã đánh thì lâu thêm 2 ngày, tối đa 30 ngày (trước là cố định 10 ngày). Raid xong có câu báo số ngày chờ.
+- Server: raid bị gỡ tay hoặc bị huỷ do lỗi giữa lúc đánh thì không tính vào số raid; thua vẫn tính.
+- Server: đá rune rơi từ quái nhiều hơn (hệ số 0,5 lên 0,8).
+- Người chơi: Sách Cường Hoá mang mô tả cũ được đổi sang mô tả mới khi nằm trong túi, để xếp chồng được với sách mới.
+
+### Sửa lỗi
+- Server: quái được gọi thêm trong raid (không nằm trong sổ đợt) bị cất theo chunk rồi nạp lại thì không còn lọt khỏi trần số con theo loài, và vẫn rút lui khi qua đợt.
+- Server: trùm raid thuộc loài raider (ravager, evoker...) bị một mod khác kéo sang đội của nó mỗi nhịp, làm mất màu viền; nay giữ đúng đội.
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| the-darkness | 1.4.0 | 1.4.1 |
+| Trần Cường Hoá | +5 | +10 |
+| Số cuốn để lên cấp 6-10 | — | 5 mỗi cấp |
+| dq-raid.json `chuKyThemNgay` | — | 2 |
+| dq-raid.json `chuKyTranNgay` | — | 30 |
+| Veinminer `maxChain` | 32 | 64 |
+| Veinminer `mergeItemDrops` | tắt | bật |
+| runeforged-general.json `loot.monster_currency.chance_multiplier` | 0,5 | 0,8 |
+| Trần giảm sát thương từ đá rune | 0 % (không có tác dụng) | 30 % |
+| Bán kính nạp trước khi dịch chuyển | 1 chunk (3×3) | 3 chunk (7×7) |
+| Công tắc `g3.bosssang`, `g4.naptruoc`, `rune` | — | bật |
+| Minecraft · Fabric loader | 26.4.1 · 0.20.1 | 26.4.1 · 0.20.1 |
+| RAM · loại máy chứa | 8G · standard-4 | 8G · standard-4 |
+
+### Ghi chú kỹ thuật
+- MCEndgame tự tính sát thương từ đầu nên bỏ qua chỗ Runeforged trừ và cộng. Đo trên máy thử trước khi sửa: bốn món giáp "−16 % cận chiến" mất máu y hệt giáp không dòng; kiếm kim cương có "+2,4" và "+30 %" vẫn đánh 7,0. Sau khi sửa: giáp 2,257 còn 1,580 (chạm trần 30 %), kiếm lên 12,22, khớp kết quả khi gỡ MCEndgame.
+- Còn chưa có tác dụng: né đòn, chí mạng, diệt loài, nhảy đánh, lướt đánh, vật lý trên mũ; vũ khí ném.
+- Tiếng thét của Warden bỏ qua giáp và Bảo Vệ; dòng giảm sát thương của đá rune nay giảm được nó, tối đa 30 %.
+- Gom đồ khi đào mạch: khối đầu sát dung nham thì đồ cả mạch gom về đó và cháy (đo: còn 0/4 món). Cẩm nang có lời nhắc.
+- Nạp trước 7×7 dùng vé chỉ nạp, không chạy thực thể, tự hết hạn. Đo trên đất chưa sinh: 49 chunk có mặt sau 22-50 nhịp, trong lúc `/nha` đứng yên 60 nhịp.
+- Trùm raid được gắn tag `smithed.entity` để mod redstone-golem không xếp nó vào đội `smithed.prevent_aggression`.
+- Các lớp mới có đăng ký sự kiện khởi động từ entrypoint `main`, để dùng được khi chơi đơn sau này.
+- Chưa thử với người chơi thật: viền sáng dưới shader, hai người cùng đánh raid và boss với quà mới, thời gian thấy đất sau dịch chuyển.
+
+---
 
 ## v1.4.0 · 2026-12-26
 

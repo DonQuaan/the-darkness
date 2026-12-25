@@ -21,9 +21,9 @@ import net.minecraft.world.level.storage.LevelResource;
 
 /** Công tắc từng mục, lưu world/quantri/congtac.json. Tắt là trở về hành vi cũ, không xoá dữ liệu. */
 public final class CongTac {
-	static final List<String> KHOA = List.of("g1.the", "g1.ru", "g2", "g2.bay", "g3", "g3.danhtiep", "g4.nha", "g4.quaylai",
+	static final List<String> KHOA = List.of("g1.the", "g1.ru", "g2", "g2.bay", "g3", "g3.danhtiep", "g3.bosssang", "g4.nha", "g4.quaylai", "g4.naptruoc",
 		"g5.veinminer", "g5.may", "g5.van", "g5.itquai", "g7", "g8", "g8.tui", "g9", "g10", "g10.gopchung",
-		"g11.loc", "g12", "discord", "toiuu", "sodo", "khoaten", "tencongtrinh", "skin", "bandomo");
+		"g11.loc", "g12", "discord", "toiuu", "sodo", "khoaten", "tencongtrinh", "skin", "rune", "bandomo");
 	/** Những mục thiếu khoá là TẮT: phải bật tay mới có tác dụng. */
 	private static final Set<String> TAT_SAN = Set.of("bandomo");
 	/** Thay cả bảng mỗi lần đổi nên đọc được từ mọi luồng. */

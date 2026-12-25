@@ -243,6 +243,10 @@ final class TuKiem {
 			kiem("Discord allowed_mentions rong, cat 2000 ky tu", o.getAsJsonObject("allowed_mentions").getAsJsonArray("parse").isEmpty() && o.get("content").getAsString().length() == 2000, o.getAsJsonObject("allowed_mentions"));
 			return 0;
 		});
+		VIEC.add(() -> {
+			doTre(s);
+			return 0;
+		});
 		dongHoThat(s);
 		VIEC.add(() -> {
 			DqChung.LOG.info("[Thu] TONG: {} dat, {} hong", dat, hong);
@@ -614,6 +618,51 @@ final class TuKiem {
 		String so = Files.readString(goc.resolve("ngaychoi.json"));
 		kiem("ngay co mat: nguoi choi +1 moi ngay, nguoi treo khong", NgayChoi.cua(a.getUUID()) == 2 && NgayChoi.cua(b.getUUID()) == 0
 			&& so.contains(a.getUUID() + "\":2") && !so.contains(b.getUUID().toString()), so);
+	}
+
+	/** Chạy một nhịp phút và trả về các dòng "phut", "tre" mà nhịp đó ghi thêm vào sổ. */
+	private static List<JsonObject> nhipPhut(MinecraftServer s) throws Exception {
+		Path f = s.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("quantri/sodo.jsonl");
+		Dia.sau(SoDo::xa);
+		ghiXong();
+		int n = doc(f).size();
+		DqChung.ghiPhut(s);
+		Dia.sau(SoDo::xa);
+		ghiXong();
+		List<String> d = doc(f);
+		return d.subList(n, d.size()).stream().map(x -> JsonParser.parseString(x).getAsJsonObject())
+			.filter(o -> o.get("su").getAsString().equals("phut") || o.get("su").getAsString().equals("tre")).toList();
+	}
+
+	private static boolean coTre(JsonObject dong, ServerPlayer p) {
+		JsonObject tre = dong.getAsJsonObject("tre");
+		return tre != null && tre.has(p.getStringUUID()) && tre.get(p.getStringUUID()).getAsInt() >= 0;
+	}
+
+	/** Độ trễ mạng trong sổ đo. Người giả được thêm vào danh sách online ngay trong một tick rồi bỏ ra. */
+	private static void doTre(MinecraftServer s) throws Exception {
+		Nguoi choi = new Nguoi(s.overworld(), "ThuTreA"), treo = new Nguoi(s.overworld(), "ThuTreB");
+		TreoMay.ep(choi.getUUID(), false);
+		TreoMay.ep(treo.getUUID(), true);
+		var ds = s.getPlayerList().getPlayers();
+		try {
+			List<JsonObject> d = nhipPhut(s);
+			kiem("khong ai online: nhip phut khong ghi dong nao", ds.isEmpty() && d.isEmpty(), d);
+			ds.add(treo);
+			d = nhipPhut(s);
+			kiem("chi co nguoi treo: mot dong tre rieng, khong phai phut", d.size() == 1 && d.getFirst().get("su").getAsString().equals("tre") && !d.getFirst().has("ai") && coTre(d.getFirst(), treo), d);
+			ds.add(choi);
+			d = nhipPhut(s);
+			boolean mot = d.size() == 1 && d.getFirst().get("su").getAsString().equals("phut");
+			kiem("dong phut co tre dung uuid, so khong am", mot && coTre(d.getFirst(), choi) && d.getFirst().getAsJsonObject("tre").size() == 2, d);
+			String ai = mot ? d.getFirst().getAsJsonArray("ai").toString() : "";
+			kiem("nguoi treo khong co trong ai nhung co trong tre", mot && ai.equals("[\"" + choi.getStringUUID() + "\"]") && coTre(d.getFirst(), treo), d);
+		} finally {
+			ds.remove(choi);
+			ds.remove(treo);
+			TreoMay.ep(choi.getUUID(), null);
+			TreoMay.ep(treo.getUUID(), null);
+		}
 	}
 
 	/** Đồng hồ thật của server: lúc này không ai online. */

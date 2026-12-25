@@ -11,7 +11,7 @@ unzip -q -j lib/fabric-loader-*.jar 'META-INF/jars/mixinextras-*.jar' -d "$T/mx"
 unzip -q -j ../client-mods/fabric-api-*.jar 'META-INF/jars/*.jar' -d "$T/fa"
 unzip -q -j ../server-mods/MCEndgame-*.jar 'META-INF/jars/maucon-framework-*.jar' 'META-INF/jars/kotlin-*.jar' -d "$T/mce"
 S=../server-mods
-CP="$(w "$T"/mx/*.jar)$(w "$T"/fa/*.jar)$(w $(ls lib/*.jar | grep -v '/fabric-[a-z-]*-v\?[0-9].*+'))$(w clib/client.jar clib/mixin.jar)$(w "$T"/mce/*.jar)$(w $S/lootr-*.jar $S/hardcorerevival-*.jar $S/waystones-*.jar $S/balm-*.jar $S/trinkets-*.jar)"
+CP="$(w "$T"/mx/*.jar)$(w "$T"/fa/*.jar)$(w $(ls lib/*.jar | grep -v '/fabric-[a-z-]*-v\?[0-9].*+'))$(w clib/client.jar clib/mixin.jar)$(w "$T"/mce/*.jar)$(w $S/lootr-*.jar $S/hardcorerevival-*.jar $S/waystones-*.jar $S/balm-*.jar $S/trinkets-*.jar $S/runeforged-*.jar)"
 find src -name '*.java' > "$T/nguon.txt"
 javac -proc:none -encoding UTF-8 --release 25 -Xlint:deprecation -cp "$CP" -d "$T/ra" @"$(cygpath -m "$T/nguon.txt")"
 cp *.json "$T/ra/"; cp -r res/. "$T/ra/"

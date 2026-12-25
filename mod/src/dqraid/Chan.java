@@ -1,7 +1,9 @@
 package dqraid;
 
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.world.damagesource.DamageSource;
@@ -26,8 +28,13 @@ public final class Chan {
 	/** Thực thể của raid đang sống. Mang tag dqraid mà không ở đây là đồ mồ côi. */
 	static final Set<UUID> song = new HashSet<>();
 	static final Set<Entity> huy = new HashSet<>();
-	/** Quái do con khác gọi ra, nhân ra, thuộc loài có trần trong cả phiên. Sổ đợt không có chúng nên phải đếm riêng. */
-	private static final Set<Mob> keo = new HashSet<>();
+	/**
+	 * Quái do con khác gọi ra, nhân ra, thuộc loài có trần trong cả phiên. Sổ đợt không có chúng nên phải đếm riêng.
+	 * Giữ theo UUID: chunk cất rồi nạp lại thì game dựng một thân mới cùng UUID, sổ phải trỏ sang thân mới (khiNap).
+	 */
+	private static final Map<UUID, Mob> keo = new HashMap<>();
+	/** Tick lần đầu thấy một con trong keo đang nằm ở chunk đã cất. */
+	private static final Map<UUID, Integer> vang = new HashMap<>();
 	/** Quái raid (hay boss) đang tick, đang chết. */
 	private static @Nullable Entity tac;
 
@@ -88,12 +95,29 @@ public final class Chan {
 					huy.add(e);
 					return;
 				}
-				keo.add(m);
+				keo.put(m.getUUID(), m);
 			}
 			song.add(e.getUUID());
-		} else if (!e.entityTags().isEmpty() && cuaRaid(e) && !song.contains(e.getUUID())) {
-			huy.add(e); // không xoá ngay giữa lúc chunk đang nạp
+		} else if (!e.entityTags().isEmpty() && cuaRaid(e)) {
+			if (!song.contains(e.getUUID())) huy.add(e); // không xoá ngay giữa lúc chunk đang nạp
+			else if (e instanceof Mob m && keo.containsKey(m.getUUID())) keo.put(m.getUUID(), m); // con được gọi thêm trở lại sau khi chunk cất: nhận thân mới
 		}
+	}
+
+	/** Bị cất theo chunk (còn trên đĩa, có thể trở lại), không phải chết hay bị xoá. */
+	private static boolean catTam(Entity e) {
+		return e.isRemoved() && e.getRemovalReason() != null && e.getRemovalReason().shouldSave();
+	}
+
+	/** Thân hiện tại của con được gọi thêm có UUID này, null nếu sổ không có. Cho bộ tự kiểm. */
+	static @Nullable Mob keoCua(UUID u) {
+		return keo.get(u);
+	}
+
+	/** Hết raid: sổ quái được gọi thêm cũng xoá; con còn nằm trong chunk đã cất bị dọn lúc nạp lại vì không còn tên trong song. */
+	static void quenKeo() {
+		keo.clear();
+		vang.clear();
 	}
 
 	public static boolean duocDanh(Entity nan, DamageSource s) {
@@ -128,19 +152,42 @@ public final class Chan {
 		}
 	}
 
-	/** Số con được gọi thêm của loài này còn sống. */
+	/**
+	 * Số con được gọi thêm của loài này còn sống. Con đang nằm trong chunk đã cất vẫn tính vì nó còn trên đĩa và sẽ trở lại; vắng quá
+	 * doiNapLai giây (như quái trong sổ đợt) thì thôi giữ chỗ và gạch tên, lúc nạp lại khiNap dọn nó. Không có hạn thì một con phantom bay
+	 * khỏi vùng nạp chiếm chỗ trong trần loài tới hết raid.
+	 */
 	static int demKeo(String id) {
 		if (keo.isEmpty()) return 0;
-		keo.removeIf(m -> m.isRemoved() || m.isDeadOrDying());
-		return (int) keo.stream().filter(m -> BeQuai.ma(m).equals(id)).count();
+		keo.values().removeIf(m -> {
+			UUID u = m.getUUID();
+			if (!m.isRemoved() && !m.isDeadOrDying()) {
+				vang.remove(u);
+				return false;
+			}
+			if (m.isDeadOrDying() || !catTam(m)) {
+				vang.remove(u);
+				return true;
+			}
+			int nay = m.level().getServer().getTickCount();
+			Integer tu = vang.putIfAbsent(u, nay);
+			if (tu == null || nay - tu <= CauHinh.doiNapLai * 20) return false;
+			vang.remove(u);
+			song.remove(u);
+			return true;
+		});
+		return (int) keo.values().stream().filter(m -> BeQuai.ma(m).equals(id)).count();
 	}
 
-	/** Hết đợt: con hạng nguy hiểm được gọi thêm cũng không ở lại. */
+	/** Hết đợt: con hạng nguy hiểm được gọi thêm cũng không ở lại. Con đang nằm trong chunk đã cất thì gạch tên khỏi song, lúc nạp lại khiNap dọn nó. */
 	static int boKeo() {
 		int n = 0;
-		for (Mob m : List.copyOf(keo)) if (!m.isRemoved() && !m.isDeadOrDying() && BeQuai.nguyHiem(BeQuai.ma(m))) {
+		for (Mob m : List.copyOf(keo.values())) {
+			if (m.isDeadOrDying() || m.isRemoved() && !catTam(m) || !BeQuai.nguyHiem(BeQuai.ma(m))) continue;
 			song.remove(m.getUUID());
-			m.discard();
+			keo.remove(m.getUUID());
+			vang.remove(m.getUUID());
+			if (!m.isRemoved()) m.discard();
 			n++;
 		}
 		return n;

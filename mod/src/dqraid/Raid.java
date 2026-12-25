@@ -6,6 +6,8 @@ import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dqboss.SucBen;
+import dqchung.CongTac;
+import dqchung.VienSang;
 import dqboss.RaidApi; // cửa gọi boss của mod dqboss, khác dqraid.RaidApi
 import dqchung.Guc;
 import dqchung.Ngay;
@@ -43,6 +45,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.Unit;
 import net.minecraft.world.BossEvent.BossBarColor;
 import net.minecraft.world.BossEvent.BossBarOverlay;
+import net.minecraft.world.entity.boss.wither.WitherBoss;
+import net.minecraft.world.scores.TeamColor;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -200,6 +204,8 @@ final class Raid {
 	private static @Nullable MinecraftServer may;
 	private static final RandomSource r = RandomSource.create();
 	private static final ServerBossEvent thanh = new ServerBossEvent(UUID.randomUUID(), Component.literal("Raid"), BossBarColor.RED, BossBarOverlay.PROGRESS);
+	/** Máu của boss mod khác: thanh raid chỉ đo tiến độ đợt, không đo máu trùm. */
+	private static final ServerBossEvent thanhBoss = new ServerBossEvent(UUID.randomUUID(), Component.literal("Trùm Raid"), BossBarColor.YELLOW, BossBarOverlay.PROGRESS);
 	private static long moc;
 	private static int demTick;
 	private static boolean tat = true;
@@ -215,6 +221,7 @@ final class Raid {
 		vienHang.clear();
 		bossDq = null;
 		bossMod = null;
+		VienSang.quet(s);
 		tep = s.getWorldPath(LevelResource.ROOT).resolve("quantri/raid.json");
 		docMoc(s);
 		doc();
@@ -502,6 +509,18 @@ final class Raid {
 		return soRaid <= 2 ? NGAY : soRaid == 3 ? 2L * NGAY : TRAN_GIO_CU;
 	}
 
+	/** Gỡ tay hay huỷ do lỗi giữa lúc đang đánh: trả lại số, raid đó không tính (thua thì vẫn tính). */
+	static @Nullable String huy() {
+		Phien p = so.phien;
+		if (p != null && p.gd.equals("DANH") && p.so == so.soRaid) {
+			so.soRaid--;
+			int soCu = p.so;
+			so.deSau.values().removeIf(v -> v == soCu); // trận này đánh lại: ai đã bấm Để sau cho nó được bấm lại
+			DqRaid.LOG.info("[Raid] tra lai so raid {}", p.so);
+		}
+		return xoa();
+	}
+
 	static @Nullable String xoa() {
 		boolean co = so.phien != null;
 		so.phien = null;
@@ -529,9 +548,24 @@ final class Raid {
 			for (Entity e : w.getAllEntities()) if (Chan.cuaRaid(e)) bo.add(e);
 			bo.forEach(Entity::discard);
 		}
+		Chan.quenKeo();
 		Chan.song.clear(); // con còn nằm trong chunk đã gỡ nạp: lúc nạp lại không có tên ở đây nên bị dọn (Chan.khiNap)
 		Chan.don(); // các con vừa tách ra ở vòng trên; bỏ quên chúng là quái ở lại trong nhà sau raid
 		thanh.removeAllPlayers();
+	}
+
+	/** Quên boss của mod khác: gỡ khỏi đội sáng và cất thanh máu. */
+	private static void boBossMod() {
+		if (bossMod != null) VienSang.tat(bossMod);
+		thanhBoss.removeAllPlayers();
+		bossMod = null;
+	}
+
+	/** Boss của mod khác: viền vàng, tắt mở theo công tắc. */
+	private static void vienBossMod() {
+		if (bossMod == null || bossMod.isRemoved()) return;
+		if (CongTac.bat("g3.bosssang")) VienSang.bat(bossMod, TeamColor.YELLOW.rgb());
+		else VienSang.tat(bossMod);
 	}
 
 	static void tanBoss() {
@@ -541,7 +575,7 @@ final class Raid {
 			Chan.song.remove(bossMod.getUUID()); // đang nằm trong chunk gỡ nạp thì discard không ăn thua: lúc nạp lại phải bị dọn
 			bossMod.discard();
 		}
-		bossMod = null;
+		boBossMod();
 	}
 
 	private static void thang(MinecraftServer s, Phien p) {
@@ -600,6 +634,7 @@ final class Raid {
 		so.sang = false;
 		donSach();
 		luu();
+		if (may != null && Chuong.bat()) noi(may, "🔔 Chuông sẽ sáng lại sau " + CauHinh.chuKyCua(so.soRaid) + " ngày.", ChatFormatting.GOLD);
 	}
 
 	private static @Nullable ServerPlayer tim(MinecraftServer s, String uuid) {
@@ -778,7 +813,7 @@ final class Raid {
 				if (bossMod.isDeadOrDying()) haBoss(s, p, Map.of()); // lỗi ngay lúc gục: vẫn là hạ được
 				else if (bossMod.entityTags().contains(HONG)) bossRut(s, p, BOSS_LOI);
 				else {
-					bossMod = null;
+					boBossMod();
 					t.canGoi = true;
 				}
 			}
@@ -889,6 +924,7 @@ final class Raid {
 			bossMod = m;
 			Chan.song.add(m.getUUID());
 			khongPhaKhoi(m);
+			vienBossMod();
 			return true;
 		}
 		for (Map<UUID, Con> ds : List.of(quai, sot)) {
@@ -979,6 +1015,7 @@ final class Raid {
 		quet(p, quai, w, song, true);
 		quet(p, sot, w, song, false);
 		if (bossMod != null && !bossMod.isRemoved() && !song.isEmpty() && bossMod.getTarget() == null) nham(bossMod, song.getFirst());
+		vienBossMod();
 		if (p.trum != null && !p.trum.canGoi) {
 			if (bossDq != null && bossDq.than() != null) {
 				thanDq = bossDq.than();
@@ -1046,12 +1083,13 @@ final class Raid {
 			Vec3 c = Canh.tim(w, muc, ds, loai, r);
 			if (c == null || !sinh(s, p, w, m, c, muc)) return;
 			m.addTag("dqraid.boss");
-			m.setCustomName(Component.literal("Trùm Raid: ").append(loai.getDescription()));
+			m.setCustomName(Component.literal("☠ Trùm Raid: ").append(loai.getDescription()).withStyle(ChatFormatting.BOLD, ChatFormatting.YELLOW));
 			m.setCustomNameVisible(true);
 			chiSo(m, Attributes.MOVEMENT_SPEED, "toc", toc - 1, Operation.ADD_MULTIPLIED_BASE);
 			m.setHealth(Math.max(1, m.getMaxHealth() * t.tyLeMau));
 			bossMod = m;
 			bossCho = 0;
+			vienBossMod();
 		} else {
 			Vec3 c = Canh.tim(w, muc, ds, EntityTypes.HOGLIN, r); // chừa chỗ rộng cho thân to
 			if (c == null) return;
@@ -1068,7 +1106,12 @@ final class Raid {
 		t.canGoi = false;
 		t.daRa = true;
 		am(s, SoundEvents.WITHER_SPAWN, 1);
-		noi(s, "☠ BOSS " + tenBoss(p) + " đã nhập cuộc! Còn " + conBoss(p) / 1200 + " phút để hạ nó.", ChatFormatting.LIGHT_PURPLE);
+		Component ten = t.mod ? bossMod.getType().getDescription().copy().withStyle(ChatFormatting.BOLD, ChatFormatting.YELLOW)
+			: Component.literal(bossDq.ten()).withStyle(ChatFormatting.BOLD).withColor(bossDq.mauChu());
+		String duoi = " đã nhập cuộc! Còn " + conBoss(p) / 1200 + " phút để hạ nó.";
+		for (ServerPlayer x : online(s)) x.sendSystemMessage(hien("☠ BOSS ", ChatFormatting.LIGHT_PURPLE).append(ten).append(duoi), false);
+		DqRaid.LOG.info("[Raid] ☠ BOSS {}{}", ten.getString(), duoi);
+		tieuDe(s, ten, "☠ Trùm raid đã nhập cuộc");
 		luu();
 	}
 
@@ -1090,7 +1133,7 @@ final class Raid {
 			noi(s, "Hạ gục trùm raid! Mỗi người +" + xp + " kinh nghiệm.", ChatFormatting.GOLD);
 		}
 		bossDq = null;
-		bossMod = null;
+		boBossMod();
 		p.trum = null;
 		vienHang.clear();
 	}
@@ -1277,6 +1320,14 @@ final class Raid {
 		List<ServerPlayer> ds = trongTran(s);
 		for (ServerPlayer x : List.copyOf(thanh.getPlayers())) if (!ds.contains(x)) thanh.removePlayer(x);
 		for (ServerPlayer x : ds) if (x.connection != null) thanh.addPlayer(x);
+		if (bossMod == null || bossMod.isRemoved() || bossMod instanceof WitherBoss) { // Wither có sẵn thanh máu của game
+			thanhBoss.removeAllPlayers();
+			return;
+		}
+		thanhBoss.setName(bossMod.getName());
+		thanhBoss.setProgress(Math.clamp(bossMod.getHealth() / bossMod.getMaxHealth(), 0, 1));
+		for (ServerPlayer x : List.copyOf(thanhBoss.getPlayers())) if (!ds.contains(x)) thanhBoss.removePlayer(x);
+		for (ServerPlayer x : ds) if (x.connection != null) thanhBoss.addPlayer(x);
 	}
 
 	// ---------- Trang quản trị ----------

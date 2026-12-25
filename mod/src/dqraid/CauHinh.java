@@ -23,6 +23,10 @@ final class CauHinh {
 	}
 
 	static int chuKy = 10;
+	/** Luật chuông: mỗi raid đã đánh thì đợi lâu thêm chừng này ngày. */
+	static int chuKyThem = 2;
+	/** Đợi lâu nhất chừng này ngày, 0 = không trần. */
+	static int chuKyTran = 30;
 	static int tranSong = 45;
 	static double heSoMau = 1;
 	static double heSoSatThuong = 1;
@@ -39,11 +43,19 @@ final class CauHinh {
 
 	private CauHinh() {}
 
+	/** Số ngày chờ chuông sáng lại khi đã đánh soRaid raid. Trần thấp hơn mức gốc thì lấy mức gốc. */
+	static int chuKyCua(int soRaid) {
+		int n = chuKy + chuKyThem * Math.max(0, soRaid);
+		return chuKyTran > 0 ? Math.min(n, Math.max(chuKy, chuKyTran)) : n;
+	}
+
 	static void doc() {
 		Path thuMuc = FabricLoader.getInstance().getConfigDir();
 		JsonObject o = tep(thuMuc.resolve("dq-raid.json"));
 		try {
 			if (o.has("chuKyNgay")) chuKy = Math.clamp(o.get("chuKyNgay").getAsInt(), 1, 1000);
+			if (o.has("chuKyThemNgay")) chuKyThem = Math.clamp(o.get("chuKyThemNgay").getAsInt(), 0, 100);
+			if (o.has("chuKyTranNgay")) chuKyTran = Math.clamp(o.get("chuKyTranNgay").getAsInt(), 0, 1000);
 			if (o.has("tranQuaiSong")) tranSong = Math.clamp(o.get("tranQuaiSong").getAsInt(), 8, 80);
 			if (o.has("heSoMau")) heSoMau = Math.clamp(o.get("heSoMau").getAsDouble(), 0.2, 5);
 			if (o.has("heSoSatThuong")) heSoSatThuong = Math.clamp(o.get("heSoSatThuong").getAsDouble(), 0.1, 5);

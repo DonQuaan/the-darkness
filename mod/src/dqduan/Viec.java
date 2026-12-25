@@ -45,7 +45,7 @@ final class Viec {
 		"Vắng người hoặc treo máy ban ngày thì trời đứng yên. Đánh quái một chỗ lâu thì hết đồ hiếm, đổi chỗ là có.",
 		"Bảng Dự Án ở căn cứ: góp đồ lấy thưởng, đã góp không lấy lại được. Raid: ai rung chuông mới đánh.",
 		"Máy farm đủ 9, Nhà sách bán đủ phép (trừ phép boss): tới bằng Cột dịch chuyển, gạt cần để bật, đi nhớ tắt. Đũa xây: bảng Y, ghim End, huỷ chọn Home, bảng khối ]. Cưỡi rồng: chiêu ở phím ; và '.",
-		"Rương sắt, vàng, kim cương, netherite: Shift + chuột phải vào rương cũ là nâng cấp. Chuột giữa xếp túi. Đào quặng giữ Shift vỡ cả mạch. Boss: chọn 1 trong 3 sách. Giáp mới: một dòng tốt.");
+		"Rương sắt, vàng, kim cương, netherite: Shift + chuột phải vào rương cũ là nâng cấp. Chuột giữa xếp túi. Đào quặng giữ Shift: vỡ cả mạch, đồ và XP gom về khối đầu. Boss: chọn 1 trong 3 sách. Giáp mới: một dòng tốt.");
 	private static final long HAN_RU = 5 * 60_000L;
 	/** Chơi chưa tới 10 phút (tính bằng tick) thì còn là người mới. */
 	static final int MOI_CHOI = 10 * 60 * 20;

@@ -2,6 +2,7 @@ package quantri;
 
 import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.CommandDispatcher;
+import dqcanbang.NapTruoc;
 import dqchung.CongTac;
 import dqchung.Guc;
 import dqchung.LenhChoi;
@@ -35,6 +36,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.Items;
@@ -265,6 +268,54 @@ final class TuKiemG4 {
 		return p.position().distanceTo(Vec3.atBottomCenterOf(o)) <= xa;
 	}
 
+	/** Số chunk đang có mặt trong ô 7x7 quanh chỗ này. */
+	private static int coMat(ServerLevel w, BlockPos o) {
+		ChunkPos c = ChunkPos.containing(o);
+		int n = 0, r = NapTruoc.BAN_KINH;
+		for (int x = -r; x <= r; x++) for (int z = -r; z <= r; z++) if (w.getChunkSource().getChunkNow(c.x() + x, c.z() + z) != null) n++;
+		return n;
+	}
+
+	/**
+	 * /nha về một chỗ xa: trong lúc đếm, ô 7x7 có mặt khi bật g4.naptruoc, chỉ 3x3 khi tắt. Đất được sinh sẵn rồi cất đi trước,
+	 * để trong 3 giây đếm chỉ còn việc đọc lại từ đĩa.
+	 */
+	private static void henNapTruoc(ServerLevel w, Nguoi p, Vec3 dau, BlockPos xa, boolean bat) {
+		VIEC.add(() -> {
+			docThu(CAN_CU, xa);
+			doi = () -> {
+				w.getChunkSource().addTicketWithRadius(TicketType.PLAYER_SPAWN, ChunkPos.containing(xa), NapTruoc.BAN_KINH);
+				return coMat(w, xa) == 49;
+			};
+			conDoi = 1200;
+		});
+		VIEC.add(() -> {
+			doi = () -> coMat(w, xa) == 0;
+			conDoi = 600;
+		});
+		VIEC.add(() -> {
+			kiem("cho ve nha da cat truoc khi thu", coMat(w, xa) == 0, coMat(w, xa));
+			CongTac.dat("g4.naptruoc", bat);
+			p.dat(dau);
+			go(p, "nha");
+			if (bat) {
+				doi = () -> coMat(w, xa) == 49 || !DiChuyen.dangDi(p.getUUID());
+				conDoi = 55;
+			} else sau(50);
+		});
+		VIEC.add(() -> {
+			int n = coMat(w, xa);
+			kiem(bat ? "/nha dang dem: o 7x7 quanh nha da co mat" : "/nha tat g4.naptruoc: chi 3x3 nhu cu", DiChuyen.dangDi(p.getUUID()) && n == (bat ? 49 : 9), n + " chunk, dang di " + DiChuyen.dangDi(p.getUUID()));
+			CongTac.dat("g4.naptruoc", true);
+			p.dat(dau.add(0.3, 0, 0)); // nhúc nhích để huỷ
+			sau(3);
+		});
+		VIEC.add(() -> {
+			docThu(CAN_CU, NHA);
+			p.dat(dau);
+		});
+	}
+
 	private static void hen(MinecraftServer s) {
 		ServerLevel w = s.overworld();
 		Nguoi p = new Nguoi(w, "KiemNha");
@@ -431,6 +482,9 @@ final class TuKiemG4 {
 			w.setBlock(neo, Blocks.AIR.defaultBlockState(), 18);
 			p.setRespawnPosition(null, false);
 		});
+		// ---- /nha: nạp trước chỗ về
+		henNapTruoc(w, p, dau, A.offset(5000, -130, 0), true);
+		henNapTruoc(w, p, dau, A.offset(-5000, -130, 0), false);
 		// ---- /nha: chỗ ghi trong cấu hình, chỗ bị xây lấp, tệp không ghi
 		VIEC.add(() -> {
 			p.dat(dau);

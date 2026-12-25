@@ -3,6 +3,7 @@ package dqboss;
 import com.google.gson.JsonElement;
 import dqchung.CongTac;
 import dqchung.Ngay;
+import dqchung.QuaSuc;
 import dqchung.SoDo;
 import dqchung.SuKien;
 import java.util.ArrayList;
@@ -153,9 +154,40 @@ final class PhanThuong {
 		}
 		if (n.muc() == null) for (ItemStack s : sach(p, l)) dua(p, s);
 		else if (!chon) n.sach().forEach(x -> dua(p, SoTran.docMon(x)));
+		if (n.muc() == Muc.DU) quaSuc(p, l); // chỉ luật mới: boss trong raid và g10 tắt cho quà mỗi lần hạ, cày được
 		p.giveExperiencePoints(kinhNghiem(l));
 		p.sendSystemMessage(DqBoss.hien("+" + kinhNghiem(l) + " kinh nghiệm", ChatFormatting.GREEN), false);
 		if (chon) ChonSach.bao(p, l);
+	}
+
+	/** Phần tăng sức của quà đủ: Sách Cường Hoá và đá rune; bốn boss hạng cuối được nhiều sách hơn và thêm Đá Thăng Hoa. */
+	private static void quaSuc(ServerPlayer p, LoaiBoss l) {
+		List<String> duoc = new ArrayList<>();
+		int sach = 0;
+		for (ItemStack s : QuaSuc.sachCuongHoa(p, l.cuoi() ? 6 : 3)) {
+			sach += s.getCount(); // đếm trước khi đưa: vào túi thì chồng về 0
+			dua(p, s);
+		}
+		if (sach > 0) {
+			duoc.add("+" + sach + " Sách Cường Hoá");
+			ghiQuaSuc(p, l, "giap:sach/cuong_hoa", sach);
+		}
+		duaDa(p, l, "runeforged:reinforcement_stone", 2, "Đá Gia Cố", duoc);
+		duaDa(p, l, "runeforged:tempering_stone", 1, "Đá Tôi Luyện", duoc);
+		if (l.cuoi()) duaDa(p, l, "runeforged:ascension_stone", 1, "Đá Thăng Hoa", duoc);
+		if (!duoc.isEmpty()) p.sendSystemMessage(DqBoss.hien(String.join(", ", duoc), ChatFormatting.GREEN), false);
+	}
+
+	private static void duaDa(ServerPlayer p, LoaiBoss l, String id, int n, String ten, List<String> duoc) {
+		ItemStack s = QuaSuc.da(id, n);
+		if (s.isEmpty()) return;
+		dua(p, s);
+		duoc.add("+" + n + " " + ten);
+		ghiQuaSuc(p, l, id, n);
+	}
+
+	private static void ghiQuaSuc(ServerPlayer p, LoaiBoss l, String mon, int so) {
+		SoDo.ghi("monquy", p.getUUID(), Map.of("nguon", "boss", "mon", mon, "so", so, "boss", l.ma));
 	}
 
 	/** Sổ đo: nguồn món quý. */

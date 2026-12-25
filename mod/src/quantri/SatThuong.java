@@ -1,6 +1,7 @@
 package quantri;
 
 import dqboss.SucBen;
+import dqcanbang.Rune;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -30,6 +31,8 @@ public final class SatThuong {
 	public static float tinh(LivingEntity nan, DamageSource nguon, float goc) {
 		// mod kia đánh Float.MAX_VALUE cho chết hẳn; để các phần nhân sát thương chạm vào thì máu người chơi ra NaN, không sống cũng không chết (đo 25/12)
 		if (nguon.is(HET_GIO_GUC)) return Float.MAX_VALUE;
+		// trước câu thoát sớm bên dưới để ăn cả lửa, dung nham, nổ không ai gây ra. Tiếng thét Warden bỏ qua giáp và Bảo Vệ nhưng vẫn được rune giảm: cố ý
+		if (goc > 0 && nan instanceof Player) goc *= (float) Rune.heChiu(nan, nguon);
 		Entity ke = nguon.getEntity() != null ? nguon.getEntity() : nguon.getDirectEntity();
 		if (ke == null || goc <= 0) return goc;
 		double he = 1;

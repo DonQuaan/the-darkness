@@ -90,7 +90,7 @@
         "Scales currency_drops chance."
       ],
       "enabled": true,
-      "chance_multiplier": 0.5
+      "chance_multiplier": 0.8
     },
     "elite_bonus": {
       "_comment": [

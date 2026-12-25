@@ -1,5 +1,7 @@
 package dqchung;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -11,6 +13,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Util;
 import org.slf4j.Logger;
@@ -26,6 +29,19 @@ public final class DqChung implements DedicatedServerModInitializer {
 
 	static MutableComponent hien(String t, ChatFormatting mau) {
 		return Component.literal(t).withStyle(x -> x.withColor(mau).withInsertion(HIEN));
+	}
+
+	/** Nhịp mỗi phút của sổ đo: "ai" là người không treo máy, "tre" là độ trễ mạng (mili giây) của mọi người, kể cả người treo. */
+	static void ghiPhut(MinecraftServer s) {
+		List<UUID> ai = new ArrayList<>();
+		Map<String, Integer> tre = new LinkedHashMap<>();
+		for (ServerPlayer p : s.getPlayerList().getPlayers()) {
+			if (!TreoMay.dangTreo(p)) ai.add(p.getUUID());
+			// số game đã làm mượt (3 phần cũ, 1 phần mới), khoảng 15 giây mới có một mẫu; vừa vào chưa có mẫu thì là 0
+			if (p.connection != null) tre.put(p.getStringUUID(), p.connection.latency());
+		}
+		if (!ai.isEmpty()) SoDo.ghi("phut", null, Map.of("ai", ai, "tre", tre)); // một phút chơi thật cho mỗi người trong "ai"
+		else if (!tre.isEmpty()) SoDo.ghi("tre", null, Map.of("tre", tre)); // chỉ có người treo: không tính là phút chơi
 	}
 
 	@Override
@@ -56,8 +72,7 @@ public final class DqChung implements DedicatedServerModInitializer {
 			Guc.tick(s);
 			if (Util.getMillis() - phutTruoc >= 60_000) {
 				phutTruoc = Util.getMillis();
-				List<UUID> ai = s.getPlayerList().getPlayers().stream().filter(p -> !TreoMay.dangTreo(p)).map(ServerPlayer::getUUID).toList();
-				if (!ai.isEmpty()) SoDo.ghi("phut", null, Map.of("ai", ai)); // một phút chơi thật cho mỗi người trong danh sách
+				ghiPhut(s);
 			}
 		});
 		// ServerPlayerEvents móc ở PlayerList nên bắt được cả kick và người giả của máy thử; sự kiện ngắt kết nối thì không

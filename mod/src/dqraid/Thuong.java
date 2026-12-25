@@ -1,5 +1,6 @@
 package dqraid;
 
+import dqchung.QuaSuc;
 import dqchung.SoDo;
 import java.util.ArrayList;
 import java.util.List;
@@ -60,7 +61,7 @@ final class Thuong {
 		if (so > 0) SoDo.ghi("monquy", p.getUUID(), Map.of("nguon", "raid", "mon", mon, "so", so));
 	}
 
-	/** Số lượng từng món theo đợt và hệ số: kim cương, táo vàng, mảnh netherite, thỏi netherite, táo phù phép, sách, kinh nghiệm. */
+	/** Số lượng từng món theo đợt và hệ số: kim cương, táo vàng, mảnh netherite, thỏi netherite, táo phù phép, sách, kinh nghiệm, Sách Cường Hoá, Đá Gia Cố, Đá Tôi Luyện, Đá Thăng Hoa. */
 	static int[] dem(int dot, double he, boolean moi) {
 		int thoi = moi ? MOC_NETHERITE : 9;
 		return new int[] {
@@ -70,7 +71,11 @@ final class Thuong {
 			dot >= thoi ? tron(dot / (double) thoi * he) : 0,
 			dot >= (moi ? MOC_TAO : 12) ? 1 : 0,
 			1 + (int) (dot / 6.0 * he),
-			(int) Math.min(8000, (400 + 220 * dot) * he)};
+			(int) Math.min(8000, (400 + 220 * dot) * he),
+			(int) (dot / 3.0 * he),
+			(int) (dot / 3.0 * he),
+			(int) (dot / 6.0 * he),
+			dot >= 10 ? 1 : 0};
 	}
 
 	private static int tron(double n) {
@@ -105,14 +110,28 @@ final class Thuong {
 		int bac = dot >= (n.moi() ? MOC_NETHERITE : 9) ? 3 : dot >= 5 ? 2 : 1;
 		for (int i = 0; i < co[5]; i++) qua.addAll(sach(p, bac));
 		int xp = co[6];
+		int cuongHoa = 0;
+		for (ItemStack s : QuaSuc.sachCuongHoa(p, co[7])) {
+			cuongHoa += s.getCount();
+			qua.add(s);
+		}
+		String[] da = {"runeforged:reinforcement_stone", "runeforged:tempering_stone", "runeforged:ascension_stone"};
+		int[] coDa = new int[da.length]; // số thật sự phát: thiếu mod thì 0
+		for (int i = 0; i < da.length; i++) {
+			ItemStack s = QuaSuc.da(da[i], co[8 + i]);
+			coDa[i] = s.getCount();
+			if (!s.isEmpty()) qua.add(s);
+		}
 		if (qua.isEmpty() && xp == 0) return;
 		for (ItemStack s : qua) if (!s.isEmpty()) dua(p, s);
 		monQuy(p, "minecraft:diamond", co[0]);
 		monQuy(p, "minecraft:netherite_scrap", co[2]);
 		monQuy(p, "minecraft:netherite_ingot", co[3]);
 		monQuy(p, "minecraft:enchanted_golden_apple", co[4]);
+		monQuy(p, "giap:sach/cuong_hoa", cuongHoa);
+		for (int i = 0; i < da.length; i++) monQuy(p, da[i], coDa[i]);
 		p.giveExperiencePoints(xp);
-		p.sendSystemMessage(Raid.hien("🏆 " + (n.tu() > 0 ? "Quà thêm" : "Quà thắng raid") + ": đồ quý, sách phù phép và " + xp + " kinh nghiệm. Túi đầy thì đồ nằm dưới chân.", ChatFormatting.GOLD), false);
+		p.sendSystemMessage(Raid.hien("🏆 " + (n.tu() > 0 ? "Quà thêm" : "Quà thắng raid") + ": đồ quý, sách phù phép" + (cuongHoa > 0 ? ", " + cuongHoa + " Sách Cường Hoá" : "") + (coDa[0] + coDa[1] + coDa[2] > 0 ? ", đá rune" : "") + " và " + xp + " kinh nghiệm. Túi đầy thì đồ nằm dưới chân.", ChatFormatting.GOLD), false);
 	}
 
 	/** Sách phù phép từ datapack phuphep; chưa có bảng thì trả chai kinh nghiệm. */

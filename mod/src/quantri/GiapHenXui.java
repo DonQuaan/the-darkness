@@ -28,7 +28,7 @@ import org.jspecify.annotations.Nullable;
 /** Giáp hên xui: bậc chất liệu, quay dòng, đọc/ghi dòng trên món giáp. Hiệu lực khi mặc nằm ở HieuUngGiap. */
 final class GiapHenXui {
 	static final int SO_DONG = 3;
-	static final int CAP_TOI_DA = 5;
+	static final int CAP_TOI_DA = 10;
 	private static final String KHOA_DATA = "giap_hx";
 	/** giap_moi: kiểu mới (một dòng tốt, trị số cố định); giap_doi: đã dùng lượt đổi miễn phí. */
 	private static final String KHOA_MOI = "giap_moi";
@@ -141,8 +141,9 @@ final class GiapHenXui {
 			return luc * (1 + 0.2 * cap) * (loai.donVi == null ? 0.6 : 1);
 		}
 
+		/** Trị số một mình dòng này đã chạm trần cả bộ thì thôi: ép tiếp chỉ tốn sách (Kháng lửa netherite chạm 10 giây ở +8). */
 		boolean cuongHoaDuoc() {
-			return tot && loai.donVi != null && cap < CAP_TOI_DA;
+			return tot && loai.donVi != null && cap < CAP_TOI_DA && Math.abs(gia()) < Math.abs(loai.tranTot);
 		}
 
 		/** Tên dòng kèm trị số và cấp, không có mũi tên. */

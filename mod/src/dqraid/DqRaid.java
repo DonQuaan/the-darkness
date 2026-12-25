@@ -25,7 +25,7 @@ import net.minecraft.world.phys.HitResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/** Raid quái: đủ 10 ngày trong game thì chuông ở nhà sáng, rung chuông là đánh. */
+/** Raid quái: đủ số ngày trong game (10, mỗi raid đã đánh thêm 2, trần 30) thì chuông ở nhà sáng, rung chuông là đánh. */
 public final class DqRaid implements DedicatedServerModInitializer {
 	static final Logger LOG = LoggerFactory.getLogger("dqraid");
 
@@ -48,7 +48,7 @@ public final class DqRaid implements DedicatedServerModInitializer {
 				Raid.tick(s);
 			} catch (RuntimeException e) {
 				LOG.error("[Raid] loi, huy raid", e); // raid hỏng không được kéo sập server
-				Raid.xoa();
+				Raid.huy();
 			}
 		});
 		ServerEntityEvents.ENTITY_LOAD.register((e, w) -> Chan.khiNap(e));
@@ -80,7 +80,7 @@ public final class DqRaid implements DedicatedServerModInitializer {
 		for (String viec : new String[] {"trangthai", "batdau", "xoa", "boqua"}) goc.then(Commands.literal(viec).executes(c -> {
 			String loi = switch (viec) {
 				case "batdau" -> Raid.batDauTay(c.getSource().getServer());
-				case "xoa" -> Raid.xoa();
+				case "xoa" -> Raid.huy();
 				case "boqua" -> Raid.boQua();
 				default -> null;
 			};

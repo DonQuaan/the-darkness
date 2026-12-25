@@ -30,6 +30,11 @@ public final class DqCanBang implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		TuKiemDao.khoiDong();
+		NapTruoc.khoiDong();
+		TuKiemNap.khoiDong();
+		TuKiemRune.khoiDong();
+		quantri.ChuanDo.dangKy();
 		JsonObject goc;
 		try (var in = new InputStreamReader(DqCanBang.class.getResourceAsStream("/canbang.json"), StandardCharsets.UTF_8)) {
 			goc = JsonParser.parseReader(in).getAsJsonObject();

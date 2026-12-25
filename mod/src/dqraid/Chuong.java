@@ -68,7 +68,7 @@ final class Chuong {
 	/** Lần đầu lên bản này: bỏ raid cũ còn dở, cho chuông sáng sẵn. */
 	static void lenBan(MinecraftServer s) {
 		if (Raid.so.phien != null) Raid.xoa();
-		Raid.so.ngayXong = Raid.homNay(s) - CauHinh.chuKy;
+		Raid.so.ngayXong = Raid.homNay(s) - CauHinh.chuKyCua(Raid.so.soRaid);
 		Raid.luu();
 	}
 
@@ -80,7 +80,7 @@ final class Chuong {
 		if (so.ngayXong > nay) so.ngayXong = nay; // admin chỉnh giờ lùi: đếm lại từ hôm nay
 		so.kXong = Raid.ngayNay(s) / CauHinh.chuKy; // lịch cũ đi theo, để tắt công tắc không nổ raid ngay
 		if (!so.sang) {
-			if (nay - so.ngayXong < CauHinh.chuKy || s.overworld().getDifficulty() == Difficulty.PEACEFUL) return;
+			if (nay - so.ngayXong < CauHinh.chuKyCua(so.soRaid) || s.overworld().getDifficulty() == Difficulty.PEACEFUL) return;
 			so.sang = true;
 			Raid.luu();
 			Raid.noi(s, "🔔 Chuông ở căn cứ đã sáng! Khi cả nhóm sẵn sàng thì tới rung chuông.", ChatFormatting.GOLD);
@@ -298,7 +298,7 @@ final class Chuong {
 	/** Cho /raid trangthai và trang quản trị: ngày (tính từ mốc /dokho) chuông sẽ sáng. */
 	static long ngayKe(MinecraftServer s) {
 		long ngay = Raid.ngayNay(s);
-		return Raid.so.sang || Raid.so.ngayXong == Raid.CHUA ? ngay : ngay + Math.max(0, Raid.so.ngayXong + CauHinh.chuKy - Raid.homNay(s));
+		return Raid.so.sang || Raid.so.ngayXong == Raid.CHUA ? ngay : ngay + Math.max(0, Raid.so.ngayXong + CauHinh.chuKyCua(Raid.so.soRaid) - Raid.homNay(s));
 	}
 
 	/** Số người dự trận, cho sổ đo. */

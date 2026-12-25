@@ -4,6 +4,7 @@ import com.google.gson.JsonElement;
 import dqchung.CongTac;
 import dqchung.Guc;
 import dqchung.TreoMay;
+import dqchung.VienSang;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -66,6 +67,8 @@ final class Tran {
 	final Map<UUID, Float> gop = new HashMap<>();
 	private final ServerBossEvent thanh;
 	@Nullable Mob boss;
+	/** Thân đang được cho sáng: chunk gỡ nạp thì boss = null nhưng vẫn phải gỡ nó khỏi đội. */
+	private @Nullable Mob thanSang;
 	/** Boss do raid gọi (RaidApi): hệ số riêng, không tính vào toiDaTran, không tự bỏ đi, không lưu sổ. */
 	boolean raid;
 	double heMau = 1;
@@ -185,6 +188,7 @@ final class Tran {
 		t.raMat = true;
 		t.batTu = 60;
 		if (!w.addFreshEntity(m)) {
+			VienSang.tat(m);
 			SoTran.bo(t);
 			return null;
 		}
@@ -212,6 +216,16 @@ final class Tran {
 		dat(m, Attributes.SPAWN_REINFORCEMENTS_CHANCE, 0);
 		datMau(true); // hệ số đội có thể đã đổi lúc boss vắng mặt: giữ tỷ lệ máu
 		mauTruoc = m.getHealth();
+		vienSang();
+	}
+
+	/** Boss raid phát sáng theo màu của nó; đang lặn thì tắt cờ sáng, công tắc tắt thì gỡ hẳn. */
+	private void vienSang() {
+		if (!raid || boss == null) return;
+		thanSang = boss;
+		if (!CongTac.bat("g3.bosssang")) VienSang.tat(boss);
+		else if (dangAn) VienSang.tamTat(boss);
+		else VienSang.bat(boss, loai.rgb);
 	}
 
 	static void dat(Mob m, net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> a, double v) {
@@ -275,6 +289,7 @@ final class Tran {
 		if (xong) return;
 		xong = true;
 		cat();
+		if (thanSang != null) VienSang.tat(thanSang); // sau cat(): hiện hình lại thì viền sáng bật lại
 		donPhu();
 		thanh.removeAllPlayers();
 		if (!biHa) SoTran.hoanLai(leVat); // boss tan hẳn mà không ai hạ: trả lễ vật, ghi cùng một lần với việc bỏ trận khỏi sổ
@@ -406,6 +421,7 @@ final class Tran {
 			biXoa();
 			return;
 		}
+		vienSang(); // công tắc có thể vừa đổi giữa trận
 		List<ServerPlayer> moi = new ArrayList<>();
 		for (ServerPlayer p : w.players()) if (trongSan(p)) moi.add(p);
 		san = moi;
@@ -612,6 +628,7 @@ final class Tran {
 		dangAn = an;
 		dat(boss, Attributes.SCALE, an ? 0.0625 : loai.co);
 		boss.setCustomNameVisible(!an);
+		vienSang();
 		trangSuc.forEach(SoTran::xoa);
 		trangSuc.clear();
 		if (!an) return;

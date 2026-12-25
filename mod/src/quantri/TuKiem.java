@@ -155,6 +155,8 @@ final class TuKiem {
 		bai("quai pha can cu", moi::quaiPha);
 		bai("ban do, dot kich", moi::khac);
 		bai("giap mot dong", new TuKiemGiap(w)::chay);
+		bai("cuong hoa +10", this::cuongHoaMuoi);
+		bai("chuan do", this::chuanDo);
 		CongTac.dat("g12", g12);
 		w.getEntities((Entity) null, new AABB(CHO).inflate(30), e -> !(e instanceof net.minecraft.world.entity.player.Player)).forEach(Entity::discard);
 		w.setBlock(CHO, Blocks.AIR.defaultBlockState(), 2);
@@ -449,8 +451,7 @@ final class TuKiem {
 		} while (sut(easy));
 		var d5 = GiapHenXui.doc(m.getCarried()).get(2);
 		kiem("Cuong Hoa +5 ton 1+2+3+4+5 cuon", d5.cap() == 5 && gan(d5.gia(), 4, 1e-6) && !m.getSlot(1).hasItem() && p.experienceLevel == 15, d5 + " xp " + p.experienceLevel);
-		m = datDe(easy, p, m.getCarried().copy(), sach("cuong_hoa", 16));
-		kiem("Cuong Hoa qua +5 bi chan", !m.getSlot(2).hasItem(), m.getSlot(2).getItem());
+		cuongHoaCao(easy);
 
 		p = nguoi(30);
 		m = datDe(easy, p, giap(Items.DIAMOND_CHESTPLATE, new Dong(Loai.MAU, true, 1, 2, false)), sach("cuong_hoa", 2));
@@ -538,6 +539,182 @@ final class TuKiem {
 			e.discard();
 		}
 		kiem("de vo o lan " + lan + ": con dung 2 sach, 1 giap", roi == 2 && giapCon == 1, roi + " sach, " + giapCon + " giap");
+	}
+
+	/** Cấp 6-10: mỗi cấp 5 cuốn, 3 × cấp kinh nghiệm; hết ở +10. */
+	private void cuongHoaCao(boolean easy) {
+		String de = easy ? " (Easy Anvils)" : " (de thuong)";
+		for (int cu : new int[] {5, 9}) {
+			Nguoi p;
+			AnvilMenu m;
+			do {
+				p = nguoi(40);
+				m = datDe(easy, p, giap(Items.DIAMOND_CHESTPLATE, new Dong(Loai.MAU, true, 1, cu, false)), sach("cuong_hoa", 16));
+				bam(m, 2, ContainerInput.PICKUP, p);
+			} while (sut(easy));
+			var ds = GiapHenXui.doc(m.getCarried());
+			kiem("giap +" + cu + " len +" + (cu + 1) + " ton 5 cuon " + 3 * (cu + 1) + " cap" + de, ds.size() == 1 && ds.getFirst().cap() == cu + 1 && m.getSlot(1).getItem().getCount() == 11 && p.experienceLevel == 40 - 3 * (cu + 1),
+				ds + " con " + m.getSlot(1).getItem().getCount() + " sach, xp " + p.experienceLevel);
+		}
+		Nguoi p = nguoi(40);
+		AnvilMenu m = datDe(easy, p, giap(Items.DIAMOND_CHESTPLATE, new Dong(Loai.MAU, true, 1, 10, false)), sach("cuong_hoa", 16));
+		kiem("giap +10 khong dung them sach duoc" + de, !m.getSlot(2).hasItem(), m.getSlot(2).getItem());
+		m = datDe(easy, p, giap(Items.DIAMOND_CHESTPLATE, new Dong(Loai.MAU, true, 1, 5, false)), sach("cuong_hoa", 4));
+		kiem("co 4 cuon ma can 5 thi khong ra" + de, !m.getSlot(2).hasItem(), m.getSlot(2).getItem());
+		do {
+			p = nguoi(40);
+			ItemStack kiemNam = new ItemStack(Items.IRON_SWORD);
+			Sach.ghiCapVuKhi(kiemNam, 5);
+			m = datDe(easy, p, kiemNam, sach("cuong_hoa", 16));
+			bam(m, 2, ContainerInput.PICKUP, p);
+		} while (sut(easy));
+		kiem("vu khi +5 len +6 ton 5 cuon 18 cap" + de, Sach.capVuKhi(m.getCarried()) == 6 && m.getSlot(1).getItem().getCount() == 11 && p.experienceLevel == 22,
+			"cap " + Sach.capVuKhi(m.getCarried()) + ", con " + m.getSlot(1).getItem().getCount() + " sach, xp " + p.experienceLevel);
+	}
+
+	/** Máu một golem mất khi ăn đòn 10 từ nguồn này (golem không giáp, 100 máu). */
+	private float mauMat(java.util.function.Function<net.minecraft.world.damagesource.DamageSources, DamageSource> nguon) {
+		var g = net.minecraft.world.entity.EntityTypes.IRON_GOLEM.create(w, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+		g.setPos(CHO.getX() + 0.5, CHO.getY() + 1, CHO.getZ() + 0.5);
+		float truoc = g.getHealth();
+		g.hurtServer(w, nguon.apply(w.damageSources()), 10);
+		return truoc - g.getHealth();
+	}
+
+	private void cuongHoaMuoi() {
+		Dong goc = new Dong(Loai.MAU, true, 1, 0, false), muoi = new Dong(Loai.MAU, true, 1, 10, false);
+		kiem("dong +10 gap 3 goc", gan(muoi.gia(), 3 * goc.gia(), 1e-9), goc.gia() + " -> " + muoi.gia());
+		Nguoi p = nguoi(0);
+		double mau = p.getMaxHealth();
+		for (var o : new net.minecraft.world.entity.EquipmentSlot[] {net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET}) {
+			var mon = switch (o) {
+				case HEAD -> Items.NETHERITE_HELMET;
+				case CHEST -> Items.NETHERITE_CHESTPLATE;
+				case LEGS -> Items.NETHERITE_LEGGINGS;
+				default -> Items.NETHERITE_BOOTS;
+			};
+			p.setItemSlot(o, giap(mon, new Dong(Loai.MAU, true, 1.6, 10, false)));
+		}
+		HieuUngGiap.capNhat(p);
+		kiem("bon mon +10 khong vuot tran ca bo", gan(p.getMaxHealth() - mau, Loai.MAU.tranTot, 0.01), p.getMaxHealth() - mau);
+
+		// dòng mà trị số một mình đã chạm trần cả bộ thì không ép tiếp
+		for (var c : List.of(java.util.Map.entry(Loai.LUA, 7), java.util.Map.entry(Loai.LUA, 8), java.util.Map.entry(Loai.MAU, 9))) {
+			ItemStack ao = new ItemStack(Items.NETHERITE_CHESTPLATE);
+			GiapHenXui.ghiMoi(ao, c.getKey(), c.getValue(), false);
+			Sach.KetQua kq = Sach.thu(ao, sach("cuong_hoa", 16));
+			boolean bi = c.getKey() == Loai.LUA && c.getValue() == 8;
+			kiem("ao netherite " + c.getKey() + " +" + c.getValue() + (bi ? ": da cham tran, sach khong dung duoc" : ": van len duoc +" + (c.getValue() + 1)),
+				bi ? kq == null : kq != null && GiapHenXui.doc(kq.mon()).getFirst().cap() == c.getValue() + 1, GiapHenXui.doc(ao) + " -> " + (kq == null ? null : GiapHenXui.doc(kq.mon())));
+		}
+		float[] dao = new float[2], ten = new float[2];
+		int[] cap = {0, 10};
+		for (int i = 0; i < 2; i++) {
+			Nguoi x = nguoi(0);
+			ItemStack k = new ItemStack(Items.IRON_SWORD);
+			Sach.ghiCapVuKhi(k, cap[i]);
+			x.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, k);
+			dao[i] = mauMat(n -> n.playerAttack(x));
+		}
+		kiem("vu khi +10 nhan 1,4", dao[0] > 0 && gan(dao[1] / dao[0], 1.4, 0.01), dao[0] + " -> " + dao[1]);
+		// đứng cuối và bắt lỗi riêng: lỗi ở phần cung không được nuốt các câu trên
+		try {
+			boolean mangCung = true;
+			for (int i = 0; i < 2; i++) {
+				Nguoi x = nguoi(0);
+				ItemStack cung = new ItemStack(Items.BOW);
+				Sach.ghiCapVuKhi(cung, cap[i]);
+				// dựng thẳng mũi tên: BowItem hỏi getProjectile, mixin ống tên của Arcana Novum ném lỗi với người giả
+				var muiTen = new net.minecraft.world.entity.projectile.arrow.Arrow(w, x, new ItemStack(Items.ARROW), cung);
+				muiTen.setDeltaMovement(0, 0, 3); // vận tốc cung kéo căng; MCEndgame tính sát thương đạn = sức gốc × vận tốc, đứng yên là 0
+				DamageSource nguon = w.damageSources().arrow(muiTen, x);
+				ItemStack vk = nguon.getWeaponItem();
+				mangCung &= vk != null && vk.is(Items.BOW) && Sach.capVuKhi(vk) == cap[i];
+				ten[i] = mauMat(n -> nguon);
+			}
+			kiem("nguon sat thuong cua mui ten mang dung cay cung da ban", mangCung, "");
+			kiem("mui ten tu cung +10 nhan 1,4", ten[0] > 0 && gan(ten[1] / ten[0], 1.4, 0.01), ten[0] + " -> " + ten[1]);
+		} catch (RuntimeException e) {
+			hong++;
+			Bridge.LOG.error("[TuKiem] HONG mui ten tu cung +10: nem loi", e);
+		}
+	}
+
+	/** Giáp như món huyền thoại boss thả (dqboss/PhanThuong.mon): tên màu, hai dòng mô tả, custom_data dq_boss. */
+	private static ItemStack huyenThoai() {
+		ItemStack s = new ItemStack(Items.NETHERITE_CHESTPLATE);
+		s.set(DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Áo thử").withStyle(x -> x.withColor(0xFF5500).withBold(true)));
+		s.set(DataComponents.LORE, new net.minecraft.world.item.component.ItemLore(List.of(net.minecraft.network.chat.Component.literal("Lời món"), net.minecraft.network.chat.Component.literal("Huyền thoại, lấy từ boss thử"))));
+		net.minecraft.world.item.component.CustomData.update(DataComponents.CUSTOM_DATA, s, t -> t.putString("dq_boss", "thu"));
+		return s;
+	}
+
+	private void chuanDo() {
+		boolean g12 = CongTac.bat("g12");
+		try {
+			CongTac.dat("g12", true);
+			Nguoi p = nguoi(30);
+			ItemStack moi = sach("cuong_hoa", 1);
+			ItemStack cu = moi.copyWithCount(7);
+			cu.set(DataComponents.LORE, new net.minecraft.world.item.component.ItemLore(List.of(net.minecraft.network.chat.Component.literal("Tối đa +5. Lên cấp n tốn n cuốn và 3 × n cấp kinh nghiệm."))));
+			p.getInventory().setItem(5, cu.copy());
+			p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, cu.copyWithCount(3));
+			List<ItemStack> khac = new java.util.ArrayList<>();
+			for (String ten : List.of("thanh_tay", "doi_menh", "khoa")) {
+				ItemStack s = sach(ten, 2);
+				s.set(DataComponents.LORE, cu.get(DataComponents.LORE));
+				p.getInventory().setItem(10 + khac.size(), s.copy());
+				khac.add(s);
+			}
+			p.getInventory().setItem(20, huyenThoai());
+			p.getInventory().setItem(21, new ItemStack(Items.NETHERITE_CHESTPLATE));
+			p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, huyenThoai());
+			double mau = p.getMaxHealth();
+			ChuanDo.quet(p);
+			ItemStack o5 = p.getInventory().getItem(5), phu = p.getOffhandItem();
+			kiem("sach mo ta cu chong duoc voi sach moi, giu so luong", ItemStack.isSameItemSameComponents(o5, moi) && o5.getCount() == 7 && ItemStack.isSameItemSameComponents(phu, moi) && phu.getCount() == 3,
+				o5.getCount() + " + " + phu.getCount() + " " + o5.get(DataComponents.LORE));
+			boolean nguyen = true;
+			for (int i = 0; i < 3; i++) nguyen &= ItemStack.matches(p.getInventory().getItem(10 + i), khac.get(i));
+			kiem("ba loai sach kia khong bi dung", nguyen, "");
+			ItemStack ao = p.getInventory().getItem(20);
+			var lore = ao.get(DataComponents.LORE).lines().stream().map(c -> c.getString()).toList();
+			kiem("giap huyen thoai trong tui duoc ghi dung mot dong", GiapHenXui.laKieuMoi(ao) && GiapHenXui.doc(ao).equals(List.of(new Dong(Loai.MAU, true, 1.3, 0, false))), GiapHenXui.doc(ao));
+			kiem("giu ten va hai dong mo ta huyen thoai", lore.size() == 3 && lore.subList(1, 3).equals(List.of("Lời món", "Huyền thoại, lấy từ boss thử"))
+				&& ao.get(DataComponents.CUSTOM_NAME).equals(huyenThoai().get(DataComponents.CUSTOM_NAME)), ao.getHoverName().getString() + " " + lore);
+			HieuUngGiap.capNhat(p); // server gọi mỗi giây
+			kiem("ao huyen thoai dang mac nhan dong, khong can coi ra", p.getMaxHealth() > mau, mau + " -> " + p.getMaxHealth());
+			kiem("giap khong co dq_boss khong duoc ghi dong", !GiapHenXui.coDong(p.getInventory().getItem(21)), GiapHenXui.doc(p.getInventory().getItem(21)));
+			ItemStack lanMot = ao.copy();
+			ChuanDo.quet(p);
+			kiem("quet lan hai khong doi gi", ItemStack.matches(p.getInventory().getItem(20), lanMot), GiapHenXui.doc(p.getInventory().getItem(20)));
+			AnvilMenu m;
+			do {
+				p = nguoi(30);
+				m = datDe(false, p, lanMot.copy(), sach("cuong_hoa", 1));
+				bam(m, 2, ContainerInput.PICKUP, p);
+			} while (sut(false));
+			kiem("giap huyen thoai Cuong Hoa len +1", GiapHenXui.doc(m.getCarried()).equals(List.of(new Dong(Loai.MAU, true, 1.3, 1, false))), GiapHenXui.doc(m.getCarried()));
+			// sách mô tả cũ đã được đổi tên: lấy mô tả mới, giữ tên và số lượng
+			var tenDat = net.minecraft.network.chat.Component.literal("Sách của tôi");
+			ItemStack doiTen = cu.copyWithCount(4);
+			doiTen.set(DataComponents.CUSTOM_NAME, tenDat);
+			p = nguoi(0);
+			p.getInventory().setItem(3, doiTen);
+			ChuanDo.quet(p);
+			ItemStack sau = p.getInventory().getItem(3);
+			kiem("sach doi ten: mo ta moi, giu ten va so luong", sau.get(DataComponents.LORE).equals(moi.get(DataComponents.LORE)) && tenDat.equals(sau.get(DataComponents.CUSTOM_NAME)) && sau.getCount() == 4,
+				sau.getCount() + " " + sau.getHoverName().getString() + " " + sau.get(DataComponents.LORE));
+			ChuanDo.quet(p);
+			kiem("sach doi ten: quet lan hai khong thay gi", p.getInventory().getItem(3) == sau, p.getInventory().getItem(3));
+			CongTac.dat("g12", false);
+			p = nguoi(0);
+			p.getInventory().setItem(0, huyenThoai());
+			ChuanDo.quet(p);
+			kiem("tat g12 thi khong ghi dong", !GiapHenXui.coDong(p.getInventory().getItem(0)), GiapHenXui.doc(p.getInventory().getItem(0)));
+		} finally {
+			CongTac.dat("g12", g12);
+		}
 	}
 
 	/** Hai người mở chung một đe Easy Anvils: người kia bấm lấy với số liệu cũ vẫn phải trả đủ sách và xp. */

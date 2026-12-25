@@ -307,6 +307,7 @@ LI_DON = json.loads((GOC / "cauhinh" / "dq-boss.json").read_text(encoding="utf-8
 assert all(LI_DON[k] == CH_RAID["liDon"][k] for k in LI_DON if k != "_"), "liDon của boss và raid lệch nhau, sửa lại câu chữ"
 NHE_MOT_MINH = round((1 - LI_DON["motMinh"]) * 100)
 WARDEN_NGUOI, WARDEN_CON = CH_RAID["wardenTuNguoi"], CH_RAID["tranLoai"]["minecraft:warden"]
+CK_GOC, CK_THEM, CK_TRAN = CH_RAID["chuKyNgay"], CH_RAID["chuKyThemNgay"], CH_RAID["chuKyTranNgay"]
 
 
 # ---------- Cẩm nang (written_book) ----------
@@ -333,7 +334,7 @@ CHU_DE = [
     ("Boss", f"12 boss gọi bằng {OBS}, xem Sổ Tay Săn Boss. Hạ lần đầu được thêm tim vĩnh viễn."),
     ("Quái mạnh yếu", "Quái có hạng: yếu, thường, khoẻ, tinh nhuệ, hung thần. Càng mạnh càng nhiều XP và đồ."),
     ("Độ khó", "Mỗi người một bậc, theo số ngày game bạn có mặt: 4-6 ngày lên một bậc, không quá bậc thế giới."),
-    ("Raid", "Khoảng 10 ngày chuông ở căn cứ lại sáng. Raid không tự tới: ai rung chuông thì mới đánh. Diệt 80% đợt là qua."),
+    ("Raid", f"Chuông ở căn cứ sáng lại sau {CK_GOC} ngày; mỗi raid đã đánh thì lâu thêm {CK_THEM} ngày, tối đa {CK_TRAN}. Raid không tự tới: ai rung chuông thì mới đánh. Diệt 80% đợt là qua."),
     ("Raid (tiếp)", "Rung xong 2 phút quái tới. Trụ 20 phút là thắng. Cứ 3 đợt có 1 boss, không hạ kịp thì chỉ mất quà boss."),
     ("Nether, End", "Netherite nâng tiếp: sắt, vàng, lục bảo, kim cương. End: rồng Enderia rồi lấy Elytra."),
     ("Phím tắt", "G: giờ làm gì?\nL: hành trình\nJ: bản đồ, B: balo\nR / U: công thức\nK: tắt shader\nY: bảng đũa xây\n; ' : chiêu cưỡi rồng\nChuột giữa: xếp túi\nAlt+chuột phải: xoa thú"),
@@ -360,6 +361,9 @@ CHU_DE = [
     ("Bản vẽ (tiếp)", "Position: dời.\nRotation: xoay.\nMaterials: vật liệu cần.\n9 máy chung đã dựng sẵn, tới bằng cột. Bản vẽ để xây thêm máy riêng."),
     ("Khó quá thì sao?", f"Chết từ lần {LI_DON['tuLanChet']} trong một trận: quái trận đó đánh bạn nhẹ dần, tối đa {LI_DON['tranPhanTram']}%.\nĐánh một mình: nhẹ {NHE_MOT_MINH}%."),
     ("Khó quá (tiếp)", f"Hồi sinh quay lại sân: {LI_DON['cheHoiSinhGiay']} giây quái không đụng, đánh trúng nó là hết.\nWarden: raid đủ {WARDEN_NGUOI} người, {WARDEN_CON} con.\nRủ bạn: G, nút Rủ."),
+    ("Cường Hoá", "Đặt Sách Cường Hoá ở đe cùng giáp có dòng hoặc vũ khí. Tối đa +10: cấp 1-5 tốn 1-5 cuốn, cấp 6-10 tốn 5 cuốn mỗi cấp.\nBoss cho 3 cuốn (4 boss cuối: 6), thắng raid cho thêm."),
+    ("Đá rune", "Boss và raid thưởng Đá Gia Cố, Tôi Luyện; boss cuối và raid từ đợt 10 có Đá Thăng Hoa. Ghép 1 đá + 1 món ở bàn chế tạo.\nCẩn thận: Đá Tái Rèn xoá cả phù phép của món."),
+    ("Đào mạch", "Shift + cúp: đào cả mạch quặng (tối đa 64). Đồ và kinh nghiệm gom về khối đầu. Khối đầu sát dung nham thì đừng: đồ sẽ cháy.\nCúi + rìu: chặt cả cây."),
 ]
 # một trang sách hiện được 14 dòng nên mục lục chia 2 trang; trang nối không lên mục lục
 MUC = [(i, tieu) for i, (tieu, _) in enumerate(CHU_DE) if not tieu.endswith("(tiếp)")]
@@ -640,6 +644,8 @@ PHAN = [
         "<b>Cột dịch chuyển dùng chung</b>: cột mới đặt hoặc mới chạm thì cả nhóm dùng được, không phải ai cũng tới tự ghi nhớ.",
         "<b>Quà boss</b>: mỗi boss cho quà đủ 10 ngày game một lần, kèm chọn 1 trong 3 cuốn sách (bấm dòng chat hoặc G, Của tôi). Trong đội có bạn hạ lần đầu (đã chơi từ 1 giờ) thì cả đội được quà đủ. Còn lại được nửa kinh nghiệm.",
         "<b>Giáp một dòng</b>: giáp mới chế có sẵn một dòng tốt (mũ: đào nhanh, áo: máu, quần: sát thương, giày: chạy), đổi miễn phí một lần ở G, Của tôi. Sách <b>Đổi Mệnh</b> đặt ở đe đưa món về dòng gốc để chọn lại, giữ cấp Cường Hoá. Giáp cũ nhiều dòng dùng sách này sẽ còn một dòng.",
+        "<b>Cường Hoá tới +10</b>: đặt Sách Cường Hoá ở đe cùng giáp có dòng hoặc vũ khí. Cấp 1-5 tốn số cuốn bằng cấp, cấp 6-10 tốn 5 cuốn mỗi cấp (tổng 40 cuốn một món), mỗi lần thêm 3 × cấp kinh nghiệm. Giáp +10 có dòng mạnh gấp 3, vũ khí +10 thêm 40 % sát thương. Sách có từ boss (quà đủ: 3 cuốn, bốn boss cuối 6 cuốn) và từ quà thắng raid. Giáp huyền thoại của boss cũng có một dòng và Cường Hoá được.",
+        "<b>Đá rune</b>: quà đủ của boss kèm 2 Đá Gia Cố và 1 Đá Tôi Luyện, bốn boss cuối thêm 1 Đá Thăng Hoa; thắng raid cũng có, từ đợt 10 có Đá Thăng Hoa. Ghép 1 đá với 1 món ở bàn chế tạo. <b>Đá Tái Rèn xoá cả phù phép của món</b>: đừng dùng lên đồ đã ép sách.",
         "<b>Độ khó từng người</b>: tính theo số ngày game bạn có mặt, không vượt bậc thế giới.",
         "<b>Chín máy farm</b> dùng chung, miễn phí. Xem mục <a href=\"#may-farm\">Chín máy farm</a> và <a href=\"#nha-sach\">Nhà sách phép</a>.",
         "<b>Đồ hiếm</b>: đứng một chỗ đánh quái lâu thì chỗ đó không ra kim cương, sách nữa trong một lúc. Đi chỗ khác là có tiếp.",
@@ -664,7 +670,7 @@ PHAN = [
         "Quái không phá được khối trong căn cứ của bạn.")),
     ("do-kho", "Độ khó và raid", ds(
         "Mỗi người một bậc khó, tăng sau mỗi <b>4-6 ngày</b> game bạn có mặt, không vượt bậc thế giới.",
-        "Raid <b>không tự tới</b>. Khoảng <b>10 ngày</b> game sau trận trước, chuông ở căn cứ sáng lên và đợi mãi tới khi có người rung (chuột phải vào chuông). Chơi một mình thì rung hai lần.",
+        f"Raid <b>không tự tới</b>. Sau trận đầu <b>{CK_GOC} ngày</b> game chuông ở căn cứ sáng lên; mỗi raid đã đánh thì lần chờ kế lâu thêm {CK_THEM} ngày, tối đa {CK_TRAN} ngày. Chuông sáng rồi thì đợi mãi tới khi có người rung (chuột phải vào chuông). Chơi một mình thì rung hai lần.",
         "Rung xong <b>2 phút</b> quái tới. Người đang ở nhà bấm được <b>Để sau</b> (mỗi người một lần mỗi trận), người ở xa bấm <b>Tới căn cứ</b>.",
         "Raid không phá nhà nhưng rất thử thách: đủ loại quái Overworld, Nether, End và quái của mod. Trụ <b>20 phút</b> là thắng. Sắp hết giờ, quá nửa người đồng ý thì đánh thêm 20 phút, tối đa hai lần.",
         "Hơn nửa thời gian không ai giữ nhà là thua. Đợt sau mạnh hơn đợt trước.",

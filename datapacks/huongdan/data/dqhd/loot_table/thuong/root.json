@@ -373,6 +373,42 @@
              "action": "show_text",
              "value": "Sang trang 37"
             }
+           },
+           {
+            "text": "Cường Hoá\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 39
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 39"
+            }
+           },
+           {
+            "text": "Đá rune\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 40
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 40"
+            }
+           },
+           {
+            "text": "Đào mạch\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 41
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 41"
+            }
            }
           ],
           [
@@ -691,7 +727,7 @@
             "color": "dark_red"
            },
            {
-            "text": "Khoảng 10 ngày chuông ở căn cứ lại sáng. Raid không tự tới: ai rung chuông thì mới đánh. Diệt 80% đợt là qua."
+            "text": "Chuông ở căn cứ sáng lại sau 10 ngày; mỗi raid đã đánh thì lâu thêm 2 ngày, tối đa 30. Raid không tự tới: ai rung chuông thì mới đánh. Diệt 80% đợt là qua."
            },
            {
             "text": "\n\n"
@@ -1344,6 +1380,84 @@
            },
            {
             "text": "Hồi sinh quay lại sân: 5 giây quái không đụng, đánh trúng nó là hết.\nWarden: raid đủ 2 người, 1 con.\nRủ bạn: G, nút Rủ."
+           },
+           {
+            "text": "\n\n"
+           },
+           {
+            "text": "« Mục lục\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 1
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 1"
+            }
+           }
+          ],
+          [
+           "",
+           {
+            "text": "Cường Hoá\n\n",
+            "bold": true,
+            "color": "dark_red"
+           },
+           {
+            "text": "Đặt Sách Cường Hoá ở đe cùng giáp có dòng hoặc vũ khí. Tối đa +10: cấp 1-5 tốn 1-5 cuốn, cấp 6-10 tốn 5 cuốn mỗi cấp.\nBoss cho 3 cuốn (4 boss cuối: 6), thắng raid cho thêm."
+           },
+           {
+            "text": "\n\n"
+           },
+           {
+            "text": "« Mục lục\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 1
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 1"
+            }
+           }
+          ],
+          [
+           "",
+           {
+            "text": "Đá rune\n\n",
+            "bold": true,
+            "color": "dark_red"
+           },
+           {
+            "text": "Boss và raid thưởng Đá Gia Cố, Tôi Luyện; boss cuối và raid từ đợt 10 có Đá Thăng Hoa. Ghép 1 đá + 1 món ở bàn chế tạo.\nCẩn thận: Đá Tái Rèn xoá cả phù phép của món."
+           },
+           {
+            "text": "\n\n"
+           },
+           {
+            "text": "« Mục lục\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 1
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 1"
+            }
+           }
+          ],
+          [
+           "",
+           {
+            "text": "Đào mạch\n\n",
+            "bold": true,
+            "color": "dark_red"
+           },
+           {
+            "text": "Shift + cúp: đào cả mạch quặng (tối đa 64). Đồ và kinh nghiệm gom về khối đầu. Khối đầu sát dung nham thì đừng: đồ sẽ cháy.\nCúi + rìu: chặt cả cây."
            },
            {
             "text": "\n\n"

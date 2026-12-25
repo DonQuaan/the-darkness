@@ -1,5 +1,6 @@
 package quantri;
 
+import dqcanbang.NapTruoc;
 import dqchung.CongTac;
 import dqchung.Guc;
 import dqchung.LenhChoi;
@@ -73,6 +74,7 @@ public final class DiChuyen {
 		CompletableFuture<?> nap;
 		int dem;
 		int doi;
+		int tuoi;
 
 		Chuyen(ServerPlayer p, Dich dich, @Nullable Dich duPhong, boolean dungYen, boolean laQuayLai) {
 			this.p = p;
@@ -89,6 +91,7 @@ public final class DiChuyen {
 		void nap() {
 			doi = 0;
 			nap = dich.w.getChunkSource().addTicketAndLoadWithRadius(TicketType.PORTAL, ChunkPos.containing(dich.o), 1);
+			NapTruoc.xin(dich.w, dich.o); // rộng hơn, chỉ nạp: tới nơi là thấy đất
 		}
 
 		/** Vé PORTAL chỉ sống 15 giây, đợi lâu thì xin lại. */
@@ -370,6 +373,8 @@ public final class DiChuyen {
 			bao(p, "Bạn bị xê dịch, đứng chỗ vắng rồi thử lại nhé.", ChatFormatting.RED);
 			return false;
 		}
+		// vé nạp trước chỉ sống 20 tick sau khi chunk nạp xong; thôi đi thì thôi xin, vé tự hết
+		if (++c.tuoi % 10 == 0) NapTruoc.xin(c.dich.w, c.dich.o);
 		if (c.dem > 0) {
 			if (c.dem % 20 == 0) p.sendOverlayMessage(Component.literal("Đứng yên, " + c.dem / 20 + " giây nữa về nhà."));
 			c.dem--;

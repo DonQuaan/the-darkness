@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "the-darkness",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "name": "The Darkness",
   "description": "Mod của server The Darkness: boss, raid, dự án chung, máy farm dán sẵn, rương lớn, cân bằng đồ, tối ưu server, bản đồ, đường hầm vào server. Một jar cho cả server lẫn máy người chơi; mỗi bên chỉ chạy phần của mình.",
   "authors": ["Nguyễn Vũ Đông Quân"],

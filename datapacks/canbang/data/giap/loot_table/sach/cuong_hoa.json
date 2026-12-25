@@ -26,7 +26,12 @@
          "italic": false
         },
         {
-         "text": "Tối đa +5. Lên cấp n tốn n cuốn và 3 × n cấp kinh nghiệm.",
+         "text": "Tối đa +10. Cấp 1-5 tốn n cuốn, cấp 6-10 tốn 5 cuốn.",
+         "color": "gray",
+         "italic": false
+        },
+        {
+         "text": "Mỗi lần tốn 3 × n cấp kinh nghiệm.",
          "color": "gray",
          "italic": false
         }
