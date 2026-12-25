@@ -1,0 +1,29 @@
+{
+  "giveUnnamedAreasRandomName": {
+    "value": false
+  },
+  "radiusAroundPlayerToCheckForSigns": {
+    "value": 64
+  },
+  "enterPrefix": {
+    "value": "Đang vào "
+  },
+  "enterSuffix": {
+    "value": ""
+  },
+  "leavePrefix": {
+    "value": "Rời "
+  },
+  "leaveSuffix": {
+    "value": ""
+  },
+  "HUDMessageFadeDelayMs": {
+    "value": 3000
+  },
+  "HUDMessageHeightOffset": {
+    "value": 62
+  },
+  "HUD_RGB": {
+    "value": "255,221,120"
+  }
+}

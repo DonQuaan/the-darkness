@@ -497,6 +497,49 @@ final class TuKiem {
 		});
 	}
 
+	/** Quầy cây 2x2 của máy gỗ: 25/12 đứng hẳn khi còn 3 mầm, đổ thêm mầm vào rương vẫn đứng vì không gì kích dropper nhả. */
+	private static void quayDoi(MinecraftServer s, ServerLevel w) {
+		Khoi k;
+		try {
+			k = Mau.doc(s, QuayDoi.MAY).khoi();
+		} catch (java.io.IOException e) {
+			throw new java.io.UncheckedIOException(e);
+		}
+		for (var q : QuayDoi.QUAY) {
+			java.util.function.ToIntFunction<BlockPos> i = p -> (p.getY() * k.dz + p.getZ()) * k.dx + p.getX();
+			String ten = q.mam().getName().getString(), id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(q.mam()).toString();
+			xem("toa do quay khop go.nbt: " + ten, q.goc().stream().allMatch(p -> k.o[i.applyAsInt(p)] != null && k.o[i.applyAsInt(p)].is(q.mam()))
+				&& q.nha().stream().allMatch(p -> k.o[i.applyAsInt(p)].is(Blocks.DROPPER) && k.be.get(i.applyAsInt(p)).getListOrEmpty("Items").getCompoundOrEmpty(0).getStringOr("id", "").equals(id)));
+			// dựng riêng bốn ô bùn và bốn dropper trong vùng thử, dời quầy về đó
+			BlockPos g = A.offset(4, 0, 2).subtract(q.goc().get(0));
+			for (BlockPos p : q.goc()) {
+				w.setBlock(g.offset(p).below(), Blocks.MUD.defaultBlockState(), Block.UPDATE_CLIENTS);
+				w.setBlock(g.offset(p), q.mam().defaultBlockState(), Block.UPDATE_CLIENTS);
+			}
+			for (BlockPos p : q.nha()) w.setBlock(g.offset(p), Blocks.DROPPER.defaultBlockState(), Block.UPDATE_CLIENTS);
+			var nha = q.nha().stream().map(p -> (net.minecraft.world.Container) w.getBlockEntity(g.offset(p))).toList();
+			java.util.function.IntSupplier nhip = () -> QuayDoi.nhip(w, g, q, "thu"), con = () -> nha.stream().mapToInt(c -> c.countItem(q.mam().asItem())).sum(),
+				mam = () -> (int) q.goc().stream().filter(p -> w.getBlockState(g.offset(p)).is(q.mam())).count();
+			java.util.function.IntUnaryOperator nhieu = n -> java.util.stream.IntStream.range(0, n).map(x -> nhip.getAsInt()).sum();
+			nha.get(1).setItem(2, new ItemStack(q.mam(), 5));
+			xem(ten + " du mam thi khong dung toi dropper", nhieu.applyAsInt(8) == 0 && con.getAsInt() == 5);
+			w.setBlock(g.offset(q.goc().get(3)), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+			xem(ten + " trong 4 giay chua trong bu (de mod chat cay tu trong)", nhieu.applyAsInt(4) == 0 && mam.getAsInt() == 3);
+			xem(ten + " trong 5 giay thi bu mot, tru dung mot mam", nhip.getAsInt() == 1 && mam.getAsInt() == 4 && con.getAsInt() == 4);
+			w.setBlock(g.offset(q.goc().get(0)), Blocks.DARK_OAK_LOG.defaultBlockState(), Block.UPDATE_CLIENTS);
+			w.setBlock(g.offset(q.goc().get(1)), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+			xem(ten + " con than cay o goc thi khong trong", nhieu.applyAsInt(8) == 0 && con.getAsInt() == 4);
+			for (BlockPos p : q.goc()) w.setBlock(g.offset(p), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+			nha.get(1).setItem(2, new ItemStack(q.mam(), 3));
+			xem(ten + " thieu 4 ma chi con 3 mam: doi, khong lay gi", nhieu.applyAsInt(8) == 0 && con.getAsInt() == 3 && mam.getAsInt() == 0);
+			nha.get(0).setItem(0, new ItemStack(q.mam(), 1));
+			xem(ten + " du 4 mam tro lai thi trong du ngay", nhip.getAsInt() == 4 && mam.getAsInt() == 4 && con.getAsInt() == 0);
+			for (BlockPos p : q.nha()) w.setBlock(g.offset(p), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+			for (BlockPos p : q.goc()) w.setBlock(g.offset(p), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+			for (BlockPos p : q.goc()) w.setBlock(g.offset(p).below(), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+		}
+	}
+
 	private static void kichBan(MinecraftServer s) {
 		ServerLevel w = s.overworld();
 		var ve = new net.minecraft.world.level.ChunkPos(A.getX() >> 4, A.getZ() >> 4);
@@ -592,6 +635,7 @@ final class TuKiem {
 			if (coWaystones()) xem("go may thi het cot dich chuyen", !coCot(s, "thu_gat"));
 		});
 		g5(s, w);
+		lam(() -> quayDoi(s, w));
 		daoMach(w, false, "tat g5.veinminer: dao mot ra mot");
 		daoMach(w, true, "bat g5.veinminer: dao mot khoi vo ca mach");
 		lam(() -> {

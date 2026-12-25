@@ -10,7 +10,7 @@ for c in('cột Home ở x -123, y 64','z=-456','-123 64 -456','khoảng 45 kh�
 for ten in('huong-dan.html','index.html'):
     for tep in [R/'cai-dat'/ten]+([] if NGUON else [R/'tai'/ten]): assert not lo(tep),f'{tep.relative_to(R)} lộ toạ độ: {lo(tep)}'
 shutil.rmtree(T.parent,ignore_errors=True); shutil.copytree(R/'tai',W)
-sys.dont_write_bytecode=True; sys.path.insert(0,str(R/'tools')); from goi_client import LOADER,MC,PACK_VERSION,bo_cai,phan_kem
+sys.dont_write_bytecode=True; sys.path.insert(0,str(R/'tools')); from goi_client import BAN_CAN,LOADER,MC,PACK_VERSION,bo_cai,phan_kem
 lock=json.loads((R/'mods.lock.json').read_text('utf8'))
 hd_nguon=phan_kem(lock['client'],[['resourcepacks',s,f] for s,_,f in lock['datapack'] if f]+lock['goi'],R/'tunnel'/'dist',R/'them-client')[2]
 for ten,data in bo_cai().items(): (W/ten).write_bytes(data) # thử đúng cai-dat.ps1 đang sửa, không phải bản đã dựng sẵn trong tai/
@@ -74,6 +74,9 @@ for _ in range(2): # chạy lại lần hai không được đổi thêm gì
     assert json.loads(dong(q,'incompatibleResourcePacks'))==lech+['file/Của tôi.zip']
     assert iris(q)=={'shaderPack':'BSL.zip','enableShaders':'false'} and (not rieng or (q/rieng['path']).read_text('utf8')=='cua toi')
 h=g0/'config/iris.properties'; h.write_text(h.read_text('utf8').replace('enableShaders='+I['enableShaders'],'enableShaders=nguoi-choi-doi'),'utf8'); assert chay(a)==0 and iris(g0)['enableShaders']=='nguoi-choi-doi'
+# nhoè theo nhịp tim: mức gốc của mod thì hạ về 0, người chơi tự chỉnh số khác thì giữ
+h=g0/'config/enhancedvisuals-client.json'; assert '"heartbeatBlurIntensity": 0.0' in h.read_text('utf8')
+for truoc,sau in (('50.0','0.0'),('20.0','20.0')): h.write_text('{"handlers":{"heartbeat":{"heartbeatBlurIntensity": '+truoc+',"a":50.0}}}','utf8'); assert chay(a)==0 and h.read_text('utf8')=='{"handlers":{"heartbeat":{"heartbeatBlurIntensity": '+sau+',"a":50.0}}}',truoc
 # RAM: máy dưới 15 GB thì mức đặt tay cao hơn mức đích bị hạ (hướng dẫn cũ khuyên 6 GB cho mọi máy); từ 15 GB giữ mức người chơi tự đặt
 def so(f,k): return int(next(l.split('=',1)[1] for l in f.read_text('utf8').splitlines() if l.startswith(k+'=')))
 for may,san,dich,bao in ((8,6144,3584,2),(12,6144,4608,2),(8,3072,3584,0),(16,8192,8192,0)): # (GB máy, MB đặt sẵn, MB sau khi cài, số dòng báo hạ)
@@ -86,6 +89,9 @@ for may,san,dich,bao in ((8,6144,3584,2),(12,6144,4608,2),(8,3072,3584,0),(16,81
 hd=hd_nguon.decode('utf-8-sig').splitlines()
 de=[l for l in hd if 'config' in l and 'chép' in l.lower() and 'Bỏ qua' not in l and 'chưa có' not in l]
 assert not de, f'HUONG_DAN bảo chép đè config: {de}'
+# ai phải cài lại: một con số duy nhất, không lớn hơn bản gói; trang tải lấy bằng @@CAN@@
+so_ban=lambda x:[int(v) for v in x.split('.')]
+assert so_ban(BAN_CAN)<=so_ban(PACK_VERSION) and f'Bản cũ hơn {BAN_CAN} không vào được server' in hd_nguon.decode('utf-8-sig') and '@@CAN@@' in (R/'cai-dat'/'index.html').read_text('utf8'), 'câu ai phải cài lại đang sai số bản'
 # các bài trên chạy bản dựng từ nguồn: còn phải chắc gói đem đăng cũng là bản đó
 if NGUON: print('TAT CA DAT (chỉ thử nguồn, CHƯA so với gói trong tai/)'); sys.exit()
 z=zipfile.ZipFile(R/'mods-cho-ban-be.zip'); cu=[]
@@ -94,7 +100,7 @@ for ten,data in bo_cai().items():
     if ten not in z.namelist() or z.read(ten)!=data: cu.append(f'{ten} trong mods-cho-ban-be.zip')
 if (R/'tai'/'huong-dan.html').read_bytes()!=(R/'cai-dat'/'huong-dan.html').read_bytes(): cu.append('tai/huong-dan.html')
 # trang tải có ngày, dung lượng, danh sách mod điền lúc đóng gói: so phần chữ còn lại
-dien={'BAN':PACK_VERSION,'MC':MC,'FABRIC':LOADER}; mau=''.join(re.escape(x if i%2==0 else dien[x]) if i%2==0 or x in dien else '.*?' for i,x in enumerate(re.split('@@([A-Z_]+)@@',(R/'cai-dat'/'index.html').read_text('utf8'))))
+dien={'BAN':PACK_VERSION,'CAN':BAN_CAN,'MC':MC,'FABRIC':LOADER}; mau=''.join(re.escape(x if i%2==0 else dien[x]) if i%2==0 or x in dien else '.*?' for i,x in enumerate(re.split('@@([A-Z_]+)@@',(R/'cai-dat'/'index.html').read_text('utf8'))))
 if not re.fullmatch(mau,(R/'tai'/'index.html').read_text('utf8'),re.S): cu.append('tai/index.html')
 if z.read('HUONG_DAN.txt')!=hd_nguon: cu.append('HUONG_DAN.txt trong mods-cho-ban-be.zip')
 assert not cu, f'gói còn cũ so với nguồn ({", ".join(cu)}): chạy lại tools/goi_cai.py (tệp trong zip do tools/mods.py --chi-client đóng, chạy nó trước)'

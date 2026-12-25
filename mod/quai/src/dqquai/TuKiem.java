@@ -5,6 +5,7 @@ import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.core.HolderSet;
 import com.mojang.brigadier.CommandDispatcher;
 import dqchung.CongTac;
+import dqchung.Guc;
 import java.lang.reflect.Method;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -530,8 +531,8 @@ final class TuKiem {
 		kiem("mau = goc x hang; don = goc x hang x do kho", sai.isEmpty(), sai);
 		var t = sinh(EntityTypes.CREEPER, null, o);
 		var c = sinh(EntityTypes.CREEPER, Hang.HUNGTHAN, o);
-		double t1 = matMau(nguoi(), w.damageSources().explosion(t, t), 10);
-		double c1 = matMau(nguoi(), w.damageSources().explosion(c, c), 10);
+		double t1 = matMau(nguoi(), w.damageSources().explosion(t, t), 8);
+		double c1 = matMau(nguoi(), w.damageSources().explosion(c, c), 8); // 10 thì đủ hạ gục, mà gục giữ lại nửa máu
 		kiem("creeper hung than: no dau hon dung he so, khong mang hieu ung", Math.abs(c1 / t1 - Hang.HUNGTHAN.satThuong) < 0.02 && c.getActiveEffects().isEmpty(), t1 + " -> " + c1);
 	}
 
@@ -1009,9 +1010,12 @@ final class TuKiem {
 		w.addFreshEntity(ke);
 		p.setHealth(0.01f);
 		matMau(p, w.damageSources().mobAttack(ke), 50);
+		kiem("bi zombie danh het mau: moi guc, chua sinh xac song", Guc.dangGuc(p) && w.getEntitiesOfClass(Mob.class, new AABB(o).inflate(6), XacSong::la).isEmpty(), p.getHealth());
+		// hết giờ không ai cứu: đúng đòn mà Hardcore Revival tự đánh lúc đó
+		matMau(p, new DamageSource(w.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.parse("hardcorerevival:not_rescued_in_time"))), ke), Float.MAX_VALUE);
 		ke.discard();
 		var ra = w.getEntitiesOfClass(Mob.class, new AABB(o).inflate(6), XacSong::la);
-		kiem("chet vi zombie: sinh dung 1 xac song", p.isDeadOrDying() && ra.size() == 1, ra);
+		kiem("het gio khong ai cuu, chet that: sinh dung 1 xac song", p.isDeadOrDying() && ra.size() == 1, "con " + p.getHealth() + " mau, " + ra);
 		if (ra.isEmpty()) return;
 		Mob z = ra.getFirst();
 		kiem("mac du 6 mon sao", EquipmentSlot.VALUES.stream().filter(s -> XacSong.laSao(z.getItemBySlot(s))).count() == 6 && z.getMainHandItem().is(Items.NETHERITE_SWORD) && z.getItemBySlot(EquipmentSlot.CHEST).hasFoil(), z.getMainHandItem() + ", ten " + z.getName().getString());

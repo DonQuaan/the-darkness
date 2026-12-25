@@ -1,0 +1,17 @@
+{
+ "gui.hardcorerevival.knocked_out": "Bạn đã gục!",
+ "gui.hardcorerevival.die": "%1$s Chịu thua, về chỗ hồi sinh %1$s",
+ "gui.hardcorerevival.open_death_screen": "Bấm %s để chịu thua.",
+ "gui.hardcorerevival.close_death_screen": "Bấm Escape để nhìn quanh.",
+ "gui.hardcorerevival.hold_to_rescue": "Giữ %s để cứu bạn dậy.",
+ "gui.hardcorerevival.rescue_time_left": "Còn %d giây để được cứu",
+ "gui.hardcorerevival.wait_for_rescue": "Đợi bạn tới cứu, hoặc chịu thua.",
+ "gui.hardcorerevival.being_rescued": "Bạn đang được cứu…",
+ "gui.hardcorerevival.rescuing": "Đang cứu %s",
+ "gui.hardcorerevival.cooldown": "Đợi %d giây nữa",
+ "death.attack.not_rescued_in_time": "%1$s không được cứu kịp",
+ "death.attack.not_rescued_in_time.player": "%1$s không được cứu kịp",
+ "stat.hardcorerevival.knockouts": "Số lần gục",
+ "stat.hardcorerevival.times_rescued": "Số lần được cứu",
+ "stat.hardcorerevival.players_revived": "Số lần cứu bạn"
+}

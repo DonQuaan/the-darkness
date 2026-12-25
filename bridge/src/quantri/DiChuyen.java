@@ -1,6 +1,7 @@
 package quantri;
 
 import dqchung.CongTac;
+import dqchung.Guc;
 import dqchung.LenhChoi;
 import java.util.HashMap;
 import java.util.List;
@@ -361,6 +362,10 @@ public final class DiChuyen {
 	private static boolean buoc(Chuyen c) {
 		ServerPlayer p = c.p;
 		if (!p.isAlive() || p.hasDisconnected()) return false;
+		if (Guc.dangGuc(p)) { // gục trong lúc đếm hoặc đợi nạp chỗ đến
+			bao(p, "Bạn vừa gục nên thôi không đi nữa.", ChatFormatting.RED);
+			return false;
+		}
 		if (c.dungYen && lech(c)) {
 			bao(p, "Bạn bị xê dịch, đứng chỗ vắng rồi thử lại nhé.", ChatFormatting.RED);
 			return false;

@@ -5,7 +5,8 @@ Gọi từ tools/mods.py. Chạy riêng để kiểm file đã đóng:  python t
 import hashlib, io, json, pathlib, random, struct, sys, urllib.request, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PACK_VERSION = "1.1.1"
+PACK_VERSION = "1.2.0"
+BAN_CAN = "1.2.0"  # bản cũ hơn bản này không vào được server (đổi khi thêm/bỏ mod mà cả hai phía phải có); trang tải và HUONG_DAN.txt lấy từ đây
 MC, LOADER = "26.4.1", "0.20.1"
 DATA_VERSION = 5141  # world_version của 26.4.1 (version.json trong client.jar)
 RP_FORMAT = (104, 0)  # pack_version.resource của 26.4.1
@@ -55,6 +56,10 @@ def goi_hinh(thu_muc, nhom, server_dir, server_lock, chu=()):
                         raise SystemExit(f"trung khoa ngon ngu {t}: {sorted(trung)[:3]}")
                     lang[t.name] |= moi
             goi |= {f"assets/dq/lang/{n}": json.dumps(v, ensure_ascii=False, indent=1).encode("utf-8") for n, v in lang.items()}
+            # chữ tiếng Việt đè lên mod có sẵn: them-client/lang-mod/<mã mod>/<ngôn ngữ>.json
+            goi |= {f"assets/{t.parent.name}/lang/{t.name}": t.read_bytes() for t in sorted((thu_muc.parent / "lang-mod").glob("*/*.json"))}
+            # tệp hình/tiếng của mình: them-client/assets/... (tiếng gió cánh nhỏ lại...)
+            goi |= {t.relative_to(thu_muc.parent).as_posix(): t.read_bytes() for t in sorted((thu_muc.parent / "assets").rglob("*.json"))}
         meta = {"pack": {"description": "Hình ảnh cho server example.com: " + ", ".join(slugs), "min_format": 104, "max_format": 104}}
         dst = thu_muc / f"{ten}.zip"
         with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as z:  # ngày cố định để lần nào cũng ra cùng byte
@@ -135,7 +140,15 @@ CÁCH B - LEGACY LAUNCHER (hoặc launcher thường khác)
 ======================================================================
 MỚI Ở BẢN NÀY
 ======================================================================
-* Ai chưa cài bản 1.1.0 trở lên thì phải cài lại mới vào được server; đã có 1.1.0 thì không cần. Cài bằng file .bat hoặc .mrpack là xong. Chép tay thư mục config thì chỉ chép những tệp máy chưa có, đừng đè cài đặt của bạn.
+* Bản cũ hơn {BAN_CAN} không vào được server: phải cài lại. Cài bằng file .bat hoặc .mrpack là xong. Chép tay thư mục config thì chỉ chép những tệp máy chưa có, đừng đè cài đặt của bạn.
+* Gục rồi mới chết: hết máu thì gục xuống 60 giây. Bạn khác đứng sát, giữ chuột phải 2 giây là đỡ dậy. Chơi một mình hoặc rơi dung nham thì chết luôn.
+* Máy ảnh phim: ngồi (Shift) + chuột phải để lắp phim, đứng dậy chuột phải để ngắm rồi chụp. In ở khối Lightroom, cắm đuốc trên nóc cho đủ sáng.
+* Đặt tên khu nhà: cắm biển, dòng đầu ghi [Area] 12, dòng dưới ghi tên.
+* Thuyền gỗ chở 6 người. Rơi vực ở The End thì rơi lại từ trên trời, mất 5 tim.
+* Đồ trang trí mới: rèm, dây thừng, chậu treo, tấm lát dựng đứng, tượng rơm, đèn đeo hông. Tìm bằng JEI.
+* 0 giờ ngày 1/1 có pháo hoa ở phía bắc điểm hồi sinh.
+
+CÓ TỪ BẢN 1.1
 * Thú mới: hơn 20 loài (hải ly, capybara, gấu trúc đỏ, cá đuối...), chỉ có nhiều ở vùng đất mới. Cá sấu ở đầm lầy cắn đau.
 * Tên công trình: bước vào là hiện tên, độ khó và giáp nên có.
 * Ngồi: tay không, chuột phải vào MẶT TRÊN của bậc thang hoặc tấm lát đặt sát đất, phía trên trống. Shift để đứng dậy.

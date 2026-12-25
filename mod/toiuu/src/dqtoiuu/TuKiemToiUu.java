@@ -83,6 +83,8 @@ final class TuKiemToiUu {
 				VIEC.add(() -> oDangCam(s));
 				VIEC.add(() -> thuaLuot(s.overworld()));
 				VIEC.add(() -> doNam(s.overworld()));
+				int han = s.getTickCount() + 1200;
+				VIEC.add(() -> gopDo(s, han));
 				chanSap(s);
 				if (co("enderzoology")) VIEC.add(() -> cungThu(s.overworld()));
 				if (co("lootr")) VIEC.add(() -> nhipLootr(s.overworld()));
@@ -396,6 +398,62 @@ final class TuKiemToiUu {
 	}
 
 	/** Hai món đồ rơi giống hệt nhau, một chạy bản tối ưu, một chạy bản gốc: tuổi, thời gian chờ nhặt, chỗ nằm phải khớp. */
+	/** Chunk ép nạp chạy đủ; chunk sát nó chỉ chạy khối: đồ rơi ở đó phải gộp lại, đủ số, đúng loại. */
+	private static void gopDo(MinecraftServer s, int han) {
+		ServerLevel w = s.overworld();
+		BlockPos chay = new BlockPos(328, 200, 328);
+		BlockPos dung = chay.offset(16, 0, 0);
+		w.setChunkForced(chay.getX() >> 4, chay.getZ() >> 4, true);
+		if (s.getTickCount() < han && !(w.isPositionEntityTicking(chay) && w.shouldTickBlocksAt(dung))) {
+			VIEC.addFirst(() -> gopDo(s, han));
+			return;
+		}
+		kiem("gop do: dung duoc hai kieu chunk", w.isPositionEntityTicking(chay) && w.shouldTickBlocksAt(dung) && !w.isPositionEntityTicking(dung), w.isPositionEntityTicking(chay) + " " + w.shouldTickBlocksAt(dung) + " " + w.isPositionEntityTicking(dung));
+		var reu = net.minecraft.world.item.Items.MOSS_BLOCK;
+		var que = net.minecraft.world.item.Items.STICK;
+		for (BlockPos o : new BlockPos[] {chay, dung}) for (int i = 0; i < 130; i++) net.minecraft.world.level.block.Block.popResource(w, o, new ItemStack(reu));
+		int[] a = dem(w, chay, reu), b = dem(w, dung, reu);
+		kiem("gop do: chunk chay du thi game tu lo, khong dung toi", a[0] == 130 && a[1] == 130, a[0] + " mon, " + a[1] + " cuc");
+		kiem("gop do: chunk chi chay khoi thi 130 mon con vai cuc, khong mat mon nao", b[0] == 130 && b[1] <= 9, b[0] + " mon, " + b[1] + " cuc");
+		tha(w, dung, new ItemStack(que, 5), 10);
+		tha(w, dung, new ItemStack(que, 20), 10);
+		int[] c = dem(w, dung, que);
+		kiem("gop do: mon moi nhieu hon thi nuot mon cu", c[0] == 25 && c[1] == 1, c[0] + " mon, " + c[1] + " cuc");
+		tha(w, dung, new ItemStack(que, 50), 10);
+		c = dem(w, dung, que);
+		kiem("gop do: qua mot chong 64 thi de rieng", c[0] == 75 && c[1] == 2, c[0] + " mon, " + c[1] + " cuc");
+		ItemStack ten = new ItemStack(que);
+		ten.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, Component.literal("Thu"));
+		tha(w, dung, ten, 10);
+		tha(w, dung, new ItemStack(que), 40);
+		tha(w, dung, new ItemStack(que), 32767);
+		c = dem(w, dung, que);
+		kiem("gop do: mon co ten, mon nguoi choi lam roi, mon cam nhat dung rieng", c[0] == 78 && c[1] == 5, c[0] + " mon, " + c[1] + " cuc");
+		CongTac.dat("toiuu", false);
+		tha(w, dung, new ItemStack(que), 10);
+		CongTac.dat("toiuu", true);
+		c = dem(w, dung, que);
+		kiem("gop do: tat toiuu thi nhu game goc", c[0] == 79 && c[1] == 6, c[0] + " mon, " + c[1] + " cuc");
+		for (BlockPos o : new BlockPos[] {chay, dung}) w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(o).inflate(6)).forEach(net.minecraft.world.entity.Entity::discard);
+		w.setChunkForced(chay.getX() >> 4, chay.getZ() >> 4, false);
+	}
+
+	private static void tha(ServerLevel w, BlockPos o, ItemStack mon, int choNhat) {
+		var e = new net.minecraft.world.entity.item.ItemEntity(w, o.getX() + .5, o.getY() + .5, o.getZ() + .5, mon, 0, 0, 0);
+		e.setPickUpDelay(choNhat);
+		w.addFreshEntity(e);
+	}
+
+	/** Số món và số thực thể đồ rơi của một loại quanh một ô. */
+	private static int[] dem(ServerLevel w, BlockPos o, net.minecraft.world.item.Item loai) {
+		int[] n = new int[2];
+		for (var e : w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(o).inflate(2), x -> x.getItem().is(loai))) {
+			n[0] += e.getItem().getCount();
+			n[1]++;
+		}
+		return n;
+	}
+
 	private static void doNam(ServerLevel w) {
 		var ds = new net.minecraft.world.entity.item.ItemEntity[2];
 		for (int k = 0; k < 2; k++) {

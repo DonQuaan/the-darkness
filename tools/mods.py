@@ -22,17 +22,20 @@ hang-glider elytra-contrails-mod ping-wheel visible-traders respawnable-pets arm
 patpat emotecraft inventory-essentials
 building-wands vehicle-upgrade elevatormod joy-of-painting netherite-compass blockus ketkets-furnicraft extended-drawers superb-steeds mob-lassos untitled-duck-mod trading-post
 companion
-seamless-sleep clutterbestiary bl4cks-sit shutter-up blaha-replushed""".split()
+seamless-sleep clutterbestiary bl4cks-sit shutter-up blaha-replushed
+hardcore-revival exposure-new-port bigger-boats useful-lanterns straw-statues beautify-refabricated enchanted-vertical-slabs""".split()
 SERVER = BOTH + """collective tree-harvester quickleafdecay lithium ferrite-core chunky infinite-trading
 repurposed-structures-fabric structory structory-towers nullscape formations-nether mes-moogs-end-structures moogs-voyager-structures
 dungeons-and-taverns roguelikedungeons mns-moogs-nether-structures mos-moogs-ocean-structures arcana-novum
 spark skinrestorer netherportalfix double-doors rightclickharvest followers-teleport-too catenary easy-elytra-takeoff
 c2me-fabric structure-layout-optimizer
-veinminer stack-refill wits mmv-moogs-missing-villages mtr-moogs-temples-reimagined mss-moogs-soaring-structures hopo-better-mineshaft hopo-better-underwater-ruins""".split()
+veinminer stack-refill wits mmv-moogs-missing-villages mtr-moogs-temples-reimagined mss-moogs-soaring-structures hopo-better-mineshaft hopo-better-underwater-ruins
+simple-fast-happy-ghasts forgiving-void healing-campfire""".split()
 # companion: Modrinth ghi "client unsupported" nhưng đăng ký 3 game rule đồng bộ; thiếu ở client là bị đá ("companion:immortal_pets ... unknown", thử 23/12)
 # v1.0.0 (23/12/2026): gỡ bingo (ít dùng, in hàng nghìn WARN thiếu hình) và blossomtpa kèm thư viện blossomlib (đã có lệnh dịch chuyển riêng).
+# fancy-door-animations: fwa làm cả cửa lẫn hơn 20 khối khác (v1.2.0).
 # punchy-fpa: với heap 4 GB thì client hết bộ nhớ (đo 23/12: có mod 3/3 lần, không có 0/2). rrls: client cảnh báo xung đột với dark-loading-screen.
-DA_BO = {"from-the-fog", "yet-another-minecraft-bingo", "blossomtpa", "blossomlib", "punchy-fpa", "rrls"}  # gỡ khỏi file khoá đang có
+DA_BO = {"from-the-fog", "yet-another-minecraft-bingo", "blossomtpa", "blossomlib", "punchy-fpa", "rrls", "fancy-door-animations"}  # gỡ khỏi file khoá đang có
 # roguelikedungeons: dù là mod "chỉ server", nó đăng ký mục registry đồng bộ; thiếu nó client bị đá ("unknown registry entry: roguelike", thử 22/12)
 CLIENT = BOTH + """sodium iris mouse-tweaks buildprint journeymap ferrite-core roguelikedungeons
 new-health-bars particular-reforged visuality continuity entitytexturefeatures entity-model-features lambdynamiclights fallingleaves
@@ -40,13 +43,14 @@ particle-rain wavify explosive-enhancement euphoria-patches elytra-physics bette
 ambientsounds sound-physics-remastered presence-footsteps sound coolrain
 entityculling immediatelyfast dynamic-fps badoptimizations obe sodium-extra reeses-sodium-options particle-core modernfix-mvus modmenu
 advancements-fullscreen advancements-search
-not-enough-animations 3dskinlayers itemphysic-lite particle-interactions fancy-door-animations chat-heads locator-heads immersive-overlays
+not-enough-animations 3dskinlayers itemphysic-lite particle-interactions fwa chat-heads locator-heads immersive-overlays
 status-effect-bars armor-hud pick-up-notifier effect-insights horsestatsvanilla immersive-hotbar smooth-gui fancy-toasts ok-zoomer renice-shot
 particle-effects make_bubbles_pop dripsounds sound-controller music-notification controlling debugify moreculling crash-assistant dark-loading-screen
 chatanimation smooth-scroll chunks-fade-in better-end-sky lambdabettergrass wavey-capes drop-confirm
-imprint sb-enchantment-effects chest-tracker-port leave-my-bars-alone""".split()
+imprint sb-enchantment-effects chest-tracker-port leave-my-bars-alone
+entity-pin-cushions shut-up-dead-entities natural-waters cut-through clickthrough-plus adaptive-tooltips stonecutting-upgrade areas""".split()
 # Có trong danh sách phụ thuộc nhưng người chơi không cần (lọc sau khi giải phụ thuộc, nên --moi cũng không kéo lại):
-SERVER_BO = {"modmenu", "placeholder-api"}  # seamless-sleep khai cần modmenu (kéo theo placeholder-api), nhưng đó là màn hình cấu hình của client
+SERVER_BO = {"modmenu", "placeholder-api", "lambdynamiclights"}  # useful-lanterns: ánh sáng chỉ vẽ ở client (jar chỉ "suggests"). seamless-sleep khai cần modmenu (kéo theo placeholder-api), nhưng đó là màn hình cấu hình của client
 CLIENT_BO = {
     "launch-command": "chỉ chạy ở server (Modrinth: client unsupported)",
     "lithium": "tối ưu máy chủ; client ở server nhiều người chơi không dùng",
@@ -61,7 +65,8 @@ GOI_POLYMER = (ROOT / ".ai-tmp" / "cauhinh" / "polymer-pack.zip", "dq-hinh-arcan
 # Gói hình và shader lấy thẳng từ Modrinth (không đóng lại): người chơi tải từ CDN của Modrinth. Thứ tự gói hình: sau đè trước.
 # faithful-64x tải kèm nhưng để tắt (goi_client.GOI_TUY_CHON). wrf đã bỏ: khai sai metadata, 26.4.1 tự gỡ khỏi danh sách (log client 23/12).
 GOI_NGOAI = {"resourcepacks": ["faithful-32x", "faithful-64x", "fresh-animations", "fresh-animations-extensions", "low-on-fire", "3d-ladders", "better-lanterns",
-    "enchanted-books-re-covered", "gentler-weather-sounds", "dungeons-crit-sound", "vvi", "no-cave-ambience", "fresh-moon", "fresh-sun"], "shaderpacks": ["complementary-unbound", "solas-shader", "reverie_shader", "light-shaders"]}
+    "enchanted-books-re-covered", "gentler-weather-sounds", "dungeons-crit-sound", "vvi", "no-cave-ambience", "fresh-moon", "fresh-sun",
+    "flower-clusters", "better-flame-particles", "fa-player-extension"], "shaderpacks": ["complementary-unbound", "solas-shader", "reverie_shader", "light-shaders"]}
 # Datapack lấy từ Modrinth cho server (file chính), bọc thành mod dq-<slug>.jar để datapack của mình (thế giới) luôn đè được; gói hình kèm theo, nếu có, là file thứ hai của cùng phiên bản và đi vào gói người chơi.
 DATAPACK = ["elkonia-frosts-curse", "elkonia-pillagers-conclave", "banner-flags"]
 LOCK = ROOT / ("mods.lock.moi.json" if "--thu" in sys.argv else "mods.lock.json")  # bản đã thử; chạy với --moi để lấy bản mới nhất
@@ -166,7 +171,7 @@ def giai_datapack(slugs):
     """[[slug, file datapack, file gói hình hoặc null]]"""
     ra = []
     for slug in slugs:
-        ds = api(f"project/{slug}/version", game_versions=[VERSION]) or api(f"project/{slug}/version", game_versions=["26.4"])
+        ds = next(filter(None, (api(f"project/{slug}/version", game_versions=[v], loaders=["datapack"]) for v in (VERSION, "26.4"))))  # cùng dự án có khi có cả bản mod
         fs = ds[0]["files"]
         chinh = next((f for f in fs if f["primary"]), fs[0])
         ra.append([slug, rut(chinh), next((rut(f) for f in fs if f is not chinh and "resource" in f["filename"].lower()), None)])
@@ -200,9 +205,11 @@ if __name__ == "__main__":
     lock["server"] = sorted((e for e in lock["server"] if e[0] not in SERVER_BO), key=lambda e: e[0])
     lock["client"] = sorted(loc_client(lock["client"]), key=lambda e: e[0])
     if [[a, b] for a, b, _ in lock.get("goi", [])] != [[a, b] for a, ds in GOI_NGOAI.items() for b in ds]:
-        lock["goi"] = giai_goi(GOI_NGOAI)
+        cu = {(a, b): f for a, b, f in lock.get("goi", [])}  # gói đã khoá giữ nguyên bản
+        lock["goi"] = [[a, b, cu[a, b]] if (a, b) in cu else giai_goi({a: [b]})[0] for a, ds in GOI_NGOAI.items() for b in ds]
     if [a for a, *_ in lock.get("datapack", [])] != DATAPACK:
-        lock["datapack"] = giai_datapack(DATAPACK)
+        cu = {e[0]: e for e in lock.get("datapack", [])}
+        lock["datapack"] = [cu[s] if s in cu else giai_datapack([s])[0] for s in DATAPACK]
     soat_ban(lock)
     LOCK.write_text(json.dumps(lock, indent=1), encoding="utf-8")
     duoi = "-moi" if thu else ""
@@ -215,7 +222,7 @@ if __name__ == "__main__":
     goi_lock = [["resourcepacks", s, f] for s, _, f in lock["datapack"] if f] + lock["goi"]
     goi = fetch([[slug, f] for _, slug, f in goi_lock], "client-goi")
     thu_muc = ROOT / "them-client" / "resourcepacks"
-    goi_hinh(thu_muc, GOI_HINH, ROOT / "server-mods", lock["server"], sorted((ROOT / "them-client").glob("lang-*")))
+    goi_hinh(thu_muc, GOI_HINH, ROOT / "server-mods", lock["server"], sorted((ROOT / "them-client").glob("lang-phuphep*")))
     nguon, ten = GOI_POLYMER
     if nguon.is_file():
         shutil.copyfile(nguon, thu_muc / ten)

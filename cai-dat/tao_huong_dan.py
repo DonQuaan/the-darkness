@@ -7,6 +7,8 @@ Dùng: python -X utf8 cai-dat/tao_huong_dan.py   (cần server-mods/ và bridge/
 import html, io, json, pathlib, re, shutil, sys, zipfile
 
 GOC = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(GOC / "tools"))
+from goi_client import BAN_CAN  # noqa: E402
 GOI = GOC / "datapacks" / "huongdan"
 TRANG = GOC / "cai-dat" / "huong-dan.html"
 LINK = "https://files.example.com/huong-dan"
@@ -47,7 +49,9 @@ VI = {
     "#c:gems/quartz": "Thạch anh Nether", "#c:nuggets/gold": "Hạt vàng", "#c:chests": "Rương", "#c:chests/wooden": "Rương gỗ", "#c:leathers": "Da", "#c:strings": "Tơ",
     "#c:rods/wooden": "Que gỗ", "#trapdoors": "Cửa sập", "#c:ender_pearls": "Ngọc Ender", "#c:dusts/glowstone": "Bụi phát sáng", "#c:glass_blocks/colorless": "Kính",
     "#c:buckets/water": "Xô nước", "#travelersbackpack:sleeping_bags": "Túi ngủ", "#c:foods/bread": "Bánh mì", "#c:foods/leafy_green": "Rau lá", "#c:crops/tomato": "Cà chua",
-    "#c:crops/onion": "Hành tây", "#c:foods/raw_beef": "Thịt bò sống", "#c:crops/carrot": "Cà rốt", "#c:crops/potato": "Khoai tây", "#iron_tool_materials": "Thỏi sắt",
+    "#c:crops/onion": "Hành tây", "#c:foods/raw_beef": "Thịt bò sống", "#c:crops/carrot": "Cà rốt", "#c:crops/potato": "Khoai tây", "#iron_tool_materials": "Thỏi sắt", "#c:nuggets/iron": "Hạt sắt",
+    "lever": "Cần gạt", "#buttons": "Nút bấm", "#c:glass_panes/colorless": "Tấm kính", "gunpowder": "Thuốc súng", "dried_kelp": "Tảo bẹ khô", "iron_trapdoor": "Cửa sập sắt", "redstone_torch": "Đuốc đá đỏ",
+    "item_frame": "Khung treo", "writable_book": "Sách và bút", "phantom_membrane": "Màng Phantom", "hay_block": "Kiện rơm", "oak_slab": "Tấm lát sồi", "flower_pot": "Chậu hoa", "glass_bottle": "Lọ thuỷ tinh", "bone_meal": "Bột xương",
 }
 
 
@@ -326,6 +330,8 @@ CHU_DE = [
     ("Nether, End", "Netherite nâng tiếp: sắt, vàng, lục bảo, kim cương. End: rồng Enderia rồi lấy Elytra."),
     ("Phím tắt", "G: giờ làm gì?\nL: hành trình\nJ: bản đồ, B: balo\nR / U: công thức\nK: tắt shader\nY: bảng đũa xây\n; ' : chiêu cưỡi rồng\nChuột giữa: xếp túi\nAlt+chuột phải: xoa thú"),
     ("Dịch chuyển", "/tp <tên bạn>: tới chỗ bạn.\n/nha: về nhà, đứng yên 3 giây.\n/skin <tên>: đổi ngoại hình.\nBấm G, Quay lại: về chỗ cũ trong 15 phút."),
+    ("Gục, cứu bạn", "Hết máu là gục, 60 giây sau mới chết hẳn. Đứng sát bạn đang gục, giữ chuột phải 2 giây là đỡ dậy. Chơi một mình hoặc rơi dung nham thì chết luôn."),
+    ("Máy ảnh", "Ngồi + chuột phải để lắp phim. Chuột phải: ngắm, bấm lần nữa: chụp. Phim đen trắng rửa bằng 1 chai nước, in ở Lightroom (cắm đuốc trên nóc), cần giấy và thuốc nhuộm đen."),
     # ---- mới ở bản 1.0.0 ----
     ("Bảng Dự Án", "Ở căn cứ. Góp đá, gỗ, cát, kính, khối slime, ngọc, xương vào thùng, không lấy lại được. Đầy 3 thanh là có thưởng."),
     ("Quà boss", "Quà đủ mỗi boss 10 ngày game một lần: chọn 1 trong 3 sách. Có bạn hạ lần đầu thì cả đội được quà đủ."),
@@ -440,6 +446,8 @@ BANG = [
     ("Đi lại", [cong_thuc(W + "warp_stone"), cong_thuc(W + "andesite_waystone", "Đổi loại đá để đổi kiểu dáng"), cong_thuc(W + "warp_scroll"), cong_thuc("hangglider:glider_wing"), cong_thuc("hangglider:glider_framework"), cong_thuc("hangglider:hang_glider", "Lượn từ chỗ cao")]),
     ("Bếp", [cong_thuc(F + "iron_knife"), cong_thuc(F + "cutting_board"), cong_thuc(F + "cooking_pot"), cong_thuc(F + "stove"), cong_thuc(F + "cooking/beef_stew"), cong_thuc(F + "hamburger")]),
     ("Balo và kho", [cong_thuc(TB + "standard_no_tanks_sleeping_bag", "Bản đơn giản nhất"), cong_thuc(TB + "blank_upgrade"), cong_thuc(TB + "iron_tier_upgrade"), cong_thuc(TS + "inventory_connector"), cong_thuc(TS + "storage_terminal"), cong_thuc(TS + "inventory_cable"), cong_thuc("netherchested:nether_chest")]),
+    ("Máy ảnh và trang trí", [cong_thuc("exposure:camera"), cong_thuc("exposure:black_and_white_film", "Rửa bằng 1 chai nước"), cong_thuc("exposure:color_film", "Rửa bằng 3 chai Awkward, Thick, Mundane"), cong_thuc("exposure:lightroom", "In ảnh"), cong_thuc("exposure:photograph_frame"), cong_thuc("exposure:album"),
+        cong_thuc("strawstatues:straw_statue"), cong_thuc("beautify:oak_blinds", "Gỗ nào cũng được"), cong_thuc("beautify:rope"), cong_thuc("beautify:hanging_pot"), cong_thuc("beautify:lamp_jar")]),
     ("Trang bị", [cong_thuc("knightarmorweapons:knight_chestplate"), cong_thuc("weaponsexpanded:iron_katana"), cong_thuc("runeforged:infusion_gem"), cong_thuc("runeforged:edict_stone"), cong_thuc("new_ores_26_3_neo:ring_recipe"), cong_thuc("relics_artifacts:magnet_core_r", "Hút đồ xung quanh"), cong_thuc("nycto:wooden_stake")]),
     ("Hậu kỳ", [cong_thuc("new_ores_26_3_neo:star_signal_recipe"), cong_thuc("minecraft:netherite_upgrade_smithing_template"), cong_thuc("advancednetherite:netherite_iron_ingot"), cong_thuc("mcendgame:dungeon_device"), cong_thuc("mcendgame:crystal_forge")]),
 ]
@@ -508,8 +516,21 @@ PHAN = [
         "Bấm <b>L</b>, chọn tab <b>Hành trình DQ</b>. Làm xong một nút thì nút tiếp theo hiện ra, có thưởng XP và đồ.",
         "Không biết món này ghép sao? Mở túi, rê chuột vào món trong danh sách JEI rồi bấm <b>R</b> (công thức) hoặc <b>U</b> (dùng làm gì).",
         "Đồ bạn đã có từ trước: nút tương ứng tự sáng khi món còn trong người. Cất trong rương thì cầm ra lại.")),
-    ("moi", "Mới ở bản 1.1.0", ds(
-        "<b>Cài lại gói mod</b> ở <a href=\"/\">files.example.com</a>: ai chưa cài bản 1.1.0 trở lên thì phải cài lại mới vào được server; đã có 1.1.0 thì không cần.",
+    ("moi", "Mới ở bản 1.2.0", ds(
+        "<b>Cài lại gói mod</b> ở <a href=\"/\">files.example.com</a>: bản cũ hơn " + BAN_CAN + " không vào được server.",
+        "<b>Gục rồi mới chết</b>: hết máu thì bạn gục xuống, còn 60 giây. Bạn khác đứng sát, <b>giữ chuột phải 2 giây</b> là đỡ dậy, còn 8 máu. Không ai tới được thì bấm nút chấp nhận trên màn hình để hồi sinh luôn. Chơi một mình hoặc rơi vào dung nham thì chết ngay như cũ. Đang gục thì không gõ lệnh, không dịch chuyển được.",
+        "<b>Máy ảnh phim</b>: cầm máy, ngồi (Shift) rồi chuột phải để lắp phim, ống kính, đèn. Đứng dậy chuột phải để ngắm, bấm lần nữa là chụp. Lấy phim ra ghép với <b>1 chai nước</b> (phim đen trắng) hoặc 3 chai Awkward, Thick, Mundane (phim màu), rồi bỏ vào khối <b>Lightroom</b> cùng giấy và thuốc nhuộm để in: ảnh đen trắng cần màu đen; ảnh màu cần đủ xanh lơ, hồng cánh sen, vàng, đen. Lightroom cần sáng ở ô ngay trên nóc: <b>cắm đuốc lên nóc</b>, hoặc để ngoài trời lúc ban ngày. Treo ảnh lên tường bằng Photograph Frame (dán được 1x1 tới 3x3) hoặc xếp vào Photo Album.",
+        "<b>Đặt tên khu nhà</b>: cắm biển, dòng đầu ghi <code>[Area] 12</code> (12 là bán kính tính bằng khối), dòng dưới ghi tên. Ai bước vào cũng thấy \"Đang vào ...\".",
+        "<b>Thuyền gỗ chở 6 người</b>: thuyền tự dài ra theo số người ngồi. Happy Ghast bay nhanh gần gấp đôi khi có người cưỡi.",
+        "<b>Đèn đeo hông</b>: mở túi, rê chuột vào ô quần rồi đặt đèn lồng vào ô hiện ra bên trái (hoặc Shift + bấm vào đèn). Đèn chỉ giúp nhìn, <b>không chặn quái sinh ra</b>.",
+        "<b>Lửa trại hồi máu</b>: ngồi trong vòng 5 khối quanh lửa đang cháy. Vừa trúng đòn thì đợi 15 giây.",
+        "<b>Rơi xuống vực ở The End</b> thì rơi lại từ trên trời, mất 5 tim, không chết.",
+        "<b>Trang trí</b>: rèm kéo, dây thừng leo được, chậu treo, chồng sách, khung ảnh, đèn chùm, tấm lát dựng đứng, <b>tượng rơm</b> (tay không, Shift + chuột phải vào tượng để tạo dáng; thẻ khối vàng có ô gõ tên: tên bạn đang online hoặc tên Minecraft thật, tượng mang skin của người đó). Tìm bằng JEI: <code>blinds</code>, <code>rope</code>, <code>vertical</code>, <code>straw statue</code>.",
+        "<b>Rương sau biển</b>: bấm thẳng vào tấm biển hay khung dán trước rương là rương mở. Muốn sửa biển thì ngồi rồi bấm.",
+        "<b>Máy cắt đá</b> hiện nhiều công thức hơn và nhớ món vừa cắt.",
+        "<b>Nhìn đẹp hơn</b>: bạn bè có dáng chạy, bơi, leo thang riêng; hoa mọc thành khóm; lửa đuốc nhảy múa; mỗi vùng một màu nước; mũi tên cắm lại trên quái; cửa, cần gạt chuyển động mượt.",
+        "<b>Giao thừa 31/12</b>: đúng 0 giờ có pháo hoa ở phía bắc điểm hồi sinh. Vào trước vài phút nhé.")),
+    ("ban-11", "Có từ bản 1.1", ds(
         "<b>Bản 1.1.1</b>: bấm G gợi ý công trình hợp với giáp của nhóm; Về nhà không còn làm mất chỗ vừa chết.",
         "<b>Hơn 20 loài thú</b>: hải ly, capybara, gấu trúc đỏ, bướm, cá đuối, sứa, chim cánh cụt hoàng đế, tắc kè hoa... Thú chỉ có nhiều ở vùng đất mới. Cá sấu ở đầm lầy cắn đau, đừng đứng gần.",
         "<b>Vào công trình</b> là hiện tên, độ khó và giáp nên có.",

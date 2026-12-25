@@ -46,6 +46,7 @@ public final class DqMay implements DedicatedServerModInitializer {
 			try {
 				Canh.tick(s);
 				Slime.tick(s);
+				QuayDoi.tick(s);
 			} catch (RuntimeException e) {
 				LOG.error("[May] bo canh loi", e); // không kéo sập server
 			}

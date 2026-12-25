@@ -2,6 +2,7 @@ package dqboss;
 
 import com.google.gson.JsonElement;
 import dqchung.CongTac;
+import dqchung.Guc;
 import dqchung.TreoMay;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -73,7 +74,7 @@ final class Tran {
 	@Nullable Runnable khiHa;
 	int gd = 1;
 	int nguoi = 1;
-	/** Người chơi còn sống, chế độ sinh tồn, ở trong sân. Cập nhật mỗi nửa giây. */
+	/** Người chơi còn đứng, chế độ sinh tồn, ở trong sân. Cập nhật mỗi nửa giây. */
 	List<ServerPlayer> gan = List.of();
 	@Nullable ServerPlayer muc;
 	private int doiMuc;
@@ -362,7 +363,7 @@ final class Tran {
 		if (loai.nen != null) loai.nen.accept(this);
 	}
 
-	/** p còn trong trận: sống, cùng thế giới, trong sân. Chiêu giữ sẵn người chơi qua nhiều tick phải hỏi lại chỗ này. */
+	/** p còn trong trận: sống, không gục, cùng thế giới, trong sân. Chiêu giữ sẵn người chơi qua nhiều tick phải hỏi lại chỗ này. */
 	boolean trongTran(ServerPlayer p) {
 		return boss != null && hopLe(p) && p.level() == w && p.distanceTo(boss) < TAM_NGHE && p.position().distanceTo(nha) < CauHinh.banKinhSan + 24;
 	}
@@ -398,8 +399,8 @@ final class Tran {
 		if (boss.isPassenger()) boss.stopRiding();
 		if (boss.isLeashed()) boss.removeLeash();
 		boss.setNoActionTime(0);
-		// đủ công nhờ có mặt: còn sống, không treo máy, ở gần boss
-		if (!raid) for (ServerPlayer p : w.players()) if (hopLe(p) && p.distanceTo(boss) <= GAN_CONG && !TreoMay.dangTreo(p)) coMat.merge(p.getUUID(), 1, Integer::sum);
+		// đủ công nhờ có mặt: còn sống (đang gục đợi cứu cũng tính), không treo máy, ở gần boss
+		if (!raid) for (ServerPlayer p : w.players()) if (conSinhTon(p) && p.distanceTo(boss) <= GAN_CONG && !TreoMay.dangTreo(p)) coMat.merge(p.getUUID(), 1, Integer::sum);
 		for (var x : List.of(Attributes.MAX_HEALTH, Attributes.SCALE)) { // mod khác (cấp quái, tinh anh) hay chèn thêm: bỏ, giữ nguyên tỷ lệ máu
 			var a = boss.getAttribute(x);
 			if (a.getModifiers().isEmpty()) continue;
@@ -483,8 +484,13 @@ final class Tran {
 		return Component.literal(loai.ten).withColor(loai.rgb).append(Component.literal(loai.soGd > 1 ? "  •  Giai đoạn " + gd + "/" + loai.soGd : "").withStyle(ChatFormatting.GRAY));
 	}
 
-	static boolean hopLe(ServerPlayer p) {
+	private static boolean conSinhTon(ServerPlayer p) {
 		return p.isAlive() && !p.isSpectator() && !p.isCreative() && !p.isRemoved();
+	}
+
+	/** Còn đánh được. Đang gục thì như đã chết: boss không nhắm, và cả nhóm cùng gục là sân vắng người, trận không treo. */
+	static boolean hopLe(ServerPlayer p) {
+		return conSinhTon(p) && !Guc.dangGuc(p);
 	}
 
 	private void donHetHan() {

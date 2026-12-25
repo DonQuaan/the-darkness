@@ -1,0 +1,15 @@
+# Chỉ cứu ở vực End: rơi lại từ trên trời, mất 5 tim, không chết. Đưa về chỗ đứng gần nhất nên không dùng vực để đi xa được.
+damageOnFall = 10.0
+damageOnFallMode = "absolute"
+dimensionAllowList = [ "minecraft:the_end" ]
+dimensionDenyList = [  ]
+disableVanillaAntiCheatWhileFalling = true
+entityAllowList = [ "minecraft:player" ]
+fallThroughVoidEffects = [ "minecraft:blindness|60|3" ]
+preventDeath = true
+returnToLastGrounded = true
+tridentForgiveness = false
+triggerAtDistanceBelow = 32
+triggerInEnd = true
+triggerInNether = false
+triggerInOverworld = false

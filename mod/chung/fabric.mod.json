@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "dqchung",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "name": "Phan dung chung",
   "description": "Công tắc, sổ đo, sự kiện chung, lệnh người chơi, màn hình chung, Discord; đồng hồ ngày nghỉ khi không ai chơi. Chỉ chạy ở server.",
   "license": "PolyForm-Noncommercial-1.0.0",

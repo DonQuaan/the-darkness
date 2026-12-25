@@ -1,0 +1,5 @@
+# Giữ độ trong của mặt nước như gốc để shader không bị lệch; chỉ đổi màu nước và sương theo vùng.
+water_surface_opacity = false
+water_fog_distance = true
+water_surface_color = true
+water_fog_color = true

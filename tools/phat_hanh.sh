@@ -53,7 +53,7 @@ d = doc("datapack")["output"]
 for x in sorted(os.listdir("datapacks")):
     if os.path.isdir("datapacks/" + x): kiem("datapack " + x, x in d)
 kiem("giu do khi chet", "true" in doc("rule")["output"], doc("rule")["output"])
-QUEN = ("true_ending:other/enter_portal", "Tried to get pref item", "datasync:entitlements")  # ba lỗi vô hại có sẵn của mod (dòng cuối: hỏi đồ trang trí của tài khoản không bản quyền)
+QUEN = ("true_ending:other/enter_portal", "Tried to get pref item", "datasync:entitlements", "ExposureJadePlugin")  # lỗi vô hại có sẵn của mod (datasync: hỏi đồ trang trí của tài khoản không bản quyền; Exposure: chú thích Jade của máy ảnh không có trên server)
 log = doc("log")["text"].splitlines()
 la = [x for x in log if ("/ERROR]" in x or "/FATAL]" in x) and not any(q in x for q in QUEN)]
 kiem("log khong co loi la", not la, "\n     ".join([""] + [x[:220] for x in la[:12]]))
@@ -69,6 +69,7 @@ case "$1" in
 chuan-bi)
   can_docker; npx tsc --noEmit || exit 2
   python -I -X utf8 tools/kiem_bo_mod.py || exit 2 # datapack trỏ tới công trình không mod nào có thì server không lên
+  python -I -X utf8 tools/sua_loot.py --kiem || { echo "bang roi do lech voi bo mod: chay lai python -I -X utf8 tools/sua_loot.py"; exit 2; }
   rm -f "$T/san-sang"; h=$(dau); I="mc-chuan-bi:v$V"
   npx wrangler containers build . -t "$I" > "$T/build.log" 2>&1 || { tail -20 "$T/build.log"; echo "KHONG dung duoc image"; exit 2; }
   can=$(ls server-mods/*.jar bridge/dist/*.jar mod/*/dist/*.jar | wc -l)

@@ -6,6 +6,7 @@ import com.google.gson.JsonParser;
 import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.CommandDispatcher;
 import dqchung.CongTac;
+import dqchung.Guc;
 import dqchung.LenhChoi;
 import dqchung.Ngay;
 import dqchung.SuKien;
@@ -125,7 +126,9 @@ final class ThuBoss {
 			damageCooldownTime = 0;
 			setHealth(getMaxHealth());
 			float a = getHealth();
+			boolean gucSan = Guc.dangGuc(this);
 			boolean k = super.hurtServer(w, s, st);
+			if (!gucSan) Guc.ep(this, false); // đòn đủ chết làm người giả gục, các ca sau thành thiếu người
 			double mat = a - getHealth();
 			if (mat > 0.01) {
 				trung++;
@@ -256,6 +259,7 @@ final class ThuBoss {
 		if (phan.isEmpty() || phan.equals("phu")) phu();
 		if (phan.isEmpty() || phan.equals("sach")) soPhat();
 		if (phan.isEmpty() || phan.equals("g10")) g10();
+		if (phan.isEmpty() || phan.equals("guc")) guc();
 		if (phan.isEmpty() || phan.equals("thong")) {
 			thongLong();
 			vongNhot();
@@ -263,7 +267,7 @@ final class ThuBoss {
 			beQuai();
 		}
 		if (phan.isEmpty() || phan.equals("soat")) soat();
-		else if (!co && !phan.equals("giap") && !phan.equals("phu") && !phan.equals("sach") && !phan.equals("g10") && !phan.equals("thong")) lam(() -> kiem("ten phan", false, phan));
+		else if (!co && !phan.equals("giap") && !phan.equals("phu") && !phan.equals("sach") && !phan.equals("g10") && !phan.equals("guc") && !phan.equals("thong")) lam(() -> kiem("ten phan", false, phan));
 		ketBai();
 	}
 
@@ -1526,6 +1530,56 @@ final class ThuBoss {
 			return t.xong || i > 400;
 		});
 		cho(2);
+	}
+
+	/** Người gục (mod Hardcore Revival) còn isAlive: với boss thì như đã chết, với phần thưởng thì như còn trong trận. */
+	private void guc() {
+		lam(() -> {
+			DqBoss.LOG.info("[Thu] ===== guc");
+			List.copyOf(SoTran.dang.values()).forEach(Tran::ketThuc);
+			if (d == null) d = new Nguoi(w, "ThuE");
+			moiNguoi(a, b, d);
+			goiMoi(LoaiBoss.MOC_TINH);
+		});
+		cho(12);
+		lam(() -> {
+			danh(a, t.boss, 30);
+			danh(b, t.boss, 30);
+			t.muc = a;
+			kiem("guc: may thu co mod Hardcore Revival", Guc.ep(a, true) && Guc.ep(d, true), "");
+		});
+		cho(12);
+		lam(() -> {
+			kiem("guc: boss bo nguoi guc, quay sang nguoi con dung", t.gan.equals(List.of(b)) && t.muc != a && !t.danh(a, 5, true), t.gan.size() + " nguoi, nham " + t.muc);
+			t.coMat.put(d.getUUID(), 118); // d chưa đánh nhát nào, còn thiếu một giây có mặt
+		});
+		cho(40);
+		ketLieu(() -> b);
+		lam(() -> {
+			kiem("guc luc boss chet: nguoi da danh van co qua", luot(a) == 1 && luot(b) == 1 && Guc.dangGuc(a), "a " + luot(a) + ", b " + luot(b));
+			kiem("guc doi cuu van tinh la co mat", luot(d) == 1 && Guc.dangGuc(d), "d " + luot(d));
+			ra(d);
+			moiNguoi(a, b);
+			Guc.ep(a, false);
+			Guc.ep(d, false);
+			goiMoi(LoaiBoss.MOC_TINH);
+		});
+		cho(12);
+		lam(() -> {
+			Guc.ep(a, true);
+			Guc.ep(b, true);
+			CauHinh.bienMatSauGiay = 2;
+		});
+		doi("guc: ca nhom cung guc thi tran tan nhu khong con ai", 300, () -> t.xong);
+		lam(() -> {
+			CauHinh.doc();
+			kiem("guc: ca nhom cung guc thi tran tan, khong sot gi", t.xong && soRac() == 0, keRac());
+			t.ketThuc();
+			Guc.ep(a, false);
+			Guc.ep(b, false);
+			ra(b); // các phần sau đếm thanh máu, chỉ có a trong sân
+		});
+		cho(5);
 	}
 
 	private void g10() {

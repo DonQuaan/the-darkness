@@ -6,6 +6,7 @@ import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dqboss.RaidApi; // cửa gọi boss của mod dqboss, khác dqraid.RaidApi
+import dqchung.Guc;
 import dqchung.Ngay;
 import dqchung.SuKien;
 import java.io.IOException;
@@ -144,7 +145,7 @@ final class Raid {
 		/** Loài đang sống của đợt, chỉ dùng lúc lưu. */
 		List<String> song = new ArrayList<>();
 		int choDot;
-		/** Số tick chiến trường không có ai. */
+		/** Số tick chiến trường không có ai còn đứng. */
 		long vang;
 		long dotTu;
 		int chetDot;
@@ -330,6 +331,15 @@ final class Raid {
 			&& (p.oNha ? gan(x, TAM_NHA) : Math.hypot(x.getX() - p.x, x.getZ() - p.z) <= TAM_NHA)).toList();
 	}
 
+	/** Người còn đứng trong chiến trường. Đang gục thì không giữ nhà và không làm mồi: quái bu quanh một người không ăn đòn là hết ai bị đánh. */
+	static List<ServerPlayer> conDung(MinecraftServer s) {
+		return trongTran(s).stream().filter(x -> !Guc.dangGuc(x)).toList();
+	}
+
+	private static boolean coNguoiGiuNha(List<ServerPlayer> ds) {
+		return ds.stream().anyMatch(x -> gan(x, TAM_NHA) && !Guc.dangGuc(x));
+	}
+
 	/** Đang đánh và vật này nằm trong tầm chiến trường. */
 	static boolean gianTran(Entity e) {
 		Phien p = so.phien;
@@ -390,7 +400,7 @@ final class Raid {
 				else if (p.dem == 1200) bao(s, "1 phút", "Còn 1 phút nữa. Ai chưa về thì chạy lẹ!");
 				else if (p.dem == 200) bao(s, "10 giây", "10 giây... chúng tới rồi!");
 				else if (p.dem <= 0) {
-					if (ds.stream().anyMatch(x -> gan(x, TAM_NHA))) danh(s, true);
+					if (coNguoiGiuNha(ds)) danh(s, true);
 					else if (p.chuong) { // về lại chuông sáng, không mất lượt
 						so.phien = null;
 						noi(s, "Không ai ở nhà nên quái chưa tới. Chuông vẫn sáng, rung lại khi sẵn sàng.", ChatFormatting.GRAY);
@@ -404,7 +414,7 @@ final class Raid {
 			}
 			case "CHO" -> {
 				p.dem--;
-				if (demTick % 20 == 0 && ds.stream().anyMatch(x -> gan(x, TAM_NHA))) danh(s, true);
+				if (demTick % 20 == 0 && coNguoiGiuNha(ds)) danh(s, true);
 				else if (p.dem <= 0) {
 					noi(s, "Chờ cả ngày không ai về, lũ quái chán quá bỏ đi.", ChatFormatting.GRAY);
 					so.phien = null;
@@ -686,7 +696,7 @@ final class Raid {
 	private static void tickDanh(MinecraftServer s, Phien p) {
 		p.tuoi++;
 		if (p.tuoi % 20 == 0) {
-			if (trongTran(s).isEmpty()) p.vang += 20;
+			if (conDung(s).isEmpty()) p.vang += 20; // cả nhóm cùng gục cũng như cả nhóm đang ở màn hình chết
 			moiGiay(s, p);
 		}
 		Trum t = p.trum;
@@ -774,7 +784,7 @@ final class Raid {
 	private static void tha(MinecraftServer s, Phien p) {
 		ServerLevel w = san(s, p.chieu);
 		if (w == null) return;
-		List<ServerPlayer> ds = trongTran(s).stream().filter(LivingEntity::isAlive).toList();
+		List<ServerPlayer> ds = conDung(s).stream().filter(LivingEntity::isAlive).toList();
 		if (ds.isEmpty()) return;
 		int tran = tranNay(s, p, tranSong(ds.size()));
 		for (int i = 0; i < 3 && quai.size() + sot.size() < tran; i++) {
@@ -865,7 +875,7 @@ final class Raid {
 		} else datCho(p, ds);
 		ServerLevel w = san(s, p.chieu);
 		if (w == null) return;
-		List<ServerPlayer> song = ds.stream().filter(x -> x.isAlive() && !x.isCreative()).toList();
+		List<ServerPlayer> song = ds.stream().filter(x -> x.isAlive() && !x.isCreative() && !Guc.dangGuc(x)).toList();
 		for (ServerPlayer x : ds) nguoi(p, x).coMat++;
 		quet(p, quai, w, song, true);
 		quet(p, sot, w, song, false);
@@ -919,7 +929,7 @@ final class Raid {
 
 	private static void goiBoss(MinecraftServer s, Phien p, Trum t) {
 		ServerLevel w = san(s, p.chieu);
-		List<ServerPlayer> ds = trongTran(s).stream().filter(x -> x.isAlive() && !x.isCreative()).toList();
+		List<ServerPlayer> ds = conDung(s).stream().filter(x -> x.isAlive() && !x.isCreative()).toList();
 		if (w == null || ds.isEmpty()) return;
 		ServerPlayer muc = ds.get(r.nextInt(ds.size()));
 		double mau = (p.so == 1 ? 0.55 : p.so == 2 ? 0.7 : p.so == 3 ? 0.85 : Math.min(1.6, 1 + 0.05 * (p.so - 4))) * Math.clamp(Math.sqrt(so.tiLe), 0.9, 1.3) * CauHinh.heSoMau * (t.som ? 0.75 : 1);

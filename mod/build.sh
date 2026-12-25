@@ -14,6 +14,8 @@ case "$1" in raid|duan) CP="$CP$(ls ../boss/dist/*.jar | tr '\n' ';')";; esac
 # toiuu sửa thẳng lớp của MCEndgame: cần jar thư viện lồng trong mod đó
 MCE=$(mktemp -d); [ "$1" = toiuu ] && unzip -q -j ../../server-mods/MCEndgame-*.jar 'META-INF/jars/maucon-framework-*.jar' 'META-INF/jars/kotlin-*.jar' -d "$MCE" && CP="$CP$(cygpath -m "$MCE"/*.jar | tr '\n' ';')"
 [ "$1" = toiuu ] && CP="$CP$(cygpath -m ../../server-mods/lootr-*.jar);"
+# chung hỏi mod Hardcore Revival xem ai đang gục (Guc.java)
+[ "$1" = chung ] && CP="$CP$(cygpath -m ../../server-mods/hardcorerevival-*.jar);"
 # may đặt cột dịch chuyển qua API của Waystones
 [ "$1" = may ] && CP="$CP$(cygpath -m ../../server-mods/waystones-*.jar);$(cygpath -m ../../server-mods/balm-*.jar);"
 # ruong có màn hình phía người chơi: cần client.jar và Fabric API đầy đủ (jar lồng trong gói fabric-api)

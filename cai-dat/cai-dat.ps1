@@ -176,6 +176,7 @@ function DatGoi($game, $goi, $kho) {
 	foreach ($t in $goi.files) { if (-not (CoTep (Join-Path $game $t.path.Replace('/', '\')))) { throw "Thiếu $($t.path). Phần mềm diệt virus có thể đã chặn." } }
 	BatGoiHinh $game $goi
 	DatShader $game
+	BoNhoe $game
 	ThemServer (Join-Path $game 'servers.dat')
 	Noi "   Giữ $giu, thêm $moi mod.$(if ($dem) { " $dem mod cũ được cất ở mods-cu." })" Green
 }
@@ -200,6 +201,12 @@ function BatGoiHinh($game, $goi) { # gói hình bắt buộc của server (nếu
 }
 function CardRoi { # máy có card đồ hoạ rời thì bật shader đẹp, card tích hợp thì để tắt cho khỏi giật
 	try { [bool](Get-CimInstance Win32_VideoController | Where-Object { $_.Name -match 'GeForce|RTX|GTX|Quadro|Radeon (RX|Pro)|Arc\(TM\) [AB]\d' }) } catch { $false }
+}
+function BoNhoe($game) { # gói trước để mức gốc của mod: còn 3 tim trở xuống thì màn hình nhoè theo nhịp tim, che mất chữ lúc gục. Người chơi đã tự chỉnh thì để yên
+	$f = Join-Path $game 'config\enhancedvisuals-client.json'
+	if (-not (CoTep $f)) { return }
+	$cu = [IO.File]::ReadAllText($f); $moi = $cu -replace '("heartbeatBlurIntensity"\s*:\s*)50(\.0+)?(?=\s*[,}])', '${1}0.0'
+	if ($moi -cne $cu) { Ghi $f $moi }
 }
 function DatShader($game) { # chỉ đặt khi người chơi chưa tự chọn shader nào
 	$f = Join-Path $game 'config\iris.properties'

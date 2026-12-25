@@ -18,6 +18,8 @@ tai/
 them-client/*
 !them-client/config/
 !them-client/lang-phuphep/
+!them-client/lang-mod/
+!them-client/assets/
 *.mrpack
 bridge/lib/
 tunnel/clib/

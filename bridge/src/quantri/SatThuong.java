@@ -1,7 +1,11 @@
 package quantri;
 
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
@@ -16,9 +20,14 @@ public final class SatThuong {
 	/** Quái còn từng này máu (vừa rơi trong farm) thì không được giảm sát thương, để vẫn chết một đòn. */
 	private static final float MAU_FARM = 2;
 
+	/** Đòn kết liễu của Hardcore Revival khi hết giờ gục. */
+	static final ResourceKey<DamageType> HET_GIO_GUC = ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.parse("hardcorerevival:not_rescued_in_time"));
+
 	private SatThuong() {}
 
 	public static float tinh(LivingEntity nan, DamageSource nguon, float goc) {
+		// mod kia đánh Float.MAX_VALUE cho chết hẳn; để các phần nhân sát thương chạm vào thì máu người chơi ra NaN, không sống cũng không chết (đo 25/12)
+		if (nguon.is(HET_GIO_GUC)) return Float.MAX_VALUE;
 		Entity ke = nguon.getEntity() != null ? nguon.getEntity() : nguon.getDirectEntity();
 		if (ke == null || goc <= 0) return goc;
 		double he = 1;

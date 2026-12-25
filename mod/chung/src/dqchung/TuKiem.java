@@ -23,6 +23,8 @@ import java.util.TreeSet;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
+import java.util.function.LongSupplier;
+import net.blay09.mods.hardcorerevival.api.HardcoreRevivalAPI;
 import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.loader.api.FabricLoader;
@@ -36,6 +38,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Relative;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 /**
  * Bộ tự kiểm, chỉ có trên server thử (tools/maythu.sh): lệnh console dqchung-tukiem (chạy lúc chưa ai online), kết quả ở log, dòng [Thu].
@@ -54,7 +61,7 @@ final class TuKiem {
 	}
 
 	/** Người giả ghi lại tin được gửi cho mình. */
-	private static final class Nguoi extends FakePlayer {
+	private static class Nguoi extends FakePlayer {
 		final List<Component> tin = new ArrayList<>();
 
 		Nguoi(ServerLevel w, String ten) {
@@ -68,6 +75,25 @@ final class TuKiem {
 
 		String chu() {
 			return String.join(" | ", tin.stream().map(Component::getString).toList());
+		}
+	}
+
+	/** Người giả ăn đòn thật; chết thì chỉ ghi lại. */
+	private static final class NguoiDau extends Nguoi {
+		boolean chet;
+
+		NguoiDau(ServerLevel w, String ten) {
+			super(w, ten);
+		}
+
+		@Override
+		public boolean isInvulnerableTo(ServerLevel w, DamageSource s) {
+			return false;
+		}
+
+		@Override
+		public void die(DamageSource s) {
+			chet = true;
 		}
 	}
 
@@ -183,6 +209,14 @@ final class TuKiem {
 		});
 		VIEC.add(() -> {
 			lenhChoi(s);
+			return 0;
+		});
+		VIEC.add(() -> {
+			guc(s);
+			return 0;
+		});
+		VIEC.add(() -> {
+			baoGuc(s);
 			return 0;
 		});
 		VIEC.add(() -> {
@@ -340,6 +374,105 @@ final class TuKiem {
 		kiem("nguoi khong op chay duoc qua Brigadier", NHAT.equals(List.of("thu:[x, y]", "dqthu:[z]")) && !s.getPlayerList().isOp(p.nameAndId()), NHAT);
 		kiem("ham loi: bao nguoi choi, khong nem ra ngoai", LenhChoi.chay(p, "thuloi") && p.chu().contains("Lệnh bị lỗi"), p.chu());
 		kiem("goi y co ten lenh, khong co dq", LenhChoi.goiY().contains("thu") && !LenhChoi.goiY().contains("dq"), LenhChoi.goiY());
+	}
+
+	/** Một đòn đủ chết: "guc", "chet" hoặc "song". */
+	private static String donChet(ServerLevel w, DamageSource nguon, boolean totem) {
+		NguoiDau p = new NguoiDau(w, "ThuGuc");
+		p.setPos(0, 300, 0);
+		if (totem) p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.TOTEM_OF_UNDYING));
+		p.hurtServer(w, nguon, 1000);
+		return Guc.dangGuc(p) ? "guc" : p.chet ? "chet" : "song" + (p.getOffhandItem().isEmpty() ? "" : " con totem");
+	}
+
+	/** Trạng thái gục của mod Hardcore Revival, và cauhinh/hardcorerevival-common.toml có ăn thật không. */
+	private static void guc(MinecraftServer s) {
+		ServerLevel w = s.overworld();
+		if (!FabricLoader.getInstance().isModLoaded("hardcorerevival")) {
+			kiem("may thu co mod hardcorerevival", false, "");
+			return;
+		}
+		NguoiDau p = new NguoiDau(w, "ThuGuc");
+		kiem("dang khoe thi khong guc", !Guc.dangGuc(p), "");
+		kiem("mod danh guc thi biet, con isAlive", Guc.ep(p, true) && Guc.dangGuc(p) && p.isAlive(), "");
+		NHAT.clear();
+		boolean nhan = LenhChoi.chay(p, "thu a") && LenhChoi.chay(p, "dq thu b");
+		kiem("dang guc: lenh va nut khong chay, co cau bao", nhan && NHAT.isEmpty() && p.chu().contains(Guc.CHUA_DUNG), NHAT + " " + p.chu());
+		s.getCommands().performPrefixedCommand(p.createCommandSourceStack(), "thu c");
+		kiem("dang guc: lenh go cua nguoi thuong bi chan", NHAT.isEmpty(), NHAT);
+		kiem("cau hinh: 60 giay moi chet han, khong vien sang", HardcoreRevivalAPI.getKnockoutTicksLeft(p) == 1200 && !p.hasGlowingTag(), HardcoreRevivalAPI.getKnockoutTicksLeft(p));
+		kiem("cau hinh: dang guc khong bi dua di", !p.teleportTo(w, 50, 300, 50, Set.<Relative>of(), 0, 0, true) && p.getX() != 50, p.position());
+		p.getFoodData().setFoodLevel(17);
+		HardcoreRevivalAPI.wakeup(p, true); // như được bạn cứu
+		kiem("cau hinh: cuu day con 8 mau, khong doi, khong hieu ung xau", !Guc.dangGuc(p) && p.getHealth() == 8 && p.getFoodData().getFoodLevel() == 17 && p.getActiveEffects().isEmpty(),
+			p.getHealth() + " mau, no " + p.getFoodData().getFoodLevel() + ", " + p.getActiveEffects());
+		kiem("day roi thi lenh chay lai", LenhChoi.chay(p, "thu d") && NHAT.equals(List.of("thu:[d]")), NHAT);
+		Guc.ep(p, true);
+		p.setHealth(0);
+		kiem("het gio, dang chet that thi khong phai dang guc", !Guc.dangGuc(p) && HardcoreRevivalAPI.isKnockedOut(p), "");
+		var nguon = w.damageSources();
+		String thuong = donChet(w, nguon.generic(), false), lava = donChet(w, nguon.lava(), false), vuc = donChet(w, nguon.fellOutOfWorld(), false), totem = donChet(w, nguon.generic(), true);
+		kiem("don thuong thi guc; dung nham, roi khoi day the gioi thi chet luon", thuong.equals("guc") && lava.equals("chet") && vuc.equals("chet"), thuong + ", " + lava + ", " + vuc);
+		kiem("totem van cuu nhu goc va bi tieu", totem.equals("song"), totem);
+		var ds = s.getPlayerList().getPlayers();
+		ds.add(p); // như chỉ có một người trên mạng
+		try {
+			kiem("choi mot minh thi chet luon, khong phai nam cho", ds.size() == 1 && donChet(w, nguon.generic(), false).equals("chet"), ds.size() + " nguoi");
+		} finally {
+			ds.remove(p);
+		}
+	}
+
+	/** Có người gục thì cả nhóm biết: ai, bao xa, hướng nào. */
+	private static void baoGuc(MinecraftServer s) {
+		ServerLevel w = s.overworld();
+		NguoiDau p = new NguoiDau(w, "ThuGuc");
+		p.setPos(0, 300, 0);
+		Nguoi gan = new Nguoi(w, "ThuGan"), xa = new Nguoi(w, "ThuXa"), khac = new Nguoi(s.getLevel(net.minecraft.world.level.Level.NETHER), "ThuKhac");
+		NguoiDau cungGuc = new NguoiDau(w, "ThuCung");
+		gan.setPos(-30, 300, 40);
+		xa.setPos(0, 300, 200);
+		khac.setPos(0, 300, 0);
+		cungGuc.setPos(300, 300, 0);
+		List<ServerPlayer> ds = List.of(p, gan, xa, khac, cungGuc);
+		Guc.bao(ds);
+		kiem("chua ai guc: khong ai nhan gi", gan.tin.isEmpty() && xa.tin.isEmpty(), gan.chu());
+		Guc.ep(cungGuc, true);
+		Guc.bao(ds);
+		for (ServerPlayer q : ds) ((Nguoi) q).tin.clear();
+		Guc.ep(p, true);
+		Guc.bao(ds);
+		kiem("co nguoi guc o gan: ten, so khoi, huong, giay con lai", gan.chu().equals("⚠ ThuGuc vừa gục, cách bạn 50 khối về phía đông bắc. Tới sát, giữ chuột phải 2 giây để đỡ dậy (còn 60 giây)."), gan.chu());
+		boolean coLenh = LenhChoi.co("dq toi");
+		String bam = String.valueOf(xa.tin.stream().flatMap(c -> c.getSiblings().stream()).map(c -> c.getStyle().getClickEvent()).toList());
+		kiem("o xa hoac khac the gioi: mot dong kem nut Toi cuu", coLenh && xa.chu().equals("⚠ ThuGuc vừa gục ở xa. [Tới cứu]") && khac.chu().equals(xa.chu()) && bam.contains("/dq toi ThuGuc"), xa.chu() + " | " + khac.chu() + " | " + bam);
+		kiem("nguoi nhan cung dang guc thi khong co nut", cungGuc.chu().equals("⚠ ThuGuc vừa gục ở xa."), cungGuc.chu());
+		kiem("khong bao cho chinh nguoi guc, moi dong mang qt:hien", p.tin.isEmpty() && ds.stream().flatMap(q -> ((Nguoi) q).tin.stream()).allMatch(c -> "qt:hien".equals(c.getStyle().getInsertion())), p.chu());
+		Guc.bao(ds);
+		LongSupplier dem = () -> gan.tin.stream().filter(c -> c.getString().contains("ThuGuc")).count(); // người kia cũng ra vào sổ
+		kiem("van dang guc: khong nhac lai", dem.getAsLong() == 1 && xa.tin.size() == 1, dem.getAsLong() + " " + xa.tin.size());
+		Guc.ep(p, false);
+		Guc.bao(ds);
+		Guc.ep(p, true);
+		Guc.bao(ds);
+		kiem("day roi guc nua thi bao lai", dem.getAsLong() == 2, dem.getAsLong());
+		Guc.bao(List.of(gan, xa, khac));
+		Guc.bao(ds);
+		kiem("thoat luc dang guc roi vao lai thi bao lai", dem.getAsLong() == 3, dem.getAsLong());
+		p.setHealth(0);
+		Guc.bao(ds);
+		p.setHealth(1);
+		Guc.bao(ds);
+		kiem("chet han thi ra khoi so", dem.getAsLong() == 4, dem.getAsLong());
+		Guc.bao(List.of()); // trả sổ trống
+		StringBuilder h = new StringBuilder();
+		int[][] o = {{0, -9}, {9, -9}, {9, 0}, {9, 9}, {0, 9}, {-9, 9}, {-9, 0}, {-9, -9}};
+		for (int[] x : o) {
+			gan.setPos(x[0], 300, x[1]);
+			h.append(Guc.huong(p, gan)).append(", ");
+		}
+		gan.setPos(1, 280, 0);
+		kiem("tam huong va tren duoi", h.toString().equals("bắc, đông bắc, đông, đông nam, nam, tây nam, tây, tây bắc, ") && Guc.huong(p, gan).equals("dưới") && Guc.huong(gan, p).equals("trên"), h + Guc.huong(p, gan));
 	}
 
 	private static void manHinh(MinecraftServer s) {

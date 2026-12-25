@@ -1,5 +1,6 @@
 {
   "handlers": {
+    "heartbeat": { "heartbeatBlurIntensity": 0.0 },
     "damage": {
       "opacity": 0.85,
       "bloodDuration": { "min": 100, "max": 260 },

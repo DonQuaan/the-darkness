@@ -6,7 +6,7 @@ Gói hình/shader đi kèm (nếu có): đặt vào them-client/resourcepacks ho
 """
 import datetime, hashlib, html, json, pathlib, shutil, urllib.request, zipfile
 
-from goi_client import GOI_TUY_CHON, MC, PACK_VERSION, LOADER as FABRIC, bo_cai, goi_lech
+from goi_client import BAN_CAN, GOI_TUY_CHON, MC, PACK_VERSION, LOADER as FABRIC, bo_cai, goi_lech
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT, SRC = ROOT / "tai", ROOT / "cai-dat"
@@ -88,7 +88,7 @@ def muc(f):
 mods = [f for f in files if f["path"].startswith("mods/")]
 hinh, shader = ([f for f in files if f["path"].startswith(x)] for x in ("resourcepacks/", "shaderpacks/"))
 trang = (SRC / "index.html").read_text(encoding="utf-8")
-for k, v in {"BAN": PACK_VERSION, "MC": MC, "FABRIC": FABRIC, "NGAY": datetime.date.today().strftime("%d/%m/%Y"), "ZIP": mb(goi_zip.stat().st_size), "MRPACK": mb(goi_mr.stat().st_size),
+for k, v in {"BAN": PACK_VERSION, "CAN": BAN_CAN, "MC": MC, "FABRIC": FABRIC, "NGAY": datetime.date.today().strftime("%d/%m/%Y"), "ZIP": mb(goi_zip.stat().st_size), "MRPACK": mb(goi_mr.stat().st_size),
              "SO_MOD": str(len(mods)), "MODS": "\n".join(map(muc, sorted(mods, key=lambda f: f["path"].lower()))), "HINH": "\n".join(map(muc, hinh)), "SHADER": "\n".join(map(muc, shader))}.items():
     trang = trang.replace(f"@@{k}@@", v)
 if "@@" in trang:

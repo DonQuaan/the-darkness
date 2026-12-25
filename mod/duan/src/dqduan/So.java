@@ -115,6 +115,8 @@ final class So {
 		/** Ngày thật (epoch) -> "người|người" -> số phút chơi gần nhau, giữ 4 tuần (sổ đo). */
 		Map<String, Map<String, Integer>> gan = new LinkedHashMap<>();
 		List<Tin> nhatKy = new ArrayList<>();
+		/** Đã bắn pháo hoa giao thừa 2027: server khởi động lại trong 5 phút đầu năm cũng không bắn lần hai. */
+		boolean daBanPhao;
 	}
 
 	static DuLieu d = new DuLieu();

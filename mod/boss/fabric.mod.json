@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "id": "dqboss",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "name": "12 boss huyen thoai",
   "description": "12 boss có cơ chế riêng dựng trên quái vanilla, nghi thức triệu hồi, phần thưởng huyền thoại. Chỉ chạy ở server, máy người chơi không cần cài.",
   "license": "PolyForm-Noncommercial-1.0.0",
   "environment": "server",
   "mixins": ["dqboss.mixins.json"],
   "entrypoints": { "server": ["dqboss.DqBoss"] },
-  "depends": { "minecraft": "26.4.1", "fabric-api": "*", "dqchung": "*" }
+  "depends": { "minecraft": "26.4.1", "fabric-api": "*", "dqchung": ">=1.0.4" }
 }

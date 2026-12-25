@@ -4,6 +4,7 @@ import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.arguments.StringArgument;
 import dqchung.CongTac;
+import dqchung.Guc;
 import dqchung.LenhChoi;
 import dqchung.SoDo;
 import dqchung.SuKien;
@@ -216,6 +217,7 @@ final class TuKiem {
 			chay("chien tich", () -> chienTich());
 			chay("xay", () -> xay(s));
 			chay("bay", () -> bay(s));
+			chay("giao thua", () -> giaoThua());
 			chay("ghi dia", () -> ghiDia(s));
 			chay("thung gop", () -> thung(s));
 			chay("phim G", () -> phimG(s));
@@ -507,6 +509,19 @@ final class TuKiem {
 		kiem("nhom duoi 4: mot ban la du", Xay.canGhe() == 1, Xay.canGhe());
 	}
 
+	/** Giờ nhắc và giờ bắn pháo hoa giao thừa. */
+	private static void giaoThua() {
+		long no = GiaoThua.NO, ban = GiaoThua.BAN;
+		kiem("giao thua: dung 0 gio 1/1/2027 gio Viet Nam", java.time.Instant.ofEpochSecond(no).toString().equals("2026-12-31T17:00:00Z") && no - ban == 8, no);
+		kiem("giao thua: truoc 10 phut thi cho", GiaoThua.xem(no - 601, 0, true) == 0, "");
+		kiem("giao thua: con 10 phut thi nhac lan mot", GiaoThua.xem(no - 600, 0, true) == 1 && GiaoThua.xem(no - 61, 1, true) == 1, "");
+		kiem("giao thua: con 1 phut thi nhac lan hai", GiaoThua.xem(no - 60, 1, true) == 2 && GiaoThua.xem(ban - 1, 2, true) == 2, "");
+		kiem("giao thua: dung gio, co nguoi thi ban", GiaoThua.xem(ban, 2, true) == 3, "");
+		kiem("giao thua: dung gio, khong ai thi doi", GiaoThua.xem(ban, 2, false) == 2 && GiaoThua.xem(ban, -1, false) == 2, "");
+		kiem("giao thua: co nguoi vao tre trong 5 phut thi ban bu", GiaoThua.xem(no + 300, 2, true) == 3 && GiaoThua.xem(no + 300, 2, false) == 2, "");
+		kiem("giao thua: qua 5 phut thi thoi", GiaoThua.xem(no + 301, 2, false) == 3 && GiaoThua.xem(no + 301, -1, true) == 3, "");
+	}
+
 	private static void bay(MinecraftServer s) {
 		ServerLevel w = s.overworld();
 		Nguoi a = new Nguoi(w, "BayA");
@@ -562,6 +577,18 @@ final class TuKiem {
 		}
 		Bay.xet(a);
 		kiem("het tran boss thi bay lai", a.getAbilities().mayfly, "");
+		a.getAbilities().flying = true;
+		boolean guc = Guc.ep(a, true);
+		Bay.xet(a);
+		kiem("guc giua troi: thoi bay, roi cham xuong cho ban toi cuu", guc && !a.getAbilities().flying && a.hasEffect(MobEffects.SLOW_FALLING), "guc " + guc + " bay " + a.getAbilities().flying);
+		a.tin.clear();
+		Viec.bam(a, "viec", "quaylai");
+		Viec.bam(a, "viec", "venha");
+		kiem("guc: nut Quay lai, Ve nha trong man phim G bao chua dung duoc", a.tin.stream().filter(c -> c.getString().equals(Guc.CHUA_DUNG)).count() == 2, a.tin);
+		Guc.ep(a, false);
+		a.removeAllEffects();
+		Bay.xet(a);
+		kiem("duoc cuu thi bay lai", a.getAbilities().mayfly, "");
 		CongTac.dat("g2.bay", false);
 		Bay.xet(a);
 		kiem("cong tac g2.bay tat: go", !a.getAbilities().mayfly && !a.entityTags().contains(Bay.THE), "");

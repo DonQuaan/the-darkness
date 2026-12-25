@@ -255,7 +255,7 @@ class May:
         raise RuntimeError(f"maythu.sh {viec} thất bại: {ra[-500:]}")
 
     def day(self, tu, den):
-        self._maythu("day", Path(tu).resolve().as_posix(), den, dat=lambda r: '"ma":0' in r)
+        self._maythu("day", Path(tu).resolve().as_posix(), den, dat=lambda r: "da gui" in r)
 
     def day_chu(self, chu, den):
         with tempfile.TemporaryDirectory() as d:

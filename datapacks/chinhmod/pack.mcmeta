@@ -9,5 +9,13 @@
    129,
    0
   ]
+ },
+ "filter": {
+  "block": [
+   {
+    "namespace": "exposure",
+    "path": "(recipe|advancement/recipes/tools)/(broken_)?interplanar_projector.*"
+   }
+  ]
  }
 }

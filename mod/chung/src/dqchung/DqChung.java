@@ -10,6 +10,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Util;
 import org.slf4j.Logger;
@@ -23,7 +24,7 @@ public final class DqChung implements DedicatedServerModInitializer {
 	private static long phutTruoc;
 	private static boolean dangTat;
 
-	static Component hien(String t, ChatFormatting mau) {
+	static MutableComponent hien(String t, ChatFormatting mau) {
 		return Component.literal(t).withStyle(x -> x.withColor(mau).withInsertion(HIEN));
 	}
 
@@ -52,6 +53,7 @@ public final class DqChung implements DedicatedServerModInitializer {
 		ServerLifecycleEvents.SERVER_STOPPED.register(s -> Dia.dong()); // ghi nốt những gì còn đợi
 		ServerTickEvents.END_SERVER_TICK.register(s -> {
 			Ngay.tick(s);
+			Guc.tick(s);
 			if (Util.getMillis() - phutTruoc >= 60_000) {
 				phutTruoc = Util.getMillis();
 				List<UUID> ai = s.getPlayerList().getPlayers().stream().filter(p -> !TreoMay.dangTreo(p)).map(ServerPlayer::getUUID).toList();

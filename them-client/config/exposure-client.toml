@@ -1,0 +1,4 @@
+# Ảnh nạp từ máy chỉ lấy trong thư mục game, không cho đọc đường dẫn khác hay tải từ mạng.
+[capture.loading]
+	multiplayer_file_loading_only_from_game_dir = true
+	multiplayer_url_loading = "NONE"

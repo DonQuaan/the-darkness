@@ -13,6 +13,7 @@
     "EntitySelectorMixin",
     "EntitySelectorOptionsMixin",
     "EntitySelectorParserMixin",
+    "ItemEntityInvoker",
     "ItemEntityMixin",
     "LivingEntityMixin",
     "LocalMobCapMixin",

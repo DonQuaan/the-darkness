@@ -3,6 +3,7 @@ package dqduan;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonParser;
 import dqchung.CongTac;
+import dqchung.Guc;
 import dqchung.SuKien;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -82,7 +83,7 @@ final class Bay {
 
 	/** Được bay lúc này không. */
 	static boolean duocBay(ServerPlayer p) {
-		if (!CongTac.bat("g2") || !CongTac.bat("g2.bay") || dangRaid() || !p.isAlive() || !trongVung(p)) return false;
+		if (!CongTac.bat("g2") || !CongTac.bat("g2.bay") || dangRaid() || !p.isAlive() || Guc.dangGuc(p) || !trongVung(p)) return false; // gục giữa trời mà còn bay thì treo lơ lửng, bạn không với tới để cứu
 		Integer t = TRUNG.get(p.getUUID());
 		if (t != null && p.level().getServer().getTickCount() - t < SAU_DON) return false;
 		return !Cau.coBossGan(p.level(), p.position());

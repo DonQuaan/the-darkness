@@ -38,6 +38,10 @@ public final class LenhChoi {
 		String[] tu = tach(lenh);
 		String khoa = tim(tu);
 		if (khoa == null) return false;
+		if (Guc.dangGuc(p)) { // nút của màn hình và lệnh op gõ không qua cửa lệnh của quantri nên phải hỏi lại ở đây
+			p.sendSystemMessage(DqChung.hien(Guc.CHUA_DUNG, ChatFormatting.RED));
+			return true;
+		}
 		try {
 			SO.get(khoa).accept(p, Arrays.copyOfRange(tu, khoa.indexOf(' ') < 0 ? 1 : 2, tu.length));
 		} catch (RuntimeException e) {

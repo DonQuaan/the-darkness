@@ -3,6 +3,7 @@ package quantri;
 import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.CommandDispatcher;
 import dqchung.CongTac;
+import dqchung.Guc;
 import dqchung.LenhChoi;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -11,6 +12,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Deque;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.function.BooleanSupplier;
 import java.util.function.Predicate;
@@ -22,6 +24,9 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityTypes;
 import org.jspecify.annotations.Nullable;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.util.Mth;
@@ -31,6 +36,10 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -479,7 +488,7 @@ final class TuKiemG4 {
 			Nguoi chet = new Nguoi(w, "KiemChet");
 			chet.dat(dau.add(2, 0, 2));
 			DiChuyen.QUAY_LAI.remove(chet.getUUID());
-			chet.kill(w);
+			chet.hurtServer(w, w.damageSources().fellOutOfWorld(), 1000); // kill() giờ chỉ làm gục
 			var d = DiChuyen.QUAY_LAI.get(chet.getUUID());
 			kiem("chet thi ghi cho chet", d != null && d.chet() && d.cho().distanceTo(dau.add(2, 0, 2)) < 1, d);
 		});
@@ -617,7 +626,7 @@ final class TuKiemG4 {
 		});
 		// ---- chỗ chết không về được nữa thì thôi giữ: /nha phải ghi được chỗ vừa rời
 		VIEC.add(() -> {
-			var ham = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, net.minecraft.resources.Identifier.fromNamespaceAndPath("mcendgame", "thu"));
+			var ham = net.minecraft.resources.ResourceKey.create(Registries.DIMENSION, net.minecraft.resources.Identifier.fromNamespaceAndPath("mcendgame", "thu"));
 			kiem("chet trong ham nguc tam hoac duoi day the gioi: khong giu", !DiChuyen.veDuoc(ham, 64, w.getMinY()) && !DiChuyen.veDuoc(w.dimension(), w.getMinY() - 0.5, w.getMinY())
 				&& DiChuyen.veDuoc(w.dimension(), w.getMinY(), w.getMinY()), "");
 			p.dat(dau);
@@ -700,6 +709,77 @@ final class TuKiemG4 {
 			boolean tat2 = !DiChuyen.dangDi(p.getUUID()) && p.nghe("tạm tắt");
 			CongTac.dat("g4.quaylai", true);
 			kiem("cong tac g4.nha, g4.quaylai", tat1 && tat2, tat1 + " " + tat2);
+		});
+		// ---- đang gục (mod Hardcore Revival): không tự đi, không bị đưa đi; bạn thì tới cứu được
+		VIEC.add(() -> {
+			Nguoi q = new Nguoi(w, "KiemBan");
+			q.dat(dau.add(0, 0, 3));
+			p.dat(dau);
+			DiChuyen.QUAY_LAI.put(p.getUUID(), new DiChuyen.Diem(w.dimension(), dau.add(2, 0, 2), 0, 0, System.currentTimeMillis()));
+			var cu = LenhNguoiChoi.dsNguoi;
+			LenhNguoiChoi.dsNguoi = x -> List.of(p, q);
+			try {
+				kiem("may thu co mod Hardcore Revival", Guc.ep(p, true), "");
+				List<String> hongLenh = new ArrayList<>();
+				for (String l : new String[] {"nha", "dq quaylai", "dq toi KiemBan", "tp KiemBan", "wits", "trigger fs.menu"}) {
+					go(p, l);
+					if (DiChuyen.dangDi(p.getUUID()) || !p.position().equals(dau) || p.tin.size() != 1 || !p.nghe(Guc.CHUA_DUNG)) hongLenh.add(l);
+				}
+				kiem("dang guc: /nha, Quay lai, Toi ban, /tp va lenh cua hop thoai deu tu choi", hongLenh.isEmpty(), "sai " + hongLenh);
+				p.tin.clear();
+				go(q, "tp KiemNha");
+				kiem("toi cho ban dang guc de cuu thi duoc, trong tam voi 3 khoi", q.distanceTo(p) <= 3 && !q.nghe(Guc.CHUA_DUNG) && p.position().equals(dau), q.distanceTo(p));
+				kiem("guc khong tinh la chet: diem Quay lai con nguyen", !DiChuyen.choChet(p.getUUID()) && DiChuyen.quayLaiDuoc(p), "");
+			} finally {
+				LenhNguoiChoi.dsNguoi = cu;
+				Guc.ep(p, false);
+			}
+			go(p, "nha");
+			sau(10);
+		});
+		VIEC.add(() -> {
+			Guc.ep(p, true); // gục giữa lúc đếm 3 giây
+			sau(80);
+		});
+		VIEC.add(() -> {
+			kiem("guc giua luc dem /nha: huy, khong bi keo ve", !DiChuyen.dangDi(p.getUUID()) && p.position().equals(dau) && p.nghe("vừa gục"), p.position() + " " + p.tin);
+			Guc.ep(p, false);
+			DiChuyen.QUAY_LAI.remove(p.getUUID());
+			// đòn chí mạng lúc có bạn trên mạng: chỉ gục, không ghi chỗ chết
+			p.setHealth(p.getMaxHealth());
+			p.damageCooldownTime = 0;
+			p.hurtServer(w, w.damageSources().generic(), 1000);
+			kiem("don chi mang chi lam guc: chua ghi cho chet", Guc.dangGuc(p) && !DiChuyen.QUAY_LAI.containsKey(p.getUUID()), p.getHealth());
+			Guc.ep(p, false);
+			p.setHealth(p.getMaxHealth());
+			p.removeAllEffects();
+		});
+		VIEC.add(() -> {
+			// hết giờ gục vì quái đánh, bậc độ khó 10, mặc đủ bộ netherite Bảo vệ IV: vẫn phải chết thật, máu không thành NaN.
+			// Con quái phải có trong thế giới thì các mod cấp quái mới nhân sát thương của nó.
+			var ke = EntityTypes.ZOMBIE.create(w, EntitySpawnReason.COMMAND);
+			ke.setPos(dau.add(0, 0, 3));
+			w.addFreshEntity(ke);
+			Nguoi g = new Nguoi(w, "KiemGiap");
+			g.dat(dau);
+			var baoVe = w.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.PROTECTION);
+			Map.of(EquipmentSlot.HEAD, Items.NETHERITE_HELMET, EquipmentSlot.CHEST, Items.NETHERITE_CHESTPLATE, EquipmentSlot.LEGS, Items.NETHERITE_LEGGINGS, EquipmentSlot.FEET, Items.NETHERITE_BOOTS, EquipmentSlot.OFFHAND, Items.SHIELD).forEach((o, mon) -> {
+				ItemStack x = new ItemStack(mon);
+				if (o != EquipmentSlot.OFFHAND) x.enchant(baoVe, 4);
+				g.setItemSlot(o, x);
+				x.forEachModifier(o, (a, m) -> { // người giả không có tick nên tự gắn chỉ số của đồ
+					if (g.getAttribute(a) != null) g.getAttribute(a).addOrUpdateTransientModifier(m);
+				});
+			});
+			DoKho.epBac(10);
+			Guc.ep(g, true);
+			g.setHealth(0.5f);
+			g.damageCooldownTime = 0;
+			g.hurtServer(w, new DamageSource(w.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(SatThuong.HET_GIO_GUC), ke), Float.MAX_VALUE);
+			ke.discard();
+			DoKho.epBacTheGioi(0); // giây sau tự tính lại
+			kiem("het gio guc: bac kho cao, mac giap phu phep van chet that", g.isDeadOrDying(), "con " + g.getHealth() + " mau");
+			DiChuyen.QUAY_LAI.remove(g.getUUID());
 		});
 		// ---- vùng nhà mới
 		VIEC.add(() -> {

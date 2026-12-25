@@ -242,6 +242,8 @@
     "//forbiddenEntities": "Entities that cannot be picked up",
     "forbiddenEntities": [
       "minecraft:mannequin",
+      "strawstatues:*",
+      "exposure:*",
       "arcananovum:*",
       "lost_relics:doppelganger",
       "lootr:*",

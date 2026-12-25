@@ -1,0 +1,7 @@
+{
+  "item.elytra.flying": {
+    "replace": true,
+    "subtitle": "subtitles.item.elytra.flying",
+    "sounds": [{ "name": "item/elytra/elytra_loop", "volume": 0.3 }]
+  }
+}

@@ -2,6 +2,7 @@ package dqraid;
 
 import dqchung.CongTac;
 import dqchung.Discord;
+import dqchung.Guc;
 import dqchung.SoDo;
 import dqchung.SuKien.TrangThaiRaid;
 import java.util.List;
@@ -221,7 +222,7 @@ final class Chuong {
 		MinecraftServer s = x.level().getServer();
 		Raid.Phien p = Raid.so.phien;
 		if (p == null || !p.gd.equals("DANH") || !duocDanhTiep(p) || !p.hoi || p.tuoi >= p.han) return tra(x, "Bây giờ không bỏ phiếu được.");
-		List<ServerPlayer> ds = Raid.trongTran(s);
+		List<ServerPlayer> ds = Raid.conDung(s); // đang gục thì không bấm được, nên không tính vào số phải quá nửa
 		if (!ds.contains(x)) return tra(x, "Chỉ người trong trận mới bỏ phiếu được.");
 		p.phieu.add(x.getStringUUID()); // bấm lại được: có người vừa rời trận thì đếm lại
 		long co = ds.stream().filter(n -> p.phieu.contains(n.getStringUUID())).count();
@@ -242,6 +243,7 @@ final class Chuong {
 	/** Về cạnh chuông (chưa có chuông thì giữa căn cứ). Chunk đích chưa nạp thì nạp ở luồng nền rồi mới đi, không bắt game đợi đĩa. */
 	static boolean toiCanCu(ServerPlayer p, boolean caKhiSang) {
 		if (!bat() || p.isSpectator() || !p.isAlive()) return false;
+		if (Guc.dangGuc(p)) return tra(p, Guc.CHUA_DUNG); // nút trong màn phím G gọi thẳng vào đây, không qua LenhChoi
 		if (!choToi(caKhiSang)) return tra(p, "Chỉ bấm được trong 2 phút sau khi rung chuông.");
 		MinecraftServer s = p.level().getServer();
 		ViTri c = Raid.so.chuong;
@@ -255,7 +257,7 @@ final class Chuong {
 		if (w == null) return tra(p, "Chưa biết căn cứ ở đâu.");
 		ViTri dich = c;
 		Runnable di = () -> {
-			if (p.hasDisconnected() || p.isRemoved() || !p.isAlive() || !choToi(caKhiSang)) return;
+			if (p.hasDisconnected() || p.isRemoved() || !p.isAlive() || Guc.dangGuc(p) || !choToi(caKhiSang)) return; // có thể vừa gục trong lúc đợi nạp
 			int mat = w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, dich.x, dich.z);
 			Vec3 cho = coChuong ? choDung(w, p, dich.o()) : null;
 			if (cho == null) cho = choDung(w, p, new BlockPos(dich.x, mat, dich.z));

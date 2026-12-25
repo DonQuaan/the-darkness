@@ -51,6 +51,7 @@ public final class DqDuan implements DedicatedServerModInitializer {
 			moSo(s);
 			Bay.mo();
 			Viec.mo();
+			GiaoThua.mo();
 			Bang.quen();
 		});
 		ServerLifecycleEvents.SERVER_STOPPING.register(s -> {
@@ -73,6 +74,7 @@ public final class DqDuan implements DedicatedServerModInitializer {
 			chay("bay", () -> Bay.tick(s));
 			chay("bang", () -> Bang.tick(s));
 			chay("viec", () -> Viec.tick(s));
+			chay("giaothua", () -> GiaoThua.tick(s));
 		});
 		ServerPlayerEvents.JOIN.register(p -> {
 			Bay.vao(p);

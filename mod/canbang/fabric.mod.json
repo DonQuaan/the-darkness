@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "dqcanbang",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "DQ Can bang",
   "description": "Chỉnh chỉ số gốc của vũ khí và giáp trong mod để các bộ đồ ngang tầm nhau. Cài cả server lẫn máy người chơi để dòng chữ trên món đồ đúng với sức mạnh thật.",
   "license": "PolyForm-Noncommercial-1.0.0",

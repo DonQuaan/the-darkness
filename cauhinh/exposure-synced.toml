@@ -1,0 +1,42 @@
+# Máy chiếu in được ảnh bất kỳ từ tệp trong máy hoặc link web: tắt (công thức cũng bị chặn ở datapacks/chinhmod/pack.mcmeta).
+# Ảnh 320 điểm một cạnh, lưu trong thế giới.
+[camera]
+	default_focal_range = "18-55"
+	viewfinder_attacking = true
+	selfie_camera_distance = 1.75
+	waist_level_viewfinder = false
+	right_click_attachments_screen = true
+	right_click_hotswap = true
+	timer_attracts_mob_attention = true
+	timer_attention_radius = 16
+[camera_stand]
+	working_range = 100
+	out_of_working_range_malfunction = true
+	fallback_to_other_players = true
+	fallback_to_other_players_projector = false
+[capture]
+	default_frame_size = 320
+	projecting_enabled = false
+	projecting_timeout_ticks = 100
+[lightroom]
+	lightroom_light_requirement = 13
+	dyes_black_and_white = ["black"]
+	dyes_color = ["cyan", "magenta", "yellow", "black"]
+	dyes_chromatic_red = ["magenta", "yellow"]
+	dyes_chromatic_green = ["cyan", "yellow"]
+	dyes_chromatic_blue = ["cyan", "magenta"]
+	print_time_black_and_white = 80
+	print_time_color = 160
+	print_time_chromatic = 120
+	experience_black_and_white = 2
+	experience_color = 4
+	experience_chromatic = 5
+[photographs]
+	stacked_photographs_size = 16
+[misc]
+	film_roll_easy_renaming = true
+	increase_interplanar_projector_name_limit = true
+[integration]
+	create_deployer_stand_hotswap = true
+[debug]
+	cleanup_timed_out_expected_uploads = true

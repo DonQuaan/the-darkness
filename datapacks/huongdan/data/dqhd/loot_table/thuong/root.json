@@ -199,7 +199,7 @@
             }
            },
            {
-            "text": "Bảng Dự Án\n",
+            "text": "Gục, cứu bạn\n",
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
@@ -211,7 +211,7 @@
             }
            },
            {
-            "text": "Quà boss\n",
+            "text": "Máy ảnh\n",
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
@@ -223,7 +223,7 @@
             }
            },
            {
-            "text": "Giáp\n",
+            "text": "Bảng Dự Án\n",
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
@@ -235,7 +235,7 @@
             }
            },
            {
-            "text": "Máy farm\n",
+            "text": "Quà boss\n",
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
@@ -247,31 +247,31 @@
             }
            },
            {
+            "text": "Giáp\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 22
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 22"
+            }
+           },
+           {
+            "text": "Máy farm\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 23
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 23"
+            }
+           },
+           {
             "text": "Nhà sách\n",
-            "color": "dark_blue",
-            "click_event": {
-             "action": "change_page",
-             "page": 24
-            },
-            "hover_event": {
-             "action": "show_text",
-             "value": "Sang trang 24"
-            }
-           },
-           {
-            "text": "Thang, nội thất\n",
-            "color": "dark_blue",
-            "click_event": {
-             "action": "change_page",
-             "page": 25
-            },
-            "hover_event": {
-             "action": "show_text",
-             "value": "Sang trang 25"
-            }
-           },
-           {
-            "text": "Bản đồ, giờ\n",
             "color": "dark_blue",
             "click_event": {
              "action": "change_page",
@@ -280,6 +280,30 @@
             "hover_event": {
              "action": "show_text",
              "value": "Sang trang 26"
+            }
+           },
+           {
+            "text": "Thang, nội thất\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 27
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 27"
+            }
+           },
+           {
+            "text": "Bản đồ, giờ\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 28
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 28"
             }
            }
           ],
@@ -723,6 +747,58 @@
            },
            {
             "text": "\n"
+           },
+           {
+            "text": "« Mục lục\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 1
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 1"
+            }
+           }
+          ],
+          [
+           "",
+           {
+            "text": "Gục, cứu bạn\n\n",
+            "bold": true,
+            "color": "dark_red"
+           },
+           {
+            "text": "Hết máu là gục, 60 giây sau mới chết hẳn. Đứng sát bạn đang gục, giữ chuột phải 2 giây là đỡ dậy. Chơi một mình hoặc rơi dung nham thì chết luôn."
+           },
+           {
+            "text": "\n\n"
+           },
+           {
+            "text": "« Mục lục\n",
+            "color": "dark_blue",
+            "click_event": {
+             "action": "change_page",
+             "page": 1
+            },
+            "hover_event": {
+             "action": "show_text",
+             "value": "Sang trang 1"
+            }
+           }
+          ],
+          [
+           "",
+           {
+            "text": "Máy ảnh\n\n",
+            "bold": true,
+            "color": "dark_red"
+           },
+           {
+            "text": "Ngồi + chuột phải để lắp phim. Chuột phải: ngắm, bấm lần nữa: chụp. Phim đen trắng rửa bằng 1 chai nước, in ở Lightroom (cắm đuốc trên nóc), cần giấy và thuốc nhuộm đen."
+           },
+           {
+            "text": "\n\n"
            },
            {
             "text": "« Mục lục\n",

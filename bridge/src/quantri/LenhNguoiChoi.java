@@ -6,6 +6,7 @@ import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import com.mojang.brigadier.tree.ArgumentCommandNode;
 import com.mojang.brigadier.tree.CommandNode;
 import com.mojang.brigadier.tree.RootCommandNode;
+import dqchung.Guc;
 import dqchung.LenhChoi;
 import java.util.List;
 import java.util.Locale;
@@ -63,7 +64,12 @@ public final class LenhNguoiChoi {
 
 	/** Lệnh do client gửi. true = đã xử lý xong ở đây, false = để Minecraft chạy như thường. */
 	public static boolean xuLy(ServerPlayer p, String lenh) {
-		if (!biHan(p) || duocChua(lenh)) return false;
+		if (!biHan(p)) return false;
+		if (Guc.dangGuc(p)) { // chặn ở đây vì khoá allowCommands=false của Hardcore Revival 26.4.0.1 làm hỏng mọi lệnh của server, kể cả RCON
+			bao(p, Guc.CHUA_DUNG, ChatFormatting.RED);
+			return true;
+		}
+		if (duocChua(lenh)) return false;
 		if (LenhChoi.chay(p, lenh)) return true;
 		String[] tu = (lenh.startsWith("/") ? lenh.substring(1) : lenh).split(" ");
 		if (tu.length == 2 && tu[0].equals("tp")) tp(p, tu[1]);
@@ -96,7 +102,7 @@ public final class LenhNguoiChoi {
 			bao(p, "Bạn đang đứng ở chỗ bạn rồi đó!", ChatFormatting.RED);
 			return;
 		}
-		if (q.isSpectator() || !q.isAlive() || !p.isAlive()) {
+		if (q.isSpectator() || !q.isAlive() || !p.isAlive()) { // bạn đang gục thì vẫn tới được: đó là đường tới cứu
 			bao(p, "Chưa tới chỗ " + q.getGameProfile().name() + " được lúc này.", ChatFormatting.RED);
 			return;
 		}
@@ -110,7 +116,7 @@ public final class LenhNguoiChoi {
 		else cho = DiChuyen.choQuayLai(w, p, q.position()); // bạn đang bay cao thì xuống sàn bên dưới: Rơi chậm không đỡ nổi quá chừng 70 khối
 		if (cho == null) {
 			String ly = choDung(w, p, q.position(), o -> true) == null ? " đang ở chỗ chật quá" : " đang ở sát lửa, dung nham hoặc trên vực";
-			bao(p, q.getGameProfile().name() + ly + ", chưa tới được. Chờ bạn ấy sang chỗ khác rồi thử lại nhé.", ChatFormatting.RED);
+			bao(p, q.getGameProfile().name() + ly + (Guc.dangGuc(q) ? ", không đưa bạn tới tận nơi được. Chạy tới cứu nhé!" : ", chưa tới được. Chờ bạn ấy sang chỗ khác rồi thử lại nhé."), ChatFormatting.RED);
 			return;
 		}
 		boolean giuChet = DiChuyen.choChet(p.getUUID());
