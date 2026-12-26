@@ -31,6 +31,11 @@ public final class SoDo {
 		CHO.add(o.toString());
 	}
 
+	/** Sổ đo đã mở chưa: chơi đơn không mở, ghi vào chỉ dồn mãi trong RAM. */
+	public static boolean dangMo() {
+		return tep != null;
+	}
+
 	static void mo(MinecraftServer s) {
 		tep = s.getWorldPath(LevelResource.ROOT).resolve("quantri/sodo.jsonl");
 	}

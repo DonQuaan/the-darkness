@@ -3,6 +3,7 @@ package dqkhu;
 import dqchung.CongTac;
 import dqchung.HeSoMoi;
 import dqchung.HoSo;
+import dqchung.KinhNghiem;
 import java.util.function.IntSupplier;
 import java.util.function.Predicate;
 import net.minecraft.resources.Identifier;
@@ -44,32 +45,12 @@ final class Den {
 		if (moi > CauHinh.denToiDa) return false;
 		long giaXp = (long) CauHinh.denXp * moi * moi;
 		long giaTt = (long) CauHinh.denTt * moi;
-		long xp = diemXp(p);
+		long xp = KinhNghiem.co(p);
 		if (xp < giaXp || HoSo.tanTinh(p) < giaTt) return false;
 		HoSo.truTanTinh(p, giaTt);
-		datXp(p, xp - giaXp);
+		KinhNghiem.tru(p, giaXp);
 		HoSo.ghiSo(p, SO_CAP, moi);
 		return true;
-	}
-
-	/** XP đang có, tính từ cấp và phần lẻ (totalExperience không trừ khi tiêu cấp). */
-	private static long diemXp(ServerPlayer p) {
-		long tong = Math.round((double) p.experienceProgress * p.getXpNeededForNextLevel());
-		for (int c = 0; c < p.experienceLevel; c++) tong += xpCuaCap(c);
-		return tong;
-	}
-
-	private static void datXp(ServerPlayer p, long diem) {
-		int c = 0;
-		while (diem >= xpCuaCap(c)) diem -= xpCuaCap(c++);
-		p.setExperienceLevels(c);
-		p.setExperiencePoints((int) diem);
-	}
-
-	/** XP để đi từ cấp c lên c+1, theo bảng của trò chơi gốc. */
-	private static int xpCuaCap(int c) {
-		if (c >= 30) return 112 + (c - 30) * 9;
-		return c >= 15 ? 37 + (c - 15) * 5 : 7 + c * 2;
 	}
 
 	static CauHinh.Phuc phucTheoO(int n) {

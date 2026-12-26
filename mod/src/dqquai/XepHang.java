@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.ToDoubleFunction;
 import java.util.function.ToIntFunction;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -86,6 +87,9 @@ public final class XepHang {
 
 	/** Số ngày cộng thêm khi quay hạng cho một con quái (hệ ô tối); mặc định 0. */
 	public static ToIntFunction<Entity> bu = e -> 0;
+
+	/** Hệ số tỉ lệ kim cương và sách của từng người (Nếp Kho Chiến Lợi); mặc định 1. */
+	public static ToDoubleFunction<ServerPlayer> heHiem = p -> 1;
 
 	private XepHang() {}
 
@@ -263,9 +267,10 @@ public final class XepHang {
 		long nay = w.getGameTime();
 		Long truoc = lanHiem.get(p.getUUID());
 		if (truoc != null && nay - truoc < CauHinh.hiemNghiGiay * 20L) return;
+		double he = heHiem.applyAsDouble(p);
 		double x = m.getRandom().nextDouble();
-		boolean kimCuong = x < h.kimCuong;
-		if (!kimCuong && !(x < h.kimCuong + h.sach && h.sachBang != null)) return;
+		boolean kimCuong = x < h.kimCuong * he;
+		if (!kimCuong && !(x < h.kimCuong * he + h.sach * he && h.sachBang != null)) return;
 		// quay trúng rồi mới xét chỗ: trúng mà chỗ còn "nghỉ" thì không rơi và không tính lượt nghỉ của người đó
 		boolean theoCho = CongTac.bat("g9");
 		if (theoCho && vuaRaQuanhDay(w, m, p.getUUID(), nay)) {

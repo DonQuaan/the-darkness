@@ -5,6 +5,7 @@ Mọi bản của The Darkness, mới nhất ở trên. Mỗi bản mở đầu 
 
 | Bản | Ngày | Loại | Điểm chính | Mod của người khác |
 |---|---|---|---|---|
+| [v1.4.7](#v147--2026-12-26) | 2026-12-26 | Vừa | Nhận một bếp lửa trại làm lò của nhà. Nhà đủ đầy thì nâng lò được; ngồi nghỉ quanh lò thì bình Hơi Ấm đầy lên và dùng dần lúc đi cày. Nhà còn có chuyện để kể, khách lạ ghé ngồi và món đem ra khoe. | server 172 (+0, −0) · client 219 (+0, −0) |
 | [v1.4.6](#v146--2026-12-26) | 2026-12-26 | Vừa | Món đồ dùng lâu thì có hồn: càng đánh quái và làm đúng "việc ruột" của món thì hồn càng lên cấp, cho thêm chút sát thương hoặc giảm chút sát thương nhận; 12 món huyền thoại lên cấp 10 thì thức tỉnh được để mở một chiêu riêng. | server 172 (+0, −0) · client 219 (+0, −0) |
 | [v1.4.5](#v145--2026-12-26) | 2026-12-26 | Vừa | Quanh điểm sinh có 24 ô đang chìm trong bóng tối; nhóm dọn Rễ Đêm bằng ba cách, hạ Thủ Khu, dựng Hải Đăng để thắp từng ô, và vùng sáng càng rộng thì cả nhóm càng mạnh. | server 172 (+0, −0) · client 219 (+0, −0) |
 | [v1.4.4](#v144--2026-12-26) | 2026-12-26 | Vừa | 12 boss có tính khí, biến thể chiêu, đòn giả, khoảng thở, cách phá riêng và trí nhớ về thói quen người chơi; nội dung boss 1.5 nằm sau công tắc tắt sẵn. | server 172 (+0, −0) · client 219 (+0, −0) |
@@ -39,6 +40,76 @@ Mọi bản của The Darkness, mới nhất ở trên. Mỗi bản mở đầu 
 | [v0.4.0](#v040--2026-12-22) | 2026-12-22 | Nhỏ | Tạo sẵn 20 chunk quanh người chơi; sửa lỗi danh sách trắng làm container thoát. | không đếm được (danh sách mod không nằm trong kho ở bản này) |
 | [v0.3.0](#v030--2026-12-22) | 2026-12-22 | Lớn | Chuyển từ Paper sang Fabric 26.4.1 với bộ mod server, giữ thế giới cũ. | server 11 (theo lời ghi của bản; tệp mod không nằm trong kho) · client không ghi |
 | [v0.2.0](#v020--2026-12-22) | 2026-12-22 | Lớn | Server Paper 26.4.1 chạy trên Cloudflare Containers, nhập thế giới đang chơi, có trang quản trị bật, tắt, lưu. | server 1 (plugin Chunky) · client 0 |
+
+## v1.4.7 · 2026-12-26
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Vừa: hệ thứ ba của nâng cấp 1.5 (Mái Ấm bản lõi, phần server), sau công tắc tắt. Bản mã nguồn, chưa phát hành lên server |
+| Điểm chính | Nhận một bếp lửa trại làm lò của nhà. Nhà đủ đầy thì nâng lò được; ngồi nghỉ quanh lò thì bình Hơi Ấm đầy lên và dùng dần lúc đi cày. Nhà còn có chuyện để kể, khách lạ ghé ngồi và món đem ra khoe. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 172 (+0, −0) · client 219 (+0, −0) |
+| Mod tự viết | the-darkness 1.4.6 → 1.4.7 |
+| Mã nguồn | 394 tệp Java, 85.293 dòng (+7.773 so với 1.4.6; không kể thư viện `mod-lib/`) |
+| Người chơi phải cài lại gói | Không |
+| Thế giới | Giữ nguyên |
+
+**English summary:** The third system of the 1.5 upgrade is in, server side only and behind switches that are off by default. "Hearth" lets a player claim a vanilla campfire as the hearth of a home. A furnished home (fourteen furniture groups, counted on request) lets you raise the hearth through ten tiers paid with materials and XP. Resting near a lit hearth fills a Warmth meter that drains while you fight or mine with a chosen Custom active: more XP from monsters, better rare-drop odds, less durability loss, or absorption hearts. Nothing here adds or reduces damage. The home also keeps a log of small stories the hearth retells to players who were away, strangers who visit and tell three linked tales before leaving a keepsake, a display for one item per player, and a short note. No world reset and no client reinstall.
+
+### Thêm
+- Server: hệ Mái Ấm (công tắc `maiam`). Đứng cách một bếp lửa trại đang cháy không quá 5 khối rồi nhận nó làm lò của nhà, chỉ ở Overworld. Nhiều người ở chung một lò được, mỗi người ở đúng một lò. Hai lò cách nhau ít nhất 24 khối; vùng nhà là 16 khối quanh lò.
+- Server: đo nhà. Bấm nút thì server đếm nội thất trong hộp 49×25×49 quanh lò, trải ra nhiều nhịp, chỉ đọc vùng đang nạp. 14 nhóm (giường, ghế, bàn, đèn, thảm, cây, tranh ảnh, kệ sách, bếp, nhạc cụ, rèm, tượng, bể nước, đồ trưng); mỗi nhóm tính ba loại khác nhau đầu tiên (4, 3, 2 điểm). Bốn phòng tính theo món đồ có trong hộp: Thư Phòng, Kho Chiến Lợi, Xưởng, Phòng Ngủ.
+- Server: nâng lò 10 bậc, bậc theo từng người. Mỗi bậc đòi điểm tiện nghi, vật liệu và XP, trả một lần; thiếu một thứ thì không trừ thứ nào. Tổng cả 10 bậc: 6 thỏi netherite và 52.700 XP. Bậc không bao giờ tụt.
+- Server: Hơi Ấm. Ở trong vùng nhà của một lò đang cháy (lò của ai cũng được) mà không đánh nhau thì bình đầy lên: mỗi phút nghỉ được 3, 4 hoặc 6 phút tuỳ bậc; từ hai người cùng nghỉ thì nhân 1,5. Treo máy hoặc đứng yên không quay đầu quá 120 giây thì không tính. Người chưa có nhà ngồi nhờ được, tính như bậc 1.
+- Server: bốn Nếp (công tắc `maiam.nep`), chọn 1 tới 3 tuỳ bậc, chỉ chọn được khi nơi nghỉ gần nhất có phòng đó: Thư Phòng thêm 25, 35 hoặc 50 % XP từ quái; Kho Chiến Lợi nhân tỉ lệ kim cương và sách từ quái hạng; Xưởng miễn 25, 35 hoặc 50 % số lần hao độ bền; Phòng Ngủ cho 4, 6 hoặc 8 máu hấp thụ, đầy lại sau 60 giây yên. Hơi Ấm chỉ vơi khi đang cày và có Nếp đang hiệu lực; hết thì về sức bình thường, không có dòng nhắc nào.
+- Server: tích lúc vắng (công tắc `maiam.vang`): người đã có bậc lò được 10 phút Hơi Ấm mỗi giờ thật không vào server, dừng ở nửa bình.
+- Server: chuyện nhà. Sổ của mỗi lò tự ghi 60 dòng mới nhất (lập lò, lên bậc, ai dọn vào, bạn ghé chơi, hạ boss, thắng raid, người đi lâu mới về, lết về nhà lúc cạn máu, lò tròn 50, 100, 200, 365 ngày). Nghỉ đủ một phút ở nhà mình thì bếp kể tối đa ba chuyện mới mà bạn chưa nghe.
+- Server: khách ghé (công tắc `maiam.khach`). Chín người lạ, mỗi người hợp một kiểu nhà (nhà nhiều sách thì ông đồ ghé, nhà có bếp thì chị bếp gánh ghé...). Khách ngồi bên lò 5 phút; chuột phải để nghe chuyện. Mỗi người có ba chuyện nối nhau qua ba lần ghé, nghe đủ thì để lại một kỷ vật chỉ để trưng. Không mua bán, không cho đồ.
+- Server: món khoe và lời nhắn. Mỗi người khoe một món đang cầm ở nhà mình (món thật vẫn trong túi, chỉ hình và tên hiện trên lò) và để lại một dòng nhắn 60 ký tự.
+- Server: lệnh `/maiam` (kèm `/maiam ten <tên nhà>`, `/maiam nhan <lời nhắn>`), chuột phải tay không vào lò, và nút "Mái Ấm" ở hàng cuối phím G chỉ hiện khi đang gần nhà. Ba màn: nhà, tiện nghi, sổ nhà. Lệnh quản trị `dq15-maiam xem|dat|xoaloi|xoalo`.
+- Server: bốn công tắc mới, đều tắt sẵn: `maiam`, `maiam.nep`, `maiam.vang`, `maiam.khach`.
+- Công cụ: sáu bài tự kiểm mới: `dq15-tukiem-maiam-nen`, `-lo`, `-hoi`, `-chuyen`, `-khach` và bài trọn vòng `dq15-tukiem-maiam`.
+
+### Thay đổi
+- Server: phép trừ XP của Đèn Lồng (Màn Đêm) chuyển sang một lớp dùng chung; phép tính giữ nguyên.
+- Server: quái hạng có thêm một hệ số cho tỉ lệ đồ hiếm, mặc định 1 (kết quả như cũ).
+
+### Sửa lỗi
+- Không có lỗi nào của bản đang chạy trên server được sửa ở bản này; các lỗi tìm ra khi tự kiểm và soát mã đều nằm trong mã mới, sau công tắc tắt.
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| the-darkness | 1.4.6 | 1.4.7 |
+| Công tắc | 46 | 50 (4 mục mới tắt sẵn) |
+| Tệp cấu hình mới | — | `dq-maiam.json` |
+| dq-maiam.json `loToiDa`, `cachLo`, `timBep` | — | 200, 24, 5 |
+| dq-maiam.json `vungNgang`, `vungCao` | — | 16, 8 |
+| dq-maiam.json `doRong`, `doCao`, `doMoiNhip`, `doNghiGiay` | — | 49, 25, 2000, 60 |
+| dq-maiam.json `diemLoai`, `diemKhanhThanh` | — | [4, 3, 2], 5 |
+| Bảng bậc: trần Hơi Ấm | — | 60 phút (bậc 1) tới 240 phút (bậc 10) |
+| Bảng bậc: tổng giá | — | 6 thỏi netherite, 52.700 XP |
+| dq-maiam.json `cayGiay`, `yenGiay`, `nguGiay` | — | 10, 120, 60 |
+| dq-maiam.json `dongNguoi`, `vangPhutMoiGio`, `vangTran` | — | 1,5, 10, 0,5 |
+| dq-maiam.json `khachNghiGiay`, `khachCachPhut`, `khachOGiay`, `khachToiDa` | — | 180, 60, 300, 3 |
+| Mixin mới | — | một mixin độ bền, không bắt buộc áp |
+| Tệp mới trong thế giới | — | `quantri/maiam.json` (chỉ khi bật `maiam`) |
+| Dữ liệu mới của người chơi | — | các khoá `maiam.*` trong hồ sơ, chỉ có ở người đã dùng hệ |
+| Minecraft · Fabric loader | 26.4.1 · 0.20.1 | 26.4.1 · 0.20.1 |
+| RAM · loại máy chứa | 8G · standard-4 | 8G · standard-4 |
+
+### Ghi chú kỹ thuật
+- Mái Ấm không cộng và không giảm sát thương, không dùng Tàn Tinh hay Lõi Đêm.
+- Lò là lửa trại sẵn có của game, khách là hình người sẵn có của game: không cần client mới. Khối Lò Sưởi riêng, biểu tượng Hơi Ấm và việc dịch tên khối ở màn Tiện nghi (hiện đang là tiếng Anh) để dành cho gói client 1.5.0.
+- Nếp Xưởng đang hiệu lực thì món hao độ bền cũng tính là đang cày, nên bay elytra hay xúc đất vẫn làm Hơi Ấm vơi.
+- Người rời một lò thì món khoe và lời nhắn của họ ở lò đó bị gỡ. Lò không còn ai ở thì thành lò trống, giữ chuyện và kỷ vật; ai nhận một bếp gần đó sẽ tiếp quản nó.
+- Tắt `maiam.vang` rồi bật lại: người vắng từ trước lúc tắt vẫn được tính cả quãng đó, nhưng không quá nửa bình.
+- Khi công tắc `maiam` tắt, `/maiam` vẫn nằm trong gợi ý gõ lệnh nhưng trả lời "Không có lệnh này.", và hệ không ghi gì vào hồ sơ người chơi.
+- Chơi đơn: không có công trình khánh thành, boss, raid, quái hạng nên Kho Chiến Lợi bị ẩn; không tích lúc vắng; quái từ lồng vẫn được tính XP thêm của Thư Phòng (thẻ quái lồng do phần server riêng gắn).
+- Chưa thử với người chơi thật: hình và tên nổi của khách, việc bấm chuột phải vào khách và vào lò, chữ trên ba màn, nhịp nghỉ và cày.
+
+---
 
 ## v1.4.6 · 2026-12-26
 
