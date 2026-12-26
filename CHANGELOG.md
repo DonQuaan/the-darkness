@@ -5,6 +5,7 @@ Mọi bản của The Darkness, mới nhất ở trên. Mỗi bản mở đầu 
 
 | Bản | Ngày | Loại | Điểm chính | Mod của người khác |
 |---|---|---|---|---|
+| [v1.4.5](#v145--2026-12-26) | 2026-12-26 | Vừa | Quanh điểm sinh có 24 ô đang chìm trong bóng tối; nhóm dọn Rễ Đêm bằng ba cách, hạ Thủ Khu, dựng Hải Đăng để thắp từng ô, và vùng sáng càng rộng thì cả nhóm càng mạnh. | server 172 (+0, −0) · client 219 (+0, −0) |
 | [v1.4.4](#v144--2026-12-26) | 2026-12-26 | Vừa | 12 boss có tính khí, biến thể chiêu, đòn giả, khoảng thở, cách phá riêng và trí nhớ về thói quen người chơi; nội dung boss 1.5 nằm sau công tắc tắt sẵn. | server 172 (+0, −0) · client 219 (+0, −0) |
 | [v1.4.3](#v143--2026-12-26) | 2026-12-26 | Vừa | 12 boss nói giọng phản diện có màu riêng; jar công khai không còn phần nối về server riêng; nền cho các hệ 1.5 nằm sẵn sau công tắc tắt. | server 172 (+0, −0) · client 219 (+0, −0) |
 | [v1.4.1](#v141--2026-12-26) | 2026-12-26 | Vừa | Cường Hoá tới +10, đá rune có tác dụng trở lại, boss và raid thưởng sách và đá, raid thưa dần. | server 172 (+0, −0) · client 219 (+0, −0) |
@@ -37,6 +38,74 @@ Mọi bản của The Darkness, mới nhất ở trên. Mỗi bản mở đầu 
 | [v0.4.0](#v040--2026-12-22) | 2026-12-22 | Nhỏ | Tạo sẵn 20 chunk quanh người chơi; sửa lỗi danh sách trắng làm container thoát. | không đếm được (danh sách mod không nằm trong kho ở bản này) |
 | [v0.3.0](#v030--2026-12-22) | 2026-12-22 | Lớn | Chuyển từ Paper sang Fabric 26.4.1 với bộ mod server, giữ thế giới cũ. | server 11 (theo lời ghi của bản; tệp mod không nằm trong kho) · client không ghi |
 | [v0.2.0](#v020--2026-12-22) | 2026-12-22 | Lớn | Server Paper 26.4.1 chạy trên Cloudflare Containers, nhập thế giới đang chơi, có trang quản trị bật, tắt, lưu. | server 1 (plugin Chunky) · client 0 |
+
+## v1.4.5 · 2026-12-26
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Vừa: hệ đầu tiên của nâng cấp 1.5 (Màn Đêm, vành 1 và 2, phần server) và việc chụp ảnh nhà cho hệ giấc ngủ làm sau, tất cả sau công tắc tắt. Bản mã nguồn, chưa phát hành lên server |
+| Điểm chính | Quanh điểm sinh có 24 ô đang chìm trong bóng tối; nhóm dọn Rễ Đêm bằng ba cách, hạ Thủ Khu, dựng Hải Đăng để thắp từng ô, và vùng sáng càng rộng thì cả nhóm càng mạnh. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 172 (+0, −0) · client 219 (+0, −0) |
+| Mod tự viết | the-darkness 1.4.4 → 1.4.5 |
+| Mã nguồn | 358 tệp Java, 72.766 dòng (+6.600 so với 1.4.4; không kể thư viện `mod-lib/`) |
+| Người chơi phải cài lại gói | Không |
+| Thế giới | Giữ nguyên |
+
+**English summary:** The first system of the 1.5 upgrade is in, server side only and behind switches that are off by default. "Nightfall" splits the land around the world spawn into 24 dark cells (two rings). A group clears Night Roots in a cell in one of three ways (hold a ring against mobs, pay goods, or keep a campfire vigil), beats a light Warden, then builds a lighthouse and pays goods to light the cell for good. Lit cells give the whole group a small damage bonus against monsters and one extra heart; a personal Lantern (five levels, paid with XP and Star Dust) helps only inside dark cells. Everything works with the current client: roots and lighthouses are vanilla display entities, and the screens use block types the client already draws. A nightly snapshot of the blocks around each player's bed is also added for a later system. No world reset and no client reinstall.
+
+### Thêm
+- Server: hệ Màn Đêm (công tắc `khu`), đợt đầu gồm vành 1 và 2: 24 ô, mỗi ô 512 khối, quanh điểm sinh của thế giới (hoặc tâm do quản trị đặt). Chỉ dọn được ô chìm chung cạnh với ô đã sáng. Ô chạm vùng bảo vệ, máy farm hay công trình đã khánh thành thì sáng sẵn, xét một lần lúc khởi tạo, tối đa 4 ô.
+- Server: Rễ Đêm (vành 1 có 2 Rễ mỗi ô, vành 2 có 3). Rễ hiện bằng thực thể hiển thị sẵn có của game, không đụng khối nào, tránh nhà người chơi, vùng bảo vệ, máy farm và công trình. Ba cách dọn:
+  - Chiến: giữ vòng 24 khối quanh Rễ trong 90 giây (vành 2: 120 giây), tối đa 8 quái còn sống; vòng trống thì đồng hồ dừng, trống 30 giây thì trận tan và Rễ còn nguyên.
+  - Cống: cầm hàng chuột phải vào Rễ, nộp đủ 600 điểm hàng nhân độ sâu của ô; mỗi ô chỉ một Rễ dọn được bằng cách này và không cho Tàn Tinh.
+  - Tĩnh: nhóm lửa trại cách Rễ không quá 5 khối và ngồi canh 6 phút (từ hai người: 4 phút), mỗi người thêm củi hai lần; treo máy không tính; mỗi người một Rễ mỗi ô.
+- Server: Thủ Khu nhẹ ở chỗ Rễ cuối khi mọi Rễ của ô đã dọn: một con quái phóng to, không rơi quà riêng, không cho tim.
+- Server: Hải Đăng: đặt đèn trên cột khối đặc cao từ 10 khối và cao hơn mặt đất quanh đó từ 10 khối, rồi nộp 1.500 điểm hàng nhân độ sâu. Đủ thì ô sáng vĩnh viễn, tháp có vỡ cũng không chìm lại.
+- Server: phúc của vùng sáng (công tắc `khu.phuc`): 3 ô +1 % sát thương lên quái, 8 ô +2 % và thêm một tim, 20 ô +4 %. Áp cho mọi người, kể cả người mới vào.
+- Server: Đèn Lồng cá nhân, 5 cấp, cấp n tốn 200n² XP và 160n Tàn Tinh; mỗi cấp +1 % sát thương và giảm 0,8 % sát thương nhận, chỉ khi đang ở ô chìm. Cấp 3: thanh hành động chỉ hướng và khoảng cách tới Rễ gần nhất. Cấp 5: vòng giữ của trận rộng 32 khối.
+- Server: quái sinh tự nhiên ở ô chìm vành 2 mạnh như 10 ngày sau (công tắc `khu.quai`).
+- Server: lệnh `/khu` và nút "Màn Đêm" ở hàng cuối phím G (chỉ khi `khu` bật): bản đồ chữ của bàn cờ, danh sách ô mở được, Đèn Lồng, bảng phúc. Lệnh quản trị `dq15-khu xem`, `dq15-khu tam <x> <z>`, `dq15-khu khoitao xacnhan`.
+- Server: chụp ảnh nhà (công tắc `anhdem`): mỗi sáng ngày game ghi lại các khối trong hộp 48×48×48 quanh giường của từng người khi vùng đó đang nạp, không lấy đồ trong rương; giữ 3 ảnh mới nhất, ảnh đầu tiên và mỗi 8 ngày một ảnh. Dành cho hệ giấc ngủ làm sau. Lệnh quản trị `dq15-anhdem xem|chup`.
+- Server: lớp hệ số sát thương chung cho các hệ từ 1.5: mỗi nguồn có trần riêng, cộng lại không quá 50 % khi gây và 25 % khi chịu; người đánh người không đổi.
+- Server: bốn công tắc mới, đều tắt sẵn: `anhdem`, `khu`, `khu.quai`, `khu.phuc`.
+- Công cụ: bảy bài tự kiểm mới: `dq15-tukiem-anhdem`, `dq15-tukiem-khu-nen`, `-banco`, `-den`, `-tran`, `-gop` và bài trọn vòng `dq15-tukiem-khu` đi đúng đường người chơi (lệnh, nút, chuột phải).
+
+### Thay đổi
+- Server: hai chỗ chỉnh sát thương của hạng quái chuyển sang cách nối chuỗi được với lớp hệ số mới; phép tính giữ nguyên.
+- Server: công tắc và lệnh người chơi mở được cả khi chơi đơn (trước đây chỉ có trên server riêng).
+
+### Sửa lỗi
+- Không có lỗi nào của bản đang chạy trên server được sửa ở bản này; các lỗi tìm ra khi tự kiểm và soát mã đều nằm trong mã mới, sau công tắc tắt.
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| the-darkness | 1.4.4 | 1.4.5 |
+| Công tắc | 39 | 43 (4 mục mới tắt sẵn) |
+| Tệp cấu hình mới | — | `dq-khu.json` |
+| dq-khu.json `canhO`, `soVanh`, `soRe` | — | 512, 2, [2, 3] |
+| dq-khu.json `chienGiay`, `vong`, `tranQuai` | — | [90, 120], 24, 8 |
+| dq-khu.json `congDiem`, `haiDangDiem` | — | 600, 1500 (nhân độ sâu của ô) |
+| dq-khu.json `tinhGiay`, `tinhGiayNhom` | — | 360, 240 |
+| dq-khu.json `ttRe`, `ttThuKhu` (Tàn Tinh) | — | [40, 45], [52, 85] |
+| dq-khu.json `denToiDa`, `denXp`, `denTt` | — | 5, 200, 160 |
+| Trần hệ số của hệ mới | — | phúc 8 %, Đèn 10 % gây và 8 % chịu, tổng 50 % và 25 % |
+| Tệp mới trong thế giới | — | `quantri/khu.json` (chỉ khi bật `khu`), `quantri/anh-dem/` (chỉ khi bật `anhdem`) |
+| Minecraft · Fabric loader | 26.4.1 · 0.20.1 | 26.4.1 · 0.20.1 |
+| RAM · loại máy chứa | 8G · standard-4 | 8G · standard-4 |
+
+### Ghi chú kỹ thuật
+- Tâm bàn cờ mặc định là điểm sinh của thế giới. Muốn tâm khác thì đặt bằng `dq15-khu tam` TRƯỚC khi bật `khu`. Đã khởi tạo rồi thì làm đúng thứ tự: tắt `khu`, chạy `dq15-khu khoitao xacnhan` (sổ cũ được cất lại, không xoá), đặt `dq15-khu tam`, rồi bật lại `khu`.
+- Điểm hàng tính theo bảng `diemHang` trong `dq-khu.json` (đá, cát 0,2; đồ rơi của quái 0,6; gỗ 2; que quỷ lửa 4; ngọc ender 20). Bột xương 0,2 và mũi tên 0,4 để chế hay đổi qua lại không sinh lời.
+- Mỗi lúc chỉ một trận Rễ trên cả server; không mở trận khi có raid, trăng máu, boss gần đó, hay server đang nặng. Bận thì vẫn dọn được bằng Tĩnh và Cống.
+- Khi có người thoát mà sổ bàn cờ vừa đổi, server lưu dữ liệu mọi người rồi mới ghi sổ, để hàng đã nộp và Tàn Tinh không lệch với sổ nếu server tắt đột ngột ngay sau đó.
+- Phần vẽ lưới ô và sương ở client để dành cho gói client 1.5.0; bản này dùng bản đồ chữ và thanh hành động.
+- Khi công tắc `khu` tắt, `/khu` vẫn nằm trong gợi ý gõ lệnh nhưng trả lời "Không có lệnh này."
+- Chưa thử với người chơi thật: việc bấm chuột phải vào Rễ và đèn, chữ trên màn hình, và cảm giác của ba cách dọn mới qua bài tự kiểm với người giả.
+
+---
 
 ## v1.4.4 · 2026-12-26
 

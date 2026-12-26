@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.ToIntFunction;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -83,6 +84,9 @@ public final class XepHang {
 	/** Thẻ trên người chơi: đã được báo một lần (lưu cùng dữ liệu người chơi). */
 	static final String DA_BAO = "dqquai.hethiem";
 
+	/** Số ngày cộng thêm khi quay hạng cho một con quái (hệ ô tối); mặc định 0. */
+	public static ToIntFunction<Entity> bu = e -> 0;
+
 	private XepHang() {}
 
 	private static Identifier ma(String s) {
@@ -102,7 +106,7 @@ public final class XepHang {
 	/** Gọi từ NaturalSpawnerMixin, ngay trước khi quái được thêm vào thế giới. */
 	public static void sinhTuNhien(Entity e) {
 		e.getSelfAndPassengers().forEach(x -> {
-			if (x instanceof Mob m && duoc(m)) apDung(m, chinh(m, quay(Ngay.nay(), m.getRandom())));
+			if (x instanceof Mob m && duoc(m)) apDung(m, chinh(m, quay(Ngay.nay() + bu.applyAsInt(m), m.getRandom())));
 		});
 	}
 

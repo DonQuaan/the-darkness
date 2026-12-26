@@ -74,6 +74,9 @@ public final class ManHinh {
 	/** {đầu giây, số gói trong giây đó}. */
 	private static final Map<UUID, long[]> NHIP = new ConcurrentHashMap<>();
 
+	/** Kênh gói đã đăng ký (khoiDong, chỉ server riêng); chơi đơn thì in ra chat. */
+	private static boolean coGoi;
+
 	private ManHinh() {}
 
 	/** Đăng ký một màn: khiBam(người, id nút) xử lý nút (muốn vẽ lại thì gọi mo), dung dựng lại nội dung cho người đó. */
@@ -97,7 +100,7 @@ public final class ManHinh {
 		DA_GUI.computeIfAbsent(p.getUUID(), k -> new ConcurrentHashMap<>()).put(man.ma, ids);
 		String json = man.json();
 		if (json.getBytes(StandardCharsets.UTF_8).length >= DAI_GUI) DqChung.LOG.warn("[ManHinh] man {} qua dai, in ra chat", man.ma);
-		else if (ServerPlayNetworking.canSend(p, GoiMan.TYPE)) {
+		else if (coGoi && ServerPlayNetworking.canSend(p, GoiMan.TYPE)) {
 			ServerPlayNetworking.send(p, new GoiMan(json));
 			return;
 		}
@@ -210,6 +213,12 @@ public final class ManHinh {
 		PayloadTypeRegistry.serverboundPlay().register(GoiMo.TYPE, GoiMo.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(GoiBam.TYPE, (g, c) -> nhanBam(c.player(), g.json()));
 		ServerPlayNetworking.registerGlobalReceiver(GoiMo.TYPE, (g, c) -> nhanMo(c.player()));
+		coGoi = true;
+		lenhBam();
+	}
+
+	/** Lệnh "/dq bam" của nút trong chat. */
+	static void lenhBam() {
 		LenhChoi.dang("dq bam", (p, a) -> {
 			if (a.length == 2 && choQua(p.getUUID(), Util.getMillis()) && !bam(p, a[0], a[1])) {
 				p.sendSystemMessage(DqChung.hien("Nút này cũ rồi, mở lại màn hình nhé.", ChatFormatting.GRAY));

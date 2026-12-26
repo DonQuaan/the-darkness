@@ -10,10 +10,10 @@ Gói mod Minecraft **Fabric 26.4.1** dựng quanh một mod tự viết, *The Da
 
 | | |
 |---|---|
-| Bản mới nhất | Gói: **v1.4.0** (beta). Mod tự viết và mã nguồn: **v1.4.4** (bản thử). Xem [Releases](../../releases) |
+| Bản mới nhất | Gói: **v1.4.0** (beta). Mod tự viết và mã nguồn: **v1.4.5** (bản thử). Xem [Releases](../../releases) |
 | Minecraft · Loader | 26.4.1 · Fabric |
 | Mod của người khác | 219 ở máy người chơi, 172 ở server (tải từ Modrinth lúc cài) |
-| Mod tự viết | `the-darkness`, một jar cho cả hai phía, khoảng 340 tệp Java |
+| Mod tự viết | `the-darkness`, một jar cho cả hai phía, khoảng 350 tệp Java |
 | Ngôn ngữ trong game | Tiếng Việt (sách hướng dẫn, mẹo trên vật phẩm, lời báo) |
 | Giấy phép | [PolyForm Noncommercial 1.0.0](LICENSE.md); dùng để kiếm tiền phải mua giấy phép, xem [COMMERCIAL.md](COMMERCIAL.md) |
 | Thay đổi từng bản | [CHANGELOG.md](CHANGELOG.md) |
@@ -26,6 +26,7 @@ Gói mod Minecraft **Fabric 26.4.1** dựng quanh một mod tự viết, *The Da
 | Raid (`dqraid`) | Rung chuông ở căn cứ để mở raid; các đợt mạnh theo số người và số raid đã qua |
 | Bảng dự án (`dqduan`) | Danh sách mục tiêu chung của cả nhóm, và màn hình phím **G** "Giờ làm gì?" |
 | Máy farm (`dqmay`) | Chín thiết kế máy farm đã thử, dán được ngay trong game; cùng thiết kế đó có sẵn dạng `.litematic` |
+| Màn Đêm (`dqkhu`) | 24 ô đất chìm trong bóng tối quanh điểm sinh; dọn rễ, hạ thủ khu, dựng hải đăng để thắp sáng từng ô. Tắt sẵn |
 | Rương (`dqruong`) | Rương sắt, vàng, kim cương, netherite |
 | Cân bằng (`dqcanbang`, `dqquai`) | Chỉnh đồ giữa các mod, quái mạnh dần theo số ngày trong game |
 | Giảm tải (`dqtoiuu`) | Chỉ mục chọn thực thể, gộp đồ rơi, và phần giữ server sống khi mod khác ném lỗi |
@@ -42,12 +43,12 @@ Gói mod Minecraft **Fabric 26.4.1** dựng quanh một mod tự viết, *The Da
 2. Nhập vào launcher đọc được gói Modrinth: Modrinth App, Prism Launcher, MultiMC hoặc GDLauncher. Launcher tự tải từng mod từ Modrinth.
 3. Cấp cho gói nhiều RAM hơn mức mặc định của launcher: gói nạp khoảng 220 mod.
 
-Các bản v1.4.1 tới v1.4.4 là mốc mã nguồn của mod tự viết; v1.4.3 và v1.4.4 chỉ kèm tệp jar của mod. Chúng có làm đổi server đang chạy: v1.4.1 đổi cân bằng và phần thưởng ngay (Cường Hoá tới +10, dòng của đá rune có tác dụng trở lại, quà boss và raid, raid thưa dần), v1.4.3 đổi lời của 12 boss. Chỉ các hệ của dòng 1.5, thêm từ v1.4.3 trở đi, mới nằm sau công tắc tắt sẵn. Đọc [CHANGELOG.md](CHANGELOG.md) trước khi thay jar. Các bản này đã thử trên server riêng, chưa thử trên máy người chơi thật.
+Các bản v1.4.1 tới v1.4.5 là mốc mã nguồn của mod tự viết; từ v1.4.3 chỉ kèm tệp jar của mod. Chúng có làm đổi server đang chạy: v1.4.1 đổi cân bằng và phần thưởng ngay (Cường Hoá tới +10, dòng của đá rune có tác dụng trở lại, quà boss và raid, raid thưa dần), v1.4.3 đổi lời của 12 boss. Chỉ các hệ của dòng 1.5, thêm từ v1.4.3 trở đi, mới nằm sau công tắc tắt sẵn. Đọc [CHANGELOG.md](CHANGELOG.md) trước khi thay jar. Các bản này đã thử trên server riêng, chưa thử trên máy người chơi thật.
 
-Dòng **1.4** chạy được gì ở đâu:
+Chạy được gì ở đâu:
 
 - **Trên server riêng chạy gói này**: đủ mọi thứ.
-- **Chơi đơn**: các mod của người khác, rương và phần cân bằng. Boss, raid, máy farm, bảng dự án và quái mạnh theo ngày hiện chỉ chạy trên server riêng. Phần chơi đơn cho các hệ này nằm trong kế hoạch của dòng 1.5.
+- **Chơi đơn**: các mod của người khác, rương và phần cân bằng. Boss, raid, máy farm, bảng dự án và quái mạnh theo ngày hiện chỉ chạy trên server riêng. Các hệ ghi "Tắt sẵn" ở bảng trên cũng nạp khi chơi đơn, bật bằng `/congtac` (thế giới phải cho dùng lệnh); việc này chưa thử trên máy người chơi thật.
 
 Gói không chứa và không trỏ tới server công cộng nào. Mọi địa chỉ server trong kho này là địa chỉ mẫu (`example.com`).
 
@@ -85,7 +86,7 @@ Vài phần không có trong kho vì sinh ra hoặc sửa từ tệp của mod k
 
 | Thư mục | Nội dung |
 |---|---|
-| `mod/` | Mod tự viết: mỗi gói Java là một phần (`dqboss`, `dqraid`, `dqduan`, `dqmay`, `dqruong`, `dqcanbang`, `dqquai`, `dqtoiuu`, `quantri`, `duongham`, `dqchung` phần dùng chung) |
+| `mod/` | Mod tự viết: mỗi gói Java là một phần (`dqboss`, `dqraid`, `dqduan`, `dqmay`, `dqruong`, `dqcanbang`, `dqquai`, `dqtoiuu`, `quantri`, `duongham`, `dqkhu`, `dqchung` phần dùng chung) |
 | `mod-lib/` | Mod thư viện The Darkness Nightfall Lib: kịch bản dựng kèm các cổng soát dữ liệu, phần sửa bảng rơi đồ, các bài thử chạy ngoài game |
 | `src/` | Worker Cloudflare: trang quản trị, bản đồ web (`/map`), sao lưu tăng dần lên R2, bật tắt container, trang tải |
 | `cai-dat/` | Trang tải, bộ cài một lần bấm cho Windows (`.bat` + PowerShell 5.1), trang hướng dẫn và sách hướng dẫn trong game |

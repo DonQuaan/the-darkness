@@ -173,7 +173,7 @@ public final class VungBaoVe {
 	}
 
 	/** Các vùng của một chiều, mỗi vùng {x1, z1, x2, z2}. */
-	static List<int[]> cacVung(String chieu) {
+	public static List<int[]> cacVung(String chieu) {
 		return vung.stream().filter(v -> v.chieu.equals(chieu)).map(v -> new int[] {v.x1, v.z1, v.x2, v.z2}).toList();
 	}
 

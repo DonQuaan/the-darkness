@@ -6,6 +6,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.MinecraftServer;
 import org.jspecify.annotations.Nullable;
 
@@ -18,6 +20,11 @@ public final class BossApi {
 	 * leVat: mọi thứ sẽ mất khi gọi (gồm cả vật dẫn).
 	 */
 	public record ThongTin(String ma, String ten, int mau, int rgb, int nhom, int giapCan, String noiGoi, String vatDan, String leVat) {}
+
+	/** Lý do nếu trong bán kính r có nhà người chơi, làng hay điểm hồi sinh; null nếu không. Chỉ xem chunk đang nạp. */
+	public static @Nullable String ganNha(ServerLevel w, BlockPos pos, int r) {
+		return DiaDiem.ganNha(w, pos, r);
+	}
 
 	/** Các boss đang bật, xếp từ dễ tới khó. */
 	public static List<ThongTin> danhSach() {

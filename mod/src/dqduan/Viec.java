@@ -254,11 +254,13 @@ final class Viec {
 			if (r == null && chuongSang()) m.them(Khoi.dong("Chuông raid đang sáng. Cả nhóm có giáp sắt rồi hãy rung.").mon("minecraft:bell"));
 		}
 		dongNang(m);
-		return m.nut(new Nut("ru", "Rủ", !CongTac.bat("g1.ru") || !choRu(p)))
+		m.nut(new Nut("ru", "Rủ", !CongTac.bat("g1.ru") || !choRu(p)))
 			.nut("toiban", "Tới bạn")
 			.nut(new Nut("venha", "Về nhà", !LenhChoi.co("nha")))
 			.nut(new Nut("quaylai", "Quay lại", !LenhChoi.co("dq quaylai") || !Cau.coQuayLai(p)))
 			.nut("cuatoi", "Của tôi");
+		if (dqkhu.DqKhu.coMan()) m.nut("khu", "Màn Đêm");
+		return m;
 	}
 
 	// ---------- Màn hình ----------
@@ -328,6 +330,7 @@ final class Viec {
 			case "viec" -> veLai(p);
 			case "cancu" -> Cau.toiCanCu(p);
 			case "venha" -> lenh(p, "nha");
+			case "khu" -> lenh(p, "khu");
 			case "quaylai" -> lenh(p, "dq quaylai");
 			case "sach" -> lenh(p, "dq sach");
 			case "giap" -> lenh(p, "dq giap");

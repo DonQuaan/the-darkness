@@ -11,7 +11,7 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 /** Một luồng ghi đĩa riêng, để luồng game không phải chờ. */
-final class Dia {
+public final class Dia {
 	private static ScheduledExecutorService luong;
 
 	private Dia() {}
@@ -33,7 +33,7 @@ final class Dia {
 	}
 
 	/** Ghi tệp tạm rồi đổi tên, sập giữa chừng vẫn còn bản cũ. */
-	static void viet(Path tep, String noiDung) {
+	public static void viet(Path tep, String noiDung) {
 		sau(() -> {
 			try {
 				Files.createDirectories(tep.getParent());

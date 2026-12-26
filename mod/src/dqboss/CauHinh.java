@@ -47,8 +47,9 @@ final class CauHinh {
 	static int baoTruocGiay;
 	static int tranhBanKinh;
 	static int tranhNghiThuc;
-	static int nhieuKhoi;
-	static int nhieuDanLang;
+	/** Có sẵn mặc định: chơi đơn không ai đọc cấu hình mà BossApi.ganNha vẫn được hỏi. */
+	static int nhieuKhoi = 12;
+	static int nhieuDanLang = 3;
 	static double doLanSau;
 	private static final Map<String, Rieng> rieng = new HashMap<>();
 

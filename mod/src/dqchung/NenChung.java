@@ -1,6 +1,11 @@
 package dqchung;
 
+import net.fabricmc.api.EnvType;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.commands.Commands;
 
 /**
  * Nền chung của các hệ từ 1.5: đăng ký ở entrypoint main nên chạy cả trên server riêng lẫn server tích hợp của chơi đơn.
@@ -12,5 +17,22 @@ public final class NenChung implements ModInitializer {
 		HoSo.dangKy();
 		SuatTai.dangKy();
 		ThoiQuen.dangKy();
+		AnhDem.dangKy();
+		dqkhu.DqKhu.dangKy();
+		choiDon();
+	}
+
+	/** Chơi đơn: entrypoint server không chạy nên công tắc và lệnh người chơi được mở ở đây. */
+	private static void choiDon() {
+		if (FabricLoader.getInstance().getEnvironmentType() != EnvType.CLIENT) return;
+		ManHinh.lenhBam();
+		ServerLifecycleEvents.SERVER_STARTING.register(s -> {
+			if (!s.isDedicatedServer()) CongTac.mo(s);
+		});
+		CommandRegistrationCallback.EVENT.register((d, r, moi) -> {
+			if (moi != Commands.CommandSelection.INTEGRATED) return;
+			CongTac.lenh(d);
+			LenhChoi.lenh(d);
+		});
 	}
 }
