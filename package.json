@@ -1,7 +1,7 @@
 {
   "name": "the-darkness",
   "private": true,
-  "version": "1.4.5",
+  "version": "1.4.6",
   "scripts": {
     "deploy": "echo Dung tools/phat_hanh.sh: Worker va container phai len cung luc && exit 1",
     "deploy:tai": "python -X utf8 tools/mods.py --chi-client && python -X utf8 tools/goi_cai.py && node tools/tai_len.mjs && wrangler deploy -c wrangler.tai.jsonc",

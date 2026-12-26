@@ -24,7 +24,7 @@ public final class CongTac {
 	static final List<String> KHOA = List.of("g1.the", "g1.ru", "g2", "g2.bay", "g3", "g3.danhtiep", "g3.bosssang", "g4.nha", "g4.quaylai", "g4.naptruoc",
 		"g5.veinminer", "g5.may", "g5.van", "g5.itquai", "g7", "g8", "g8.tui", "g9", "g10", "g10.gopchung",
 		"g11.loc", "g12", "discord", "toiuu", "sodo", "khoaten", "tencongtrinh", "skin", "rune", "bandomo", "suattai", "thoiquen", "anhdem", "boss15", "boss15.vang", "boss15.khung", "boss15.loi", "boss15.choang", "boss15.ngaunhien", "boss15.pha",
-		"khu", "khu.quai", "khu.phuc");
+		"khu", "khu.quai", "khu.phuc", "linh", "linh.satthuong", "linh.chieu");
 	/**
 	 * Các mục có từ trước 1.5: chưa ai đặt thì BẬT. Mục thêm vào KHOA từ 1.5 trở đi KHÔNG ghi vào đây, nên chưa ai đặt thì TẮT và phải bật tay:
 	 * hệ mới lên server ở trạng thái ngủ. Khoá tên quản trị chỉ bật sẵn ở bản của server riêng (phần ký phía người chơi chỉ có ở bản đó).

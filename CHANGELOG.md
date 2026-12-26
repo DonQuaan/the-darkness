@@ -5,6 +5,7 @@ Mọi bản của The Darkness, mới nhất ở trên. Mỗi bản mở đầu 
 
 | Bản | Ngày | Loại | Điểm chính | Mod của người khác |
 |---|---|---|---|---|
+| [v1.4.6](#v146--2026-12-26) | 2026-12-26 | Vừa | Món đồ dùng lâu thì có hồn: càng đánh quái và làm đúng "việc ruột" của món thì hồn càng lên cấp, cho thêm chút sát thương hoặc giảm chút sát thương nhận; 12 món huyền thoại lên cấp 10 thì thức tỉnh được để mở một chiêu riêng. | server 172 (+0, −0) · client 219 (+0, −0) |
 | [v1.4.5](#v145--2026-12-26) | 2026-12-26 | Vừa | Quanh điểm sinh có 24 ô đang chìm trong bóng tối; nhóm dọn Rễ Đêm bằng ba cách, hạ Thủ Khu, dựng Hải Đăng để thắp từng ô, và vùng sáng càng rộng thì cả nhóm càng mạnh. | server 172 (+0, −0) · client 219 (+0, −0) |
 | [v1.4.4](#v144--2026-12-26) | 2026-12-26 | Vừa | 12 boss có tính khí, biến thể chiêu, đòn giả, khoảng thở, cách phá riêng và trí nhớ về thói quen người chơi; nội dung boss 1.5 nằm sau công tắc tắt sẵn. | server 172 (+0, −0) · client 219 (+0, −0) |
 | [v1.4.3](#v143--2026-12-26) | 2026-12-26 | Vừa | 12 boss nói giọng phản diện có màu riêng; jar công khai không còn phần nối về server riêng; nền cho các hệ 1.5 nằm sẵn sau công tắc tắt. | server 172 (+0, −0) · client 219 (+0, −0) |
@@ -38,6 +39,67 @@ Mọi bản của The Darkness, mới nhất ở trên. Mỗi bản mở đầu 
 | [v0.4.0](#v040--2026-12-22) | 2026-12-22 | Nhỏ | Tạo sẵn 20 chunk quanh người chơi; sửa lỗi danh sách trắng làm container thoát. | không đếm được (danh sách mod không nằm trong kho ở bản này) |
 | [v0.3.0](#v030--2026-12-22) | 2026-12-22 | Lớn | Chuyển từ Paper sang Fabric 26.4.1 với bộ mod server, giữ thế giới cũ. | server 11 (theo lời ghi của bản; tệp mod không nằm trong kho) · client không ghi |
 | [v0.2.0](#v020--2026-12-22) | 2026-12-22 | Lớn | Server Paper 26.4.1 chạy trên Cloudflare Containers, nhập thế giới đang chơi, có trang quản trị bật, tắt, lưu. | server 1 (plugin Chunky) · client 0 |
+
+## v1.4.6 · 2026-12-26
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Vừa: hệ thứ hai của nâng cấp 1.5 (Khí Linh, tới Thức I, phần server), sau công tắc tắt. Bản mã nguồn, chưa phát hành lên server |
+| Điểm chính | Món đồ dùng lâu thì có hồn: càng đánh quái và làm đúng "việc ruột" của món thì hồn càng lên cấp, cho thêm chút sát thương hoặc giảm chút sát thương nhận; 12 món huyền thoại lên cấp 10 thì thức tỉnh được để mở một chiêu riêng. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 172 (+0, −0) · client 219 (+0, −0) |
+| Mod tự viết | the-darkness 1.4.5 → 1.4.6 |
+| Mã nguồn | 373 tệp Java, 77.520 dòng (+4.754 so với 1.4.5; không kể thư viện `mod-lib/`) |
+| Người chơi phải cài lại gói | Không |
+| Thế giới | Giữ nguyên |
+
+**English summary:** The second system of the 1.5 upgrade is in, server side only and behind switches that are off by default. "Spirit" gives gear a soul that belongs to the player, not the item: each of the 12 legendary items and three groups of ordinary gear earns soul points from kills and from that item's own signature task (chopping natural logs, blocking with the shield, hitting from behind, and so on). Soul levels add a small damage bonus for weapons or a small damage reduction for armour and shields, all capped. At level 10 a legendary soul can be awakened for Star Dust, which raises its cap to 20 and unlocks one ability with a 30-second cooldown. Abilities never break blocks, never hurt players, pets or villagers, and never control bosses. No world reset and no client reinstall.
+
+### Thêm
+- Server: hệ Khí Linh (công tắc `linh`). Hồn tính theo cặp người chơi và loại món, không nằm trên món: cho mượn món không mang theo hồn, mất món không mất hồn. 15 loại: 12 món huyền thoại của boss và ba nhóm đồ thường (cận chiến, tầm xa, giáp và khiên).
+- Server: điểm hồn. Cấp n cần 60n điểm. Hạ quái thường 5 điểm, quái tinh nhuệ 25, boss nhà 400 cho mọi món đang mang; quái từ lồng và máy farm chỉ còn một phần mười; đang treo máy thì không có điểm; người đang gục không nhận điểm hạ quái (boss thì ai đủ công vẫn nhận). Trần 45 điểm mỗi phút cho mỗi loại.
+- Server: việc ruột, mỗi món huyền thoại một việc cho thêm điểm: Rìu Cổ Thụ phá gỗ tự nhiên; Cuốc Tăng Ca phá quặng không dùng Mềm Tay; Kiếm Mặt Trời hạ quái ở Nether; Mũ Tướng Quân hạ quái khi có bạn ở gần; Quần Heo Vương chịu đòn cận chiến; Hài Băng Vực đặt chân tới vùng mới; Chuỳ Thiên Lôi đập chuỳ từ trên cao; Đinh Ba Hải Vương hạ quái dưới nước hoặc câu cá; Khiên Thạch Vệ đỡ đòn bằng khiên; Thương Tĩnh Lặng đánh trúng từ sau lưng; Áo Bào Diêm Vương còn ít máu mà vẫn sống; Kiếm Hư Không hạ quái ở The End. Việc theo kiểu hạ quái nhân ba điểm hạ; việc khác có điểm riêng. Khối tự đặt rồi phá không tính.
+- Server: sức của hồn (công tắc `linh.satthuong`), chỉ lên quái: vũ khí +0,5 % sát thương mỗi cấp, tính theo đúng món gây ra đòn (mũi tên nhớ cây cung đã bắn), trần 15 %; mỗi món giáp đang mặc và khiên đang cầm giảm 0,2 % sát thương nhận mỗi cấp, trần chung 0,12.
+- Server: Thức I. Hồn huyền thoại cấp 10 trả 150 Tàn Tinh để thức tỉnh: trần cấp lên 20 và mở một chiêu hồi 30 giây (công tắc `linh.chieu`). Kích bằng `/chieu` hoặc ngồi (Shift) hai lần liền khi vừa giao chiến trong 10 giây. 12 chiêu: Rễ trói quái quanh mình; làm chậm và yếu quái; vệt nắng chém thẳng; cả đội ở gần thêm sát thương; húc tới trước; chạy nhanh và gỡ làm chậm; cú rơi kế tiếp gọi sét; hồi máu cho người ở gần; vách xoá đạn; đòn kế lặp một lần; hoàn lại 30 % máu vừa mất; dịch chuyển ra sau lưng mục tiêu.
+- Server: luật an toàn của chiêu: không phá hay đặt khối, không hại người chơi, thú có chủ và dân làng, không khống chế boss (boss vẫn nhận sát thương, trần 12 % mỗi đòn của boss vẫn áp).
+- Server: lệnh `/linh` và nút "Khí Linh" ở hàng cuối phím G (chỉ khi `linh` bật và bạn đã có điểm hồn; trước đó thì gõ `/linh`): bảng 15 loại hồn với cấp, điểm, việc ruột, chiêu và nút thức tỉnh. Lên cấp có dòng báo; đủ cấp 10 thì nhắc thức tỉnh. Lệnh quản trị `dq15-linh xem <tên>`, `dq15-linh dat <tên> <loại> <điểm>`.
+- Server: ba công tắc mới, đều tắt sẵn: `linh`, `linh.satthuong`, `linh.chieu`.
+- Công cụ: năm bài tự kiểm mới: `dq15-tukiem-linh-nen`, `-linh-viec`, `-linh-suc`, `-linh-chieu` và bài trọn vòng `dq15-tukiem-linh` đi đúng đường người chơi.
+
+### Thay đổi
+- Server: lớp hệ số sát thương chung nhận thêm loại nguồn biết cả nguồn sát thương của đòn, để tính theo món gây ra đòn thay vì món đang cầm.
+
+### Sửa lỗi
+- Không có lỗi nào của bản đang chạy trên server được sửa ở bản này; các lỗi tìm ra khi tự kiểm và soát mã đều nằm trong mã mới, sau công tắc tắt.
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| the-darkness | 1.4.5 | 1.4.6 |
+| Công tắc | 43 | 46 (3 mục mới tắt sẵn) |
+| Tệp cấu hình mới | — | `dq-linh.json` |
+| dq-linh.json `bacDiem`, `tranPhut`, `heFarm` | — | 60, 45, 0,1 |
+| dq-linh.json `capChuaThuc`, `capThucI`, `capThuong` | — | 10, 20, 10 |
+| dq-linh.json `gayMoiCap`, `chiuMoiCap` | — | 0,005, 0,002 |
+| dq-linh.json `giaThucI`, `hoiChieuGiay` | — | 150 Tàn Tinh, 30 giây |
+| dq-linh.json `diemQuai`, `diemManh`, `diemBoss`, `heViecRuot` | — | 5, 25, 400, 3 |
+| dq-linh.json `shiftNhip`, `giaoChienGiay` | — | 8, 10 |
+| Trần hệ số của hệ mới | — | hồn vũ khí 15 %, chiêu 5 %, hồn giáp 0,12; tổng vẫn 50 % gây và 25 % chịu |
+| Dữ liệu mới của người chơi | — | nhánh `linh` trong hồ sơ (điểm từng loại, đã thức, món đang chọn) |
+| Minecraft · Fabric loader | 26.4.1 · 0.20.1 | 26.4.1 · 0.20.1 |
+| RAM · loại máy chứa | 8G · standard-4 | 8G · standard-4 |
+
+### Ghi chú kỹ thuật
+- Tàn Tinh chỉ kiếm được từ Màn Đêm, nên muốn có Thức I thì phải bật `linh` cùng `khu`.
+- Đòn của chiêu đi qua một kiểu sát thương giữ nguyên con số: không phụ thuộc món đang cầm lúc chiêu nổ hay độ hồi đòn, không đẩy lùi quái, vẫn ghi công cho người đánh.
+- Vệt nắng và Sét dùng sát thương gốc của chính món huyền thoại. Chỉ số "tăng sát thương" riêng trên đồ của MCEndgame vẫn nhân vào đòn chiêu; riêng đòn lặp của Thương Tĩnh Lặng bị nhân hai lần (nợ đã biết, chưa sửa).
+- Thanh hành động của Khí Linh vẫn hiện trong trận Rễ của Màn Đêm.
+- Món không có dòng mô tả cấp hồn: xem cấp ở `/linh`.
+- Khi công tắc `linh` tắt, `/linh` và `/chieu` vẫn nằm trong gợi ý gõ lệnh nhưng trả lời "Không có lệnh này."
+- Chưa thử với người chơi thật: nhịp lên cấp, cảm giác của 12 chiêu và cách kích bằng Shift mới qua bài tự kiểm với người giả.
+
+---
 
 ## v1.4.5 · 2026-12-26
 

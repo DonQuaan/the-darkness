@@ -7,6 +7,9 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.MinecraftServer;
 import org.jspecify.annotations.Nullable;
@@ -45,6 +48,17 @@ public final class BossApi {
 	private static int nhom(LoaiBoss l) {
 		int i = l.ordinal();
 		return i < 3 ? 1 : i < 5 ? 2 : i < 8 ? 3 : 4;
+	}
+
+	/** Con này có thuộc loại đồ bắt, khống chế phải chừa (luật nhãn của KhongBat) không; dùng được cả khi dqboss chưa khởi động. */
+	public static boolean khongBat(Entity e) {
+		return KhongBat.la(e);
+	}
+
+	/** Món huyền thoại của boss mang mã này; rỗng nếu không có mã đó. */
+	public static ItemStack monHuyenThoai(String ma, RegistryAccess r) {
+		LoaiBoss l = LoaiBoss.theoMa(ma);
+		return l == null ? ItemStack.EMPTY : PhanThuong.huyenThoai(l, r);
 	}
 
 	/** Người này đã từng hạ boss chưa (chỉ tính boss của mod này). */

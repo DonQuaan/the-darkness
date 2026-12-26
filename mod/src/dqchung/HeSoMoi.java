@@ -19,7 +19,12 @@ public final class HeSoMoi {
 	public static final double TRAN_GAY = 0.50;
 	public static final double TRAN_CHIU = 0.25;
 
-	private record Gay(String he, double suat, ToDoubleBiFunction<ServerPlayer, LivingEntity> ham) {}
+	/** Nguồn "gay" cần biết nguồn sát thương; nguon là null khi hỏi ngoài một đòn. */
+	public interface GayNguon {
+		double tinh(ServerPlayer p, LivingEntity nan, DamageSource nguon);
+	}
+
+	private record Gay(String he, double suat, GayNguon ham) {}
 
 	private record Chiu(String he, double suat, ToDoubleFunction<ServerPlayer> ham) {}
 
@@ -33,6 +38,10 @@ public final class HeSoMoi {
 	private HeSoMoi() {}
 
 	public static void dangKyGay(String he, double suat, ToDoubleBiFunction<ServerPlayer, LivingEntity> ham) {
+		dangKyGayNguon(he, suat, (p, nan, nguon) -> ham.applyAsDouble(p, nan));
+	}
+
+	public static void dangKyGayNguon(String he, double suat, GayNguon ham) {
 		kiemSuat(suat);
 		for (Gay g : gay) if (g.he.equals(he)) throw new IllegalStateException("nguon gay dang ky hai lan: " + he);
 		Gay[] moi = Arrays.copyOf(gay, gay.length + 1);
@@ -68,8 +77,12 @@ public final class HeSoMoi {
 	}
 
 	public static double gay(ServerPlayer p, LivingEntity nan) {
+		return gay(p, nan, null);
+	}
+
+	public static double gay(ServerPlayer p, LivingEntity nan, DamageSource nguon) {
 		double tong = 0;
-		for (Gay g : gay) tong += ep(g.ham.applyAsDouble(p, nan), g.suat);
+		for (Gay g : gay) tong += ep(g.ham.tinh(p, nan, nguon), g.suat);
 		return Math.min(tong, TRAN_GAY);
 	}
 
@@ -94,7 +107,7 @@ public final class HeSoMoi {
 			return h == 0 ? v : (float) (v * (1 - h));
 		}
 		if (nan instanceof Player || !(ke instanceof ServerPlayer p)) return v;
-		double h = gay(p, nan);
+		double h = gay(p, nan, s);
 		return h == 0 ? v : (float) (v * (1 + h));
 	}
 }

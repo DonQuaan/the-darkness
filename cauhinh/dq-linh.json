@@ -1,0 +1,19 @@
+{
+  "bacDiem": 60,
+  "tranPhut": 45,
+  "heFarm": 0.1,
+  "capChuaThuc": 10,
+  "capThucI": 20,
+  "capThuong": 10,
+  "gayMoiCap": 0.005,
+  "chiuMoiCap": 0.002,
+  "giaThucI": 150,
+  "hoiChieuGiay": 30,
+  "diemQuai": 5,
+  "diemManh": 25,
+  "diemBoss": 400,
+  "heViecRuot": 3,
+  "diemViec": { "moc_tinh": 1, "tho_mo": 3, "heo_vuong": 3, "bang_vuong": 30, "loi_dieu": 10, "hai_vuong": 15, "thach_ve": 5, "nuot_sang": 5, "diem_vuong": 30 },
+  "shiftNhip": 8,
+  "giaoChienGiay": 10
+}

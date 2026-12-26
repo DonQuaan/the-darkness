@@ -260,6 +260,7 @@ final class Viec {
 			.nut(new Nut("quaylai", "Quay lại", !LenhChoi.co("dq quaylai") || !Cau.coQuayLai(p)))
 			.nut("cuatoi", "Của tôi");
 		if (dqkhu.DqKhu.coMan()) m.nut("khu", "Màn Đêm");
+		if (dqlinh.DqLinh.coMan(p)) m.nut("linh", "Khí Linh");
 		return m;
 	}
 
@@ -331,6 +332,7 @@ final class Viec {
 			case "cancu" -> Cau.toiCanCu(p);
 			case "venha" -> lenh(p, "nha");
 			case "khu" -> lenh(p, "khu");
+			case "linh" -> lenh(p, "linh");
 			case "quaylai" -> lenh(p, "dq quaylai");
 			case "sach" -> lenh(p, "dq sach");
 			case "giap" -> lenh(p, "dq giap");
