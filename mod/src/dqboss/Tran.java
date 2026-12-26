@@ -3,6 +3,7 @@ package dqboss;
 import com.google.gson.JsonElement;
 import dqchung.CongTac;
 import dqchung.Guc;
+import dqchung.ThoiQuen;
 import dqchung.TreoMay;
 import dqchung.VienSang;
 import java.util.ArrayList;
@@ -13,8 +14,11 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.BiPredicate;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -69,6 +73,16 @@ final class Tran {
 	private static final float HOI_MOI_NHIP = 0.02f;
 	/** Câu gặp lại để sau câu ra mắt: quá 8 giây mới không bị bộ xếp bỏ. */
 	private static final int GAP_LAI = 200;
+	/** Công tắc boss15.pha: khoảng thở kẹp trong 3 đến 6 giây. */
+	private static final int THO_IT_NHAT = 60;
+	private static final int THO_NHIEU_NHAT = 120;
+	/** Công tắc boss15.khung: số tick vung báo trước mỗi nhát chém thường. */
+	private static final int BAO_CHEM = 24;
+	/** Đòn giả: một lần trong chừng này chiêu; tỷ lệ nhử không quá trần. */
+	private static final int CACH_GIA = 4;
+	private static final double TRAN_NHU = 0.3;
+	/** Trần xác suất đoán của một boss, dù bảng khai cao hơn. */
+	private static final double TRAN_DOAN = 0.7;
 	/** Trận thua gần nhất theo mã boss; mất khi tắt server. */
 	static final Map<String, XepLoi.Thua> THUA = new HashMap<>();
 
@@ -109,7 +123,19 @@ final class Tran {
 
 	Chieu.@Nullable Dien dang;
 	@Nullable Chieu chieuDang;
-	private @Nullable Chieu chieuTruoc;
+	@Nullable Chieu chieuTruoc;
+	/** Công tắc boss15.ngaunhien: túi chiêu, tính khí của trận, số bốc cho biến thể của chiêu đang ra. */
+	private final TuiChieu<Chieu> tui = new TuiChieu<>();
+	@Nullable TinhKhi tinhKhi;
+	private int hatChieu;
+	/** Chỉ cho bộ tự kiểm: từ 0 trở lên thì ép dạng chiêu; true thì doan() không bốc xác suất. */
+	int epBienThe = -1;
+	boolean epDoan;
+	/** Trạng thái riêng của boss trong trận (mỗi boss tự khai kiểu). */
+	@Nullable Object rieng;
+	/** Người bị nhắm trong uuTienChieu chiêu kế. */
+	@Nullable ServerPlayer uuTien;
+	int uuTienChieu;
 	int tDang;
 	int nghi = 60;
 	int demChieu;
@@ -127,9 +153,11 @@ final class Tran {
 	@Nullable Vec3 be;
 	private boolean daTimBe;
 	/** Số tick sân vắng tính vào hạn đặt lại (cộng dồn cả trận, hoặc từng lần rời). */
-	private int vangTong;
+	int vangTong;
 	/** Đặt lại lúc boss đang gỡ nạp: nạp lại thì cho đầy máu. */
-	private boolean choDayMau;
+	boolean choDayMau;
+	/** Chết xa tâm sân quá bán kính cộng chừng này (đo ngang) thì không thuộc trận. */
+	private static final int BIEN_HOI_SINH = 32;
 	/** Hồi sinh ở bệ xong thì quái của trận chưa đụng được trong chừng này tick. */
 	private static final int MIEN_HOI_SINH = 60;
 	/** Số tick liền không có ai trong sân, tính cả lúc chunk bị gỡ nạp. */
@@ -139,8 +167,19 @@ final class Tran {
 	private float bu;
 	private int hoiDon;
 	int batTu;
-	private int choang;
+	int choang;
+	/** Khoảng thở (boss15.choang lúc đang miễn, hoặc boss15.pha: chung một bộ đếm), thời gian còn miễn choáng, sát thương đã cộng trong lần choáng này. */
+	int choangTho;
+	/** Khoảng thở đang chạy do tho() gọi: cách phá vẫn làm choáng được. */
+	private boolean thoThuong;
+	/** Lần choáng đang chạy do cách phá riêng: hết choáng thì có lời. */
+	private boolean choangPha;
+	int mienChoang;
+	float choangDaCong;
+	/** Lần choáng đang chạy theo luật mới: có trần cộng thêm và xong thì được miễn. */
+	private boolean choangKhung;
 	private int phan;
+	private boolean phanTruoc;
 	/** Số nửa giây mỗi người còn sống, không treo máy, ở trong 48 khối quanh boss. */
 	final Map<UUID, Integer> coMat = new HashMap<>();
 	/** Lễ vật ai góp gì, để trả lại nếu boss tan mà không bị hạ. */
@@ -162,8 +201,28 @@ final class Tran {
 	/** Chỉ cho bộ tự kiểm: tick đầu tiên của chiêu gây sát thương; không tự ra chiêu. */
 	int tTrung = -1;
 	int soTrung;
+	/** Chỉ cho bộ tự kiểm: số tick báo đầu tiên và ngắn nhất của chiêu vừa ra. */
+	int baoDau = -1;
+	int baoNgan = -1;
 	boolean thu;
 	boolean khongChem;
+	/** Chỉ cho bộ tự kiểm: chạy ngay trong bước chém. */
+	@Nullable Runnable mocChem;
+	/** Đòn giả: chiêu thật đang chờ sau dấu hiệu giả; null là không giả. */
+	@Nullable Chieu giaThat;
+	private int choGia;
+	/** Đòn giả đang (hoặc vừa) diễn. */
+	private LoaiBoss.@Nullable DonGia giaDon;
+	private boolean dangVeGia;
+	/** Chỉ cho bộ tự kiểm: từ 0 trở lên thì thay tỷ lệ nhử (không kẹp). */
+	double nhuThu = -1;
+	/** Nhát chém đang vung (boss15.khung): số tick còn lại và người bị nhắm. */
+	private int vung;
+	private @Nullable ServerPlayer chemMuc;
+	private int hatChem;
+	/** Chỉ cho bộ tự kiểm: tuổi trận lúc bắt đầu vung và lúc nhát chém hạ xuống. */
+	int lucVung = -1;
+	int lucChem = -1;
 
 	private static final class Nen {
 		final Chieu.Dien d;
@@ -216,6 +275,30 @@ final class Tran {
 	private int soLanRoi;
 	private int lucRoi;
 	private boolean daGapLai;
+
+	// Bộ nhớ thói quen (công tắc thoiquen). Ba biến đầu sống qua lần đặt lại: boss vẫn nhớ, tính một trận lúc kết thúc.
+	private final Set<UUID> tqCo = new LinkedHashSet<>();
+	private @Nullable UUID tqGuc;
+	private @Nullable UUID tqDanh;
+	/** Chiêu đang được theo dõi; null là không theo dõi. */
+	@Nullable Chieu tqChieu;
+	/** Người có mặt lúc ra chiêu và chỗ đứng của họ lúc đó. */
+	private final Map<ServerPlayer, Vec3> tqMat = new LinkedHashMap<>();
+	/** Người đã bị chiêu chạm; tqKhien: trong đó ai đang giơ khiên ở lần chạm đầu, giơ được mấy tick. */
+	private final Set<ServerPlayer> tqCham = new HashSet<>();
+	private final Map<ServerPlayer, Integer> tqKhien = new HashMap<>();
+	/** Chiêu đang theo dõi đã quét vùng trúng hoặc thử gây sát thương. */
+	private boolean tqCoVung;
+	/** Đang gục và đã hẹn chấm cứu ngay. */
+	private final Set<UUID> tqDaGuc = new HashSet<>();
+	private final List<TqCuu> tqCuu = new ArrayList<>();
+	private record TqCuu(ServerPlayer p, Vec3 guc, double truoc, int han) {}
+	/** Giơ khiên quá chừng này tick trước lúc chạm là sớm (0,7 giây). */
+	private static final int TQ_KHIEN_SOM = 14;
+	private static final int TQ_CUU_SAU = 100;
+	/** Chỗ đứng lúc ra chiêu của người chưa đo hướng né. */
+	private final Map<ServerPlayer, Vec3> tqCho = new HashMap<>();
+	private Vec3 tqBoss = Vec3.ZERO;
 
 	// ---------- Sinh và nhận lại boss ----------
 	/** Gọi boss ra tại c (chân boss). Trả null nếu không tạo được. */
@@ -345,6 +428,8 @@ final class Tran {
 		if (!biHa) ghiThua();
 		xong = true;
 		cat();
+		tqKetTran();
+		xoaChoang();
 		if (thanSang != null) VienSang.tat(thanSang); // sau cat(): hiện hình lại thì viền sáng bật lại
 		donPhu();
 		thanh.removeAllPlayers();
@@ -371,6 +456,7 @@ final class Tran {
 	void tick() {
 		if (xong) return;
 		nhip();
+		if (!xong && !tqCuu.isEmpty()) tqChamCuu();
 		if (!xong) noiCho();
 	}
 
@@ -405,7 +491,8 @@ final class Tran {
 			if (xong || boss == null) return;
 			if (!con) nen.remove(n);
 		}
-		if (tuoi % 2 == 0) for (Entity e : trangSuc) e.setYRot(Mth.wrapDegrees(e.getYRot() + 4));
+		if (tqChieu != null && dang == null && nen.stream().noneMatch(n -> n.c == tqChieu)) tqChot(true);
+		if (tuoi % 2 == 0 && (loai.dungTrang == null || !loai.dungTrang.test(this))) for (Entity e : trangSuc) e.setYRot(Mth.wrapDegrees(e.getYRot() + 4));
 		if (phan > 0) phan--;
 		if (hoiDon > 0) hoiDon--;
 		if (batTu > 0) {
@@ -413,9 +500,23 @@ final class Tran {
 			if (tuoi % 5 == 0) Ve.vong(w, Ve.bui(loai.rgb, 1.6), boss.position(), boss.getBbWidth() * 0.8 + 0.5);
 		}
 		mauTruoc = boss.getHealth();
-		if (choang > 0) {
-			choang--;
-			if (tuoi % 5 == 0) Ve.hat(w, ParticleTypes.CRIT, dinh().add(0, 0.4, 0), 6, 0.5, 0.1);
+		if (mienChoang > 0) {
+			mienChoang--;
+			if (tuoi % 10 == 0 && choang == 0 && (luatChoang() || luatPha())) {
+				if (loai.dauMien != null) loai.dauMien.accept(this);
+				else Ve.vong(w, ParticleTypes.SCRAPE, bung(), boss.getBbWidth() * 0.6 + 0.4);
+			}
+		}
+		if (choang > 0 || choangTho > 0) {
+			huyVung();
+			if (choang > 0) {
+				choang--;
+				if (tuoi % 5 == 0) Ve.hat(w, ParticleTypes.CRIT, dinh().add(0, 0.4, 0), 6, 0.5, 0.1);
+				if (choang == 0) hetChoang();
+			} else {
+				if (tuoi % 5 == 0 && luatPha()) Ve.hat(w, ParticleTypes.CLOUD, dinh().add(0, 0.3, 0), 4, 0.4, 0.01);
+				choangTho--;
+			}
 			dung();
 			if (loai.kieu == LoaiBoss.Kieu.BAY) roiXuong();
 			return;
@@ -426,6 +527,7 @@ final class Tran {
 				cat();
 				nghi = Math.max(nghi, 20);
 			}
+			huyVung();
 			dung();
 			return;
 		}
@@ -438,16 +540,29 @@ final class Tran {
 			if (xong || boss == null) return;
 			if (!con && dang == d) {
 				dang = null;
-				nghi = (int) ((loai.nghi - 12 * (gd - 1)) / heToc);
+				if (giaThat != null) raThat();
+				else {
+					nghi = nghiSauChieu();
+					thoSau(chieuDang);
+				}
+			}
+			if (choangTho > 0) { // chiêu vừa chạy xin choáng nhưng chỉ được thở, hoặc boss tự thở sau chiêu: tick này cũng không chém
+				huyVung();
+				dung();
+				return;
 			}
 		} else if (batTu == 0 && !thu && --nghi <= 0) {
 			raChieu(null);
+			if (xong) return;
 		}
 		if (muc == null) return;
 		if (batTu == 0 && !dangAn && (dang == null || chieuDang.diDuoc())) {
 			diLai();
+			if (xong) return;
 			chem();
+			if (xong) return; // chết ngay trong nhát chém (gai giáp): đã dọn, không dựng lại gì
 		} else {
+			huyVung();
 			dung();
 			if (loai.kieu != LoaiBoss.Kieu.BO) nhinVe(muc.position());
 			else boss.getLookControl().setLookAt(muc, 30, 30);
@@ -483,9 +598,15 @@ final class Tran {
 		return CongTac.bat("boss15.khung") ? BAO_KHUNG : Mau.BAO_IT_NHAT;
 	}
 
+	void ghiBao(int bao) {
+		if (baoDau < 0) baoDau = baoNgan = bao;
+		else baoNgan = Math.min(baoNgan, bao);
+	}
+
 	/** Có người chết hẳn: chết trong sân thì vào sổ Lì Đòn, bất kể vì gì. */
 	void nguoiChet(ServerPlayer p) {
 		if (!xong && !sucRaid && gan(p)) suc.chet(p);
+		if (!xong && gan(p)) tqNga(p);
 		if (!xong && loiMoi() && !p.isSpectator() && !p.isCreative() && gan(p)) gucNga(p, true);
 		if (!xong && luatVang() && p.level() == w && p.position().distanceTo(nha) < banKinh()) ghiDanh(p.getUUID());
 	}
@@ -536,7 +657,7 @@ final class Tran {
 	}
 
 	/** Trận mới: đầy máu, giai đoạn 1, sân sạch, không còn ai trong sổ vào trận. Thời gian bỏ đi tính lại từ đầu. */
-	private void datLai() {
+	void datLai() {
 		ghiThua();
 		noiBoChay();
 		xep.xoa();
@@ -544,6 +665,7 @@ final class Tran {
 		donDinh.clear();
 		gucDem.clear();
 		daNga.clear();
+		tqXoaCuu();
 		coTruoc = Set.of();
 		daRoi = daGapLai = false;
 		soLanRoi = 0;
@@ -556,6 +678,8 @@ final class Tran {
 		gd = 1;
 		nguoi = 1;
 		choang = phan = batTu = demChieu = 0;
+		xoaChoang();
+		xoaNgauNhien();
 		nghi = 60;
 		chieuTruoc = chieuDang = null;
 		muc = null;
@@ -588,14 +712,19 @@ final class Tran {
 	/** Điểm hồi sinh thay thế cho người đã vào trận; null = dùng điểm thật. Không đụng cấu hình hồi sinh của người chơi. */
 	static @Nullable TeleportTransition hoiSinh(ServerPlayer p, TeleportTransition.PostTeleportTransition sau) {
 		Tran t = null;
-		for (Tran x : SoTran.dang.values()) if (!x.xong && x.luatVang() && x.vaoTran.containsKey(p.getUUID()) && (t == null || x.vaoTran.get(p.getUUID()) > t.vaoTran.get(p.getUUID()))) t = x;
+		for (Tran x : SoTran.dang.values()) if (!x.xong && x.luatVang() && x.vaoTran.containsKey(p.getUUID()) && x.choChetThuocTran(p) && (t == null || x.vaoTran.get(p.getUUID()) > t.vaoTran.get(p.getUUID()))) t = x;
 		if (t == null || t.be == null) return null;
 		BlockPos o = BlockPos.containing(t.be);
 		t.w.getChunk(o);
-		if (!BeBoss.anToan(t.w, o)) t.be = BeBoss.tim(t.w, t.nha, t.banKinh()); // bệ vừa bị lấp hay ngập: tìm chỗ khác
+		if (!BeBoss.dungBe(t.w, o)) t.be = BeBoss.tim(t.w, t.nha, t.banKinh()); // bệ vừa bị lấp hay ngập: tìm chỗ khác
 		if (t.be == null) return null;
 		t.suc.mien(p, MIEN_HOI_SINH);
 		return new TeleportTransition(t.w, t.be, Vec3.ZERO, Ve.yaw(t.nha.subtract(t.be)), 0, sau);
+	}
+
+	/** p còn là thực thể vừa chết: chiều và chỗ đứng của nó là chỗ chết. */
+	private boolean choChetThuocTran(ServerPlayer p) {
+		return p.level() == w && Math.hypot(p.getX() - nha.x, p.getZ() - nha.z) <= banKinh() + BIEN_HOI_SINH;
 	}
 
 	/** Mỗi tick bỏ ngay người vừa chết, sang chiều khác hay dịch chuyển đi, để không chiêu nào với tới họ nữa. */
@@ -663,6 +792,7 @@ final class Tran {
 
 		nhipVang();
 		nhipLoi();
+		tqNhip();
 		if (san.isEmpty()) {
 			int cu = vang;
 			int hoi = CauHinh.hoiMauSauGiay * 20;
@@ -684,7 +814,7 @@ final class Tran {
 		}
 		vang = 0;
 		if (!CauHinh.vangCongDon) vangTong = 0;
-		if (!lac && tuoi % 20 == 1 && choang == 0 && dang == null && batTu == 0) kiemKet();
+		if (!lac && tuoi % 20 == 1 && choang == 0 && choangTho == 0 && dang == null && batTu == 0) kiemKet();
 	}
 
 	private void hoiMau(float phan) {
@@ -703,6 +833,8 @@ final class Tran {
 
 	/** Đầy máu trở lại khi không còn ai: coi như trận mới. */
 	private void lamLai() {
+		xoaChoang();
+		xoaNgauNhien();
 		gop.clear();
 		coMat.clear();
 		gd = 1;
@@ -771,7 +903,7 @@ final class Tran {
 	}
 
 	private <T extends Entity> T them(Map<Entity, Integer> so, int tran, T e, int song) {
-		if (so.size() >= tran) return e;
+		if (xong || so.size() >= tran) return e; // trận đã xong thì không ai dọn nữa
 		SoTran.song.add(e.getUUID());
 		if (w.addFreshEntity(e)) so.put(e, tuoi + song);
 		return e;
@@ -787,31 +919,280 @@ final class Tran {
 	void raChieu(@Nullable Chieu c) {
 		if (boss == null || gan.isEmpty()) return;
 		if (muc == null) chonMuc();
+		boolean tuTui = false;
+		boolean saRa = false;
 		if (c == null) {
-			List<Chieu> chon = new ArrayList<>();
-			for (Chieu x : loai.chieu) if (x.gd() <= gd && x != chieuTruoc) chon.add(x);
-			if (chon.isEmpty()) return;
-			c = chon.get(rnd.nextInt(chon.size()));
 			// boss bay phải thường xuyên sà xuống đất cho người cầm kiếm có cửa đánh
-			if (loai.kieu == LoaiBoss.Kieu.BAY && demChieu % 2 == 1) c = loai.chieu.get(1);
+			boolean saXuong = loai.kieu == LoaiBoss.Kieu.BAY && demChieu % 2 == 1;
+			if (luatNgauNhien()) {
+				c = saXuong ? loai.chieu.get(1) : rutTui();
+				if (c == null) return;
+				tuTui = !saXuong;
+				saRa = saXuong;
+			} else {
+				List<Chieu> chon = new ArrayList<>();
+				for (Chieu x : loai.chieu) if (x.gd() <= gd && x != chieuTruoc) chon.add(x);
+				if (chon.isEmpty()) return;
+				c = chon.get(rnd.nextInt(chon.size()));
+				if (saXuong) c = loai.chieu.get(1);
+			}
 		}
+		if (tuTui && loai.doiChieu != null) c = loai.doiChieu.apply(this, c);
+		if (loai.chieuPha != null && !saRa) c = loai.chieuPha.apply(this, c);
+		if (uuTien != null) {
+			if (uuTienChieu > 0 && gan.contains(uuTien)) {
+				muc = uuTien;
+				doiMuc = 160;
+				uuTienChieu--;
+			} else uuTien = null;
+		}
+		if (luatNgauNhien()) hatChieu = rnd.nextInt(1 << 30);
 		demChieu++;
+		if (choGia > 0) choGia--;
+		giaThat = tuTui || saRa ? thuGia(c) : null;
+		if (giaThat != null && saRa) demChieu--; // nhử cú sà xuống thì lượt kế vẫn phải sà thật
+		moChieu(c);
+		if (giaThat == null) chayChieu(c);
+		else dang = dienGia(giaDon);
+	}
+
+	/** Phần người chơi thấy khi một chiêu bắt đầu, thật hay giả đều như nhau. */
+	private void moChieu(Chieu c) {
 		chieuTruoc = c;
 		chieuDang = c;
 		tDang = 0;
 		tTrung = -1;
 		soTrung = 0;
+		baoDau = baoNgan = -1;
 		for (ServerPlayer p : gan) p.sendOverlayMessage(Component.literal("⚠ " + c.ten()).withStyle(ChatFormatting.BOLD).withColor(loai.rgb));
 		vungTay();
+	}
+
+	private void chayChieu(Chieu c) {
+		tqRaChieu(c);
 		chieuGay = c;
 		dang = c.tao().apply(this);
 		chieuGay = null;
 	}
 
+	// ---------- Đòn giả (công tắc boss15.ngaunhien) ----------
+	/** Chiêu thật sẽ đi sau nếu chiêu vừa rút được đem ra nhử; null là ra bình thường. */
+	private @Nullable Chieu thuGia(Chieu c) {
+		LoaiBoss.DonGia g = loai.donGia;
+		if (g != null && !c.ten().equals(g.chieuGia())) g = loai.donGiaThem.stream().filter(x -> c.ten().equals(x.chieuGia())).findFirst().orElse(null);
+		else if (g != null) { // cùng một chiêu bị giả mà có nhiều chiêu thật: bốc một
+			List<LoaiBoss.DonGia> cung = new ArrayList<>(List.of(g));
+			loai.donGiaThem.stream().filter(x -> c.ten().equals(x.chieuGia())).forEach(cung::add);
+			if (cung.size() > 1) g = cung.get(rnd.nextInt(cung.size()));
+		}
+		if (g == null || gd < 2 || choGia > 0 || !c.ten().equals(g.chieuGia())) return null;
+		Chieu that = null;
+		for (Chieu x : loai.chieu) if (x.gd() <= gd && x.ten().equals(g.chieuThat())) that = x;
+		if (that == null) return null; // chiêu thật chưa mở ở giai đoạn này
+		double tiLe = nhuThu >= 0 ? nhuThu : Math.clamp(Math.max(tinhKhi().cua(loai).nhu(), loai.nhuThem == null ? 0 : loai.nhuThem.applyAsDouble(this, c)), 0, TRAN_NHU);
+		if (rnd.nextDouble() >= tiLe) return null;
+		choGia = CACH_GIA;
+		giaDon = g;
+		return that;
+	}
+
+	/** Chỉ vẽ dấu hiệu: trong lúc vẽ thì danh() không gây sát thương. */
+	private Chieu.Dien dienGia(LoaiBoss.DonGia g) {
+		BiConsumer<Tran, Integer> ve = g.ve();
+		return t -> {
+			dangVeGia = true;
+			try {
+				ve.accept(this, t);
+			} finally {
+				dangVeGia = false;
+			}
+			return t + 1 < g.tick();
+		};
+	}
+
+	/** Hết dấu hiệu giả: ra chiêu thật với báo trước đủ như thường. */
+	private void raThat() {
+		Chieu that = giaThat;
+		giaThat = null;
+		hatChieu = giaDon.dangThat() >= 0 ? giaDon.dangThat() : rnd.nextInt(1 << 30);
+		moChieu(that);
+		chayChieu(that);
+	}
+
+	// ---------- Ghi mẫu thói quen (công tắc thoiquen) ----------
+	private static boolean tqBat() {
+		return CongTac.bat("thoiquen");
+	}
+
+	private void tqRaChieu(Chieu c) {
+		tqChot(true); // chiêu trước còn việc nền thì chốt luôn
+		if (!tqBat()) return;
+		tqChieu = c;
+		tqBoss = boss.position();
+		double tong = 0;
+		for (int i = 0; i < gan.size(); i++) {
+			ServerPlayer p = gan.get(i);
+			tqCo.add(p.getUUID());
+			tqMat.put(p, p.position());
+			tqCho.put(p, p.position());
+			ThoiQuen.ghi(p.getUUID(), "khoang_cach", p.distanceTo(boss) < 8 ? "gan" : "xa");
+			for (int j = 0; j < i; j++) tong += p.distanceTo(gan.get(j));
+		}
+		int cap = gan.size() * (gan.size() - 1) / 2;
+		if (cap > 0) ThoiQuen.ghiNhom(ThoiQuen.DOI_HINH, tong / cap < 6 ? "chum" : "tan");
+	}
+
+	/** Chiêu đang theo dõi có vùng trúng: gọi từ chỗ quét người trong vùng. */
+	void tqVung() {
+		if (tqChieu != null && chieuGay == tqChieu) tqCoVung = true;
+	}
+
+	/** Chiêu chạm p, kể cả khi khiên chặn hết; hỏi trước lúc gây sát thương vì đòn có thể đánh rớt khiên. */
+	void tqCham(ServerPlayer p) {
+		if (tqChieu == null || chieuGay != tqChieu) return;
+		tqCoVung = true;
+		if (tqCham.add(p) && p.isBlocking()) tqKhien.put(p, p.getTicksUsingItem());
+	}
+
+	private void tqTrung() {
+		if (tqChieu != null && chieuGay == tqChieu) tqHuongNe();
+	}
+
+	/** Giá trị do_ne của một người sau một chiêu; null là không ghi. doi: độ dời ngang từ lúc ra chiêu. */
+	static @Nullable String tqPhanLoai(boolean cham, boolean khien, int daGio, boolean coVung, double doi) {
+		if (cham) return khien ? daGio > TQ_KHIEN_SOM ? "khien_som" : "khien_muon" : null;
+		return coVung && doi >= 1.5 ? "ne" : null;
+	}
+
+	/** Độ dời ngang từ lúc ra chiêu, theo phía của người chơi khi quay mặt về boss; mỗi chiêu đo một lần. */
+	private void tqHuongNe() {
+		for (var e : tqCho.entrySet()) {
+			ServerPlayer p = e.getKey();
+			if (!trongSan(p)) continue;
+			Vec3 doi = p.position().subtract(e.getValue()).horizontal();
+			if (doi.length() < 1.5) continue;
+			Vec3 truoc = tqBoss.subtract(e.getValue()).horizontal().normalize();
+			ThoiQuen.ghi(p.getUUID(), "huong_ne", huongDoi(doi, truoc));
+		}
+		tqCho.clear();
+	}
+
+	/** Hướng của độ dời ngang theo phía người chơi khi quay mặt về boss (truoc). */
+	static String huongDoi(Vec3 doi, Vec3 truoc) {
+		double doc = doi.dot(truoc);
+		double ngang = doi.z * truoc.x - doi.x * truoc.z; // dương là bên phải
+		return Math.abs(doc) > Math.abs(ngang) ? doc > 0 ? "ap_vao" : "lui" : ngang > 0 ? "phai" : "trai";
+	}
+
+	/** tronVen: chiêu chạy hết thì mới xét né; bị cắt ngang thì chỉ ghi người đã đỡ khiên. */
+	private void tqChot(boolean tronVen) {
+		if (tqChieu == null) return;
+		if (tqBat()) {
+			if (tronVen) tqHuongNe();
+			for (var e : tqMat.entrySet()) {
+				ServerPlayer p = e.getKey();
+				String x = tqPhanLoai(tqCham.contains(p), tqKhien.containsKey(p), tqKhien.getOrDefault(p, 0), tronVen && tqCoVung && trongSan(p), p.position().subtract(e.getValue()).horizontalDistance());
+				if (x != null) ThoiQuen.ghi(p.getUUID(), "do_ne", x);
+			}
+		}
+		tqChieu = null;
+		tqMat.clear();
+		tqCham.clear();
+		tqKhien.clear();
+		tqCoVung = false;
+		tqCho.clear();
+	}
+
+	void tqNga(ServerPlayer p) {
+		if (loai.khiNga != null) loai.khiNga.accept(this, p);
+		if (tqGuc == null && tqCo.contains(p.getUUID()) && (!p.isAlive() || Guc.dangGuc(p))) tqGuc = p.getUUID();
+		if (tqBat() && Guc.dangGuc(p) && tqDaGuc.add(p.getUUID()))
+			for (ServerPlayer q : gan) if (q != p && trongTran(q)) tqCuu.add(new TqCuu(q, p.position(), q.position().distanceTo(p.position()), tuoi + TQ_CUU_SAU));
+	}
+
+	/** Đến hạn thì chấm theo chỗ người gục nằm lúc ngã, dù họ đã dậy hay chết. */
+	private void tqChamCuu() {
+		for (var i = tqCuu.iterator(); i.hasNext();) {
+			TqCuu c = i.next();
+			if (tuoi < c.han) continue;
+			i.remove();
+			if (c.p.isRemoved() || c.p.level() != w) continue;
+			double xa = c.p.position().distanceTo(c.guc);
+			ThoiQuen.ghi(c.p.getUUID(), "cuu_ngay", c.truoc - xa >= 4 || xa <= 3 ? "co" : "khong");
+		}
+	}
+
+	private void tqNhip() {
+		if (!tqBat()) return;
+		for (ServerPlayer p : san) if (p.position().distanceTo(nha) < banKinh()) tqCo.add(p.getUUID());
+		for (ServerPlayer p : w.players()) {
+			if (!Guc.dangGuc(p)) tqDaGuc.remove(p.getUUID());
+			if (gan(p)) tqNga(p);
+		}
+	}
+
+	/** Server tắt không phải là hết trận. */
+	private void tqKetTran() {
+		if (!SoTran.dangTat()) ThoiQuen.ghiTran(tqCo, tqGuc, tqDanh);
+		tqCo.clear();
+		tqGuc = tqDanh = null;
+		tqXoaCuu();
+	}
+
+	private void tqXoaCuu() {
+		tqDaGuc.clear();
+		tqCuu.clear();
+	}
+
+	// ---------- Ngẫu nhiên có kiểm soát (công tắc boss15.ngaunhien) ----------
+	private boolean luatNgauNhien() {
+		return CongTac.bat("boss15.ngaunhien");
+	}
+
+	private @Nullable Chieu rutTui() {
+		List<Chieu> dung = new ArrayList<>();
+		for (Chieu x : loai.chieu) if (x.gd() <= gd) dung.add(x);
+		// boss bay đã ra chiêu sà xuống xen kẽ: túi chỉ giữ các chiêu còn lại, kẻo nó ra ba lần liền
+		if (loai.kieu == LoaiBoss.Kieu.BAY && dung.size() > 1) dung.remove(loai.chieu.get(1));
+		if (dung.isEmpty()) return null;
+		Map<String, Integer> bang = tinhKhi().cua(loai).trongSo();
+		return tui.rut(dung, x -> bang == null ? 2 : bang.getOrDefault(x.ten(), 2), rnd);
+	}
+
+	/** Tính khí của trận, bốc ở lần hỏi đầu; null khi công tắc tắt. */
+	@Nullable TinhKhi tinhKhi() {
+		if (!luatNgauNhien()) return null;
+		if (tinhKhi == null) tinhKhi = TinhKhi.values()[rnd.nextInt(TinhKhi.values().length)];
+		return tinhKhi;
+	}
+
+	int nghiSauChieu() {
+		int goc = (int) ((loai.nghi - 12 * (gd - 1)) / heToc);
+		if (!luatNgauNhien()) return goc;
+		double he = tinhKhi().cua(loai).heNghi() * (0.8 + 0.4 * rnd.nextDouble());
+		return (int) Math.round(goc * Math.clamp(he, 0.7, 1.3));
+	}
+
+	/** Dạng của chiêu đang ra, trong [0, soDang); cùng một chiêu thì luôn cùng số. */
+	int bienThe(int soDang) {
+		return luatNgauNhien() && soDang > 1 ? (epBienThe >= 0 ? epBienThe : hatChieu) % soDang : 0;
+	}
+
+	private void xoaNgauNhien() {
+		tui.xoa();
+		tinhKhi = null;
+		choGia = 0;
+		rieng = null;
+		uuTien = null;
+	}
+
 	/** Cắt chiêu đang ra. */
 	void cat() {
+		tqChot(false);
 		if (dang != null) dang.dut();
 		dang = null;
+		giaThat = null;
+		huyVung();
 		an(false);
 	}
 
@@ -819,15 +1200,125 @@ final class Tran {
 		nen.add(new Nen(d, chieuGay));
 	}
 
+	/** Việc nền không thuộc chiêu nào (vật nằm lại sân): không giữ mẫu thói quen của chiêu. */
+	void nenRieng(Chieu.Dien d) {
+		nen.add(new Nen(d, null));
+	}
+
+	/** Bám p, không bị đổi mục tiêu ngay giữa chiêu. */
+	void bamMuc(ServerPlayer p) {
+		muc = p;
+		doiMuc = 160;
+	}
+
 	boolean ranh() {
 		return dang == null && nen.isEmpty();
 	}
 
-	/** Đứng sững, ăn đòn đau thêm 50 %. */
+	/** Đứng sững, ăn đòn đau thêm 50 %. Công tắc boss15.choang: kẹp thời lượng; đang miễn thì chỉ được khoảng thở. */
 	void choang(int tick, String loi) {
+		xinChoang(tick, loi, luatChoang());
+	}
+
+	/** Trả false khi yêu cầu bị bỏ qua (đang choáng, hoặc đang thở vì miễn choáng). */
+	private boolean xinChoang(int tick, String loi, boolean khung) {
+		if (khung) {
+			if (choang > 0 || choangTho > 0 && !thoThuong) return false;
+			if (mienChoang > 0) {
+				moTho(CauHinh.choangTho, false);
+				baoChoang(loai.ten + " gượng được! Chỉ kịp thở " + CauHinh.choangTho / 20 + " giây.");
+				return true;
+			}
+			tick = Math.clamp(tick, CauHinh.choangItNhat, CauHinh.choangNhieuNhat);
+			choangKhung = true;
+			choangDaCong = 0;
+		} else choangKhung = false;
 		choang = tick;
+		choangTho = 0;
+		thoThuong = choangPha = false;
 		Ve.am(w, boss.position(), SoundEvents.RAVAGER_STUNNED, 1.5, 0.8);
+		baoChoang(loi);
+		return true;
+	}
+
+	// ---------- Khoảng thở và cách phá riêng (công tắc boss15.pha) ----------
+	private boolean luatPha() {
+		return CongTac.bat("boss15.pha");
+	}
+
+	/** Cửa chung của mọi khoảng thở. */
+	private void moTho(int tick, boolean thuong) {
+		choangTho = tick;
+		thoThuong = thuong;
+		if (luatPha()) Ve.am(w, boss.position(), SoundEvents.PLAYER_BREATH, 2, 0.5);
+	}
+
+	/** Lệnh tới từ ngoài đoạn mã của chiêu đang ra thì cắt chiêu đó: để nó chạy tiếp sau khi hình báo đã tắt là đánh lén. */
+	private void catTuNgoai() {
+		if (dang != null && chieuGay != chieuDang) cat();
+	}
+
+	/** Boss đứng yên tick (kẹp 60-120), không ra chiêu, không chém, không cộng sát thương. Đang choáng hay đang thở thì bỏ qua. */
+	boolean tho(int tick, @Nullable String loiPhu) {
+		if (!luatPha() || xong || boss == null || choang > 0 || choangTho > 0) return false;
+		catTuNgoai();
+		moTho(Math.clamp(tick, THO_IT_NHAT, THO_NHIEU_NHAT), true);
+		huyVung();
+		dung();
+		if (loiPhu != null) noiPhu(XepLoi.Muc.THO, List.of(LoiBoss.c(loiPhu)));
+		return true;
+	}
+
+	/** Cửa duy nhất để cách phá riêng gây choáng. Trả true khi boss choáng, hoặc (đang miễn) được khoảng thở. */
+	boolean pha(int tickChoang, String loiManHinh, @Nullable String loiBoss) {
+		if (!luatPha() || xong || boss == null || !xinChoang(tickChoang, loiManHinh, true)) return false; // cách phá riêng luôn theo luật khung
+		catTuNgoai();
+		choangPha = choang > 0;
+		noiPhu(XepLoi.Muc.PHA, loiBoss != null ? List.of(LoiBoss.c(loiBoss)) : LoiMoi.phu(loai).pha());
+		return true;
+	}
+
+	/** Chiêu vừa kết thúc bình thường: boss có khai khoảng thở sau nó thì thở. */
+	private void thoSau(Chieu c) {
+		for (LoaiBoss.KhoangTho k : loai.khoangTho) {
+			if (!k.chieu().equals(c.ten()) || k.bienThe() >= 0 && bienThe(k.soDang()) != k.bienThe()) continue;
+			if (tho(k.tick() + thoThem(), k.loiPhu()) && k.dau() != null) k.dau().accept(this);
+			return;
+		}
+	}
+
+	/** Số tick khoảng thở dài thêm theo tính khí của trận. */
+	int thoThem() {
+		TinhKhi k = loai.thoThem.isEmpty() ? null : tinhKhi();
+		return k == null ? 0 : loai.thoThem.getOrDefault(k, 0);
+	}
+
+	void nhamUuTien(ServerPlayer p, int soChieu) {
+		uuTien = p;
+		uuTienChieu = soChieu;
+	}
+
+	private void baoChoang(String loi) {
 		for (ServerPlayer p : gan) p.sendOverlayMessage(Component.literal(loi).withStyle(ChatFormatting.YELLOW));
+	}
+
+	private boolean luatChoang() {
+		return CongTac.bat("boss15.choang");
+	}
+
+	private void hetChoang() {
+		if (choangKhung) mienChoang = CauHinh.choangMien;
+		choangKhung = false;
+		if (choangPha) noiPhu(LoiPhu.HET_CHOANG);
+		choangPha = false;
+	}
+
+	void xoaChoang() {
+		if (choangKhung) choang = 0;
+		choangKhung = false;
+		choangTho = mienChoang = 0;
+		thoThuong = choangPha = false;
+		choangDaCong = 0;
 	}
 
 	boolean dangChoang() {
@@ -836,6 +1327,17 @@ final class Tran {
 
 	void phanDon(int tick) {
 		phan = tick;
+		phanTruoc = false;
+	}
+
+	/** Khiên chỉ che nửa trước thân: đứng sau lưng thì đánh được. */
+	void phanDonTruoc(int tick) {
+		phanDon(tick);
+		phanTruoc = true;
+	}
+
+	private boolean sauLung(ServerPlayer p) {
+		return p.position().subtract(boss.position()).dot(Vec3.directionFromRotation(0, boss.yBodyRot)) < 0;
 	}
 
 	/** Lặn mất (thu nhỏ, bất tử) rồi hiện lại. */
@@ -861,6 +1363,11 @@ final class Tran {
 		doiMuc = 160;
 		if (gan.isEmpty()) {
 			muc = null;
+			return;
+		}
+		ServerPlayer rieng = loai.mucRieng == null ? null : loai.mucRieng.apply(this);
+		if (rieng != null) {
+			muc = rieng;
 			return;
 		}
 		// phần lớn nhắm người gần nhất, thỉnh thoảng đổi sang người bất kỳ để ai cũng phải để ý
@@ -890,12 +1397,16 @@ final class Tran {
 		switch (loai.kieu) {
 			case BO -> {
 				boss.getLookControl().setLookAt(muc, 30, 30);
-				if (voiToi(muc) && xaNgang(muc) < tamDanh() * 0.7) boss.getNavigation().stop();
+				if (loai.dungGiua != null && loai.dungGiua.test(this)) {
+					if (Math.hypot(boss.getX() - nha.x, boss.getZ() - nha.z) < 1.5) boss.getNavigation().stop();
+					else if (tuoi % 5 == 0) boss.getNavigation().moveTo(nha.x, nha.y, nha.z, 1);
+				} else if (voiToi(muc) && xaNgang(muc) < tamDanh() * 0.7) boss.getNavigation().stop();
 				else if (tuoi % 5 == 0) boss.getNavigation().moveTo(muc, 1);
 			}
 			case BAY -> {
 				double g = tuoi * 0.03;
 				Vec3 d = muc.position().add(Math.cos(g) * 8, 6.5 + Math.sin(tuoi * 0.07), Math.sin(g) * 8);
+				if (loai.doiLuon != null) d = loai.doiLuon.apply(this, d);
 				luot(d, 0.42);
 				nhinVe(muc.position());
 			}
@@ -930,12 +1441,59 @@ final class Tran {
 		boss.setXRot((float) -Math.toDegrees(Math.atan2(v.y, v.horizontalDistance())) * 0.6f);
 	}
 
+	/** Công tắc boss15.khung: vung trước BAO_CHEM tick, hết vung mới đo tầm. Nhịp tính từ lúc bắt đầu vung. */
 	private void chem() {
+		if (mocChem != null) mocChem.run();
+		if (xong) return;
+		boolean khung = CongTac.bat("boss15.khung");
+		if (!khung || khongChem) huyVung();
+		if (vung > 0) {
+			if (--vung > 0) {
+				if (vung % 6 == 0) veVung();
+				return;
+			}
+			ServerPlayer p = chemMuc;
+			chemMuc = null;
+			lucChem = tuoi;
+			chemTrung(p != null && voiToi(p) ? p : null);
+			return;
+		}
 		if (hoiDon > 0 || khongChem || !voiToi(muc)) return;
 		hoiDon = loai.nhipChem;
+		if (!khung) {
+			chemTrung(muc);
+			return;
+		}
+		vung = BAO_CHEM;
+		chemMuc = muc;
+		lucVung = tuoi;
+		hatChem = luatNgauNhien() ? rnd.nextInt(2) : 0;
+		vungTay();
+		Ve.am(w, boss.position(), SoundEvents.PLAYER_ATTACK_STRONG, 1.5, 0.5);
+		veVung();
+	}
+
+	/** p null là chém hụt. */
+	private void chemTrung(@Nullable ServerPlayer p) {
 		vungTay();
 		Ve.am(w, boss.position(), SoundEvents.PLAYER_ATTACK_SWEEP, 1, 0.6);
-		danh(muc, loai.chem, false);
+		if (p != null) danh(p, loai.chem, false);
+	}
+
+	/** Vệt ở phía sẽ chém. */
+	private void veVung() {
+		Vec3 huong = chemMuc.position().subtract(boss.position()).horizontal().normalize();
+		Ve.duong(w, Ve.bui(loai.rgb, 1.2), bung(), bung().add(huong.scale(tamDanh())), 0.4);
+	}
+
+	private void huyVung() {
+		vung = 0;
+		chemMuc = null;
+	}
+
+	/** Dạng của nhát chém đang vung: 0 bổ thẳng, 1 phạt ngang. Hiện hai dạng đánh như nhau. */
+	int bienTheChem() {
+		return hatChem;
 	}
 
 	void vungTay() {
@@ -1051,6 +1609,7 @@ final class Tran {
 
 	/** Người trong vòng tròn mặt đất (dưới nước là hình cầu). */
 	List<ServerPlayer> trong(Vec3 c, double r) {
+		tqVung();
 		List<ServerPlayer> ra = new ArrayList<>();
 		for (ServerPlayer p : gan) {
 			if (!trongTran(p)) continue;
@@ -1063,15 +1622,19 @@ final class Tran {
 	}
 
 	boolean danh(ServerPlayer p, double st, boolean phep) {
-		if (!trongTran(p)) return false;
+		if (dangVeGia || !trongTran(p)) return false;
 		float luc = (float) (st * heSt * CauHinh.heSoSatThuong * CauHinh.cua(loai).satThuong());
 		if (phep && st >= CauHinh.donManhTu && CongTac.bat("boss15.khung")) phep = false; // đòn mạnh thì giáp phải có tác dụng
 		if (!phep) dat(boss, Attributes.ATTACK_DAMAGE, luc); // MCEndgame tính đòn đánh thường theo chỉ số của quái, bỏ qua con số truyền vào
 		DamageSource s = phep ? w.damageSources().indirectMagic(boss, boss) : w.damageSources().mobAttack(boss);
 		if (tTrung < 0) tTrung = tDang;
 		soTrung++;
+		tqCham(p);
 		boolean trung = p.hurtServer(w, s, luc);
-		if (trung) dinhDon(p, false);
+		if (trung) {
+			tqTrung();
+			dinhDon(p, false);
+		}
 		return trung;
 	}
 
@@ -1104,7 +1667,7 @@ final class Tran {
 			Ve.hat(w, ParticleTypes.ENCHANTED_HIT, bung(), 8, 0.6, 0.1);
 			return false;
 		}
-		if (phan > 0) {
+		if (phan > 0 && !(phanTruoc && sauLung(p))) {
 			Ve.am(w, boss.position(), SoundEvents.AMETHYST_BLOCK_CHIME, 2, 0.6);
 			Ve.duong(w, ParticleTypes.END_ROD, bung(), p.position().add(0, 1, 0), 0.7);
 			if (p.hurtServer(w, w.damageSources().thorns(boss), (float) Math.min(st * 0.5, 14))) dinhDon(p, true);
@@ -1123,6 +1686,10 @@ final class Tran {
 		float mau = boss.getHealth() + (nhan - hieu);
 		if (choang > 0) {
 			float them = Math.min(hieu * 0.5f, Math.max(0, mau - 1));
+			if (choangKhung) {
+				them = Math.min(them, Math.max(0, (float) (toiDa * CauHinh.choangTran) - choangDaCong));
+				choangDaCong += them;
+			}
 			mau -= them;
 			hieu += them;
 		}
@@ -1163,6 +1730,10 @@ final class Tran {
 		if (p == null) return;
 		SucBen.danhTrung(boss, s); // đòn bị chặn ở giai đoạn hay trần thì sự kiện AFTER_DAMAGE không chắc có
 		gop.merge(p.getUUID(), st, Float::sum);
+		if (tqBat()) {
+			tqCo.add(p.getUUID());
+			if (tqDanh == null) tqDanh = p.getUUID();
+		}
 		if (luatVang()) ghiDanh(p.getUUID());
 		if (loai.khiTrung != null) loai.khiTrung.accept(p);
 	}
@@ -1176,7 +1747,9 @@ final class Tran {
 	private void doiGiaiDoan() {
 		cat();
 		gd++;
-		choang = 0;
+		if (choang > 0) hetChoang(); // choáng bị cắt vì đổi giai đoạn vẫn tính là đã choáng
+		choang = choangTho = 0;
+		tui.napLai();
 		phan = 0;
 		batTu = 50;
 		nghi = 20;
@@ -1200,12 +1773,19 @@ final class Tran {
 	void noiLuc(int luc) {
 		int so = Math.max(1, (int) w.players().stream().filter(p -> hopLe(p) && p.position().distanceTo(nha) < banKinh()).count());
 		List<LoiBoss.Cau> kho = LoiBoss.hop(loai.loi.get(luc), so);
+		if (luc == 0 && loiMoi() && luatNgauNhien()) {
+			List<LoiBoss.Cau> hopTinhKhi = LoiBoss.hop(LoiMoi.phu(loai).raMat().getOrDefault(tinhKhi(), List.of()), so);
+			if (!hopTinhKhi.isEmpty()) kho = hopTinhKhi;
+		}
+		String ten = luc != 0 || loai.tenRaMat == null || !loiMoi() ? null : loai.tenRaMat.apply(this);
+		if (luc == 0 && ten == null) kho = kho.stream().filter(x -> !x.chu().contains("{ten}")).toList();
 		if (kho.isEmpty()) return;
 		List<LoiBoss.Cau> moi = xep.chuaNoi(kho);
 		if (!moi.isEmpty()) kho = moi; // câu chốt không bao giờ bị chặn
 		cauVua = kho.get(w.getRandom().nextInt(kho.size()));
 		xep.chot(cauVua);
-		noi(cauVua.chu().replace("{so}", Integer.toString(so)));
+		String chu = cauVua.chu().replace("{so}", Integer.toString(so));
+		noi(ten == null ? chu : chu.replace("{ten}", ten));
 	}
 
 	void noi(String loi) {
@@ -1238,9 +1818,55 @@ final class Tran {
 
 	/** Cửa cho mọi câu không phải câu chốt, kể cả hệ khác (Lời Đoán, bị phá, khoảng thở): xếp hàng tới cuối tick. */
 	void muonNoi(XepLoi.Muc muc, List<LoiBoss.Cau> kho, int soNguoi, XepLoi.Ca ca, Set<UUID> them) {
+		xepCau(muc, kho, soNguoi, ca, them, w.getRandom());
+	}
+
+	private void xepCau(XepLoi.Muc muc, List<LoiBoss.Cau> kho, int soNguoi, XepLoi.Ca ca, Set<UUID> them, RandomSource r) {
 		if (xong || !loiMoi()) return;
 		ca.nguoiTung = Math.max(1, tung.size());
-		xep.muon(muc, kho, Math.max(1, soNguoi), ca, them, w.getRandom());
+		xep.muon(muc, kho, Math.max(1, soNguoi), ca, them, r);
+	}
+
+	/** Lời phụ lấy từ kho riêng của boss (LoiMoi.phu). */
+	enum LoiPhu { PHA, HET_CHOANG, PHA_HUT, DOAN_SAI, THO }
+
+	void noiPhu(LoiPhu loaiLoi) {
+		LoiMoi.Phu k = LoiMoi.phu(loai);
+		switch (loaiLoi) {
+			case PHA -> noiPhu(XepLoi.Muc.PHA, k.pha());
+			case HET_CHOANG -> noiPhu(XepLoi.Muc.PHA, k.hetChoang());
+			case PHA_HUT -> noiPhu(XepLoi.Muc.PHA, k.phaHut());
+			case DOAN_SAI -> noiPhu(XepLoi.Muc.DOAN, k.doanSai());
+			case THO -> noiPhu(XepLoi.Muc.THO, k.tho());
+		}
+	}
+
+	private void noiPhu(XepLoi.Muc muc, List<LoiBoss.Cau> kho) {
+		xepCau(muc, kho, coMatSan().size(), new XepLoi.Ca(), Set.of(), rnd);
+	}
+
+	/** Lời Đoán: một câu hợp khoá, giá trị và số người, điền {ten} {so}; không có câu hợp thì im. */
+	void noiDoan(ServerPlayer nguoiBiDoan, String khoa, String giaTri, long so) {
+		int n = Math.clamp(so, 0, Integer.MAX_VALUE);
+		List<LoiBoss.Cau> kho = LoiMoi.phu(loai).doan().stream()
+				.filter(x -> x.khoa().equals(khoa) && (x.giaTri() == null || x.giaTri().equals(giaTri)))
+				.map(x -> x.cau().so(ca -> n))
+				.toList();
+		xepCau(XepLoi.Muc.DOAN, kho, coMatSan().size(), caCua(nguoiBiDoan), Set.of(), rnd);
+	}
+
+	/** Đoán thói quen với trần riêng của boss; rỗng khi công tắc thoiquen tắt, chưa đủ mẫu hoặc không trúng xác suất. */
+	Optional<String> doan(ServerPlayer p, String khoa) {
+		if (epDoan) return ThoiQuen.thuoc(p.getUUID(), khoa);
+		return ThoiQuen.doan(rnd, p.getUUID(), khoa, Math.clamp(gd >= 2 && loai.tranDoanGd2 >= 0 ? loai.tranDoanGd2 : loai.tranDoan, 0, TRAN_DOAN));
+	}
+
+	/** Một quyết định của chiêu chỉ bốc một lần: chọn một người trong gan đã thuộc khoa (và hợp điều kiện) rồi đoán cho riêng người đó. */
+	Optional<Map.Entry<ServerPlayer, String>> doanMot(String khoa, BiPredicate<ServerPlayer, String> hop) {
+		List<ServerPlayer> ds = gan.stream().filter(p -> ThoiQuen.thuoc(p.getUUID(), khoa).filter(v -> hop.test(p, v)).isPresent()).toList();
+		if (ds.isEmpty()) return Optional.empty();
+		ServerPlayer p = ds.get(rnd.nextInt(ds.size()));
+		return doan(p, khoa).map(v -> Map.entry(p, v));
 	}
 
 	private void noiCho() {
@@ -1264,6 +1890,7 @@ final class Tran {
 
 	private void dinhDon(ServerPlayer p, boolean phanLai) {
 		int n = donDinh.merge(p.getUUID(), 1, Integer::sum);
+		tqNga(p);
 		if (!loiMoi() || !p.isAlive()) return; // chết hẳn thì nguoiChet lo
 		if (Guc.dangGuc(p)) {
 			gucNga(p, false);

@@ -519,6 +519,10 @@ final class SoTran {
 		return t;
 	}
 
+	static boolean dangTat() {
+		return tat;
+	}
+
 	/** Server tắt: ghi sổ, dọn quái phụ và vật trưng bày để không bị lưu vào thế giới. Boss ở lại, bật lên đánh tiếp. */
 	static void dong() {
 		chotHet(); // ngay sau đây game ghi túi mọi người

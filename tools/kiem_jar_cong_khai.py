@@ -36,7 +36,19 @@ MANG_DUOC = {
     "java/net/URL": [], "java/net/URLClassLoader": [], "java/net/HttpURLConnection": [], "java/net/URLConnection": [],
     "java/nio/channels/SocketChannel": [], "java/nio/channels/ServerSocketChannel": [], "java/awt/Desktop": [],
     "javax/script/ScriptEngine": [], "java/lang/instrument/Instrumentation": [],
+    "java/net/URI": [("dqchung/Discord", "địa chỉ webhook Discord do chủ server đặt")],
+    "java/net/InetSocketAddress": [("quantri/Bridge", "địa chỉ nghe của cổng quản trị 8081; chỉ mở khi chủ server đặt BRIDGE_TOKEN")],
+    "java/net/InetAddress": [], "java/net/Inet4Address": [], "java/net/Inet6Address": [], "java/net/NetworkInterface": [],
+    "java/net/MulticastSocket": [], "java/net/Proxy": [], "java/nio/channels/DatagramChannel": [],
+    "java/nio/channels/AsynchronousSocketChannel": [], "java/nio/channels/AsynchronousServerSocketChannel": [],
+    "io/netty/bootstrap/": [], "io/netty/channel/socket/": [], "javax/net/": [], "java/rmi/": [], "javax/naming/": [],
+    "sun/misc/Unsafe": [],
 }
+# Lời gọi không hiện ra ở tên lớp: Runtime.exec (chạy tiến trình) và loadLibrary (nạp mã máy). Dò theo hằng tên hàm trong lớp.
+GOI_CAM = [
+    (rb"java/lang/Runtime(?![A-Za-z])[\s\S]*\x01\x00\x04exec|\x01\x00\x04exec[\s\S]*java/lang/Runtime(?![A-Za-z])", "Runtime.exec"),
+    (rb"\x01\x00\x0bloadLibrary", "loadLibrary"),
+]
 DIA_CHI = re.compile(rb"[a-z][a-z0-9+.-]{1,9}://[^\s\"'<>\\\x00-\x1f\x7f-\xff]{3,}")
 
 
@@ -90,6 +102,9 @@ def soat(duong):
                             loi.append(f"mang: {lop} dùng {jdk} mà chưa khai")
                         else:
                             mang.append((lop, jdk, hop))
+                for mau, ten_goi in GOI_CAM:
+                    if re.search(mau, d):
+                        loi.append(f"mang: {lop} gọi {ten_goi}")
         if "fabric.mod.json" not in tep:
             loi.append("khai-bao: thiếu fabric.mod.json")
             return loi, mang

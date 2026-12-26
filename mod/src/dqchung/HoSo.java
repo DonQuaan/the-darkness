@@ -65,9 +65,9 @@ public final class HoSo {
 
 	static final Map<UUID, Dong> BANG = new LinkedHashMap<>();
 	/** Người vừa vào, đợi cuối tick mới soát hồ sơ trống. */
-	private static final Set<UUID> CHO_SOAT = new LinkedHashSet<>();
+	static final Set<UUID> CHO_SOAT = new LinkedHashSet<>();
 	private static Path thuMuc;
-	private static long phutTruoc;
+	static long phutTruoc;
 
 	private HoSo() {}
 
@@ -81,18 +81,7 @@ public final class HoSo {
 			}
 			vietBang();
 		});
-		ServerTickEvents.END_SERVER_TICK.register(s -> {
-			// soát trước nhịp phút, để phút mới cộng không làm hồ sơ trống thành "có dữ liệu"
-			for (UUID id : CHO_SOAT) {
-				ServerPlayer p = s.getPlayerList().getPlayer(id);
-				if (p != null && rong(p)) giuBanSao(p);
-			}
-			CHO_SOAT.clear();
-			if (Util.getMillis() - phutTruoc >= 60_000) {
-				phutTruoc = Util.getMillis();
-				nhipPhut(s);
-			}
-		});
+		ServerTickEvents.END_SERVER_TICK.register(HoSo::cuoiNhip);
 		ServerPlayerEvents.LEAVE.register(p -> {
 			tomTat(p);
 			vietBang();
@@ -105,12 +94,25 @@ public final class HoSo {
 			var goc = Commands.literal("dq15-hoso").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS));
 			for (String viec : List.of("xem", "xuat", "nhap")) {
 				var ten = Commands.argument("ten", StringArgument.word()).executes(c -> lenh(c, viec));
-				if (viec.equals("nhap")) ten.then(Commands.literal("bansao").executes(c -> lenh(c, "bansao")));
+				if (viec.equals("nhap")) ten.then(Commands.literal("bansao").executes(c -> lenh(c, "bansao")).then(Commands.literal("de").executes(c -> lenh(c, "bansao-de"))));
 				goc.then(Commands.literal(viec).then(ten));
 			}
 			d.register(goc);
 		});
 		TuKiemHoSo.khoiDong();
+	}
+
+	static void cuoiNhip(MinecraftServer s) {
+		// soát trước nhịp phút, để phút mới cộng không làm hồ sơ trống thành "có dữ liệu"
+		for (UUID id : CHO_SOAT) {
+			ServerPlayer p = s.getPlayerList().getPlayer(id);
+			if (p != null && rong(p)) giuBanSao(p);
+		}
+		CHO_SOAT.clear();
+		if (Util.getMillis() - phutTruoc >= 60_000) {
+			phutTruoc = Util.getMillis();
+			nhipPhut(s);
+		}
 	}
 
 	// ---- đọc, ghi theo khoá ----
@@ -338,13 +340,55 @@ public final class HoSo {
 		return thuMuc.resolve("ban-sao/giu/" + id + ".da-nhap.json");
 	}
 
-	/** Đã có tệp giữ thì không ghi đè: nó là bản trước sự cố đầu tiên. */
+	static Path thuMucGiu() {
+		return thuMuc.resolve("ban-sao/giu");
+	}
+
+	static Path thuMucTruocNhap() {
+		return thuMuc.resolve("ban-sao/truoc-nhap");
+	}
+
+	/** Tên chưa dùng dạng <uuid><giữa><mili giây>[-n].json trong một thư mục: tệp cất đi không bao giờ đè nhau. */
+	private static Path tepMoi(Path dir, UUID id, String giua) {
+		long luc = System.currentTimeMillis();
+		Path t = dir.resolve(id + giua + luc + ".json");
+		for (int n = 1; Files.exists(t); n++) t = dir.resolve(id + giua + luc + "-" + n + ".json");
+		return t;
+	}
+
+	/** Cây trong một tệp xuất; null nếu không đọc được. */
+	private static CompoundTag docCay(Path tep) {
+		try {
+			return TagParser.parseCompoundFully(JsonParser.parseString(Files.readString(tep)).getAsJsonObject().get("hoSo").getAsString());
+		} catch (Exception e) {
+			return null;
+		}
+	}
+
+	/** a nhiều tiến độ hơn b: so Tàn Tinh cả đời rồi phút chơi (cả hai chỉ tăng). Tệp không đọc được coi là kém nhất. */
+	private static boolean hon(Path a, Path b) {
+		CompoundTag ca = docCay(a), cb = docCay(b);
+		if (ca == null) return false;
+		if (cb == null) return true;
+		int so = Long.compare(ca.getLongOr("ttdoi", 0), cb.getLongOr("ttdoi", 0));
+		return so != 0 ? so > 0 : ca.getLongOr("phut", 0) > cb.getLongOr("phut", 0);
+	}
+
+	/**
+	 * Người vào với hồ sơ trống mà còn bản sao: cất bản sao sang tệp giữ để lần rời sau không ghi đè.
+	 * Tệp giữ luôn là bản nhiều tiến độ nhất; bản kém hơn đổi tên thành <uuid>.cu-<lúc>.json, không xoá bản nào.
+	 */
 	private static void giuBanSao(ServerPlayer p) {
-		Path sao = tepBanSao(p.getUUID()), giu = tepGiu(p.getUUID());
-		if (!Files.exists(giu) && Files.exists(sao)) {
+		UUID id = p.getUUID();
+		Path sao = tepBanSao(id), giu = tepGiu(id);
+		if (Files.exists(sao)) {
 			try {
 				Files.createDirectories(giu.getParent());
-				Files.move(sao, giu);
+				if (Files.exists(giu)) {
+					boolean thay = hon(sao, giu);
+					Files.move(thay ? giu : sao, tepMoi(thuMucGiu(), id, ".cu-"));
+					if (thay) Files.move(sao, giu);
+				} else Files.move(sao, giu);
 			} catch (IOException e) {
 				LOG.error("[HoSo] khong cat rieng duoc ban sao {}", sao, e);
 			}
@@ -355,8 +399,12 @@ public final class HoSo {
 		LOG.warn("[HoSo] {} vào với hồ sơ trống nhưng có bản sao {}: xem bằng dq15-hoso xem, khôi phục bằng dq15-hoso nhap {} bansao", ten, con, ten);
 	}
 
-	/** Nhập từ tệp giữ nếu có, không thì từ bản sao thường; kết quả như nhap. */
-	private static String nhapBanSao(ServerPlayer p) {
+	/**
+	 * Nhập từ tệp giữ nếu có, không thì từ bản sao thường; kết quả như nhap.
+	 * Hồ sơ đang có dữ liệu thì từ chối trừ khi ep: nhập đè sẽ hoàn lại thứ đã tiêu và xoá thứ vừa kiếm.
+	 */
+	private static String nhapBanSao(ServerPlayer p, boolean ep) {
+		if (!ep && !ganRong(p)) return "ho so dang co du lieu (Tan Tinh " + tanTinh(p) + ", ca doi " + tanTinhCaDoi(p) + "); them 'de' o cuoi lenh neu van muon ghi de";
 		Path giu = tepGiu(p.getUUID());
 		if (!Files.exists(giu)) return nhap(p, tepBanSao(p.getUUID()));
 		String loi = nhap(p, giu);
@@ -368,6 +416,20 @@ public final class HoSo {
 			}
 		}
 		return loi;
+	}
+
+	/** Chưa có gì đáng giữ: không Tàn Tinh, không dữ liệu của hệ nào (phút chơi không tính). */
+	static boolean ganRong(ServerPlayer p) {
+		CompoundTag c = cay(p);
+		if (c.getLongOr("tt", 0) != 0 || c.getLongOr("ttdoi", 0) != 0) return false;
+		for (String k : List.of("so", "thuc", "chu")) {
+			if (!c.getCompoundOrEmpty(k).isEmpty()) return false;
+		}
+		CompoundTag he = c.getCompoundOrEmpty("he");
+		for (String k : he.keySet()) {
+			if (!he.getCompoundOrEmpty(k).isEmpty()) return false;
+		}
+		return true;
 	}
 
 	/** Chưa có gì ngoài số phiên bản. */
@@ -415,6 +477,15 @@ public final class HoSo {
 		}
 		String loi = soat(c);
 		if (loi != null) return loi;
+		// hồ sơ sắp bị thay được cất lại trước, để nhập nhầm còn lấy lại được
+		if (!rong(p)) {
+			try {
+				xuat(p, tepMoi(thuMucTruocNhap(), p.getUUID(), "-"));
+			} catch (IOException e) {
+				LOG.error("[HoSo] khong cat duoc ho so hien tai cua {}", p.getStringUUID(), e);
+				return "khong cat duoc ho so hien tai: " + e.getMessage();
+			}
+		}
 		gan(p).setAttached(LOAI, c);
 		tomTat(p);
 		vietBang();
@@ -474,7 +545,7 @@ public final class HoSo {
 				}
 			}
 			default -> {
-				String loi = viec.equals("bansao") ? nhapBanSao(p) : nhap(p, tepXuat(p.getUUID()));
+				String loi = viec.startsWith("bansao") ? nhapBanSao(p, viec.endsWith("-de")) : nhap(p, tepXuat(p.getUUID()));
 				if (loi != null) {
 					nguon.sendFailure(Component.literal("tu choi nhap: " + loi));
 					return 0;

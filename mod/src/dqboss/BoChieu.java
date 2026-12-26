@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.BiFunction;
+import java.util.function.Consumer;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
@@ -39,22 +40,22 @@ final class BoChieu {
 		p.addEffect(new MobEffectInstance(e, tick, cap), t.boss);
 	}
 
-	private static void cam(Mob m, EquipmentSlot o, net.minecraft.world.level.ItemLike i) {
+	static void cam(Mob m, EquipmentSlot o, net.minecraft.world.level.ItemLike i) {
 		m.setItemSlot(o, new ItemStack(i));
 		m.setDropChance(o, 0);
 	}
 
 	/** Mỗi người thêm vào thì thêm nửa con quái phụ. */
-	private static int so(Tran t, int goc) {
+	static int so(Tran t, int goc) {
 		return goc + (t.gan.size() - 1) / 2;
 	}
 
-	private static BiFunction<Vec3, Vec3, Entity> hinhMon(Tran t, String id, double co) {
+	static BiFunction<Vec3, Vec3, Entity> hinhMon(Tran t, String id, double co) {
 		return (c, v) -> Ve.mon(t.w, id, c, Ve.yaw(v), co);
 	}
 
 	/** Vật rơi từ trên xuống đúng lúc vòng nổ. */
-	private static Chieu.Dien vatRoi(Tran t, List<Vec3> tam, String khoi, double co, int bao) {
+	static Chieu.Dien vatRoi(Tran t, List<Vec3> tam, String khoi, double co, int bao) {
 		List<Entity> v = new ArrayList<>();
 		int cao = 14;
 		return i -> {
@@ -77,83 +78,48 @@ final class BoChieu {
 
 	// ---------- 1. Mộc Tinh Cổ Thụ ----------
 	static Chieu.Dien reTroi(Tran t) {
-		return Mau.vongNo(t, Mau.chan(t, 1, 5), 1.7, 22, 0x5E8C31, c -> {
-			for (int i = 0; i < 3; i++) t.vat(Ve.khoi(t.w, "mangrove_roots", Mau.quanh(t, c, 0, 1.1), 0.75), 34);
-			Ve.hat(t.w, vun(Blocks.ROOTED_DIRT), c, 20, 0.8, 0.3, 0.8, 0.1);
-			Ve.am(t.w, c, SoundEvents.CREAKING_ATTACK, 1.2, 0.7);
-		}, p -> {
-			if (t.danh(p, 8, false)) hieu(t, p, MobEffects.SLOWNESS, 40, 4);
-		});
+		int dang = t.bienThe(3);
+		if (dang == 1) return MocTinh.reKhep(t);
+		if (dang == 2) return MocTinh.reDuoi(t);
+		List<Vec3> c = Mau.chan(t, 1, 5);
+		return MocTinh.nutDat(t, c, Mau.vongNo(t, c, 1.7, 22, 0x5E8C31, MocTinh.reNo(t), MocTinh.reTrung(t)));
 	}
 
 	static Chieu.Dien muaGai(Tran t) {
+		int dang = t.bienThe(3);
+		if (dang == 1) return MocTinh.hoGiua(t);
+		if (dang == 2) return MocTinh.haiNhip(t);
 		return Mau.banLoat(t, () -> Mau.quat(t, 2, 13), 18, 0.85, 26, 0x8BC34A, hinhMon(t, "arrow", 1.4), 0.35, ParticleTypes.COMPOSTER,
 			() -> Ve.am(t.w, t.bung(), SoundEvents.BOGGED_SHEAR, 2, 0.6), p -> t.danh(p, 7, false), null);
 	}
 
 	static Chieu.Dien baoTu(Tran t) {
-		return Mau.nenRoi(t, Mau.vung(t, Mau.chan(t, 1, 6), 2.6, 26, 120, 20, 0x7CB342, ParticleTypes.SPORE_BLOSSOM_AIR, p -> {
+		int dang = t.bienThe(3);
+		List<Vec3> c = dang == 2 ? List.of(Mau.nen(t, t.boss.position())) : MocTinh.choDat(t, Mau.chan(t, 1, 6));
+		// mây cần trạng thái riêng khi trôi, thành vành hoặc đốt được; còn lại là vùng độc như cũ
+		if (dang != 0 || dqchung.CongTac.bat("boss15.pha")) return Mau.nenRoi(t, MocTinh.dam(t, c, dang), 30);
+		return Mau.nenRoi(t, Mau.vung(t, c, 2.6, 26, 120, 20, 0x7CB342, ParticleTypes.SPORE_BLOSSOM_AIR, p -> {
 			t.danh(p, 2, true);
 			hieu(t, p, MobEffects.POISON, 45, 0);
 		}), 30);
 	}
 
 	static Chieu.Dien mamSong(Tran t) {
-		return Mau.goi(t, so(t, 3), 24, 0x9CCC65, (i, c) -> {
-			Mob m = t.goi(EntityTypes.BOGGED, "Mầm Sống", c, 16, 1, 300, false, x -> {
-				x.setNoAi(true);
-				Tran.dat(x, Attributes.SCALE, 0.6);
-				cam(x, EquipmentSlot.HEAD, Items.FLOWERING_AZALEA);
-			}, null);
-			if (m == null) return;
-			t.nen(k -> {
-				if (t.boss == null || !Tran.conSong(m)) return false;
-				if (k % 10 == 5) Ve.duong(t.w, ParticleTypes.HAPPY_VILLAGER, m.position().add(0, 0.8, 0), t.bung(), 0.8);
-				float max = t.boss.getMaxHealth();
-				float tran = max * t.loai.tranHoi(t.gd);
-				if (k % 20 == 19 && t.boss.getHealth() < tran) t.boss.setHealth(Math.min(tran, t.boss.getHealth() + max * 0.01f));
-				return true;
-			});
-		});
+		return MocTinh.mamSong(t, so(t, 3));
 	}
 
 	// ---------- 2. Thợ Mỏ Quên Lãng ----------
 	static Chieu.Dien nemThuocNo(Tran t) {
-		List<Vec3> c = Mau.chan(t, 1, 4);
-		Vec3 a = t.bung();
-		List<Entity> v = new ArrayList<>();
-		Chieu.Dien no = Mau.vongNo(t, c, 2.7, 26, 0xE53935, x -> {
-			Ve.hat(t.w, ParticleTypes.EXPLOSION, x.add(0, 0.6, 0), 3, 0.7, 0);
-			Ve.am(t.w, x, SoundEvents.GENERIC_EXPLODE, 1.6, 1);
-		}, p -> {
-			t.danh(p, 10, false);
-			Tran.day(p, Mau.huong(t.boss.position(), p.position()).scale(0.5).add(0, 0.45, 0));
-		});
-		return i -> {
-			if (i == 0) {
-				for (int k = 0; k < c.size(); k++) v.add(t.vat(Ve.khoi(t.w, "tnt", a, 0.8), 26));
-				Ve.am(t.w, a, SoundEvents.TNT_PRIMED, 1.5, 1);
-			}
-			double x = Math.min(1, i / 18.0);
-			for (int k = 0; k < v.size(); k++) {
-				Vec3 q = a.lerp(c.get(k), x).add(0, Math.sin(Math.PI * x) * 4, 0);
-				v.get(k).setPos(q.x, q.y, q.z);
-			}
-			return no.tick(i);
-		};
+		return ThoMo.nemThuocNo(t);
 	}
 
 	static Chieu.Dien sapHam(Tran t) {
-		List<Vec3> c = Mau.chan(t, 3, 7);
-		return keoTheo(t, Mau.vongNo(t, c, 1.9, 24, 0x9E9E9E, x -> {
-			Ve.hat(t.w, vun(Blocks.COBBLED_DEEPSLATE), x.add(0, 0.3, 0), 25, 0.8, 0.3, 0.8, 0.1);
-			Ve.vo(t.w, x, Blocks.COBBLED_DEEPSLATE, 1.5, 0.6);
-		}, p -> {
-			if (t.danh(p, 9, false)) hieu(t, p, MobEffects.SLOWNESS, 40, 1);
-		}), vatRoi(t, c, "cobbled_deepslate", 1.6, 24));
+		return ThoMo.sapHam(t);
 	}
 
 	static Chieu.Dien daoNgam(Tran t) {
+		Chieu.Dien rieng = ThoMo.daoNgam(t);
+		if (rieng != null) return rieng;
 		return new Chieu.Dien() {
 			private Vec3 c;
 			private final int bao = Mau.bao(t, 18);
@@ -204,20 +170,12 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien tatDen(Tran t) {
-		return Mau.goi(t, so(t, 2), 22, 0x455A64, (i, c) -> {
-			if (i == 0) for (ServerPlayer p : t.gan) {
-				hieu(t, p, MobEffects.DARKNESS, 140, 0);
-				Ve.am(t.w, p.position(), SoundEvents.WARDEN_NEARBY_CLOSEST, 1, 0.8);
-			}
-			t.goi(EntityTypes.HUSK, "Bóng Ma Thợ Mỏ", c, 22, 4, 500, false, m -> {
-				cam(m, EquipmentSlot.MAINHAND, Items.STONE_PICKAXE);
-				cam(m, EquipmentSlot.HEAD, Items.COPPER_HELMET);
-			}, null);
-		});
+		return ThoMo.tatDen(t);
 	}
 
 	// ---------- 3. Pharaoh Cát Lún ----------
 	static Chieu.Dien locCat(Tran t) {
+		if (Pharaoh.ngauNhien()) return Pharaoh.locCat(t);
 		int n = Math.min(4, 1 + t.gan.size());
 		List<Vec3> c = new ArrayList<>();
 		Map<UUID, Integer> da = new java.util.HashMap<>();
@@ -252,6 +210,7 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien catLun(Tran t) {
+		if (Pharaoh.ngauNhien()) return Pharaoh.catLun(t);
 		return Mau.hut(t, () -> Mau.nen(t, t.muc == null ? t.boss.position() : t.muc.position()), 6, 24, 50, 0.16, 2.6, 0xD9A441, vun(Blocks.SAND), c -> {
 			Ve.hat(t.w, vun(Blocks.SAND), c.add(0, 0.5, 0), 60, 1.4, 0.6, 1.4, 0.2);
 			Ve.vo(t.w, c, Blocks.SAND, 2, 0.5);
@@ -262,6 +221,7 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien loiNguyen(Tran t) {
+		if (Pharaoh.ngauNhien()) return Pharaoh.loiNguyen(t);
 		List<ServerPlayer> bi = new ArrayList<>(t.gan);
 		java.util.Collections.shuffle(bi, new java.util.Random(t.rnd.nextLong()));
 		List<ServerPlayer> chon = new ArrayList<>(bi.subList(0, Math.min(2, bi.size())));
@@ -290,14 +250,12 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien veBinhMo(Tran t) {
-		return Mau.goi(t, so(t, 3), 24, 0xFFD54F, (i, c) -> t.goi(EntityTypes.HUSK, "Vệ Binh Lăng Mộ", c, 26, 5, 700, false, m -> {
-			cam(m, EquipmentSlot.MAINHAND, Items.GOLDEN_SPEAR);
-			cam(m, EquipmentSlot.HEAD, Items.GOLDEN_HELMET);
-			cam(m, EquipmentSlot.CHEST, Items.GOLDEN_CHESTPLATE);
-		}, null));
+		return Pharaoh.veBinh(t);
 	}
 
 	static Chieu.Dien daoMatTroi(Tran t) {
+		Chieu.Dien dang = Pharaoh.daoMatTroi(t);
+		if (dang != null) return dang;
 		return Mau.tiaXoay(t, 2, 11, 24, 80, 4.2, 0xFFC107, ParticleTypes.FLAME, p -> {
 			if (t.danh(p, 9, false)) p.igniteForSeconds(3);
 		});
@@ -305,11 +263,15 @@ final class BoChieu {
 
 	// ---------- 4. Tướng Quân Không Đầu ----------
 	static Chieu.Dien nemDau(Tran t) {
+		Chieu.Dien moi = TuongQuan.nemDau(t);
+		if (moi != null) return moi;
 		return new Chieu.Dien() {
+			private final int bao = Mau.bao(t, 20);
+
 			@Override
 			public boolean tick(int i) {
 				Vec3 a = t.dinh();
-				if (i < 20) {
+				if (i < bao) {
 					if (i % 3 == 0) Ve.hat(t.w, ParticleTypes.SOUL_FIRE_FLAME, a, 8, 0.3, 0.03);
 					if (i == 0) Ve.am(t.w, a, SoundEvents.WITHER_SKELETON_AMBIENT, 2, 0.5);
 					return true;
@@ -339,10 +301,14 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien xungPhong(Tran t) {
+		Chieu.Dien moi = TuongQuan.xungPhong(t);
+		if (moi != null) return moi;
 		return Mau.lao(t, t.gd >= 3 ? 4 : 3, 13, 1.5, 18, 0.85, 0x40C4FF, ParticleTypes.SOUL_FIRE_FLAME, p -> t.danh(p, 10, false), null);
 	}
 
 	static Chieu.Dien phongBaTram(Tran t) {
+		int dang = t.bienThe(3);
+		if (dang != 0) return TuongQuan.phongBa(t, dang);
 		int bao = Mau.bao(t, 20);
 		return i -> {
 			Vec3 c = t.boss.position();
@@ -362,10 +328,14 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien amBinh(Tran t) {
+		int dang = t.bienThe(3);
+		if (dang != 0) return TuongQuan.amBinh(t, dang);
 		return Mau.goi(t, so(t, 3), 24, 0x4DD0E1, (i, c) -> t.goi(EntityTypes.VEX, "Âm Binh", c.add(0, 1.5, 0), 12, 5, 500, false, m -> cam(m, EquipmentSlot.MAINHAND, Items.IRON_AXE), null));
 	}
 
 	static Chieu.Dien xuTram(Tran t) {
+		int dang = t.bienThe(3);
+		if (dang != 0) return TuongQuan.xuTram(t, dang);
 		List<Vec3> c = Mau.chan(t, 0, 0);
 		return keoTheo(t, Mau.vongNo(t, c, 3.1, 30, 0x00B0FF, x -> {
 			Ve.hat(t.w, ParticleTypes.EXPLOSION, x.add(0, 0.5, 0), 3, 0.8, 0);
@@ -376,14 +346,18 @@ final class BoChieu {
 
 	// ---------- 5. Heo Vương Cuồng Nộ ----------
 	static Chieu.Dien huc(Tran t) {
+		if (HeoVuong.ngauNhien() || HeoVuong.phaBat()) return HeoVuong.huc(t);
 		return Mau.lao(t, t.gd >= 2 ? 3 : 2, 18, 1.7, 22, 0.95, 0xFF7043, ParticleTypes.CRIMSON_SPORE, p -> t.danh(p, 13, false), () -> {
 			Ve.am(t.w, t.boss.position(), SoundEvents.ANVIL_LAND, 1.5, 0.6);
 			Ve.hat(t.w, ParticleTypes.EXPLOSION, t.bung(), 3, 1, 0);
-			t.choang(90, "Heo Vương đâm sầm vào tường, choáng rồi! Đánh đi, đau thêm một nửa!");
+			t.choang(90, HeoVuong.DAM);
 		});
 	}
 
 	static Chieu.Dien giamDat(Tran t) {
+		int dang = t.bienThe(3);
+		if (dang == 1) return HeoVuong.songVao(t);
+		if (dang == 2) return HeoVuong.songDoi(t);
 		return Mau.song(t, () -> t.boss.position(), 11, 22, 0.55, 0xFF5722, vun(Blocks.NETHERRACK), p -> {
 			t.danh(p, 11, false);
 			Tran.day(p, new Vec3(0, 0.75, 0));
@@ -391,7 +365,9 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien gamThet(Tran t) {
-		return Mau.goi(t, so(t, 2), 26, 0xFFAB40, (i, c) -> {
+		int dang = HeoVuong.dangGam(t);
+		int so = so(t, 2);
+		return Mau.goi(t, so, 26, 0xFFAB40, dang == 0 ? null : () -> HeoVuong.choVe(t, so, dang), (i, c) -> {
 			if (i == 0) Ve.am(t.w, t.boss.position(), SoundEvents.RAVAGER_ROAR, 3, 0.6);
 			// piglin thường bỏ qua ai mặc đồ vàng, mà đi Nether thì hầu như ai cũng mặc; loài Brute thì không nể
 			t.goi(EntityTypes.PIGLIN_BRUTE, "Cận Vệ Heo", c, 24, 6, 600, false, m -> {
@@ -402,6 +378,8 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien lanDungNham(Tran t) {
+		Chieu.Dien moi = HeoVuong.lanDungNham(t);
+		if (moi != null) return moi;
 		Vec3 a = t.boss.position();
 		List<Chieu.Dien> ds = new ArrayList<>();
 		for (ServerPlayer p : t.gan) if (ds.size() < 3) {
@@ -416,8 +394,11 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien daiDiaChan(Tran t) {
+		Chieu.Dien moi = HeoVuong.daiDiaChan(t);
+		if (moi != null) return moi;
 		return new Chieu.Dien() {
 			private Vec3 c;
+			private final int bao = Mau.bao(t, 28);
 
 			@Override
 			public boolean tick(int i) {
@@ -428,10 +409,10 @@ final class BoChieu {
 				}
 				if (i == 8) {
 					c = Mau.nen(t, t.muc == null ? t.boss.position() : t.muc.position());
-					Ve.tranPhap(t, c, 4.6, 0xFF3D00, 28);
+					Ve.tranPhap(t, c, 4.6, 0xFF3D00, bao);
 				}
-				if (i >= 8 && i % 4 == 0) Ve.vong(t.w, Ve.bui(0xFF3D00, 2), c, 4.6 * (1 - 0.7 * (i - 8) / 28));
-				if (i < 36) return true;
+				if (i >= 8 && i % 4 == 0) Ve.vong(t.w, Ve.bui(0xFF3D00, 2), c, 4.6 * (1 - 0.7 * (i - 8) / bao));
+				if (i < 8 + bao) return true;
 				if (t.trong(c)) t.boss.teleportTo(c.x, c.y, c.z);
 				t.an(false);
 				Ve.hat(t.w, ParticleTypes.EXPLOSION, c.add(0, 0.5, 0), 6, 1.8, 0);
@@ -452,6 +433,7 @@ final class BoChieu {
 
 	// ---------- 6. Băng Vương Tuyết Vực ----------
 	static Chieu.Dien baoTuyet(Tran t) {
+		if (BangVuong.ngauNhien()) return BangVuong.baoTuyet(t);
 		return Mau.anToan(t, Math.max(2, (t.gan.size() + 1) / 2), 2.6, 60, 1, 5, 0xFFA726, "Bão tuyết sắp ập tới! Chạy vào vòng lửa ấm!", ParticleTypes.SNOWFLAKE, null, p -> {
 			t.danh(p, 11, true);
 			p.setTicksFrozen(p.getTicksRequiredToFreeze() + 120);
@@ -461,6 +443,7 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien cocBang(Tran t) {
+		if (BangVuong.ngauNhien()) return BangVuong.cocBang(t);
 		Vec3 a = t.boss.position();
 		List<Chieu.Dien> ds = new ArrayList<>();
 		for (Vec3 h : Mau.quat(t, t.gd >= 2 ? 1 : 0, 25)) ds.add(Mau.hangNo(t, a, h.horizontal().normalize(), 7, 2.1, 1.5, 18, 3, 0x80DEEA, c -> {
@@ -476,6 +459,7 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien cauBang(Tran t) {
+		if (BangVuong.ngauNhien() || BangVuong.phaBat()) return BangVuong.cauBang(t);
 		return Mau.banLoat(t, () -> Mau.quat(t, 3, 11), 20, 0.8, 26, 0xB3E5FC, hinhMon(t, "ice_ball", 1.6), 0.4, ParticleTypes.SNOWFLAKE,
 			() -> Ve.am(t.w, t.bung(), SoundEvents.FROSTBITE_THROW, 2, 0.7), p -> {
 				if (t.danh(p, 8, false)) p.setTicksFrozen(Math.max(p.getTicksFrozen(), 200));
@@ -483,6 +467,7 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien dongBang(Tran t) {
+		if (BangVuong.ngauNhien()) return BangVuong.dongBang(t);
 		return Mau.vongNo(t, Mau.chan(t, 0, 0), 2, 22, 0x4FC3F7, c -> {
 			t.vat(Ve.khoi(t.w, "ice", c, 2.2), 30);
 			Ve.vo(t.w, c, Blocks.GLASS, 2, 0.5);
@@ -494,11 +479,12 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien quanTuyet(Tran t) {
+		if (BangVuong.ngauNhien() || BangVuong.phaBat()) return BangVuong.quanTuyet(t);
 		return Mau.goi(t, so(t, 3), 24, 0xE1F5FE, (i, c) -> t.goi(EntityTypes.FROSTBITE, "Lính Tuyết", c, 28, 6, 700, false, m -> cam(m, EquipmentSlot.HEAD, Items.IRON_HELMET), null));
 	}
 
 	// ---------- 7. Lôi Vũ Thiên Điểu ----------
-	private static void set(Tran t, Vec3 c) {
+	static void set(Tran t, Vec3 c) {
 		var b = EntityTypes.LIGHTNING_BOLT.create(t.w, EntitySpawnReason.EVENT);
 		if (b == null) return;
 		b.setVisualOnly(true); // không đốt, không gây sát thương
@@ -506,73 +492,9 @@ final class BoChieu {
 		t.w.addFreshEntity(b);
 	}
 
-	static Chieu.Dien thienLoi(Tran t) {
-		return Mau.vongNo(t, Mau.chan(t, 2, 6), 2.2, 24, 0xFFF176, c -> {
-			set(t, c);
-			Ve.hat(t.w, ParticleTypes.ELECTRIC_SPARK, c.add(0, 0.8, 0), 30, 1, 0.3);
-		}, p -> t.danh(p, 11, true));
-	}
-
-	static Chieu.Dien boNhao(Tran t) {
-		Chieu.Dien d = Mau.lao(t, 1, 26, 2.2, 22, 1.25, 0xFFEE58, ParticleTypes.ELECTRIC_SPARK, p -> t.danh(p, 14, false), null);
-		return new Chieu.Dien() {
-			@Override
-			public boolean tick(int i) {
-				if (d.tick(i)) return true;
-				t.choang(110, "Thiên Điểu cắm đầu xuống đất! Xông vào!");
-				return false;
-			}
-		};
-	}
-
-	static Chieu.Dien cuongPhong(Tran t) {
-		return i -> {
-			Vec3 c = t.boss.position();
-			if (i < 26) {
-				if (i % 4 == 0) for (ServerPlayer p : t.gan) Ve.vong(t.w, ParticleTypes.CLOUD, p.position(), 2.6 - 0.08 * i);
-				if (i % 8 == 0) Ve.am(t.w, c, SoundEvents.ENDER_DRAGON_FLAP, 3, 0.6 + i * 0.02);
-				return true;
-			}
-			Ve.am(t.w, c, SoundEvents.BREEZE_WIND_CHARGE_BURST, 3, 0.6);
-			for (ServerPlayer p : t.gan) {
-				Ve.hat(t.w, ParticleTypes.GUST, p.position().add(0, 0.5, 0), 3, 0.6, 0);
-				if (p.isShiftKeyDown()) { // ngồi thụp xuống thì bám được đất
-					p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Bạn bám chặt xuống đất!").withColor(0xA5D6A7));
-					continue;
-				}
-				t.danh(p, 6, false);
-				Tran.day(p, Mau.huong(c, p.position()).scale(1.1).add(0, 0.95, 0));
-			}
-			return false;
-		};
-	}
-
-	static Chieu.Dien luoiDien(Tran t) {
-		return Mau.tiaThang(t, () -> {
-			List<Vec3[]> v = new ArrayList<>();
-			for (ServerPlayer p : t.gan) {
-				if (v.size() >= 8) break;
-				Vec3 c = Mau.nen(t, p.position());
-				double g = t.rnd.nextDouble() * 180;
-				for (int k = 0; k < 2; k++) {
-					Vec3 h = Vec3.directionFromRotation(0, (float) (g + 90 * k));
-					v.add(new Vec3[] {c.subtract(h.scale(9)), h});
-				}
-			}
-			return v;
-		}, 18, 0.8, 24, 0xFFFF8D, ParticleTypes.ELECTRIC_SPARK, () -> Ve.am(t.w, t.boss.position(), SoundEvents.LIGHTNING_BOLT_IMPACT, 3, 1.3), p -> t.danh(p, 12, true));
-	}
-
-	static Chieu.Dien matBao(Tran t) {
-		Vec3 troi = Vec3.directionFromRotation(0, t.rnd.nextFloat() * 360).scale(0.09);
-		return Mau.anToan(t, 1, 3.6, 56, 100, 20, 0x81D4FA, "Trốn vào mắt bão và đi theo nó!", ParticleTypes.CLOUD, troi, p -> {
-			set(t, p.position());
-			t.danh(p, 8, true);
-		}, p -> {});
-	}
-
 	// ---------- 8. Hải Vương Đáy Vực ----------
 	static Chieu.Dien laoDinhBa(Tran t) {
+		if (HaiVuong.ngauNhien()) return HaiVuong.laoDinhBa(t);
 		return Mau.banLoat(t, () -> {
 			List<Vec3> v = new ArrayList<>();
 			for (ServerPlayer p : t.gan) if (v.size() < 5) v.add(p.position().add(0, 0.9, 0).subtract(t.bung()).normalize());
@@ -582,6 +504,10 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien xoayNuoc(Tran t) {
+		return HaiVuong.ngauNhien() ? HaiVuong.xoayNuoc(t) : xoayGoc(t);
+	}
+
+	static Chieu.Dien xoayGoc(Tran t) {
 		return Mau.hut(t, () -> t.bung(), 13, 24, 55, 0.2, 4.2, 0x00ACC1, ParticleTypes.BUBBLE, c -> {
 			Ve.hat(t.w, ParticleTypes.EXPLOSION, c, 6, 1.6, 0);
 			Ve.am(t.w, c, SoundEvents.TRIDENT_RIPTIDE_3, 3, 0.6);
@@ -592,6 +518,10 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien thuyAp(Tran t) {
+		return HaiVuong.khep(t, HaiVuong.ngauNhien() ? HaiVuong.bongBong(t) : thuyApGoc(t));
+	}
+
+	private static Chieu.Dien thuyApGoc(Tran t) {
 		return Mau.anToan(t, Math.max(2, (t.gan.size() + 1) / 2), 2.8, 64, 1, 5, 0x80D8FF, "Áp suất đang dồn lại! Chui vào bong bóng khí!", ParticleTypes.BUBBLE, null, p -> {
 			t.danh(p, 13, true);
 			hieu(t, p, MobEffects.MINING_FATIGUE, 80, 0);
@@ -599,24 +529,36 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien canVeSanHo(Tran t) {
+		if (HaiVuong.ngauNhien()) return HaiVuong.canVe(t);
 		return Mau.goi(t, so(t, 2), 24, 0x4DB6AC, (i, c) -> t.goi(EntityTypes.GUARDIAN, "Cận Vệ San Hô", c.add(0, 1, 0), 24, 5, 600, false, m -> {}, null));
 	}
 
 	static Chieu.Dien kinhNo(Tran t) {
+		if (HaiVuong.ngauNhien()) return HaiVuong.kinhNo(t);
 		return Mau.lao(t, 4, 15, 1.8, 18, 1.05, 0x00E5FF, ParticleTypes.BUBBLE, p -> t.danh(p, 13, false), null);
 	}
 
 	// ---------- 9. Thạch Vệ Tháp Cổ ----------
 	static Chieu.Dien chanDia(Tran t) {
+		if (ThachVe.ngauNhien()) return ThachVe.chanDia(t);
 		List<Chieu.Dien> ds = new ArrayList<>();
-		for (int i = 0; i < (t.gd >= 2 ? 3 : 2); i++) ds.add(Mau.song(t, () -> t.boss.position(), 12, 22, 0.55, 0xBA68C8, vun(Blocks.PURPUR_BLOCK), p -> {
-			t.danh(p, 12, false);
-			Tran.day(p, new Vec3(0, 0.5, 0));
-		}));
+		for (int i = 0; i < (t.gd >= 2 ? 3 : 2); i++) ds.add(songDat(t));
 		return Mau.noi(ds, 18);
 	}
 
+	/** Một sóng đất của Chấn Địa. */
+	static Chieu.Dien songDat(Tran t) {
+		return Mau.song(t, () -> t.boss.position(), 12, 22, 0.55, 0xBA68C8, vun(Blocks.PURPUR_BLOCK), p -> {
+			t.danh(p, 12, false);
+			Tran.day(p, new Vec3(0, 0.5, 0));
+		});
+	}
+
 	static Chieu.Dien muaTinhThe(Tran t) {
+		return ThachVe.ngauNhien() ? ThachVe.muaTinhThe(t) : muaRai(t);
+	}
+
+	static Chieu.Dien muaRai(Tran t) {
 		List<Vec3> c = Mau.chan(t, 3, 7);
 		return keoTheo(t, Mau.vongNo(t, c, 1.9, 24, 0xCE93D8, x -> {
 			Ve.hat(t.w, vun(Blocks.AMETHYST_BLOCK), x.add(0, 0.4, 0), 25, 0.8, 0.4, 0.8, 0.1);
@@ -625,6 +567,7 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien khienPhan(Tran t) {
+		if (ThachVe.ngauNhien() || ThachVe.phaBat()) return ThachVe.khienPhan(t);
 		return new Chieu.Dien() {
 			private final int bao = Mau.bao(t, 20);
 
@@ -648,13 +591,16 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien quangTru(Tran t) {
+		if (ThachVe.ngauNhien()) return ThachVe.quangTru(t);
 		return Mau.tiaXoay(t, 4, 13, 26, 90, 2.4, 0xEA80FC, ParticleTypes.END_ROD, p -> t.danh(p, 11, true));
 	}
 
 	static Chieu.Dien nemDa(Tran t) {
+		if (ThachVe.ngauNhien() || ThachVe.phaBat()) return ThachVe.nemDa(t);
+		int bao = Mau.bao(t, 22);
 		return i -> {
 			Vec3 a = t.dinh();
-			if (i < 22) {
+			if (i < bao) {
 				if (i % 3 == 0) Ve.hat(t.w, vun(Blocks.PURPUR_BLOCK), a.add(0, 0.6, 0), 10, 0.5, 0.1);
 				if (i == 0) Ve.am(t.w, a, SoundEvents.IRON_GOLEM_REPAIR, 2, 0.5);
 				return true;
@@ -676,6 +622,14 @@ final class BoChieu {
 
 	// ---------- 10. Kẻ Nuốt Ánh Sáng ----------
 	static Chieu.Dien songAm(Tran t) {
+		int dang = t.bienThe(3);
+		if (NuotSang.ngauNhien() && (dang == 1 || dang == 2 && t.gd >= 2)) {
+			Consumer<ServerPlayer> trung = p -> {
+				t.danh(p, 15, true);
+				Tran.day(p, Mau.huong(t.boss.position(), p.position()).scale(0.9).add(0, 0.35, 0));
+			};
+			return dang == 1 ? NuotSang.songXoay(t, trung) : NuotSang.songKep(t, trung);
+		}
 		return Mau.tiaThang(t, () -> {
 			List<Vec3[]> v = new ArrayList<>();
 			Vec3 a = t.boss.position();
@@ -690,14 +644,17 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien thetCam(Tran t) {
-		return Mau.dungYen(t, 44, 34, "ĐỨNG YÊN! Nó săn thứ gì cử động", p -> {
+		Consumer<ServerPlayer> trung = p -> {
 			Ve.duong(t.w, ParticleTypes.SCULK_SOUL, t.dinh(), p.position().add(0, 1, 0), 0.6);
 			Ve.am(t.w, p.position(), SoundEvents.WARDEN_ATTACK_IMPACT, 2, 0.8);
 			t.danh(p, 14, true);
-		});
+		};
+		if (NuotSang.ngauNhien()) return NuotSang.thetCam(t, trung);
+		return Mau.dungYen(t, 44, 34, "ĐỨNG YÊN! Nó săn thứ gì cử động", trung);
 	}
 
 	static Chieu.Dien nuotSang(Tran t) {
+		if (NuotSang.ngauNhien() || NuotSang.phaBat()) return NuotSang.nuotSang(t);
 		return new Chieu.Dien() {
 			private Vec3 h;
 			private final int bao = Mau.bao(t, 20);
@@ -754,6 +711,7 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien xucTu(Tran t) {
+		if (NuotSang.ngauNhien() && t.bienThe(3) != 0) return NuotSang.xucTu(t, t.bienThe(3));
 		List<Chieu.Dien> ds = new ArrayList<>();
 		double g = t.muc == null ? 0 : Ve.yaw(Mau.huong(t.boss.position(), t.muc.position())); // một tua luôn nhắm thẳng mục tiêu
 		for (int k = 0; k < 6; k++) ds.add(Mau.hangNo(t, t.boss.position(), Vec3.directionFromRotation(0, (float) (g + k * 60)), 6, 2.2, 1.5, 20, 6, 0x00897B, c -> {
@@ -768,13 +726,17 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien vucTham(Tran t) {
-		return Mau.hut(t, () -> t.boss.position(), 14, 26, 55, 0.2, 4.6, 0x004D40, ParticleTypes.SCULK_SOUL, c -> {
+		Consumer<Vec3> no = c -> {
 			Ve.hat(t.w, ParticleTypes.SONIC_BOOM, c.add(0, 1, 0), 3, 1.5, 0);
 			Ve.am(t.w, c, SoundEvents.WARDEN_ROAR, 3, 0.8);
-		}, p -> {
+		};
+		Consumer<ServerPlayer> trung = p -> {
 			t.danh(p, 17, true);
 			hieu(t, p, MobEffects.DARKNESS, 60, 0);
-		});
+		};
+		int dang = t.bienThe(3);
+		if (NuotSang.ngauNhien() && dang != 0) return dang == 1 ? NuotSang.baHoi(t, no, trung) : NuotSang.lechTam(t, no, trung);
+		return Mau.hut(t, () -> t.boss.position(), 14, 26, 55, 0.2, 4.6, 0x004D40, ParticleTypes.SCULK_SOUL, no, trung);
 	}
 
 	// ---------- 11. Diêm Vương Hoả Ngục ----------
@@ -798,6 +760,7 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien cotLua(Tran t) {
+		if (DiemVuong.ngauNhien()) return DiemVuong.cotLua(t);
 		List<Chieu.Dien> ds = new ArrayList<>();
 		for (int k = 0; k < 5; k++) for (ServerPlayer p : t.gan) if (ds.size() < 25) ds.add(cotLuaMot(t, p));
 		int n = Math.max(1, Math.min(t.gan.size(), 5));
@@ -805,6 +768,7 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien xichHon(Tran t) {
+		if (DiemVuong.ngauNhien() || DiemVuong.phaBat()) return DiemVuong.xich(t);
 		ServerPlayer xa = t.gan.stream().max(java.util.Comparator.comparingDouble(p -> p.distanceToSqr(t.boss))).orElse(null);
 		int bao = Mau.bao(t, 18);
 		return i -> {
@@ -839,6 +803,7 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien phanXet(Tran t) {
+		if (DiemVuong.ngauNhien() || DiemVuong.phaBat()) return DiemVuong.phanXet(t);
 		return Mau.anToan(t, Math.max(2, (t.gan.size() + 1) / 2), 2.4, 62, 1, 5, 0x18FFFF, "PHÁN XÉT! Đứng vào vòng lửa xanh!", ParticleTypes.FLAME, null, p -> {
 			t.danh(p, 17, true);
 			p.igniteForSeconds(5);
@@ -847,6 +812,8 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien thienThach(Tran t) {
+		int dang = t.bienThe(3);
+		if (DiemVuong.ngauNhien() && dang != 0) return DiemVuong.thienThach(t, dang);
 		List<Vec3> c = Mau.chan(t, 1, 7);
 		return keoTheo(t, Mau.vongNo(t, c, 3.4, 32, 0xFF6F00, x -> {
 			Ve.hat(t.w, ParticleTypes.EXPLOSION, x.add(0, 0.6, 0), 5, 1.3, 0);
@@ -858,8 +825,9 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien phanQuan(Tran t) {
+		if (DiemVuong.ngauNhien() || DiemVuong.phaBat()) return DiemVuong.phanQuan(t);
 		return Mau.goi(t, 2, 26, 0xFFD740, (i, c) -> {
-			if (i == 0) t.noi("Phán quan đâu, đóng dấu cho ta!");
+			if (i == 0) t.noi(LoiMoi.DIEM_C1);
 			t.goi(EntityTypes.WITHER_SKELETON, i == 0 ? "Phán Quan Trái" : "Phán Quan Phải", c, 45 + 15 * (t.gan.size() - 1), 8, 420, true, m -> {
 				Tran.dat(m, Attributes.SCALE, 1.15);
 				cam(m, EquipmentSlot.MAINHAND, Items.IRON_SWORD);
@@ -870,14 +838,23 @@ final class BoChieu {
 
 	// ---------- 12. Chúa Tể Hư Không ----------
 	static Chieu.Dien hoDen(Tran t) {
-		return Mau.hut(t, () -> Mau.nen(t, t.muc == null ? t.boss.position() : Mau.quanh(t, t.muc.position(), 2, 5)), 13, 26, 60, 0.21, 4.4, 0x7C4DFF, ParticleTypes.REVERSE_PORTAL, c -> {
+		return HuKhong.ngauNhien() ? HuKhong.hoDen(t) : hoDenGoc(t);
+	}
+
+	static Chieu.Dien hoDenGoc(Tran t) {
+		return Mau.hut(t, () -> HuKhong.tamDen(t), 13, 26, 60, 0.21, 4.4, 0x7C4DFF, ParticleTypes.REVERSE_PORTAL, denNo(t), p -> t.danh(p, 18, true));
+	}
+
+	static java.util.function.Consumer<Vec3> denNo(Tran t) {
+		return c -> {
 			Ve.hat(t.w, ParticleTypes.EXPLOSION_EMITTER, c.add(0, 1, 0), 1, 0, 0);
 			Ve.hat(t.w, ParticleTypes.REVERSE_PORTAL, c.add(0, 1, 0), 120, 0.5, 0.6);
 			Ve.am(t.w, c, SoundEvents.GENERIC_EXPLODE, 3, 0.5);
-		}, p -> t.danh(p, 18, true));
+		};
 	}
 
 	static Chieu.Dien xeKhong(Tran t) {
+		if (HuKhong.ngauNhien() && t.bienThe(3) != 0) return HuKhong.xeKhong(t, t.bienThe(3));
 		List<Chieu.Dien> ds = new ArrayList<>();
 		for (int dot = 0; dot < (t.gd >= 2 ? 3 : 2); dot++) ds.add(Mau.tiaThang(t, () -> {
 			List<Vec3[]> v = new ArrayList<>();
@@ -887,14 +864,23 @@ final class BoChieu {
 			}
 			return v;
 		}, 20, 0.8, 22, 0xB388FF, ParticleTypes.REVERSE_PORTAL, () -> Ve.am(t.w, t.boss.position(), SoundEvents.ENDERMAN_SCREAM, 3, 0.7), p -> t.danh(p, 14, true)));
-		return Mau.noi(ds, 24);
+		return HuKhong.that(t, 22, Mau.noi(ds, 24));
 	}
 
 	static Chieu.Dien daoTrongLuc(Tran t) {
-		return Mau.vongNo(t, Mau.chan(t, 1, 5), 2.8, 26, 0xD500F9, c -> {
+		if (HuKhong.ngauNhien() || HuKhong.phaBat()) return HuKhong.daoTrongLuc(t);
+		return Mau.vongNo(t, Mau.chan(t, 1, 5), 2.8, 26, 0xD500F9, daoNo(t), daoTrung(t));
+	}
+
+	static java.util.function.Consumer<Vec3> daoNo(Tran t) {
+		return c -> {
 			Ve.hat(t.w, ParticleTypes.PORTAL, c.add(0, 1, 0), 50, 1.2, 0.8);
 			Ve.am(t.w, c, SoundEvents.SHULKER_SHOOT, 2, 0.5);
-		}, p -> {
+		};
+	}
+
+	static java.util.function.Consumer<ServerPlayer> daoTrung(Tran t) {
+		return p -> {
 			hieu(t, p, MobEffects.LEVITATION, 34, 3);
 			t.nen(i -> {
 				if (!t.trongTran(p)) return false;
@@ -906,13 +892,14 @@ final class BoChieu {
 				p.fallDistance = 0;
 				return false;
 			});
-		});
+		};
 	}
 
 	static Chieu.Dien phanThan(Tran t) {
 		return new Chieu.Dien() {
 			private int chet;
 			private float mau;
+			private final int bao = Mau.bao(t, 18);
 			private final List<Mob> bong = new ArrayList<>();
 
 			@Override
@@ -921,11 +908,11 @@ final class BoChieu {
 					Ve.am(t.w, t.boss.position(), SoundEvents.ILLUSIONER_MIRROR_MOVE, 3, 0.6);
 					for (ServerPlayer p : t.gan) p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Phân thân! Chỉ một kẻ là thật, đánh nhầm thì nổ").withColor(0xB388FF));
 				}
-				if (i < 18) {
+				if (i < bao) {
 					if (i % 3 == 0) Ve.hat(t.w, ParticleTypes.REVERSE_PORTAL, t.bung(), 30, 1, 0.2);
 					return true;
 				}
-				if (i == 18) {
+				if (i == bao) {
 					mau = t.tyLeMau(); // so theo tỷ lệ: có người mới vào đánh thì máu boss tăng
 					Vec3 giua = t.muc == null ? t.boss.position() : t.muc.position();
 					List<Vec3> cho = new ArrayList<>();
@@ -934,7 +921,7 @@ final class BoChieu {
 						if (Math.abs(x.y - giua.y) < 3 && t.trong(x) && cho.stream().allMatch(y -> y.distanceTo(x) > 2.5)) cho.add(x);
 					}
 					if (cho.isEmpty()) return false;
-					Vec3 that = cho.remove(t.rnd.nextInt(cho.size()));
+					Vec3 that = HuKhong.chonThat(t, cho, giua);
 					t.dich(that);
 					t.boss.setCustomNameVisible(false);
 					for (Vec3 c : cho) {
@@ -948,10 +935,12 @@ final class BoChieu {
 						if (m != null) bong.add(m);
 					}
 				}
+				HuKhong.nhipPhanThan(t, i - bao, bong);
 				boolean timRa = t.tyLeMau() < mau - 0.0005f;
 				if (i < 200 && !timRa && chet < bong.size()) return true;
+				if (timRa && HuKhong.phaBat()) HuKhong.timRa(t, bong);
+				else if (timRa) t.choang(50, "Tìm ra rồi! Hư Không khựng lại!");
 				dut();
-				if (timRa) t.choang(50, "Tìm ra rồi! Hư Không khựng lại!");
 				return false;
 			}
 
@@ -966,10 +955,14 @@ final class BoChieu {
 
 	static Chieu.Dien supDo(Tran t) {
 		Vec3 troi = Vec3.directionFromRotation(0, t.rnd.nextFloat() * 360).scale(0.07);
+		return HuKhong.ngauNhien() ? HuKhong.supDo(t, troi) : supDoKieu(t, troi, new Mau.Troi() {});
+	}
+
+	static Chieu.Dien supDoKieu(Tran t, Vec3 troi, Mau.Troi kieu) {
 		return Mau.anToan(t, Math.max(1, t.gan.size() / 2), 3.4, 60, 120, 20, 0xFFFFFF, "Hư không đang sụp! Bám theo vòng sáng!", ParticleTypes.REVERSE_PORTAL, troi, p -> {
 			t.danh(p, 9, true);
 			Ve.hat(t.w, ParticleTypes.SCULK_SOUL, p.position().add(0, 1, 0), 10, 0.4, 0.02);
-		}, p -> {});
+		}, p -> {}, kieu);
 	}
 
 	// ---------- Hiệu ứng quanh thân ----------

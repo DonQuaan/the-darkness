@@ -5,6 +5,7 @@ Mọi bản của The Darkness, mới nhất ở trên. Mỗi bản mở đầu 
 
 | Bản | Ngày | Loại | Điểm chính | Mod của người khác |
 |---|---|---|---|---|
+| [v1.4.4](#v144--2026-12-26) | 2026-12-26 | Vừa | 12 boss có tính khí, biến thể chiêu, đòn giả, khoảng thở, cách phá riêng và trí nhớ về thói quen người chơi; nội dung boss 1.5 nằm sau công tắc tắt sẵn. | server 172 (+0, −0) · client 219 (+0, −0) |
 | [v1.4.3](#v143--2026-12-26) | 2026-12-26 | Vừa | 12 boss nói giọng phản diện có màu riêng; jar công khai không còn phần nối về server riêng; nền cho các hệ 1.5 nằm sẵn sau công tắc tắt. | server 172 (+0, −0) · client 219 (+0, −0) |
 | [v1.4.1](#v141--2026-12-26) | 2026-12-26 | Vừa | Cường Hoá tới +10, đá rune có tác dụng trở lại, boss và raid thưởng sách và đá, raid thưa dần. | server 172 (+0, −0) · client 219 (+0, −0) |
 | [v1.4.0](#v140--2026-12-26) | 2026-12-26 | Lớn | Một mod The Darkness thay 11 mod, thêm Lì Đòn, 10 bản vẽ, lớp máy farm. | server 172 (+0, −0) · client 219 (+0, −0) |
@@ -36,6 +37,64 @@ Mọi bản của The Darkness, mới nhất ở trên. Mỗi bản mở đầu 
 | [v0.4.0](#v040--2026-12-22) | 2026-12-22 | Nhỏ | Tạo sẵn 20 chunk quanh người chơi; sửa lỗi danh sách trắng làm container thoát. | không đếm được (danh sách mod không nằm trong kho ở bản này) |
 | [v0.3.0](#v030--2026-12-22) | 2026-12-22 | Lớn | Chuyển từ Paper sang Fabric 26.4.1 với bộ mod server, giữ thế giới cũ. | server 11 (theo lời ghi của bản; tệp mod không nằm trong kho) · client không ghi |
 | [v0.2.0](#v020--2026-12-22) | 2026-12-22 | Lớn | Server Paper 26.4.1 chạy trên Cloudflare Containers, nhập thế giới đang chơi, có trang quản trị bật, tắt, lưu. | server 1 (plugin Chunky) · client 0 |
+
+## v1.4.4 · 2026-12-26
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Vừa: khung trận boss của nâng cấp 1.5 và nội dung 1.5 của 12 boss sẵn có, tất cả sau công tắc tắt. Bản mã nguồn, chưa phát hành lên server |
+| Điểm chính | 12 boss có tính khí, biến thể chiêu, đòn giả, khoảng thở, cách phá riêng và trí nhớ về thói quen người chơi; nội dung boss 1.5 nằm sau công tắc tắt sẵn. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 172 (+0, −0) · client 219 (+0, −0) |
+| Mod tự viết | the-darkness 1.4.3 → 1.4.4 |
+| Mã nguồn | 336 tệp Java, 66.166 dòng (+15.307 so với 1.4.3) |
+| Người chơi phải cài lại gói | Không |
+| Thế giới | Giữ nguyên |
+
+**English summary:** The boss fight framework of the 1.5 upgrade is in place, and all twelve existing bosses have their 1.5 content: three moods per fight, two or three variants of every attack with a distinct tell, a feint from phase two, breathing windows after big attacks, one unique counter-play each that stuns the boss, and a memory of how each player tends to dodge that the boss occasionally uses and comments on. Stuns now follow one rule set (four to six seconds, forty-five seconds of immunity afterwards, bonus damage capped at three percent of the boss's health). The 1.5 boss content sits behind switches that default to off; with all of them off, a server running this build behaves as in 1.4.3 apart from the few changes listed under "Thay đổi" (player profile safety on rollback, one replaced boss line). This is a source milestone that has not been deployed to the server.
+
+### Thêm
+- Server: luật choáng chung cho mọi boss (công tắc `boss15.choang`): choáng 4-6 giây, sau đó miễn choáng 45 giây có dấu hiệu nhìn thấy, phần sát thương cộng thêm của một lần choáng không quá 3 % máu tối đa của boss.
+- Server: ngẫu nhiên có kiểm soát (công tắc `boss15.ngaunhien`): chiêu rút từ túi xáo có trọng số (không chiêu nào ra quá hai lần liền, không chiêu nào vắng quá lâu), nhịp nghỉ lệch khoảng 20 %, mỗi trận boss bốc một trong ba tính khí và lộ ra qua câu ra mắt, mỗi chiêu có 2-3 biến thể với dấu hiệu riêng, từ giai đoạn 2 có đòn giả (nhiều nhất một lần trong bốn chiêu).
+- Server: khoảng thở và cách phá riêng (công tắc `boss15.pha`): sau chiêu lớn boss đứng thở 3-6 giây; mỗi boss có một cách phá làm nó choáng theo luật chung. Ví dụ: đốt mây bào tử của Mộc Tinh, đỡ khiên đúng lúc với Tướng Quân, dụ Heo Vương đâm cột đá, cãi án oan với Diêm Vương.
+- Server: đòn chém thường có động tác vung báo trước 24 nhịp (công tắc `boss15.khung`).
+- Server: bộ nhớ thói quen `ThoiQuen` (công tắc `thoiquen`): ghi hướng né, khoảng cách, đội hình, mốc uống thuốc, việc chạy tới cứu bạn, cách dùng khiên, ai gục đầu, ai đánh đầu; lưu theo thế giới; mẫu cũ nhạt dần sau mỗi 3 trận. Boss dùng thói quen đã thuộc với xác suất tăng dần, không quá 70 %, và nói một câu Lời Đoán khi dùng.
+- Server: lời mới của 12 boss cho Lời Đoán, lúc bị phá, hết choáng, phá hụt, đoán sai và lúc thở (công tắc `boss15.loi`).
+- Server: bốn công tắc mới, đều tắt sẵn: `thoiquen`, `boss15.choang`, `boss15.ngaunhien`, `boss15.pha`. Lệnh quản trị `dq15-thoiquen xem|xoa <tên>`.
+- Công cụ: bài tự kiểm `dq15-tukiem-thoiquen`, một ca tự kiểm riêng cho từng boss (`dqboss-tukiem <mã boss>`), ca đo nhịp trúng thật của mọi chiêu.
+
+### Thay đổi
+- Server: sau khi lùi về bản cũ rồi lên lại, hồ sơ người chơi được giữ chắc hơn: tệp giữ luôn là bản nhiều tiến độ nhất, bản kém hơn được cất riêng chứ không bị ghi đè; lệnh `dq15-hoso nhap <tên> bansao` từ chối khi hồ sơ đang có dữ liệu trừ khi thêm `de`, và hồ sơ sắp bị thay luôn được cất lại trước.
+- Server (sau `boss15.vang`): chỉ hồi sinh ở bệ của trận khi chết trong phạm vi trận; bệ phải có lối đi ra.
+- Server (sau `boss15.khung`): năm chiêu còn báo trước dưới 24 nhịp nay đủ 24.
+- Câu hài cũ của Diêm Vương trong một chiêu được thay bằng câu đúng giọng mới.
+- Công cụ: `mod/build.sh` chỉ dọn jar của chính mod trong thư mục ra; bộ soát jar công khai bắt thêm Netty, địa chỉ mạng, kênh không đồng bộ, `Runtime.exec` và `loadLibrary`.
+
+### Sửa lỗi
+- Không có lỗi nào của bản đang chạy trên server được sửa ở bản này; các lỗi tìm ra khi tự kiểm đều nằm trong mã mới, sau công tắc tắt.
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| the-darkness | 1.4.3 | 1.4.4 |
+| Công tắc | 35 | 39 (4 mục mới tắt sẵn) |
+| dq-boss.json `choangItNhatGiay`, `choangNhieuNhatGiay` | — | 4, 6 |
+| dq-boss.json `choangMienGiay`, `choangThoGiay`, `choangTranPhanTram` | — | 45, 4, 3 |
+| Trần xác suất boss dùng thói quen | — | 70 % (mỗi boss một trần riêng thấp hơn hoặc bằng) |
+| Tỉ lệ đòn giả | — | mặc định 10 %, tối đa 30 % |
+| Tệp mới trong thế giới | — | `quantri/thuocbai.json` (chỉ khi bật `thoiquen`) |
+| Minecraft · Fabric loader | 26.4.1 · 0.20.1 | 26.4.1 · 0.20.1 |
+| RAM · loại máy chứa | 8G · standard-4 | 8G · standard-4 |
+
+### Ghi chú kỹ thuật
+- Thứ tự bật công tắc: `boss15.pha` chỉ nên bật cùng `boss15.loi` (lời boss lúc sắp thua nhắc tới cách phá); `boss15.ngaunhien` kèm `thoiquen` thì boss mới dùng thói quen. Cách phá luôn theo luật choáng chung, kể cả khi `boss15.choang` tắt.
+- Một quyết định của một chiêu chỉ bốc xác suất đoán một lần, dù sân có bao nhiêu người, để trần 70 % không bị cộng dồn theo số người.
+- Bộ xếp lời chỉ cho một câu mỗi 8 giây. Vì vậy vài câu ngắn hạn (lời lúc hết choáng 4 giây, lời đoán sai ngay sau một Lời Đoán) hiếm khi được nói khi chơi thật.
+- Phần chưa làm của từng boss (đòn chém đổi hình theo biến thể, các ý tính khí về tốc độ và chỗ đứng, vài loại thói quen chưa có trong sổ) để lại cho các bản sau.
+- Chưa thử với người chơi thật: mọi cơ chế mới mới qua bài tự kiểm với người giả; hình và tiếng của dấu hiệu chưa ai nhìn trên màn hình.
+
+---
 
 ## v1.4.3 · 2026-12-26
 

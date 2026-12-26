@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
 import java.util.function.ToIntFunction;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Câu cho các thời điểm sau công tắc boss15.loi, nguyên văn từ tài liệu giọng 12 boss cũ. Câu đánh hụt và câu cần dữ liệu chưa đo được
@@ -19,6 +20,311 @@ import java.util.function.ToIntFunction;
 final class LoiMoi {
 	/** Năm thời điểm: dính đòn, có người gục, cả nhóm rời sân, quay lại, sắp thua. */
 	record Kho(List<LoiBoss.Cau> dinh, List<LoiBoss.Cau> guc, List<LoiBoss.Cau> roi, List<LoiBoss.Cau> ve, List<LoiBoss.Cau> thua) {}
+
+	/** Một Lời Đoán: khoá thói quen, giá trị (null: giá trị nào cũng được), câu kèm điều kiện số người. */
+	record Doan(String khoa, @Nullable String giaTri, LoiBoss.Cau cau) {}
+
+	/** Phần riêng từng boss: câu ra mắt theo tính khí, Lời Đoán và các lời phụ. */
+	record Phu(Map<TinhKhi, List<LoiBoss.Cau>> raMat, List<Doan> doan, List<LoiBoss.Cau> pha, List<LoiBoss.Cau> hetChoang,
+			List<LoiBoss.Cau> phaHut, List<LoiBoss.Cau> doanSai, List<LoiBoss.Cau> tho) {
+		static final Phu RONG = new Phu(Map.of(), List.of(), List.of(), List.of(), List.of(), List.of(), List.of());
+	}
+
+	/** Mã boss -> phần riêng; boss chưa khai thì rỗng. */
+	static final Map<String, Phu> PHU = new HashMap<>();
+
+	static final String THACH_THO_CHAN = "Tay kẹt. Không đổi gì.";
+	static final String THACH_THO_TRU = "Đèn nguội. Tháp vẫn nặng.";
+	static final String HU_THO_DEN = "Đoạn này ta đứng yên. Ta vốn đứng yên ở đoạn này.";
+	static final String HU_THO_GUONG = "Ngươi chọn đúng. Một trong bốn, đừng tự hào.";
+	static final String HU_THO_SUP = "Trời đã sập. Ngươi còn đứng. Lạ... [nhiễu]không lạ[/].";
+	static final String HU_PHA_1 = "Ta... đang [nhiễu]rơi[/]. Đoạn này không có trong sách.";
+	static final String HU_PHA_2 = "Lại rơi. Vậy là nhánh này có thật.";
+	static final String HU_PHA_3 = "{ten} đi vòng ra sau ta. Ta đã thấy, và đã mặc kệ.";
+
+	static final String MOC_THO_MAM = "Vội gì. Ta chỉ đang nghe đất uống nước.";
+	static final String MOC_THO_RE = "Ta cúi xuống xem gốc. Không phải cúi trước ngươi.";
+	static final String DIEU_THO_HUT = "Đất. Thứ ngươi gọi là nhà. Thấp thật.";
+	static final String DIEU_THO_TRUNG = "Ta đứng đây một nhịp, cho ngươi nhìn gần.";
+	static final String DIEU_THO_BAO = "Bão cũng phải lấy hơi. Đừng tưởng đó là [nghiêng]cơ hội[/].";
+	static final String DIEU_PHA_1 = "Sét của ta... nghe lời một [nhấn]cọc đồng[/]?";
+	static final String DIEU_PHA_2 = "Được. Ngươi học được một trò. Bầu trời có nhiều trò hơn.";
+	static final String DIEU_PHA_3 = "{ten} cứ nép vào cái cọc ấy. Ta sẽ đi đường khác.";
+	static final String TUONG_THO_XUNG = "Mỗ đứng lại, nghe xem ai còn bước.";
+	static final String TUONG_THO_XU = "Sắt im rồi. Để mỗ nghe còn mấy nhịp thở.";
+	static final String THO_MO_DEN = "Mồi đèn. Đừng lại gần.";
+
+	static final String HAI_THO_XOAY = "Bản vương nghỉ một nhịp. Nước vẫn ép ngươi.";
+	static final String HAI_THO_AP = "Lại gần đi. Bản vương muốn nghe xem ai còn thở.";
+	static final String HAI_THO_KINH = "Bản vương ngồi xuống không phải vì [nghiêng]mệt[/]. Đáy là chỗ của vua.";
+
+	static final String NUOT_THO_VUC = "Ta đang chọn xem tắt ngọn nào trước.";
+	static final String NUOT_THO_HUT = "Chỗ này còn hơi người. Ngươi [nghiêng]học nhanh[/] hơn ta tính.";
+	static final String NUOT_PHA_1 = "Ngươi giấu sáng sau lưng. Được. Ta sẽ tắt từng cái, [nhấn]trước mặt ngươi[/].";
+	static final String NUOT_PHA_2 = "Lại đèn sau lưng. {ten} bày ra trò này. Ta tắt {ten} trước.";
+	static final String NUOT_PHA_3 = "Nhiều đèn thế kia. Ngươi định [nhiễu]giấu ta[/] cái gì?";
+
+	static final String BANG_THO_BAO = "Cho ta một lát. Kết quả này đáng ghi lại.";
+	static final String BANG_THO_LINH = "Mẫu ấy ta giữ ba trăm năm. Không sao.";
+
+	static final String HEO_THO_CHAN = "Đứng gần thế. Ngươi tưởng ta mệt thật à?";
+	static final String HEO_THO_NHAM = "Nóng không? Ta sống ở đây.";
+
+	static final String DIEM_C1 = "Trái ghi tội. Phải thi hành. Bản toà chỉ việc nhìn.";
+	static final String DIEM_K1 = "Bản toà nghị án. Bị cáo chờ.";
+	static final String DIEM_K2 = "Xích hụt. Tên ngươi vẫn nằm trong hồ sơ.";
+	static final String DIEM_K3 = "Phán quan ngã. Bản án [đậm]không ngã theo[/].";
+	static final String DIEM_P1 = "Bác... Không. [đậm]Chấp nhận kháng nghị[/].";
+	static final String DIEM_P2 = "Nhận tội nhanh thế. Bản toà chưa kịp chuẩn bị.";
+	static final String DIEM_P3 = "Hết hạn trả lời. Im lặng cũng là một lời khai.";
+
+	static {
+		// phản ứng khi cãi án nói thẳng từ DiemVuong (ngay sau câu tuyên án, bộ xếp sẽ bỏ) nên pha, phaHut để trống
+		PHU.put("diem_vuong", new Phu(
+				Map.of(TinhKhi.HUNG_HANG, List.of(c("Miễn tranh tụng. [tiêu-đề]Thi hành ngay.[/]"),
+								c("[tiêu-đề]Án đã có trước khi ngươi bước vào.[/]")),
+						TinhKhi.MUU_MO, List.of(c("[tiêu-đề]Bị cáo cứ nói.[/] Mỗi bước chân của ngươi đều là lời khai."),
+								c("Bản toà để ngỏ một lối. [tiêu-đề]Hãy tự hỏi vì sao.[/]")),
+						TinhKhi.THU_THE, List.of(c("[tiêu-đề]Phiên này sẽ dài.[/] Bản toà có thừa thời gian để chờ ngươi."),
+								c("[tiêu-đề]Mời bị cáo đứng đúng chỗ.[/] Chưa tới lượt ngươi."))),
+				List.of(new Doan("huong_ne", "trai", c("Hồ sơ ghi {ten} né [gạch]bên trái[/], {so} lần trên mười.")),
+						new Doan("huong_ne", "phai", c("Hồ sơ ghi {ten} né [gạch]bên phải[/]. Bản toà đã cho chặn.")),
+						new Doan("huong_ne", "lui", c("{ten} chạy lùi khi lửa tới. Kẻ có tội thường nhìn phía sau.")),
+						new Doan("moc_thuoc", null, c("{ten} xin hoãn án bằng một bình thuốc, lúc còn {so} tim. Bác.")),
+						new Doan("khoang_cach", "xa", nhom("{ten} đứng xa nhất {so} lần. Xích này rèn cho kẻ đứng xa.")),
+						new Doan("guc_dau", null, nhom("Nhân chứng đều khai: {ten} gục đầu tiên, {so} phiên rồi.")),
+						new Doan("don_quai", null, nhom("{ten} bỏ bạn để đánh riêng Phán Quan. Đã ghi vào hồ sơ.")),
+						new Doan("cuu_ngay", "co", nhom("{ten} sẽ chạy tới đỡ bạn. Tình nghĩa cũng là [gạch]tình tiết tăng nặng[/].")),
+						new Doan("vao_vong", "muon", nhom("{ten} vào vòng lửa xanh sau cùng {so} lần. Muộn là lời thú tội."))),
+				List.of(),
+				List.of(),
+				List.of(),
+				List.of(c("Lời khai mới. Hồ sơ được [gạch]sửa đổi[/].")),
+				List.of(c(DIEM_K1), c(DIEM_K2), c(DIEM_K3))));
+		PHU.put("bang_vuong", new Phu(
+				Map.of(TinhKhi.HUNG_HANG, List.of(nhom("[tiêu-đề]Mời quý vị vào phòng mẫu.[/] Ta làm nhanh thôi."),
+								c("[tiêu-đề]Thí nghiệm bắt đầu.[/] {so} sinh vật ấm, một căn phòng lạnh.")),
+						TinhKhi.MUU_MO, List.of(c("Ta đã viết sẵn kết luận. [tiêu-đề]Ngươi chỉ cần diễn lại.[/]"),
+								nhom("Một người trong quý vị sẽ làm hỏng tất cả. [tiêu-đề]Ta biết tên.[/]")),
+						TinhKhi.THU_THE, List.of(c("[tiêu-đề]Cái lạnh không tấn công ai.[/] Nó chỉ chờ."),
+								nhom("[tiêu-đề]Ta có thời gian.[/] Quý vị chỉ có thân nhiệt."))),
+				List.of(new Doan("huong_ne", "trai", c("Ghi chú: {ten} né trái {so} phần trăm số lần. Mẫu rất ổn định.")),
+						new Doan("huong_ne", "phai", c("{ten} lệch phải, đều đặn. Ta quý những mẫu [nghiêng]không biết học[/].")),
+						new Doan("huong_ne", "lui", c("{ten} lùi khi cọc băng mọc lên. Phản xạ của loài nhỏ bé.")),
+						new Doan("moc_thuoc", null, c("{ten} chữa thương ở mốc {so} tim. Con người chính xác nhất khi sợ.")),
+						new Doan("khoang_cach", "xa", c("{ten} đứng xa quan sát. Đó là việc của ta, không phải của ngươi.")),
+						new Doan("doi_hinh", "chum", nhom("Quý vị đứng chụm để tìm hơi ấm. Cảm động, và tiện cho ta.")),
+						new Doan("guc_dau", null, nhom("{so} trận, mẫu {ten} vỡ trước tiên. Lạ là quý vị vẫn mang theo.")),
+						new Doan("cuu_ngay", null, nhom("{ten} bỏ chỗ ấm để cứu người. Thất bại cao thượng vẫn là thất bại."))),
+				List.of(),
+				List.of(c("Ta sẽ gọi đó là sai số.")),
+				List.of(c("Vung đúng ý, sai thời điểm. Một mẫu đẹp.")),
+				List.of(c("Ngoại lệ. Ta không thích [nghiêng]ngoại lệ[/].")),
+				List.of(c(BANG_THO_BAO), c(BANG_THO_LINH))));
+		PHU.put("heo_vuong", new Phu(
+				Map.of(TinhKhi.HUNG_HANG, List.of(c("[tiêu-đề]Chạy đi.[/] Ta để ngươi đi trước ba hơi thở."),
+								nhom("[tiêu-đề]Ta ngửi thấy {so} nỗi sợ.[/] Có một cái còn rất mới.")),
+						TinhKhi.MUU_MO, List.of(nhom("Ta chưa chọn ai cả. [tiêu-đề]Để bầy tự đẩy ra một kẻ.[/]"),
+								dong("[tiêu-đề]Bầy đông thật.[/] Kẻ nào đứng rìa ngoài, kẻ đó là của ta."),
+								motMinh("[tiêu-đề]Con mồi đi lẻ.[/] Bầy của ngươi bỏ ngươi từ lúc nào?")),
+						TinhKhi.THU_THE, List.of(c("[tiêu-đề]Đã vào hang ta thì nói khẽ thôi.[/]"),
+								c("[tiêu-đề]Ta không đói.[/] Đó mới là tin xấu cho ngươi."))),
+				List.of(new Doan("huong_ne", "trai", c("{ten} bẻ sang trái {so} lần rồi. Con mồi nào cũng có một lối.")),
+						new Doan("huong_ne", "phai", c("Dấu chân {ten} lệch phải, {so} vết. Ta đọc dấu chân giỏi lắm.")),
+						new Doan("huong_ne", "lui", c("{ten} lùi thẳng lưng, {so} lần trên mười. Lùi thế là tự vào góc.")),
+						new Doan("huong_ne", "ap_vao", c("{ten} hay lao thẳng vào ta. Can đảm, hoặc không biết ngửi nguy hiểm.")),
+						new Doan("moc_thuoc", null, c("Tới {so} tim, {ten} khát. Con mồi khát quên nhìn quanh.")),
+						new Doan("khoang_cach", "xa", nhom("{ten} đứng xa bầy nhất. Ngươi vừa tự chọn giúp ta.")),
+						new Doan("guc_dau", null, nhom("Mùi của {ten} ta thuộc nhất. {so} trận ngã đầu tiên.")),
+						new Doan("doi_hinh", "tan", nhom("Bầy này cứ sợ là tản. Ta chỉ cần giậm chân [đậm]một cái[/]."))),
+				List.of(c("Hòn đá ấy... [đậm]ngươi đặt ta vào đó[/].")),
+				List.of(c("Con mồi biết đặt bẫy. Lâu rồi ta mới gặp.")),
+				List.of(c("Vội thế. Ta còn chưa chọn đường.")),
+				List.of(c("Mùi này lừa ta. Khá.")),
+				List.of(c(HEO_THO_CHAN), c(HEO_THO_NHAM))));
+		PHU.put("nuot_sang", new Phu(
+				Map.of(TinhKhi.HUNG_HANG, List.of(c("Ta đợi đủ lâu rồi. [tiêu-đề]Ngọn nào cũng phải tắt.[/]"),
+								c("Ngươi mang sáng xuống tận đây. [tiêu-đề]Để lại hết cho ta.[/]")),
+						TinhKhi.MUU_MO, List.of(c("Tắt đèn rồi. [tiêu-đề]Tới lượt ngươi trốn.[/]"),
+								c("Ta sẽ nhắm mắt đếm. [tiêu-đề]Ngươi có tin ta không?[/]")),
+						TinhKhi.THU_THE, List.of(c("[tiêu-đề]Ai động đậy trước thì thua.[/] Ta chưa thua bao giờ."),
+								c("[tiêu-đề]Đừng nhúc nhích.[/] Luật hôm nay chỉ có một dòng ấy."))),
+				List.of(new Doan("huong_ne", "trai", c("{ten} sắp chạy sang [nhấn]trái[/]. Ta đã lấy hết sáng ở bên ấy.")),
+						new Doan("huong_ne", "phai", c("{ten} sắp chạy sang [nhấn]phải[/]. Bên ấy ta đã đứng chờ.")),
+						new Doan("dung_yen", "nhuc", c("{ten} động đậy {so} lần lúc phải đứng yên. Không ai nhắc ngươi sao?")),
+						new Doan("moc_thuoc", null, c("Chút sáng trong bình thuốc tố cáo {ten}, đúng lúc còn {so} tim.")),
+						new Doan("khoang_cach", "xa", nhom("{ten} lại đứng xa nhất. Chỗ xa nhất cũng là chỗ [nghiêng]tối nhất[/].")),
+						new Doan("xoay_lan", "co", c("{ten} cứ quay đầu tìm ta. Ta chỉ cần cái lưng ngươi.")),
+						new Doan("guc_dau", null, nhom("{so} trận, {ten} tắt trước tiên. Ta nhớ đủ từng trận.")),
+						new Doan("cuu_ngay", "co", nhom("{ten} sẽ chạy tới cứu bạn, như {so} lần trước. Ta đứng sẵn ở đó.")),
+						new Doan("doi_hinh", "chum", nhom("Các ngươi đứng sát vào nhau. Một tiếng gọi của ta là đủ."))),
+				List.of(c(NUOT_PHA_1)),
+				List.of(),
+				List.of(),
+				List.of(c("Ngươi đổi hướng. Tốt. Giờ ta biết cả hai hướng.")),
+				List.of(c(NUOT_THO_VUC), c(NUOT_THO_HUT))));
+		PHU.put("hai_vuong", new Phu(
+				Map.of(TinhKhi.HUNG_HANG, List.of(c("Nước đã quá đầu ngươi rồi. [tiêu-đề]Bản vương không cần đợi nữa.[/]"),
+								c("Đáy đã gần. [tiêu-đề]Ngươi tự xuống, hay chìm xuống?[/]")),
+						TinhKhi.MUU_MO, List.of(c("[tiêu-đề]Kẻ thông minh bơi thẳng vào lưới.[/] Bản vương thích kẻ thông minh."),
+								c("Cứ nhìn mặt nước đi. [tiêu-đề]Dòng bên dưới đang nhìn lại.[/]")),
+						TinhKhi.THU_THE, List.of(c("[tiêu-đề]Đại dương không đuổi theo ai.[/] Nó đợi."),
+								c("Cứ đánh. [tiêu-đề]Bản vương nghe hơi ngươi cạn dần.[/]"))),
+				List.of(new Doan("huong_ne", "trai", c("{ten} sẽ bơi sang [nhấn]trái[/]. Đinh ba của bản vương đã nằm đợi bên ấy.")),
+						new Doan("huong_ne", "phai", c("{ten} sẽ bơi sang [nhấn]phải[/]. Nước bên ấy sâu hơn ngươi tưởng.")),
+						new Doan("moc_thuoc", null, c("Bọt thuốc của {ten} nổi lên ở {so} tim. Bản vương chỉ việc đợi bọt.")),
+						new Doan("guc_dau", null, nhom("{so} trận, {ten} hết hơi trước tiên. Bản vương chỉ ngồi đợi.")),
+						new Doan("bong_gan", "co", c("{ten} chui vào bong bóng gần nhất {so} lần. Bản vương đã đặt nó ở đấy."))),
+				List.of(c("Nước ở đây... [nhấn]nông quá[/]. Ngươi đã kéo bản vương lên từ lúc nào?")),
+				List.of(),
+				List.of(),
+				List.of(c("Ngươi rẽ ngược dòng. Bản vương có thừa thì giờ để xem lại.")),
+				List.of(c(HAI_THO_XOAY), c(HAI_THO_AP), c(HAI_THO_KINH))));
+		PHU.put("tuong_quan", new Phu(
+				Map.of(TinhKhi.HUNG_HANG, List.of(c("[tiêu-đề]Mỗ nghe đủ rồi.[/] Kẻ bước nặng nhất, mỗ tới trước."),
+								nhom("Khiên nào ở đây kêu to nhất? [tiêu-đề]Mỗ gõ thử từng tấm.[/]")),
+						TinhKhi.MUU_MO, List.of(nhom("[tiêu-đề]Có kẻ vừa nín thở.[/] Mỗ sẽ không nói đó là ai."),
+								c("[tiêu-đề]Mỗ sẽ gõ một tiếng giả.[/] Ngươi cứ tin tai mình xem.")),
+						TinhKhi.THU_THE, List.of(c("[tiêu-đề]Mỗ không cần mắt.[/] Cứ rút kiếm, mỗ nghe được cả tiếng vỏ."),
+								c("[tiêu-đề]Đêm này lặng lắm.[/] Ngươi thở một hơi, mỗ biết thêm một điều."))),
+				List.of(new Doan("huong_ne", "trai", c("Đế giày {ten} miết sang trái, {so} lần. Mỗ quen tiếng ấy rồi.")),
+						new Doan("huong_ne", "phai", c("Bên phải của {ten} sột soạt trước khi cả người kịp động.")),
+						new Doan("huong_ne", "lui", c("Gót {ten} lùi trước, mũi chân theo sau. Tiếng của kẻ sắp chạy.")),
+						new Doan("moc_thuoc", null, c("Tiếng nút bình của {ten} bật ở {so} tim. Mỗ thuộc tiếng ấy.")),
+						new Doan("khoang_cach", "xa", nhom("{ten} đứng xa quá. Bạn ngươi gọi, chỉ có mỗ nghe.")),
+						new Doan("do_ne", "khien_som", c("Khiên của {ten} kẽo kẹt {so} lần trước khi mỗ động. Sớm quá.")),
+						new Doan("guc_dau", null, nhom("{so} trận, tiếng giáp đổ đầu tiên là của {ten}. Nghe mãi thành quen.")),
+						new Doan("cuu_ngay", "co", nhom("Sau tiếng ngã là tiếng chân {ten}, {so} lần. Mỗ đợi bước thứ ba."))),
+				List.of(c("Tấm khiên ấy... mỗ [đậm]không nghe thấy[/].")),
+				List.of(c("Ngươi giơ khiên mà không một tiếng động. Ai dạy ngươi?")),
+				List.of(c("Sớm. Mỗ nghe da khiên căng từ hai bước trước.")),
+				List.of(c("Chân ngươi vừa nói dối. Mỗ sẽ nghe lại.")),
+				List.of(c(TUONG_THO_XUNG), c(TUONG_THO_XU))));
+		PHU.put("thach_ve", new Phu(
+				Map.of(TinhKhi.HUNG_HANG, List.of(c("Vật lạ. [tiêu-đề]Tháp nghiền.[/]"),
+								c("[tiêu-đề]Tháp không hỏi tên.[/]")),
+						TinhKhi.MUU_MO, List.of(c("Tháp đứng yên. [tiêu-đề]Vật lạ tự sai.[/]"),
+								c("Đo xong. [tiêu-đề]Thừa {so} vật.[/]")),
+						TinhKhi.THU_THE, List.of(c("[tiêu-đề]Cửa đã khoá.[/] Từ bên trong."),
+								c("[tiêu-đề]Đá không vội.[/]"))),
+				List.of(new Doan("huong_ne", "trai", c("{ten}. Né trái. {so} trên mười.")),
+						new Doan("huong_ne", "phai", c("{ten}. Né phải. Đã chờ bên phải.")),
+						new Doan("huong_ne", "lui", c("{ten} lùi. Sóng đi xa hơn.")),
+						new Doan("moc_thuoc", null, c("{ten}. Vá lúc {so} tim. Đã tính.")),
+						new Doan("khoang_cach", "xa", c("{ten} đứng xa. Tháp ném [đậm]xa hơn[/].")),
+						new Doan("khoang_cach", "gan", c("{ten} áp sát. {so} trên mười.")),
+						new Doan("guc_dau", null, nhom("Yếu nhất: [gạch]{ten}[/]. Gục đầu {so} trận.")),
+						new Doan("doi_hinh", "chum", nhom("Đứng chụm. Một nhát đủ."))),
+				List.of(c("Cuốc. [đậm]Không hợp lệ.[/]")),
+				List.of(),
+				List.of(),
+				List.of(c("Sai số. Đã sửa.")),
+				List.of(c(THACH_THO_CHAN), c(THACH_THO_TRU))));
+		PHU.put("hu_khong", new Phu(
+				Map.of(TinhKhi.HUNG_HANG, List.of(c("[tiêu-đề]Ngươi đã thua rồi.[/] Ta chỉ tới để xem lại."),
+								c("[tiêu-đề]Kết cục đến sớm hôm nay.[/]")),
+						TinhKhi.MUU_MO, List.of(c("Có bốn con đường. [tiêu-đề]Ta đứng ở cuối cả bốn.[/]"),
+								c("[tiêu-đề]Ngươi đã tin vào mắt mình.[/] Ta bắt đầu từ chỗ ấy.")),
+						TinhKhi.THU_THE, List.of(c("[tiêu-đề]Ta đã xem trận này nghìn lần.[/] Cứ từ từ mà đi tới."),
+								c("Đánh đi. [tiêu-đề]Ta đợi ở đoạn ngươi buông tay.[/]"))),
+				List.of(new Doan("huong_ne", "trai", c("{ten} đã né sang [nhấn]trái[/]. Ngươi chỉ chưa kịp làm thôi.")),
+						new Doan("huong_ne", "phai", c("{ten} đã né sang [nhấn]phải[/]. Ta đứng đó từ trước.")),
+						new Doan("huong_ne", "lui", c("Trong {so} trên mười lần, {ten} lùi lại. Đây là một trong số đó.")),
+						new Doan("moc_thuoc", null, c("Đoạn {ten} dốc bình, {so} tim. Ta gấp góc trang ấy từ lâu.")),
+						new Doan("khoang_cach", "xa", c("{ten} giữ {so} khối với ta. Khoảng cách là thứ ta gấp lại được.")),
+						new Doan("guc_dau", null, nhom("{so} kết cục mở đầu bằng {ten} gục xuống. Ta chán cảnh ấy rồi.")),
+						new Doan("bong_than", "co", c("Đã {so} lần {ten} chọn bản sao gần nhất. Đoạn ấy ta thuộc.")),
+						new Doan("doi_hinh", "tan", nhom("Các ngươi tản ra. Ta xem cảnh này rồi, kẻ đứng lẻ là {ten}.")),
+						new Doan("lam_trai", "co", c("{ten} đã định làm ngược lời ta. Ta đã xem cả đoạn đó."))),
+				List.of(c(HU_PHA_1), c(HU_PHA_2)),
+				List.of(),
+				List.of(c(HU_PHA_3)),
+				List.of(c("Ta đã đọc cho ngươi nghe câu sai. Cố ý.")),
+				List.of(c(HU_THO_DEN), c(HU_THO_GUONG), c(HU_THO_SUP))));
+		PHU.put("moc_tinh", new Phu(
+				Map.of(TinhKhi.HUNG_HANG, List.of(c("[tiêu-đề]Đến mùa tỉa cành rồi.[/] Ta bắt đầu từ cành yếu nhất."),
+								nhom("[tiêu-đề]Luống này mọc lộn xộn quá.[/] Để ta dọn lại cho ngay hàng.")),
+						TinhKhi.MUU_MO, List.of(c("[tiêu-đề]Vào đi.[/] [nghiêng]Chân ngươi[/] đã tính sẵn đường chạy từ ngoài kia."),
+								nhom("[tiêu-đề]Đông đủ cả.[/] Vậy ai là kẻ được mang theo cho đủ số?")),
+						TinhKhi.THU_THE, List.of(c("Ta có cả nghìn mùa. [tiêu-đề]Ngươi có bao lâu?[/]"),
+								c("[tiêu-đề]Cứ đánh đi.[/] Ta đã ngủ qua những cơn bão lớn hơn ngươi."))),
+				List.of(new Doan("huong_ne", "trai", c("{ten}, mầm nghiêng về phía nắng. Còn ngươi nghiêng về bên trái, {so} lần.")),
+						new Doan("huong_ne", "phai", c("Bên phải, lại bên phải. {ten} à, rễ ta thuộc lối đó rồi.")),
+						new Doan("huong_ne", "lui", c("Cứ mười lần thì {so} lần {ten} lùi. Ta gọi đó là héo.")),
+						new Doan("moc_thuoc", null, c("Cây khát thì rũ lá. {ten} rũ xuống ở {so} tim.")),
+						new Doan("khoang_cach", "xa", nhom("{ten} đứng xa thế kia. Ngươi sợ ta, hay sợ phải cứu bạn?")),
+						new Doan("khoang_cach", "gan", c("{ten} thích áp sát gốc. Bóng râm của ta [nghiêng]cũng thích ngươi[/].")),
+						new Doan("guc_dau", null, nhom("{so} trận, {ten} đổ trước tiên. Luống này nên nhổ mầm ấy từ sớm.")),
+						new Doan("cuu_ngay", "co", nhom("{ten} chạy tới người ngã {so} lần rồi. [nhấn]Lòng tốt[/] dễ đoán nhất vườn."))),
+				List.of(c("Lửa à. Vậy ra có một mầm [nhấn]biết nghĩ[/].")),
+				List.of(c("Ta sẽ nhớ ai là người cầm đuốc.")),
+				List.of(c("Ngươi đốt cỏ. Ta đứng ở đây.")),
+				List.of(c("Mầm này đổi hướng mọc. Lạ thật.")),
+				List.of(c(MOC_THO_MAM), c(MOC_THO_RE))));
+		PHU.put("pharaoh", new Phu(
+				Map.of(TinhKhi.HUNG_HANG, List.of(c("[tiêu-đề]Quỳ xuống.[/] Trẫm chỉ nói một lần."),
+								c("[tiêu-đề]Cát đã nhận ra chủ của nó.[/] Đến lượt ngươi.")),
+						TinhKhi.MUU_MO, List.of(nhom("[tiêu-đề]Trẫm cấm các ngươi tin nhau.[/] Thử trái lệnh xem."),
+								nhom("[tiêu-đề]{ten} đứng ngoài phán quyết đầu tiên.[/] Những kẻ còn lại, tự hỏi vì sao."),
+								motMinh("[tiêu-đề]Trẫm cấm ngươi quay đầu.[/] Đường về đã thuộc về cát.")),
+						TinhKhi.THU_THE, List.of(c("[tiêu-đề]Trẫm không đứng dậy vì khách nhỏ.[/]"),
+								c("[tiêu-đề]Cứ dâng lễ bằng kiếm.[/] Trẫm ngồi xem ai mỏi tay trước."))),
+				List.of(new Doan("huong_ne", "trai", c("Bên trái, {so} lần. {ten} bước đúng lối trẫm vạch trên cát.")),
+						new Doan("huong_ne", "phai", c("Trẫm phán: {ten} sẽ sang phải. Đã {so} lần ngươi làm đúng lời ấy.")),
+						new Doan("huong_ne", "lui", c("{so} lần trong mười, {ten} lùi trước ngai. Đúng phép tắc đấy.")),
+						new Doan("moc_thuoc", null, c("{ten} ngửa cổ uống ở tim thứ {so}. Trẫm cấm uống trước ngai.")),
+						new Doan("khoang_cach", "xa", c("{ten} đứng tận cuối điện. Kẻ biết thân phận mình thật đáng quý.")),
+						new Doan("doi_hinh", "chum", nhom("Các ngươi túm tụm trước ngai. Một lời nguyền là đủ cho cả đám.")),
+						new Doan("guc_dau", null, nhom("{so} trận, {ten} ngã trước tất cả. Trẫm đã quen chỗ nằm ấy.")),
+						new Doan("danh_dau", null, nhom("{so} trận, {ten} mở đòn đầu tiên. Những kẻ kia [nhấn]để ngươi[/] làm thế."))),
+				List.of(c("Tên trẫm... trả lại đây. [đậm]Trẫm ra lệnh.[/]")),
+				List.of(),
+				List.of(c("Đọc sai tên vua là tội. Sai lần nữa, tên trẫm tắt.")),
+				List.of(c("Ngươi dám làm khác lời trẫm phán?")),
+				List.of(c(Pharaoh.THO_DAO), c(Pharaoh.THO_VE_BINH))));
+		PHU.put("loi_dieu", new Phu(
+				Map.of(TinhKhi.HUNG_HANG, List.of(c("Hôm nay ta không lượn. [tiêu-đề]Ta bổ xuống ngay.[/]"),
+								c("[tiêu-đề]Bầu trời đã chọn xong con mồi.[/]")),
+						TinhKhi.MUU_MO, List.of(c("[tiêu-đề]Cứ chạy đi.[/] Ta thích nhìn từ trên này, trước khi chọn."),
+								c("Bóng ta ở khắp sân. [tiêu-đề]Tìm xem đâu là ta.[/]")),
+						TinhKhi.THU_THE, List.of(c("Muốn chạm vào ta? [tiêu-đề]Hãy học cách ngẩng đầu.[/]"),
+								c("Trời còn cao, giông còn dài. [tiêu-đề]Ta chẳng việc gì phải vội.[/]"))),
+				List.of(new Doan("huong_ne", "trai", c("{ten} lại sắp né sang [nhấn]trái[/]. Cái bóng của ngươi đã nói trước rồi.")),
+						new Doan("huong_ne", "phai", c("{ten} lại sắp dạt sang [nhấn]phải[/]. Gió đã kể hết cho ta.")),
+						new Doan("huong_ne", "lui", c("{ten}, mười nhát sét thì {so} nhát ngươi lùi. Ta đã đánh dấu phía sau.")),
+						new Doan("moc_thuoc", null, c("Tới {so} tim, {ten} cúi đầu mở bình. Chim săn chỉ đợi cái cúi đầu.")),
+						new Doan("danh_dau", null, nhom("{ten} xông lên trước {so} trận rồi. Đàn nào cũng có một con như thế.")),
+						new Doan("guc_dau", null, nhom("Các ngươi muốn biết ai gục trước? Hỏi {ten} đi. {so} trận rồi."))),
+				List.of(),
+				List.of(),
+				List.of(),
+				List.of(c("Ngươi rẽ ngược gió. Cũng được, ta vẫn thấy.")),
+				List.of(c(DIEU_THO_HUT), c(DIEU_THO_TRUNG), c(DIEU_THO_BAO))));
+		PHU.put("tho_mo", new Phu(
+				Map.of(TinhKhi.HUNG_HANG, List.of(c("[tiêu-đề]Vào ca.[/] Không ai về sớm."),
+								nhom("[tiêu-đề]Đủ {so} người xuống.[/] Đếm ngược từ đây.")),
+						TinhKhi.MUU_MO, List.of(c("[tiêu-đề]Bước khẽ.[/] Ta đã đi trước ngươi một vòng."),
+								c("[tiêu-đề]Đường ra có ba lối.[/] Ta đã chọn hộ.")),
+						TinhKhi.THU_THE, List.of(c("[tiêu-đề]Cửa hầm đóng rồi.[/]"),
+								c("[tiêu-đề]Ta không vội.[/] Dầu đèn của ngươi cạn trước."))),
+				List.of(new Doan("huong_ne", "trai", c("{ten}. Trái. Lại trái.")),
+						new Doan("huong_ne", "phai", c("{ten} rẽ phải. Hầm bên phải sập trước.")),
+						new Doan("huong_ne", "lui", c("Mười lần, {ten} lùi {so}.")),
+						new Doan("moc_thuoc", null, c("{ten} rót dầu ở vạch {so}. Ta khắc vạch ấy vào vách.")),
+						new Doan("khoang_cach", "xa", nhom("{ten} đứng xa nhất. Kẻ bỏ ta lại cũng vậy.")),
+						new Doan("khoang_cach", "gan", c("{ten} đứng sát. Ta khỏi phải đào xa.")),
+						new Doan("guc_dau", null, nhom("{ten} [gạch]ngã trước[/], {so} trận. Vách ta khắc đủ vạch.")),
+						new Doan("cuu_ngay", "co", nhom("Có người ngã, {ten} chạy tới. {so} lần. Ta đào sẵn lối."))),
+				List.of(c("Cái tên đó... [nhiễu]không còn ai gọi[/].")),
+				List.of(c("Ngươi đọc sai.")),
+				List.of(c("Đúng. Cứ để đó.")),
+				List.of(c("Khắc nhầm. Đục lại.")),
+				List.of(c(THO_MO_DEN))));
+	}
+
+	static Phu phu(LoaiBoss l) {
+		return PHU.getOrDefault(l.ma, Phu.RONG);
+	}
 
 	// ---------- Điều kiện ----------
 	private static Predicate<XepLoi.Ca> chieu(String... ten) {

@@ -1,6 +1,10 @@
 package dqboss;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import net.blay09.mods.waystones.api.MutableWaystone;
 import net.blay09.mods.waystones.api.Waystone;
@@ -30,6 +34,8 @@ final class BeBoss {
 	private static final int[] XA = {32, 28, 36, 26, 38, 25, 39};
 	/** Cột cùng tên trong tầm này quanh giữa sân là cột của chỗ boss này. */
 	private static final int CHUNG_CHO = 128;
+	/** Từ bệ phải đi bộ tới được ít nhất chừng này ô (kể cả ô bệ), không thì là hốc kín. */
+	private static final int LOI_CAN = 16;
 
 	private BeBoss() {}
 
@@ -41,11 +47,40 @@ final class BeBoss {
 			BlockPos o = BlockPos.containing(nha.x + Math.cos(g) * r, nha.y, nha.z + Math.sin(g) * r);
 			w.getChunk(o); // chưa nạp thì cả cột coi như trống
 			for (int k = 0; k <= cao; k++) {
-				if (anToan(w, o.above(k))) return Vec3.atBottomCenterOf(o.above(k));
-				if (anToan(w, o.below(k))) return Vec3.atBottomCenterOf(o.below(k));
+				if (dungBe(w, o.above(k))) return Vec3.atBottomCenterOf(o.above(k));
+				if (dungBe(w, o.below(k))) return Vec3.atBottomCenterOf(o.below(k));
 			}
 		}
 		return null;
+	}
+
+	/** Đứng được và có lối đi ra. */
+	static boolean dungBe(ServerLevel w, BlockPos p) {
+		return anToan(w, p) && coLoi(w, p);
+	}
+
+	/** Loang qua các ô đứng được kề ngang, chênh cao tối đa 1; đủ LOI_CAN ô thì dừng. */
+	private static boolean coLoi(ServerLevel w, BlockPos dau) {
+		Set<BlockPos> da = new HashSet<>();
+		Deque<BlockPos> cho = new ArrayDeque<>();
+		da.add(dau);
+		cho.add(dau);
+		while (!cho.isEmpty()) {
+			BlockPos p = cho.poll();
+			for (Direction d : Direction.Plane.HORIZONTAL) for (int cao = -1; cao <= 1; cao++) {
+				BlockPos q = p.relative(d).above(cao);
+				// bước lên cần trống trên đầu chỗ đang đứng, bước xuống cần trống trên đầu chỗ tới
+				if (da.contains(q) || cao > 0 && !trong(w, p.above(2)) || cao < 0 && !trong(w, q.above(2)) || !anToan(w, q)) continue;
+				da.add(q);
+				if (da.size() >= LOI_CAN) return true;
+				cho.add(q);
+			}
+		}
+		return false;
+	}
+
+	private static boolean trong(ServerLevel w, BlockPos p) {
+		return w.getBlockState(p).getCollisionShape(w, p).isEmpty();
 	}
 
 	/** Sàn chắc, thân và đầu trống, không lửa, không dung nham kề bên; nước chỉ được ngập tới chân. */

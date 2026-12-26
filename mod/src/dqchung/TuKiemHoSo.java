@@ -243,8 +243,8 @@ final class TuKiemHoSo {
 			ghiBo(p);
 			HoSo.BANG.remove(id[0]);
 			Files.deleteIfExists(HoSo.tepBanSao(id[0]));
-			Files.deleteIfExists(HoSo.tepGiu(id[0]));
-			Files.deleteIfExists(HoSo.tepDaNhap(id[0]));
+			for (Path t : cua(HoSo.thuMucGiu(), id[0])) Files.delete(t);
+			for (Path t : cua(HoSo.thuMucTruocNhap(), id[0])) Files.delete(t);
 		});
 		ra(s);
 		doi(200, () -> docTep(HoSo.tepBang()).contains("98765"));
@@ -304,6 +304,29 @@ final class TuKiemHoSo {
 		kiem("congTanTinh: chua du 180 phut nhan 1.0, du thi ap he so", chua == 10 && du == 20 && vi == 30, chua + " " + du + " " + vi);
 	}
 
+	/** Mọi tệp của một người trong một thư mục (tên bắt đầu bằng uuid). */
+	private static List<Path> cua(Path dir, UUID id) throws IOException {
+		if (!Files.isDirectory(dir)) return List.of();
+		try (var ds = Files.list(dir)) {
+			return ds.filter(t -> t.getFileName().toString().startsWith(id.toString())).sorted().toList();
+		}
+	}
+
+	/** Các bản sao bị thay ở tệp giữ (<uuid>.cu-<lúc>.json). */
+	private static List<Path> banCu(UUID id) throws IOException {
+		return cua(HoSo.thuMucGiu(), id).stream().filter(t -> t.getFileName().toString().contains(".cu-")).toList();
+	}
+
+	/** Ghi ra tệp một hồ sơ chỉ có Tàn Tinh cả đời, hồ sơ trên người giữ nguyên. */
+	private static void vietTep(ServerPlayer p, Path tep, long ttdoi) throws IOException {
+		CompoundTag that = HoSo.gan(p).getAttached(HoSo.LOAI);
+		HoSo.gan(p).removeAttached(HoSo.LOAI);
+		HoSo.cayGhi(p).putLong("ttdoi", ttdoi);
+		HoSo.xuat(p, tep);
+		if (that == null) HoSo.gan(p).removeAttached(HoSo.LOAI);
+		else HoSo.gan(p).setAttached(HoSo.LOAI, that);
+	}
+
 	/** Trạng thái một tệp và hồ sơ trên người, để đọc log là biết hỏng ở đâu. */
 	private static String ta(Path tep, ServerPlayer p) {
 		return tep + " co=" + Files.exists(tep) + " " + docTep(tep).length() + " ky tu, ho so rong=" + (p == null ? "vang" : HoSo.rong(p));
@@ -336,11 +359,48 @@ final class TuKiemHoSo {
 		vao(s);
 		lam(() -> {
 			ServerPlayer p = ai.get();
-			kiem("vao trong lan hai khong ghi de tep giu", cu[0].equals(docTep(HoSo.tepGiu(id[0]))) && docTep(HoSo.tepBanSao(id[0])).contains("phut:3L"), ta(HoSo.tepGiu(id[0]), p) + "; ban sao: " + ta(HoSo.tepBanSao(id[0]), p));
+			List<Path> cuHon = banCu(id[0]);
+			kiem("vao trong lan hai: tep giu van la ban nhieu hon, ban kem hon duoc cat rieng", cu[0].equals(docTep(HoSo.tepGiu(id[0]))) && !Files.exists(HoSo.tepBanSao(id[0])) && cuHon.size() == 1 && docTep(cuHon.get(0)).contains("phut:3L"), ta(HoSo.tepGiu(id[0]), p) + "; ban sao: " + ta(HoSo.tepBanSao(id[0]), p) + "; ban cu: " + cuHon);
 			lenhMc(s, "dq15-hoso nhap " + TEN + " bansao");
 			List<String> thieu = thieu(p);
 			kiem("nhap bansao tra lai du du lieu", thieu.isEmpty(), thieu);
 			kiem("nhap tu tep giu xong thi tep giu doi ten", !Files.exists(HoSo.tepGiu(id[0])) && cu[0].equals(docTep(HoSo.tepDaNhap(id[0]))), ta(HoSo.tepDaNhap(id[0]), p) + "; tep giu: " + ta(HoSo.tepGiu(id[0]), p));
+			// gõ lệnh lần hai: chỉ còn bản sao nhỏ ghi sau sự cố, không được đè lên hồ sơ vừa cứu
+			vietTep(p, HoSo.tepBanSao(id[0]), 7);
+			lenhMc(s, "dq15-hoso nhap " + TEN + " bansao");
+			thieu = thieu(p);
+			kiem("nhap bansao lan hai bi tu choi khi ho so da co du lieu", thieu.isEmpty() && cua(HoSo.thuMucTruocNhap(), id[0]).isEmpty(), thieu);
+			lenhMc(s, "dq15-hoso nhap " + TEN + " bansao de");
+			List<Path> truoc = cua(HoSo.thuMucTruocNhap(), id[0]);
+			kiem("them 'de' thi nhap de, ho so bi thay duoc cat lai", HoSo.tanTinhCaDoi(p) == 7 && HoSo.tanTinh(p) == 0 && truoc.size() == 1 && docTep(truoc.get(0)).contains("ttdoi:98765L") && docTep(truoc.get(0)).contains("thu.so"), HoSo.cay(p) + "; " + truoc);
+			// lùi bản lần hai: tệp giữ còn bản nhỏ chưa nhập, bản sao là bản lớn hơn; phút mới cộng trong cùng nhịp không được che mất việc soát
+			for (Path t : cua(HoSo.thuMucGiu(), id[0])) Files.delete(t);
+			vietTep(p, HoSo.tepGiu(id[0]), 100);
+			vietTep(p, HoSo.tepBanSao(id[0]), 5000);
+			HoSo.gan(p).removeAttached(HoSo.LOAI);
+			TreoMay.ep(id[0], false);
+			HoSo.CHO_SOAT.add(id[0]);
+			HoSo.phutTruoc = 0;
+			HoSo.cuoiNhip(s);
+			List<Path> nho = banCu(id[0]);
+			kiem("lui ban lan hai: ban sao lon hon len tep giu, ban nho duoc cat rieng", docTep(HoSo.tepGiu(id[0])).contains("ttdoi:5000L") && nho.size() == 1 && docTep(nho.get(0)).contains("ttdoi:100L") && !Files.exists(HoSo.tepBanSao(id[0])), ta(HoSo.tepGiu(id[0]), p) + "; ban cu: " + nho);
+			kiem("nhip phut cung luc van chay sau khi soat", HoSo.phut(p) == 1, HoSo.cay(p));
+			lenhMc(s, "dq15-hoso nhap " + TEN + " bansao");
+			kiem("ho so chi co phut choi thi nhap bansao khong can 'de'", HoSo.tanTinhCaDoi(p) == 5000, HoSo.cay(p));
+			// bản sao kém hơn tệp giữ: tệp giữ đứng yên, bản sao vẫn được cất chứ không bị lần rời sau đè
+			for (Path t : cua(HoSo.thuMucGiu(), id[0])) Files.delete(t);
+			vietTep(p, HoSo.tepGiu(id[0]), 5000);
+			vietTep(p, HoSo.tepBanSao(id[0]), 100);
+			HoSo.gan(p).removeAttached(HoSo.LOAI);
+			HoSo.CHO_SOAT.add(id[0]);
+			HoSo.cuoiNhip(s);
+			nho = banCu(id[0]);
+			kiem("ban sao kem hon tep giu: tep giu giu nguyen, ban sao cat rieng", docTep(HoSo.tepGiu(id[0])).contains("ttdoi:5000L") && nho.size() == 1 && docTep(nho.get(0)).contains("ttdoi:100L") && !Files.exists(HoSo.tepBanSao(id[0])), ta(HoSo.tepGiu(id[0]), p) + "; ban cu: " + nho);
+			// trả lại bộ giá trị cho các bước sau
+			for (Path t : cua(HoSo.thuMucGiu(), id[0])) Files.delete(t);
+			for (Path t : cua(HoSo.thuMucTruocNhap(), id[0])) Files.delete(t);
+			HoSo.gan(p).removeAttached(HoSo.LOAI);
+			ghiBo(p);
 			TreoMay.ep(id[0], null);
 		});
 	}

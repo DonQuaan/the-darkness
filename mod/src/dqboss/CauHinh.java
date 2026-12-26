@@ -34,6 +34,12 @@ final class CauHinh {
 	static double tranMoiDon;
 	/** Công tắc boss15.loi: máu boss dưới phần này thì nói câu sắp thua. */
 	static double sapThua;
+	/** Công tắc boss15.choang: các mốc tính bằng tick; choangTran là phần máu tối đa. */
+	static int choangItNhat;
+	static int choangNhieuNhat;
+	static int choangMien;
+	static int choangTho;
+	static double choangTran;
 	static boolean tuNhien;
 	static int nghiPhut;
 	static double tyLeMoiPhut;
@@ -74,6 +80,11 @@ final class CauHinh {
 		vangCongDon = !o.has("vangCongDon") || o.get("vangCongDon").getAsBoolean();
 		tranMoiDon = so(o, "tranMoiDonPhanTram", 12, 1, 100) / 100;
 		sapThua = so(o, "sapThuaPhanTram", 15, 1, 99) / 100;
+		choangItNhat = (int) (so(o, "choangItNhatGiay", 4, 1, 60) * 20);
+		choangNhieuNhat = Math.max(choangItNhat, (int) (so(o, "choangNhieuNhatGiay", 6, 1, 60) * 20));
+		choangMien = (int) (so(o, "choangMienGiay", 45, 0, 600) * 20);
+		choangTho = (int) (so(o, "choangThoGiay", 4, 0, 60) * 20);
+		choangTran = so(o, "choangTranPhanTram", 3, 0, 100) / 100;
 		JsonObject t = con(o, "tuNhien");
 		tuNhien = !t.has("bat") || t.get("bat").getAsBoolean();
 		nghiPhut = (int) so(t, "nghiPhut", 60, 0, 100000);

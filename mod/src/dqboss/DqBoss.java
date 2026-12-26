@@ -1,5 +1,10 @@
 package dqboss;
 
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.component.DataComponents;
+import dqchung.ThoiQuen;
+import dqchung.CongTac;
 import java.util.List;
 import java.util.UUID;
 import net.fabricmc.api.DedicatedServerModInitializer;
@@ -78,7 +83,21 @@ public final class DqBoss implements DedicatedServerModInitializer {
 			if (t != null) t.khiChet(s);
 		});
 
+		UseBlockCallback.EVENT.register((p, w, tay, hit) -> {
+			if (!(p instanceof ServerPlayer ai)) return net.minecraft.world.InteractionResult.PASS;
+			for (Tran t : SoTran.dang.values()) if (t.loai.chamKhoi != null && t.w == w && t.boss != null) {
+				var ra = t.loai.chamKhoi.cham(t, ai, tay, hit);
+				if (ra != net.minecraft.world.InteractionResult.PASS) return ra;
+			}
+			return net.minecraft.world.InteractionResult.PASS;
+		});
 		UseBlockCallback.EVENT.register(NghiThuc::chamKhoi);
+		net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register(ThoMo::goDa);
+		net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register(BangVuong::chamCau);
+		net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register(ThachVe::goCuoc);
+		net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register(DiemVuong::danhSo);
+		net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register(Pharaoh::chamPhien);
+		net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register(Pharaoh::chamPhien);
 		UseItemCallback.EVENT.register((p, w, tay) -> {
 			var so = SachBoss.moSo(p, w, tay);
 			return so != net.minecraft.world.InteractionResult.PASS ? so : NghiThuc.dungDo(p, w);
@@ -161,5 +180,16 @@ public final class DqBoss implements DedicatedServerModInitializer {
 	/** Tin hệ thống chắc chắn hiện ra với người chơi. */
 	static MutableComponent hien(String s, ChatFormatting mau) {
 		return Component.literal(s).withStyle(x -> x.withColor(mau).withInsertion(DAU_HIEN));
+	}
+
+	/** Người trong trận uống xong thuốc hoặc ăn xong táo vàng: ghi nấc tim lúc bắt đầu dùng (công tắc thoiquen). */
+	public static void uongXong(ServerPlayer p, ItemStack mon, float mau) {
+		DiemVuong.uong(p, mon);
+		if (!CongTac.bat("thoiquen")) return;
+		var thuoc = mon.get(DataComponents.POTION_CONTENTS);
+		boolean dung = mon.is(Items.GOLDEN_APPLE) || mon.is(Items.ENCHANTED_GOLDEN_APPLE) || mon.is(Items.POTION) && thuoc != null && thuoc.hasEffects();
+		if (!dung || SoTran.dang.values().stream().noneMatch(t -> !t.xong && t.gan.contains(p))) return;
+		// mỗi tim là 2 máu, mỗi nấc 2 tim
+		ThoiQuen.ghi(p.getUUID(), "moc_thuoc", "t" + Math.min(20, (int) (mau / 4) * 2));
 	}
 }

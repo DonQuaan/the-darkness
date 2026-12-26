@@ -11,5 +11,6 @@ public final class NenChung implements ModInitializer {
 	public void onInitialize() {
 		HoSo.dangKy();
 		SuatTai.dangKy();
+		ThoiQuen.dangKy();
 	}
 }

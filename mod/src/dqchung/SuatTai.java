@@ -156,6 +156,11 @@ public final class SuatTai {
 		SO.remove(t);
 	}
 
+	/** Số thẻ loại này đang nằm trong sổ; chỉ đọc. */
+	public static int soDangGiu(Loai loai) {
+		return (int) SO.stream().filter(t -> t.loai == loai).count();
+	}
+
 	// ---------- Đo ----------
 	private static boolean dangNhuong(Loai l) {
 		return switch (l) {

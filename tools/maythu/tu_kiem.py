@@ -18,6 +18,8 @@ def trong(im, bo):
             time.sleep(3)
             k = [x for x in doc()[n0 - 1:] if re.search(r"\[(TuKiem|Thu|DqTuKiem)\]", x)]
             if len(k) != cu: cu, luc = len(k), time.time()
+            # đã có dòng tổng kết và im thêm 9 giây thì khỏi chờ hết im: bộ đã xong
+            elif time.time() - luc > 9 and any(re.search(r"XONG|TONG", x) for x in k): break
         dat = sum(bool(re.search(r"\] (web: |khoa ten: )?DAT\b", x)) for x in k)
         hong = [x for x in k if re.search(r"\bHONG\b", x) and not re.search(r"\b0 HONG|0 hong", x)]
         print(f"== {c}: {dat} dat, {len(hong)} hong, {time.time() - t0:.0f} giay {[x.split(']: ', 1)[-1] for x in k if re.search(r'XONG|TONG', x)]}", flush=True)

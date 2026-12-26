@@ -286,6 +286,10 @@ final class TuKiem {
 		st.setBaseValue(1);
 	}
 
+	private static int soTheRaid() {
+		return dqchung.SuatTai.soDangGiu(dqchung.SuatTai.Loai.RAID);
+	}
+
 	private int soRaid() {
 		int n = 0;
 		for (Entity e : w.getAllEntities()) if (!e.isRemoved() && Chan.cuaRaid(e) && !(e instanceof LivingEntity l && l.isDeadOrDying())) n++;
@@ -591,6 +595,7 @@ final class TuKiem {
 			int roi = w.getEntitiesOfClass(ItemEntity.class, new AABB(GIUA).inflate(NUA + 20)).size() - truoc[0];
 			int tui = 0;
 			for (Nguoi n : nguoi) for (int k = 0; k < n.getInventory().getContainerSize(); k++) if (!n.getInventory().getItem(k).isEmpty()) tui++;
+			kiem("tai: raid that bai thi tra the RAID", soTheRaid() == 0, soTheRaid());
 			kiem("boss qua 1 ngay thi tu chet, raid that bai", p() == null && Raid.bossDq == null && Raid.bossMod == null && soRaid() == 0, "phien " + (p() != null) + ", quai con " + soRaid());
 			kiem("boss het gio khong roi do, khong thuong", roi == 0 && tui == 0, "do roi " + roi + ", o trong tui " + tui);
 		});
@@ -630,6 +635,7 @@ final class TuKiem {
 		var s = w.getServer();
 		lam(this::batDau);
 		doi("tha du", 600, this::daTha);
+		lam(() -> kiem("tai: raid that dang danh thi giu dung 1 the RAID", soTheRaid() == 1, soTheRaid()));
 		int[] con = new int[2];
 		lam(() -> {
 			giet(Raid.quai.values().iterator().next().m);
@@ -656,6 +662,7 @@ final class TuKiem {
 		lam(() -> {
 			kiem("quai mo coi bi don", w.getEntity(con[0]) == null, "");
 			Raid.xoa();
+			kiem("tai: go raid thi tra the RAID", soTheRaid() == 0, soTheRaid());
 			kiem("xoa sach khong sot", p() == null && soRaid() == 0 && Raid.quai.isEmpty() && Raid.sot.isEmpty() && Chan.song.isEmpty(), "con " + soRaid());
 		});
 	}

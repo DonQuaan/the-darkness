@@ -50,7 +50,7 @@ json.dump(goc, open(sys.argv[1], 'w', encoding='utf8', newline='\n'), ensure_asc
 " "$(cygpath -m "$ra/fabric.mod.json")" "$(cygpath -m "$N/$them/fabric.rieng.json")"
 	fi
 	[ -n "$CHI_BIEN_DICH" ] && { echo "bien dich ban $ban: dat"; return; }
-	mkdir -p "$(dirname "$jar")"; rm -f "$(dirname "$jar")"/*.jar
+	mkdir -p "$(dirname "$jar")"; rm -f "$(dirname "$jar")"/the-darkness-*.jar   # chỉ dọn jar của chính mod: RA có thể trỏ vào một thư mục mods
 	jar --create --file "$(cygpath -m "$jar")" -C "$(cygpath -m "$ra")" .
 	# thiếu một trong các tệp này thì game vẫn chạy nhưng không có mod: dừng ngay ở đây
 	jar --list --file "$(cygpath -m "$jar")" | tr -d '\r' > "$T/ds-$ban.txt"

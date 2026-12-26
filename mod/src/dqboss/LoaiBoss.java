@@ -6,7 +6,10 @@ import static dqboss.LoiBoss.motMinh;
 import static dqboss.LoiBoss.nhom;
 
 import java.util.List;
+import java.util.Map;
 import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 import java.util.function.Consumer;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponents;
@@ -16,6 +19,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.util.Unit;
 import net.minecraft.world.BossEvent.BossBarColor;
 import net.minecraft.world.entity.EntityType;
@@ -48,6 +54,20 @@ enum LoaiBoss {
 		b.chieu = List.of(Chieu.dung("Rễ Trói", 1, BoChieu::reTroi), Chieu.dung("Mưa Gai", 1, BoChieu::muaGai), Chieu.di("Bào Tử Độc", 1, BoChieu::baoTu), Chieu.dung("Mầm Sống", 2, BoChieu::mamSong));
 		b.nen = t -> BoChieu.khi(t, ParticleTypes.SPORE_BLOSSOM_AIR, 12);
 		b.tiengGam = SoundEvents.CREAKING_ACTIVATE;
+		b.tinhKhi = Map.of(
+				TinhKhi.HUNG_HANG, new TinhKhi.Rieng("Tỉa Cành", 0.85, Map.of("Rễ Trói", 4, "Mưa Gai", 4)),
+				TinhKhi.MUU_MO, new TinhKhi.Rieng("Gieo Ngờ", 1, Map.of("Bào Tử Độc", 4), 0.3),
+				TinhKhi.THU_THE, new TinhKhi.Rieng("Ngủ Đông", 1.15, Map.of("Mầm Sống", 4)));
+		b.thoThem = Map.of(TinhKhi.HUNG_HANG, 20);
+		b.khoangTho = List.of(
+				new KhoangTho("Rễ Trói", 3, 2, 80, LoiMoi.MOC_THO_RE, MocTinh::dauReDuoi),
+				new KhoangTho("Mưa Gai", 3, 2, 60, null, MocTinh::dauHaiNhip));
+		b.donGia = new DonGia("Rễ Khô", "Rễ Trói", "Mưa Gai", MocTinh::reKho);
+		b.tranDoan = 0.6;
+		b.mucRieng = MocTinh::mucYeu;
+		b.doiChieu = MocTinh::doiChieu;
+		b.dauMien = MocTinh::khoiChay;
+		b.chamKhoi = MocTinh::chamKhoi;
 		b.loi(0xCFE8B0, 0xF48FB1, List.of(
 				List.of(c("[tiêu-đề]Đến mùa tỉa cành rồi.[/] Ta bắt đầu từ cành yếu nhất."),
 						c("[tiêu-đề]Vào đi.[/] [nghiêng]Chân ngươi[/] đã tính sẵn đường chạy từ ngoài kia."),
@@ -81,6 +101,17 @@ enum LoaiBoss {
 		b.chieu = List.of(Chieu.di("Ném Thuốc Nổ", 1, BoChieu::nemThuocNo), Chieu.di("Sập Hầm", 1, BoChieu::sapHam), Chieu.dung("Đào Ngầm", 1, BoChieu::daoNgam), Chieu.dung("Tắt Đèn", 2, BoChieu::tatDen));
 		b.nen = t -> BoChieu.khi(t, ParticleTypes.ASH, 10);
 		b.tiengGam = SoundEvents.ZOMBIE_VILLAGER_CURE;
+		b.tinhKhi = Map.of(
+				TinhKhi.HUNG_HANG, new TinhKhi.Rieng("Đào Dồn", 0.85, Map.of("Đào Ngầm", 4)),
+				TinhKhi.MUU_MO, new TinhKhi.Rieng("Cài Mìn", 1, Map.of("Ném Thuốc Nổ", 4), 0.3),
+				TinhKhi.THU_THE, new TinhKhi.Rieng("Giữ Hầm", 1, Map.of("Sập Hầm", 4)));
+		b.thoThem = Map.of(TinhKhi.HUNG_HANG, 20);
+		// khoảng thở sau Sập Hầm Hai Lớp và Tắt Đèn gọi từ ThoMo (phụ thuộc dạng thật, lúc bóng ma tan)
+		b.khoangTho = List.of(new KhoangTho("Đào Ngầm", 1, -1, 80, null, ThoMo::dauKet));
+		b.donGia = new DonGia("Ngòi Câm", "Ném Thuốc Nổ", "Đào Ngầm", ThoMo::ngoiCam);
+		b.tranDoan = 0.7;
+		b.doiChieu = ThoMo::doiChieu;
+		b.dauMien = ThoMo::theTreo;
 		b.loi(0xE3CB98, 0xFF5252, List.of(
 				List.of(c("[tiêu-đề]Vào ca.[/] Không ai về sớm."),
 						c("[tiêu-đề]Bước khẽ.[/] Ta đã đi trước ngươi một vòng."),
@@ -110,8 +141,26 @@ enum LoaiBoss {
 		};
 		b.trangSuc = nhieu(6, new TrangSuc("gold_block", 0.7, 0.15, 0.2));
 		b.chieu = List.of(Chieu.di("Lốc Cát", 1, BoChieu::locCat), Chieu.dung("Cát Lún", 1, BoChieu::catLun), Chieu.di("Lời Nguyền Xác Ướp", 1, BoChieu::loiNguyen), Chieu.dung("Vệ Binh Lăng Mộ", 2, BoChieu::veBinhMo), Chieu.dung("Đao Mặt Trời", 2, BoChieu::daoMatTroi));
-		b.nen = t -> BoChieu.khi(t, ParticleTypes.WAX_ON, 14);
+		b.nen = t -> {
+			BoChieu.khi(t, ParticleTypes.WAX_ON, 14);
+			Pharaoh.nhip(t);
+		};
 		b.tiengGam = SoundEvents.HUSK_CONVERTED_TO_ZOMBIE;
+		b.tinhKhi = Map.of(
+				TinhKhi.HUNG_HANG, new TinhKhi.Rieng("Thân Chinh", 0.85, Map.of("Cát Lún", 4)),
+				TinhKhi.MUU_MO, new TinhKhi.Rieng("Cấm Chỉ", 1, Map.of("Lời Nguyền Xác Ướp", 4)),
+				TinhKhi.THU_THE, new TinhKhi.Rieng("Ngự Triều", 1, Map.of("Lốc Cát", 4, "Vệ Binh Lăng Mộ", 4)));
+		b.thoThem = Map.of(TinhKhi.HUNG_HANG, 20);
+		// khoảng thở sau Vệ Binh gọi từ Pharaoh (lúc vệ binh cuối ngã)
+		b.khoangTho = List.of(
+				new KhoangTho("Đao Mặt Trời", 1, -1, 100, Pharaoh.THO_DAO, Pharaoh::dauDao),
+				new KhoangTho("Cát Lún", 1, -1, 60, null, Pharaoh::dauCatLun));
+		b.donGia = new DonGia("Thánh Chỉ Suông", "Cát Lún", "Lời Nguyền Xác Ướp", Pharaoh::chiSuong);
+		b.tranDoan = 0.55;
+		b.mucRieng = Pharaoh::mucRieng;
+		b.tenRaMat = Pharaoh::tenRaMat;
+		b.dungGiua = Pharaoh::dungGiua;
+		b.dauMien = Pharaoh::vuongMienTron;
 		b.loi(0xFFF1C2, 0x6FA8FF, List.of(
 				List.of(c("[tiêu-đề]Quỳ xuống.[/] Trẫm chỉ nói một lần."),
 						nhom("[tiêu-đề]Trẫm cấm các ngươi tin nhau.[/] Thử trái lệnh xem."),
@@ -144,6 +193,21 @@ enum LoaiBoss {
 		b.chieu = List.of(Chieu.dung("Ném Đầu", 1, BoChieu::nemDau), Chieu.dung("Xung Phong", 1, BoChieu::xungPhong), Chieu.di("Phong Ba Trảm", 1, BoChieu::phongBaTram), Chieu.dung("Âm Binh", 2, BoChieu::amBinh), Chieu.dung("Lệnh Xử Trảm", 3, BoChieu::xuTram));
 		b.nen = t -> BoChieu.khi(t, ParticleTypes.SOUL_FIRE_FLAME, 10);
 		b.tiengGam = SoundEvents.RAID_HORN.value();
+		b.tinhKhi = Map.of(
+				TinhKhi.HUNG_HANG, new TinhKhi.Rieng("Dồn Bước", 0.85, Map.of("Xung Phong", 4)),
+				TinhKhi.MUU_MO, new TinhKhi.Rieng("Đánh Tiếng", 1, Map.of("Ném Đầu", 4), 0.3),
+				TinhKhi.THU_THE, new TinhKhi.Rieng("Lặng Tai", 1, Map.of("Phong Ba Trảm", 4)));
+		b.thoThem = Map.of(TinhKhi.HUNG_HANG, 20);
+		// khoảng thở sau Ném Đầu gọi từ TuongQuan (lúc đầu cuối cùng tan)
+		b.khoangTho = List.of(
+				new KhoangTho("Xung Phong", 1, -1, 80, LoiMoi.TUONG_THO_XUNG, TuongQuan::dauXung),
+				new KhoangTho("Lệnh Xử Trảm", 1, -1, 100, LoiMoi.TUONG_THO_XU, TuongQuan::dauXu));
+		b.donGia = new DonGia("Hư Trống", "Xung Phong", "Phong Ba Trảm", TuongQuan::huTrong);
+		b.donGiaThem = List.of(new DonGia("Hư Trống", "Xung Phong", "Ném Đầu", TuongQuan::huTrong));
+		b.tranDoan = 0.7;
+		b.doiChieu = TuongQuan::doiChieu;
+		b.dungGiua = TuongQuan::giuCho;
+		b.dauMien = TuongQuan::songAm;
 		b.loi(0xC3E9FA, 0xFFA040, List.of(
 				List.of(c("[tiêu-đề]Mỗ nghe đủ rồi.[/] Kẻ bước nặng nhất, mỗ tới trước."),
 						nhom("[tiêu-đề]Có kẻ vừa nín thở.[/] Mỗ sẽ không nói đó là ai."),
@@ -170,7 +234,27 @@ enum LoaiBoss {
 		b.phatSo4 = true;
 		b.trangSuc = nhieu(5, new TrangSuc("gold_block", 0.55, 0.1, 0.25));
 		b.chieu = List.of(Chieu.dung("Húc Điên Cuồng", 1, BoChieu::huc), Chieu.dung("Giậm Đất", 1, BoChieu::giamDat), Chieu.dung("Gầm Thét", 1, BoChieu::gamThet), Chieu.di("Dung Nham Tràn", 2, BoChieu::lanDungNham), Chieu.dung("Đại Địa Chấn", 2, BoChieu::daiDiaChan));
-		b.nen = t -> BoChieu.khi(t, ParticleTypes.CRIMSON_SPORE, 6);
+		b.nen = t -> {
+			BoChieu.khi(t, ParticleTypes.CRIMSON_SPORE, 6);
+			HeoVuong.nhip(t);
+		};
+		b.tinhKhi = Map.of(
+				TinhKhi.HUNG_HANG, new TinhKhi.Rieng("Đuổi Riết", 0.85, Map.of("Húc Điên Cuồng", 4)),
+				TinhKhi.MUU_MO, new TinhKhi.Rieng("Lùa Bầy", 1, null, 0.3),
+				TinhKhi.THU_THE, new TinhKhi.Rieng("Canh Hang", 1, Map.of("Giậm Đất", 4)));
+		b.thoThem = Map.of(TinhKhi.HUNG_HANG, 20);
+		b.khoangTho = List.of(
+				new KhoangTho("Đại Địa Chấn", 1, -1, 100, LoiMoi.HEO_THO_CHAN, HeoVuong::thoChan),
+				new KhoangTho("Húc Điên Cuồng", 1, -1, 60, null, HeoVuong::thoHuc),
+				new KhoangTho("Dung Nham Tràn", 1, -1, 80, LoiMoi.HEO_THO_NHAM, HeoVuong::thoNham));
+		b.donGia = new DonGia("Cào Hờ", "Húc Điên Cuồng", "Giậm Đất", HeoVuong::caoHo);
+		b.tranDoan = 0.6;
+		b.tranDoanGd2 = 0.45;
+		b.mucRieng = HeoVuong::mucXa;
+		b.doiChieu = HeoVuong::doiChieu;
+		b.dauMien = HeoVuong::manhBazan;
+		b.dungGiua = HeoVuong::giuSan;
+		b.dungTrang = HeoVuong::quayCham;
 		b.tiengGam = SoundEvents.HOGLIN_ANGRY;
 		b.loi(0xFFD0C0, 0xFFEB3B, List.of(
 				List.of(nhom("Ta chưa chọn ai cả. [tiêu-đề]Để bầy tự đẩy ra một kẻ.[/]"),
@@ -200,8 +284,22 @@ enum LoaiBoss {
 		};
 		b.trangSuc = nhieu(6, new TrangSuc("blue_ice", 0.65, 0.1, 0.28));
 		b.chieu = List.of(Chieu.dung("Bão Tuyết", 1, BoChieu::baoTuyet), Chieu.dung("Cọc Băng", 1, BoChieu::cocBang), Chieu.dung("Ném Cầu Băng", 1, BoChieu::cauBang), Chieu.di("Đóng Băng", 2, BoChieu::dongBang), Chieu.dung("Quân Tuyết", 3, BoChieu::quanTuyet));
-		b.nen = t -> BoChieu.khi(t, ParticleTypes.SNOWFLAKE, 5);
+		b.nen = t -> {
+			BoChieu.khi(t, ParticleTypes.SNOWFLAKE, 5);
+			BangVuong.nen(t);
+		};
 		b.tiengGam = SoundEvents.PLAYER_HURT_FREEZE;
+		b.tinhKhi = Map.of(
+				TinhKhi.HUNG_HANG, new TinhKhi.Rieng("Thực Nghiệm", 0.85, Map.of("Cọc Băng", 4, "Ném Cầu Băng", 4)),
+				TinhKhi.MUU_MO, new TinhKhi.Rieng("Giả Thuyết", 1, null, 0.3),
+				TinhKhi.THU_THE, new TinhKhi.Rieng("Bảo Quản", 1.15, Map.of("Bão Tuyết", 4, "Đóng Băng", 4)));
+		b.thoThem = Map.of(TinhKhi.HUNG_HANG, 20);
+		// khoảng thở sau Hàng Dội và sau lính cuối vỡ gọi từ BangVuong (phụ thuộc dạng thật và lúc lính gục)
+		b.khoangTho = List.of(new KhoangTho("Bão Tuyết", 1, -1, BangVuong.THO_BAO, LoiMoi.BANG_THO_BAO, BangVuong::dauBao));
+		b.donGia = new DonGia("Mẫu Đối Chứng", "Đóng Băng", "Cọc Băng", BangVuong::mauDoiChung);
+		b.tranDoan = 0.7;
+		b.dauMien = BangVuong::seoBang;
+		b.dungTrang = BangVuong::dungTrang;
 		b.loi(0xDDF4FF, 0xD7A6FF, List.of(
 				List.of(nhom("[tiêu-đề]Mời quý vị vào phòng mẫu.[/] Ta làm nhanh thôi."),
 						c("Ta đã viết sẵn kết luận. [tiêu-đề]Ngươi chỉ cần diễn lại.[/]"),
@@ -225,8 +323,21 @@ enum LoaiBoss {
 	}),
 	LOI_DIEU("loi_dieu", "Lôi Vũ Thiên Điểu", 750, 8, 11, 0.3, 4, Kieu.BAY, 0xFFEE58, BossBarColor.YELLOW, EntityTypes.PHANTOM, b -> {
 		b.soGd = 3;
-		b.chieu = List.of(Chieu.di("Thiên Lôi", 1, BoChieu::thienLoi), Chieu.dung("Bổ Nhào", 1, BoChieu::boNhao), Chieu.dung("Cuồng Phong", 1, BoChieu::cuongPhong), Chieu.di("Lưới Điện", 2, BoChieu::luoiDien), Chieu.di("Mắt Bão", 3, BoChieu::matBao));
-		b.nen = t -> BoChieu.khi(t, ParticleTypes.ELECTRIC_SPARK, 3);
+		b.chieu = List.of(Chieu.di("Thiên Lôi", 1, LoiDieu::thienLoi), Chieu.dung("Bổ Nhào", 1, LoiDieu::boNhao), Chieu.dung("Cuồng Phong", 1, LoiDieu::cuongPhong), Chieu.di("Lưới Điện", 2, LoiDieu::luoiDien), Chieu.di("Mắt Bão", 3, LoiDieu::matBao));
+		b.nen = t -> {
+			BoChieu.khi(t, ParticleTypes.ELECTRIC_SPARK, 3);
+			LoiDieu.nhip(t);
+		};
+		b.tinhKhi = Map.of(
+				TinhKhi.HUNG_HANG, new TinhKhi.Rieng("Giông Đói", 0.85, Map.of("Thiên Lôi", 3)),
+				TinhKhi.MUU_MO, new TinhKhi.Rieng("Vòng Lượn", 1, null, 0.3),
+				TinhKhi.THU_THE, new TinhKhi.Rieng("Trời Xa", 1.15, Map.of("Cuồng Phong", 4)));
+		b.khoangTho = List.of(new KhoangTho("Mắt Bão", 1, -1, 80, LoiMoi.DIEU_THO_BAO, LoiDieu::dauMatBao));
+		b.donGia = new DonGia("Bổ Nhào giả", "Bổ Nhào", "Thiên Lôi", 16, LoiDieu::nhaoGia, 0);
+		b.donGiaThem = List.of(new DonGia("Cuồng Phong giả", "Cuồng Phong", "Lưới Điện", 16, LoiDieu::phongGia, 0));
+		b.tranDoan = 0.65;
+		b.dauMien = LoiDieu::mayCo;
+		b.doiLuon = LoiDieu::doiLuon;
 		b.tiengGam = SoundEvents.ENDER_DRAGON_GROWL;
 		b.loi(0xFFF6BF, 0x5CC8FF, List.of(
 				List.of(c("Hôm nay ta không lượn. [tiêu-đề]Ta bổ xuống ngay.[/]"),
@@ -257,7 +368,25 @@ enum LoaiBoss {
 		};
 		b.trangSuc = nhieu(4, new TrangSuc("sea_lantern", 1.3, -0.9, 0.35));
 		b.chieu = List.of(Chieu.dung("Lao Đinh Ba", 1, BoChieu::laoDinhBa), Chieu.dung("Xoáy Nước", 1, BoChieu::xoayNuoc), Chieu.dung("Thuỷ Áp", 1, BoChieu::thuyAp), Chieu.dung("Cận Vệ San Hô", 2, BoChieu::canVeSanHo), Chieu.dung("Kình Nộ", 3, BoChieu::kinhNo));
-		b.nen = t -> BoChieu.khi(t, ParticleTypes.NAUTILUS, 5);
+		b.nen = t -> {
+			BoChieu.khi(t, ParticleTypes.NAUTILUS, 5);
+			HaiVuong.nhip(t);
+		};
+		b.tinhKhi = Map.of(
+				TinhKhi.HUNG_HANG, new TinhKhi.Rieng("Dìm Sâu", 0.85, Map.of("Lao Đinh Ba", 3, "Kình Nộ", 3)),
+				TinhKhi.MUU_MO, new TinhKhi.Rieng("Dòng Ngầm", 1, null, 0.3),
+				TinhKhi.THU_THE, new TinhKhi.Rieng("Đáy Lặng", 1, Map.of("Thuỷ Áp", 3, "Cận Vệ San Hô", 3)));
+		b.thoThem = Map.of(TinhKhi.THU_THE, 20);
+		b.khoangTho = List.of(
+				new KhoangTho("Xoáy Nước", 1, -1, 80, LoiMoi.HAI_THO_XOAY, HaiVuong::thoXoay),
+				new KhoangTho("Thuỷ Áp", 1, -1, 60, LoiMoi.HAI_THO_AP, HaiVuong::thoThuyAp),
+				new KhoangTho("Kình Nộ", 1, -1, 120, LoiMoi.HAI_THO_KINH, HaiVuong::thoKinh));
+		b.donGia = new DonGia("Lao Đinh Ba giả", "Lao Đinh Ba", "Xoáy Nước", HaiVuong::daoGia);
+		b.donGiaThem = List.of(new DonGia("Xoáy Nước giả", "Xoáy Nước", "Lao Đinh Ba", 16, HaiVuong::xoayGia, 0));
+		b.tranDoan = 0.65;
+		b.doiChieu = HaiVuong::doiChieu;
+		b.chieuPha = HaiVuong::chieuPha;
+		b.dauMien = HaiVuong::sanHo;
 		b.khiTrung = p -> p.setAirSupply(Math.min(p.getMaxAirSupply(), p.getAirSupply() + 40));
 		b.tiengGam = SoundEvents.ELDER_GUARDIAN_CURSE;
 		b.loi(0xBDEFF5, 0xFF8A65, List.of(
@@ -286,6 +415,19 @@ enum LoaiBoss {
 		b.chieu = List.of(Chieu.dung("Chấn Địa", 1, BoChieu::chanDia), Chieu.di("Mưa Tinh Thể", 1, BoChieu::muaTinhThe), Chieu.di("Khiên Phản Chiếu", 1, BoChieu::khienPhan), Chieu.dung("Quang Trụ", 2, BoChieu::quangTru), Chieu.dung("Ném Tháp", 3, BoChieu::nemDa));
 		b.nen = t -> BoChieu.khi(t, ParticleTypes.END_ROD, 8);
 		b.tiengGam = SoundEvents.IRON_GOLEM_DAMAGE;
+		b.tinhKhi = Map.of(
+				TinhKhi.HUNG_HANG, new TinhKhi.Rieng("Nện", 1, Map.of("Chấn Địa", 3, "Khiên Phản Chiếu", 1)),
+				TinhKhi.MUU_MO, new TinhKhi.Rieng("Đo", 1, null, 0.3),
+				TinhKhi.THU_THE, new TinhKhi.Rieng("Khoá", 1.15, Map.of("Khiên Phản Chiếu", 4)));
+		b.khoangTho = List.of(
+				new KhoangTho("Chấn Địa", 1, -1, 60, LoiMoi.THACH_THO_CHAN, ThachVe::thoChan),
+				new KhoangTho("Quang Trụ", 1, -1, 100, LoiMoi.THACH_THO_TRU, ThachVe::thoTru));
+		b.donGia = new DonGia("Chấn Địa giả", "Chấn Địa", "Mưa Tinh Thể", 16, ThachVe::chanGia, 0);
+		b.donGiaThem = List.of(new DonGia("Khiên Phản Chiếu giả", "Khiên Phản Chiếu", "Quang Trụ", 16, ThachVe::khienGia, 0));
+		b.tranDoan = 0.7;
+		b.doiChieu = ThachVe::doiChieu;
+		b.dauMien = ThachVe::tramTrang;
+		b.dungTrang = ThachVe::dungTrang;
 		b.loi(0xF0E0F3, 0xFFD54F, List.of(
 				List.of(c("Vật lạ. [tiêu-đề]Tháp nghiền.[/]"),
 						c("[tiêu-đề]Tháp không hỏi tên.[/]"),
@@ -314,6 +456,19 @@ enum LoaiBoss {
 		b.chieu = List.of(Chieu.dung("Sóng Âm Huỷ Diệt", 1, BoChieu::songAm), Chieu.dung("Tiếng Thét Câm", 1, BoChieu::thetCam), Chieu.dung("Nuốt Sáng", 1, BoChieu::nuotSang), Chieu.dung("Xúc Tu Sculk", 2, BoChieu::xucTu), Chieu.dung("Vực Thẳm", 3, BoChieu::vucTham));
 		b.nen = t -> BoChieu.khi(t, ParticleTypes.SCULK_SOUL, 8);
 		b.tiengGam = SoundEvents.WARDEN_ROAR;
+		b.tinhKhi = Map.of(
+				TinhKhi.HUNG_HANG, new TinhKhi.Rieng("Tắt Ngay", 0.85, Map.of("Sóng Âm Huỷ Diệt", 3, "Xúc Tu Sculk", 3)),
+				TinhKhi.MUU_MO, new TinhKhi.Rieng("Trốn Tìm", 1, Map.of("Nuốt Sáng", 4), 0.3),
+				TinhKhi.THU_THE, new TinhKhi.Rieng("Nín Thở", 1.15, Map.of("Tiếng Thét Câm", 4)));
+		// khoảng thở "Nuốt Sáng chém hụt" gọi từ NuotSang
+		b.khoangTho = List.of(
+				new KhoangTho("Vực Thẳm", 1, -1, 100, LoiMoi.NUOT_THO_VUC, NuotSang::dauVuc),
+				new KhoangTho("Xúc Tu Sculk", 1, -1, 60, null, NuotSang::dauTua));
+		b.donGia = new DonGia("Tiếng Thét Câm giả", "Tiếng Thét Câm", "Xúc Tu Sculk", 30, NuotSang::thetGia, 0);
+		b.donGiaThem = List.of(new DonGia("Nuốt Sáng giả", "Nuốt Sáng", "Sóng Âm Huỷ Diệt", 24, NuotSang::nuotGia, 0));
+		b.nhuThem = NuotSang::nhuThem;
+		b.tranDoan = 0.6;
+		b.dauMien = NuotSang::khoiTay;
 		b.loi(0xBFF7E8, 0xFFB347, List.of(
 				List.of(c("Ta đợi đủ lâu rồi. [tiêu-đề]Ngọn nào cũng phải tắt.[/]"),
 						c("Ngươi mang sáng xuống tận đây. [tiêu-đề]Để lại hết cho ta.[/]"),
@@ -346,7 +501,22 @@ enum LoaiBoss {
 		};
 		b.trangSuc = nhieu(8, new TrangSuc("magma_block", 0.8, 0.2, 0.25));
 		b.chieu = List.of(Chieu.di("Cột Lửa Địa Ngục", 1, BoChieu::cotLua), Chieu.dung("Xích Linh Hồn", 1, BoChieu::xichHon), Chieu.dung("Phán Xét", 1, BoChieu::phanXet), Chieu.di("Thiên Thạch", 2, BoChieu::thienThach), Chieu.dung("Phán Quan", 3, BoChieu::phanQuan));
-		b.nen = t -> BoChieu.khi(t, ParticleTypes.FLAME, 4);
+		b.nen = t -> {
+			DiemVuong.nhip(t);
+			DiemVuong.khi(t);
+		};
+		b.tinhKhi = Map.of(
+				TinhKhi.HUNG_HANG, new TinhKhi.Rieng("Thi Hành Ngay", 0.85, Map.of("Cột Lửa Địa Ngục", 3, "Thiên Thạch", 3)),
+				TinhKhi.MUU_MO, new TinhKhi.Rieng("Gài Cung", 1, null, 0.3),
+				TinhKhi.THU_THE, new TinhKhi.Rieng("Đúng Thủ Tục", 1.15, Map.of("Phán Xét", 3)));
+		// hai khoảng thở kia gọi từ DiemVuong (xích chém hụt, hạ hai Phán Quan)
+		b.khoangTho = List.of(new KhoangTho("Phán Xét", 1, -1, 80, null, DiemVuong::sauXet));
+		b.donGia = new DonGia("Phán Xét giả", "Phán Xét", "Thiên Thạch", 40, DiemVuong::xetGia, 0);
+		b.donGiaThem = List.of(new DonGia("Xích Linh Hồn giả", "Xích Linh Hồn", "Cột Lửa Địa Ngục", 24, DiemVuong::xichGia, 0));
+		b.tranDoan = 0.7;
+		b.dauMien = DiemVuong::xichVang;
+		b.khiTrung = DiemVuong::danhTrung;
+		b.khiNga = DiemVuong::nga;
 		b.tiengGam = SoundEvents.WITHER_SPAWN;
 		b.loi(0xFFCBBA, 0x64FFF0, List.of(
 				List.of(c("Miễn tranh tụng. [tiêu-đề]Thi hành ngay.[/]"),
@@ -375,6 +545,17 @@ enum LoaiBoss {
 		b.chieu = List.of(Chieu.dung("Hố Đen", 1, BoChieu::hoDen), Chieu.di("Xé Không Gian", 1, BoChieu::xeKhong), Chieu.di("Đảo Trọng Lực", 1, BoChieu::daoTrongLuc), Chieu.dung("Phân Thân", 2, BoChieu::phanThan), Chieu.di("Sụp Đổ", 3, BoChieu::supDo));
 		b.nen = t -> BoChieu.khi(t, ParticleTypes.REVERSE_PORTAL, 2);
 		b.tiengGam = SoundEvents.ENDER_DRAGON_GROWL;
+		b.tinhKhi = Map.of(
+				TinhKhi.HUNG_HANG, new TinhKhi.Rieng("Kết Cục Sớm", 0.85, Map.of("Hố Đen", 3, "Xé Không Gian", 3)),
+				TinhKhi.MUU_MO, new TinhKhi.Rieng("Nhánh Giả", 1, Map.of("Phân Thân", 3), 0.35),
+				TinhKhi.THU_THE, new TinhKhi.Rieng("Đọc Lại", 1.15, Map.of("Đảo Trọng Lực", 4)));
+		b.khoangTho = List.of(
+				new KhoangTho("Hố Đen", 1, -1, 60, LoiMoi.HU_THO_DEN, HuKhong::dauHoDen),
+				new KhoangTho("Sụp Đổ", 1, -1, 120, LoiMoi.HU_THO_SUP, HuKhong::dauSupDo));
+		b.donGia = new DonGia("Hố Đen giả", "Hố Đen", "Xé Không Gian", 24, HuKhong::denGia, 0);
+		b.donGiaThem = List.of(new DonGia("Đảo Trọng Lực giả", "Đảo Trọng Lực", "Hố Đen", 16, HuKhong::daoGia, 0));
+		b.tranDoan = 0.7;
+		b.dauMien = HuKhong::vanhTrang;
 		b.loi(0xD8CCFF, 0xF4FF81, List.of(
 				List.of(c("[tiêu-đề]Ngươi đã thua rồi.[/] Ta chỉ tới để xem lại."),
 						c("[tiêu-đề]Kết cục đến sớm hôm nay.[/]"),
@@ -402,6 +583,35 @@ enum LoaiBoss {
 
 	record LeVat(Item mon, int so) {}
 
+	/** Sau chiêu tên chieu thì thở tick (boss15.pha). bienThe âm: dạng nào cũng thở; không thì chỉ khi Tran.bienThe(soDang) == bienThe. */
+	/** dau: vẽ dấu hiệu riêng lúc khoảng thở mở. */
+	record KhoangTho(String chieu, int soDang, int bienThe, int tick, @Nullable String loiPhu, @Nullable Consumer<Tran> dau) {
+		KhoangTho(String chieu, int soDang, int bienThe, int tick, @Nullable String loiPhu) {
+			this(chieu, soDang, bienThe, tick, loiPhu, null);
+		}
+
+		KhoangTho(String chieu, int tick, @Nullable String loiPhu) {
+			this(chieu, 1, -1, tick, loiPhu);
+		}
+	}
+
+	/** Đòn giả (boss15.ngaunhien): hiện như chieuGia, chạy ve trong tick tick rồi ra chieuThat. ve nhận số tick đã giả, chỉ được vẽ. */
+	/** dangThat: dạng của chiêu thật; âm là bốc như thường. */
+	record DonGia(String ten, String chieuGia, String chieuThat, int tick, BiConsumer<Tran, Integer> ve, int dangThat) {
+		DonGia(String ten, String chieuGia, String chieuThat, int tick, BiConsumer<Tran, Integer> ve) {
+			this(ten, chieuGia, chieuThat, tick, ve, -1);
+		}
+
+		DonGia(String ten, String chieuGia, String chieuThat, BiConsumer<Tran, Integer> ve) {
+			this(ten, chieuGia, chieuThat, 16, ve);
+		}
+	}
+
+	/** Bấm chuột phải vào khối trong trận của boss; PASS là không nhận. */
+	interface ChamKhoi {
+		InteractionResult cham(Tran t, ServerPlayer p, InteractionHand tay, BlockHitResult hit);
+	}
+
 	final String ma;
 	final String ten;
 	final double mau;
@@ -426,6 +636,39 @@ enum LoaiBoss {
 	BiConsumer<Mob, RegistryAccess> mac = (m, r) -> {};
 	List<TrangSuc> trangSuc = List.of();
 	List<Chieu> chieu = List.of();
+	List<KhoangTho> khoangTho = List.of();
+	@Nullable DonGia donGia;
+	/** Đòn giả thứ hai trở đi (chỉ xét khi đã có donGia). */
+	List<DonGia> donGiaThem = List.of();
+	/** Tỷ lệ nhử tối thiểu theo tình hình (thói quen) khi vừa rút chiêu này; null là chỉ theo tính khí. */
+	java.util.function.@Nullable ToDoubleBiFunction<Tran, Chieu> nhuThem;
+	/** Sửa chỗ boss bay muốn lượn tới. */
+	@Nullable BiFunction<Tran, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3> doiLuon;
+	/** Chọn mục tiêu riêng; trả null thì chọn như chung. */
+	@Nullable Function<Tran, @Nullable ServerPlayer> mucRieng;
+	/** Đổi chiêu vừa rút từ túi (boss15.ngaunhien). */
+	@Nullable BiFunction<Tran, Chieu, Chieu> doiChieu;
+	/** Cách phá ép chiêu kế (xét cả khi không rút từ túi). */
+	@Nullable BiFunction<Tran, Chieu, Chieu> chieuPha;
+	/** Dấu miễn choáng riêng; null là vòng chung. */
+	@Nullable Consumer<Tran> dauMien;
+	@Nullable ChamKhoi chamKhoi;
+	/** Gọi khi một người trong trận vừa dính đòn hay chết; người nhận tự xét có gục không. */
+	java.util.function.@Nullable BiConsumer<Tran, ServerPlayer> khiNga;
+	/** Tên điền vào {ten} của câu ra mắt; null là bỏ câu cần tên. */
+	@Nullable Function<Tran, @Nullable String> tenRaMat;
+	/** Đúng thì boss không đuổi ai mà về đứng giữa sân. */
+	java.util.function.@Nullable Predicate<Tran> dungGiua;
+	/** Khoảng thở dài thêm (tick) theo tính khí. */
+	Map<TinhKhi, Integer> thoThem = Map.of();
+	/** Trần xác suất dùng thói quen của boss này (Tran.doan kẹp ở 0,7). */
+	double tranDoan = 0.6;
+	/** Trần riêng từ giai đoạn 2; âm là giữ tranDoan. */
+	double tranDoanGd2 = -1;
+	/** Đúng thì đồ đeo quanh thân ngừng xoay. */
+	java.util.function.@Nullable Predicate<Tran> dungTrang;
+	/** Bảng tính khí riêng; null hoặc thiếu mục thì theo mặc định của TinhKhi. */
+	@Nullable Map<TinhKhi, TinhKhi.Rieng> tinhKhi;
 	/** Kho câu theo thời điểm: [0] ra mắt, [gd - 1] sang giai đoạn gd, cuối cùng là lúc thua. */
 	List<List<LoiBoss.Cau>> loi = List.of();
 	int mauLoi;
@@ -451,10 +694,24 @@ enum LoaiBoss {
 		this.mauThanh = mauThanh;
 		this.than = than;
 		them.accept(this);
+		for (KhoangTho k : khoangTho) kiemChieu(k.chieu());
+		if (donGia != null) {
+			kiemChieu(donGia.chieuGia());
+			kiemChieu(donGia.chieuThat());
+		}
+		for (DonGia g : donGiaThem) {
+			kiemChieu(g.chieuGia());
+			kiemChieu(g.chieuThat());
+		}
 		if (nguongGd == null) {
 			nguongGd = new float[soGd - 1];
 			for (int g = 1; g < soGd; g++) nguongGd[g - 1] = 1 - (float) g / soGd;
 		}
+	}
+
+	/** Bảng khai gõ sai tên chiêu thì phải lộ ngay lúc nạp, không im lặng mất cơ chế. */
+	private void kiemChieu(String tenChieu) {
+		if (chieu.stream().noneMatch(x -> x.ten().equals(tenChieu))) throw new IllegalStateException(ma + ": khong co chieu " + tenChieu);
 	}
 
 	private void loi(int mauLoi, int mauNhan, List<List<LoiBoss.Cau>> kho) {

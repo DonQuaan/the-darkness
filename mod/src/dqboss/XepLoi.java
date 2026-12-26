@@ -13,7 +13,7 @@ import org.jspecify.annotations.Nullable;
  * Câu chốt (ra mắt, đổi giai đoạn, thua) không xếp ở đây: Tran nói thẳng rồi báo lại bằng {@link #daNoiLuc}.
  */
 final class XepLoi {
-	/** Ưu tiên giảm dần. PHA, DOAN, THO: chỗ chờ cho hệ khác, chưa có câu. */
+	/** Ưu tiên giảm dần. PHA, DOAN, THO: lời phụ của cách phá, Lời Đoán, khoảng thở. */
 	enum Muc { GUC, SAP_THUA, PHA, DOAN, VE, ROI, DINH, THO }
 
 	static final int NHIP = 160;

@@ -10,10 +10,10 @@ A Minecraft **Fabric 26.4.1** modpack built around one custom mod, *The Darkness
 
 | | |
 |---|---|
-| Latest version | **v1.4.0** (beta) — see [Releases](../../releases) |
+| Latest version | Pack: **v1.4.0** (beta). Custom mod and source: **v1.4.4** (pre-release). See [Releases](../../releases) |
 | Minecraft · Loader | 26.4.1 · Fabric |
 | Mods by other authors | 219 on the client, 172 on the server (downloaded from Modrinth at install time) |
-| Custom mod | `the-darkness`, one jar for both client and server, about 300 Java files |
+| Custom mod | `the-darkness`, one jar for both client and server, about 340 Java files |
 | Languages in game | Vietnamese (guide book, tooltips, messages) |
 | License | [PolyForm Noncommercial 1.0.0](LICENSE.md); commercial use needs a paid licence, see [COMMERCIAL.md](COMMERCIAL.md) |
 | Changes per version | [CHANGELOG.md](CHANGELOG.md) |
@@ -34,11 +34,13 @@ A Minecraft **Fabric 26.4.1** modpack built around one custom mod, *The Darkness
 
 ## Playing
 
-1. Download the `.mrpack` file of the latest release from [Releases](../../releases).
+1. Download the `.mrpack` file of release **v1.4.0** from [Releases](../../releases). The pack itself has not changed since then.
 2. Import it in a launcher that reads Modrinth packs: Modrinth App, Prism Launcher, MultiMC or GDLauncher. The launcher downloads every mod from Modrinth.
 3. Give the instance more memory than the launcher default: the pack loads about 220 mods.
 
-What works where in **v1.4.0**:
+Releases v1.4.1 to v1.4.4 are source milestones of the custom mod; v1.4.3 and v1.4.4 attach the mod jar only. They do change a running server: v1.4.1 changes balance and rewards right away (enhancement up to +10, rune stone affixes working again, boss and raid rewards, a longer wait between raids), and v1.4.3 gives the twelve bosses new lines. Only the systems of the 1.5 line, added from v1.4.3 on, sit behind switches that are off by default. Read [CHANGELOG.md](CHANGELOG.md) before swapping the jar. These versions have been tested on a dedicated server, not yet on a real client.
+
+What works where in the **1.4 line**:
 
 - **On a dedicated server running this pack**: everything.
 - **In singleplayer**: the mods by other authors, the chests and the balance changes. Bosses, raids, farm machines, the project board and day-based mob scaling currently run on a dedicated server only. Singleplayer support for them is planned for the 1.5 line.
