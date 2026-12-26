@@ -4,12 +4,15 @@ Mỗi mod vốn tự rải theo lưới riêng nên cộng lại vừa dày vừ
 ít nhất `separation` chunk, và lưới đồ nhỏ tránh lưới công trình lớn. Minecraft chọn theo trọng số, không hợp địa hình thì thử cái khác.
 Làng, stronghold, thành cổ, trial chamber, biệt thự, đền biển, pháo đài, bastion của vanilla giữ nguyên (lưới chung tránh chúng).
 Trọng số: mỗi mod/nhóm có tổng cố định trong lưới (bảng OW_*, NETHER_*) để mod nhiều bộ không át mod ít bộ; trong nhóm chia theo tần suất gốc.
-Dùng: python -I tools/congtrinh.py [thư mục ra]      DQ_MODS=server-mods-moi: đọc bộ mod đang thử thay cho server-mods/
+Dùng: python -I tools/congtrinh.py [thư mục ra]
+      (DQ_MODS=server-mods-moi: đọc bộ mod đang thử thay cho server-mods/;
+       --thieu-mod: cố ý dựng khi bộ mod không có đủ công trình trong các bảng dưới, phần trọng số của bộ vắng bỏ luôn)
 """
 import json, math, os, pathlib, re, shutil, sys, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PACK = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "datapacks" / "congtrinh"
+ARGS = [a for a in sys.argv[1:] if a != "--thieu-mod"]
+PACK = pathlib.Path(ARGS[0]) if ARGS else ROOT / "datapacks" / "congtrinh"
 RS, FN = "repurposed_structures", "formationsnether"
 NOVA = "nova_structures"
 
@@ -98,10 +101,12 @@ def grid(spacing, separation, salt, avoid=None, chunks=0, far=0):
 
 
 def main():
-    sets, slopes = {}, {}
+    sets, slopes, structures = {}, {}, set()
     for jar in sorted((ROOT / os.environ.get("DQ_MODS", "server-mods")).glob("*.jar")):
         with zipfile.ZipFile(jar) as z:
             for f in z.namelist():
+                if s := re.fullmatch(r"data/([^/]+)/worldgen/structure/(.+)\.json", f):
+                    structures.add(f"{s[1]}:{s[2]}")
                 m = re.fullmatch(r"data/([^/]+)/worldgen/structure_set/(.+)\.json", f)
                 if m:
                     sets[f"{m[1]}:{m[2]}"] = json.loads(z.read(f))
@@ -112,23 +117,38 @@ def main():
                         if "minCount" in mob:  # cách ghi trước 26.4
                             low, high = mob.pop("minCount"), mob.pop("maxCount")
                             mob["count"] = low if low == high else {"type": "minecraft:uniform", "min_inclusive": low, "max_inclusive": high}
+    def co(structure):
+        return structure.startswith("minecraft:") or structure in structures
+
+    can = [*END_SETS, *NETHER_BIG_SETS, *NETHER_SMALL_SETS, *(f"{NOVA}:{n}" for n in NOVA_NETHER), f"{FN}:ore_shards",
+           *(i for ids in OW_SETS.values() for i in ids), *LAU_DAI]
+    vang = sorted({i for i in can if i not in sets and not i.startswith("minecraft:")}
+                  | {k for k in [*END_BIG, *END_SMALL] if not co(k)}
+                  | {f"{ns}:*" for ns in ("mvs", "mos", "mns") if not any(i.startswith(ns + ":") for i in sets)})
+    if vang:
+        if "--thieu-mod" not in sys.argv:
+            raise SystemExit(f"dừng, chưa ghi gì. Bộ mod không có: {', '.join(vang)}\n"
+                             "Bộ mod đang thử: đặt DQ_MODS=server-mods-moi. Cố ý dựng khi thiếu mod: thêm --thieu-mod")
+        print("bỏ qua vì bộ mod không có:", ", ".join(vang))
     used = set()
 
     def of(set_id, weight):
+        if set_id not in sets:
+            return {}
         used.add(set_id)
-        return {s["structure"]: weight for s in sets[set_id]["structures"]}
+        return {s["structure"]: weight for s in sets[set_id]["structures"] if co(s["structure"])}
 
     def share(set_ids, total, hard=True):
         """Chia `total` trọng số cho các bộ theo tần suất gốc (căn bậc hai số công trình / spacing), trong bộ theo trọng số gốc."""
         raw = {}
-        for i in set_ids:
+        for i in (i for i in set_ids if i in sets):
             used.add(i)
             v = sets[i]
             raw[i] = math.sqrt(len(v["structures"])) / v["placement"].get("spacing", 40) * (HARD.get(i, 1) if hard else 1)
         out, norm = {}, sum(raw.values())
         for i, r in raw.items():
             inner = sum(s["weight"] for s in sets[i]["structures"])
-            for s in sets[i]["structures"]:
+            for s in (s for s in sets[i]["structures"] if co(s["structure"])):
                 out[s["structure"]] = out.get(s["structure"], 0) + total * r / norm * s["weight"] / inner
         return out
 
@@ -136,14 +156,17 @@ def main():
         return {k: max(1, round(v * scale)) for k, v in weights.items()}
 
     out = {}
-    end = {i for i in sets if i.startswith("mes:") or re.fullmatch(RS + ":.*_end", i)} | set(END_SETS)
-    known = {s["structure"] for i in end for s in sets[i]["structures"]}
-    assert known == set(END_BIG) | set(END_SMALL), known ^ (set(END_BIG) | set(END_SMALL))
+    end = {i for i in sets if i.startswith("mes:") or re.fullmatch(RS + ":.*_end", i)} | {i for i in END_SETS if i in sets}
+    end_big, end_small = ({k: w for k, w in t.items() if co(k)} for t in (END_BIG, END_SMALL))
+    known = {s["structure"] for i in end for s in sets[i]["structures"] if co(s["structure"])}
+    if "minecraft:end_cities" not in sets:  # không mod nào ghi đè: vẫn là bộ gốc của vanilla
+        known.add("minecraft:end_city")
+    assert known == set(end_big) | set(end_small), known ^ (set(end_big) | set(end_small))
     used |= end
     # Moog's cần đất phẳng nên hay trượt và nhường chỗ cho loại dễ tính (thành phố End, tháp): cho chúng thử trước
     first = lambda sets: {k: w * 8 if k.startswith("mes:") else w for k, w in sets.items()}
-    out["minecraft:end_cities"] = (first(END_BIG), grid(11, 7, 10387313, far=1000))
-    out["congtrinh:end_nho"] = (first(END_SMALL), grid(13, 7, 71830211, "minecraft:end_cities", 4, far=1000))
+    out["minecraft:end_cities"] = (first(end_big), grid(11, 7, 10387313, far=1000))
+    out["congtrinh:end_nho"] = (first(end_small), grid(13, 7, 71830211, "minecraft:end_cities", 4, far=1000))
 
     big, small = dict(NETHER_BIG_WEIGHT), {}
     for i, w in NETHER_BIG_SETS.items():
@@ -156,8 +179,8 @@ def main():
         (big if grp == "lon" else small).update(ints(share(ids + extra, MNS_TOTAL[grp]), 1))
     out["minecraft:nether_complexes"] = (big, grid(24, 13, 30084232))
     out["congtrinh:nether_nho"] = (small, grid(14, 7, 71830212, "minecraft:nether_complexes", 5))
-    out["formationsnether:ore_shards"] = ({s["structure"]: s["weight"] for s in sets["formationsnether:ore_shards"]["structures"]},
-                                          grid(7, 3, 71830213))
+    if (i := f"{FN}:ore_shards") in sets:
+        out[i] = ({s["structure"]: s["weight"] for s in sets[i]["structures"] if co(s["structure"])}, grid(7, 3, 71830213))
 
     # Overworld: các nhóm mod mới + Moog's Voyager vào ba lưới (lớn, nhỏ, biển)
     mvs_big, mvs_small = [], []
@@ -167,7 +190,7 @@ def main():
     mos = sorted(i for i in sets if i.startswith("mos:"))
     groups = {"lon": {"mvs": mvs_big}, "nho": {"mvs": mvs_small}, "bien": {"mos": mos}}
     for g, ids in OW_SETS.items():
-        for i in ids:
+        for i in (i for i in ids if i in sets):
             groups[g].setdefault(i.split(":")[0], []).append(i)
     claimed = {i for g in groups.values() for ids in g.values() for i in ids} | set(RETIRED) | set(LAU_DAI) | ELSEWHERE | used
     stray = sorted(i for i in sets if i.split(":")[0] in NEW_NS and i not in claimed)
@@ -184,11 +207,13 @@ def main():
 
     for i, (spacing, separation, salt, cach) in LAU_DAI.items():
         if i in sets:
-            out[i] = ({s["structure"]: s["weight"] for s in sets[i]["structures"]}, grid(spacing, separation, salt, "congtrinh:ow_lon", cach))
+            out[i] = ({s["structure"]: s["weight"] for s in sets[i]["structures"] if co(s["structure"])},
+                      grid(spacing, separation, salt, "congtrinh:ow_lon", cach))
 
     shutil.rmtree(PACK, ignore_errors=True)
     # lưới cũ để rỗng chứ không xóa: vài công trình khác khai báo phải tránh các lưới này
-    for i in sorted((used | set(RETIRED)) - set(out)):
+    co_ns = {i.split(":")[0] for i in sets} | {"minecraft"}  # mod vắng thì không ghi gì dưới data/<namespace> của nó
+    for i in sorted((used | {r for r in RETIRED if r.split(":")[0] in co_ns}) - set(out)):
         out[i] = ({}, grid(4096, 0, 1))
     files = {"pack.mcmeta": {"pack": {"description": "Mat do cong trinh", "min_format": [129, 0], "max_format": [129, 0]}}}
     for i, (structures, placement) in out.items():

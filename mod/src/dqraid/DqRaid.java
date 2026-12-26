@@ -2,6 +2,7 @@ package dqraid;
 
 import com.mojang.brigadier.CommandDispatcher;
 import dqboss.SucBen;
+import dqchung.DemMs;
 import dqchung.LenhChoi;
 import net.fabricmc.api.DedicatedServerModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -44,7 +45,7 @@ public final class DqRaid implements DedicatedServerModInitializer {
 		ServerLifecycleEvents.SERVER_STOPPING.register(s -> Raid.dong());
 		ServerLifecycleEvents.BEFORE_SAVE.register((s, flush, force) -> Raid.luu());
 		ServerTickEvents.END_SERVER_TICK.register(s -> {
-			try {
+			try (var d = DemMs.do_("raid")) {
 				Raid.tick(s);
 			} catch (RuntimeException e) {
 				LOG.error("[Raid] loi, huy raid", e); // raid hỏng không được kéo sập server

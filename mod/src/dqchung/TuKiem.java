@@ -257,6 +257,10 @@ final class TuKiem {
 	private static void congTac(MinecraftServer s) throws Exception {
 		Path f = s.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("quantri/congtac.json");
 		kiem("thieu khoa thi bat", CongTac.bat("thu") && CongTac.bat("thu.con"), "");
+		kiem("muc cu chua dat thi bat, muc tat san thi tat", CongTac.macDinh("g2") && CongTac.macDinh("rune") && !CongTac.macDinh("bandomo"), "");
+		kiem("khoa ten quan tri chi bat san o ban rieng", CongTac.macDinh("khoaten") == Ban.rieng(), "rieng=" + Ban.rieng());
+		List<String> batSan = CongTac.KHOA.stream().filter(CongTac::macDinh).toList();
+		kiem("muc them tu 1.5 chua dat thi tat (chi 28 muc cu va khoa ten ban rieng bat san)", batSan.size() == 28 + (Ban.rieng() ? 1 : 0), batSan);
 		CongTac.dat("thu", false);
 		kiem("cha tat thi con tat", !CongTac.bat("thu") && !CongTac.bat("thu.con"), "");
 		CongTac.dat("thu", true);

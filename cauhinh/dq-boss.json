@@ -1,5 +1,5 @@
 {
-  "_": "Mod dq-boss: 12 boss. Sửa xong gõ /boss tailai (op). heSo* nhân cho mọi boss. mauMoiNguoi: mỗi người đánh thêm thì máu cộng thêm bấy nhiêu lần máu gốc. mauMoiBanMoi: khi trong đội có người từng hạ boss đó, mỗi bạn chưa hạ chỉ cộng thêm bấy nhiêu lần máu gốc (công tắc g10). tranMoiDonPhanTram: một đòn không lấy quá chừng này phần trăm máu tối đa. boss.<mã>: bat = false để tắt hẳn, mau = máu gốc cho 1 người, satThuong = hệ số sát thương riêng.",
+  "_": "Mod dq-boss: 12 boss. Sửa xong gõ /boss tailai (op). heSo* nhân cho mọi boss. mauMoiNguoi: mỗi người đánh thêm thì máu cộng thêm bấy nhiêu lần máu gốc. mauMoiBanMoi: khi trong đội có người từng hạ boss đó, mỗi bạn chưa hạ chỉ cộng thêm bấy nhiêu lần máu gốc (công tắc g10). tranMoiDonPhanTram: một đòn không lấy quá chừng này phần trăm máu tối đa. boss.<mã>: bat = false để tắt hẳn, mau = máu gốc cho 1 người, satThuong = hệ số sát thương riêng. datLaiSauGiay, vangCongDon (công tắc boss15.vang): sân vắng đủ chừng ấy giây thì trận đặt lại; vangCongDon = true cộng dồn cả trận, false tính từng lần rời. donManhTu (công tắc boss15.khung): đòn phép có sát thương gốc từ mức này thì bị giáp giảm như đòn thường. sapThuaPhanTram (công tắc boss15.loi): máu boss xuống dưới phần trăm này thì nói câu sắp thua. boss.<mã> còn nhận nguongGiaiDoan (phần máu còn lại để sang từng giai đoạn, giảm dần, ví dụ [0.7, 0.3]; không đặt thì chia đều) và banKinhSan (bán kính sân riêng 24-160; không đặt thì theo số chung).",
   "heSoMau": 1.0,
   "heSoSatThuong": 1.0,
   "liDon": {
@@ -16,9 +16,13 @@
   "toiDaTran": 3,
   "banKinhSan": 48,
   "tamDanhXa": 36,
+  "donManhTu": 18,
   "hoiMauSauGiay": 10,
   "bienMatSauGiay": 300,
+  "datLaiSauGiay": 300,
+  "vangCongDon": true,
   "tranMoiDonPhanTram": 12,
+  "sapThuaPhanTram": 15,
   "tuNhien": {
     "_": "Boss tự tìm tới người có tổng giáp từ giapToiThieu (15 = bộ sắt). Sau mỗi lần nghỉ nghiPhut, rồi mỗi phút có tyLeMoiPhutPhanTram khả năng. Không bao giờ trong vòng tranhBanKinh khối quanh điểm hồi sinh, giường, nơi có từ nhieuKhoi khối chức năng hoặc nhieuDanLang dân làng.",
     "bat": true,

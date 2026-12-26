@@ -1,5 +1,10 @@
 package dqboss;
 
+import static dqboss.LoiBoss.c;
+import static dqboss.LoiBoss.dong;
+import static dqboss.LoiBoss.motMinh;
+import static dqboss.LoiBoss.nhom;
+
 import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
@@ -43,7 +48,20 @@ enum LoaiBoss {
 		b.chieu = List.of(Chieu.dung("Rễ Trói", 1, BoChieu::reTroi), Chieu.dung("Mưa Gai", 1, BoChieu::muaGai), Chieu.di("Bào Tử Độc", 1, BoChieu::baoTu), Chieu.dung("Mầm Sống", 2, BoChieu::mamSong));
 		b.nen = t -> BoChieu.khi(t, ParticleTypes.SPORE_BLOSSOM_AIR, 12);
 		b.tiengGam = SoundEvents.CREAKING_ACTIVATE;
-		b.loi = new String[] {"Ai cho ngươi chặt cây mà không trồng lại?", "Rễ ta còn sâu hơn nợ của ngươi!", "Trồng... lại... rừng..."};
+		b.loi(0xCFE8B0, 0xF48FB1, List.of(
+				List.of(c("[tiêu-đề]Đến mùa tỉa cành rồi.[/] Ta bắt đầu từ cành yếu nhất."),
+						c("[tiêu-đề]Vào đi.[/] [nghiêng]Chân ngươi[/] đã tính sẵn đường chạy từ ngoài kia."),
+						c("Ta có cả nghìn mùa. [tiêu-đề]Ngươi có bao lâu?[/]"),
+						nhom("[tiêu-đề]Luống này mọc lộn xộn quá.[/] Để ta dọn lại cho ngay hàng."),
+						nhom("[tiêu-đề]Đông đủ cả.[/] Vậy ai là kẻ được mang theo cho đủ số?"),
+						c("[tiêu-đề]Cứ đánh đi.[/] Ta đã ngủ qua những cơn bão lớn hơn ngươi.")),
+				List.of(c("[tiêu-đề]Phần trên mặt đất, ta nhường ngươi.[/] Giờ tới phần rễ."),
+						c("Ngươi vừa đốn xong [chuyển]cái bóng[/] của ta. [tiêu-đề]Khu vườn mới thức dậy.[/]"),
+						c("[tiêu-đề]Lớp vỏ ấy ta định thay từ lâu.[/] Cảm ơn đã bóc giúp."),
+						c("Nãy giờ ta chỉ xem mầm nào đáng giữ. [tiêu-đề]Không có mầm nào.[/]")),
+				List.of(c("Đốn được ta rồi thì ngươi tự che nắng lấy."),
+						c("Ta ngã, hạt vẫn rơi. Mùa sau ngươi sẽ [nghiêng]lại đến tưới[/]."),
+						nhom("Các ngươi hạ một cái cây. Khu rừng đã nhớ mặt từng người."))));
 		b.noi = DiaDiem.Noi.RUNG;
 		b.camTay = Items.GOLDEN_APPLE;
 		b.leVat = List.of(new LeVat(Items.BONE_MEAL, 32), new LeVat(Items.GLOW_BERRIES, 8));
@@ -63,7 +81,20 @@ enum LoaiBoss {
 		b.chieu = List.of(Chieu.di("Ném Thuốc Nổ", 1, BoChieu::nemThuocNo), Chieu.di("Sập Hầm", 1, BoChieu::sapHam), Chieu.dung("Đào Ngầm", 1, BoChieu::daoNgam), Chieu.dung("Tắt Đèn", 2, BoChieu::tatDen));
 		b.nen = t -> BoChieu.khi(t, ParticleTypes.ASH, 10);
 		b.tiengGam = SoundEvents.ZOMBIE_VILLAGER_CURE;
-		b.loi = new String[] {"Ca đêm của ta kéo dài... một trăm năm rồi. Ngươi tới thay ca hả?", "Tắt đèn! Tiết kiệm điện!", "Cuối cùng... cũng được... tan ca."};
+		b.loi(0xE3CB98, 0xFF5252, List.of(
+				List.of(c("[tiêu-đề]Vào ca.[/] Không ai về sớm."),
+						c("[tiêu-đề]Bước khẽ.[/] Ta đã đi trước ngươi một vòng."),
+						c("[tiêu-đề]Cửa hầm đóng rồi.[/]"),
+						nhom("[tiêu-đề]Đủ {so} người xuống.[/] Đếm ngược từ đây."),
+						c("[tiêu-đề]Đường ra có ba lối.[/] Ta đã chọn hộ."),
+						c("[tiêu-đề]Ta không vội.[/] Dầu đèn của ngươi cạn trước.")),
+				List.of(c("[tiêu-đề]Tắt đèn.[/]"),
+						c("[tiêu-đề]Quen dần đi.[/] Giờ ngươi thấy [nhiễu]bằng mắt ta[/]."),
+						c("[tiêu-đề]Ta làm trong tối đã lâu.[/] Ngươi mới bắt đầu."),
+						c("Phần đào xong. [tiêu-đề]Tới phần lấp.[/]")),
+				List.of(c("Hết ca. Vách còn chỗ cho vạch của ngươi."),
+						c("Đèn để lại. Rồi sẽ có người [nhấn]xuống thay ta[/]."),
+						c("Ta nằm lại. Lần này là ta chọn."))));
 		b.noi = DiaDiem.Noi.HANG;
 		b.camTay = Items.COMPASS;
 		b.leVat = List.of(new LeVat(Items.TNT, 8), new LeVat(Items.COAL, 16));
@@ -81,7 +112,20 @@ enum LoaiBoss {
 		b.chieu = List.of(Chieu.di("Lốc Cát", 1, BoChieu::locCat), Chieu.dung("Cát Lún", 1, BoChieu::catLun), Chieu.di("Lời Nguyền Xác Ướp", 1, BoChieu::loiNguyen), Chieu.dung("Vệ Binh Lăng Mộ", 2, BoChieu::veBinhMo), Chieu.dung("Đao Mặt Trời", 2, BoChieu::daoMatTroi));
 		b.nen = t -> BoChieu.khi(t, ParticleTypes.WAX_ON, 14);
 		b.tiengGam = SoundEvents.HUSK_CONVERTED_TO_ZOMBIE;
-		b.loi = new String[] {"Bốn nghìn năm mới ngủ ngon được một giấc... và ngươi đánh thức ta?", "Vệ binh! Có kẻ quên mua vé tham quan!", "Lấp cát lại... giùm ta..."};
+		b.loi(0xFFF1C2, 0x6FA8FF, List.of(
+				List.of(c("[tiêu-đề]Quỳ xuống.[/] Trẫm chỉ nói một lần."),
+						nhom("[tiêu-đề]Trẫm cấm các ngươi tin nhau.[/] Thử trái lệnh xem."),
+						c("[tiêu-đề]Trẫm không đứng dậy vì khách nhỏ.[/]"),
+						c("[tiêu-đề]Cát đã nhận ra chủ của nó.[/] Đến lượt ngươi."),
+						c("[tiêu-đề]Cứ dâng lễ bằng kiếm.[/] Trẫm ngồi xem ai mỏi tay trước."),
+						motMinh("[tiêu-đề]Trẫm cấm ngươi quay đầu.[/] Đường về đã thuộc về cát.")),
+				List.of(c("[tiêu-đề]Buổi chầu kết thúc.[/] Giờ là buổi xử tội."),
+						c("[tiêu-đề]Nửa vương triều đã ngủ.[/] [đậm]Nửa còn lại vừa dậy.[/]"),
+						c("[tiêu-đề]Trẫm cấm ngươi thắng thêm.[/] Cát đã nghe, và cát tuân lệnh."),
+						c("Mặt trời nghe lệnh trẫm. [tiêu-đề]Rút đao.[/]")),
+				List.of(c("Khắc tên ngươi đi. Dưới tên trẫm, và nhỏ hơn."),
+						nhom("Ngai trống rồi. Để xem [nhấn]ai trong các ngươi[/] ngồi lên trước."),
+						c("Cát sẽ trả trẫm về. Cát chưa từng trả ai khác."))));
 		b.noi = DiaDiem.Noi.SA_MAC;
 		b.camTay = Items.GOLDEN_CARROT;
 		b.leVat = List.of(new LeVat(Items.GOLD_INGOT, 8), new LeVat(Items.ROTTEN_FLESH, 16));
@@ -100,7 +144,22 @@ enum LoaiBoss {
 		b.chieu = List.of(Chieu.dung("Ném Đầu", 1, BoChieu::nemDau), Chieu.dung("Xung Phong", 1, BoChieu::xungPhong), Chieu.di("Phong Ba Trảm", 1, BoChieu::phongBaTram), Chieu.dung("Âm Binh", 2, BoChieu::amBinh), Chieu.dung("Lệnh Xử Trảm", 3, BoChieu::xuTram));
 		b.nen = t -> BoChieu.khi(t, ParticleTypes.SOUL_FIRE_FLAME, 10);
 		b.tiengGam = SoundEvents.RAID_HORN.value();
-		b.loi = new String[] {"Có ai thấy cái đầu của ta đâu không? Thôi, lấy tạm đầu ngươi vậy.", "Toàn quân! À quên... quân ta cũng mất đầu hết rồi.", "Ta tuyên án: xử trảm! Ngươi thử cho biết cảm giác!", "Mất đầu đã đành... giờ mất luôn cả mặt..."};
+		b.loi(0xC3E9FA, 0xFFA040, List.of(
+				List.of(c("[tiêu-đề]Mỗ nghe đủ rồi.[/] Kẻ bước nặng nhất, mỗ tới trước."),
+						nhom("[tiêu-đề]Có kẻ vừa nín thở.[/] Mỗ sẽ không nói đó là ai."),
+						c("[tiêu-đề]Mỗ không cần mắt.[/] Cứ rút kiếm, mỗ nghe được cả tiếng vỏ."),
+						nhom("Khiên nào ở đây kêu to nhất? [tiêu-đề]Mỗ gõ thử từng tấm.[/]"),
+						c("[tiêu-đề]Mỗ sẽ gõ một tiếng giả.[/] Ngươi cứ tin tai mình xem."),
+						c("[tiêu-đề]Đêm này lặng lắm.[/] Ngươi thở một hơi, mỗ biết thêm một điều.")),
+				List.of(c("[tiêu-đề]Âm binh, lắng tai.[/] Kẻ nào bước mạnh thì tới trước."),
+						c("[tiêu-đề]Mỗ đã thuộc nhịp chân ngươi.[/] Từ giờ mỗ ra đòn trước tiếng động."),
+						c("Đòn vừa rồi kêu hay lắm. [tiêu-đề]Tới lượt kiếm mỗ kêu.[/]")),
+				List.of(c("[tiêu-đề]Nghe cho kỹ tiếng sắt rơi.[/]"),
+						c("[tiêu-đề]Trống vừa đổi nhịp.[/] Ai còn bước theo nhịp cũ thì ngã."),
+						c("[tiêu-đề]Mỗ nghe xong rồi.[/] [đậm]Giờ mỗ chém.[/]")),
+				List.of(c("Tiếng mỗ ngã đấy. Nghe cho kỹ, ngươi sẽ nhớ nó rất lâu."),
+						c("Thắng rồi đấy. [đậm]Đừng reo.[/] Có thứ khác đang lắng nghe."),
+						c("Đêm sau có tiếng bước theo ngươi. Đừng quay lại, mỗ cũng không gọi."))));
 		b.noi = DiaDiem.Noi.DEM;
 		b.camTay = Items.PUMPKIN_PIE;
 		b.leVat = List.of(new LeVat(Items.JACK_O_LANTERN, 1), new LeVat(Items.IRON_INGOT, 8));
@@ -113,7 +172,20 @@ enum LoaiBoss {
 		b.chieu = List.of(Chieu.dung("Húc Điên Cuồng", 1, BoChieu::huc), Chieu.dung("Giậm Đất", 1, BoChieu::giamDat), Chieu.dung("Gầm Thét", 1, BoChieu::gamThet), Chieu.di("Dung Nham Tràn", 2, BoChieu::lanDungNham), Chieu.dung("Đại Địa Chấn", 2, BoChieu::daiDiaChan));
 		b.nen = t -> BoChieu.khi(t, ParticleTypes.CRIMSON_SPORE, 6);
 		b.tiengGam = SoundEvents.HOGLIN_ANGRY;
-		b.loi = new String[] {"Ngươi dám ăn thịt heo nướng trước mặt ta?!", "Giờ ta nóng thật rồi đấy. Nóng như cái lò ngươi hay nướng họ hàng ta!", "Đừng... nướng... ta... quá... lửa..."};
+		b.loi(0xFFD0C0, 0xFFEB3B, List.of(
+				List.of(nhom("Ta chưa chọn ai cả. [tiêu-đề]Để bầy tự đẩy ra một kẻ.[/]"),
+						c("[tiêu-đề]Đã vào hang ta thì nói khẽ thôi.[/]"),
+						nhom("[tiêu-đề]Ta ngửi thấy {so} nỗi sợ.[/] Có một cái còn rất mới."),
+						dong("[tiêu-đề]Bầy đông thật.[/] Kẻ nào đứng rìa ngoài, kẻ đó là của ta."),
+						c("[tiêu-đề]Ta không đói.[/] Đó mới là tin xấu cho ngươi."),
+						motMinh("[tiêu-đề]Con mồi đi lẻ.[/] Bầy của ngươi bỏ ngươi từ lúc nào?")),
+				List.of(c("[tiêu-đề]Thôi đùa.[/]"),
+						c("[tiêu-đề]Ngươi vừa làm ta thấy đau.[/] [chuyển]Lâu lắm rồi.[/]"),
+						c("Nãy là rình. [tiêu-đề]Giờ là đuổi cùng.[/]"),
+						c("[tiêu-đề]Đất này nóng lên vì ta.[/] Đứng đâu ngươi cũng ở trong hang.")),
+				List.of(c("Săn giỏi lắm. Giờ ngươi cũng [nhấn]giống ta[/] rồi."),
+						c("Nhớ lấy cảm giác này. Kẻ săn nào cũng bắt đầu bằng nó."),
+						c("Ta ngã trên đất của ta. Con mồi thì chẳng có đất nào."))));
 		b.noi = DiaDiem.Noi.RUNG_DO;
 		b.camTay = Items.COOKED_PORKCHOP;
 		b.leVat = List.of(new LeVat(Items.CRIMSON_FUNGUS, 16), new LeVat(Items.GOLD_INGOT, 8));
@@ -130,7 +202,22 @@ enum LoaiBoss {
 		b.chieu = List.of(Chieu.dung("Bão Tuyết", 1, BoChieu::baoTuyet), Chieu.dung("Cọc Băng", 1, BoChieu::cocBang), Chieu.dung("Ném Cầu Băng", 1, BoChieu::cauBang), Chieu.di("Đóng Băng", 2, BoChieu::dongBang), Chieu.dung("Quân Tuyết", 3, BoChieu::quanTuyet));
 		b.nen = t -> BoChieu.khi(t, ParticleTypes.SNOWFLAKE, 5);
 		b.tiengGam = SoundEvents.PLAYER_HURT_FREEZE;
-		b.loi = new String[] {"Quên mặc áo ấm à? Lỗi của ngươi đấy.", "Âm hai mươi độ mà gọi là lạnh? Để ta chỉnh máy lạnh xuống thêm.", "Quân tuyết đâu! Nặn chậm quá, ra trận luôn đi!", "Ta... tan chảy... vì ngươi mất rồi."};
+		b.loi(0xDDF4FF, 0xD7A6FF, List.of(
+				List.of(nhom("[tiêu-đề]Mời quý vị vào phòng mẫu.[/] Ta làm nhanh thôi."),
+						c("Ta đã viết sẵn kết luận. [tiêu-đề]Ngươi chỉ cần diễn lại.[/]"),
+						c("[tiêu-đề]Cái lạnh không tấn công ai.[/] Nó chỉ chờ."),
+						c("[tiêu-đề]Thí nghiệm bắt đầu.[/] {so} sinh vật ấm, một căn phòng lạnh."),
+						nhom("Một người trong quý vị sẽ làm hỏng tất cả. [tiêu-đề]Ta biết tên.[/]"),
+						nhom("[tiêu-đề]Ta có thời gian.[/] Quý vị chỉ có thân nhiệt.")),
+				List.of(c("[tiêu-đề]Phần quan sát kết thúc.[/] Chuyển sang phần bảo quản."),
+						nhom("[tiêu-đề]Lớp băng ngoài nứt rồi.[/] Quý vị vừa làm căn phòng lạnh thêm."),
+						c("Ta đã đủ số liệu. [tiêu-đề]Đủ để thôi khoan dung.[/]")),
+				List.of(nhom("[tiêu-đề]Mở tủ mẫu.[/] Những người đến trước xin chào quý vị."),
+						c("[tiêu-đề]Quân tuyết từng đứng chỗ ngươi.[/] Cũng tự tin như thế."),
+						c("[tiêu-đề]Kết luận viết xong rồi.[/] Giờ ta chỉ [nhiễu]điền tên[/].")),
+				List.of(c("Ghi chú cuối: ta tính sai một biến số. Là ngươi."),
+						nhom("Băng tan. [nghiêng]Những gì ta ghi về quý vị thì không.[/]"),
+						nhom("Quý vị thắng mà vẫn không hiểu vì sao. Thật đáng tiếc."))));
 		b.noi = DiaDiem.Noi.TUYET;
 		b.camTay = Items.SNOWBALL;
 		b.leVat = List.of(new LeVat(Items.BLUE_ICE, 8), new LeVat(Items.DIAMOND, 4));
@@ -141,7 +228,20 @@ enum LoaiBoss {
 		b.chieu = List.of(Chieu.di("Thiên Lôi", 1, BoChieu::thienLoi), Chieu.dung("Bổ Nhào", 1, BoChieu::boNhao), Chieu.dung("Cuồng Phong", 1, BoChieu::cuongPhong), Chieu.di("Lưới Điện", 2, BoChieu::luoiDien), Chieu.di("Mắt Bão", 3, BoChieu::matBao));
 		b.nen = t -> BoChieu.khi(t, ParticleTypes.ELECTRIC_SPARK, 3);
 		b.tiengGam = SoundEvents.ENDER_DRAGON_GROWL;
-		b.loi = new String[] {"Trời đánh tránh bữa ăn. May cho ngươi, giờ này không phải bữa ăn!", "Dự báo thời tiết: chỗ ngươi đứng có sét, xác suất một trăm phần trăm.", "Vào mắt bão mà trốn đi, bé con!", "Gió... ngừng... rồi..."};
+		b.loi(0xFFF6BF, 0x5CC8FF, List.of(
+				List.of(c("Hôm nay ta không lượn. [tiêu-đề]Ta bổ xuống ngay.[/]"),
+						c("[tiêu-đề]Bầu trời đã chọn xong con mồi.[/]"),
+						c("[tiêu-đề]Cứ chạy đi.[/] Ta thích nhìn từ trên này, trước khi chọn."),
+						c("Bóng ta ở khắp sân. [tiêu-đề]Tìm xem đâu là ta.[/]"),
+						c("Muốn chạm vào ta? [tiêu-đề]Hãy học cách ngẩng đầu.[/]"),
+						c("Trời còn cao, giông còn dài. [tiêu-đề]Ta chẳng việc gì phải vội.[/]")),
+				List.of(c("Đủ rồi. [tiêu-đề]Giờ ta giăng lưới.[/]"),
+						c("Ngươi tưởng đó là giông? [tiêu-đề]Đó mới là gió nhẹ.[/]")),
+				List.of(c("Bão chỉ có một con mắt. [tiêu-đề]Nó đang nhìn ngươi.[/]"),
+						c("Dưới trời này còn một chỗ yên. [tiêu-đề]Ta vừa dời nó đi.[/]")),
+				List.of(c("[tiêu-đề]Trời không thua, trời chỉ tạnh.[/]"),
+						c("Nhớ lấy hôm nay. Ngươi sẽ không lên cao hơn thế này đâu."),
+						c("Ta khép cánh. Không phải vì ngươi, mà vì giông đã hết."))));
 		b.noi = DiaDiem.Noi.GIONG;
 		b.camTay = Items.FEATHER;
 		b.leVat = List.of(new LeVat(Items.LIGHTNING_ROD.weathering().unaffected(), 4), new LeVat(Items.PHANTOM_MEMBRANE, 4));
@@ -160,7 +260,19 @@ enum LoaiBoss {
 		b.nen = t -> BoChieu.khi(t, ParticleTypes.NAUTILUS, 5);
 		b.khiTrung = p -> p.setAirSupply(Math.min(p.getMaxAirSupply(), p.getAirSupply() + 40));
 		b.tiengGam = SoundEvents.ELDER_GUARDIAN_CURSE;
-		b.loi = new String[] {"Bơi xuống tận đây mà không mang phao? Can đảm đấy.", "San hô! Ra tiễn khách!", "Cả đại dương này là phòng tắm của ta. NGƯƠI VÀO KHÔNG GÕ CỬA!", "Nhớ... tắt vòi nước... giùm ta..."};
+		b.loi(0xBDEFF5, 0xFF8A65, List.of(
+				List.of(c("Nước đã quá đầu ngươi rồi. [tiêu-đề]Bản vương không cần đợi nữa.[/]"),
+						c("Đáy đã gần. [tiêu-đề]Ngươi tự xuống, hay chìm xuống?[/]"),
+						c("[tiêu-đề]Kẻ thông minh bơi thẳng vào lưới.[/] Bản vương thích kẻ thông minh."),
+						c("Cứ nhìn mặt nước đi. [tiêu-đề]Dòng bên dưới đang nhìn lại.[/]"),
+						c("[tiêu-đề]Đại dương không đuổi theo ai.[/] Nó đợi."),
+						c("Cứ đánh. [tiêu-đề]Bản vương nghe hơi ngươi cạn dần.[/]")),
+				List.of(c("San hô, nghe lệnh. [tiêu-đề]Dìm xuống sâu hơn nữa.[/]"),
+						c("Nãy giờ ngươi mới bơi trên mặt. [tiêu-đề]Giờ mới tới chỗ sâu.[/]")),
+				List.of(c("[tiêu-đề]Cả đại dương đứng dậy.[/] Bản vương chỉ vừa nhấc tay."),
+						c("Ngươi đã thấy mặt nước nổi giận. [tiêu-đề]Đáy nước chưa từng nguôi.[/]")),
+				List.of(c("[tiêu-đề]Vua có thể chìm, biển vẫn còn.[/]"),
+						c("Bản vương về chỗ sâu. Ngươi cứ lên thở, bản vương đợi được."))));
 		b.noi = DiaDiem.Noi.DAY_BIEN;
 		b.camTay = Items.NAUTILUS_SHELL;
 		b.leVat = List.of(new LeVat(Items.PRISMARINE_CRYSTALS, 16), new LeVat(Items.DIAMOND, 4));
@@ -174,7 +286,20 @@ enum LoaiBoss {
 		b.chieu = List.of(Chieu.dung("Chấn Địa", 1, BoChieu::chanDia), Chieu.di("Mưa Tinh Thể", 1, BoChieu::muaTinhThe), Chieu.di("Khiên Phản Chiếu", 1, BoChieu::khienPhan), Chieu.dung("Quang Trụ", 2, BoChieu::quangTru), Chieu.dung("Ném Tháp", 3, BoChieu::nemDa));
 		b.nen = t -> BoChieu.khi(t, ParticleTypes.END_ROD, 8);
 		b.tiengGam = SoundEvents.IRON_GOLEM_DAMAGE;
-		b.loi = new String[] {"PHÁT HIỆN KẺ LẠ. MỤC ĐÍCH: TRỘM CÁNH CỨNG. KẾT LUẬN: ĐẬP.", "NÂNG CẤP PHẦN MỀM... HOÀN TẤT. ĐẬP MẠNH HƠN.", "PIN CÒN 33%. CHUYỂN SANG CHẾ ĐỘ NÉM CẢ TÒA NHÀ.", "LỖI... HỆ THỐNG... CẢM ƠN... ĐÃ... GHÉ... THĂM..."};
+		b.loi(0xF0E0F3, 0xFFD54F, List.of(
+				List.of(c("Vật lạ. [tiêu-đề]Tháp nghiền.[/]"),
+						c("[tiêu-đề]Tháp không hỏi tên.[/]"),
+						c("Tháp đứng yên. [tiêu-đề]Vật lạ tự sai.[/]"),
+						c("Đo xong. [tiêu-đề]Thừa {so} vật.[/]"),
+						c("[tiêu-đề]Cửa đã khoá.[/] Từ bên trong."),
+						c("[tiêu-đề]Đá không vội.[/]")),
+				List.of(c("Tầng hai. [tiêu-đề]Thắp sáng.[/]"),
+						c("[tiêu-đề]Tháp mới dùng một tay.[/]")),
+				List.of(c("[tiêu-đề]Tháp đổ về phía vật lạ.[/]"),
+						c("Hết luật canh. [tiêu-đề]Còn luật nghiền.[/]")),
+				List.of(c("[tiêu-đề]Tháp đổ, nền còn.[/]"),
+						nhom("Các ngươi thắng một bức tường."),
+						c("Phiên canh dừng. Không ai thay được."))));
 		b.noi = DiaDiem.Noi.END_NGOAI;
 		b.camTay = Items.POPPED_CHORUS_FRUIT;
 		b.leVat = List.of(new LeVat(Items.PURPUR_BLOCK, 32), new LeVat(Items.ENDER_PEARL, 4));
@@ -189,7 +314,20 @@ enum LoaiBoss {
 		b.chieu = List.of(Chieu.dung("Sóng Âm Huỷ Diệt", 1, BoChieu::songAm), Chieu.dung("Tiếng Thét Câm", 1, BoChieu::thetCam), Chieu.dung("Nuốt Sáng", 1, BoChieu::nuotSang), Chieu.dung("Xúc Tu Sculk", 2, BoChieu::xucTu), Chieu.dung("Vực Thẳm", 3, BoChieu::vucTham));
 		b.nen = t -> BoChieu.khi(t, ParticleTypes.SCULK_SOUL, 8);
 		b.tiengGam = SoundEvents.WARDEN_ROAR;
-		b.loi = new String[] {"Suỵt... Nhà ta đang ngủ. Cả nhà ta... là bóng tối.", "Ngươi thở to quá đấy.", "Đuốc của ngươi có vị cay. Cho ta thêm!", "Sáng... quá..."};
+		b.loi(0xBFF7E8, 0xFFB347, List.of(
+				List.of(c("Ta đợi đủ lâu rồi. [tiêu-đề]Ngọn nào cũng phải tắt.[/]"),
+						c("Ngươi mang sáng xuống tận đây. [tiêu-đề]Để lại hết cho ta.[/]"),
+						c("Tắt đèn rồi. [tiêu-đề]Tới lượt ngươi trốn.[/]"),
+						c("Ta sẽ nhắm mắt đếm. [tiêu-đề]Ngươi có tin ta không?[/]"),
+						c("[tiêu-đề]Ai động đậy trước thì thua.[/] Ta chưa thua bao giờ."),
+						c("[tiêu-đề]Đừng nhúc nhích.[/] Luật hôm nay chỉ có một dòng ấy.")),
+				List.of(c("Ta đổi luật. [tiêu-đề]Giờ bóng tối cũng có tay.[/]"),
+						c("Ngươi thuộc luật rồi. [tiêu-đề]Vậy ta bỏ luật ấy.[/]")),
+				List.of(c("Hết sáng rồi. [tiêu-đề]Lại gần đây.[/]"),
+						c("Dưới ta còn một chỗ sâu hơn. [tiêu-đề]Chưa ai quay lên từ đó.[/]")),
+				List.of(c("Ngọn đèn ấy đủ cho hôm nay. [tiêu-đề]Đêm nào rồi cũng tới.[/]"),
+						c("Ngươi cứ lên đi. Đèn nào cũng phải tắt một lần."),
+						c("Ta lùi vào tối. Lần sau, [nhiễu]ngươi phải tìm ta[/]."))));
 		b.noi = DiaDiem.Noi.HANG_SAU;
 		b.camTay = Items.ECHO_SHARD;
 		b.leVat = List.of(new LeVat(Items.SCULK, 8), new LeVat(Items.DIAMOND, 4));
@@ -210,7 +348,20 @@ enum LoaiBoss {
 		b.chieu = List.of(Chieu.di("Cột Lửa Địa Ngục", 1, BoChieu::cotLua), Chieu.dung("Xích Linh Hồn", 1, BoChieu::xichHon), Chieu.dung("Phán Xét", 1, BoChieu::phanXet), Chieu.di("Thiên Thạch", 2, BoChieu::thienThach), Chieu.dung("Phán Quan", 3, BoChieu::phanQuan));
 		b.nen = t -> BoChieu.khi(t, ParticleTypes.FLAME, 4);
 		b.tiengGam = SoundEvents.WITHER_SPAWN;
-		b.loi = new String[] {"Sổ sinh tử ghi tên ngươi hôm nay. Chữ hơi xấu nhưng đúng là tên ngươi.", "Muốn khiếu nại à? Quầy lễ tân ở tầng dưới. Dưới nữa. Dưới nữa...", "Phán quan! Mang con dấu to nhất ra đây!", "Thôi được... ta gạch tên ngươi... lần này thôi nhé..."};
+		b.loi(0xFFCBBA, 0x64FFF0, List.of(
+				List.of(c("Miễn tranh tụng. [tiêu-đề]Thi hành ngay.[/]"),
+						c("[tiêu-đề]Án đã có trước khi ngươi bước vào.[/]"),
+						c("[tiêu-đề]Bị cáo cứ nói.[/] Mỗi bước chân của ngươi đều là lời khai."),
+						c("Bản toà để ngỏ một lối. [tiêu-đề]Hãy tự hỏi vì sao.[/]"),
+						c("[tiêu-đề]Phiên này sẽ dài.[/] Bản toà có thừa thời gian để chờ ngươi."),
+						c("[tiêu-đề]Mời bị cáo đứng đúng chỗ.[/] Chưa tới lượt ngươi.")),
+				List.of(c("Hết phần xét hỏi. [tiêu-đề]Trời sẽ đổ án xuống.[/]"),
+						c("Bị cáo kháng cự. [tiêu-đề]Bản toà ghi thêm một tội.[/]")),
+				List.of(c("[tiêu-đề]Phán quan, nhập phiên.[/] Không ai được rời chỗ."),
+						c("Từ giờ không còn bị cáo. [tiêu-đề]Chỉ còn án đã tuyên.[/]")),
+				List.of(c("[tiêu-đề]Toà bãi, bản án thì còn.[/]"),
+						c("Bản toà gạch một cái tên. Sổ còn rất nhiều trang."),
+						c("Ngươi thắng kiện. Đừng nhầm nó với [gạch]vô tội[/]."))));
 		b.noi = DiaDiem.Noi.NETHER;
 		b.camTay = Items.BLAZE_ROD;
 		b.leVat = List.of(new LeVat(Items.WITHER_SKELETON_SKULL, 1), new LeVat(Items.MAGMA_CREAM, 16));
@@ -224,7 +375,20 @@ enum LoaiBoss {
 		b.chieu = List.of(Chieu.dung("Hố Đen", 1, BoChieu::hoDen), Chieu.di("Xé Không Gian", 1, BoChieu::xeKhong), Chieu.di("Đảo Trọng Lực", 1, BoChieu::daoTrongLuc), Chieu.dung("Phân Thân", 2, BoChieu::phanThan), Chieu.di("Sụp Đổ", 3, BoChieu::supDo));
 		b.nen = t -> BoChieu.khi(t, ParticleTypes.REVERSE_PORTAL, 2);
 		b.tiengGam = SoundEvents.ENDER_DRAGON_GROWL;
-		b.loi = new String[] {"Ngươi nhìn vào hư không. Hư không nhìn lại ngươi, và thấy ngươi hơi lùn.", "Một ta chưa đủ? Vậy thì bốn ta.", "Thế giới này sập tới nơi rồi mà ngươi còn cầm kiếm nhỏ xíu đó à?", "Hẹn gặp lại... ở một vũ trụ... mà ta thắng..."};
+		b.loi(0xD8CCFF, 0xF4FF81, List.of(
+				List.of(c("[tiêu-đề]Ngươi đã thua rồi.[/] Ta chỉ tới để xem lại."),
+						c("[tiêu-đề]Kết cục đến sớm hôm nay.[/]"),
+						c("Có bốn con đường. [tiêu-đề]Ta đứng ở cuối cả bốn.[/]"),
+						c("[tiêu-đề]Ngươi đã tin vào mắt mình.[/] Ta bắt đầu từ chỗ ấy."),
+						c("[tiêu-đề]Ta đã xem trận này nghìn lần.[/] Cứ từ từ mà đi tới."),
+						c("Đánh đi. [tiêu-đề]Ta đợi ở đoạn ngươi buông tay.[/]")),
+				List.of(c("Một ta là lòng tốt. [tiêu-đề]Đây là bốn.[/]"),
+						c("Ngươi tới được đây trong ba kết cục. [tiêu-đề]Cả ba đều dừng ở đây.[/]")),
+				List.of(c("[tiêu-đề]Thế giới này gấp lại được.[/] Nhìn đi."),
+						c("[tiêu-đề]Ta vừa xé trang có lối thoát.[/] Đọc tiếp đi.")),
+				List.of(c("[tiêu-đề]Vậy ra có nhánh này.[/]"),
+						c("Ngươi thắng một lần. Ta đã thắng [chuyển]mọi lần khác[/]."),
+						c("Khép trang lại. Ta biết chỗ mở nó ra."))));
 		b.noi = DiaDiem.Noi.END_NGOAI;
 		b.camTay = Items.ENDER_EYE;
 		b.leVat = List.of(new LeVat(Items.SHULKER_SHELL, 4), new LeVat(Items.END_CRYSTAL, 1));
@@ -255,10 +419,17 @@ enum LoaiBoss {
 	int soGd = 3;
 	int nghi = 60;
 	int nhipChem = 24;
+	/** Phần máu còn lại để sang giai đoạn 2, 3...; không đặt thì chia đều. Cấu hình boss.<mã>.nguongGiaiDoan đè được. */
+	float[] nguongGd;
+	/** Bán kính sân riêng; 0 = theo số chung banKinhSan (48). Cấu hình boss.<mã>.banKinhSan đè được. */
+	int banKinh;
 	BiConsumer<Mob, RegistryAccess> mac = (m, r) -> {};
 	List<TrangSuc> trangSuc = List.of();
 	List<Chieu> chieu = List.of();
-	String[] loi = {};
+	/** Kho câu theo thời điểm: [0] ra mắt, [gd - 1] sang giai đoạn gd, cuối cùng là lúc thua. */
+	List<List<LoiBoss.Cau>> loi = List.of();
+	int mauLoi;
+	int mauNhan;
 	SoundEvent tiengGam = SoundEvents.RAVAGER_ROAR;
 	@Nullable Consumer<Tran> nen;
 	@Nullable Consumer<ServerPlayer> khiTrung;
@@ -280,6 +451,16 @@ enum LoaiBoss {
 		this.mauThanh = mauThanh;
 		this.than = than;
 		them.accept(this);
+		if (nguongGd == null) {
+			nguongGd = new float[soGd - 1];
+			for (int g = 1; g < soGd; g++) nguongGd[g - 1] = 1 - (float) g / soGd;
+		}
+	}
+
+	private void loi(int mauLoi, int mauNhan, List<List<LoiBoss.Cau>> kho) {
+		this.mauLoi = mauLoi;
+		this.mauNhan = mauNhan;
+		this.loi = kho;
 	}
 
 	/** Bốn con cuối cho sách bậc 3. */
@@ -289,7 +470,7 @@ enum LoaiBoss {
 
 	/** Tỷ lệ máu kết thúc giai đoạn gd. */
 	float nguong(int gd) {
-		return 1 - (float) gd / soGd;
+		return gd < soGd ? CauHinh.cua(this).nguong()[gd - 1] : 0;
 	}
 
 	/** Hồi máu không vượt quá mức này, để không quay lại giai đoạn cũ. */

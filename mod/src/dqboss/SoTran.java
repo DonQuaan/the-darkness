@@ -94,10 +94,12 @@ final class SoTran {
 
 	static void them(Tran t) {
 		dang.put(t.id, t);
+		t.suat = dqchung.SuatTai.demBoss(t.id.toString(), t.raid, () -> dang.get(t.id) == t);
 	}
 
 	static void bo(Tran t) {
 		dang.remove(t.id);
+		dqchung.SuatTai.tra(t.suat);
 		luu();
 	}
 

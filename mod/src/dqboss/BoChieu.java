@@ -156,6 +156,7 @@ final class BoChieu {
 	static Chieu.Dien daoNgam(Tran t) {
 		return new Chieu.Dien() {
 			private Vec3 c;
+			private final int bao = Mau.bao(t, 18);
 
 			@Override
 			public boolean tick(int i) {
@@ -180,9 +181,9 @@ final class BoChieu {
 					return true;
 				}
 				int k = i - 40;
-				if (k == 0) Ve.tranPhap(t, c, 2.5, 0xFFB300, 18);
-				if (k < 18) {
-					if (k % 3 == 0) Ve.vong(t.w, Ve.bui(0xFFB300, 1.6), c, 2.5 * (1 - 0.7 * k / 18));
+				if (k == 0) Ve.tranPhap(t, c, 2.5, 0xFFB300, bao);
+				if (k < bao) {
+					if (k % 3 == 0) Ve.vong(t.w, Ve.bui(0xFFB300, 1.6), c, 2.5 * (1 - 0.7 * k / bao));
 					return true;
 				}
 				t.an(false);
@@ -221,11 +222,12 @@ final class BoChieu {
 		List<Vec3> c = new ArrayList<>();
 		Map<UUID, Integer> da = new java.util.HashMap<>();
 		for (int i = 0; i < n; i++) c.add(Mau.nen(t, Mau.quanh(t, t.boss.position(), 2, 5)));
+		int bao = Mau.bao(t, 22);
 		Chieu.Dien d = i -> {
 			for (int k = 0; k < c.size(); k++) {
 				Vec3 v = c.get(k);
-				if (i < 22) {
-					if (i == 0) Ve.tranPhap(t, v, 1.4, 0xE6C35C, 22);
+				if (i < bao) {
+					if (i == 0) Ve.tranPhap(t, v, 1.4, 0xE6C35C, bao);
 				} else if (!t.gan.isEmpty()) {
 					ServerPlayer p = t.gan.get(k % t.gan.size());
 					v = Mau.nen(t, v.add(Mau.huong(v, p.position()).scale(0.17)));
@@ -236,7 +238,7 @@ final class BoChieu {
 					double r = 0.3 + y * 0.28;
 					Ve.hat(t.w, y % 2 == 0 ? vun(Blocks.SAND) : ParticleTypes.CLOUD, v.add(Math.cos(g) * r, y * 0.75 + 0.2, Math.sin(g) * r), 2, 0.1, 0);
 				}
-				if (i >= 22) for (ServerPlayer p : t.trong(v, 1.2)) {
+				if (i >= bao) for (ServerPlayer p : t.trong(v, 1.2)) {
 					if (i - da.getOrDefault(p.getUUID(), -99) < 25) continue;
 					da.put(p.getUUID(), i);
 					t.danh(p, 6, false);
@@ -314,7 +316,7 @@ final class BoChieu {
 				}
 				cam(t.boss, EquipmentSlot.HEAD, Items.AIR);
 				List<Mau.Dan> ds = new ArrayList<>();
-				for (ServerPlayer p : t.gan) if (ds.size() < 3) ds.add(new Mau.Dan(a, p.position().subtract(a).normalize().scale(0.3), t.vat(Ve.khoi(t.w, "jack_o_lantern", a, 0.9), 104), p, 100));
+				for (ServerPlayer p : t.gan) if (ds.size() < 3) ds.add(new Mau.Dan(a, p.position().subtract(a).normalize().scale(0.3), t.vatBao(Ve.khoi(t.w, "jack_o_lantern", a, 0.9), 104), p, 100));
 				Ve.am(t.w, a, SoundEvents.WITCH_CELEBRATE, 2, 0.6);
 				Chieu.Dien b = Mau.bay(t, ds, 0.5, ParticleTypes.SOUL_FIRE_FLAME, p -> {}, c -> {
 					Ve.hat(t.w, ParticleTypes.EXPLOSION, c, 4, 0.8, 0);
@@ -341,10 +343,11 @@ final class BoChieu {
 	}
 
 	static Chieu.Dien phongBaTram(Tran t) {
+		int bao = Mau.bao(t, 20);
 		return i -> {
 			Vec3 c = t.boss.position();
 			if (i % 4 == 0) Ve.vong(t.w, Ve.bui(0x40C4FF, 1.7), c, 4.3);
-			if (i < 20) {
+			if (i < bao) {
 				if (i % 5 == 0) Ve.am(t.w, c, SoundEvents.NOTE_BLOCK_BIT, 1, 0.6 + i * 0.05);
 				return true;
 			}
@@ -353,8 +356,8 @@ final class BoChieu {
 				Ve.am(t.w, c, SoundEvents.PLAYER_ATTACK_SWEEP, 1.5, 0.7);
 				for (int k = 0; k < 6; k++) Ve.hat(t.w, ParticleTypes.SWEEP_ATTACK, c.add(Math.cos(k * 1.05 + i) * 3, 1.3, Math.sin(k * 1.05 + i) * 3), 1, 0, 0);
 			}
-			if ((i - 20) % 12 == 0) for (ServerPlayer p : t.trong(c, 4.3)) t.danh(p, 7, false);
-			return i < 70;
+			if ((i - bao) % 12 == 0) for (ServerPlayer p : t.trong(c, 4.3)) t.danh(p, 7, false);
+			return i < bao + 50;
 		};
 	}
 
@@ -623,16 +626,18 @@ final class BoChieu {
 
 	static Chieu.Dien khienPhan(Tran t) {
 		return new Chieu.Dien() {
+			private final int bao = Mau.bao(t, 20);
+
 			@Override
 			public boolean tick(int i) {
 				if (i == 0) for (ServerPlayer p : t.gan) p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Khiên phản chiếu! Dừng tay, đánh là đau mình!").withColor(0xE1BEE7));
-				if (i % 4 == 0) Ve.vong(t.w, i < 20 ? Ve.bui(0xE1BEE7, 1.5) : ParticleTypes.END_ROD, t.boss.position().add(0, 0.3 + (i % 12) * 0.2, 0), 2.4);
-				if (i < 20) {
+				if (i % 4 == 0) Ve.vong(t.w, i < bao ? Ve.bui(0xE1BEE7, 1.5) : ParticleTypes.END_ROD, t.boss.position().add(0, 0.3 + (i % 12) * 0.2, 0), 2.4);
+				if (i < bao) {
 					if (i % 5 == 0) Ve.am(t.w, t.boss.position(), SoundEvents.AMETHYST_BLOCK_RESONATE, 3, 0.6 + i * 0.04);
 					return true;
 				}
-				if (i == 20) t.phanDon(80);
-				return i < 100;
+				if (i == bao) t.phanDon(80);
+				return i < bao + 80;
 			}
 
 			@Override
@@ -656,7 +661,7 @@ final class BoChieu {
 			}
 			t.vungTay();
 			List<Mau.Dan> ds = new ArrayList<>();
-			for (ServerPlayer p : t.gan) if (ds.size() < 4) ds.add(new Mau.Dan(a, p.position().subtract(a).normalize().scale(0.36), t.vat(Ve.khoi(t.w, "purpur_pillar", a, 1.3), 90), p, 86));
+			for (ServerPlayer p : t.gan) if (ds.size() < 4) ds.add(new Mau.Dan(a, p.position().subtract(a).normalize().scale(0.36), t.vatBao(Ve.khoi(t.w, "purpur_pillar", a, 1.3), 90), p, 86));
 			t.nen(Mau.bay(t, ds, 0.6, ParticleTypes.PORTAL, p -> {}, c -> {
 				Ve.hat(t.w, vun(Blocks.PURPUR_BLOCK), c, 40, 1, 0.2);
 				Ve.am(t.w, c, SoundEvents.GENERIC_EXPLODE, 1.5, 0.8);
@@ -695,6 +700,7 @@ final class BoChieu {
 	static Chieu.Dien nuotSang(Tran t) {
 		return new Chieu.Dien() {
 			private Vec3 h;
+			private final int bao = Mau.bao(t, 20);
 
 			@Override
 			public boolean tick(int i) {
@@ -722,11 +728,11 @@ final class BoChieu {
 					t.an(false);
 					h = Mau.huong(t.boss.position(), t.muc.position());
 					Ve.am(t.w, t.boss.position(), SoundEvents.WARDEN_EMERGE, 2, 1.8);
-					t.vat(Ve.dai(t.w, t.boss.position(), Ve.yaw(h), 6, 5, 0x1DE9B6), 20);
+					t.vatBao(Ve.dai(t.w, t.boss.position(), Ve.yaw(h), 6, 5, 0x1DE9B6), bao);
 				}
 				Vec3 a = t.boss.position();
 				t.nhinVe(a.add(h));
-				if (i < 54) {
+				if (i < 34 + bao) {
 					if (i % 4 == 0) Ve.hat(t.w, ParticleTypes.SCULK_SOUL, a.add(h.scale(3)).add(0, 1, 0), 12, 1.6, 0.02);
 					return true;
 				}
@@ -800,6 +806,7 @@ final class BoChieu {
 
 	static Chieu.Dien xichHon(Tran t) {
 		ServerPlayer xa = t.gan.stream().max(java.util.Comparator.comparingDouble(p -> p.distanceToSqr(t.boss))).orElse(null);
+		int bao = Mau.bao(t, 18);
 		return i -> {
 			if (xa == null || !t.trongTran(xa)) return false;
 			Vec3 a = t.bung();
@@ -818,8 +825,8 @@ final class BoChieu {
 				if (i % 4 == 0) Ve.vong(t.w, Ve.bui(0x00B0FF, 2), t.boss.position(), 4.5);
 				return true;
 			}
-			if (i < 58) { // kéo lại gần xong là chém quanh mình, còn gần một giây để chạy ra
-				if (i == 40) Ve.tranPhap(t, t.boss.position(), 4.5, 0x00B0FF, 18);
+			if (i < 40 + bao) { // kéo lại gần xong là chém quanh mình, còn gần một giây để chạy ra
+				if (i == 40) Ve.tranPhap(t, t.boss.position(), 4.5, 0x00B0FF, bao);
 				if (i % 4 == 0) Ve.vong(t.w, Ve.bui(0x00B0FF, 2), t.boss.position(), 4.5);
 				return true;
 			}

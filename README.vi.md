@@ -30,7 +30,7 @@ Gói mod Minecraft **Fabric 26.4.1** dựng quanh một mod tự viết, *The Da
 | Cân bằng (`dqcanbang`, `dqquai`) | Chỉnh đồ giữa các mod, quái mạnh dần theo số ngày trong game |
 | Giảm tải (`dqtoiuu`) | Chỉ mục chọn thực thể, gộp đồ rơi, và phần giữ server sống khi mod khác ném lỗi |
 | Quản trị và bản đồ (`quantri`, `src/`) | Trang quản trị, bản đồ web công khai, sao lưu thế giới tăng dần |
-| Phía người chơi (`duongham`) | Mẹo công thức trên vật phẩm, kiểm bản gói mod, đường hầm WebSocket cho cách chạy trên Cloudflare |
+| Phía người chơi (`duongham`) | Mẹo công thức trên vật phẩm, các màn hình phím **G**. Từ v1.4.3, mod dựng từ kho này không mở kết nối nào ra ngoài từ máy người chơi |
 
 ## Chơi
 
@@ -48,6 +48,8 @@ Gói không chứa và không trỏ tới server công cộng nào. Mọi địa
 ## Tự chạy server
 
 Kho có đủ phần máy chủ: `Dockerfile` và `entry.sh` (server Fabric trong container), Worker Cloudflare ở `src/` (bật khi có người vào, sao lưu lên R2, trang quản trị, bản đồ web, trang tải) và bộ cài một lần bấm cho Windows ở `cai-dat/`.
+
+Từ v1.4.3, mã phía người chơi của đường hầm WebSocket và phần kiểm bản gói mod (cách chạy trên Cloudflare ở `src/` dựa vào hai phần này) không còn nằm trong kho (thẻ `v1.4.0` vẫn còn): chạy sau Worker thì phải tự viết phần nối đường hầm ở máy người chơi, còn server thường có mở cổng thì không cần gì thêm.
 
 Đây là mã nguồn để đọc, sửa và dựng lại, chưa phải sản phẩm bấm một lần là chạy. Cần JDK 25, Python 3.12 trở lên, Node 22; Docker và một tài khoản Cloudflare có Workers Paid chỉ cần khi chạy trên Cloudflare.
 

@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
+import dqchung.Ban;
 import dqchung.CongTac;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -59,9 +60,9 @@ import quantri.mixin.ServerLoginAccessor;
  */
 public final class KhoaTen {
 	static final String TREO = "Máy này chưa được xác nhận là của quản trị nên quyền op đang tạm tắt. Mở trang quản trị, thẻ Thành viên, bấm Xác nhận máy.";
-	static final String TREO_THIEU_MOD = "Quyền op đang tạm tắt vì game của bạn chưa có gói mod mới nhất. Cài lại ở https://pack.example.com rồi vào lại.";
+	static final String TREO_THIEU_MOD = "Quyền op đang tạm tắt vì game của bạn chưa có gói mod mới nhất. " + Ban.caiLai();
 	static final String KHAC_MAY = "Tên này là tên quản trị và đã gắn với một máy khác. Muốn chơi ở máy này: mở trang quản trị, thẻ Thành viên, bấm Đổi máy rồi vào lại.";
-	static final String MAT_GOI = "Tên này là tên quản trị và đã gắn máy, mà game của bạn chưa có gói mod mới nhất. Cài lại ở https://pack.example.com rồi vào lại. "
+	static final String MAT_GOI = "Tên này là tên quản trị và đã gắn máy, mà game của bạn chưa có gói mod mới nhất. " + Ban.caiLai() + " "
 		+ "Nếu đây là máy khác: mở trang quản trị, thẻ Thành viên, bấm Đổi máy rồi vào lại.";
 	private static final Identifier KENH = Identifier.fromNamespaceAndPath("dq", "khoa");
 	private static final SecureRandom NGAU_NHIEN = new SecureRandom();
@@ -256,7 +257,7 @@ public final class KhoaTen {
 		String k = p == null ? "" : DANG_CHOI.getOrDefault(p.getUUID(), ""), g = gan.get(thuong(ten));
 		if (p == null) throw loi("Không có quản trị nào tên " + ten + " đang chơi. Vào game bằng máy cần xác nhận rồi bấm lại.");
 		if (g != null && !g.equals(k)) throw loi(ten + " đã gắn với một máy khác. Bấm Đổi máy trước, rồi vào lại.");
-		if (k.isEmpty()) throw loi("Máy của " + ten + " chưa có gói mod mới nhất nên chưa xác nhận được. Cài lại ở https://pack.example.com rồi vào lại.");
+		if (k.isEmpty()) throw loi("Máy của " + ten + " chưa có gói mod mới nhất nên chưa xác nhận được. " + Ban.caiLai());
 		if (ma != null && !ma.equalsIgnoreCase(ma(k))) throw loi("Máy đang chơi bằng tên " + ten + " vừa đổi, mã không còn là " + ma + ". Tải lại trang và so mã với màn hình game rồi bấm lại.");
 		doi(ten, k);
 		ds.sendPlayerPermissionLevel(p); // gửi lại mức quyền và cây lệnh, khỏi phải vào lại

@@ -30,7 +30,7 @@ A Minecraft **Fabric 26.4.1** modpack built around one custom mod, *The Darkness
 | Balance (`dqcanbang`, `dqquai`) | Gear tuning across mods, and mobs that grow stronger as in-game days pass |
 | Server load (`dqtoiuu`) | Entity selector index, item merging, and guards that keep the server alive when another mod throws |
 | Admin and map (`quantri`, `src/`) | Web admin panel, public web map, incremental world backups |
-| Player side (`duongham`) | Recipe hints on item tooltips, pack update check, WebSocket tunnel used by the Cloudflare setup |
+| Player side (`duongham`) | Recipe hints on item tooltips, the **G** key screens. From v1.4.3 the mod built from this repository makes no outbound connection from the player's computer |
 
 ## Playing
 
@@ -48,6 +48,8 @@ The pack does not contain and does not point to any public server. Server addres
 ## Running your own server
 
 The repository contains the full server side: `Dockerfile` and `entry.sh` (Fabric server in a container), the Cloudflare Worker in `src/` (start on demand, backups to R2, admin panel, web map, download page) and the Windows one-click installer in `cai-dat/`.
+
+From v1.4.3 the client code of the WebSocket tunnel and the pack update check, which the Cloudflare setup in `src/` relies on, is no longer part of this repository (tag `v1.4.0` still has it): hosting behind the Worker needs your own client for that tunnel, while an ordinary server with an open port needs nothing extra.
 
 It is source code to read, change and rebuild, not a one-click product. Needs JDK 25, Python 3.12+, Node 22; Docker and a Cloudflare account with Workers Paid only if you host on Cloudflare.
 

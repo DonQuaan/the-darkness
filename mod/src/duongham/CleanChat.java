@@ -10,7 +10,7 @@ import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 
-/** Ở server example.com, khung chat chỉ có người chơi nói chuyện; thông báo khác hiện thoáng qua phía trên thanh đồ. */
+/** Ở server nhà (xem ServerNha), khung chat chỉ có người chơi nói chuyện; thông báo khác hiện thoáng qua phía trên thanh đồ. */
 public final class CleanChat {
 	private static boolean showClientMods;
 
@@ -23,7 +23,7 @@ public final class CleanChat {
 	/** Đang nối tới server của mình (kể cả lúc còn đang vào, chưa có thế giới). */
 	static boolean serverMinh() {
 		ServerData server = Minecraft.getInstance().getCurrentServer();
-		return server != null && server.ip != null && server.ip.toLowerCase(java.util.Locale.ROOT).split(":")[0].equals(Tunnel.HOST);
+		return server != null && server.ip != null && ServerNha.laNha(server.ip.toLowerCase(java.util.Locale.ROOT).split(":")[0]);
 	}
 
 	/** true: ở server của mình, đừng hiện khung nhỏ góc màn này. */

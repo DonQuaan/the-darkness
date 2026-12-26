@@ -10,7 +10,7 @@ import net.fabricmc.loader.api.FabricLoader;
 
 /** Đọc config/dq-boss.json; thiếu mục nào thì dùng mặc định, file hỏng thì dùng mặc định cả. */
 final class CauHinh {
-	record Rieng(boolean bat, double mau, double satThuong) {}
+	record Rieng(boolean bat, double mau, double satThuong, float[] nguong, int banKinhSan) {}
 
 	static double heSoMau;
 	static double heSoSatThuong;
@@ -24,9 +24,16 @@ final class CauHinh {
 	static int toiDaTran;
 	static int banKinhSan;
 	static int tamDanhXa;
+	/** Công tắc boss15.khung: đòn phép có sát thương gốc từ mức này thì tính như đòn thường (giáp giảm được). */
+	static double donManhTu;
 	static int hoiMauSauGiay;
 	static int bienMatSauGiay;
+	/** Công tắc boss15.vang: sân vắng đủ chừng này giây thì trận đặt lại; vangCongDon = tính tổng cả trận. */
+	static int datLaiSauGiay;
+	static boolean vangCongDon;
 	static double tranMoiDon;
+	/** Công tắc boss15.loi: máu boss dưới phần này thì nói câu sắp thua. */
+	static double sapThua;
 	static boolean tuNhien;
 	static int nghiPhut;
 	static double tyLeMoiPhut;
@@ -60,9 +67,13 @@ final class CauHinh {
 		toiDaTran = (int) so(o, "toiDaTran", 3, 1, 10);
 		banKinhSan = (int) so(o, "banKinhSan", 48, 24, 96);
 		tamDanhXa = (int) so(o, "tamDanhXa", 36, 12, 128);
+		donManhTu = so(o, "donManhTu", 18, 0, 1000);
 		hoiMauSauGiay = (int) so(o, "hoiMauSauGiay", 10, 1, 600);
 		bienMatSauGiay = (int) so(o, "bienMatSauGiay", 300, 10, 7200);
+		datLaiSauGiay = (int) so(o, "datLaiSauGiay", 300, 10, 7200);
+		vangCongDon = !o.has("vangCongDon") || o.get("vangCongDon").getAsBoolean();
 		tranMoiDon = so(o, "tranMoiDonPhanTram", 12, 1, 100) / 100;
+		sapThua = so(o, "sapThuaPhanTram", 15, 1, 99) / 100;
 		JsonObject t = con(o, "tuNhien");
 		tuNhien = !t.has("bat") || t.get("bat").getAsBoolean();
 		nghiPhut = (int) so(t, "nghiPhut", 60, 0, 100000);
@@ -77,11 +88,37 @@ final class CauHinh {
 		ngayQuaDu = (int) so(con(o, "thuong"), "quaDuSauNgay", 10, 0, 1000);
 		rieng.clear();
 		JsonObject b = con(o, "boss");
-		for (LoaiBoss l : LoaiBoss.values()) {
-			JsonObject x = con(b, l.ma);
-			rieng.put(l.ma, new Rieng(!x.has("bat") || x.get("bat").getAsBoolean(), so(x, "mau", l.mau, 20, 8000), so(x, "satThuong", 1, 0, 10)));
-		}
+		for (LoaiBoss l : LoaiBoss.values()) dat(l, con(b, l.ma));
 		DqBoss.LOG.info("[Boss] {} boss bat, tu nhien: {}", rieng.values().stream().filter(Rieng::bat).count(), tuNhien);
+	}
+
+	/** Đọc mục boss.<mã> vào bảng; gọi sau doc() vì lấy số chung làm mặc định. */
+	static void dat(LoaiBoss l, JsonObject x) {
+		rieng.put(l.ma, new Rieng(!x.has("bat") || x.get("bat").getAsBoolean(), so(x, "mau", l.mau, 20, 8000), so(x, "satThuong", 1, 0, 10),
+			nguong(l, x), (int) so(x, "banKinhSan", l.banKinh > 0 ? l.banKinh : banKinhSan, 24, 160)));
+	}
+
+	/** Đủ soGd - 1 số, giảm dần, nằm giữa 0 và 1; sai thì dùng mặc định của boss. */
+	private static float[] nguong(LoaiBoss l, JsonObject x) {
+		if (!x.has("nguongGiaiDoan")) return l.nguongGd;
+		try {
+			var ds = x.getAsJsonArray("nguongGiaiDoan");
+			if (ds.size() == l.soGd - 1) {
+				float[] ra = new float[ds.size()];
+				float truoc = 1;
+				boolean dung = true;
+				for (int i = 0; i < ra.length; i++) {
+					ra[i] = ds.get(i).getAsFloat();
+					dung &= ra[i] > 0 && ra[i] < truoc;
+					truoc = ra[i];
+				}
+				if (dung) return ra;
+			}
+		} catch (RuntimeException e) {
+			// rơi xuống dòng báo lỗi chung
+		}
+		DqBoss.LOG.error("[Boss] {}: nguongGiaiDoan = {} khong hop le (can {} so giam dan trong khoang 0-1), dung mac dinh", l.ma, x.get("nguongGiaiDoan"), l.soGd - 1);
+		return l.nguongGd;
 	}
 
 	static Rieng cua(LoaiBoss l) {

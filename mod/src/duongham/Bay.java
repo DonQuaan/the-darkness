@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
-/** Cảm giác bay Elytra, chỉ trên server của mình. */
+/** Cảm giác bay Elytra, chỉ trên server nhà (xem ServerNha). */
 public final class Bay {
 	private static final KhiDong KHI = new KhiDong();
 	private static int nguon;
@@ -24,9 +24,9 @@ public final class Bay {
 	/** Cờ lúc nối cộng máy chủ hiện tại: rời server, chơi đơn hay Realms đều thành false. */
 	public static boolean trongServer() {
 		Minecraft mc = Minecraft.getInstance();
-		if (!KiemMod.dangVao || mc.level == null || mc.hasSingleplayerServer()) return false;
+		if (!ServerNha.dangVao() || mc.level == null || mc.hasSingleplayerServer()) return false;
 		ServerData s = mc.getCurrentServer();
-		return s != null && Tunnel.HOST.equalsIgnoreCase(ServerAddress.parseString(s.ip).getHost());
+		return s != null && ServerNha.laNha(ServerAddress.parseString(s.ip).getHost().toLowerCase(java.util.Locale.ROOT));
 	}
 
 	public static Vec3 dongLuc(LocalPlayer p, Vec3 cu, Vec3 moi) {

@@ -21,6 +21,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
@@ -101,22 +102,29 @@ public final class DqBoss implements DedicatedServerModInitializer {
 		SoTran.chot(u);
 	}
 
+	/** Mixin gọi khi một người chết sắp hồi sinh: trả chỗ ở bệ của trận boss, null = điểm hồi sinh thật. */
+	public static @Nullable TeleportTransition hoiSinh(ServerPlayer p, TeleportTransition.PostTeleportTransition sau) {
+		return Tran.hoiSinh(p, sau);
+	}
+
 	private static void tick(MinecraftServer s) {
 		long a = System.nanoTime();
-		if (!SoTran.dang.isEmpty()) for (Tran t : List.copyOf(SoTran.dang.values())) {
-			try {
-				t.tick();
-			} catch (RuntimeException e) {
-				LOG.error("[Boss] tran {} loi, dung tran", t.loai.ma, e); // một trận hỏng không được kéo sập server
-				t.ketThuc();
+		try (var d = dqchung.DemMs.do_("boss")) {
+			if (!SoTran.dang.isEmpty()) for (Tran t : List.copyOf(SoTran.dang.values())) {
+				try {
+					t.tick();
+				} catch (RuntimeException e) {
+					LOG.error("[Boss] tran {} loi, dung tran", t.loai.ma, e); // một trận hỏng không được kéo sập server
+					t.ketThuc();
+				}
 			}
+			NghiThuc.tick(s);
+			TuNhien.tick(s);
+			SoTran.don();
+			if (s.getTickCount() % 100 == 0 && !SoTran.no.isEmpty()) for (ServerPlayer p : s.getPlayerList().getPlayers()) if (p.isAlive() && SoTran.no.containsKey(p.getUUID())) PhanThuong.traNo(p);
+			if (s.getTickCount() % 200 == 0 && SoTran.hetHan()) SoTran.luu();
+			if (s.getTickCount() % 20 == 0 && !SoTran.hoan.isEmpty()) for (ServerPlayer p : s.getPlayerList().getPlayers()) PhanThuong.traHoan(p);
 		}
-		NghiThuc.tick(s);
-		TuNhien.tick(s);
-		SoTran.don();
-		if (s.getTickCount() % 100 == 0 && !SoTran.no.isEmpty()) for (ServerPlayer p : s.getPlayerList().getPlayers()) if (p.isAlive() && SoTran.no.containsKey(p.getUUID())) PhanThuong.traNo(p);
-		if (s.getTickCount() % 200 == 0 && SoTran.hetHan()) SoTran.luu();
-		if (s.getTickCount() % 20 == 0 && !SoTran.hoan.isEmpty()) for (ServerPlayer p : s.getPlayerList().getPlayers()) PhanThuong.traHoan(p);
 		long x = System.nanoTime() - a;
 		ton += x;
 		nang = Math.max(nang, x);
@@ -138,7 +146,7 @@ public final class DqBoss implements DedicatedServerModInitializer {
 	static @Nullable Tran goi(LoaiBoss l, ServerLevel w, Vec3 c) {
 		Tran t = Tran.moi(l, w, c);
 		if (t == null) return null;
-		t.noi(l.loi[0]);
+		t.noiLuc(0);
 		Ve.am(w, c, l.tiengGam, 4, 0.7);
 		Ve.hat(w, ParticleTypes.EXPLOSION_EMITTER, c.add(0, 1, 0), 1, 0, 0);
 		SoTran.luu();

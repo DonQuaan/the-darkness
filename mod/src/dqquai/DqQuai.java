@@ -23,14 +23,16 @@ public final class DqQuai implements DedicatedServerModInitializer {
 			TheEnd.quenHet();
 		});
 		ServerTickEvents.END_SERVER_TICK.register(s -> {
-			int t = s.getTickCount();
-			var end = s.getLevel(net.minecraft.world.level.Level.END);
-			if (end != null) TheEnd.moiTick(end, t);
-			if (t % 1200 == 0) Ngay.doc(s);
-			if (t % 20 != 0) return;
-			Ngay.tinh(s);
-			XepHang.moiGiay();
-			XacSong.moiGiay();
+			try (var d = dqchung.DemMs.do_("quai")) {
+				int t = s.getTickCount();
+				var end = s.getLevel(net.minecraft.world.level.Level.END);
+				if (end != null) TheEnd.moiTick(end, t);
+				if (t % 1200 == 0) Ngay.doc(s);
+				if (t % 20 != 0) return;
+				Ngay.tinh(s);
+				XepHang.moiGiay();
+				XacSong.moiGiay();
+			}
 		});
 		ServerEntityEvents.ALLOW_LOAD.register((e, w, lyDo, tuDia) -> XacSong.choVao(e, w));
 		ServerEntityEvents.ENTITY_LOAD.register((e, w) -> {

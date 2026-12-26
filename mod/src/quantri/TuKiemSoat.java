@@ -440,7 +440,7 @@ final class TuKiemSoat {
 
 	private static final java.nio.file.Path GOC = java.nio.file.Path.of("backup-tukiem-goc.bin"), THEM = java.nio.file.Path.of("world/quantri/tukiem-ngaunhien.bin");
 
-	/** Đi đúng đường của Worker: mục lục rồi các gói nối tiếp đổ vào Restore chạy riêng, sau đó băm lại từng tệp dựng được. */
+	/** Đi đúng đường của Worker: mục lục rồi các gói nối tiếp đổ vào Restore, sau đó băm lại từng tệp dựng được. */
 	private static String dungLai(Backup bk, JsonObject p) throws Exception {
 		var goi = p.getAsJsonArray("goi");
 		if (goi.size() < 3 || p.get("full").getAsBoolean()) return "chi co " + goi.size() + " goi moi, luu lai tu dau = " + p.get("full");
@@ -460,15 +460,23 @@ final class TuKiemSoat {
 		}
 		java.nio.file.Path dich = Files.createTempDirectory("tukiem-khoiphuc");
 		try {
-			var jar = net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("quantri").orElseThrow().getOrigin().getPaths().getFirst();
-			Process con = new ProcessBuilder(java.nio.file.Path.of(System.getProperty("java.home"), "bin", "java").toString(), "-cp", jar.toString(), "quantri.Restore", dich.toString()).redirectErrorStream(true).redirectOutput(dich.resolveSibling("tukiem-khoiphuc.log").toFile()).start();
-			try (var out = new java.io.DataOutputStream(new java.io.BufferedOutputStream(con.getOutputStream()))) {
+			// cùng luồng byte mà Restore nhận qua stdin khi chạy riêng (đường chạy riêng do mod/test/test_backup.py thử)
+			var dau = new java.io.ByteArrayOutputStream();
+			try (var out = new java.io.DataOutputStream(dau)) {
 				out.writeLong(raw.length);
 				out.write(raw);
-				Files.copy(GOC, out);
-				for (int i = 0; i < goi.size(); i++) Files.copy(bk.file("" + (i + 1)), out);
 			}
-			if (con.waitFor() != 0) return "Restore thoat " + con.exitValue() + ": " + Files.readString(dich.resolveSibling("tukiem-khoiphuc.log"));
+			List<java.io.InputStream> ds = new ArrayList<>();
+			try {
+				ds.add(new java.io.ByteArrayInputStream(dau.toByteArray()));
+				ds.add(Files.newInputStream(GOC));
+				for (int i = 0; i < goi.size(); i++) ds.add(Files.newInputStream(bk.file("" + (i + 1))));
+				Restore.dung(dich, new java.io.SequenceInputStream(java.util.Collections.enumeration(ds)));
+			} catch (Exception e) {
+				return "Restore hong: " + e;
+			} finally {
+				for (var x : ds) x.close();
+			}
 			byte[] buf = new byte[Manifest.BLOCK];
 			for (var e : m.files.entrySet()) {
 				var tep = dich.resolve(e.getKey());
@@ -482,7 +490,6 @@ final class TuKiemSoat {
 			try (var s = Files.walk(dich)) {
 				for (var x : s.sorted(java.util.Comparator.reverseOrder()).toList()) Files.delete(x);
 			}
-			Files.deleteIfExists(dich.resolveSibling("tukiem-khoiphuc.log"));
 		}
 	}
 }

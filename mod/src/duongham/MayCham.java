@@ -36,7 +36,7 @@ final class MayCham {
 		long nay = System.nanoTime();
 		if (nay - luc < 1_000_000_000L) return;
 		luc = nay;
-		if (!CauHinh.nhacMayCham || nhacGame || !KiemMod.dangVao) return;
+		if (!CauHinh.nhacMayCham || nhacGame || !ServerNha.dangVao()) return;
 		float xoay = mc.player.getYRot() + mc.player.getXRot();
 		yen = xoay == xoayCu && mc.player.position().equals(oCu) ? yen + 1 : 0;
 		xoayCu = xoay;

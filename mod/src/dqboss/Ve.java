@@ -143,7 +143,7 @@ final class Ve {
 	/** Trận pháp tròn báo trước: hai ô vuông lệch nhau 45 độ. */
 	static void tranPhap(Tran t, Vec3 c, double r, int rgb, int song) {
 		double canh = r * 1.55;
-		for (int i = 0; i < 2; i++) t.vat(tam(t.w, c.add(0, 0.08 + 0.015 * i, 0), 45 * i, canh, canh, canh / 2, 0x58000000 | rgb), song);
+		for (int i = 0; i < 2; i++) t.vatBao(tam(t.w, c.add(0, 0.08 + 0.015 * i, 0), 45 * i, canh, canh, canh / 2, 0x58000000 | rgb), song);
 	}
 
 	/** Dải thẳng từ c theo hướng yaw (độ) để báo đường lao, tia. */

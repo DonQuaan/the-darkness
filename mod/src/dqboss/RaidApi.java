@@ -89,11 +89,21 @@ public final class RaidApi {
 
 	/** suc: sổ Lì Đòn của phiên raid, để chết vì quái raid hay vì boss đều tính chung một sổ. */
 	public static @Nullable Boss goi(String ma, ServerLevel w, Vec3 c, double heMau, double heSt, double heToc, String the, @Nullable SucBen suc) {
+		return goi(ma, w, c, heMau, heSt, heToc, the, suc, false);
+	}
+
+	/** Như goi nhưng không quà: hạ được không nhận đồ, kinh nghiệm, tim, lần hạ đầu hay chiến tích. */
+	public static @Nullable Boss goiKhongQua(String ma, ServerLevel w, Vec3 c, double heMau, double heSt, double heToc, String the) {
+		return goi(ma, w, c, heMau, heSt, heToc, the, null, true);
+	}
+
+	private static @Nullable Boss goi(String ma, ServerLevel w, Vec3 c, double heMau, double heSt, double heToc, String the, @Nullable SucBen suc, boolean khongQua) {
 		LoaiBoss l = LoaiBoss.theoMa(ma);
 		if (l == null || !CauHinh.cua(l).bat()) return null;
 		Boss[] ra = new Boss[1];
 		Tran t = Tran.moi(l, w, c, x -> {
 			x.raid = true;
+			x.khongQua = khongQua;
 			x.heMau = heMau;
 			x.heSt = heSt;
 			x.heToc = heToc;
@@ -106,7 +116,7 @@ public final class RaidApi {
 		});
 		if (t == null) return null;
 		if (t.boss != null) t.boss.addTag(the);
-		t.noi(l.loi[0]);
+		t.noiLuc(0);
 		Ve.am(w, c, l.tiengGam, 4, 0.7);
 		Ve.hat(w, net.minecraft.core.particles.ParticleTypes.EXPLOSION_EMITTER, c.add(0, 1, 0), 1, 0, 0);
 		return ra[0];

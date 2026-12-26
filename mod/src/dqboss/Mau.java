@@ -26,14 +26,14 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
-/** Khuôn chiêu dùng chung. Mọi khuôn đều báo trước ít nhất BAO_IT_NHAT tick rồi mới gây sát thương. */
+/** Khuôn chiêu dùng chung. Mọi khuôn đều báo trước ít nhất Tran.baoItNhat() tick rồi mới gây sát thương. */
 final class Mau {
 	static final int BAO_IT_NHAT = 16;
 
 	private Mau() {}
 
-	private static int bao(int b) {
-		return Math.max(BAO_IT_NHAT, b);
+	static int bao(Tran t, int b) {
+		return Math.max(t.baoItNhat(), b);
 	}
 
 	private static void tieng(Tran t, Vec3 c, int i, int bao) {
@@ -104,7 +104,7 @@ final class Mau {
 
 	// ---------- Vòng nổ ----------
 	static Chieu.Dien vongNo(Tran tr, List<Vec3> tam, double r, int baoTruoc, int rgb, Consumer<Vec3> no, Consumer<ServerPlayer> trung) {
-		int bao = bao(baoTruoc);
+		int bao = bao(tr, baoTruoc);
 		Set<UUID> da = new HashSet<>();
 		return t -> {
 			if (t < bao) {
@@ -133,7 +133,7 @@ final class Mau {
 	// ---------- Vùng ở lại ----------
 	/** Vùng độc, lửa...: báo trước, rồi cứ nhip tick lại cham người đứng trong. Nên chạy bằng nenRoi. */
 	static Chieu.Dien vung(Tran tr, List<Vec3> tam, double r, int baoTruoc, int lau, int nhip, int rgb, ParticleOptions hat, Consumer<ServerPlayer> cham) {
-		int bao = bao(baoTruoc);
+		int bao = bao(tr, baoTruoc);
 		return t -> {
 			for (Vec3 c : tam) {
 				if (t == 0) Ve.tranPhap(tr, c, r, rgb, bao + lau);
@@ -152,7 +152,7 @@ final class Mau {
 	// ---------- Sóng lan ----------
 	/** Vòng sóng lan trên mặt đất, nhảy lên là né được. */
 	static Chieu.Dien song(Tran tr, Supplier<Vec3> goc, double rMax, int baoTruoc, double toc, int rgb, ParticleOptions hat, Consumer<ServerPlayer> trung) {
-		int bao = bao(baoTruoc);
+		int bao = bao(tr, baoTruoc);
 		Set<UUID> da = new HashSet<>();
 		Vec3[] c = new Vec3[1];
 		return t -> {
@@ -184,7 +184,7 @@ final class Mau {
 	// ---------- Lao ----------
 	/** Lao theo đường kẻ sẵn, lặp soLan. tuong chạy khi đâm vào tường (true = dừng chuỗi). */
 	static Chieu.Dien lao(Tran tr, int soLan, double dai, double rong, int baoTruoc, double toc, int rgb, @Nullable ParticleOptions vet, Consumer<ServerPlayer> trung, @Nullable Runnable tuong) {
-		int bao = bao(baoTruoc);
+		int bao = bao(tr, baoTruoc);
 		int di = (int) Math.ceil(dai / toc);
 		int vongMot = bao + di + 6;
 		return new Chieu.Dien() {
@@ -201,7 +201,7 @@ final class Mau {
 					dung = false;
 					Vec3 a = tr.boss.position();
 					h = tr.loai.kieu == LoaiBoss.Kieu.BO ? huong(a, tr.muc.position()) : tr.muc.position().add(0, tr.loai.kieu == LoaiBoss.Kieu.BOI ? 0 : 0.2, 0).subtract(a).normalize();
-					if (tr.loai.kieu == LoaiBoss.Kieu.BO) tr.vat(Ve.dai(tr.w, a, Ve.yaw(h), dai, rong * 2, rgb), bao + di);
+					if (tr.loai.kieu == LoaiBoss.Kieu.BO) tr.vatBao(Ve.dai(tr.w, a, Ve.yaw(h), dai, rong * 2, rgb), bao + di);
 					Ve.am(tr.w, a, SoundEvents.WARDEN_ANGRY, 1.2, 1.4);
 				}
 				Vec3 a = tr.boss.position();
@@ -241,12 +241,12 @@ final class Mau {
 	// ---------- Tia thẳng ----------
 	/** Các vệt cắt thẳng: goc[i] đi theo yaw[i], báo trước bằng dải màu rồi chém cả vệt trong một tick. */
 	static Chieu.Dien tiaThang(Tran tr, Supplier<List<Vec3[]>> vet, double dai, double rong, int baoTruoc, int rgb, ParticleOptions hat, Runnable tieng, Consumer<ServerPlayer> trung) {
-		int bao = bao(baoTruoc);
+		int bao = bao(tr, baoTruoc);
 		List<Vec3[]> v = new ArrayList<>();
 		return t -> {
 			if (t == 0) {
 				v.addAll(vet.get());
-				for (Vec3[] x : v) tr.vat(Ve.dai(tr.w, x[0], Ve.yaw(x[1]), dai, rong * 2, rgb), bao + 3);
+				for (Vec3[] x : v) tr.vatBao(Ve.dai(tr.w, x[0], Ve.yaw(x[1]), dai, rong * 2, rgb), bao + 3);
 			}
 			if (t < bao) {
 				if (t % 5 == 0) for (Vec3[] x : v) Ve.duong(tr.w, Ve.bui(rgb, 1.2), x[0].add(0, 0.5, 0), x[0].add(x[1].scale(dai)).add(0, 0.5, 0), 1.6);
@@ -272,7 +272,7 @@ final class Mau {
 	// ---------- Tia xoay ----------
 	/** Chùm tia quét quanh boss như kim đồng hồ. */
 	static Chieu.Dien tiaXoay(Tran tr, int soTia, double dai, int baoTruoc, int lau, double doMoiTick, int rgb, ParticleOptions hat, Consumer<ServerPlayer> trung) {
-		int bao = bao(baoTruoc);
+		int bao = bao(tr, baoTruoc);
 		List<Entity> v = new ArrayList<>();
 		Map<UUID, Integer> da = new HashMap<>();
 		double[] g = {tr.rnd.nextDouble() * 360};
@@ -281,7 +281,7 @@ final class Mau {
 			@Override
 			public boolean tick(int t) {
 				Vec3 c = tr.boss.position();
-				if (t == 0) for (int i = 0; i < soTia; i++) v.add(tr.vat(Ve.dai(tr.w, c, (float) (g[0] + i * 360.0 / soTia), dai, 1, rgb), bao + lau + 1));
+				if (t == 0) for (int i = 0; i < soTia; i++) v.add(tr.vatBao(Ve.dai(tr.w, c, (float) (g[0] + i * 360.0 / soTia), dai, 1, rgb), bao + lau + 1));
 				if (t >= bao) g[0] += doMoiTick * chieu * Math.min(1, (t - bao + 1) / 15.0);
 				else tieng(tr, c, t, bao);
 				for (int i = 0; i < soTia; i++) {
@@ -316,7 +316,7 @@ final class Mau {
 	// ---------- Hút ----------
 	/** Hút mọi người về tâm rồi nổ. Chạy ngược ra ngoài là thoát. */
 	static Chieu.Dien hut(Tran tr, Supplier<Vec3> tam, double r, int baoTruoc, int lau, double luc, double rNo, int rgb, ParticleOptions hat, Consumer<Vec3> no, Consumer<ServerPlayer> trung) {
-		int bao = bao(baoTruoc);
+		int bao = bao(tr, baoTruoc);
 		Vec3[] c = new Vec3[1];
 		return t -> {
 			if (t == 0) {
@@ -490,7 +490,7 @@ final class Mau {
 
 	/** Ngắm: kẻ đường báo trước theo hướng đã khoá, rồi bắn cả loạt (đạn bay nền, boss rảnh tay ngay). */
 	static Chieu.Dien banLoat(Tran tr, Supplier<List<Vec3>> huong, int baoTruoc, double toc, double tam, int rgb, java.util.function.BiFunction<Vec3, Vec3, Entity> hinh, double r, @Nullable ParticleOptions vet, Runnable tieng, Consumer<ServerPlayer> cham, @Nullable Consumer<Vec3> no) {
-		int bao = bao(baoTruoc);
+		int bao = bao(tr, baoTruoc);
 		List<Vec3> h = new ArrayList<>();
 		return t -> {
 			Vec3 a = tr.bung();
@@ -504,7 +504,7 @@ final class Mau {
 			tieng.run();
 			List<Dan> ds = new ArrayList<>();
 			int song = (int) (tam / toc);
-			for (Vec3 v : h) ds.add(new Dan(a.add(v), v.scale(toc), tr.vat(hinh.apply(a.add(v), v), song + 2), null, song));
+			for (Vec3 v : h) ds.add(new Dan(a.add(v), v.scale(toc), tr.vatBao(hinh.apply(a.add(v), v), song + 2), null, song));
 			tr.nen(bay(tr, ds, r, vet, cham, no));
 			return false;
 		};
@@ -521,7 +521,7 @@ final class Mau {
 
 	// ---------- Gọi quái ----------
 	static Chieu.Dien goi(Tran tr, int so, int baoTruoc, int rgb, BiConsumer<Integer, Vec3> sinh) {
-		int bao = bao(baoTruoc);
+		int bao = bao(tr, baoTruoc);
 		List<Vec3> c = new ArrayList<>();
 		return t -> {
 			if (t == 0) {

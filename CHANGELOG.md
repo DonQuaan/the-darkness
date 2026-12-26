@@ -5,6 +5,7 @@ Mọi bản của The Darkness, mới nhất ở trên. Mỗi bản mở đầu 
 
 | Bản | Ngày | Loại | Điểm chính | Mod của người khác |
 |---|---|---|---|---|
+| [v1.4.3](#v143--2026-12-26) | 2026-12-26 | Vừa | 12 boss nói giọng phản diện có màu riêng; jar công khai không còn phần nối về server riêng; nền cho các hệ 1.5 nằm sẵn sau công tắc tắt. | server 172 (+0, −0) · client 219 (+0, −0) |
 | [v1.4.1](#v141--2026-12-26) | 2026-12-26 | Vừa | Cường Hoá tới +10, đá rune có tác dụng trở lại, boss và raid thưởng sách và đá, raid thưa dần. | server 172 (+0, −0) · client 219 (+0, −0) |
 | [v1.4.0](#v140--2026-12-26) | 2026-12-26 | Lớn | Một mod The Darkness thay 11 mod, thêm Lì Đòn, 10 bản vẽ, lớp máy farm. | server 172 (+0, −0) · client 219 (+0, −0) |
 | [v1.3.0](#v130--2026-12-25) | 2026-12-25 | Nhỏ | Thêm bếp nhiều khối, sao băng, món ăn, tranh và các mod hiển thị. | server 172 (+6, −0) · client 219 (+13, −0) |
@@ -35,6 +36,68 @@ Mọi bản của The Darkness, mới nhất ở trên. Mỗi bản mở đầu 
 | [v0.4.0](#v040--2026-12-22) | 2026-12-22 | Nhỏ | Tạo sẵn 20 chunk quanh người chơi; sửa lỗi danh sách trắng làm container thoát. | không đếm được (danh sách mod không nằm trong kho ở bản này) |
 | [v0.3.0](#v030--2026-12-22) | 2026-12-22 | Lớn | Chuyển từ Paper sang Fabric 26.4.1 với bộ mod server, giữ thế giới cũ. | server 11 (theo lời ghi của bản; tệp mod không nằm trong kho) · client không ghi |
 | [v0.2.0](#v020--2026-12-22) | 2026-12-22 | Lớn | Server Paper 26.4.1 chạy trên Cloudflare Containers, nhập thế giới đang chơi, có trang quản trị bật, tắt, lưu. | server 1 (plugin Chunky) · client 0 |
+
+## v1.4.3 · 2026-12-26
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Vừa: lời boss mới, hai bản dựng (riêng và công khai), đợt nền của nâng cấp 1.5. Bản mã nguồn, chưa phát hành lên server |
+| Điểm chính | 12 boss nói giọng phản diện có màu riêng; jar công khai không còn phần nối về server riêng; nền cho các hệ 1.5 nằm sẵn sau công tắc tắt. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 172 (+0, −0) · client 219 (+0, −0) |
+| Mod tự viết | the-darkness 1.4.1 → 1.4.3 (1.4.2 là số của một bản dựng giữa chừng, không phát hành) |
+| Mã nguồn | 319 tệp Java, 50.859 dòng (+3.515 so với 1.4.1) |
+| Người chơi phải cài lại gói | Không |
+| Thế giới | Giữ nguyên |
+
+**English summary:** The twelve existing bosses now speak as proper villains at their intro, phase change and defeat, each in its own chat colour with emphasised words and a large on-screen line. The mod builds two jars from one source tree: a public jar with no code that connects to any particular server, and a private one that adds the tunnel, pack check and admin-name signing. The groundwork for the 1.5 systems is in place behind switches that default to off: a shared player profile, a load arbiter with per-system timers, a no-reward boss call, new boss absence rules, per-boss arena settings and a speech scheduler. This is a source milestone that has not been deployed to the server.
+
+### Thêm
+- Người chơi: 12 boss có lời mới giọng phản diện lúc ra mắt, đổi giai đoạn và thua; mỗi boss một màu lời, chữ quan trọng được nhấn, câu chốt hiện chữ lớn giữa màn hình.
+- Server: `RaidApi.goiKhongQua` gọi boss không phát quà, không cộng tim, không ghi lần hạ đầu hay chiến tích (cho các hệ sắp tới gọi boss lặp lại).
+- Server: hồ sơ người chơi dùng chung (`HoSo`): dữ liệu đi cùng túi đồ của người chơi, có Tàn Tinh, phút chơi thật, bảng tóm tắt của mọi người và hệ số bắt kịp. Lệnh quản trị `dq15-hoso xuat|nhap|xem`. Mỗi lần rời có bản sao để khôi phục sau khi lùi bản.
+- Server: trọng tài tải chung (`SuatTai`) và bộ đếm mili giây từng hệ (`DemMs`), lệnh `dq15-tai`. Raid, boss và quái hiện chỉ được đếm.
+- Server: luật vắng người mới của trận boss (hồi sinh ở bệ ngoài sân, cột dịch chuyển ở chỗ boss, vắng 5 phút cộng dồn thì boss đặt lại).
+- Server: bộ xếp lời của boss (một câu mỗi 8 giây, không lặp trong trận, có thứ tự ưu tiên) và lời cho lúc người chơi dính đòn, có người gục, rời sân, quay lại, boss sắp thua.
+- Server: ngưỡng giai đoạn và bán kính sân đặt riêng được cho từng boss.
+- Server: năm công tắc mới, đều tắt sẵn: `suattai`, `boss15` cùng `boss15.vang`, `boss15.khung`, `boss15.loi`.
+- Công cụ: `mod/build.sh` dựng hai jar; `tools/kiem_jar_cong_khai.py` soát jar công khai theo danh sách được phép; bốn bộ tự kiểm mới (`dq15-tukiem-hoso`, `dq15-tukiem-tai` và các ca `khongqua`, `saochep`, `vang`, `khung`, `loi15` trong bộ boss).
+
+### Thay đổi
+- Server: công tắc thêm từ bản này trở đi mặc định tắt; 28 công tắc cũ vẫn bật sẵn.
+- Server: phần chỉ dùng cho một server riêng (đường vào, kiểm gói mod, khoá tên phía người chơi) tách khỏi mã chung, chỉ có trong bản dựng riêng. Hành vi của bản riêng không đổi.
+- Bản công khai: khoá tên quản trị tắt sẵn; lời nhắn cài lại gói không kèm địa chỉ; "server nhà" là server nào nhận kênh màn hình chung của mod.
+- Bài tự kiểm khôi phục bản lưu chạy ngay trong tiến trình: jar không còn chỗ nào chạy tiến trình con.
+
+### Sửa lỗi
+- Server: Imitation Crystal của MCEndgame không còn sao chép được đồ huyền thoại của boss.
+- Server: vệt báo đòn của boss có ngân sách riêng, không còn bị bỏ khi trận có nhiều vật trang trí (trước đây chạm trần 90 vật thì vệt báo không vẽ mà đòn vẫn trúng).
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| the-darkness | 1.4.1 | 1.4.3 |
+| Số jar dựng ra | 1 | 2 (riêng, công khai) |
+| Entrypoint `main` | 2 lớp | 3 lớp (thêm `dqchung.NenChung`) |
+| Công tắc | 30 | 35 (5 mục mới tắt sẵn) |
+| Ngân sách vật mỗi trận boss | 90, chung với vệt báo | trang trí 90, vệt báo 320 |
+| dq-boss.json `vangCongDon`, `datLaiSauGiay` | — | true, 300 |
+| dq-boss.json `sapThuaPhanTram`, `donManhTu` | — | 15, 18 |
+| dq-tai.json (tệp mới) `toiDaHoatDongNang` | — | 1 |
+| dq-tai.json ngưỡng nhường (ms mỗi nhịp) | — | 40 / 42 / 44 |
+| Minecraft · Fabric loader | 26.4.1 · 0.20.1 | 26.4.1 · 0.20.1 |
+| RAM · loại máy chứa | 8G · standard-4 | 8G · standard-4 |
+
+### Ghi chú kỹ thuật
+- Hồ sơ người chơi dùng Fabric Data Attachment, ghi chung tệp với túi đồ để hai thứ luôn cùng một thời điểm. Bản mã cũ không biết loại dữ liệu này và sẽ bỏ nó khi lưu lại, nên lùi bản cần bước khôi phục từ bản sao (`dq15-hoso nhap <tên> bansao`).
+- Trọng tài tải bỏ 30 giây đầu sau khi server sẵn sàng và quyết định theo trung bình đã cắt 5 % nhịp dài nhất, để một nhịp lưu thế giới không làm cả cửa sổ thành quá tải.
+- Lệnh có tham số chữ phải dùng kiểu tham số của game; kiểu của thư viện lệnh gốc làm server bản 26.4.1 không khởi động.
+- Jar công khai đã khởi động được với bộ mod thiếu Runeforged, Arcana Novum và 16 mod khác: các mod đó chỉ được chạm qua mixin nhắm bằng tên lớp.
+- Các công tắc `boss15.*` nên bật theo thứ tự: `boss15.loi` chỉ sau khi có cách phá riêng của từng boss, vì vài câu lúc boss sắp thua nhắc tới cách phá đó.
+- Chưa thử với người chơi thật: lời boss mới trên màn hình, luật vắng người, hồ sơ sau khi lùi bản.
+
+---
 
 ## v1.4.1 · 2026-12-26
 

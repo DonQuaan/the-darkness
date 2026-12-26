@@ -112,6 +112,13 @@ public final class SucBen {
 		return chet;
 	}
 
+	/** Che người vừa hồi sinh ngay ở bệ, không rút ngắn hạn che đang có. */
+	void mien(ServerPlayer p, int tick) {
+		int het = nay(p) + tick;
+		che.merge(p.getUUID(), het, Math::max);
+		cheToi = Math.max(cheToi, het);
+	}
+
 	public boolean dangChe(ServerPlayer p) {
 		Integer het = che.get(p.getUUID());
 		return het != null && nay(p) < het;

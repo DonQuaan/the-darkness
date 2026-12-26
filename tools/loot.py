@@ -24,7 +24,10 @@ KEEP = {"hopo:chests/mineshaft/base/potions", "hopo:chests/mineshaft/big_rooms/p
 # phần thưởng sau thử thách (hai loại vault của đảo đấu trường, mỗi người một lần, cần chìa): vẫn là rương dù tên khớp NOT_CHEST
 REWARD = {"mss:arena/vault", "mss:arena/vault_ominous"}
 # bảng chức năng của mod hỗ trợ (Lootr: cánh End ship, cúp; rương trong làng của Arcana Novum...): không đụng
-SKIP_NS = {"lootr", "farmingforblockheads", "arcananovum"}
+# exposure: bảng chests/* của nó là phần mod chèn thêm vào rương gốc chứ không phải rương riêng (suy từ jar, chưa đo trong game);
+# thưởng thêm ở đây thì rương gốc ăn thưởng hai lần.
+# beautify: bản datapacks/ đã phát hành chưa thưởng rương nhà làm vườn; muốn thưởng thì gỡ khỏi dòng này rồi sinh lại và commit.
+SKIP_NS = {"lootr", "farmingforblockheads", "arcananovum", "exposure", "beautify"}
 # mod mới: bảng không phải rương (chìa khoá, bản đồ, đạn spawner, phần thưởng spawner thử thách có thể cày lặp)
 NOT_CHEST = re.compile(r"keys/|special_items|charts?/|maps?/|villagers/|spawner|trial_reward|gameplay|entities|blocks/|vault|gift|"
                        r"^(archeology|dispensers|pots|trial)/|cartographer/|equipment/|/spear/|two_rings|proof/")
@@ -429,6 +432,41 @@ def chance(table, percent):
             + ([{"type": "minecraft:empty", "weight": 10000 - w}] if w < 10000 else [])}
 
 
+def quet_ns(thu_muc):
+    """(id mod, thư mục namespace) của mọi jar trong một thư mục, kể cả jar lồng: id và provides trong fabric.mod.json; data/, assets/."""
+    ids, cay = set(), set()
+
+    def scan(z):
+        for n in z.namelist():
+            parts = n.split("/")
+            if len(parts) > 2 and parts[0] in ("data", "assets") and parts[1]:
+                cay.add(parts[1])
+            elif n == "fabric.mod.json":
+                meta = json.loads(z.read(n).decode("utf-8-sig"), strict=False)
+                ids.update([meta["id"], *meta.get("provides", [])])
+            elif n.startswith("META-INF/jars/") and n.endswith(".jar"):
+                scan(zipfile.ZipFile(io.BytesIO(z.read(n))))
+
+    for jar in sorted(pathlib.Path(thu_muc).glob("*.jar")):
+        with zipfile.ZipFile(jar) as z:
+            scan(z)
+    return ids, cay
+
+
+def namespace_vang(mods, day_du):
+    """(vắng, có, mọi namespace của bộ đủ). Namespace trùng id một mod là của mod đó: bộ đang dựng không khai id ấy thì vắng, dù jar khác
+    còn kèm thư mục tương thích cùng tên. Namespace không là id của ai thì xét theo thư mục."""
+    ids, cay = quet_ns(mods)
+    ids_du, cay_du = quet_ns(day_du)
+    vang = ((ids_du - ids) | (cay_du - ids_du - ids - cay)) - {"minecraft"}
+    return vang, (ids | cay | {"minecraft"}) - vang, ids_du | cay_du
+
+
+def mod_namespaces():
+    """Namespace mà bộ mod đang dựng thật sự cung cấp, so với bộ đủ (DQ_DAY_DU, mặc định server-mods)."""
+    return namespace_vang(MODS, ROOT / os.environ.get("DQ_DAY_DU", "server-mods"))[1]
+
+
 def bonus_tables():
     """Mọi bảng thưởng: {đường dẫn trong gói (không có data/bonus/loot_table/): bảng}."""
     chest = lambda *pools: {"type": "minecraft:chest", "pools": list(pools)}
@@ -447,6 +485,11 @@ def bonus_tables():
                 {"rolls": rolls, "entries": GOOD[dim] + [{"type": "minecraft:loot_table", "value": f"bonus:{dim}/mod_kha", "weight": MOD_SHARE["kha"]}]},
                 chance(f"bonus:{dim}/hiem", rare), chance(f"bonus:{dim}/su_thi", epic),
                 *([chance(f"bonus:{dim}/huyen_thoai", leg)] if leg else []), *([chance(BOOK, book)] if book else []))
+    if "--thieu-mod" in sys.argv:  # món của mod vắng làm server không lên: bỏ khỏi bảng
+        have = mod_namespaces()
+        for table in out.values():
+            for pool in table["pools"]:
+                pool["entries"] = [e for e in pool["entries"] if e["type"] != "minecraft:item" or e["name"].split(":")[0] in have]
     return out
 
 
@@ -645,7 +688,10 @@ def main():
         dump(name, table)
     for name, table in boss_drops().items():
         dump(name, table)
-    (ROOT / ".ai-tmp" / "loot-tables.txt").write_text("\n".join(done) + "\n", encoding="utf-8", newline="\n")
+    # danh sách bảng cho --uoc-tinh và tools/test_loot.py: hai công cụ đó xét bộ mod đủ, nên chỉ ghi khi đang dựng bộ đủ
+    # (dựng cho bộ mod khác mà ghi đè thì hai công cụ kia lặng lẽ xét thiếu bảng)
+    if MODS.resolve() == (ROOT / "server-mods").resolve():
+        (ROOT / ".ai-tmp" / "loot-tables.txt").write_text("\n".join(done) + "\n", encoding="utf-8", newline="\n")
     print("tables:", len(done), {k: sum(d.startswith(k) for d in done) for k in sorted({d[:2] for d in done})}, "gọt:", trimmed)
 
 

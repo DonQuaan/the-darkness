@@ -23,21 +23,32 @@ import net.minecraft.world.level.storage.LevelResource;
 public final class CongTac {
 	static final List<String> KHOA = List.of("g1.the", "g1.ru", "g2", "g2.bay", "g3", "g3.danhtiep", "g3.bosssang", "g4.nha", "g4.quaylai", "g4.naptruoc",
 		"g5.veinminer", "g5.may", "g5.van", "g5.itquai", "g7", "g8", "g8.tui", "g9", "g10", "g10.gopchung",
-		"g11.loc", "g12", "discord", "toiuu", "sodo", "khoaten", "tencongtrinh", "skin", "rune", "bandomo");
-	/** Những mục thiếu khoá là TẮT: phải bật tay mới có tác dụng. */
-	private static final Set<String> TAT_SAN = Set.of("bandomo");
+		"g11.loc", "g12", "discord", "toiuu", "sodo", "khoaten", "tencongtrinh", "skin", "rune", "bandomo", "suattai", "boss15", "boss15.vang", "boss15.khung", "boss15.loi");
+	/**
+	 * Các mục có từ trước 1.5: chưa ai đặt thì BẬT. Mục thêm vào KHOA từ 1.5 trở đi KHÔNG ghi vào đây, nên chưa ai đặt thì TẮT và phải bật tay:
+	 * hệ mới lên server ở trạng thái ngủ. Khoá tên quản trị chỉ bật sẵn ở bản của server riêng (phần ký phía người chơi chỉ có ở bản đó).
+	 */
+	private static final Set<String> BAT_SAN = Set.of("g1.the", "g1.ru", "g2", "g2.bay", "g3", "g3.danhtiep", "g3.bosssang", "g4.nha", "g4.quaylai", "g4.naptruoc",
+		"g5.veinminer", "g5.may", "g5.van", "g5.itquai", "g7", "g8", "g8.tui", "g9", "g10", "g10.gopchung",
+		"g11.loc", "g12", "discord", "toiuu", "sodo", "tencongtrinh", "skin", "rune");
 	/** Thay cả bảng mỗi lần đổi nên đọc được từ mọi luồng. */
 	private static volatile Map<String, Boolean> so = Map.of();
 	private static Path tep;
 
 	private CongTac() {}
 
-	/** Mục này đang bật không: thiếu khoá là bật (trừ TAT_SAN); khoá cha tắt ("g3") thì khoá con ("g3.danhtiep") tắt theo. */
+	/** Trạng thái khi chưa ai đặt. Khoá không khai trong KHOA (khoá con chưa khai, khoá của bài thử) giữ cách cũ: bật. */
+	static boolean macDinh(String k) {
+		if (k.equals("khoaten")) return Ban.rieng();
+		return BAT_SAN.contains(k) || !KHOA.contains(k);
+	}
+
+	/** Mục này đang bật không: chưa ai đặt thì theo macDinh; khoá cha tắt ("g3") thì khoá con ("g3.danhtiep") tắt theo. */
 	public static boolean bat(String khoa) {
 		Map<String, Boolean> m = so;
 		for (String k = khoa;;) {
 			Boolean v = m.get(k);
-			if (v == null ? TAT_SAN.contains(k) : !v) return false;
+			if (v == null ? !macDinh(k) : !v) return false;
 			int i = k.lastIndexOf('.');
 			if (i < 0) return true;
 			k = k.substring(0, i);

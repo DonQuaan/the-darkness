@@ -81,6 +81,20 @@ final class PhanThuong {
 		SoTran.luu();
 		// sự kiện chỉ kể người đủ công: người chỉ chém nhát cuối không làm thành "dìu bạn" (họ vẫn có daHa, hỏi BossApi.daHa)
 		SuKien.bossHa(l.ma, cong, lanDau.stream().filter(cong::contains).collect(Collectors.toSet()), trongRaid);
+		loanTin(l, w, ten);
+	}
+
+	/** Trận không quà: chỉ loan tin, không đụng sổ nào. */
+	static void baoHa(LoaiBoss l, ServerLevel w, Set<UUID> duoc) {
+		List<String> ten = new ArrayList<>();
+		for (UUID u : duoc) {
+			ServerPlayer p = timNguoi(w, u);
+			if (p != null) ten.add(p.getGameProfile().name());
+		}
+		loanTin(l, w, ten);
+	}
+
+	private static void loanTin(LoaiBoss l, ServerLevel w, List<String> ten) {
 		if (ten.isEmpty()) return;
 		Component c = DqBoss.hien(String.join(", ", ten) + " vừa hạ gục ", ChatFormatting.GOLD).append(Component.literal(l.ten).withStyle(x -> x.withColor(l.rgb).withBold(true))).append(Component.literal("!"));
 		w.getServer().getPlayerList().broadcastSystemMessage(c, false);

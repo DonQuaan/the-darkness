@@ -12,6 +12,7 @@ import dqboss.RaidApi; // cửa gọi boss của mod dqboss, khác dqraid.RaidAp
 import dqchung.Guc;
 import dqchung.Ngay;
 import dqchung.SuKien;
+import dqchung.SuatTai;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -299,6 +300,7 @@ final class Raid {
 		tat = true;
 		donSach();
 		so = new So();
+		giuTai();
 		tep = null;
 	}
 
@@ -396,8 +398,23 @@ final class Raid {
 	// ---------- Mỗi tick ----------
 	static void tick(MinecraftServer s) {
 		if (tat) return;
+		giuTai(); // trận nối lại sau khi bật server không đi qua danh()
 		tickPhien(s);
 		baoTrangThai();
+	}
+
+	/** Thẻ tải của trận đang đánh: xin khi vào DANH, trả khi hết. Raid luôn được cấp. */
+	private static SuatTai.@Nullable The suat;
+
+	static void giuTai() {
+		if (!dangDanhThat()) {
+			SuatTai.tra(suat);
+			suat = null;
+		} else if (suat == null || !suat.conGiu()) suat = SuatTai.xin(SuatTai.Loai.RAID, "raid", Raid::dangDanhThat);
+	}
+
+	private static boolean dangDanhThat() {
+		return !tat && so.phien != null && so.phien.gd.equals("DANH");
 	}
 
 	/** dqchung tự bỏ qua nếu trạng thái không đổi. */
@@ -493,6 +510,7 @@ final class Raid {
 		p.oNha = oNha;
 		p.chuong = Chuong.bat();
 		so.sang = false;
+		giuTai(); // trước đợt đầu: boss của đợt phải thấy đã có raid
 		List<ServerPlayer> ds = online(s);
 		datCho(p, oNha ? ds.stream().filter(x -> gan(x, TAM_NHA)).toList() : nhomDong(ds));
 		p.han = p.chuong ? NGAY : hanCua(p.so);
@@ -529,6 +547,7 @@ final class Raid {
 			so.sang = false;
 		}
 		donSach();
+		giuTai();
 		luu();
 		if (co && may != null) noi(may, "Raid đã được gỡ bỏ. Thở đi nào.", ChatFormatting.GREEN);
 		return null;
@@ -633,6 +652,7 @@ final class Raid {
 		if (may != null) so.ngayXong = homNay(may);
 		so.sang = false;
 		donSach();
+		giuTai();
 		luu();
 		if (may != null && Chuong.bat()) noi(may, "🔔 Chuông sẽ sáng lại sau " + CauHinh.chuKyCua(so.soRaid) + " ngày.", ChatFormatting.GOLD);
 	}

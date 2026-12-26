@@ -4,11 +4,15 @@
 bỏ qua: phiến đứng rơi gấp đôi (nhân đồ), phiến đôi mất một, thưởng chỉ ra 1 món, đồ hiếm rơi 100%.
 Bảng trong các datapack khác của mình (bonusloot chép bảng gốc của mod) thì sửa tại chỗ.
 Chạy lại mỗi khi đổi bộ mod, và sau tools/loot.py:  python -I -X utf8 tools/sua_loot.py   (thêm --kiem để chỉ kiểm, không ghi)
+      (DQ_MODS=thư mục mod, mặc định server-mods; DQ_DATAPACKS=thư mục datapack, mặc định datapacks: quét <đó>/*/data,
+       sửa tại chỗ trong đó, lấy pack format ở <đó>/chinhmod/pack.mcmeta và ghi <đó>/sualoot)
 """
 import glob, io, json, os, shutil, sys, zipfile
 
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RA = os.path.join(GOC, "datapacks", "sualoot")
+MODS = os.path.join(GOC, os.environ.get("DQ_MODS", "server-mods"))
+DP = os.path.join(GOC, os.environ.get("DQ_DATAPACKS", "datapacks"))
+RA = os.path.join(DP, "sualoot")
 CU = {"functions", "conditions", "function"}
 # Tham số riêng của mod không khai báo trong loại bảng nào -> bảng kiểu mới bị từ chối và server KHÔNG LÊN; sửa bằng mixin ở mod/canbang.
 BO_QUA = {"data/farmingforblockheads/loot_table/gameplay/shipping_bin.json"}
@@ -73,23 +77,23 @@ def quet(z):
 
 
 def main():
-    de = {p.replace("\\", "/").split("/data/", 1)[1] for p in glob.glob(GOC + "/datapacks/*/data/**/*.json", recursive=True)
-          if "sualoot" not in p}
+    de = {os.path.relpath(p, DP).replace("\\", "/").split("/data/", 1)[1] for p in glob.glob(DP + "/*/data/**/*.json", recursive=True)
+          if "sualoot" not in os.path.relpath(p, DP)}
     ra, dem, nha = {}, {}, 0
-    for p in sorted(glob.glob(GOC + "/datapacks/*/data/*/loot_table/**/*.json", recursive=True)):
-        if "sualoot" in p: continue
+    for p in sorted(glob.glob(DP + "/*/data/*/loot_table/**/*.json", recursive=True)):
+        if "sualoot" in os.path.relpath(p, DP): continue
         with open(p, encoding="utf-8") as f: d = json.load(f)
         if dang_sua(d):
             nha += 1
             if "--kiem" not in sys.argv:
                 with open(p, "w", encoding="utf-8", newline="\n") as f: f.write(json.dumps(doi(d), ensure_ascii=False, indent=1) + "\n")
-    for p in sorted(glob.glob(GOC + "/server-mods/*.jar")):
+    for p in sorted(glob.glob(MODS + "/*.jar")):
         for n, d in quet(zipfile.ZipFile(p)):
             if n[5:] in de or n in BO_QUA: continue
             s = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
             assert not any(f'"{k}":' in s for k in CU), n
             ra[n] = s; dem[os.path.basename(p)] = dem.get(os.path.basename(p), 0) + 1
-    with open(os.path.join(GOC, "datapacks", "chinhmod", "pack.mcmeta"), encoding="utf-8") as f: fm = json.load(f)["pack"]
+    with open(os.path.join(DP, "chinhmod", "pack.mcmeta"), encoding="utf-8") as f: fm = json.load(f)["pack"]
     ra["pack.mcmeta"] = json.dumps({"pack": {**fm, "description": "Sua bang roi do kieu cu cua mod (tools/sua_loot.py sinh)"}})
     if "--kiem" in sys.argv:
         co = {os.path.relpath(p, RA).replace("\\", "/"): open(p, encoding="utf-8").read()

@@ -20,8 +20,13 @@ public final class Restore {
 	private Restore() {}
 
 	public static void main(String[] args) throws Exception {
-		Path root = Path.of(args[0]).toAbsolutePath().normalize();
-		DataInputStream in = new DataInputStream(new java.io.BufferedInputStream(System.in, 1 << 20));
+		System.out.println(dung(Path.of(args[0]), System.in));
+	}
+
+	/** Dựng lại vào thư mục root từ một luồng cùng dạng với stdin; trả một dòng tóm tắt. */
+	static String dung(Path thuMuc, java.io.InputStream nguon) throws Exception {
+		Path root = thuMuc.toAbsolutePath().normalize();
+		DataInputStream in = new DataInputStream(new java.io.BufferedInputStream(nguon, 1 << 20));
 		int n = Math.toIntExact(in.readLong());
 		byte[] raw = in.readNBytes(n);
 		if (raw.length != n) throw new IOException("thiếu mục lục");
@@ -92,6 +97,6 @@ public final class Restore {
 		}
 		for (var e : m.files.entrySet()) Files.setLastModifiedTime(root.resolve(e.getKey()), FileTime.fromMillis(e.getValue().mtime));
 		Files.write(root.resolve(Manifest.LAST), raw);
-		System.out.println("khoi phuc xong: " + m.files.size() + " tep, " + m.packs.size() + " goi");
+		return "khoi phuc xong: " + m.files.size() + " tep, " + m.packs.size() + " goi";
 	}
 }

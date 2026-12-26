@@ -210,7 +210,7 @@ final class TimBoss {
 
 	private static void khiChet(LivingEntity e, DamageSource nguon) {
 		Boss b = tim(e);
-		if (b == null) return;
+		if (b == null || e.entityTags().contains("dqboss.khongqua")) return; // boss gọi không quà (dqboss.RaidApi)
 		Set<UUID> duoc = new LinkedHashSet<>();
 		if (nguon.getEntity() instanceof ServerPlayer p) duoc.add(p.getUUID());
 		if (e.getKillCredit() instanceof ServerPlayer p) duoc.add(p.getUUID());
