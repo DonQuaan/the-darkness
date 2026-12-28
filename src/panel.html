@@ -628,13 +628,16 @@ $('kgo').onclick = async () => {
     const lech = d.khoang.flatMap(k => k.o).some(m => {
       if (!all && !chon.includes(m.o)) return false;
       const cu = daHien.get(m.o);
-      return !cu || cu.id !== m.id || cu.ten !== m.ten || m.so > cu.so;
+      // cùng loại mà khác phù phép hay khác đồ bên trong (hộp shulker) cũng là món khác
+      const dang = x => JSON.stringify([x.id, x.ten, x.phep, x.ruot]);
+      return !cu || dang(cu) !== dang(m) || m.so > cu.so;
     });
     if (lech) { khoData = d; chosen = new Set(); drawKho(); $('kmsg').className = 'bad'; $('kmsg').textContent = 'Kho đã đổi, chưa chuyển gì. Xem lại rồi chọn lại.'; return; }
   }
   let text = '', bad = false;
   try {
-    const j = await api('kho/chuyen', { tu: from.id, den: to, o: all ? null : chon, xp });
+    // gửi đúng danh sách ô đã kiểm; trên 80 ô (chỉ khi chọn tất cả) server không nhận danh sách nên để null = mọi ô
+    const j = await api('kho/chuyen', { tu: from.id, den: to, o: all && chon.length > 80 ? null : chon, xp });
     bad = !j.ok;
     text = j.ok ? 'Đã chuyển ' + j.soMon + ' món từ ' + from.name + ' sang ' + toName + (xp ? ' (kèm XP)' : '') + '.' + (j.conLai ? ' Còn ' + j.conLai + ' món ở lại với ' + from.name + ' vì người nhận hết chỗ.' : '')
       : 'Không chuyển được: ' + (j.loi || 'lỗi không rõ');
@@ -883,7 +886,7 @@ const CONG_TAC = {
   'linh.chieu': 'Chiêu của món huyền thoại đã qua Thức I. Tắt thì không dùng được chiêu.',
   'maiam': 'Mái Ấm: nhận một bếp lửa trại làm lò của nhà, ngồi nghỉ quanh lò để đầy bình Hơi Ấm rồi dùng lúc đi cày. Tắt thì server như chưa có hệ này; bậc lò và Hơi Ấm đã có được giữ.',
   'maiam.nep': 'Bốn Nếp của Mái Ấm: thêm XP từ quái, thêm tỉ lệ đồ hiếm, đỡ hao độ bền, máu hấp thụ. Tắt thì Nếp hết tác dụng và Hơi Ấm không vơi; vẫn nạp như thường.',
-  'maiam.vang': 'Hơi Ấm tự đầy thêm lúc vắng mặt, tối đa nửa bình. Tắt thì ai vào server cũng không được cộng. Bật lại thì người vắng từ trước lúc tắt vẫn được tính cả quãng đó, nhưng không quá nửa bình.',
+  'maiam.vang': 'Hơi Ấm tự đầy thêm lúc vắng mặt, tối đa nửa bình. Tắt thì ai vào server cũng không được cộng. Bật lại thì quãng thời gian công tắc tắt (hoặc cả hệ Mái Ấm tắt) không được tính.',
   'maiam.khach': 'Khách lạ ghé ngồi bên lò và kể chuyện. Tắt thì không có khách mới ghé.',
   'cosu': 'Cổ Sử: server tìm phế tích có thật trên đĩa rồi viết lên đó các vụ án lịch sử; người chơi cầm chổi đào chứng cứ, luận đáp án và đào hòm. Tắt thì server như chưa có hệ này; vụ đã viết và phần thưởng đã nhận được giữ.',
   'cosu.phap': 'Cổ Pháp: đất quanh vụ đã khép chạy luật của nước xưa (tầm với, bước chân, đêm sáng, quái không tự sinh ngoài trời). Tắt thì mọi tác dụng được gỡ; lựa chọn luật được giữ.',
@@ -894,6 +897,9 @@ const CONG_TAC = {
   'boss15.choang': 'Luật choáng 1.5: choáng 4 đến 6 giây, xong thì boss miễn choáng 45 giây (cách phá lúc đó chỉ cho 4 giây thở, không cộng sát thương); một lần choáng cộng thêm tối đa 3% máu boss.',
   'boss15.ngaunhien': 'Boss 1.5 bốc chiêu từ túi xáo (không lặp quá hai lần liền), khoảng nghỉ dao động 20%, mỗi trận một tính khí. Không đổi sát thương.',
   'boss15.pha': 'Boss 1.5 có khoảng thở sau một số đòn (đứng yên 3 đến 6 giây, không đánh, không ăn thêm sát thương) và mỗi boss có cách phá riêng làm nó choáng.',
+  'congthuc': 'Ai vào server cũng được mở sẵn mọi công thức trong sổ công thức, không cần nhặt nguyên liệu trước. Tắt thì không trao thêm; công thức đã mở được giữ.',
+  'gioihanlenh': 'Người có op gõ /fill, /setblock, /clone quá nhanh (quá số lệnh hoặc số khối mỗi giây) thì lệnh thừa bị từ chối. Console, khối lệnh và datapack không bị chặn.',
+  'sinhchunk': 'Cho phép lệnh dq15-sinhchunk sinh trước đất Overworld khi server không có ai. Tắt thì không sinh; tiến độ đã có được giữ.',
   'bandomo': 'Bản đồ công khai hiện toàn bộ biome và công trình, kể cả vùng chưa ai tới. Vẫn không hiện người chơi, căn cứ, chỗ chết. Tắt thì chỉ hiện vùng đã tới, trễ 30-60 phút.'
 };
 let coWebhook = true;

@@ -395,6 +395,7 @@ final class TuKiemMaiAmHoi {
 		lam(() -> nap(san));
 		lam(() -> voi(san));
 		lam(() -> vang(san));
+		for (String khoa : List.of("maiam", "maiam.vang")) vangQuaQuangTat(san, khoa);
 		// đúng đường thật: vao rồi đợi tick sau
 		lam(() -> {
 			san.chay = Boolean.FALSE;
@@ -650,6 +651,28 @@ final class TuKiemMaiAmHoi {
 		double don = vangThu(san, 10, 0, 5 * GIO);
 		HoiAm.rieng = x -> true;
 		kiem("choi don: +0", don == 0, don);
+	}
+
+	/** Dấu đóng lúc NAY, tắt khoá 2 giờ rồi bật, 6 phút sau mới vào: chỉ 6 phút được tính (+60 giây). */
+	private static void vangQuaQuangTat(San san, String khoa) {
+		lam(() -> CongTac.dat(khoa, false));
+		VIEC.add(i -> i >= 40);
+		lam(() -> DqMaiAm.gio = () -> NAY + 2 * GIO);
+		VIEC.add(i -> i >= 40);
+		lam(() -> {
+			CongTac.dat(khoa, true);
+			CongTac.dat("maiam.nep", true);
+			CongTac.dat("maiam.vang", true);
+		});
+		VIEC.add(i -> i >= 40);
+		lam(() -> {
+			DqMaiAm.gio = () -> NAY + 2 * GIO + GIO / 10;
+			san.moi(san.p(), 10, 0);
+			HoiAm.vaoXong(san.p(), NAY);
+			kiem("vang qua quang tat " + khoa + ": chi tinh luc bat", gan(HoiAm.giay(san.p()), 60), HoiAm.giay(san.p()));
+			DqMaiAm.gio = () -> NAY;
+			SoNha.so.tat.clear();
+		});
 	}
 
 	private static void chonNep(San san) {

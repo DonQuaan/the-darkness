@@ -417,6 +417,7 @@ final class TuKiem {
 			tac[0] = CongTac.bat("g3");
 			tac[1] = CongTac.bat("g3.danhtiep");
 			CongTac.dat("g3", false); // các ca cũ là hành vi trước khi có chuông
+			Raid.thuTuCu = true; // các ca cũ dựng trận theo đúng loài của từng đợt
 			Raid.tep = tepCu.resolveSibling("raid-tukiem.json");
 			Raid.so = new Raid.So();
 			Raid.ngayEp = 1; // ngày thật của thế giới thử có thể đã tới ngày raid
@@ -450,7 +451,10 @@ final class TuKiem {
 			bossSang();
 		}
 		if (nhom.isEmpty() || nhom.equals("guc")) guc();
-		if (nhom.isEmpty() || nhom.equals("moi")) moi();
+		if (nhom.isEmpty() || nhom.equals("moi")) {
+			moi();
+			tranhLap();
+		}
 		lam(() -> {
 			choCu.clear();
 			CongTac.dat("g3", tac[0]);
@@ -460,6 +464,7 @@ final class TuKiem {
 			Raid.xoa();
 			Raid.nguoiThu = null;
 			Raid.ngayEp = -1;
+			Raid.thuTuCu = false;
 			for (Nguoi n : nguoi) w.players().remove(n);
 			for (Entity e : w.getEntitiesOfClass(Entity.class, new AABB(GIUA).inflate(NUA + 20), e -> !(e instanceof ServerPlayer))) e.discard();
 			int cr = (NUA >> 4) + 1;
@@ -471,6 +476,95 @@ final class TuKiem {
 			lenhMc("gamerule random_tick_speed 3");
 			lenhMc("gamerule spawn_mobs true");
 			DqRaid.LOG.info("[Thu] TONG: {} dat, {} hong", dat, hong);
+		});
+	}
+
+	/** Gọi thẳng hàm bốc và hàm tìm chỗ, không dựng trận. */
+	private void tranhLap() {
+		lam(() -> {
+			Raid.So cu = Raid.so;
+			var vungCu = CauHinh.vung;
+			boolean thuTu = Raid.thuTuCu;
+			Raid.thuTuCu = false;
+			Raid.so = new Raid.So();
+			var g = net.minecraft.util.RandomSource.create(11);
+			List<String> trum = new ArrayList<>();
+			List<List<String>> chuDe = new ArrayList<>();
+			List<String> lap = new ArrayList<>();
+			for (int so = 1; so <= 10; so++) {
+				Raid.Phien p = new Raid.Phien();
+				p.so = so;
+				List<String> dot = new ArrayList<>();
+				for (p.dot = 1; p.dot <= 4; p.dot++) {
+					List<String> daRa = new ArrayList<>(dot);
+					if (so > 1) daRa.addAll(chuDe.getLast());
+					String ten = Raid.chonChuDe(p, g);
+					// đủ lựa chọn = trong trần của đợt còn chủ đề chưa ra ở raid này và raid trước
+					if (!(so <= 2 && p.dot == 1) && daRa.contains(ten) && !daRa.containsAll(BeQuai.tenHopLe(p.dot))) lap.add("raid " + so + " dot " + p.dot + " " + ten);
+					dot.add(ten);
+				}
+				chuDe.add(dot);
+				p.dot = 3;
+				Raid.Trum t = new Raid.Trum();
+				Raid.chonBoss(t, p, 2);
+				Raid.ghiTrum(so, t.ma);
+				trum.add(t.ma);
+			}
+			boolean lienTrum = true;
+			for (int i = 1; i < 10; i++) {
+				lienTrum &= !trum.get(i).equals(trum.get(i - 1));
+			}
+			kiem("10 raid lien: khong hai raid lien cung trum", lienTrum, trum);
+			boolean ba = true;
+			for (int i = 5; i < 10; i++) ba &= !trum.subList(i - 2, i).contains(trum.get(i));
+			kiem("du lua chon thi khong lap trum trong 3 raid lien", ba, trum);
+			kiem("khong lap chu de trong 2 raid lien", lap.isEmpty(), lap + " " + chuDe);
+			Raid.so = new Raid.So();
+			Raid.Phien q = new Raid.Phien();
+			boolean de = true;
+			for (int i = 0; i < 200; i++) {
+				q.so = 1 + i % 2;
+				q.dot = 1;
+				de &= Raid.chonChuDe(q, g).equals(BeQuai.cua(1).ten());
+			}
+			kiem("raid cap 1-2, dot 1: luon la chu de de nhat", de, BeQuai.cua(1).ten());
+			List<String> vuot = new ArrayList<>();
+			var thang = BeQuai.chuDe.stream().map(BeQuai.ChuDe::ten).toList();
+			for (int i = 0; i < 1000; i++) {
+				q.so = 1 + i / 20;
+				q.dot = 1 + i % 20;
+				String ten = Raid.chonChuDe(q, g);
+				if (thang.indexOf(ten) > (q.dot - 1) % thang.size() + CauHinh.cuaSoChuDe) vuot.add("dot " + q.dot + " " + ten);
+			}
+			kiem("1.000 lan boc: khong dot nao ra chu de vuot tran cua dot do", vuot.isEmpty(), vuot);
+			Raid.ghiTrum(11, "mot");
+			String mot = Raid.boc(List.of("mot"), x -> x.trum, 11, 3, g);
+			kiem("chi mot lua chon thi van boc duoc", mot.equals("mot"), mot);
+			Raid.so.nho.clear();
+			Raid.ghiTrum(1, "a");
+			Raid.ghiTrum(2, "b");
+			String lau = Raid.boc(List.of("b", "a"), x -> x.trum, 3, 3, g);
+			kiem("het lua chon moi thi lay cai ra lau nhat", lau.equals("a"), lau);
+			Raid.luu();
+			Raid.doc();
+			var nho = Raid.so.nho.getOrDefault("", List.of());
+			kiem("so nho doc lai sau khi luu", nho.size() == 2 && nho.get(1).so == 2 && nho.get(1).trum.equals(List.of("b")), nho.size());
+			Raid.so = cu;
+			Raid.thuTuCu = thuTu;
+
+			var ds = new ArrayList<ServerPlayer>(nguoi.subList(0, 3));
+			CauHinh.vung = List.of(new CauHinh.Vung("minecraft:overworld", GIUA.getX() - 30, GIUA.getZ() - 30, GIUA.getX() + 30, GIUA.getZ() + 30));
+			int trong = 0, hut = 0;
+			for (int i = 0; i < 200; i++) {
+				Vec3 c = Canh.tim(w, nguoi.get(0), ds, net.minecraft.world.entity.EntityTypes.ZOMBIE, g);
+				if (c == null) hut++;
+				else if (Canh.trongVung(w, c)) trong++;
+			}
+			kiem("200 lan tim cho: khong diem nao trong vung bao ve", trong == 0 && hut == 0, "trong " + trong + ", hut " + hut);
+			CauHinh.vung = List.of(new CauHinh.Vung("minecraft:overworld", GIUA.getX() - 1000, GIUA.getZ() - 1000, GIUA.getX() + 1000, GIUA.getZ() + 1000));
+			Vec3 kin = Canh.tim(w, nguoi.get(0), ds, net.minecraft.world.entity.EntityTypes.ZOMBIE, g);
+			kiem("vung bao ve vay kin thi van co cho tha", kin != null && Canh.trongVung(w, kin), kin);
+			CauHinh.vung = vungCu;
 		});
 	}
 

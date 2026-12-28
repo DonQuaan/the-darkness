@@ -13,7 +13,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
-import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.core.Holder;
@@ -53,8 +52,6 @@ final class ViecRuot {
 	/** Sống thêm 10 giây; hai lần cách nhau ít nhất 60 giây. */
 	private static final int SONG_THEM = 200, CACH = 1200;
 
-	/** {tổng gỗ đã đặt lúc chốt mốc, số nợ đã trả}. */
-	private static final Map<UUID, long[]> GO = new HashMap<>();
 	/** Số cá đã câu ở nhịp trước. */
 	private static final Map<UUID, Integer> CA = new HashMap<>();
 	/** Diêm Vương: nhịp bắt đầu đếm, nhịp được điểm lần trước. */
@@ -67,9 +64,6 @@ final class ViecRuot {
 
 	static void dangKy() {
 		TuKiemLinhViec.khoiDong();
-		ServerPlayerEvents.JOIN.register(p -> {
-			GO.put(p.getUUID(), new long[] {goDaDat(p), 0});
-		});
 		PlayerBlockBreakEvents.AFTER.register((w, ai, o, khoi, be) -> {
 			if (!(ai instanceof ServerPlayer p) || !CongTac.bat("linh")) return;
 			try (var d = DemMs.do_("linh")) {
@@ -97,7 +91,7 @@ final class ViecRuot {
 
 	/** Gọi mỗi giây cho từng người khi "linh" bật. */
 	static void moiGiay(ServerPlayer p) {
-		GO.computeIfAbsent(p.getUUID(), x -> new long[] {goDaDat(p), 0});
+		if (CongTac.bat("linh")) soGo(p);
 		vungMoi(p);
 		songSot(p);
 	}
@@ -123,7 +117,6 @@ final class ViecRuot {
 	}
 
 	static void quenNguoi(UUID ai) {
-		GO.remove(ai);
 		CA.remove(ai);
 		CHO.remove(ai);
 		LAN.remove(ai);
@@ -149,13 +142,24 @@ final class ViecRuot {
 	private static void phaKhoi(ServerPlayer p, BlockState khoi) {
 		if (khoi.is(BlockTags.LOGS)) {
 			// gỗ tự đặt: mỗi lần đặt là một nợ, phá trả nợ trước rồi mới có điểm
-			long[] no = GO.computeIfAbsent(p.getUUID(), x -> new long[] {goDaDat(p), 0});
-			if (goDaDat(p) - no[0] > no[1]) no[1]++;
+			CompoundTag so = soGo(p);
+			long no = so.getLongOr("goNo", 0);
+			if (goDaDat(p) - so.getLongOr("goMoc", 0) > no) so.putLong("goNo", no + 1);
 			else if (MonLinh.dangMang(p, null).contains(LoaiLinh.MOC_TINH)) cong(p, LoaiLinh.MOC_TINH, null);
 		}
 		ItemStack cuoc = p.getMainHandItem();
 		if (khoi.is(QUANG) && cuoc.is(ItemTags.PICKAXES) && cuoc.getEnchantments().keySet().stream().noneMatch(h -> h.is(Enchantments.SILK_TOUCH))
 			&& MonLinh.dangMang(p, null).contains(LoaiLinh.THO_MO)) cong(p, LoaiLinh.THO_MO, null);
+	}
+
+	/**
+	 * Sổ nợ gỗ trong hồ sơ: goMoc = tổng gỗ đã đặt lúc chốt mốc, goNo = số nợ đã trả. Lưu cùng người chơi nên thoát vào lại không xoá nợ.
+	 * Chốt mốc ở lần dùng đầu chứ không lúc JOIN: người giả Carpet nạp dữ liệu sau JOIN.
+	 */
+	private static CompoundTag soGo(ServerPlayer p) {
+		CompoundTag so = HoSo.nhanh(p, "linh");
+		if (!so.contains("goMoc")) so.putLong("goMoc", goDaDat(p));
+		return so;
 	}
 
 	private static long goDaDat(ServerPlayer p) {

@@ -376,6 +376,20 @@ final class TuKiemLinhViec {
 			p.gameMode.destroyBlock(cho.get(0).above());
 			kiem("moc_tinh: dung viec ra dung diem (pha them 1 go tu nhien: 1)", bang(diem(p, LoaiLinh.MOC_TINH), 1), diem(p, LoaiLinh.MOC_TINH));
 
+			// thoát rồi vào lại giữa lúc đặt và lúc phá: gỗ tự đặt vẫn là nợ
+			xoaDiem(p);
+			p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.OAK_LOG, 10));
+			for (BlockPos o : cho) {
+				p.gameMode.useItemOn(p, w, p.getMainHandItem(), InteractionHand.MAIN_HAND,
+					new BlockHitResult(Vec3.atCenterOf(o).add(0, 0.5, 0), Direction.UP, o, false));
+			}
+			int datLai = (int) cho.stream().filter(o -> w.getBlockState(o.above()).is(Blocks.OAK_LOG)).count();
+			ViecRuot.quenNguoi(p.getUUID());
+			ViecRuot.moiGiay(p);
+			cam(p, EquipmentSlot.MAINHAND, LoaiLinh.MOC_TINH);
+			for (BlockPos o : cho) p.gameMode.destroyBlock(o.above());
+			kiem("moc_tinh: dat go, thoat vao lai roi pha: 0", datLai == 10 && diem(p, LoaiLinh.MOC_TINH) == 0, "dat " + datLai + ", diem " + diem(p, LoaiLinh.MOC_TINH));
+
 			BlockPos q = san.offset(-3, 1, -3);
 			xoaDiem(p);
 			cam(p, EquipmentSlot.MAINHAND, LoaiLinh.THO_MO);

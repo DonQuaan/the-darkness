@@ -78,7 +78,7 @@ final class CauHinh {
 		hoiMauSauGiay = (int) so(o, "hoiMauSauGiay", 10, 1, 600);
 		bienMatSauGiay = (int) so(o, "bienMatSauGiay", 300, 10, 7200);
 		datLaiSauGiay = (int) so(o, "datLaiSauGiay", 300, 10, 7200);
-		vangCongDon = !o.has("vangCongDon") || o.get("vangCongDon").getAsBoolean();
+		vangCongDon = co(o, "vangCongDon", true);
 		tranMoiDon = so(o, "tranMoiDonPhanTram", 12, 1, 100) / 100;
 		sapThua = so(o, "sapThuaPhanTram", 15, 1, 99) / 100;
 		choangItNhat = (int) (so(o, "choangItNhatGiay", 4, 1, 60) * 20);
@@ -87,7 +87,7 @@ final class CauHinh {
 		choangTho = (int) (so(o, "choangThoGiay", 4, 0, 60) * 20);
 		choangTran = so(o, "choangTranPhanTram", 3, 0, 100) / 100;
 		JsonObject t = con(o, "tuNhien");
-		tuNhien = !t.has("bat") || t.get("bat").getAsBoolean();
+		tuNhien = co(t, "bat", true);
 		nghiPhut = (int) so(t, "nghiPhut", 60, 0, 100000);
 		tyLeMoiPhut = so(t, "tyLeMoiPhutPhanTram", 5, 0, 100) / 100;
 		giapToiThieu = (int) so(t, "giapToiThieu", 15, 0, 100);
@@ -106,7 +106,7 @@ final class CauHinh {
 
 	/** Đọc mục boss.<mã> vào bảng; gọi sau doc() vì lấy số chung làm mặc định. */
 	static void dat(LoaiBoss l, JsonObject x) {
-		rieng.put(l.ma, new Rieng(!x.has("bat") || x.get("bat").getAsBoolean(), so(x, "mau", l.mau, 20, 8000), so(x, "satThuong", 1, 0, 10),
+		rieng.put(l.ma, new Rieng(co(x, "bat", true), so(x, "mau", l.mau, 20, 8000), so(x, "satThuong", 1, 0, 10),
 			nguong(l, x), (int) so(x, "banKinhSan", l.banKinh > 0 ? l.banKinh : banKinhSan, 24, 160)));
 	}
 
@@ -139,6 +139,19 @@ final class CauHinh {
 
 	private static JsonObject con(JsonObject o, String k) {
 		return o.has(k) && o.get(k).isJsonObject() ? o.getAsJsonObject(k) : new JsonObject();
+	}
+
+	static boolean co(JsonObject o, String k, boolean macDinh) {
+		if (!o.has(k)) return macDinh;
+		var v = o.get(k);
+		if (v.isJsonPrimitive()) {
+			// boolean thật, hoặc chuỗi "true"/"false" như trước giờ vẫn đọc được
+			String s = v.getAsString().strip();
+			if (s.equalsIgnoreCase("true")) return true;
+			if (s.equalsIgnoreCase("false")) return false;
+		}
+		DqBoss.LOG.error("[Boss] {} = {} khong hop le (can true hoac false), dung {}", k, v, macDinh);
+		return macDinh;
 	}
 
 	private static double so(JsonObject o, String k, double macDinh, double tu, double den) {

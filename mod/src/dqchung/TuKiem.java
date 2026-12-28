@@ -247,6 +247,10 @@ final class TuKiem {
 			return 0;
 		});
 		VIEC.add(() -> {
+			congThuc(s);
+			return 0;
+		});
+		VIEC.add(() -> {
 			doTre(s);
 			return 0;
 		});
@@ -265,7 +269,7 @@ final class TuKiem {
 		kiem("muc cu chua dat thi bat, muc tat san thi tat", CongTac.macDinh("g2") && CongTac.macDinh("rune") && !CongTac.macDinh("bandomo"), "");
 		kiem("khoa ten quan tri chi bat san o ban rieng", CongTac.macDinh("khoaten") == Ban.rieng(), "rieng=" + Ban.rieng());
 		List<String> batSan = CongTac.KHOA.stream().filter(CongTac::macDinh).toList();
-		kiem("muc them tu 1.5 chua dat thi tat (chi 28 muc cu va khoa ten ban rieng bat san)", batSan.size() == 28 + (Ban.rieng() ? 1 : 0) && !CongTac.macDinh("boss15.choang") && !CongTac.macDinh("boss15.ngaunhien") && !CongTac.macDinh("boss15.pha") && !CongTac.macDinh("thoiquen"), batSan);
+		kiem("muc them tu 1.5 chua dat thi tat (chi 28 muc cu, congthuc, gioihanlenh va khoa ten ban rieng bat san)", batSan.size() == 30 + (Ban.rieng() ? 1 : 0) && !CongTac.macDinh("boss15.choang") && !CongTac.macDinh("boss15.ngaunhien") && !CongTac.macDinh("boss15.pha") && !CongTac.macDinh("thoiquen"), batSan);
 		CongTac.dat("thu", false);
 		kiem("cha tat thi con tat", !CongTac.bat("thu") && !CongTac.bat("thu.con"), "");
 		CongTac.dat("thu", true);
@@ -632,6 +636,29 @@ final class TuKiem {
 		String so = Files.readString(goc.resolve("ngaychoi.json"));
 		kiem("ngay co mat: nguoi choi +1 moi ngay, nguoi treo khong", NgayChoi.cua(a.getUUID()) == 2 && NgayChoi.cua(b.getUUID()) == 0
 			&& so.contains(a.getUUID() + "\":2") && !so.contains(b.getUUID().toString()), so);
+	}
+
+	/** Công tắc "congthuc": người giả mới vào biết mọi công thức; tắt thì không; trao lần hai không gửi gì. */
+	private static void congThuc(MinecraftServer s) {
+		var ds = s.getRecipeManager().getRecipes();
+		boolean cu = CongTac.bat("congthuc");
+		CongTac.dat("congthuc", false);
+		Nguoi a = new Nguoi(s.overworld(), "ThuCongThucA");
+		CongThuc.vao(a);
+		long coA = ds.stream().filter(x -> a.getRecipeBook().contains(x.id())).count();
+		kiem("cong thuc: cong tac tat thi nguoi moi vao khong duoc trao", coA == 0, coA);
+		CongTac.dat("congthuc", true);
+		Nguoi b = new Nguoi(s.overworld(), "ThuCongThucB");
+		CongThuc.vao(b);
+		long coB = ds.stream().filter(x -> b.getRecipeBook().contains(x.id())).count();
+		kiem("cong thuc: nguoi vua vao biet du cong thuc cua server", !ds.isEmpty() && coB == ds.size(), coB + " / " + ds.size());
+		int them = CongThuc.trao(b);
+		kiem("cong thuc: trao lan hai khong gui gi them", them == 0, them);
+		CongThuc.Goi goi = CongThuc.doGoi(s); // mã hoá thật bằng registry của server, trong ngữ cảnh một kết nối trống
+		kiem("cong thuc: goi ca so ma hoa duoc, moi goi khong qua 2000000 byte, chot an toan mo",
+			goi.muc() > 0 && goi.byteThem() <= CongThuc.TOI_DA_BYTE && goi.byteCaiDat() <= CongThuc.TOI_DA_BYTE && CongThuc.anToan(),
+			ds.size() + " cong thuc, " + goi.muc() + " muc, goi them " + goi.byteThem() + " byte, goi cai dat " + goi.byteCaiDat() + " byte");
+		CongTac.dat("congthuc", cu);
 	}
 
 	/** Chạy một nhịp phút và trả về các dòng "phut", "tre" mà nhịp đó ghi thêm vào sổ. */

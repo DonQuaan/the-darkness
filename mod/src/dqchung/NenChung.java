@@ -22,6 +22,7 @@ public final class NenChung implements ModInitializer {
 		dqlinh.DqLinh.dangKy();
 		dqmaiam.DqMaiAm.dangKy();
 		dqcosu.DqCoSu.dangKy();
+		CongThuc.dangKy();
 		choiDon();
 	}
 

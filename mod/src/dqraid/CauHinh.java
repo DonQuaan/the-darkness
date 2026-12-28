@@ -36,6 +36,11 @@ final class CauHinh {
 		"minecraft:shulker", 3, "minecraft:guardian", 2, "minecraft:phantom", 6, "minecraft:piglin_brute", 3, "minecraft:breeze", 3, "minecraft:illusioner", 2);
 	static final Map<String, Integer> tranLoai = new HashMap<>(TRAN_GOC);
 	static int wardenTuNguoi = 2;
+	/** Số raid liền nhau (tính cả raid đang đánh) không lặp trùm, không lặp chủ đề quái; 0 = không tránh. */
+	static int tranhTrum = 3;
+	static int tranhChuDe = 2;
+	/** Đợt được bốc chủ đề khó hơn chủ đề theo thứ tự của nó tối đa chừng này bậc; 0 = đúng thứ tự. */
+	static int cuaSoChuDe = 2;
 	/** Số giây đợi quái vừa bị gỡ nạp theo chunk trở lại trước khi thả con khác thay. */
 	static int doiNapLai = 10;
 	static SucBen.So liDon = SucBen.So.GOC;
@@ -61,6 +66,9 @@ final class CauHinh {
 			if (o.has("heSoSatThuong")) heSoSatThuong = Math.clamp(o.get("heSoSatThuong").getAsDouble(), 0.1, 5);
 			liDon = SucBen.So.doc(o, x -> DqRaid.LOG.error("[Raid] {}", x));
 			if (o.has("wardenTuNguoi")) wardenTuNguoi = Math.clamp(o.get("wardenTuNguoi").getAsInt(), 1, 99);
+			if (o.has("tranhLapTrumRaid")) tranhTrum = Math.clamp(o.get("tranhLapTrumRaid").getAsInt(), 0, 16);
+			if (o.has("tranhLapChuDeRaid")) tranhChuDe = Math.clamp(o.get("tranhLapChuDeRaid").getAsInt(), 0, 16);
+			if (o.has("cuaSoChuDe")) cuaSoChuDe = Math.clamp(o.get("cuaSoChuDe").getAsInt(), 0, 8);
 			if (o.has("doiNapLaiGiay")) doiNapLai = Math.clamp(o.get("doiNapLaiGiay").getAsInt(), 0, 600);
 			tranLoai.clear();
 			tranLoai.putAll(TRAN_GOC);

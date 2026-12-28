@@ -267,6 +267,7 @@ final class TuKiemMaiAmNen {
 		lam(() -> {
 			SoNha.doc();
 			kiem("so luu roi doc bang nhau (ten co dau, toa do am)", bangNhau(mau, SoNha.so), SoNha.ghi());
+			kiem("so luu roi doc: con quang tat", java.util.Arrays.deepEquals(mau.tat.toArray(), SoNha.so.tat.toArray()), SoNha.ghi().get("tat"));
 
 			Files.writeString(SoNha.tep, "{hong");
 			SoNha.doc();
@@ -281,6 +282,30 @@ final class TuKiemMaiAmNen {
 			boolean khongGhi = !Files.exists(SoNha.tep) && Files.readString(tam[0].resolve("maiam.json.hong")).equals("{hong");
 			SoNha.doc();
 			kiem("so hong: khong ghi de, mo lai van ngung", khongGhi && SoNha.so.ngung, khongGhi + " " + SoNha.so.ngung);
+		});
+		// lần ghi hỏng (chỗ thư mục là một tệp), sổ không đổi: lần luu sau vẫn phải ghi
+		lam(() -> {
+			Path chan = Files.writeString(tam[0].resolve("chan"), "");
+			SoNha.So so = new SoNha.So();
+			so.lo.put(1, new SoNha.Lo());
+			so.tat.add(new long[] {12, 0});
+			SoNha.tep = chan.resolve("maiam.json");
+			SoNha.so = so;
+			SoNha.daGhi = "";
+			SoNha.luu();
+		});
+		VIEC.add(i -> i >= 40);
+		lam(() -> {
+			Files.delete(tam[0].resolve("chan"));
+			SoNha.luu();
+		});
+		VIEC.add(i -> i >= 40);
+		lam(() -> {
+			boolean co = Files.exists(SoNha.tep);
+			if (co) SoNha.doc();
+			kiem("so ghi hong: lan luu sau ghi lai", co && SoNha.so.lo.size() == 1, co + " " + SoNha.so.lo.size());
+			Files.deleteIfExists(SoNha.tep);
+			Files.deleteIfExists(tam[0].resolve("chan"));
 		});
 		lam(TuKiemMaiAmNen::sangDon);
 	}
@@ -492,6 +517,8 @@ final class TuKiemMaiAmNen {
 		so.lo.put(2, trong);
 		so.o.put(a, new SoNha.O(1, "Tên Có Dấu", 10));
 		so.o.put(b, new SoNha.O(1, "Bạn", 20));
+		so.tat.add(new long[] {5, 9});
+		so.tat.add(new long[] {12, 0}); // đang tắt: nhịp giây không sửa sổ mẫu
 	}
 
 	private static boolean bangNhau(SoNha.So a, SoNha.So b) {

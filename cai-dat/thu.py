@@ -71,6 +71,52 @@ for ten,co_tep in (('s chỉ Store',HS[1:]),('t cả hai',HS)):
         assert json.loads((mc/(x+'.truoc-dq')).read_text('utf8'))==cu,'chạy lần hai đè mất bản sao lưu trước khi cài'
 d=moi('u chính thức đã cài'); mc=d/'Roaming/.minecraft'; (mc/'mods').mkdir(parents=True); (mc/'mods/the-darkness-1.0.0.jar').write_bytes(b'x'); (mc/HS[0]).write_text(json.dumps(cu),'utf8')
 assert chay(d)==0 and len(list((mc/'mods').iterdir()))==n and not(mc/'home').exists() and 'gameDir' not in json.loads((mc/HS[0]).read_text('utf8'))['profiles']['dq-server']
+# chạy lại không đoán lại thư mục chơi: đã cài ở gốc thì dù người chơi đổi bộ mod trong đó vẫn ở gốc
+shutil.rmtree(mc/'mods'); (mc/'mods').mkdir(); (mc/'mods/goi-khac.jar').write_bytes(b'x'); assert chay(d)==0
+assert not(mc/'home').exists() and 'gameDir' not in json.loads((mc/HS[0]).read_text('utf8'))['profiles']['dq-server']
+# thiết lập người chơi đã đặt cho bản chơi còn nguyên qua lần chạy lại; RAM theo đúng luật nâng/hạ
+def ho(): return json.loads((mc/HS[0]).read_text('utf8'))['profiles']['dq-server']
+def dat_ho(**k):
+    j=json.loads((mc/HS[0]).read_text('utf8')); j['profiles']['dq-server'].update(k); (mc/HS[0]).write_text(json.dumps(j),'utf8')
+dat_ho(javaArgs='-Xmx10240M -XX:+CuaToi',resolution={'width':1280,'height':720},name='Ten rieng')
+assert chay(d,may=32)==0 and ho()['javaArgs']=='-Xmx10240M -XX:+CuaToi -XX:+UseCompactObjectHeaders' and ho()['resolution']=={'width':1280,'height':720} and ho()['name']=='Ten rieng', ho()
+assert chay(d,may=8)==0 and ho()['javaArgs']=='-Xmx3584M -XX:+CuaToi -XX:+UseCompactObjectHeaders', ho()
+dat_ho(javaArgs='-Xmx2G'); assert chay(d,may=16)==0 and ho()['javaArgs']=='-Xmx6144M -XX:+UseCompactObjectHeaders', ho()
+# đã cài ở thư mục riêng, sau đó có thêm Legacy: giữ gameDir; gốc đang có bộ mod khác thì để yên, chưa có gì thì đặt cả hai nơi
+def legacy(d): t=d/'Roaming/.tlauncher'; t.mkdir(); (t/'legacy.properties').write_text('login.version=1.21\n','utf8'); return t/'legacy.properties'
+for ten,goc_co_mod in (('v legacy, gốc có mod khác',True),('w legacy, gốc trống',False)):
+    d=moi(ten); mc=d/'Roaming/.minecraft'; (mc/'mods').mkdir(parents=True); (mc/'mods/cua-toi.jar').write_bytes(b'x'); (mc/HS[0]).write_text(json.dumps(cu),'utf8')
+    assert chay(d)==0; rieng_mc=mc/'home/Server-DQ'
+    if not goc_co_mod: (mc/'mods/cua-toi.jar').unlink()
+    lg=legacy(d); assert chay(d)==0 and os.path.samefile(json.loads((mc/HS[0]).read_text('utf8'))['profiles']['dq-server']['gameDir'],rieng_mc) and len(list((rieng_mc/'mods').iterdir()))==n
+    if goc_co_mod: assert [x.name for x in(mc/'mods').iterdir()]==['cua-toi.jar'] and not(mc/'mods-cu').exists() and 'login.version=1.21' in lg.read_text('utf8') and 'Để yên' in chay.ra
+    else: assert len(list((mc/'mods').iterdir()))==n and 'login.version=1.21' not in lg.read_text('utf8')
+# hai tệp hồ sơ trỏ hai thư mục khác nhau (một bên ở gốc, bên Store người chơi tự đặt chỗ): cả hai nơi đều được cập nhật
+d=moi('y hai hồ sơ'); mc=d/'Roaming/.minecraft'; (mc/'mods').mkdir(parents=True); (mc/'mods/the-darkness-1.0.0.jar').write_bytes(b'x')
+kho2=d/'cho khác'; (kho2/'mods').mkdir(parents=True); (kho2/'mods/the-darkness-1.3.0.jar').write_bytes(b'x')
+(mc/HS[0]).write_text(json.dumps({'profiles':{'dq-server':{'name':'a','lastVersionId':'cu'}}}),'utf8')
+(mc/HS[1]).write_text(json.dumps({'profiles':{'dq-server':{'name':'b','lastVersionId':'cu','gameDir':str(kho2)}}}),'utf8')
+assert chay(d)==0 and len(list((mc/'mods').iterdir()))==n and len(list((kho2/'mods').iterdir()))==n and not(kho2/'mods/the-darkness-1.3.0.jar').exists()
+assert 'gameDir' not in json.loads((mc/HS[0]).read_text('utf8'))['profiles']['dq-server']
+# một thư mục trên ổ đã rút: thư mục còn lại vẫn được đặt mod
+d=moi('y2 ổ đã rút'); mc=d/'Roaming/.minecraft'; (mc/'mods').mkdir(parents=True); (mc/'mods/the-darkness-1.0.0.jar').write_bytes(b'x')
+o=next(c for c in 'QRSTUVW' if not os.path.exists(c+':\\'))
+(mc/HS[0]).write_text(json.dumps({'profiles':{'dq-server':{'name':'a','lastVersionId':'cu','gameDir':o+':\\game'}}}),'utf8')
+(mc/HS[1]).write_text(json.dumps({'profiles':{'dq-server':{'name':'b','lastVersionId':'cu','gameDir':str(mc)}}}),'utf8')
+assert chay(d)==0 and len(list((mc/'mods').iterdir()))==n and 'Không đặt được mod vào' in chay.ra
+# Legacy tách theo family cùng launcher chính thức: bản khai chính thức phải trỏ đúng chỗ đặt mod, kể cả bản khai cũ đang thiếu gameDir
+for ten,san in (('z family mới',None),('z family bản khai cũ',{'name':'a','lastVersionId':'cu'})):
+    d=moi(ten); mc=d/'Roaming/.minecraft'; (mc/'versions').mkdir(parents=True)
+    (mc/HS[0]).write_text(json.dumps({'profiles':{'dq-server':san} if san else cu['profiles']}),'utf8')
+    lg=legacy(d); lg.write_text('login.version=1.21\nminecraft.gamedir.separate=family\n','utf8')
+    fam=mc/'home/Server-DQ'
+    for _ in range(2): assert chay(d)==0 and os.path.samefile(json.loads((mc/HS[0]).read_text('utf8'))['profiles']['dq-server']['gameDir'],fam) and len(list((fam/'mods').iterdir()))==n and not(mc/'mods').exists()
+# card đồ hoạ: chạy bằng quyền admin khác thì vẫn ghi vào khoá của người đang dùng máy
+khoi=re.search(r'(?ms)^function KhoaCard.*?^}',(R/'cai-dat'/'cai-dat.ps1').read_text('utf-8-sig')).group()
+def khoa_card(sid): return subprocess.run(['powershell.exe','-NoProfile','-Command',f"$env:DQ_GPU_KHOA=$null; $Thu=$false\n{khoi}\nKhoaCard"],env=dict(os.environ,DQ_SID=sid),capture_output=True,text=True,check=True,timeout=60).stdout.strip()
+assert khoa_card('S-1-5-21-1-2-3-1001')==r'Registry::HKEY_USERS\S-1-5-21-1-2-3-1001\Software\Microsoft\DirectX\UserGpuPreferences'
+assert khoa_card('')==r'HKCU:\Software\Microsoft\DirectX\UserGpuPreferences'==khoa_card('x\'; rm')
+assert "'DQ_SID'" in (R/'cai-dat'/'cai-dat.ps1').read_text('utf-8-sig'), 'mất bước truyền SID qua lần nâng quyền'
 c=moi('c prism + đã cài'); prism(c); m=la(c,'duongham-1.0.0.jar'); assert chay(c)==0 and len(list(m.iterdir()))==n
 # cập nhật từ gói cũ (nhiều jar riêng) và từ jar gộp: nhận ra đúng bản đang chơi, gỡ hết jar cũ kẻo trùng mod, đổi tên tại chỗ
 def chu(s): b=s.encode(); return len(b).to_bytes(2,'big')+b

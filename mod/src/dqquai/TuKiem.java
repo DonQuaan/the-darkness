@@ -321,6 +321,10 @@ final class TuKiem {
 			kiem("ngay " + ngay + ", " + n + " mau", ok, s);
 		}
 		kiem("sau ngay 100 dung yen", Arrays.equals(CauHinh.tyLe(100), CauHinh.tyLe(5000)), Arrays.toString(CauHinh.tyLe(5000)));
+		double[] khong = CauHinh.chuanHoa(com.google.gson.JsonParser.parseString("[0,0,0,0,0]").getAsJsonArray());
+		double[] am = CauHinh.chuanHoa(com.google.gson.JsonParser.parseString("[-1,-1,-1,-1,-1]").getAsJsonArray());
+		double[] nua = CauHinh.chuanHoa(com.google.gson.JsonParser.parseString("[1,1,0,0,0]").getAsJsonArray());
+		kiem("moc toan 0 hoac am thi bo, moc lanh chia dung", khong == null && am == null && Arrays.equals(nua, new double[] {50, 50, 0, 0, 0}), Arrays.toString(khong) + " " + Arrays.toString(am) + " " + Arrays.toString(nua));
 	}
 
 	/** Gọi thẳng bộ sinh tự nhiên của Minecraft trên sân thử ban đêm. */

@@ -18,6 +18,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -25,6 +26,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Function;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -104,6 +106,14 @@ final class Raid {
 		/** uuid -> số của trận người đó đã bấm Để sau. */
 		Map<String, Integer> deSau = new HashMap<>();
 		Chuong.ViTri chuong;
+		/** Trùm và chủ đề đã ra trong các raid gần đây, theo từng chuông; cũ trước, mới sau. */
+		Map<String, List<Nho>> nho = new HashMap<>();
+	}
+
+	static final class Nho {
+		int so;
+		List<String> trum = new ArrayList<>();
+		List<String> chuDe = new ArrayList<>();
 	}
 
 	static final class Nguoi {
@@ -138,6 +148,8 @@ final class Raid {
 		int so;
 		int dot;
 		String luat = "";
+		/** Chủ đề của đợt đang đánh. */
+		String chuDe = "";
 		long tuoi;
 		long han;
 		long dem;
@@ -197,6 +209,10 @@ final class Raid {
 	static SucBen suc = new SucBen(CauHinh.liDon);
 	/** Chỉ cho bộ tự kiểm: thay cho danh sách người chơi thật. */
 	static @Nullable List<ServerPlayer> nguoiThu;
+	/** Chỉ cho bộ tự kiểm: chủ đề theo đúng thứ tự đợt, để các ca dựng trận biết trước loài quái. */
+	static boolean thuTuCu;
+	/** Số raid gần nhất còn giữ trong sổ nhớ. */
+	private static final int NHO_TOI_DA = 16;
 	/** Chỉ cho bộ tự kiểm: ngày ép. */
 	static long ngayEp = -1;
 	/** Chỉ cho bộ tự kiểm: ngày game ép (đồng hồ gốc). */
@@ -726,7 +742,8 @@ final class Raid {
 
 	private static void dotMoi(MinecraftServer s, Phien p) {
 		p.dot++;
-		p.hang = new ArrayList<>(BeQuai.chon(p.so, p.dot, soQuai(p.so, p.dot, soNguoi(s), so.tiLe), soNguoi(s), r));
+		p.chuDe = chonChuDe(p, r);
+		p.hang = new ArrayList<>(BeQuai.chon(BeQuai.theoTen(p.chuDe, p.dot), p.so, p.dot, soQuai(p.so, p.dot, soNguoi(s), so.tiLe), soNguoi(s), r));
 		p.tong = p.hang.size();
 		p.daGiet = 0;
 		p.chetDot = 0;
@@ -761,7 +778,7 @@ final class Raid {
 			case "trau" -> " (da trâu)";
 			default -> "";
 		};
-		return BeQuai.cua(Math.max(1, p.dot)).ten() + luat;
+		return BeQuai.theoTen(p.chuDe, Math.max(1, p.dot)).ten() + luat;
 	}
 
 	static void chonBoss(Trum t, Phien p, int nguoi) {
@@ -775,14 +792,66 @@ final class Raid {
 		if (p.so >= 5 && nguoi >= CauHinh.wardenTuNguoi) mod.add(BeQuai.WARDEN);
 		mod.removeIf(id -> !BuiltInRegistries.ENTITY_TYPE.containsKey(Identifier.parse(id)));
 		List<String> ds = RaidApi.ma().stream().filter(m -> !m.equals("hai_vuong")).toList(); // Hải Vương cần nước
-		if (ds.isEmpty() || !mod.isEmpty() && !t.som && r.nextInt(5) == 0) {
-			t.mod = true;
-			t.ma = mod.isEmpty() ? "minecraft:ravager" : mod.get(r.nextInt(mod.size()));
-			return;
+		List<String> thuong = List.of();
+		if (!ds.isEmpty()) {
+			int tran = Math.min(ds.size(), (p.so <= 2 ? 2 : p.so == 3 ? 4 : p.so == 4 ? 5 : p.so == 5 ? 7 : ds.size()) + p.dot / 9);
+			int tu = p.so <= 2 ? 0 : Math.max(0, tran - 4);
+			thuong = ds.subList(tu, tran);
 		}
-		int tran = Math.min(ds.size(), (p.so <= 2 ? 2 : p.so == 3 ? 4 : p.so == 4 ? 5 : p.so == 5 ? 7 : ds.size()) + p.dot / 9);
-		int tu = p.so <= 2 ? 0 : Math.max(0, tran - 4);
-		t.ma = ds.get(tu + r.nextInt(tran - tu));
+		List<String> la = ds.isEmpty() && mod.isEmpty() ? List.of("minecraft:ravager") : t.som && !ds.isEmpty() ? List.of() : mod;
+		boolean uuTienLa = ds.isEmpty() || !mod.isEmpty() && !t.som && r.nextInt(5) == 0;
+		// nhóm được ưu tiên đã ra hết gần đây thì sang nhóm kia; cả hai đều hết mới cho lặp
+		List<String> chon = chuaRa(uuTienLa ? la : thuong, x -> x.trum, p.so, CauHinh.tranhTrum);
+		if (chon.isEmpty()) chon = chuaRa(uuTienLa ? thuong : la, x -> x.trum, p.so, CauHinh.tranhTrum);
+		if (chon.isEmpty()) {
+			List<String> het = new ArrayList<>(thuong);
+			het.addAll(la);
+			t.ma = boc(het, x -> x.trum, p.so, CauHinh.tranhTrum, r);
+		} else t.ma = chon.get(r.nextInt(chon.size()));
+		t.mod = la.contains(t.ma);
+	}
+
+	// ---------- Nhớ trùm, chủ đề đã ra ----------
+	private static String khoaNho() {
+		Chuong.ViTri c = so.chuong;
+		return c == null ? "" : c.chieu() + " " + c.x() + " " + c.y() + " " + c.z();
+	}
+
+	/** Những cái không xuất hiện trong tranh raid gần nhất, tính cả raid số soRaid. */
+	private static List<String> chuaRa(List<String> hopLe, Function<Nho, List<String>> lay, int soRaid, int tranh) {
+		Set<String> moiRa = new HashSet<>();
+		for (Nho n : so.nho.getOrDefault(khoaNho(), List.of())) if (n.so > soRaid - tranh && n.so <= soRaid) moiRa.addAll(lay.apply(n));
+		return hopLe.stream().filter(x -> !moiRa.contains(x)).toList();
+	}
+
+	/** Bốc một cái chưa ra gần đây; hết thì lấy cái ra lâu nhất. hopLe không được rỗng. */
+	static String boc(List<String> hopLe, Function<Nho, List<String>> lay, int soRaid, int tranh, RandomSource g) {
+		List<String> moi = chuaRa(hopLe, lay, soRaid, tranh);
+		if (!moi.isEmpty()) return moi.get(g.nextInt(moi.size()));
+		List<String> daRa = so.nho.getOrDefault(khoaNho(), List.of()).stream().flatMap(n -> lay.apply(n).stream()).toList();
+		return hopLe.stream().min(Comparator.comparingInt(daRa::lastIndexOf)).orElseThrow();
+	}
+
+	private static Nho nhoCua(int soRaid) {
+		List<Nho> ds = so.nho.computeIfAbsent(khoaNho(), k -> new ArrayList<>());
+		for (Nho n : ds) if (n.so == soRaid) return n;
+		Nho n = new Nho();
+		n.so = soRaid;
+		ds.add(n);
+		while (ds.size() > NHO_TOI_DA) ds.removeFirst();
+		return n;
+	}
+
+	static void ghiTrum(int soRaid, String ma) {
+		nhoCua(soRaid).trum.add(ma);
+	}
+
+	/** Chủ đề cho đợt p.dot, ghi luôn vào sổ nhớ. */
+	static String chonChuDe(Phien p, RandomSource g) {
+		// đợt mở màn của raid 1, 2 luôn là chủ đề dễ nhất: người mới không bị đập ngay
+		String ten = thuTuCu || p.so <= 2 && p.dot == 1 ? BeQuai.cua(p.dot).ten() : boc(BeQuai.tenHopLe(p.dot), x -> x.chuDe, p.so, CauHinh.tranhChuDe, g);
+		nhoCua(p.so).chuDe.add(ten);
+		return ten;
 	}
 
 	private static void tickDanh(MinecraftServer s, Phien p) {
@@ -846,7 +915,7 @@ final class Raid {
 		if (t != null && t.canGoi && p.tuoi % 20 == 1) goiBoss(s, p, t);
 		if (t != null && !t.canGoi && --p.vien <= 0) {
 			p.vien = 1800;
-			vienHang.addAll(BeQuai.chon(p.so, p.dot, 3 + soNguoi(s), soNguoi(s), r));
+			vienHang.addAll(BeQuai.chon(BeQuai.theoTen(p.chuDe, p.dot), p.so, p.dot, 3 + soNguoi(s), soNguoi(s), r));
 			noi(s, "Viện binh của boss tới!", ChatFormatting.GRAY);
 		}
 		if (p.tuoi % 10 == 0) tha(s, p);
@@ -1125,6 +1194,7 @@ final class Raid {
 		}
 		t.canGoi = false;
 		t.daRa = true;
+		ghiTrum(p.so, t.ma);
 		am(s, SoundEvents.WITHER_SPAWN, 1);
 		Component ten = t.mod ? bossMod.getType().getDescription().copy().withStyle(ChatFormatting.BOLD, ChatFormatting.YELLOW)
 			: Component.literal(bossDq.ten()).withStyle(ChatFormatting.BOLD).withColor(bossDq.mauChu());

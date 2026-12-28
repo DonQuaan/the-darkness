@@ -83,7 +83,11 @@ final class SoNha {
 		long phut;
 		Map<Integer, Lo> lo = new LinkedHashMap<>();
 		Map<UUID, O> o = new LinkedHashMap<>();
+		/** Các quãng "maiam.vang" (hay cha nó) tắt, mỗi quãng {từ, đến} theo ms; đến = 0 là đang tắt. */
+		List<long[]> tat = new ArrayList<>();
 	}
+
+	private static final int TOI_DA_TAT = 64;
 
 	static So so = new So();
 	/** Nội dung sổ đã ghi (hay đã đọc) gần nhất; rỗng = chưa có tệp. */
@@ -134,9 +138,42 @@ final class SoNha {
 	static void luu() {
 		if (tep == null || so.ngung || daGhi.isEmpty() && so.lo.isEmpty() && so.o.isEmpty() && so.phut == 0) return;
 		String moi = ghi().toString();
-		if (moi.equals(daGhi)) return;
+		if (moi.equals(daGhi) && trenDia(moi)) return;
 		daGhi = moi;
 		Dia.viet(tep, moi);
+	}
+
+	/** Dia.viet không báo lại khi ghi hỏng, nên nội dung không đổi thì soát tệp; thiếu hay khác là ghi lại. */
+	private static boolean trenDia(String noiDung) {
+		try {
+			return Files.readString(tep).equals(noiDung);
+		} catch (IOException e) {
+			return false; // lần ghi lại mà vẫn hỏng thì Dia ghi log
+		}
+	}
+
+	/** Gọi mỗi nhịp giây: mở hay đóng một quãng tắt khi công tắc đổi. Chỉ ghi vào sổ, không đụng hồ sơ người chơi. */
+	static void moc(boolean bat, long nay) {
+		long[] cuoi = so.tat.isEmpty() ? null : so.tat.getLast();
+		if (bat != (cuoi != null && cuoi[1] == 0)) return;
+		if (bat) {
+			cuoi[1] = nay;
+			if (nay <= cuoi[0]) so.tat.removeLast();
+		} else {
+			so.tat.add(new long[] {nay, 0});
+			if (so.tat.size() > TOI_DA_TAT) { // gộp hai quãng cũ nhất: thà tính thiếu hơn trả bù
+				so.tat.get(1)[0] = so.tat.get(0)[0];
+				so.tat.removeFirst();
+			}
+		}
+		luu();
+	}
+
+	/** Số ms hệ tắt nằm trong quãng [tu, den]. */
+	static long msTat(long tu, long den) {
+		long ms = 0;
+		for (long[] k : so.tat) ms += Math.max(0, Math.min(den, k[1] == 0 ? den : k[1]) - Math.max(tu, k[0]));
+		return ms;
 	}
 
 	static void nhacHong(MinecraftServer s, ServerPlayer p) {
@@ -188,6 +225,16 @@ final class SoNha {
 			o.add(u.toString(), j);
 		});
 		g.add("o", o);
+		if (!so.tat.isEmpty()) {
+			JsonArray tat = new JsonArray();
+			for (long[] k : so.tat) {
+				JsonArray x = new JsonArray();
+				x.add(k[0]);
+				x.add(k[1]);
+				tat.add(x);
+			}
+			g.add("tat", tat);
+		}
 		return g;
 	}
 
@@ -272,6 +319,11 @@ final class SoNha {
 		for (var e : g.getAsJsonObject("o").entrySet()) {
 			JsonObject j = e.getValue().getAsJsonObject();
 			s.o.put(UUID.fromString(e.getKey()), new O(j.get("lo").getAsInt(), j.get("ten").getAsString(), j.get("tu").getAsLong()));
+		}
+		// sổ cũ hay chưa từng tắt thì không có khoá này
+		if (g.has("tat")) for (JsonElement e : g.getAsJsonArray("tat")) {
+			JsonArray x = e.getAsJsonArray();
+			s.tat.add(new long[] {x.get(0).getAsLong(), x.get(1).getAsLong()});
 		}
 		return s;
 	}

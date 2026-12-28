@@ -80,9 +80,28 @@ final class BeQuai {
 		return chuDe.get((dot - 1) % chuDe.size());
 	}
 
+	/** Chủ đề theo tên đã ghi trong phiên; tên rỗng hay lạ (sổ cũ) thì theo thứ tự đợt. */
+	static ChuDe theoTen(String ten, int dot) {
+		return chuDe.stream().filter(c -> c.ten.equals(ten)).findFirst().orElseGet(() -> cua(dot));
+	}
+
+	/** Thứ tự chuDe là thang độ khó: chỉ số cao nhất đợt này được bốc, là chỉ số theo thứ tự cộng cửa sổ. */
+	static int tran(int dot) {
+		return Math.min(chuDe.size() - 1, (dot - 1) % chuDe.size() + CauHinh.cuaSoChuDe);
+	}
+
+	/** Tên các chủ đề đợt này bốc được: không vượt trần; Hội Mod không có quái mod thì bỏ. */
+	static List<String> tenHopLe(int dot) {
+		return chuDe.subList(0, tran(dot) + 1).stream().filter(c -> !c.ten.equals("Hội Mod") || !c.ds.isEmpty()).map(ChuDe::ten).toList();
+	}
+
 	/** Danh sách loài cho một đợt của nhóm chừng này người. Đợt sau pha thêm càng nhiều loài của chủ đề khác. */
 	static List<String> chon(int soRaid, int dot, int n, int nguoi, RandomSource r) {
-		List<String> rieng = new ArrayList<>(cua(dot).ds);
+		return chon(cua(dot), soRaid, dot, n, nguoi, r);
+	}
+
+	static List<String> chon(ChuDe cd, int soRaid, int dot, int n, int nguoi, RandomSource r) {
+		List<String> rieng = new ArrayList<>(cd.ds);
 		List<String> chung = new ArrayList<>(tatCa);
 		if (soRaid <= 2) {
 			rieng.removeAll(KHO);

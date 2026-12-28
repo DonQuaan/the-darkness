@@ -133,6 +133,7 @@ public final class DqMaiAm {
 		if (may == null) return;
 		boolean nhipGiay = s.getTickCount() % 20 == 0;
 		try (var d = DemMs.do_("maiam")) {
+			if (nhipGiay) SoNha.moc(CongTac.bat("maiam.vang"), gio.getAsLong());
 			if (!CongTac.bat("maiam") || SoNha.so.ngung) {
 				if (!nhipGiay) return;
 				DoNha.huyHet();

@@ -45,10 +45,10 @@ final class DonTheGioi {
 	private static final int SECTOR = 4096;
 
 	private final boolean dry;
-	private final Set<Long> keep = new HashSet<>();
+	final Set<Long> keep = new HashSet<>();
 	private final List<String> report = new ArrayList<>();
 
-	private DonTheGioi(boolean dry) {
+	DonTheGioi(boolean dry) {
 		this.dry = dry;
 	}
 
@@ -190,13 +190,18 @@ final class DonTheGioi {
 
 	// ---------- Tệp vùng ----------
 	/** Chép các chunk được giữ sang tệp mới rồi thay tệp cũ; vùng không còn chunk nào thì xóa. */
-	private void prune(Path dir, boolean count) throws IOException {
+	void prune(Path dir, boolean count) throws IOException {
 		LongPredicate kept = keep::contains;
 		long in = 0, out = 0, sizeIn = 0, sizeOut = 0;
 		int[] boxes = new int[2], stacks = new int[2];
 		TreeMap<Integer, String> lost = new TreeMap<>(java.util.Comparator.reverseOrder());
 		List<Path> bo = new java.util.ArrayList<>();
 		for (Path f : list(dir)) {
+			// lần trước chết giữa lúc ghi: tệp .mca gốc còn nguyên, bản dở bỏ đi
+			if (f.getFileName().toString().endsWith(".moi")) {
+				if (!dry) Files.deleteIfExists(f);
+				continue;
+			}
 			String[] n = f.getFileName().toString().split("\\.");
 			if (n.length != 4 || !n[0].matches("[rc]")) throw new IOException("tệp lạ: " + f);
 			int rx = Integer.parseInt(n[1]), rz = Integer.parseInt(n[2]);

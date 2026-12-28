@@ -2894,6 +2894,26 @@ final class ThuBoss {
 			kiem("khung: doc nguong rieng tu cau hinh", LoaiBoss.BANG_VUONG.nguong(1) == 0.7f && LoaiBoss.BANG_VUONG.nguong(2) == 0.2f && LoaiBoss.BANG_VUONG.nguong(3) == 0, LoaiBoss.BANG_VUONG.nguong(1) + " " + LoaiBoss.BANG_VUONG.nguong(2));
 			CauHinh.dat(LoaiBoss.BANG_VUONG, JsonParser.parseString("{\"nguongGiaiDoan\":[0.3,0.5]}").getAsJsonObject());
 			kiem("khung: nguong khong giam dan thi dung mac dinh", LoaiBoss.BANG_VUONG.nguong(1) == 1 - 1f / 3, LoaiBoss.BANG_VUONG.nguong(1));
+			StringBuilder saiKieu = new StringBuilder();
+			for (String x : new String[] {"null", "{}", "[]", "\"co\"", "3"}) {
+				JsonObject m = JsonParser.parseString("{\"bat\":" + x + "}").getAsJsonObject();
+				try {
+					CauHinh.dat(LoaiBoss.MOC_TINH, m);
+					if (!CauHinh.cua(LoaiBoss.MOC_TINH).bat() || !CauHinh.co(m, "bat", true) || CauHinh.co(m, "bat", false)) saiKieu.append(x).append(" khong ve mac dinh; ");
+				} catch (RuntimeException e) {
+					saiKieu.append(x).append(" nem ").append(e.getClass().getSimpleName()).append("; ");
+				}
+			}
+			kiem("khung: muc bool sai kieu thi dung mac dinh, khong nem", saiKieu.isEmpty(), saiKieu);
+			CauHinh.dat(LoaiBoss.MOC_TINH, JsonParser.parseString("{\"bat\":false}").getAsJsonObject());
+			kiem("khung: muc bool dung kieu van doc duoc", !CauHinh.cua(LoaiBoss.MOC_TINH).bat(), CauHinh.cua(LoaiBoss.MOC_TINH).bat());
+			JsonObject chuoi = JsonParser.parseString("{\"tat\":\" False \",\"mo\":\"TRUE\"}").getAsJsonObject();
+			CauHinh.dat(LoaiBoss.MOC_TINH, JsonParser.parseString("{\"bat\":\"false\"}").getAsJsonObject());
+			boolean tat = !CauHinh.cua(LoaiBoss.MOC_TINH).bat() && !CauHinh.co(chuoi, "tat", true);
+			CauHinh.dat(LoaiBoss.MOC_TINH, JsonParser.parseString("{\"bat\":\"true\"}").getAsJsonObject());
+			boolean mo = CauHinh.cua(LoaiBoss.MOC_TINH).bat() && CauHinh.co(chuoi, "mo", false);
+			kiem("khung: chuoi \"false\" van la tat, chuoi \"true\" van la bat", tat && mo, "tat " + tat + ", bat " + mo);
+			CauHinh.dat(LoaiBoss.MOC_TINH, new JsonObject());
 			CauHinh.dat(LoaiBoss.MOC_TINH, JsonParser.parseString("{\"nguongGiaiDoan\":[0.8]}").getAsJsonObject());
 		});
 

@@ -28,6 +28,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.stats.Stats;
+import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -139,9 +141,59 @@ final class TuKiemSoat {
 		hienQuayLai(s, p);
 		VIEC.add(() -> giap(w));
 		VIEC.add(() -> vungNha(s));
+		VIEC.add(TuKiemSoat::tepDo);
+		VIEC.add(() -> soLieu(s, w));
 		if (FabricLoader.getInstance().isModLoaded("dqmay")) mayFarm(s);
 		else Bridge.LOG.info("[TuKiem] BO QUA soat may farm: chua cai dqmay");
 		VIEC.add(() -> Bridge.LOG.info("[TuKiem] XONG soat: {} dat, {} HONG", dat, hong));
+	}
+
+	// ---------- Làm mới thế giới còn sót tệp ghi dở ----------
+	private static void tepDo() throws Exception {
+		Path dir = Files.createTempDirectory("tukiem-moi");
+		Path tot = dir.resolve("r.0.0.mca"), do_ = dir.resolve("r.0.0.mca.moi");
+		try {
+			byte[] vung = new byte[3 * 4096];
+			java.nio.ByteBuffer.wrap(vung).putInt(0, 2 << 8 | 1); // một chunk (0 0), một sector
+			vung[2 * 4096] = 7;
+			Files.write(tot, vung);
+			Files.write(do_, new byte[] {1, 2, 3});
+			DonTheGioi d = new DonTheGioi(false);
+			d.keep.add(0L);
+			d.prune(dir, false);
+			kiem("tep .moi ghi do: bo di, giu nguyen ban tot", !Files.exists(do_) && java.util.Arrays.equals(vung, Files.readAllBytes(tot)), Files.exists(do_));
+		} finally {
+			Files.deleteIfExists(do_);
+			Files.deleteIfExists(tot);
+			Files.delete(dir);
+		}
+	}
+
+	// ---------- Số liệu ở tab Thành viên ----------
+	private static void soLieu(MinecraftServer s, ServerLevel w) throws Exception {
+		Nguoi p = new Nguoi(w, "KiemSoLieu");
+		Path thu = s.getWorldPath(LevelResource.PLAYER_STATS_DIR);
+		Path song = thu.resolve(p.getUUID() + ".json");
+		p.getStats().setValue(p, Stats.CUSTOM.get(Stats.PLAY_TIME), 1234);
+		JsonObject c = Members.dang.soLieu(p.getUUID().toString(), p);
+		kiem("so lieu nguoi dang choi lay tu bo nho, khong ghi tep", !Files.exists(song) && c.get("minecraft:play_time").getAsInt() == 1234, Files.exists(song) + " " + c);
+
+		String id = UUID.randomUUID().toString();
+		Path tep = thu.resolve(id + ".json");
+		Files.createDirectories(thu);
+		try {
+			Files.writeString(tep, "{\"stats\":{\"minecraft:custom\":{\"minecraft:deaths\":5}}}");
+			FileTime luc = Files.getLastModifiedTime(tep);
+			Members.dang.soLieu(id, null);
+			Files.writeString(tep, "{\"stats\":{\"minecraft:custom\":{\"minecraft:deaths\":6}}}");
+			Files.setLastModifiedTime(tep, luc);
+			JsonObject cu = Members.dang.soLieu(id, null);
+			Files.setLastModifiedTime(tep, FileTime.fromMillis(luc.toMillis() + 5000));
+			JsonObject moi = Members.dang.soLieu(id, null);
+			kiem("so lieu nguoi vang mat nho theo gio sua tep", cu.get("minecraft:deaths").getAsInt() == 5 && moi.get("minecraft:deaths").getAsInt() == 6, cu + " " + moi);
+		} finally {
+			Files.deleteIfExists(tep);
+		}
 	}
 
 	// ---------- Quay lại giữa trời ----------

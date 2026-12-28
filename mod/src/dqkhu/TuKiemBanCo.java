@@ -273,6 +273,23 @@ final class TuKiemBanCo {
 			kiem("tep hong: khong tu khoi tao lai, ke ca lan mo sau", khong && BanCo.so.ngung, khong);
 			Files.delete(tam[0].resolve("khu.json.hong"));
 		});
+		lam(() -> {
+			Files.writeString(BanCo.tep, "{hong1");
+			BanCo.doc();
+			Files.writeString(BanCo.tep, "{hong2");
+			BanCo.doc();
+			Path hongTep = tam[0].resolve("khu.json.hong");
+			String moiNhat = Files.readString(hongTep);
+			List<Path> cu_ = new java.util.ArrayList<>();
+			try (var ds = Files.newDirectoryStream(tam[0], "khu.json.hong.*")) {
+				ds.forEach(cu_::add);
+			}
+			String banDau = cu_.size() == 1 ? Files.readString(cu_.get(0)) : "";
+			kiem("hong hai lan: .hong la ban moi, ban hong truoc duoc giu", BanCo.so.ngung && moiNhat.equals("{hong2") && banDau.equals("{hong1"),
+				moiNhat + " | " + cu_.size() + " " + banDau);
+			Files.delete(hongTep);
+			for (Path f : cu_) Files.delete(f);
+		});
 
 		// ---- thực thể ----
 		lam(() -> {

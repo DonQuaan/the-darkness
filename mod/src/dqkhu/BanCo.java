@@ -12,7 +12,6 @@ import dqmay.MayApi;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -153,7 +152,9 @@ final class BanCo {
 			so.ngung = true;
 			LOG.error("[Khu] {} hong, he ngung; ban hong doi ten thanh .hong", tep, e);
 			try {
-				Files.move(tep, hong, StandardCopyOption.REPLACE_EXISTING);
+				// giữ bản hỏng lần trước: nó có thể là thứ duy nhất còn để khôi phục
+				if (Files.exists(hong)) Files.move(hong, tep.resolveSibling(hong.getFileName() + "." + System.currentTimeMillis()));
+				Files.move(tep, hong);
 			} catch (IOException x) {
 				LOG.error("[Khu] khong doi ten duoc {}", tep, x);
 			}

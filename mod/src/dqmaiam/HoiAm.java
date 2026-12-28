@@ -242,7 +242,7 @@ final class HoiAm {
 		if (CongTac.bat("maiam.vang") && !SoNha.so.ngung && rieng.test(p.level().getServer()) && NangLo.bac(p) >= 1 && thay > 0 && nay > thay) {
 			double tran = tranGiay(p) * CauHinh.vangTran;
 			double co = giay(p);
-			if (co < tran) HoSo.ghiThuc(p, "maiam.hoi", Math.min(tran, co + (nay - thay) / 3_600_000.0 * CauHinh.vangPhutMoiGio * 60));
+			if (co < tran) HoSo.ghiThuc(p, "maiam.hoi", Math.min(tran, co + (nay - thay - SoNha.msTat(thay, nay)) / 3_600_000.0 * CauHinh.vangPhutMoiGio * 60));
 		}
 		DqMaiAm.dauThay(p); // chỉ ghi cho người đã có bậc lò
 	}

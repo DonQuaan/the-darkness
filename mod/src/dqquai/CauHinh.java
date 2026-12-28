@@ -1,5 +1,6 @@
 package dqquai;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -60,12 +61,9 @@ final class CauHinh {
 		tyLe.put(1, new double[] {20, 75, 5, 0, 0});
 		JsonObject o = tep(thuMuc.resolve("dq-quai.json"));
 		thu("tyLe", () -> o.getAsJsonObject("tyLe").entrySet().forEach(e -> {
-			var a = e.getValue().getAsJsonArray();
-			double[] v = new double[5];
-			double tong = 0;
-			for (int i = 0; i < 5; i++) tong += v[i] = Math.max(0, a.get(i).getAsDouble());
-			for (int i = 0; i < 5; i++) v[i] *= 100 / tong;
-			tyLe.put(Integer.parseInt(e.getKey()), v);
+			double[] v = chuanHoa(e.getValue().getAsJsonArray());
+			if (v == null) DqQuai.LOG.error("[CauHinh] moc {} = {} co tong khong hop le, bo qua moc nay", e.getKey(), e.getValue());
+			else tyLe.put(Integer.parseInt(e.getKey()), v);
 		}));
 		for (Hang h : Hang.values()) {
 			if (h == Hang.THUONG) continue;
@@ -122,6 +120,16 @@ final class CauHinh {
 		});
 		thu("phaoHoa", () -> phaoHoa = Math.clamp(o.getAsJsonObject("phaoHoa").get("heSo").getAsDouble(), 1, 4));
 		DqQuai.LOG.info("[CauHinh] {} moc ngay, bo qua {} loai, phao hoa x{}", tyLe.size(), boQua.size(), phaoHoa);
+	}
+
+	/** Đưa 5 số về phần trăm; null nếu tổng không dương hoặc vô hạn (chia ra sẽ thành NaN). */
+	static double[] chuanHoa(JsonArray a) {
+		double[] v = new double[5];
+		double tong = 0;
+		for (int i = 0; i < 5; i++) tong += v[i] = Math.max(0, a.get(i).getAsDouble());
+		if (!(tong > 0 && Double.isFinite(tong))) return null;
+		for (int i = 0; i < 5; i++) v[i] *= 100 / tong;
+		return v;
 	}
 
 	private static Item item(String id) {

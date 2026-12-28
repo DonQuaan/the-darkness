@@ -769,6 +769,8 @@ export class McServer extends DurableObject<Env> {
 		if (!BACKUP_KEY.test(key) || !(await this.env.WORLD.head(key))) return json({ error: "không thấy bản lưu" }, 404);
 		if (body?.action === "restore") {
 			if (this.ctx.container?.running) return json({ error: "tắt server trước khi khôi phục" }, 409);
+			// bản đã bỏ khỏi danh sách có thể còn tệp chờ xoá trên R2: không cho chọn lại
+			if (key.startsWith("inc/") && !((await this.ctx.storage.get<Saved[]>("saved")) ?? []).some((x) => manKey(x.id) === key)) return json({ error: "không thấy bản lưu" }, 404);
 			await this.ctx.storage.put("backupKey2", key);
 		} else if (body?.action === "delete") {
 			if (key === current) return json({ error: "không xóa bản đang dùng" }, 409);
@@ -1122,11 +1124,14 @@ export class McServer extends DurableObject<Env> {
 			cho = [...new Set([...cho, ...keys])];
 			await this.ctx.storage.put({ saved: keep, xoaCho: cho }); // bỏ khỏi danh sách cùng lúc ghi việc xoá, xóa tệp sau
 		}
+		const dung = new Set(keep.flatMap((x) => [manKey(x.id), ...x.packs.map(packKey)]));
+		cho = cho.filter((k) => !dung.has(k)); // tệp còn bản lưu nào dùng thì không bao giờ xoá
+		await this.ctx.storage.put("xoaCho", cho); // ghi bản đã lọc: vòng dưới đọc lại từ đây
 		while (cho.length) {
 			const lo = cho.slice(0, 1000);
 			await this.env.WORLD.delete(lo);
 			const xong = new Set(lo);
-			cho = ((await this.ctx.storage.get<string[]>("xoaCho")) ?? []).filter((k) => !xong.has(k));
+			cho = ((await this.ctx.storage.get<string[]>("xoaCho")) ?? []).filter((k) => !xong.has(k) && !dung.has(k));
 			await this.ctx.storage.put("xoaCho", cho);
 		}
 	}

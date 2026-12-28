@@ -10,8 +10,10 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.nio.file.attribute.FileTime;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,6 +26,7 @@ import net.minecraft.nbt.NbtIo;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.NameAndId;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.LevelResource;
 
@@ -44,7 +47,11 @@ final class Members {
 	private final MinecraftServer server;
 	private final Path file;
 	private final Map<String, Entry> all = new LinkedHashMap<>();
-	private static volatile Members dang;
+	static volatile Members dang;
+	/** Số liệu của người vắng mặt, chỉ đọc lại khi tệp stats đổi. */
+	private final Map<String, DaDoc> daDoc = new HashMap<>();
+
+	private record DaDoc(FileTime luc, JsonObject so) {}
 
 	Members(MinecraftServer server) {
 		this.server = server;
@@ -186,7 +193,7 @@ final class Members {
 				o.addProperty("banned", pl.getBans().isBanned(who));
 				o.addProperty("white", pl.isWhiteListed(who) && pl.getWhiteList().get(who) != null);
 			}
-			JsonObject c = custom(id, live);
+			JsonObject c = soLieu(id, live);
 			o.addProperty("playTicks", num(c, "play_time"));
 			o.addProperty("deaths", num(c, "deaths"));
 			o.addProperty("mobKills", num(c, "mob_kills"));
@@ -255,6 +262,25 @@ final class Members {
 		o.add("stats", custom(id, live));
 		o.addProperty("advancements", advancements(id));
 		return o;
+	}
+
+	/** Cho danh sách (trang quản trị gọi vài giây một lần): không ghi tệp, chỉ đọc khi tệp đổi. */
+	JsonObject soLieu(String id, ServerPlayer live) {
+		if (live != null) {
+			JsonObject o = new JsonObject();
+			for (var k : List.of(Stats.PLAY_TIME, Stats.DEATHS, Stats.MOB_KILLS, Stats.PLAYER_KILLS))
+				o.addProperty(k.toString(), live.getStats().getValue(Stats.CUSTOM.get(k)));
+			return o;
+		}
+		FileTime luc;
+		try {
+			luc = Files.getLastModifiedTime(server.getWorldPath(LevelResource.PLAYER_STATS_DIR).resolve(id + ".json"));
+		} catch (IOException e) {
+			return new JsonObject(); // chưa có tệp stats
+		}
+		DaDoc d = daDoc.get(id);
+		if (d == null || !d.luc.equals(luc)) daDoc.put(id, d = new DaDoc(luc, custom(id, null)));
+		return d.so;
 	}
 
 	private JsonObject custom(String id, ServerPlayer live) {

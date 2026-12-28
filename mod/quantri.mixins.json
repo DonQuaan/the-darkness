@@ -3,7 +3,7 @@
   "package": "quantri.mixin",
   "compatibilityLevel": "JAVA_25",
   "server": [
-    "AbstractVillagerAccessor", "CayLenhMixin", "LenhNguoiChoiMixin", "PlayerListAccessor", "AnvilMenuMixin", "BaseSpawnerMixin", "ContainerMenuMixin", "CrafterBlockMixin", "GrindstoneMenuMixin", "HoiSinhMixin", "ItemCombinerMenuMixin", "ItemMixin",
+    "AbstractVillagerAccessor", "CayLenhMixin", "LenhNguoiChoiMixin", "GioiHanLenhMixin", "SinhChunkThucMixin", "PlayerListAccessor", "AnvilMenuMixin", "BaseSpawnerMixin", "ContainerMenuMixin", "CrafterBlockMixin", "GrindstoneMenuMixin", "HoiSinhMixin", "ItemCombinerMenuMixin", "ItemMixin",
     "LivingEntityMixin", "LuuNenMixin", "McEndgameDamageMixin", "NoiseColumnMixin", "PlayerListMixin", "ServerLoginAccessor", "OpCommandMixin", "DeOpCommandsMixin", "DedicatedPlayerListMixin", "RepairItemRecipeMixin", "ResultSlotAccessor", "RuneforgedGiantMixin", "RuneforgedHealthMixin", "ServerPlayerMixin", "StructureSetMixin", "StructureTemplateManagerMixin", "SurfaceExtensionsMixin", "TrialSpawnerMixin",
     "VungBaoVeCongMixin", "VungBaoVeLevelMixin", "VungBaoVeLuatMixin", "VungBaoVeMutantMixin", "VungBaoVeNoMixin", "VungBaoVeThienThachMixin", "VungBaoVeTickMixin", "CayTienDoMixin"
   ],

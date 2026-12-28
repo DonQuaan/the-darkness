@@ -6,7 +6,7 @@
 # Trong container tệp này tự chạy lại với chữ "trong" (sv.sh bat that 8G rồi gọi lệnh qua RCON). quantri-tukiem phải chạy trước dqquai-tukiem.
 import os, pathlib, re, subprocess, sys, time
 
-BO = "quantri-tukiem quantri-tukiem-khoaten quantri-tukiem-soat quantri-tukiem-web quantri-tukiem-tenct quantri-tukiem-g4 quantri-tukiem-kho quantri-tukiem-ghep dqchung-tukiem dqduan-tukiem dqmay-tukiem dqruong-tukiem dqquai-tukiem dqtoiuu-tukiem dq15-tukiem-khu-nen dq15-tukiem-khu-banco dq15-tukiem-khu-den dq15-tukiem-khu-gop dq15-tukiem-khu dq15-tukiem-linh-nen dq15-tukiem-linh-viec dq15-tukiem-linh-suc dq15-tukiem-linh dq15-tukiem-maiam-nen dq15-tukiem-maiam-lo dq15-tukiem-maiam-hoi dq15-tukiem-maiam-chuyen dq15-tukiem-maiam-khach dq15-tukiem-maiam dq15-tukiem-cosu-nen dq15-tukiem-cosu-viet dq15-tukiem-cosu-dao dq15-tukiem-cosu-luan dq15-tukiem-cosu-chu dq15-tukiem-cosu".split()
+BO = "quantri-tukiem quantri-tukiem-khoaten quantri-tukiem-soat quantri-tukiem-web quantri-tukiem-tenct quantri-tukiem-g4 quantri-tukiem-kho quantri-tukiem-ghep quantri-tukiem-lenh dqchung-tukiem dqduan-tukiem dqmay-tukiem dqruong-tukiem dqquai-tukiem dqtoiuu-tukiem dq15-tukiem-khu-nen dq15-tukiem-khu-banco dq15-tukiem-khu-den dq15-tukiem-khu-gop dq15-tukiem-khu dq15-tukiem-linh-nen dq15-tukiem-linh-viec dq15-tukiem-linh-suc dq15-tukiem-linh dq15-tukiem-maiam-nen dq15-tukiem-maiam-lo dq15-tukiem-maiam-hoi dq15-tukiem-maiam-chuyen dq15-tukiem-maiam-khach dq15-tukiem-maiam dq15-tukiem-cosu-nen dq15-tukiem-cosu-viet dq15-tukiem-cosu-dao dq15-tukiem-cosu-luan dq15-tukiem-cosu-chu dq15-tukiem-cosu".split()
 
 
 def trong(im, bo):

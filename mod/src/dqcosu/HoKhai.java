@@ -182,10 +182,10 @@ final class HoKhai {
 			.append(Component.literal(" [Mở hồ sơ]").withStyle(x -> x.withColor(ChatFormatting.AQUA).withInsertion("qt:hien").withClickEvent(new ClickEvent.RunCommand("/cosu")))));
 	}
 
-	/** Các lớp chưa đào ở di tích này: vụ có thu nhỏ trước. */
+	/** Các lớp chưa đào ở di tích này: vụ đã khép xếp cuối, rồi vụ có thu nhỏ trước. */
 	private static List<Lop> conLai(SoSu.DiTich d) {
 		List<SoSu.Vu> vu = new ArrayList<>(SoSu.vuCua(d));
-		vu.sort(Comparator.<SoSu.Vu>comparingInt(v -> {
+		vu.sort(Comparator.<SoSu.Vu, Boolean>comparing(v -> v.tt == SoSu.TrangThai.XONG).thenComparingInt(v -> {
 			KichBan.Bo b = KichBan.bo(v.ma);
 			return b == null ? Integer.MAX_VALUE : b.thu();
 		}).thenComparing(v -> v.ma));

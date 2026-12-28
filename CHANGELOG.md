@@ -5,6 +5,7 @@ Mọi bản của The Darkness, mới nhất ở trên. Mỗi bản mở đầu 
 
 | Bản | Ngày | Loại | Điểm chính | Mod của người khác |
 |---|---|---|---|---|
+| [v1.5.1](#v151--2026-12-28) | 2026-12-28 | Vá | Vào server là biết sẵn mọi công thức chế tạo. Lệnh xây của người có op có trần mỗi giây, chủ server có lệnh sinh trước đất, raid bớt lặp. Kèm chín lỗi tìm ra khi soát mã. | server 172 (+0, −0) · client 218 (+0, −0) |
 | [v1.5.0](#v150--2026-12-28) | 2026-12-28 | Lớn | Bản này gom bốn hệ mới là Màn Đêm, Khí Linh, Mái Ấm, Cổ Sử cùng khung boss 1.5. Các hệ mới đều tắt sẵn và được mở dần bằng công tắc; bạn không phải cài lại gói và thế giới giữ nguyên. | server 172 (+0, −0) · client 218 (+0, −1) |
 | [v1.4.8](#v148--2026-12-28) | 2026-12-28 | Vừa | Server tìm các di tích có thật trong thế giới rồi viết lên đó 12 vụ án lịch sử. Người chơi cầm chổi đào chứng cứ, nộp lời luận, tính ra chỗ chôn và đào hòm lên. Vụ khép rồi thì đất quanh đó chạy luật của nước xưa. | server 172 (+0, −0) · client 219 (+0, −0) |
 | [v1.4.7](#v147--2026-12-26) | 2026-12-26 | Vừa | Nhận một bếp lửa trại làm lò của nhà. Nhà đủ đầy thì nâng lò được; ngồi nghỉ quanh lò thì bình Hơi Ấm đầy lên và dùng dần lúc đi cày. Nhà còn có chuyện để kể, khách lạ ghé ngồi và món đem ra khoe. | server 172 (+0, −0) · client 219 (+0, −0) |
@@ -42,6 +43,100 @@ Mọi bản của The Darkness, mới nhất ở trên. Mỗi bản mở đầu 
 | [v0.4.0](#v040--2026-12-22) | 2026-12-22 | Nhỏ | Tạo sẵn 20 chunk quanh người chơi; sửa lỗi danh sách trắng làm container thoát. | không đếm được (danh sách mod không nằm trong kho ở bản này) |
 | [v0.3.0](#v030--2026-12-22) | 2026-12-22 | Lớn | Chuyển từ Paper sang Fabric 26.4.1 với bộ mod server, giữ thế giới cũ. | server 11 (theo lời ghi của bản; tệp mod không nằm trong kho) · client không ghi |
 | [v0.2.0](#v020--2026-12-22) | 2026-12-22 | Lớn | Server Paper 26.4.1 chạy trên Cloudflare Containers, nhập thế giới đang chơi, có trang quản trị bật, tắt, lưu. | server 1 (plugin Chunky) · client 0 |
+
+## v1.5.1 · 2026-12-28
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Vá: sửa lỗi và vài cải tiến nhỏ theo góp ý của người chơi, phần server, kèm sửa bộ cài và gói client đóng lại |
+| Điểm chính | Vào server là biết sẵn mọi công thức chế tạo. Lệnh xây của người có op có trần mỗi giây, chủ server có lệnh sinh trước đất, raid bớt lặp. Kèm chín lỗi tìm ra khi soát mã. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 172 (+0, −0) · client 218 (+0, −0) |
+| Mod tự viết | the-darkness 1.5.0 → 1.5.1 |
+| Mã nguồn | 422 tệp Java, 95.225 dòng (+1.431 so với 1.5.0; không kể thư viện `mod-lib/`) |
+| Người chơi phải cài lại gói | Không bắt buộc: gói từ 1.3.0 trở lên vẫn vào được. Cài lại thì được gói mới, bớt một mod và đổi hai cấu hình bị nghi làm văng game (xem 1.5.0) |
+| Thế giới | Giữ nguyên |
+
+**English summary:** Version 1.5.1 is a server-side patch on top of 1.5.0, with a few small improvements based on player feedback. Every crafting recipe is now unlocked when you join, and build commands typed by operators have a per-second limit so that pasting a structure does not disconnect other players. Server owners also get a command that pre-generates Overworld chunks while nobody is online, which is off by default. Raids repeat less, because each bell remembers its recent bosses and wave themes. Nine bugs found during a code review are fixed, none of which had been reported by players. The Windows installer handles more launcher layouts, and the client pack is rebuilt with the pack changes of 1.5.0. Packs from 1.3.0 on can still join, so reinstalling is optional, and there is no world reset.
+
+### Thêm
+- Server: mở khoá mọi công thức chế tạo khi vào server (công tắc `congthuc`, bật sẵn).
+  - Công thức được ghi thẳng vào sổ công thức, không hiện thông báo cho từng cái.
+  - Bật công tắc hoặc nạp lại datapack thì người đang online cũng được cập nhật.
+- Server: trần `/fill`, `/setblock`, `/clone` cho người có op (công tắc `gioihanlenh`, bật sẵn), để công cụ dán công trình không làm văng người khác.
+  - Mỗi người tối đa 40 lệnh và 700.000 khối trong một giây. Số lệnh gấp đôi nhịp của công cụ dán công trình đã chỉnh trong gói, số khối chỉ dư khoảng 7 %.
+  - Nhịp đó đặt theo địa chỉ server. Tự dựng server thì đổi `example.com` trong `config/voxelsprout/command_pace.json` ở máy người dán thành địa chỉ của bạn, hoặc tắt `gioihanlenh`; nếu không, lệnh dán sẽ bị chặn bớt và công trình thiếu mảng.
+  - Lệnh vượt trần không chạy; người gõ được nhắc, nhiều nhất 2 giây một lần.
+  - Một lệnh lớn hơn trần vẫn chạy nếu trong một giây trước đó bạn không chạy lệnh xây nào.
+  - Console, khối lệnh và datapack không bị chặn.
+- Server: lệnh quản trị sinh trước chunk Overworld `dq15-sinhchunk bat|dung|xem` (công tắc `sinhchunk`, tắt sẵn).
+  - `bat <bán kính>` tính bằng chunk, tối đa 320, quanh điểm sinh; có thể thêm toạ độ tâm.
+  - Có người chơi thì tự tạm dừng, vắng thì chạy tiếp. Tiến độ được lưu, khởi động lại server vẫn làm tiếp.
+  - `xem` báo số chunk đã xong và thời gian còn lại (ước lượng).
+
+### Thay đổi
+- Server: raid bớt lặp. Mỗi chuông nhớ trùm và chủ đề quái đã ra.
+  - Khi còn lựa chọn, trùm không lặp trong 3 raid liền và chủ đề không lặp trong 2 raid liền.
+  - Chủ đề mỗi đợt được bốc ngẫu nhiên, khó hơn chủ đề theo thứ tự cũ nhiều nhất 2 bậc, và có thể dễ hơn.
+  - Đợt 1 của raid cấp 1 và 2 vẫn là Bầy Xác Sống, chủ đề dễ nhất.
+- Server: quái raid không còn sinh bên trong vùng bảo vệ của căn cứ khi bên ngoài còn chỗ. Bị vây kín thì quái vẫn sinh bên trong để raid chạy tiếp.
+- Server: Mái Ấm không còn tính quãng công tắc `maiam` hoặc `maiam.vang` tắt vào Hơi Ấm tích lúc vắng. Trước đây quãng đó vẫn được tính, tối đa nửa bình.
+
+- Gói client: đóng lại ở số 1.5.1, gồm các thay đổi gói đã nêu ở 1.5.0.
+- Bộ cài: chạy lại thì giữ nguyên thư mục chơi, tên, cỡ cửa sổ và cờ Java bạn đã đặt ở launcher chính thức; chỉ chỉnh mức RAM khi cần và thêm một cờ tiết kiệm bộ nhớ nếu thiếu.
+- Bộ cài: cập nhật đủ các thư mục mà launcher chính thức và Legacy Launcher sẽ mở; chỗ đang có bộ mod khác thì để yên.
+- Trang quản trị: mục "Sinh trước đất" ở tab Thế giới nay dùng được, sau khi bật công tắc `sinhchunk`.
+
+### Sửa lỗi
+Chín lỗi tìm ra khi soát mã, chưa lỗi nào từng được người chơi báo. Tám lỗi nằm dưới đây; lỗi thứ chín là Hơi Ấm tính cả lúc công tắc tắt, đã ghi ở mục Thay đổi.
+
+- Gõ sai kiểu một mục bật/tắt trong cấu hình boss làm server không khởi động. Nay server cảnh báo và dùng mặc định; chuỗi "true" và "false" vẫn được hiểu đúng.
+- Một mốc ngày toàn số 0 trong cấu hình quái theo ngày gây phép chia cho 0. Nay mốc đó bị bỏ qua và ghi lỗi vào log.
+- Cổ Sử: khi nhiều vụ chung một di tích, lớp quét trước nay thuộc vụ còn đang mở.
+- Màn Đêm: sổ bàn cờ hỏng lần thứ hai không còn ghi đè bản hỏng đã cất trước đó.
+- Khí Linh: đặt gỗ rồi thoát ra vào lại không còn cày được điểm Rìu Cổ Thụ.
+- Mái Ấm: khi lưu sổ nhà, nếu tệp trên đĩa bị thiếu hoặc hỏng thì server ghi lại.
+- Dọn thế giới: tệp ghi dở còn sót từ lần trước được bỏ an toàn, không làm lần dọn sau dừng vì tệp lạ.
+- Danh sách thành viên không còn ghi tệp thống kê mỗi lần làm mới. Số liệu người vắng mặt chỉ được đọc lại khi tệp của họ đổi.
+
+Sửa thêm ở bộ cài và trang quản trị:
+
+- Bộ cài: một thư mục game không ghi được thì vẫn đặt mod vào các thư mục còn lại.
+- Bộ cài: nâng quyền bằng một tài khoản quản trị khác thì lựa chọn card đồ hoạ vẫn ghi cho người đang dùng máy.
+- Sao lưu: bản lưu đã bỏ khỏi danh sách không khôi phục lại được; việc dọn không xoá tệp của bản còn giữ.
+- Trang quản trị: khi chuyển kho đồ, phù phép hay đồ trong hộp vừa đổi cũng được coi là đổi món nên không chuyển.
+
+### Thông số kỹ thuật
+
+| Thông số | Trước (1.5.0) | Sau (1.5.1) |
+|---|---|---|
+| the-darkness | 1.5.0 | 1.5.1 |
+| Công tắc | 52 | 55 (bật sẵn: `congthuc`, `gioihanlenh`; tắt sẵn: `sinhchunk`) |
+| Tệp cấu hình mới | — | `quantri-gioihanlenh.json` |
+| quantri-gioihanlenh.json `lenhMoiGiay`, `khoiMoiGiay` | — | 40, 700.000 |
+| dq-raid.json `tranhLapTrumRaid`, `tranhLapChuDeRaid`, `cuaSoChuDe` (mặc định, 0 là tắt) | — | 3, 2, 2 |
+| Sinh chunk: xin mới mỗi nhịp, chờ cùng lúc | — | 2, 8 chunk |
+| Sinh chunk: ngưng xin thêm khi một nhịp dài hơn | — | 45 ms |
+| Mixin mới | — | hai mixin (trần lệnh, giữ server thức), không bắt buộc áp |
+| Tệp mới trong thế giới | — | `quantri/sinhchunk.json` (chỉ khi dùng lệnh sinh chunk) |
+| Minecraft · Fabric loader | 26.4.1 · 0.20.1 | 26.4.1 · 0.20.1 |
+| RAM · loại máy chứa | 8G · standard-4 | 8G · standard-4 |
+
+### Ghi chú kỹ thuật
+- Công thức đã mở không rút lại được khi tắt `congthuc`; tắt chỉ là không trao thêm.
+- Cách mở khoá này không kích hoạt tiêu chí thành tựu "mở khoá công thức" của game.
+- Hệ mở công thức tự tắt cho phiên đó nếu có hơn 20.000 công thức, gói sổ công thức lớn hơn 2.000.000 byte, hoặc không mã hoá được. Log server ghi rõ lý do.
+- Với bộ mod server hiện tại: 9.485 công thức, gói sổ công thức 1.132.314 byte trước khi nén, gửi một lần mỗi khi người chơi vào. Server đo cỡ gói một lần lúc khởi động và sau mỗi lần nạp lại datapack (325 ms trên máy thử).
+- Trần lệnh: lệnh `/fill`, `/clone` bọc trong `execute` được tính bằng trần khối một lệnh của game.
+- Trần lệnh không biết một lệnh `execute as @e ...` lặp bao nhiêu lần, nên chỉ tính nó như một lần chạy. Trần này để ghìm công cụ dán công trình, không ngăn được người có op cố ý lách.
+- Sinh chunk giữ server thức trong lúc chạy, và lưu thế giới khi xong hoặc khi bạn gõ `dung`.
+- Raid: việc làm lại toàn diện và đấu trường để dành cho một bản lớn sau.
+- Chưa thử với người chơi thật:
+  - Mở khoá công thức: client thật chạy tự động với gói 1.5.1 và gói 1.3.0 đều vào được và nhận sổ công thức; chưa có người chơi thật dùng.
+  - Trần lệnh với công cụ dán công trình thật.
+  - Cảm giác raid sau khi bớt lặp.
+
+---
 
 ## v1.5.0 · 2026-12-28
 

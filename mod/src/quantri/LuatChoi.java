@@ -29,6 +29,9 @@ public final class LuatChoi implements DedicatedServerModInitializer {
 		ManGiap.dangKy();
 		ChuanDo.coGiap = true;
 		TenCongTrinh.dangKy();
+		GioiHanLenh.dangKy();
+		SinhChunk.dangKy();
+		TuKiemLenh.dangKy();
 		ServerLifecycleEvents.SERVER_STARTED.register(DonTheGioi::datDiemHoiSinh);
 		ServerTickEvents.END_SERVER_TICK.register(s -> {
 			if (s.getTickCount() % 20 != 0) return;

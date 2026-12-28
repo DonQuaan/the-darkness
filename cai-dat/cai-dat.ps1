@@ -30,7 +30,8 @@ function XinQuyen {
 	if ($Thu -or $env:DQ_DA_XIN -or $toi.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { return }
 	Noi 'Windows sẽ hỏi quyền quản trị, bấm Yes để cài.' Yellow
 	# Truyền thư mục của chính người đang dùng: nếu máy hỏi mật khẩu tài khoản admin khác thì vẫn cài đúng chỗ
-	$dat = foreach ($k in 'DQ_FILE', 'APPDATA', 'LOCALAPPDATA', 'USERPROFILE') { "`$env:$k='" + [Environment]::GetEnvironmentVariable($k).Replace("'", "''") + "';" }
+	$env:DQ_SID = $toi.Identity.User.Value # HKCU sau khi nâng quyền bằng tài khoản khác là của tài khoản đó
+	$dat = foreach ($k in 'DQ_FILE', 'DQ_SID', 'APPDATA', 'LOCALAPPDATA', 'USERPROFILE') { "`$env:$k='" + [Environment]::GetEnvironmentVariable($k).Replace("'", "''") + "';" }
 	$lenh = (-join $dat) + "`$env:DQ_DA_XIN='1';iex (([IO.File]::ReadAllText(`$env:DQ_FILE) -split '#--PS--#',3)[2])"
 	try {
 		Start-Process powershell.exe -Verb RunAs -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', "`"$lenh`""
@@ -257,8 +258,15 @@ function MacDinhMoi($game, $goi) { # máy mới (chưa có options.txt): tầm n
 }
 # Laptop hai card: Windows hay chạy javaw.exe bằng card tích hợp. Ghi đúng giá trị mà Settings > Display > Graphics ghi khi chọn High performance
 # (2 = DXGI_GPU_PREFERENCE_HIGH_PERFORMANCE). Java nào người dùng đã chọn rồi thì giữ nguyên. Máy một card thì Windows bỏ qua.
+function KhoaCard { # khoá của chính người đang dùng máy, kể cả khi bộ cài chạy bằng quyền của tài khoản admin khác
+	if ($env:DQ_GPU_KHOA) { return $env:DQ_GPU_KHOA }
+	if ($Thu) { return }
+	$goc = if ($env:DQ_SID -match '^S-1-[\d-]+$') { "Registry::HKEY_USERS\$env:DQ_SID" } else { 'HKCU:' }
+	"$goc\Software\Microsoft\DirectX\UserGpuPreferences"
+}
 function CardManh($goc) {
-	$khoa = if ($env:DQ_GPU_KHOA) { $env:DQ_GPU_KHOA } elseif ($Thu) { return } else { 'HKCU:\Software\Microsoft\DirectX\UserGpuPreferences' }
+	$khoa = KhoaCard
+	if (-not $khoa) { return }
 	$ds = New-Object Collections.Generic.List[string]
 	foreach ($g in ($goc | Where-Object { $_ } | ForEach-Object { $_.Replace('/', '\') } | Select-Object -Unique)) {
 		if ($g -like '*\javaw.exe') { if (CoTep $g) { $ds.Add($g) } }
@@ -352,11 +360,30 @@ function RiengMoi($g) { # launcher chính thức, .minecraft chưa từng cài b
 	}
 	$false
 }
+function HoSoCu($g) { # các bản chơi đã khai ở launcher chính chủ từ lần cài trước, mỗi tệp hồ sơ một
+	foreach ($n in $HoSo) {
+		$pf = Join-Path $g.Goc $n
+		if (CoTep $pf) { try { $h = (Doc $pf | ConvertFrom-Json).profiles.$MaBan; if ($h) { $h } } catch {} }
+	}
+}
+# thư mục mà một bản chơi của launcher chính chủ sẽ mở ($h = bản đã khai, rỗng nếu cài lần đầu)
+function DichHoSo($g, $ten, $h) {
+	if ($h -and $h.gameDir) { return $h.gameDir } # người chơi (hay lần cài trước) đã chỉ chỗ thì giữ
+	$chung = ThuMucChoi $g $ten # gốc .minecraft, hoặc thư mục tách riêng của Legacy/TLauncher
+	if (-not $h) { if (RiengMoi $g) { return Join-Path $g.Goc 'home\Server-DQ' } return $chung }
+	# bản khai cũ thiếu gameDir: đang chơi ở gốc thì giữ; gốc chưa hề có gói mà Legacy để chỗ khác thì gói nằm ở chỗ đó
+	$m = Join-Path $g.Goc 'mods'
+	if ($chung -ne $g.Goc -and -not ((CoThuMuc $m) -and (CoGoi $m))) { return $chung }
+	$g.Goc
+}
+function DuongDay($d) { [IO.Path]::GetFullPath($d).TrimEnd('\') }
+function CoModKhac($m) { (CoThuMuc $m) -and [IO.Directory]::GetFiles($m, '*.jar').Count -gt 0 -and -not (CoGoi $m) }
 function ModRieng($g) { # thư mục mod dùng chung đang chứa bộ mod khác, chưa từng cài bộ này
-	if (RiengMoi $g) { return $false }
-	$m = Join-Path (ThuMucChoi $g '') 'mods'
-	if ($g.Rieng -in 'version', 'family', 'true' -or -not (CoThuMuc $m)) { return $false }
-	[bool][IO.Directory]::GetFiles($m, '*.jar').Count -and -not (CoGoi $m)
+	$cu = @(HoSoCu $g)
+	if (@($cu | Where-Object { $_.gameDir }).Count) { return $false }
+	if (-not $cu.Count -and (RiengMoi $g)) { return $false }
+	if ($g.Rieng -in 'version', 'family', 'true') { return $false }
+	CoModKhac (Join-Path (ThuMucChoi $g '') 'mods')
 }
 function CaiThuong($g, $goi, $kho, $ram) {
 	$ten = "Server-DQ-$($goi.minecraft)"; $v = Join-Path $g.Goc "versions\$ten"
@@ -364,14 +391,9 @@ function CaiThuong($g, $goi, $kho, $ram) {
 	$js = $goi.fabricJson | ConvertTo-Json -Depth 20 | ConvertFrom-Json
 	$js.id = $ten; $js | Add-Member family 'Server-DQ' -Force
 	Ghi "$v\$ten.json" ($js | ConvertTo-Json -Depth 20)
-	$rieng = RiengMoi $g
-	$game = if ($rieng) { Join-Path $g.Goc 'home\Server-DQ' } else { ThuMucChoi $g $ten }
-	$khai = [bool]$g.CauHinh # đã khai bản chơi với một launcher chưa
-	if ($g.CauHinh) {
-		$dat = [ordered]@{ 'login.version' = GhiJava $ten }
-		if ("$($g.Ram)" -in '', 'auto' -or ("$($g.Ram)" -match '^\d+$' -and (CanDatRam $g.Ram $ram))) { $dat['minecraft.xmx'] = $ram }
-		DatDong $g.CauHinh $dat
-	}
+	$cu = @(HoSoCu $g)
+	$dich = New-Object Collections.Generic.List[string] # mọi thư mục mà launcher nào đó sẽ mở: thiếu một chỗ là chỗ đó còn mod cũ
+	$khai = $false # đã khai bản chơi với một launcher chưa
 	foreach ($n in $HoSo) { # có tệp nào ghi tệp đó
 		$pf = Join-Path $g.Goc $n
 		if (-not (CoTep $pf)) { continue }
@@ -380,16 +402,50 @@ function CaiThuong($g, $goi, $kho, $ram) {
 			if ($p.profiles) {
 				if (-not (CoTep "$pf.truoc-dq")) { [IO.File]::Copy($pf, "$pf.truoc-dq") } # giữ bản TRƯỚC khi cài, chạy lại không đè
 				$gio = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
-				$ho = [pscustomobject]@{ name = 'The Darkness (example.com)'; type = 'custom'; created = $gio; lastUsed = $gio; lastVersionId = $ten; javaArgs = "-Xmx${ram}M $CoGon" }
-				if ($rieng) { $ho | Add-Member gameDir ([IO.Path]::GetFullPath($game)) }
-				$p.profiles | Add-Member $MaBan $ho -Force
+				$ho = $p.profiles.$MaBan
+				$mau = if ($ho) { $ho } elseif ($cu.Count) { $cu[0] } else { $null } # tệp chưa có bản khai thì theo tệp đã có
+				$d = DuongDay (DichHoSo $g $ten $mau)
+				if ($ho) { # chạy lại: chỉ đổi phiên bản và mức RAM, giữ tên, thư mục, cờ Java và cỡ cửa sổ người chơi đã đặt
+					$java = "$($ho.javaArgs)"
+					if ($java -match '-Xmx(\d+)([mMgG])') {
+						$dang = [int]$Matches[1] * $(if ($Matches[2] -eq 'g') { 1024 } else { 1 })
+						if (CanDatRam $dang $ram) { $java = $java -replace '-Xmx\d+[mMgG]', "-Xmx${ram}M" }
+					} else { $java = "-Xmx${ram}M $java" }
+					if (-not $java.Contains($CoGon)) { $java = "$java $CoGon" }
+					$ho | Add-Member javaArgs $java.Trim() -Force
+					$ho | Add-Member lastVersionId $ten -Force
+					$ho | Add-Member lastUsed $gio -Force
+					if ($ho.name -eq 'Server bạn bè (example.com)') { $ho.name = 'The Darkness (example.com)' }
+				} else {
+					$ho = [pscustomobject]@{ name = 'The Darkness (example.com)'; type = 'custom'; created = $gio; lastUsed = $gio; lastVersionId = $ten; javaArgs = "-Xmx${ram}M $CoGon" }
+					$p.profiles | Add-Member $MaBan $ho -Force
+				}
+				if (-not $ho.gameDir -and $d -ne (DuongDay $g.Goc)) { $ho | Add-Member gameDir $d -Force }
 				Ghi $pf ($p | ConvertTo-Json -Depth 20)
 				$khai = $true
+				if ($dich -notcontains $d) { $dich.Add($d) }
 			}
 		} catch { Noi "   Không thêm được vào launcher chính thức ($n), bỏ qua." Yellow }
 	}
-	Noi "   Thư mục game: $game"
-	DatGoi $game $goi $kho
+	$chung = DuongDay (ThuMucChoi $g $ten)
+	if ($g.CauHinh) { # Legacy/TLauncher mở thư mục của nó
+		if ($dich.Count -and $dich -notcontains $chung -and (CoModKhac (Join-Path $chung 'mods'))) {
+			Noi "   Để yên $chung cho Legacy/TLauncher: đang có bộ mod khác. Vào server bằng launcher chính thức." Yellow
+		} else {
+			$dat = [ordered]@{ 'login.version' = GhiJava $ten }
+			if ("$($g.Ram)" -in '', 'auto' -or ("$($g.Ram)" -match '^\d+$' -and (CanDatRam $g.Ram $ram))) { $dat['minecraft.xmx'] = $ram }
+			DatDong $g.CauHinh $dat
+			$khai = $true
+			if ($dich -notcontains $chung) { $dich.Add($chung) }
+		}
+	}
+	if (-not $dich.Count) { $dich.Add($chung) } # không có hồ sơ nào để khai: vẫn đặt mod vào chỗ game thường mở
+	$hong = @() # một thư mục hỏng (ổ đã rút) không được làm các thư mục khác bỏ dở
+	foreach ($d in $dich) {
+		Noi "   Thư mục game: $d"
+		try { DatGoi $d $goi $kho } catch { $hong += "$d ($($_.Exception.Message))"; Noi "   Không đặt được mod vào $d, bỏ qua." Yellow }
+	}
+	if ($hong.Count -eq $dich.Count) { throw ($hong -join '; ') }
 	if ($khai) { $script:DaKhai = $true }
 	$ten
 }

@@ -591,6 +591,42 @@ final class TuKiemCoSuDao {
 		});
 		cho(2);
 		lam("hom go", () -> kiem("mo xong: hom bien mat", VatSu.cua("o:" + v.ma) == null && thucThe(w, san) == 2, thucThe(w, san)));
+		// ---- hai vụ chung một di tích: vụ đã khép phải nhường vụ đang mở ----
+		lam("vu khep nhuong vu mo", () -> {
+			List<KichBan.Bo> bo = KichBan.tatCa().stream().sorted(java.util.Comparator.comparingInt(KichBan.Bo::thu)).toList();
+			SoSu.DiTich chung = new SoSu.DiTich();
+			chung.id = "0,0@dqcosu:thu-chung";
+			SoSu.Vu khep = new SoSu.Vu(), mo = new SoSu.Vu();
+			khep.ma = bo.get(0).ma();
+			mo.ma = bo.get(1).ma();
+			for (String vai : bo.get(0).vai().keySet()) khep.noi.put(vai, chung.id);
+			for (String vai : bo.get(1).vai().keySet()) mo.noi.put(vai, chung.id);
+			// vụ khép còn sót đúng một mẩu
+			List<String> mau = SoSu.mauO(khep, chung);
+			for (String m : mau.subList(1, mau.size())) khep.tim.put(m, Set.of());
+			khep.tt = SoSu.TrangThai.XONG;
+			mo.tt = SoSu.TrangThai.MO;
+			SoSu.So soTruoc = SoSu.so;
+			SoSu.so = new SoSu.So();
+			SoSu.so.vu.add(khep);
+			SoSu.so.vu.add(mo);
+			ServerPlayer p = a.get();
+			lanhLan(p);
+			p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BRUSH));
+			HoKhai.quenLuot();
+			CauHinh.cachLuot = 0;
+			int truoc = khep.tim.size();
+			for (int i = 0; i < CauHinh.luotMoiLop; i++) HoKhai.quet(p, chung);
+			kiem("chung di tich: lop dau thuoc vu dang mo", mo.tim.size() == 1 && khep.tim.size() == truoc, mo.tim.size() + " " + khep.tim.size() + "/" + truoc);
+			for (int i = 0; i < 200 && HoKhai.lopQuet(chung) > 0; i++) {
+				p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BRUSH));
+				HoKhai.quet(p, chung);
+			}
+			kiem("chung di tich: het vu mo thi lop vu khep van quet duoc", khep.tim.size() == truoc + 1, khep.tim.size() + "/" + truoc);
+			CauHinh.cachLuot = 10;
+			HoKhai.quenLuot();
+			SoSu.so = soTruoc;
+		});
 		lam("don", TuKiemCoSuDao::sangDon);
 	}
 
