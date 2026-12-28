@@ -90,6 +90,8 @@ final class QuetDiTich {
 		final Set<String> vungLoi = new LinkedHashSet<>();
 		/** Kho đã đổi so với lần ghi sổ di tích gần nhất. */
 		boolean doi;
+		/** Tăng mỗi lần ds hay du đổi, để dungDuoc biết bộ đệm đã cũ. */
+		long phienBan;
 		/** Số chunk dở, số vùng phải đọc, số chunk đọc lỗi. */
 		int dang, vung, loi;
 		boolean xong;
@@ -114,6 +116,15 @@ final class QuetDiTich {
 	private static @Nullable Thread luong;
 	/** Kết quả luồng quét đã đọc mà luồng server chưa nhận. */
 	private static @Nullable Kho cho;
+
+	/** Mọi thứ quyết định kết quả dungDuoc. BANG không tính: chỉ nạp một lần. */
+	private record Khoa(Kho kho, long phienBan, int so, BlockPos sinh, int capToiDa, int banKinh, int cach, List<String> ho, List<String> loaiTru) {}
+
+	/** Kết quả dungDuoc gần nhất; chỉ đọc, ghi trên luồng server (mọi nơi gọi đều ở đó). */
+	private static @Nullable Khoa khoaNho;
+	private static List<Thay> nho = List.of();
+	/** Số lần đã tính lại thật; bài thử chỉ đọc. */
+	static int demTinhLoc;
 
 	private QuetDiTich() {}
 
@@ -217,8 +228,13 @@ final class QuetDiTich {
 		return true;
 	}
 
+	private static void daDoi(Kho k) {
+		k.doi = true;
+		k.phienBan++;
+	}
+
 	static void gop(Kho dich, Kho them) {
-		if (!them.vungXong.isEmpty() || !them.vungLoi.isEmpty() || !them.ds.isEmpty() || !them.du.isEmpty()) dich.doi = true;
+		if (!them.vungXong.isEmpty() || !them.vungLoi.isEmpty() || !them.ds.isEmpty() || !them.du.isEmpty()) daDoi(dich);
 		dich.vungXong.removeAll(them.vungLoi);
 		them.vungLoi.forEach(dich.moc::remove);
 		dich.vungLoi.addAll(them.vungLoi);
@@ -413,6 +429,8 @@ final class QuetDiTich {
 		kho = new Kho();
 		sinh = BlockPos.ZERO;
 		soatLai = false;
+		khoaNho = null;
+		nho = List.of();
 		LAN_LOI.clear();
 		tenLuong = "";
 	}
@@ -447,7 +465,7 @@ final class QuetDiTich {
 			moi |= cu == null;
 			doi |= cu == null || !Arrays.equals(cu.hop(), t.hop());
 		}
-		kho.doi |= doi;
+		if (doi) daDoi(kho);
 		return moi;
 	}
 
@@ -458,6 +476,16 @@ final class QuetDiTich {
 
 	/** Đúng loại, trong tầm, chunk chứa mốc đã đủ, cách nhau đủ xa; thứ tự (x, z, id). */
 	static List<Thay> dungDuoc() {
+		Khoa khoa = new Khoa(kho, kho.phienBan, kho.ds.size(), sinh, CauHinh.capToiDa, CauHinh.banKinh, CauHinh.cachDiTich, CauHinh.ho, CauHinh.loaiTru);
+		if (!khoa.equals(khoaNho)) {
+			nho = locLai();
+			khoaNho = khoa;
+			demTinhLoc++;
+		}
+		return nho;
+	}
+
+	private static List<Thay> locLai() {
 		record O(Thay t, int x, int z) {}
 		List<O> loc = new ArrayList<>();
 		long ban = CauHinh.banKinh, cach = CauHinh.cachDiTich;
@@ -472,7 +500,14 @@ final class QuetDiTich {
 		loc.sort(Comparator.comparingInt(O::x).thenComparingInt(O::z).thenComparing(o -> id(o.t())));
 		List<O> giu = new ArrayList<>();
 		for (O o : loc) {
-			if (giu.stream().noneMatch(g -> (long) (g.x() - o.x()) * (g.x() - o.x()) + (long) (g.z() - o.z()) * (g.z() - o.z()) < cach * cach)) giu.add(o);
+			boolean vuong = false;
+			// giu xếp theo x tăng dần: lùi tới mục cách quá xa theo x là đủ
+			for (int i = giu.size() - 1; i >= 0 && !vuong; i--) {
+				long dx = (long) o.x() - giu.get(i).x(), dz = (long) o.z() - giu.get(i).z();
+				if (dx >= cach) break;
+				vuong = dx * dx + dz * dz < cach * cach;
+			}
+			if (!vuong) giu.add(o);
 		}
 		return giu.stream().map(O::t).toList();
 	}

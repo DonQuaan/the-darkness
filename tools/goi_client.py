@@ -17,6 +17,9 @@ TEN_SERVER = "The Darkness"
 GOI_TUY_CHON = {"faithful-64x": "faithful-32x"}
 CO_GON = "-XX:+UseCompactObjectHeaders"  # Java 25, bớt khoảng 0,5 GB bộ nhớ game (đo 23/12); cai-dat.ps1 cũng đặt
 TONG_MB = 0  # tổng dung lượng tải, tính lúc đóng gói
+# Cài đặt game cho MÁY MỚI, dùng chung cho .mrpack và bộ cài (goi.json "tuyChonMoi"): server chỉ gửi 8 chunk nên để mặc định 12 chỉ tốn máy;
+# particles 1 = Decreased. Máy đã có options.txt thì không đụng.
+TUY_CHON_MOI = [f"version:{DATA_VERSION}", "onboardAccessibility:false", "skipMultiplayerWarning:true", "renderDistance:8", "particles:1"]
 
 
 def sha(data, algo):
@@ -102,7 +105,7 @@ Máy nên có từ 8 GB RAM trở lên. Cấp cho game theo RAM máy: máy 8 GB 
 Đo trên máy thử với bản 1.1.0: cấp 3 GB vẫn nạp được và đi 24 vùng đất mới ở tầm nhìn 16 không hết bộ nhớ, nên mức trên đã có dư. Máy 8 GB nên đóng trình duyệt khi chơi.
 
 ======================================================================
-CÁCH NHANH NHẤT - TỰ CÀI (Windows, dùng được với Prism, Legacy, TLauncher, launcher chính thức)
+CÁCH NHANH NHẤT - TỰ CÀI (Windows, dùng được với Prism, MultiMC, PolyMC, Legacy, TLauncher, launcher chính thức)
 ======================================================================
 1. Giải nén file zip này ra một thư mục, mở CaiMod-DQ.bat.
 2. Windows hiện bảng xanh thì bấm "More info" > "Run anyway"; hỏi quyền quản trị thì bấm "Yes". Nhớ lưu game trước, vì file sẽ tắt Minecraft.
@@ -118,6 +121,14 @@ CÁCH A - PRISM LAUNCHER (dễ nhất: tự tải mod, tự cài Fabric)
 4. Cấp RAM: chuột phải instance > Edit > Settings > tick "Java" > "Memory" > "Maximum memory allocation" = 3584 (máy 8 GB), 4608 (12 GB) hoặc 6144 (từ 16 GB).
    Cùng chỗ đó, tick "Java arguments" rồi dán: {CO_GON}  (bớt khoảng 0,5 GB bộ nhớ).
 5. Bấm Launch. Vào Multiplayer > {TEN_SERVER} (máy cài từ trước vẫn hiện tên Server bạn bè).
+
+======================================================================
+LAUNCHER KHÁC: NHẬP FILE mods-cho-ban-be.mrpack BẰNG TAY
+======================================================================
+* Modrinth App: tạo bản chơi mới, chọn nhập từ tệp, chọn file .mrpack (tên nút có thể khác theo bản app).
+* ATLauncher: Instances > Import > chọn file .mrpack > đặt tên > Install.
+* CurseForge App không nhận .mrpack: tạo profile trống Minecraft {MC}, Fabric {LOADER}, mở thư mục profile rồi làm bước 4 của Cách B.
+Sau khi nhập, đặt RAM như bước cấp RAM bên dưới và chọn Java 25.
 
 ======================================================================
 CÁCH B - LEGACY LAUNCHER (hoặc launcher thường khác)
@@ -181,8 +192,11 @@ LỖI HAY GẶP
 * Bị đá khỏi server với chữ "registry" hoặc "missing": thiếu một mod trong gói. Chép đủ thư mục mods, đừng bỏ bớt file nào.
 * "Out of memory", giật lag, game tự tắt: cấp đúng mức RAM ở bước cấp RAM, dán thêm cờ {CO_GON}, dùng gói Faithful 32x, đóng bớt chương trình khác.
 * Game báo cần Java mới hơn (Java 25): chọn Java "Recommended" (tự tải) trong launcher, hoặc cài Temurin 25.
-* Shader để tắt sẵn cho nhẹ (bộ cài .bat tự bật nếu máy có card rời). Bấm K để bật/tắt, O để chọn: Complementary Unbound (đẹp và cân bằng), Solas (fantasy), Reverie (rất đẹp, cần card mạnh), Light (nhẹ nhất). Vẫn giật: Options > Video Settings, để Render Distance 6; tắt bớt gói hình trong Options > Resource Packs. Máy dưới 30 khung hình mỗi giây thì game tự nhắc một dòng (không muốn nhắc: config/duongham.json, sửa nhacMayCham thành false).
+* Shader để tắt sẵn cho nhẹ Bấm K để bật/tắt, O để chọn: Complementary Unbound (đẹp và cân bằng), Solas (fantasy), Reverie (rất đẹp, cần card mạnh), Light (nhẹ nhất). Vẫn giật: Options > Video Settings, để Render Distance 6; tắt bớt gói hình trong Options > Resource Packs. Máy dưới 30 khung hình mỗi giây thì game tự nhắc một dòng (không muốn nhắc: config/duongham.json, sửa nhacMayCham thành false).
 * Hình ảnh vỡ, đen hoặc game văng khi bật shader: bấm K để tắt, cập nhật driver card đồ hoạ.
+* Cài tay từ gói cũ, game văng khi đánh đông quái, nhiều hạt hay đang dán bản vẽ: xoá jar shut-up-dead-entities trong mods,
+  xoá config/particle_core_disabled_optimizations_v2.json và config/voxelsprout/command_pace.json rồi lấy hai tệp đó từ gói này (máy chưa có thì game mới nhận bản của gói).
+  Cài bằng file .bat thì bộ cài tự làm hết.
 * Vật phẩm của mod hiện ô vuông tím đen hoặc sai hình: chưa bật gói hình ({ds}) trong Options > Resource Packs.
 
 Lệnh trong game: /tp <tên bạn> để tới chỗ bạn mình, /nha để về nhà, /viec để xem "Giờ làm gì?" bằng chữ.
@@ -299,7 +313,8 @@ def goi_lech(p):
 def options_mrpack(packs, lech):
     """options.txt cho instance MỚI của Prism (không có trong zip: không đè cài đặt của người ta): bật sẵn gói hình, bỏ màn hình trợ năng lần đầu."""
     ds = ",".join(json.dumps(f"file/{p}") for p in packs)
-    return f'version:{DATA_VERSION}\nresourcePacks:["vanilla","fabric",{ds}]\nincompatibleResourcePacks:[{",".join(json.dumps(f"file/{p}") for p in lech)}]\nonboardAccessibility:false\nskipMultiplayerWarning:true\nrenderDistance:8\n'  # server chỉ gửi 8 chunk, để mặc định 12 chỉ tốn máy
+    dong = [TUY_CHON_MOI[0], f'resourcePacks:["vanilla","fabric",{ds}]', f'incompatibleResourcePacks:[{",".join(json.dumps(f"file/{p}") for p in lech)}]', *TUY_CHON_MOI[1:]]
+    return "\n".join(dong) + "\n"
 
 
 def kiem(mr_path, mau=6):

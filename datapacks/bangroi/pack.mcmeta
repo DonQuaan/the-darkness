@@ -1,0 +1,13 @@
+{
+ "pack": {
+  "description": "Bang roi do thay cho cac ma mod goi ma khong co (tools/kiem_loot_thieu.py)",
+  "min_format": [
+   129,
+   0
+  ],
+  "max_format": [
+   129,
+   0
+  ]
+ }
+}

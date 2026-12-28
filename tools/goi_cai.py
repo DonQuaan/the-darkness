@@ -6,7 +6,7 @@ Gói hình/shader đi kèm (nếu có): đặt vào them-client/resourcepacks ho
 """
 import datetime, hashlib, html, io, json, pathlib, re, shutil, urllib.request, zipfile
 
-from goi_client import BAN_CAN, GOI_TUY_CHON, MC, PACK_VERSION, LOADER as FABRIC, bo_cai, goi_lech
+from goi_client import BAN_CAN, GOI_TUY_CHON, MC, PACK_VERSION, TUY_CHON_MOI, LOADER as FABRIC, bo_cai, goi_lech
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT, SRC = ROOT / "tai", ROOT / "cai-dat"
@@ -57,7 +57,7 @@ goi_hinh = [t for t in (f["path"].split("/")[1] for f in files if f["path"].star
 lech = [t for t in goi_hinh + list(goi_nang.values()) if goi_lech(next(p for p in (ROOT / "client-goi" / t, ROOT / "them-client" / "resourcepacks" / t) if p.is_file()))]
 files.sort(key=lambda f: f["path"])
 ma = hashlib.sha256("".join(f["path"] + f["sha512"] for f in files + cau_hinh_ds + ban_ve_ds).encode()).hexdigest()[:12]
-(OUT / "goi.json").write_text(json.dumps({"id": ma, "minecraft": MC, "fabric": FABRIC, "files": files, "cauHinh": cau_hinh_ds, "banVe": ban_ve_ds, "goiHinh": goi_hinh, "goiNang": goi_nang, "goiLech": lech, "fabricJson": fabric}), encoding="utf-8")
+(OUT / "goi.json").write_text(json.dumps({"id": ma, "minecraft": MC, "fabric": FABRIC, "files": files, "cauHinh": cau_hinh_ds, "banVe": ban_ve_ds, "goiHinh": goi_hinh, "goiNang": goi_nang, "goiLech": lech, "tuyChonMoi": TUY_CHON_MOI, "fabricJson": fabric}), encoding="utf-8")
 
 # Bộ cài bản 1.3 còn trên máy bạn bè chỉ nhận ra bản đã cài qua duongham-*.jar. Worker trang tải nối mục này vào goi.json ở tên miền CŨ;
 # jar không có fabric.mod.json nên Fabric bỏ qua, bộ cài mới chạy sau thì cất nó đi như jar thừa.

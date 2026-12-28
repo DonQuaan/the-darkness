@@ -1384,6 +1384,15 @@ new ResizeObserver(() => { ve(); henGiai(); }).observe(map);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { luc.tt = 0; nhip(); ve(); } });
 
 // ---------- Khởi động ----------
+// Bảng cấp khó và tên tiếng Việt của công trình. Lỗi mạng thì thử lại ngầm (sau 5, 10, 15 giây), trang vẫn mở như thường.
+async function taiCt(lan) {
+  try {
+    const r = await fetch('/map/ct.json', { signal: AbortSignal.timeout(15000) });
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json(); ct = { capTen: j.capTen || TEN_CAP, ho: j.ho || {}, ct: j.ct || {}, toiThieu: j.toiThieu || [] };
+  } catch { if (lan < 3) setTimeout(() => taiCt(lan + 1), 5000 * (lan + 1)); return; }
+  if (lan) { ds.forEach(lamGiau); nhoLoc = null; ban++; veCapNut(); veGiai(); veDanhSach(); veThe(); ve(); }
+}
 (async () => {
   $('fquet').hidden = !QT;
   $('lienket').hidden = QT;
@@ -1395,10 +1404,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { lu
   capNhatLop(); veCapNut(); veDanhSach(); veGiai();
   if (QT) khoa(true);
   capNhatPhu();
-  try {
-    const r = await fetch('/map/ct.json', { signal: AbortSignal.timeout(15000) });
-    if (r.ok) { const j = await r.json(); ct = { capTen: j.capTen || TEN_CAP, ho: j.ho || {}, ct: j.ct || {}, toiThieu: j.toiThieu || [] }; }
-  } catch {}
+  await taiCt(0);
   ds.forEach(lamGiau);
   veCapNut(); veGiai();
   batDau();

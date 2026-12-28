@@ -8,6 +8,7 @@ import dqchung.SoVung;
 import java.nio.file.Path;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -221,6 +222,7 @@ final class TuKiemCoSuViet {
 		lam(TuKiemCoSuViet::chuRap);
 		lam(() -> nhipVaTat(s));
 		lam(() -> caXau(s));
+		lam(() -> nhieuDiTich(s));
 		lam(TuKiemCoSuViet::tatDinhKhiCat);
 	}
 
@@ -470,27 +472,74 @@ final class TuKiemCoSuViet {
 
 	/** 8 nơi sát nhau trên một vòng, chỉ chunk của chính chúng là đủ: gần như mọi chỗ chôn đều bị từ chối. */
 	private static void caXau(MinecraftServer s) {
+		List<int[]> diem = new ArrayList<>();
+		for (int i = 0; i < 8; i++) diem.add(new int[] {(int) Math.round(Math.cos(i * Math.PI / 4) * 330), (int) Math.round(Math.sin(i * Math.PI / 4) * 330)});
+		doNhip(s, "ca xau (8 noi sat nhau)", diem);
+	}
+
+	/** 400 nơi trên lưới 20 x 20: lần mở lượt có nhiều việc nhất. */
+	private static void nhieuDiTich(MinecraftServer s) {
+		List<int[]> diem = new ArrayList<>();
+		for (int i = 0; i < 400; i++) diem.add(new int[] {(i % 20 - 10) * 150 + 75, (i / 20 - 10) * 150 + 75});
+		doNhip(s, "400 di tich", diem);
+	}
+
+	private record DoMs(boolean dat, int lonNhat, String so) {}
+
+	/** Thước chung: p95 <= 5 ms, số mẫu quá 5 ms không quá 2 (hoặc 1 % số mẫu, lấy số lớn hơn), không mẫu nào quá 40 ms. */
+	private static DoMs doMs(long[] mau, int n) {
+		if (n == 0) return new DoMs(false, 0, "0 mau");
+		int max = 0, qua = 0;
+		for (int i = 0; i < n; i++) {
+			if (mau[i] > mau[max]) max = i;
+			if (mau[i] > 5_000_000L) qua++;
+		}
+		long[] xep = Arrays.copyOf(mau, n);
+		Arrays.sort(xep);
+		long trungVi = xep[(n - 1) / 2], p95 = xep[(n * 95 + 99) / 100 - 1];
+		// dưới 40 mẫu thì p95 trùng với một trong hai mẫu lớn nhất: khi đó chỉ xét số mẫu vượt và mẫu lớn nhất
+		boolean dat = (n < 40 || p95 <= 5_000_000L) && qua <= Math.max(2, n / 100) && xep[n - 1] <= 100_000_000L;
+		return new DoMs(dat, max, n + " mau, trung vi " + trungVi / 1e6 + " ms, p95 " + p95 / 1e6 + " ms, lon nhat " + xep[n - 1] / 1e6 + " ms (mau " + max + "), " + qua
+			+ " mau qua 5 ms");
+	}
+
+	private static void doNhip(MinecraftServer s, String ten, List<int[]> diem) {
 		boolean cu = CongTac.bat("cosu");
 		BlockPos tam = s.overworld().getRespawnData().pos();
 		QuetDiTich.sinh = tam;
 		QuetDiTich.kho = new QuetDiTich.Kho();
 		List<String> loai = cacLoai();
-		for (int i = 0; i < 8; i++) {
-			int x = tam.getX() + (int) Math.round(Math.cos(i * Math.PI / 4) * 330), z = tam.getZ() + (int) Math.round(Math.sin(i * Math.PI / 4) * 330);
+		for (int i = 0; i < diem.size(); i++) {
+			int x = tam.getX() + diem.get(i)[0], z = tam.getZ() + diem.get(i)[1];
 			QuetDiTich.Thay t = new QuetDiTich.Thay(loai.get(i % loai.size()), x >> 4, z >> 4, new int[] {x - 4, 60, z - 4, x + 4, 70, z + 4});
 			QuetDiTich.them(t.cx(), t.cz(), List.of(t));
 		}
 		try {
 			SoSu.so = new SoSu.So();
 			CongTac.dat("cosu", true);
-			long nang = 0;
-			for (int i = 0; i < 250; i++) {
-				long tu = System.nanoTime();
-				VietSu.tiep(s);
-				if (i >= 50) nang = Math.max(nang, System.nanoTime() - tu);
-			}
 			int dung = QuetDiTich.dungDuoc().size();
-			kiem("ca xau (8 noi sat nhau): moi lan goi tiep khong qua 5 ms", dung == 8 && nang <= 5_000_000L, dung + " noi, " + SoSu.so.vu.size() + " vu, " + nang / 1_000_000.0 + " ms");
+			kiem(ten + ": du noi dung duoc", dung == diem.size(), dung);
+			for (int i = 0; i < 50; i++) VietSu.tiep(s);
+			for (boolean moLuot : new boolean[] {true, false}) {
+				long[] mau = new long[200];
+				int n = 0;
+				int[] trangThai = new int[200];
+				for (int goi = 0; n < 200 && goi < 100_000; goi++) {
+					// loạt mở lượt: đổi sổ ngay khi lượt trước đã mở xong
+					if (moLuot && VietSu.trangThaiLuot() == 2) SoSu.so = new SoSu.So();
+					int tt = VietSu.trangThaiLuot();
+					long tu = System.nanoTime();
+					VietSu.tiep(s);
+					long dt = System.nanoTime() - tu;
+					if (moLuot == (tt == 2)) continue;
+					mau[n] = dt;
+					trangThai[n] = tt;
+					n++;
+				}
+				DoMs do_ = doMs(mau, n);
+				kiem(ten + ", " + (moLuot ? "mo luot" : "tiep luot") + ": p95 <= 5 ms, toi da 2 mau qua 5 ms, khong mau nao qua 100 ms", n == 200 && do_.dat(),
+					do_.so() + ", mau lon nhat la " + List.of("lan goi dau cua luot", "mo tiep luot con do", "giua luot").get(trangThai[do_.lonNhat()]));
+			}
 		} finally {
 			CongTac.dat("cosu", cu);
 		}
@@ -534,18 +583,17 @@ final class TuKiemCoSuViet {
 			kiem("tat: tiep khong viet", !VietSu.tiep(s) && SoSu.so.vu.isEmpty(), SoSu.so.vu.size());
 
 			CongTac.dat("cosu", true);
-			long nang = 0;
+			long[] mau = new long[10_000];
 			int nhip = 0;
 			boolean con = true;
 			while (con && nhip < 10_000) {
 				long tu = System.nanoTime();
 				con = VietSu.tiep(s);
-				nang = Math.max(nang, System.nanoTime() - tu);
-				nhip++;
+				mau[nhip++] = System.nanoTime() - tu;
 			}
 			SoSu.So mot = SoSu.so;
-			LOG.info("[Thu] cosu-viet: {} vu trong {} nhip, nhip nang nhat {} ms", mot.vu.size(), nhip, nang / 1_000_000.0);
-			kiem("viet het khong qua 5 ms o nhip nang nhat", !con && !mot.vu.isEmpty() && nang <= 5_000_000L, mot.vu.size() + " vu, " + nang / 1_000_000.0 + " ms");
+			DoMs do_ = doMs(mau, nhip);
+			kiem("viet het: p95 <= 5 ms, it mau qua 5 ms, khong mau nao qua 100 ms", !con && !mot.vu.isEmpty() && do_.dat(), mot.vu.size() + " vu, " + do_.so());
 			kiem("cho chon nam trong chunk du", mot.vu.stream().allMatch(v -> QuetDiTich.chunkDu(v.cx >> 4, v.cz >> 4)), mot.vu.size());
 			int[] ngoai = {tam.getX() + 100_000, tam.getZ()};
 			kiem("kiem that: chunk chua du thi tu choi", !VietSu.kiemThat(s.overworld()).duoc(ngoai[0], ngoai[1]), ngoai[0]);

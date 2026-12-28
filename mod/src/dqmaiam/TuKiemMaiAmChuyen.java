@@ -49,6 +49,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -194,6 +195,20 @@ final class TuKiemMaiAmChuyen {
 		return e;
 	}
 
+	/** Tính lại từng điều kiện của Vat.dung ngay trước khi gọi; rỗng = đủ cả. */
+	private static List<String> thieu(ServerLevel w, SoNha.Lo l, String vai, BlockPos cho) {
+		List<String> ra = new ArrayList<>();
+		if (!CongTac.bat("maiam")) ra.add("maiam tat");
+		if (SoNha.so.ngung) ra.add("so ngung");
+		if (SoNha.so.lo.get(l.id) != l) ra.add("lo khong con trong so");
+		for (BlockPos p : List.of(l.cho(), cho)) {
+			if (!w.areEntitiesLoaded(ChunkPos.pack(p))) ra.add("chua nap thuc the o " + p.toShortString());
+			if (!w.isPositionEntityTicking(p)) ra.add("thuc the chua chay o " + p.toShortString());
+		}
+		if (Vat.cua(l, vai) != null) ra.add("vai " + vai + " dang co vat song");
+		return ra;
+	}
+
 	private static long soDong(SoNha.Lo l, String ma) {
 		return l.chuyen.stream().filter(c -> c.ma().equals(ma)).count();
 	}
@@ -242,9 +257,11 @@ final class TuKiemMaiAmChuyen {
 		long[] truoc = new long[2];
 		double[] hoi = new double[1];
 		Entity[] vat = new Entity[2];
+		List<String> thieu = new ArrayList<>();
 
 		DON.add(buoc(() -> {
 			Vat.goHet();
+			KhachGhe.tuNhip = true;
 			ChuyenNha.trongNha = trongCu;
 			ChuyenNha.nghiLien = nghiCu;
 			ChuyenNha.ngay = ngayCu;
@@ -290,6 +307,9 @@ final class TuKiemMaiAmChuyen {
 				cu[i] = CongTac.bat(KHOA.get(i));
 				CongTac.dat(KHOA.get(i), false);
 			}
+			// maiam.khach tắt thì mỗi giây KhachGhe gỡ mọi vật vai khách không có lượt ghé, tức cả vật thử của bài này
+			KhachGhe.goHet();
+			KhachGhe.tuNhip = false;
 			Vat.goHet();
 			tam[0] = Files.createTempDirectory("dq-maiam-ch");
 			SoNha.tep = tam[0].resolve("maiam.json");
@@ -600,6 +620,8 @@ final class TuKiemMaiAmChuyen {
 		});
 
 		// ---------- bốn hàm của Vat, mồ côi ----------
+		// luôn để mốc giây (tick chia hết cho 20) rơi vào 3 nhịp chờ bên dưới, thay vì tuỳ lúc gọi lệnh
+		VIEC.add(i -> s.getTickCount() % 20 == 17);
 		lam(() -> {
 			SoNha.Lo l = lo[0];
 			Vat.goHet();
@@ -630,13 +652,16 @@ final class TuKiemMaiAmChuyen {
 			kiem("lo bi xoa khoi so roi goHet: thuc the van mat", soVat(w, san) == 0, soVat(w, san));
 			l.vat.clear();
 
+			thieu.addAll(thieu(w, l, Vat.KHACH, san.above()));
 			vat[0] = Vat.dung(w, l, Vat.KHACH, x -> khoiThu(x, san));
 			vat[1] = khoiThu(w, san);
 			vat[1].addTag(Vat.THE);
 			w.addFreshEntity(vat[1]);
 		});
 		cho(3);
-		lam(() -> kiem("mo coi bi xoa sau 2 nhip, vat co trong so thi con", vat[1].isRemoved() && vat[0] != null && vat[0].isAlive(), vat[1].isRemoved()));
+		lam(() -> kiem("mo coi bi xoa sau 2 nhip, vat co trong so thi con", vat[1].isRemoved() && vat[0] != null && vat[0].isAlive(),
+			"mo coi da xoa: " + vat[1].isRemoved() + ", vat trong so: " + (vat[0] == null ? "khong dung duoc, thieu " + thieu : vat[0].isAlive() ? "con" : "mat, " + vat[0].getRemovalReason())
+				+ ", so: " + lo[0].vat));
 
 		// ---------- sổ ghi ra đĩa ----------
 		lam(SoNha::luu);

@@ -10,9 +10,9 @@ Gói mod Minecraft **Fabric 26.4.1** dựng quanh một mod tự viết, *The Da
 
 | | |
 |---|---|
-| Bản mới nhất | Gói: **v1.4.0** (beta). Mod tự viết và mã nguồn: **v1.4.8** (bản thử). Xem [Releases](../../releases) |
+| Bản mới nhất | Gói: **v1.4.0** (beta). Mod tự viết và mã nguồn: **v1.5.0** (bản thử). Xem [Releases](../../releases) |
 | Minecraft · Loader | 26.4.1 · Fabric |
-| Mod của người khác | 219 ở máy người chơi, 172 ở server (tải từ Modrinth lúc cài) |
+| Mod của người khác | 218 ở máy người chơi, 172 ở server (tải từ Modrinth lúc cài) |
 | Mod tự viết | `the-darkness`, một jar cho cả hai phía, khoảng 410 tệp Java |
 | Ngôn ngữ trong game | Tiếng Việt (sách hướng dẫn, mẹo trên vật phẩm, lời báo) |
 | Giấy phép | [PolyForm Noncommercial 1.0.0](LICENSE.md); dùng để kiếm tiền phải mua giấy phép, xem [COMMERCIAL.md](COMMERCIAL.md) |
@@ -42,11 +42,11 @@ Gói mod Minecraft **Fabric 26.4.1** dựng quanh một mod tự viết, *The Da
 
 ## Chơi
 
-1. Tải tệp `.mrpack` của bản **v1.4.0** ở [Releases](../../releases). Từ đó tới nay gói không đổi.
+1. Tải tệp `.mrpack` của bản **v1.4.0** ở [Releases](../../releases). Từ v1.5.0, mã nguồn dựng ra gói mới hơn một chút (bớt một mod, đổi hai cấu hình); gói đó chưa đính kèm.
 2. Nhập vào launcher đọc được gói Modrinth: Modrinth App, Prism Launcher, MultiMC hoặc GDLauncher. Launcher tự tải từng mod từ Modrinth.
 3. Cấp cho gói nhiều RAM hơn mức mặc định của launcher: gói nạp khoảng 220 mod.
 
-Các bản v1.4.1 tới v1.4.8 là mốc mã nguồn của mod tự viết; v1.4.3 tới v1.4.7 chỉ kèm tệp jar của mod, v1.4.8 không có jar. Chúng có làm đổi server đang chạy: v1.4.1 đổi cân bằng và phần thưởng ngay (Cường Hoá tới +10, dòng của đá rune có tác dụng trở lại, quà boss và raid, raid thưa dần), v1.4.3 đổi lời của 12 boss. Chỉ các hệ của dòng 1.5, thêm từ v1.4.3 trở đi, mới nằm sau công tắc tắt sẵn. Đọc [CHANGELOG.md](CHANGELOG.md) trước khi thay jar. Các bản này đã thử trên server riêng, chưa thử trên máy người chơi thật.
+Các bản v1.4.1 tới v1.5.0 là mốc mã nguồn của mod tự viết; v1.4.3 tới v1.4.7 và v1.5.0 chỉ kèm tệp jar của mod, v1.4.8 không có jar. Chúng có làm đổi server đang chạy: v1.4.1 đổi cân bằng và phần thưởng ngay (Cường Hoá tới +10, dòng của đá rune có tác dụng trở lại, quà boss và raid, raid thưa dần), v1.4.3 đổi lời của 12 boss. Chỉ các hệ của dòng 1.5, thêm từ v1.4.3 trở đi, mới nằm sau công tắc tắt sẵn. Đọc [CHANGELOG.md](CHANGELOG.md) trước khi thay jar. Các bản này đã thử trên server riêng, chưa thử trên máy người chơi thật.
 
 Chạy được gì ở đâu:
 

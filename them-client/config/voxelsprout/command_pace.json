@@ -1,0 +1,8 @@
+{
+  "example.com": {
+    "opPerTick": 1,
+    "costFactor": 1,
+    "reader": 2,
+    "shortCommands": false
+  }
+}

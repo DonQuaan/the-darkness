@@ -26,12 +26,15 @@ ul span{white-space:nowrap}
 ul small{display:block;color:var(--nho);font-size:.9rem}
 summary{cursor:pointer;margin-top:1rem}
 details ul{font-size:.92rem}
+.cuon{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.45}
+th,td{border-bottom:1px solid var(--vach);padding:.5rem .5rem .5rem 0;text-align:left;vertical-align:top}
 </style>
 <main>
 <h1><img src="/banner.png" alt="The Darkness Modpack" width="1003" height="186"></h1>
 <p class="nho">Server Minecraft của nhóm, địa chỉ <b>example.com</b>. Gói bản @@BAN@@, Minecraft @@MC@@, Fabric @@FABRIC@@. Cập nhật @@NGAY@@.</p>
 <ol>
-<li><b>Có launcher</b>: <a href="https://prismlauncher.org/download/">Prism</a>, launcher chính thức (cần tài khoản Microsoft có Minecraft) hoặc <a href="https://llaun.ch">Legacy Launcher</a> (không cần). Mở lên một lần.</li>
+<li><b>Có launcher</b>: <a href="https://prismlauncher.org/download/">Prism</a>, launcher chính thức (cần tài khoản Microsoft có Minecraft) hoặc <a href="https://llaun.ch">Legacy Launcher</a> (không cần). Mở lên một lần. Dùng launcher khác thì xem <a href="#launcher-khac">bảng launcher</a>.</li>
 <li><b>Tải file cài rồi mở</b>. Đợi chữ <b>XONG!</b></li>
 <li><b>Vào game</b>: Multiplayer, chọn <b>The Darkness</b> (máy cài từ trước vẫn hiện tên Server bạn bè) (không thấy thì Add Server, địa chỉ example.com).</li>
 </ol>
@@ -48,7 +51,20 @@ details ul{font-size:.92rem}
 <li><div><b>Không vào được server</b><small>Chạy lại file cài để có bộ mod mới nhất, gõ đúng example.com (không thêm cổng)</small></div></li>
 <li><div><b>Game đóng ngay khi mở, báo trùng mod</b><small>Trong thư mục mods còn mod cũ. Chạy lại file cài</small></div></li>
 <li><div><b>Giật, hết bộ nhớ</b><small>Bấm K tắt shader, giảm Render Distance, đóng trình duyệt</small></div></li>
+<li><div><b>Laptop hai card mà khung hình thấp, CPU chạy nhiều</b><small>Bộ cài tự bảo Windows dùng card mạnh cho Java của launcher đã có sẵn. Launcher tải Java sau thì mở game một lần rồi chạy lại file cài, hoặc tự đặt: Settings > System > Display > Graphics, thêm javaw.exe của launcher, chọn High performance</small></div></li>
 </ul>
+
+<h2 id="launcher-khac">Launcher nào dùng được</h2>
+<div class="cuon"><table>
+<tr><th>Launcher</th><th>Cách cài</th></tr>
+<tr><td>Prism</td><td>File .bat tự cài vào một bản chơi riêng</td></tr>
+<tr><td>Launcher chính thức (cả bản Microsoft Store)</td><td>File .bat tự cài. Máy chưa từng cài gói này thì bản chơi dùng thư mục riêng <b>.minecraft\home\Server-DQ</b>, mod cũ của bạn để yên</td></tr>
+<tr><td>Legacy Launcher, TLauncher</td><td>File .bat tự cài, chọn phiên bản <b>Server-DQ-@@MC@@</b></td></tr>
+<tr><td>MultiMC, PolyMC</td><td>File .bat tự cài. Nhớ chọn Java 25 cho bản chơi (Edit, Settings, Java). Bản giải nén để ở chỗ lạ thì mở launcher rồi mới chạy file .bat</td></tr>
+<tr><td>Modrinth App</td><td>Nhập tay file <a href="mods-cho-ban-be.mrpack" download>.mrpack</a>: trong app chọn tạo bản chơi mới, chọn nhập từ tệp, chọn file vừa tải (tên nút có thể khác theo bản app). Rồi đặt RAM trong cài đặt của bản chơi</td></tr>
+<tr><td>ATLauncher</td><td>Nhập tay file <a href="mods-cho-ban-be.mrpack" download>.mrpack</a>: Instances, Import, chọn file, đặt tên, Install. ATLauncher không nhận file .zip thường</td></tr>
+<tr><td>CurseForge App</td><td>CurseForge không nhận .mrpack. Tạo profile trống Minecraft @@MC@@, Fabric @@FABRIC@@, mở thư mục của profile, rồi chép <b>mods</b>, <b>resourcepacks</b>, <b>shaderpacks</b> và <b>config</b> từ file .zip bên dưới vào (chưa thử trên máy có CurseForge)</td></tr>
+</table></div>
 
 <h2>Cách 2: tải về tự chép</h2>
 <ul>
@@ -105,7 +121,7 @@ details ul{font-size:.92rem}
 </details>
 
 <p class="nho">Cấp RAM cho game: máy 8 GB thì 3,5 GB, máy 12 GB thì 4,5 GB, từ 16 GB thì 6 GB (bộ cài ở cách 1 tự đặt). Tự đặt thì thêm cờ Java -XX:+UseCompactObjectHeaders cho đỡ tốn bộ nhớ.</p>
-<p class="nho">Faithful 64x tắt sẵn (máy từ 16 GB được bộ cài bật). Shader tắt sẵn trên máy không có card rời, bấm K để bật tắt. Giật thì bỏ bớt gói hình trong Options, Resource Packs.</p>
+<p class="nho">Faithful 64x tắt sẵn (máy từ 16 GB được bộ cài bật). Shader tắt sẵn, bấm K để bật tắt. Giật thì bỏ bớt gói hình trong Options, Resource Packs.</p>
 <p class="nho">Vào server: Multiplayer, Add Server, địa chỉ <b>example.com</b>. Server đổi mod thì mở lại trang này và làm như trên.</p>
 </main>
 <script>

@@ -5,6 +5,7 @@ Mọi bản của The Darkness, mới nhất ở trên. Mỗi bản mở đầu 
 
 | Bản | Ngày | Loại | Điểm chính | Mod của người khác |
 |---|---|---|---|---|
+| [v1.5.0](#v150--2026-12-28) | 2026-12-28 | Lớn | Bản này gom bốn hệ mới là Màn Đêm, Khí Linh, Mái Ấm, Cổ Sử cùng khung boss 1.5. Các hệ mới đều tắt sẵn và được mở dần bằng công tắc; bạn không phải cài lại gói và thế giới giữ nguyên. | server 172 (+0, −0) · client 218 (+0, −1) |
 | [v1.4.8](#v148--2026-12-28) | 2026-12-28 | Vừa | Server tìm các di tích có thật trong thế giới rồi viết lên đó 12 vụ án lịch sử. Người chơi cầm chổi đào chứng cứ, nộp lời luận, tính ra chỗ chôn và đào hòm lên. Vụ khép rồi thì đất quanh đó chạy luật của nước xưa. | server 172 (+0, −0) · client 219 (+0, −0) |
 | [v1.4.7](#v147--2026-12-26) | 2026-12-26 | Vừa | Nhận một bếp lửa trại làm lò của nhà. Nhà đủ đầy thì nâng lò được; ngồi nghỉ quanh lò thì bình Hơi Ấm đầy lên và dùng dần lúc đi cày. Nhà còn có chuyện để kể, khách lạ ghé ngồi và món đem ra khoe. | server 172 (+0, −0) · client 219 (+0, −0) |
 | [v1.4.6](#v146--2026-12-26) | 2026-12-26 | Vừa | Món đồ dùng lâu thì có hồn: càng đánh quái và làm đúng "việc ruột" của món thì hồn càng lên cấp, cho thêm chút sát thương hoặc giảm chút sát thương nhận; 12 món huyền thoại lên cấp 10 thì thức tỉnh được để mở một chiêu riêng. | server 172 (+0, −0) · client 219 (+0, −0) |
@@ -41,6 +42,109 @@ Mọi bản của The Darkness, mới nhất ở trên. Mỗi bản mở đầu 
 | [v0.4.0](#v040--2026-12-22) | 2026-12-22 | Nhỏ | Tạo sẵn 20 chunk quanh người chơi; sửa lỗi danh sách trắng làm container thoát. | không đếm được (danh sách mod không nằm trong kho ở bản này) |
 | [v0.3.0](#v030--2026-12-22) | 2026-12-22 | Lớn | Chuyển từ Paper sang Fabric 26.4.1 với bộ mod server, giữ thế giới cũ. | server 11 (theo lời ghi của bản; tệp mod không nằm trong kho) · client không ghi |
 | [v0.2.0](#v020--2026-12-22) | 2026-12-22 | Lớn | Server Paper 26.4.1 chạy trên Cloudflare Containers, nhập thế giới đang chơi, có trang quản trị bật, tắt, lưu. | server 1 (plugin Chunky) · client 0 |
+
+## v1.5.0 · 2026-12-28
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Lớn: bản gom của nâng cấp 1.5, đợt đầu (bốn hệ và khung boss), mọi hệ mới sau công tắc tắt |
+| Điểm chính | Bản này gom bốn hệ mới là Màn Đêm, Khí Linh, Mái Ấm, Cổ Sử cùng khung boss 1.5. Các hệ mới đều tắt sẵn và được mở dần bằng công tắc; bạn không phải cài lại gói và thế giới giữ nguyên. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 172 (+0, −0) · client 218 (+0, −1) |
+| Mod tự viết | the-darkness 1.4.8 → 1.5.0 |
+| Mã nguồn | 416 tệp Java, 93.794 dòng (+193 so với 1.4.8; không kể thư viện `mod-lib/`) |
+| Người chơi phải cài lại gói | Không bắt buộc. Gói client mới (bớt một mod, đổi hai cấu hình bị nghi làm văng game) không đính kèm ở bản này |
+| Thế giới | Giữ nguyên |
+
+**English summary:** Version 1.5.0 bundles the first wave of the 1.5 upgrade written across the 1.4.x source versions. It contains four new systems (Nightfall, Spirit, Hearth and Ancient History) and the new boss fight framework with 1.5 content for the twelve existing bosses. The new systems and the 1.5 boss mechanics stay behind switches that are off by default, so they can be opened one at a time. The first server-side improvements, such as enhancement up to +10 and working rune stones, are on by default. Compared with 1.4.8, the mod itself only spreads the opening pass of the history writer over several ticks, remembers the list of usable ruins, and fixes four timing-sensitive self-tests. Around the mod, the client pack drops one mod and changes two settings suspected of causing client crashes, the Windows installer supports more launchers, missing loot tables of three structure and mob mods are filled in, and five bugs of the admin panel, backup and map code are fixed. The rebuilt client pack is not attached to this version. No client reinstall is required, and there is no world reset. Further systems planned for 1.5, including new bosses and a new client pack, are not part of this version.
+
+### Thêm
+Tóm tắt những phần của 1.5 đã có trong 1.5.0.
+
+- **Màn Đêm, vành 1 và 2** (công tắc `khu`, `khu.quai`, `khu.phuc`), chi tiết ở nhật ký bản 1.4.5:
+  - 24 ô chìm quanh điểm sinh, mỗi ô 512 khối; dọn Rễ Đêm bằng Chiến, Cống hoặc Tĩnh, hạ Thủ Khu rồi dựng Hải Đăng để thắp ô.
+  - Phúc vùng sáng: 3 ô +1 % sát thương lên quái, 8 ô +2 % và thêm một tim, 20 ô +4 %.
+  - Đèn Lồng cá nhân 5 cấp: mỗi cấp +1 % sát thương và giảm 0,8 % sát thương nhận, chỉ khi ở ô chìm.
+- **Chụp ảnh nhà** (công tắc `anhdem`), chi tiết ở nhật ký bản 1.4.5:
+  - Mỗi sáng ngày game ghi lại các khối trong hộp 48×48×48 quanh giường, không lấy đồ trong rương.
+  - Dành cho hệ giấc ngủ làm sau.
+- **Khí Linh, tới Thức I** (công tắc `linh`, `linh.satthuong`, `linh.chieu`), chi tiết ở nhật ký bản 1.4.6:
+  - 15 loại hồn: 12 món huyền thoại và ba nhóm đồ thường; hồn đi theo người chơi, không nằm trên món.
+  - Vũ khí +0,5 % sát thương lên quái mỗi cấp, trần 15 %; giáp và khiên giảm 0,2 % sát thương nhận mỗi cấp, trần chung 0,12.
+  - Hồn huyền thoại cấp 10 trả 150 Tàn Tinh để lên trần cấp 20 và mở chiêu hồi 30 giây.
+- **Mái Ấm, bản lõi** (công tắc `maiam`, `maiam.nep`, `maiam.vang`, `maiam.khach`), chi tiết ở nhật ký bản 1.4.7:
+  - Nhận một bếp lửa trại làm lò của nhà, đo 14 nhóm nội thất và nâng lò 10 bậc.
+  - Nghỉ quanh lò để đầy bình Hơi Ấm, rồi dùng cho một trong bốn Nếp lúc đi cày.
+  - Có chuyện nhà, 9 người khách ghé, món khoe và lời nhắn.
+- **Cổ Sử, Tập Một** (công tắc `cosu`, `cosu.phap`), chi tiết ở nhật ký bản 1.4.8:
+  - 12 vụ án viết lên các di tích có thật trong Overworld, với bốn kiểu suy luận.
+  - Cầm chổi đào chứng cứ, nộp lời luận ba vế, tính ra chỗ chôn và mở hòm để khép vụ; thưởng Tàn Tinh.
+  - Vụ khép rồi thì đất quanh đó chạy luật của một trong bốn nước xưa.
+- **Khung boss 1.5 và 12 boss** (công tắc `boss15` cùng `boss15.vang`, `boss15.khung`, `boss15.loi`, `boss15.choang`, `boss15.ngaunhien`, `boss15.pha`, và `thoiquen`), chi tiết ở nhật ký bản 1.4.3 và 1.4.4:
+  - 12 boss có lời mới giọng phản diện lúc ra mắt, đổi giai đoạn và thua, mỗi boss một màu lời. Phần này có hiệu lực ngay, không theo công tắc; `boss15.loi` chỉ mở thêm lời cho các lúc khác.
+  - Ba tính khí, 2-3 biến thể mỗi chiêu, đòn giả từ giai đoạn 2, khoảng thở 3-6 giây và một cách phá riêng cho mỗi boss.
+  - Choáng 4-6 giây, sau đó miễn choáng 45 giây; boss nhớ thói quen né và dùng lại với xác suất không quá 70 %.
+- **Phần chỉ-server của đợt đầu** (công tắc `g3.bosssang`, `g4.naptruoc`, `rune`, bật sẵn), chi tiết ở nhật ký bản 1.4.1:
+  - Cường Hoá tới +10; dòng giảm sát thương của đá rune có tác dụng trở lại, tổng không quá 30 %.
+  - Boss và raid thưởng sách và đá; chuông raid sáng lại sau 10 ngày, mỗi raid đã đánh lâu thêm 2 ngày, tối đa 30 ngày.
+  - Trùm raid phát sáng theo màu riêng; dịch chuyển nạp sẵn 7×7 chunk quanh đích.
+
+- Chưa có trong 1.5.0, sẽ ra ở các bản 1.5.x sau: Cửu Đạo, Đất Biết Hát, Vực Không Đáy, các boss mới và gói client 1.5 (khối, mô hình, HUD mới).
+
+### Thay đổi
+- Server: phần mở lượt của bộ viết sử Cổ Sử chia ra nhiều nhịp; phép lọc "di tích dùng được" được nhớ lại thay vì tính lại mỗi lần mở màn.
+- Gói client: gỡ mod Shut Up Dead Entities; tắt phần chạy hạt trên nhiều luồng của Particle Core; hạ nhịp lệnh của BuildPrint khi dán công trình trên server từ 20 còn 1 lệnh mỗi nhịp. Ba thứ này bị nghi làm văng game ở máy người chơi. Nhịp của BuildPrint đặt theo địa chỉ server: tự dựng server thì đổi địa chỉ mẫu trong `them-client/config/voxelsprout/command_pace.json` thành địa chỉ của bạn.
+- Bộ cài: tự cài thêm cho MultiMC và PolyMC; với Modrinth App, CurseForge App và ATLauncher thì chỉ đường nhập tay.
+- Bộ cài: đặt card đồ hoạ mạnh cho Java của các launcher nếu người dùng chưa tự chọn; shader tắt sẵn trên mọi máy; máy mới nhận sẵn tầm nhìn và mức hạt vừa phải; bản sao lưu cấu hình launcher gốc chỉ ghi một lần.
+- Bộ cài: với launcher chính thức chưa từng cài gói này, bản chơi mới nằm ở `.minecraft\home\Server-DQ`; thế giới, mod và cài đặt sẵn có trong `.minecraft` để yên và không hiện trong bản chơi mới.
+- Trang quản trị: tab Thế giới có mục "Sinh trước đất". Mục này gọi một lệnh chưa có trong mod 1.5.0, chỉ dùng được từ bản sau.
+- Worker: log lúc có người vào game ghi thêm mã vùng mạng gần người chơi và nơi Worker chạy, để tìm chặng gây trễ; không ghi địa chỉ IP.
+- Công cụ: sửa bốn bài tự kiểm nhạy thời điểm; thêm công cụ tìm bảng rơi đồ bị thiếu (`tools/kiem_loot_thieu.py`).
+
+### Sửa lỗi
+- Rương và quái của Dungeons and Taverns, Hopo Mineshaft và Redstone Golem gọi 21 bảng rơi đồ không có trong mod gốc nên ra rỗng; nay có đủ bảng (datapack `bangroi`).
+- Worker: khôi phục bản lưu bị đứt giữa chừng thì dừng hẳn tiến trình giải nén cũ trước khi thử bản khác.
+- Worker: lần dọn bản lưu bị lỗi giữa chừng thì lần sau xoá nốt phần còn lại.
+- Trang quản trị: chuyển kho đồ đọc lại kho sau khi xác nhận, có gì đổi thì không chuyển.
+- Trang quản trị: ô số để trống ở phần Cài đặt không còn bị gửi thành 0.
+- Bản đồ: tải bảng cấp khó của công trình hỏng thì thử lại.
+- Các lỗi đã sửa ở những bản 1.4.x (xem từng nhật ký) đều nằm trong bản gom này.
+
+### Thông số kỹ thuật
+
+Cột "Trước" là 1.4.8, không phải 1.3.0 (bản đang chạy trên server), vì nhật ký không cho đủ số công tắc của 1.3.0.
+
+| Thông số | Trước (1.4.8) | Sau (1.5.0) |
+|---|---|---|
+| the-darkness | 1.4.8 | 1.5.0 |
+| Công tắc | 52 | 52 (không thêm mục mới) |
+| Tệp cấu hình mới qua các bản 1.4.3-1.4.8 | `dq-tai.json`, `dq-khu.json`, `dq-linh.json`, `dq-maiam.json`, `dq-cosu.json` | như trước |
+| Tệp mới trong thế giới (chỉ khi bật hệ tương ứng) | `quantri/thuocbai.json`, `quantri/khu.json`, `quantri/anh-dem/`, `quantri/maiam.json`, `quantri/cosu.json`, `quantri/cosu-ditich.json` | như trước |
+| Minecraft · Fabric loader | 26.4.1 · 0.20.1 | 26.4.1 · 0.20.1 |
+| RAM · loại máy chứa | 8G · standard-4 | 8G · standard-4 |
+
+22 công tắc mới của 1.5, tắt sẵn, cộng dồn qua các bản:
+
+| Bản | Công tắc |
+|---|---|
+| 1.4.3 | `suattai`, `boss15`, `boss15.vang`, `boss15.khung`, `boss15.loi` |
+| 1.4.4 | `thoiquen`, `boss15.choang`, `boss15.ngaunhien`, `boss15.pha` |
+| 1.4.5 | `anhdem`, `khu`, `khu.quai`, `khu.phuc` |
+| 1.4.6 | `linh`, `linh.satthuong`, `linh.chieu` |
+| 1.4.7 | `maiam`, `maiam.nep`, `maiam.vang`, `maiam.khach` |
+| 1.4.8 | `cosu`, `cosu.phap` |
+
+### Ghi chú kỹ thuật
+- Mở dần: mỗi hệ bật bằng công tắc riêng, nên mở từng hệ cách nhau khoảng một tuần. Thứ tự gợi ý: Màn Đêm cùng Khí Linh (Tàn Tinh để thức tỉnh cần Màn Đêm, hoặc Cổ Sử từ 1.4.8), rồi Mái Ấm, rồi Cổ Sử.
+- Trong khung boss, `boss15.pha` chỉ nên bật cùng `boss15.loi`; `boss15.ngaunhien` kèm `thoiquen` thì boss mới dùng thói quen.
+- Sát thương: không hệ nào cộng sát thương đòn đánh ngoài những gì từng nhật ký đã nêu. Màn Đêm có phúc vùng sáng và Đèn Lồng; Khí Linh có sức của hồn và chiêu; lớp hệ số chung giữ tổng không quá 50 % khi gây và 25 % khi chịu, người đánh người không đổi. Mái Ấm không cộng và không giảm sát thương. Luật của Cổ Pháp không cộng sát thương gây ra hay giảm sát thương của đòn đánh; riêng Dốc Quen làm cú rơi nhẹ hơn.
+- Chưa thử với người chơi thật:
+  - Màn Đêm: bấm chuột phải vào Rễ và đèn, chữ trên màn hình, cảm giác của ba cách dọn.
+  - Khí Linh: nhịp lên cấp, cảm giác 12 chiêu, cách kích bằng Shift.
+  - Mái Ấm: hình và tên nổi của khách, bấm chuột phải vào khách và lò, chữ trên ba màn, nhịp nghỉ và cày.
+  - Cổ Sử: hình hố và hòm, cảm giác bấm chổi, chữ trên năm màn, độ khó 12 vụ, việc tính ra chỗ chôn ngoài thực địa, cảm giác tám luật.
+
+---
 
 ## v1.4.8 · 2026-12-28
 

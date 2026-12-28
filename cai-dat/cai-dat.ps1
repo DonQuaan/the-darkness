@@ -71,23 +71,32 @@ function DatDong($f, $dat) { # sửa/thêm các dòng khoá=giá trị, giữ ng
 }
 function TienTrinh { # chỉ Minecraft và launcher, không đụng chương trình Java khác
 	if ($Thu) { return @() }
-	@(Get-CimInstance Win32_Process -Filter "Name='java.exe' or Name='javaw.exe' or Name like '%prismlauncher%' or Name like '%tlauncher%' or Name like '%legacylauncher%' or Name='MinecraftLauncher.exe' or Name='Minecraft.exe'" |
-		Where-Object { $_.Name -notmatch '^javaw?\.exe$' -or "$($_.CommandLine) $($_.ExecutablePath)" -match 'net\.minecraft|KnotClient|prismlauncher|multimc|legacylauncher|tlauncher|\\\.minecraft' })
+	@(Get-CimInstance Win32_Process -Filter "Name='java.exe' or Name='javaw.exe' or Name like '%prismlauncher%' or Name='MultiMC.exe' or Name='polymc.exe' or Name like '%tlauncher%' or Name like '%legacylauncher%' or Name='MinecraftLauncher.exe' or Name='Minecraft.exe'" |
+		Where-Object { $_.Name -notmatch '^javaw?\.exe$' -or "$($_.CommandLine) $($_.ExecutablePath)" -match 'net\.minecraft|KnotClient|prismlauncher|multimc|polymc|legacylauncher|tlauncher|\\\.minecraft' })
 }
-function TimPrism($chay) {
+# Prism, MultiMC và PolyMC cùng một định dạng bản chơi (instance.cfg + mmc-pack.json), khác tên tệp cấu hình và chỗ cài.
+# MultiMC và PolyMC bản giải nén để mọi thứ cạnh tệp exe nên tìm thêm theo tiến trình đang mở và mấy chỗ hay giải nén.
+function TimMMC($chay, $loai) {
+	$nguoi = $env:USERPROFILE
+	$mau = @{
+		Prism = @{ Cfg = 'prismlauncher.cfg'; Exe = 'prismlauncher.exe'; Goc = @((Join-Path $env:APPDATA 'PrismLauncher')) }
+		MultiMC = @{ Cfg = 'multimc.cfg'; Exe = 'MultiMC.exe'; Goc = @("$env:LOCALAPPDATA\Programs\MultiMC", "$env:APPDATA\MultiMC", "$nguoi\MultiMC", "$nguoi\Desktop\MultiMC", "$nguoi\Downloads\MultiMC", "$nguoi\Downloads\mmc-stable-win32\MultiMC", "$env:SystemDrive\MultiMC") }
+		PolyMC = @{ Cfg = 'polymc.cfg'; Exe = 'polymc.exe'; Goc = @((Join-Path $env:APPDATA 'PolyMC'), "$env:LOCALAPPDATA\Programs\PolyMC") }
+	}[$loai]
 	$goc = New-Object Collections.Generic.List[string]
-	$goc.Add((Join-Path $env:APPDATA 'PrismLauncher'))
-	foreach ($p in $chay) { if ($p.Name -match 'prismlauncher' -and $p.ExecutablePath) { $goc.Add([IO.Path]::GetDirectoryName($p.ExecutablePath)) } }
+	$goc.AddRange([string[]]$mau.Goc)
+	foreach ($p in $chay) { if ($p.Name -eq $mau.Exe -and $p.ExecutablePath) { $goc.Add([IO.Path]::GetDirectoryName($p.ExecutablePath)) } }
 	foreach ($g in ($goc | Select-Object -Unique)) {
-		$cfg = Join-Path $g 'prismlauncher.cfg'
+		$cfg = Join-Path $g $mau.Cfg
 		if (-not (CoTep $cfg)) { continue }
-		$ins = (DocCauHinh $cfg)['InstanceDir']
+		$d = DocCauHinh $cfg
+		$ins = $d['InstanceDir']
 		if (-not $ins) { $ins = 'instances' }
 		if (-not [IO.Path]::IsPathRooted($ins)) { $ins = Join-Path $g $ins }
-		$exe = @($chay | Where-Object { $_.Name -eq 'prismlauncher.exe' } | ForEach-Object ExecutablePath) + @(
-			(Join-Path $g 'prismlauncher.exe'), (Join-Path $env:LOCALAPPDATA 'Programs\PrismLauncher\prismlauncher.exe'), (Join-Path $env:ProgramFiles 'PrismLauncher\prismlauncher.exe')) |
+		$exe = @($chay | Where-Object { $_.Name -eq $mau.Exe } | ForEach-Object ExecutablePath) + @(
+			(Join-Path $g $mau.Exe), (Join-Path $env:LOCALAPPDATA "Programs\PrismLauncher\$($mau.Exe)"), (Join-Path $env:ProgramFiles "PrismLauncher\$($mau.Exe)")) |
 			Where-Object { CoTep $_ } | Select-Object -First 1
-		return @{ Ins = $ins.Replace('/', '\'); Exe = $exe }
+		return @{ Loai = $loai; Ins = $ins.Replace('/', '\'); Exe = $exe; CauHinh = $d; Java = @((Join-Path $g 'java'), $d['JavaPath']) }
 	}
 }
 function TimThuMucGame { # Legacy, TLauncher và launcher dùng .minecraft
@@ -174,9 +183,12 @@ function DatGoi($game, $goi, $kho) {
 		[IO.File]::Copy((Join-Path $kho $t.sha512.Substring(0, 40)), $d, $true); $moi++
 	}
 	foreach ($t in $goi.files) { if (-not (CoTep (Join-Path $game $t.path.Replace('/', '\')))) { throw "Thiếu $($t.path). Phần mềm diệt virus có thể đã chặn." } }
+	MacDinhMoi $game $goi
 	BatGoiHinh $game $goi
 	DatShader $game
 	BoNhoe $game
+	HatMotLuong $game
+	NhipLenh $game
 	ThemServer (Join-Path $game 'servers.dat')
 	Noi "   Giữ $giu, thêm $moi mod.$(if ($dem) { " $dem mod cũ được cất ở mods-cu." })" Green
 }
@@ -199,25 +211,70 @@ function BatGoiHinh($game, $goi) { # gói hình bắt buộc của server (nếu
 	function Mang($ten, $a) { $ten + ':[' + (($a | ForEach-Object { ConvertTo-Json "$_" }) -join ',') + ']' }
 	Ghi $f (((@($dong | Where-Object { $_ -notmatch '^(incompatibleR|r)esourcePacks:' }) + (Mang 'resourcePacks' $tat) + (Mang 'incompatibleResourcePacks' $lech)) -join "`n") + "`n")
 }
-function CardRoi { # máy có card đồ hoạ rời thì bật shader đẹp, card tích hợp thì để tắt cho khỏi giật
-	try { [bool](Get-CimInstance Win32_VideoController | Where-Object { $_.Name -match 'GeForce|RTX|GTX|Quadro|Radeon (RX|Pro)|Arc\(TM\) [AB]\d' }) } catch { $false }
-}
 function BoNhoe($game) { # gói trước để mức gốc của mod: còn 3 tim trở xuống thì màn hình nhoè theo nhịp tim, che mất chữ lúc gục. Người chơi đã tự chỉnh thì để yên
 	$f = Join-Path $game 'config\enhancedvisuals-client.json'
 	if (-not (CoTep $f)) { return }
 	$cu = [IO.File]::ReadAllText($f); $moi = $cu -replace '("heartbeatBlurIntensity"\s*:\s*)50(\.0+)?(?=\s*[,}])', '${1}0.0'
 	if ($moi -cne $cu) { Ghi $f $moi }
 }
-function DatShader($game) { # chỉ đặt khi người chơi chưa tự chọn shader nào
+# Hai hàm dưới sửa tệp mod đã tự sinh trên máy cài từ trước (bộ cài không chép đè cấu hình). Làm một lần (.dq), sau đó người chơi chỉnh lại thì để yên
+function HatMotLuong($game) { # particle_core chạy hạt trên nhiều luồng: nghi làm văng game (phân tích log 27/12)
+	$f = Join-Path $game 'config\particle_core_disabled_optimizations_v2.json'
+	if (-not (CoTep $f) -or (CoTep "$f.dq")) { return }
+	try {
+		$c = Doc $f | ConvertFrom-Json
+		$ds = @($c.disableOptimizations | Where-Object { $_ -and $_ -ne 'NONE' })
+		if ($ds -notcontains 'ASYNC') {
+			$c | Add-Member disableOptimizations @($ds + 'ASYNC') -Force
+			Ghi $f ($c | ConvertTo-Json -Depth 8)
+		}
+		Ghi "$f.dq" 'da tat tick hat nhieu luong'
+	} catch { Noi '   Không đọc được cấu hình particle_core, để nguyên.' Yellow }
+}
+function NhipLenh($game) { # BuildPrint dán bằng lệnh mặc định 20 lệnh mỗi nhịp, dễ làm văng: hạ về 1 cho server này
+	$f = Join-Path $game 'config\voxelsprout\command_pace.json'
+	if (-not (CoTep $f) -or (CoTep "$f.dq")) { return }
+	try {
+		$c = Doc $f | ConvertFrom-Json
+		$m = $c.'example.com'
+		if (-not $m -or $m.reader -lt 2 -or $m.opPerTick -gt 1) {
+			$moi = [ordered]@{ opPerTick = 1; costFactor = $(if ($m.costFactor -ge 1) { [int]$m.costFactor } else { 1 }); reader = 2; shortCommands = [bool]$m.shortCommands }
+			$c | Add-Member 'example.com' ([pscustomobject]$moi) -Force
+			Ghi $f ($c | ConvertTo-Json -Depth 8)
+		}
+		Ghi "$f.dq" 'da ha nhip lenh'
+	} catch { Noi '   Không đọc được nhịp lệnh của BuildPrint, để nguyên.' Yellow }
+}
+function DatShader($game) { # shader TẮT sẵn cho mọi máy, ai thích thì tự bật (phím K); đã chọn gì rồi thì để yên
 	$f = Join-Path $game 'config\iris.properties'
-	if (-not (CoTep $f)) { return }
-	$d = DocCauHinh $f; $goc = 'ComplementaryUnbound_r5.10.1.zip'
-	if ($d['shaderPack'] -and $d['shaderPack'] -ne $goc) { return }
-	if ($d['shaderPack'] -eq $goc -and (CoTep "$f.dq")) { return } # đã đặt lần trước, người chơi có thể đã tắt bật theo ý mình
-	$bat = CardRoi
-	DatDong $f ([ordered]@{ shaderPack = $goc; enableShaders = "$bat".ToLower() })
-	Ghi "$f.dq" 'da dat shader mac dinh'
-	Noi $(if ($bat) { '   Đã bật shader Complementary (máy có card rời). Đổi hoặc tắt: Options > Video Settings > Shader Packs.' } else { '   Máy dùng card tích hợp nên shader đang tắt. Muốn thử: Options > Video Settings > Shader Packs, chọn LIGHT-Shaders.' })
+	if (-not (CoTep $f) -or (DocCauHinh $f)['shaderPack']) { return }
+	DatDong $f ([ordered]@{ shaderPack = 'ComplementaryUnbound_r5.10.1.zip'; enableShaders = 'false' })
+}
+function MacDinhMoi($game, $goi) { # máy mới (chưa có options.txt): tầm nhìn, hạt như khi nhập .mrpack. Máy đã chơi thì không đụng
+	$f = Join-Path $game 'options.txt'
+	if ((CoTep $f) -or -not $goi.tuyChonMoi) { return }
+	Ghi $f ((@($goi.tuyChonMoi) -join "`n") + "`n")
+}
+# Laptop hai card: Windows hay chạy javaw.exe bằng card tích hợp. Ghi đúng giá trị mà Settings > Display > Graphics ghi khi chọn High performance
+# (2 = DXGI_GPU_PREFERENCE_HIGH_PERFORMANCE). Java nào người dùng đã chọn rồi thì giữ nguyên. Máy một card thì Windows bỏ qua.
+function CardManh($goc) {
+	$khoa = if ($env:DQ_GPU_KHOA) { $env:DQ_GPU_KHOA } elseif ($Thu) { return } else { 'HKCU:\Software\Microsoft\DirectX\UserGpuPreferences' }
+	$ds = New-Object Collections.Generic.List[string]
+	foreach ($g in ($goc | Where-Object { $_ } | ForEach-Object { $_.Replace('/', '\') } | Select-Object -Unique)) {
+		if ($g -like '*\javaw.exe') { if (CoTep $g) { $ds.Add($g) } }
+		elseif (CoThuMuc $g) { Get-ChildItem -LiteralPath $g -Filter javaw.exe -Recurse -Depth 6 -File -ErrorAction SilentlyContinue | ForEach-Object { $ds.Add($_.FullName) } }
+	}
+	$moi = 0; $da = 0
+	try {
+		if (-not (Test-Path -LiteralPath $khoa)) { [void](New-Item -Path $khoa -Force) }
+		$co = @((Get-Item -LiteralPath $khoa).GetValueNames())
+		foreach ($e in ($ds | Sort-Object -Unique)) {
+			if ($co -contains $e) { $da++; continue }
+			[void](New-ItemProperty -LiteralPath $khoa -Name $e -Value 'GpuPreference=2;' -PropertyType String); $moi++
+		}
+	} catch { Noi '   Không đặt được card đồ hoạ. Đặt tay: Settings > System > Display > Graphics, thêm javaw.exe, chọn High performance.' Yellow; return }
+	if ($moi) { Noi "   Đã bảo Windows chạy Java của game bằng card mạnh ($moi tệp javaw.exe)." }
+	elseif (-not $da) { Noi '   Chưa thấy Java của launcher. Laptop hai card: mở game một lần rồi chạy lại file này.' Yellow }
 }
 function ThemServer($f) { # servers.dat là NBT không nén: chèn example.com vào đầu danh sách
 	function Chu($s) { $b = $Utf8.GetBytes($s); [byte[]](@([byte]($b.Length -shr 8), [byte]($b.Length -band 255)) + $b) }
@@ -253,24 +310,28 @@ function CanDatRam([int]$cu, [int]$ram) {
 # đã cài bộ này: jar đường hầm của gói cũ hoặc jar gộp The Darkness
 function CoGoi($mods) { [bool](@([IO.Directory]::GetFiles($mods, 'duongham-*.jar')) + @([IO.Directory]::GetFiles($mods, 'the-darkness-*.jar'))).Count }
 
-function CaiPrism($prism, $goi, $kho, $ram) {
+function CaiMMC($mmc, $goi, $kho, $ram) {
 	$chon = $null
-	if (CoThuMuc $prism.Ins) { # đang có bản chơi server này thì cập nhật chính nó, giữ phím tắt, bản đồ, shader
-		$chon = [IO.Directory]::GetDirectories($prism.Ins) | Where-Object { CoTep "$_\instance.cfg" } | ForEach-Object {
+	if (CoThuMuc $mmc.Ins) { # đang có bản chơi server này thì cập nhật chính nó, giữ phím tắt, bản đồ, shader
+		$chon = [IO.Directory]::GetDirectories($mmc.Ins) | Where-Object { CoTep "$_\instance.cfg" } | ForEach-Object {
 			$m = @("$_\minecraft\mods", "$_\.minecraft\mods") | Where-Object { CoThuMuc $_ } | Select-Object -First 1
 			if ($m -and (CoGoi $m)) { @{ D = $_; T = [long]"0$((DocCauHinh "$_\instance.cfg")['lastLaunchTime'])" } }
 		} | Sort-Object { $_.T } -Descending | Select-Object -First 1 | ForEach-Object { $_.D }
 	}
 	if (-not $chon) {
-		$chon = Join-Path $prism.Ins $MaBan
+		$chon = Join-Path $mmc.Ins $MaBan
 		if (-not (CoTep "$chon\instance.cfg")) { Ghi "$chon\instance.cfg" "[General]`nConfigVersion=1.3`nInstanceType=OneSix`nname=The Darkness (example.com)`n" }
 	}
 	if ((DocCauHinh "$chon\instance.cfg")['name'] -eq 'Server bạn bè (example.com)') { DatDong "$chon\instance.cfg" ([ordered]@{ name = 'The Darkness (example.com)' }) }
 	$pack = "$chon\mmc-pack.json"
 	$cu = if (CoTep $pack) { Doc $pack | ConvertFrom-Json } else { $null }
 	$ban = @{}; if ($cu) { foreach ($c in $cu.components) { $ban[$c.uid] = $c.version } }
-	if ($ban['net.minecraft'] -ne $goi.minecraft -or $ban['net.fabricmc.fabric-loader'] -ne $goi.fabric) {
-		Ghi $pack (@{ formatVersion = 1; components = @(@{ uid = 'net.minecraft'; version = $goi.minecraft; important = $true }, @{ uid = 'net.fabricmc.fabric-loader'; version = $goi.fabric }) } | ConvertTo-Json -Depth 5)
+	$mmcThem = $mmc.Loai -ne 'Prism' # Fabric loader cần intermediary; Prism tự thêm, hai launcher kia thì khai sẵn
+	if ($ban['net.minecraft'] -ne $goi.minecraft -or $ban['net.fabricmc.fabric-loader'] -ne $goi.fabric -or ($mmcThem -and $ban['net.fabricmc.intermediary'] -ne $goi.minecraft)) {
+		$phan = @(@{ uid = 'net.minecraft'; version = $goi.minecraft; important = $true })
+		if ($mmcThem) { $phan += @{ uid = 'net.fabricmc.intermediary'; version = $goi.minecraft; dependencyOnly = $true } }
+		$phan += @{ uid = 'net.fabricmc.fabric-loader'; version = $goi.fabric }
+		Ghi $pack (@{ formatVersion = 1; components = $phan } | ConvertTo-Json -Depth 5)
 	}
 	$d = DocCauHinh "$chon\instance.cfg"
 	if ($d['OverrideMemory'] -ne 'true' -or (CanDatRam "0$($d['MaxMemAlloc'])" $ram)) { DatDong "$chon\instance.cfg" ([ordered]@{ OverrideMemory = 'true'; MinMemAlloc = 1024; MaxMemAlloc = $ram }) }
@@ -278,12 +339,21 @@ function CaiPrism($prism, $goi, $kho, $ram) {
 	$co = "$($d['JvmArgs'])".Trim('"')
 	if (-not $co.Contains($CoGon)) { DatDong "$chon\instance.cfg" ([ordered]@{ OverrideJavaArgs = 'true'; JvmArgs = "$co $CoGon".Trim() }) }
 	$game = if ((CoThuMuc "$chon\.minecraft") -and -not (CoThuMuc "$chon\minecraft")) { "$chon\.minecraft" } else { "$chon\minecraft" }
-	Noi "   Prism: $chon"
+	Noi "   $($mmc.Loai): $chon"
 	DatGoi $game $goi $kho
 	[IO.Path]::GetFileName($chon)
 }
 function ThuMucChoi($g, $ten) { switch ($g.Rieng) { 'version' { Join-Path $g.Goc "home\$ten" } 'family' { Join-Path $g.Goc 'home\Server-DQ' } 'true' { Join-Path $g.Goc 'home\Server-DQ' } default { $g.Goc } } }
+function RiengMoi($g) { # launcher chính thức, .minecraft chưa từng cài bộ này: bản chơi dùng thư mục riêng, không đụng mod và cài đặt sẵn có
+	if ($g.CauHinh -or ((CoThuMuc "$($g.Goc)\mods") -and (CoGoi "$($g.Goc)\mods"))) { return $false }
+	foreach ($n in $HoSo) {
+		$pf = Join-Path $g.Goc $n
+		if (CoTep $pf) { try { if ((Doc $pf | ConvertFrom-Json).profiles) { return $true } } catch {} }
+	}
+	$false
+}
 function ModRieng($g) { # thư mục mod dùng chung đang chứa bộ mod khác, chưa từng cài bộ này
+	if (RiengMoi $g) { return $false }
 	$m = Join-Path (ThuMucChoi $g '') 'mods'
 	if ($g.Rieng -in 'version', 'family', 'true' -or -not (CoThuMuc $m)) { return $false }
 	[bool][IO.Directory]::GetFiles($m, '*.jar').Count -and -not (CoGoi $m)
@@ -294,7 +364,8 @@ function CaiThuong($g, $goi, $kho, $ram) {
 	$js = $goi.fabricJson | ConvertTo-Json -Depth 20 | ConvertFrom-Json
 	$js.id = $ten; $js | Add-Member family 'Server-DQ' -Force
 	Ghi "$v\$ten.json" ($js | ConvertTo-Json -Depth 20)
-	$game = ThuMucChoi $g $ten
+	$rieng = RiengMoi $g
+	$game = if ($rieng) { Join-Path $g.Goc 'home\Server-DQ' } else { ThuMucChoi $g $ten }
 	$khai = [bool]$g.CauHinh # đã khai bản chơi với một launcher chưa
 	if ($g.CauHinh) {
 		$dat = [ordered]@{ 'login.version' = GhiJava $ten }
@@ -307,9 +378,11 @@ function CaiThuong($g, $goi, $kho, $ram) {
 		try {
 			$p = Doc $pf | ConvertFrom-Json
 			if ($p.profiles) {
-				[IO.File]::Copy($pf, "$pf.truoc-dq", $true)
+				if (-not (CoTep "$pf.truoc-dq")) { [IO.File]::Copy($pf, "$pf.truoc-dq") } # giữ bản TRƯỚC khi cài, chạy lại không đè
 				$gio = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
-				$p.profiles | Add-Member $MaBan ([pscustomobject]@{ name = 'The Darkness (example.com)'; type = 'custom'; created = $gio; lastUsed = $gio; lastVersionId = $ten; javaArgs = "-Xmx${ram}M $CoGon" }) -Force
+				$ho = [pscustomobject]@{ name = 'The Darkness (example.com)'; type = 'custom'; created = $gio; lastUsed = $gio; lastVersionId = $ten; javaArgs = "-Xmx${ram}M $CoGon" }
+				if ($rieng) { $ho | Add-Member gameDir ([IO.Path]::GetFullPath($game)) }
+				$p.profiles | Add-Member $MaBan $ho -Force
 				Ghi $pf ($p | ConvertTo-Json -Depth 20)
 				$khai = $true
 			}
@@ -332,6 +405,19 @@ function LoiTat($exe, $dat) { # Shell.Application vì WScript.Shell hỏng khi �
 	$f
 }
 
+# Launcher giữ danh sách bản chơi trong cơ sở dữ liệu hoặc định dạng riêng: ghi tệp vào không nhận, nên chỉ chỉ đường nhập tay
+function TimNhapTay {
+	$ra = @()
+	if (CoTep "$env:APPDATA\ModrinthApp\app.db") { $ra += 'Modrinth' }
+	if (CoThuMuc "$env:USERPROFILE\curseforge\minecraft\Instances") { $ra += 'CurseForge' }
+	if (CoThuMuc "$env:APPDATA\ATLauncher\instances") { $ra += 'ATLauncher' }
+	$ra
+}
+function NoiNhapTay($ds) {
+	$trang = "$Goc/#launcher-khac"
+	foreach ($t in $ds) { Noi "Thấy $(if ($t -eq 'Modrinth') { 'Modrinth App' } elseif ($t -eq 'CurseForge') { 'CurseForge App' } else { $t }): bộ cài không tự thêm được vào đó. Cách nhập tay: $trang" Yellow }
+}
+
 function Chinh {
 	Noi 'CÀI MOD VÀO SERVER example.com' White
 	if ([Environment]::OSVersion.Version.Major -lt 10) { throw 'Cần Windows 10 trở lên (Minecraft bản này không chạy trên Windows cũ hơn).' }
@@ -340,10 +426,13 @@ function Chinh {
 
 	Buoc '1/4 Tìm Minecraft trên máy'
 	$chay = @(TienTrinh)
-	$prism = TimPrism $chay; $khac = TimThuMucGame
-	if ($prism) { Noi '   Thấy Prism Launcher.' }
+	$java = @($chay | ForEach-Object { $_.ExecutablePath } | Where-Object { $_ -like '*\javaw.exe' }) # Java đang chạy game, ghi nhớ trước khi tắt
+	$mmcs = @('Prism', 'MultiMC', 'PolyMC' | ForEach-Object { TimMMC $chay $_ } | Where-Object { $_ }); $khac = TimThuMucGame
+	foreach ($m in $mmcs) { Noi "   Thấy $($m.Loai)." }
 	foreach ($g in $khac) { Noi "   Thấy thư mục game $($g.Goc)" }
-	if (-not $prism -and -not $khac.Count) {
+	$tay = TimNhapTay
+	if (-not $mmcs -and -not $khac.Count) {
+		if ($tay) { NoiNhapTay $tay; throw 'Máy chỉ có launcher phải nhập tay (xem các dòng trên).' }
 		if (-not $Thu) { Start-Process 'https://prismlauncher.org/download/windows/'; Start-Process 'https://llaun.ch/' }
 		throw 'Máy chưa có launcher. Mình vừa mở trang tải Prism và Legacy: cài một cái, đăng nhập, mở nó lên một lần, rồi chạy lại file này. Prism và launcher chính thức cần tài khoản Microsoft có Minecraft, không có thì dùng Legacy.'
 	}
@@ -359,7 +448,7 @@ function Chinh {
 	}
 	$kho = Join-Path $env:LOCALAPPDATA 'dq-cai-mod'
 	$san = New-Object Collections.Generic.List[string]
-	if ($prism -and (CoThuMuc $prism.Ins)) { foreach ($i in [IO.Directory]::GetDirectories($prism.Ins)) { $san.Add("$i\minecraft"); $san.Add("$i\.minecraft") } }
+	foreach ($m in $mmcs) { if (CoThuMuc $m.Ins) { foreach ($i in [IO.Directory]::GetDirectories($m.Ins)) { $san.Add("$i\minecraft"); $san.Add("$i\.minecraft") } } }
 	foreach ($g in $khac) { $san.Add($g.Goc); if (CoThuMuc "$($g.Goc)\home") { $san.AddRange([IO.Directory]::GetDirectories("$($g.Goc)\home")) } }
 	DungLai @($goi.files) $kho $san
 	TaiVe @($goi.files) $kho
@@ -388,21 +477,38 @@ function Chinh {
 	# đo 24/12 (194 mod, tầm nhìn 16, đi 24 vùng đất mới): 3 GB vẫn đủ, sau dọn còn 1,6-2,8 GB; để dư nửa GB
 	$ram = if ($may -ge 15) { 6144 } elseif ($may -ge 11) { 4608 } else { 3584 }
 	if ($may -lt 11) { Noi "   Máy có $may GB RAM: đóng bớt trình duyệt khi chơi, giảm tầm nhìn xuống 8." Yellow }
-	$ma = $null; $loi = @()
-	if ($prism) { try { $ma = CaiPrism $prism $goi $kho $ram } catch { $loi += "Prism: $($_.Exception.Message)" } }
+	$ma = $null; $prism = $null; $daMMC = @(); $loi = @()
+	foreach ($m in $mmcs) {
+		try {
+			$ban = CaiMMC $m $goi $kho $ram
+			$daMMC += @{ M = $m; Ban = $ban }
+			if ($m.Loai -eq 'Prism') { $prism = $m; $ma = $ban }
+		} catch { $loi += "$($m.Loai): $($_.Exception.Message)" }
+	}
 	$ten = $null; $script:DaKhai = $false
 	foreach ($g in $khac) {
-		if ($ma -and (ModRieng $g)) { Noi "   Để yên $($g.Goc): đang có bộ mod khác. Vào server bằng Prism." Yellow; continue }
+		if ($daMMC -and (ModRieng $g)) { Noi "   Để yên $($g.Goc): đang có bộ mod khác. Vào server bằng $($daMMC[0].M.Loai)." Yellow; continue }
 		try { $ten = CaiThuong $g $goi $kho $ram } catch { $loi += "$($g.Goc): $($_.Exception.Message)" }
 	}
-	if (-not $ma -and -not $ten) { throw ($loi -join "`n") }
+	if (-not $daMMC -and -not $ten) { throw ($loi -join "`n") }
 	foreach ($l in $loi) { Noi "   Bỏ qua $l" Yellow }
 	[IO.Directory]::Delete($kho, $true)
 
+	# Java mà các launcher tự tải về
+	$java += @("$env:LOCALAPPDATA\Packages\Microsoft.4297127D64EC6_8wekyb3d8bbwe\LocalCache\Local\runtime", "${env:ProgramFiles(x86)}\Minecraft Launcher\runtime", "$env:APPDATA\.minecraft\runtime", "$env:APPDATA\.tlauncher")
+	foreach ($g in $khac) { $java += "$($g.Goc)\runtime" }
+	foreach ($m in $mmcs) { $java += $m.Java }
+	CardManh $java
+
 	Write-Host ''
-	if ($ma -or $script:DaKhai) { Noi 'XONG! Máy đã đủ mod.' Green } else { Noi 'Đã chép mod nhưng CHƯA thêm được vào launcher nào.' Yellow }
+	if ($daMMC -or $script:DaKhai) { Noi 'XONG! Máy đã đủ mod.' Green } else { Noi 'Đã chép mod nhưng CHƯA thêm được vào launcher nào.' Yellow }
 	if ($script:DaKhai) { Noi "Legacy / launcher khác: mở lên, chọn phiên bản '$ten' (thường đã chọn sẵn), bấm chơi, vào Multiplayer > The Darkness (máy cài từ trước vẫn hiện tên Server bạn bè)." White }
-	elseif (-not $ma) { Noi "Cài Prism, launcher chính thức hoặc Legacy, đăng nhập, mở lên một lần rồi chạy lại file này. Launcher khác: tự chọn phiên bản '$ten'." White }
+	elseif (-not $daMMC) { Noi "Cài Prism, launcher chính thức hoặc Legacy, đăng nhập, mở lên một lần rồi chạy lại file này. Launcher khác: tự chọn phiên bản '$ten'." White }
+	foreach ($x in $daMMC) {
+		if ($x.M.Loai -eq 'MultiMC' -or $x.M.Loai -eq 'PolyMC') { Noi "$($x.M.Loai): mở lên, chọn bản '$($x.Ban)', Edit > Settings > Java chọn Java 25 (chưa có thì tải ở https://adoptium.net), rồi Launch." White }
+		elseif ($x.M.CauHinh['AutomaticJavaSwitch'] -eq 'false' -or $x.M.CauHinh['AutomaticJavaDownload'] -eq 'false') { Noi "Prism đang tắt tự chọn Java: Settings > Java, bật tự nhận và tự tải Java, hoặc chọn Java 25 cho bản '$($x.Ban)'." Yellow }
+	}
+	if ($tay) { NoiNhapTay $tay }
 	if ($ma -and $prism.Exe) {
 		$lk = $null
 		try { $lk = LoiTat $prism.Exe "--launch `"$ma`" --server example.com" } catch { Noi 'Không tạo được biểu tượng ngoài màn hình, bỏ qua.' Yellow }

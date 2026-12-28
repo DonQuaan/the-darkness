@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "nova_structures:chests/ruin_loot_master"
+    }
+   ]
+  }
+ ],
+ "random_sequence": "nova_structures:chests/ruin_loot_7"
+}

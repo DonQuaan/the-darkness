@@ -72,6 +72,17 @@ final class VietSu {
 		List<KichBan.Bo> ds;
 		int i, j;
 		@Nullable Thu thu;
+		/** Nơi chính của kịch bản thứ chinhI; chỉ đổi khi có vụ mới, mà khi đó i cũng đổi. */
+		List<SoSu.DiTich> chinh;
+		int chinhI = -1;
+		// phần mở lượt đang dở: di tích thô, chỉ số đã lọc tới, kết quả lọc
+		List<QuetDiTich.Thay> tho;
+		int k;
+		Predicate<SoSu.DiTich> tranh;
+		BlockPos sinh;
+		Set<String> daDung;
+		List<SoSu.DiTich> loc = new ArrayList<>();
+		boolean daMo;
 	}
 
 	private static @Nullable Luot luot;
@@ -94,6 +105,7 @@ final class VietSu {
 	/** Viết thêm vào sổ cho trước mọi kịch bản còn đặt được. */
 	static void vietThem(long hat, SoSu.So so, List<QuetDiTich.Thay> ds, KiemCho cho) {
 		Luot l = moLuot(hat, so, ds, d -> true, cho);
+		mo(l, System.nanoTime(), Long.MAX_VALUE);
 		boolean con = !l.ds.isEmpty();
 		while (con) con = buoc(l, Integer.MAX_VALUE, Long.MAX_VALUE);
 	}
@@ -102,6 +114,7 @@ final class VietSu {
 	static SoSu.So vietNgat(long hat, List<QuetDiTich.Thay> ds, KiemCho cho, long hanNs, int[] dem) {
 		SoSu.So so = new SoSu.So();
 		Luot l = moLuot(hat, so, ds, d -> true, cho);
+		while (!mo(l, System.nanoTime(), hanNs)) {}
 		boolean con = !l.ds.isEmpty();
 		while (con) {
 			con = buoc(l, NOI_CHINH_MOI_NHIP, hanNs);
@@ -113,16 +126,24 @@ final class VietSu {
 	/** Thử đặt MỘT kịch bản; true = còn việc. */
 	static boolean tiep(MinecraftServer s) {
 		if (!CongTac.bat("cosu") || SoSu.so.ngung) return false;
+		long tu = System.nanoTime();
 		if (luot == null || luot.so != SoSu.so) {
 			ServerLevel w = s.overworld();
 			luot = moLuot(w.getSeed(), SoSu.so, QuetDiTich.dungDuoc(),
 				d -> SoVung.vuong(w, new BlockPos(d.mx, w.getSeaLevel(), d.mz), CauHinh.tranhNha) == null, kiemThat(w));
 		}
+		if (!luot.daMo && (!mo(luot, tu, HAN_NS) || !luot.ds.isEmpty() && System.nanoTime() - tu >= HAN_NS)) return true;
 		int truoc = luot.so.vu.size();
-		boolean con = !luot.ds.isEmpty() && buoc(luot, NOI_CHINH_MOI_NHIP, HAN_NS);
+		boolean con = !luot.ds.isEmpty() && buoc(luot, NOI_CHINH_MOI_NHIP, Math.max(0, HAN_NS - (System.nanoTime() - tu)));
 		if (SoSu.so.vu.size() > truoc) SoSu.luu();
 		if (!con) luot = null;
 		return con;
+	}
+
+	/** Lần gọi tiep tới sẽ làm gì: 0 = bắt đầu lượt mới, 1 = mở tiếp lượt còn dở, 2 = đặt vụ. Cho bài đo. */
+	static int trangThaiLuot() {
+		if (luot == null || luot.so != SoSu.so) return 0;
+		return luot.daMo ? 2 : 1;
 	}
 
 	/** Chỗ chôn thật: chunk đủ, không phải biển (hỏi quần xã từ hạt giống nên không sinh chunk), xa vùng tránh. */
@@ -150,34 +171,49 @@ final class VietSu {
 		return dx * dx + dz * dz;
 	}
 
-	/** Lọc ứng viên, chia kinh đô và nước. Di tích đã có trong sổ giữ nguyên đối tượng, nước, tên. */
+	/** Ghi lại đầu vào; việc lọc và chia nước làm ở mo(). */
 	private static Luot moLuot(long hat, SoSu.So so, List<QuetDiTich.Thay> ds, Predicate<SoSu.DiTich> tranh, KiemCho cho) {
-		BlockPos sinh = QuetDiTich.sinh;
-		Set<String> daDung = tenDaDung(so.vu).keySet();
-		List<SoSu.DiTich> loc = new ArrayList<>();
-		long gan = (long) CauHinh.tranhSinh * CauHinh.tranhSinh, cach = (long) CauHinh.cachDiTich * CauHinh.cachDiTich;
-		for (QuetDiTich.Thay t : ds) {
-			SoSu.DiTich d = so.di.get(QuetDiTich.id(t));
-			if (d == null) d = QuetDiTich.diTich(t);
-			if (cachBinh(d.mx, d.mz, sinh.getX(), sinh.getZ()) < gan || !tranh.test(d)) continue;
-			SoSu.DiTich x = d;
-			// nơi mới không được chen sát nơi đã dùng trong sử
-			if (!daDung.contains(d.id) && daDung.stream().anyMatch(id -> cachBinh(x.mx, x.mz, so.di.get(id).mx, so.di.get(id).mz) < cach)) continue;
-			loc.add(d);
-		}
-		loc.sort(Comparator.<SoSu.DiTich>comparingInt(d -> d.mx).thenComparingInt(d -> d.mz).thenComparing(d -> d.id));
 		Luot l = new Luot();
 		l.hat = hat;
 		l.so = so;
 		l.cho = cho;
+		l.tho = ds;
+		l.tranh = tranh;
+		l.sinh = QuetDiTich.sinh;
+		l.daDung = tenDaDung(so.vu).keySet();
+		return l;
+	}
+
+	/**
+	 * Lọc ứng viên (cắt được giữa chừng, xét hạn mỗi 8 nơi), rồi chia kinh đô và nước. Di tích đã có trong sổ giữ nguyên đối tượng, nước, tên.
+	 * false = còn dở.
+	 */
+	private static boolean mo(Luot l, long tu, long hanNs) {
+		SoSu.So so = l.so;
+		BlockPos sinh = l.sinh;
+		long gan = (long) CauHinh.tranhSinh * CauHinh.tranhSinh, cach = (long) CauHinh.cachDiTich * CauHinh.cachDiTich;
+		for (int dau = l.k; l.k < l.tho.size();) {
+			if (l.k > dau && (l.k - dau) % 8 == 0 && System.nanoTime() - tu >= hanNs) return false;
+			QuetDiTich.Thay t = l.tho.get(l.k++);
+			SoSu.DiTich d = so.di.get(QuetDiTich.id(t));
+			if (d == null) d = QuetDiTich.diTich(t);
+			if (cachBinh(d.mx, d.mz, sinh.getX(), sinh.getZ()) < gan || !l.tranh.test(d)) continue;
+			SoSu.DiTich x = d;
+			// nơi mới không được chen sát nơi đã dùng trong sử
+			if (!l.daDung.contains(d.id) && l.daDung.stream().anyMatch(id -> cachBinh(x.mx, x.mz, so.di.get(id).mx, so.di.get(id).mz) < cach)) continue;
+			l.loc.add(d);
+		}
+		List<SoSu.DiTich> loc = l.loc;
+		loc.sort(Comparator.<SoSu.DiTich>comparingInt(d -> d.mx).thenComparingInt(d -> d.mz).thenComparing(d -> d.id));
+		l.daMo = true;
 		l.ung = new LinkedHashMap<>();
 		for (SoSu.DiTich d : loc) l.ung.put(d.id, d);
 		if (l.ung.size() < CauHinh.toiThieu) {
 			l.ds = List.of();
-			return l;
+			return true;
 		}
 		l.ds = KichBan.tatCa();
-		l.kinhDo = so.kinhDo.isEmpty() ? chiaKinhDo(hat, loc, sinh) : so.kinhDo;
+		l.kinhDo = so.kinhDo.isEmpty() ? chiaKinhDo(l.hat, loc, sinh) : so.kinhDo;
 		for (SoSu.DiTich d : loc) {
 			if (d.nuoc != null) continue;
 			long min = Long.MAX_VALUE;
@@ -189,7 +225,7 @@ final class VietSu {
 				d.nuoc = e.getKey();
 			}
 		}
-		return l;
+		return true;
 	}
 
 	/** Chọn dần điểm xa nhất, bắt đầu từ cái gần điểm sinh nhất; nước nào ở kinh đô nào thì xáo theo hạt. */
@@ -220,8 +256,12 @@ final class VietSu {
 		if (l.i >= l.ds.size()) return false;
 		KichBan.Bo b = l.ds.get(l.i);
 		if (hopLe(b)) {
-			List<SoSu.DiTich> chinh = noiChinh(b, l.ung, l.so.vu);
 			long tu = System.nanoTime();
+			if (l.chinhI != l.i) {
+				l.chinh = noiChinh(b, l.ung, l.so.vu);
+				l.chinhI = l.i;
+			}
+			List<SoSu.DiTich> chinh = l.chinh;
 			for (int n = 0; n < soNoi && (l.thu != null || l.j < chinh.size()); n++) {
 				if (l.thu == null) l.thu = chuanBi(l.hat, b, l.ung, l.so.vu, chinh.get(l.j++));
 				if (l.thu != null) {

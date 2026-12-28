@@ -368,6 +368,7 @@ final class TuKiemCoSuNen {
 
 		lam(TuKiemCoSuNen::loc);
 		lam(TuKiemCoSuNen::chunkMoi);
+		lam(TuKiemCoSuNen::boNho);
 		lam(() -> soVung(w, san));
 		lam(() -> vuong(s, w, san.above(), ai.get()));
 		VIEC.add(i -> i >= 2);
@@ -618,6 +619,48 @@ final class TuKiemCoSuNen {
 		boolean lan2 = QuetDiTich.them(5, -6, List.of(new QuetDiTich.Thay("a:b", 5, -6, t.hop().clone())));
 		kiem("chunk nap them di tich moi: vao so mot lan, nap lai khong nhan doi",
 			!truoc && lan1 && !lan2 && QuetDiTich.kho.ds.size() == 1 && QuetDiTich.chunkDu(5, -6) && !QuetDiTich.chunkDu(6, -6), lan1 + " " + lan2 + " " + QuetDiTich.kho.ds.size());
+	}
+
+	private static void themThu(int cx, int cz) {
+		QuetDiTich.them(cx, cz, List.of(new QuetDiTich.Thay("thu:nho", cx, cz, new int[] {cx * 16, 60, cz * 16, cx * 16 + 8, 70, cz * 16 + 8})));
+	}
+
+	private static void boNho() {
+		int cach = CauHinh.cachDiTich;
+		QuetDiTich.kho = new QuetDiTich.Kho();
+		QuetDiTich.sinh = BlockPos.ZERO;
+		try {
+			QuetDiTich.BANG.put("thu:nho", new QuetDiTich.Ct("Thử", 1, "thap"));
+			themThu(20, 0);
+			int truoc = QuetDiTich.demTinhLoc;
+			var a = QuetDiTich.dungDuoc();
+			var b = QuetDiTich.dungDuoc();
+			kiem("dungDuoc hai lan khong doi kho: lan hai khong tinh lai, cung noi dung", QuetDiTich.demTinhLoc == truoc + 1 && a.size() == 1 && a.equals(b),
+				(QuetDiTich.demTinhLoc - truoc) + " " + a.size());
+			themThu(40, 0);
+			int hai = QuetDiTich.dungDuoc().size();
+			CauHinh.cachDiTich = 400;
+			int mot = QuetDiTich.dungDuoc().size();
+			kiem("them di tich hay doi cachDiTich thi ket qua doi ngay", hai == 2 && mot == 1, hai + " " + mot);
+
+			CauHinh.cachDiTich = cach;
+			// lưới 100 khối, trong bán kính: không cái nào bị loại nên phép lọc khoảng cách chạy nặng nhất.
+			// Đo ba lần trên ba kho mới dựng (lần đầu còn tính cả lúc JVM chưa biên dịch nóng), lấy lần nhanh nhất.
+			int lan = QuetDiTich.demTinhLoc, n = 0;
+			double ms = Double.MAX_VALUE;
+			for (int lap = 0; lap < 3; lap++) {
+				QuetDiTich.kho = new QuetDiTich.Kho();
+				for (int i = 0; i < 5000; i++) themThu((i % 72 - 36) * 100 / 16, (i / 72 - 35) * 100 / 16);
+				long tu = System.nanoTime();
+				n = QuetDiTich.dungDuoc().size();
+				ms = Math.min(ms, (System.nanoTime() - tu) / 1e6);
+			}
+			kiem("tinh that voi 5.000 cong trinh gia khong qua 50 ms", QuetDiTich.kho.ds.size() == 5000 && QuetDiTich.demTinhLoc == lan + 3 && n > 1000 && ms <= 50,
+				ms + " ms, " + n + "/" + QuetDiTich.kho.ds.size());
+		} finally {
+			QuetDiTich.BANG.remove("thu:nho");
+			CauHinh.cachDiTich = cach;
+		}
 	}
 
 	private static void soVung(ServerLevel w, BlockPos san) {

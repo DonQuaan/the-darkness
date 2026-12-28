@@ -106,6 +106,10 @@ body.khoa>#khoaman{display:flex!important;flex-direction:column;gap:10px;max-wid
 <section data-tab="Thế giới">
 <h2>Tình trạng</h2><pre id="world"></pre>
 <div class="row" id="wquick" style="margin-top:8px"></div>
+<h2>Sinh trước đất</h2>
+<p class="dim">Tạo sẵn đất quanh điểm sinh lúc không có ai chơi, để người đi xa đỡ khựng. Cần bật công tắc «sinhchunk» ở tab Công tắc; có người vào thì tự tạm dừng. Thế giới và bản lưu sẽ lớn thêm. Server vắng quá số giờ tự tắt thì tắt, lần bật sau sinh tiếp.</p>
+<div class="row"><label>Bán kính (chunk, 1 chunk = 16 khối) <input type="number" id="srad" min="8" max="320" value="64" required></label><button type="button" id="sbat">Bắt đầu</button><button type="button" id="sdung">Dừng</button><button type="button" id="sxem">Xem tiến độ</button></div>
+<div id="smsg" role="status" style="white-space:pre-wrap"></div>
 <h2>Luật chơi (có hiệu lực ngay)</h2>
 <div class="row" style="margin-bottom:6px"><input type="search" id="rfind" placeholder="tìm luật" aria-label="Tìm luật chơi"></div>
 <div class="wrap"><table><tbody id="rules"></tbody></table></div>
@@ -471,12 +475,28 @@ function drawRules() {
 const act2 = guard(async c => { say(await command(c) ? 'Đã đổi' : $('out').textContent); await rules(); });
 $('rfind').oninput = drawRules;
 
+// ---------- Sinh trước đất (lệnh của mod) ----------
+const sinhDat = guard(async (cmd, silent) => {
+  const j = await api('cmd', { cmd, silent });
+  $('smsg').className = j.ok ? '' : 'bad';
+  $('smsg').textContent = j.output || (j.ok ? '(xong)' : 'Không chạy được lệnh. Server có thể đang chạy bản chưa có lệnh này.');
+});
+$('sbat').onclick = () => {
+  const x = $('srad'); if (!x.checkValidity()) { x.reportValidity(); return; }
+  const r = Number(x.value);
+  if (confirm('Sinh ' + ((2 * r + 1) ** 2).toLocaleString('vi') + ' chunk quanh điểm sinh (bán kính ' + r * 16 + ' khối)?')) sinhDat('dq15-sinhchunk bat ' + r, false);
+};
+$('sdung').onclick = () => sinhDat('dq15-sinhchunk dung', false);
+$('sxem').onclick = () => sinhDat('dq15-sinhchunk xem', true);
+
 // ---------- Cài đặt, sao lưu, lịch sử, mod ----------
 const fields = () => [...$('sf').elements].filter(e => e.name);
 async function settings() { const s = await api('settings'); for (const e of fields()) if (e.type === 'checkbox') e.checked = s[e.name]; else e.value = s[e.name]; }
 $('sf').onsubmit = e => e.preventDefault();
 $('sf').onchange = async e => {
   const x = e.target; if (!x.name) return;
+  // Number('') là 0: ô giờ tự tắt để trống sẽ thành "không bao giờ tắt"
+  if (x.type === 'number' && x.value.trim() === '') { say('Ô này không được để trống'); settings().catch(() => {}); return; }
   if (!x.checkValidity()) { x.reportValidity(); return; }
   try {
     const s = await api('settings', { [x.name]: x.type === 'checkbox' ? x.checked : x.type === 'number' ? Number(x.value) : x.value });
@@ -598,9 +618,23 @@ $('kgo').onclick = async () => {
   const what = chosen.size ? (all ? 'TẤT CẢ ' : '') + chosen.size + ' ô đồ (' + picked() + ' vật phẩm)' + (xp ? ' và toàn bộ XP' : '') : 'toàn bộ XP (không chuyển đồ)';
   if (!confirm('Chuyển ' + what + ' từ ' + from.name + ' sang ' + toName + '?')) return;
   $('kgo').disabled = true; $('kmsg').className = ''; $('kmsg').textContent = 'Đang chuyển…';
+  const chon = [...chosen], daHien = new Map(khoMons().map(m => [m.o, m]));
+  if (chon.length) {
+    // người cho có thể vừa nhặt thêm hay đổi đồ: chỉ chuyển khi mọi món sắp đi đều đã hiện đúng như thế
+    let d;
+    try { d = await api('kho?id=' + encodeURIComponent(from.id)); }
+    catch (e) { $('kmsg').className = 'bad'; $('kmsg').textContent = 'Không đọc lại được kho, chưa chuyển gì: ' + e.message; countKho(); return; }
+    if (khoOf !== from || !$('kho').open) return;
+    const lech = d.khoang.flatMap(k => k.o).some(m => {
+      if (!all && !chon.includes(m.o)) return false;
+      const cu = daHien.get(m.o);
+      return !cu || cu.id !== m.id || cu.ten !== m.ten || m.so > cu.so;
+    });
+    if (lech) { khoData = d; chosen = new Set(); drawKho(); $('kmsg').className = 'bad'; $('kmsg').textContent = 'Kho đã đổi, chưa chuyển gì. Xem lại rồi chọn lại.'; return; }
+  }
   let text = '', bad = false;
   try {
-    const j = await api('kho/chuyen', { tu: from.id, den: to, o: all ? null : [...chosen], xp });
+    const j = await api('kho/chuyen', { tu: from.id, den: to, o: all ? null : chon, xp });
     bad = !j.ok;
     text = j.ok ? 'Đã chuyển ' + j.soMon + ' món từ ' + from.name + ' sang ' + toName + (xp ? ' (kèm XP)' : '') + '.' + (j.conLai ? ' Còn ' + j.conLai + ' món ở lại với ' + from.name + ' vì người nhận hết chỗ.' : '')
       : 'Không chuyển được: ' + (j.loi || 'lỗi không rõ');

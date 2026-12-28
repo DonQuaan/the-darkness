@@ -589,6 +589,13 @@ PHAN_MOI = [
         f"<h3>{len(BAN_VE)} bản vẽ (rộng × cao × dài)</h3>" +
         '<p class="muc">Cài tay thì tải tệp rồi chép vào thư mục <code>schematics</code> trong thư mục game.</p>' +
         ds(*map(muc_ban_ve, BAN_VE))),
+    ("dan-lon", "Dán công trình lớn sao cho khỏi văng", ds(
+        "Nút <b>Paste</b> của BuildPrint chỉ dùng được ở chế độ sáng tạo và người có quyền quản trị. Nó đặt cả công trình bằng hàng loạt lệnh <code>/fill</code>.",
+        "Công trình lớn thì dán <b>từng phần</b>: bật <b>Layer view</b> rồi dán vài lớp một, xong mới dán lớp kế.",
+        "Đứng gần chỗ dán để vùng đó đã nạp. Chỗ bị bỏ sót thì tới gần, chọn <b>Keep</b> rồi Paste lại: chỉ đặt phần còn thiếu, không đặt lại từ đầu.",
+        "Đang dán mà máy khựng thì bấm <b>Cancel</b>; phần đã đặt vẫn còn, <code>/buildprint undo</code> để gỡ.",
+        "Gói đã hạ tốc độ dán ở <b>example.com</b> còn 1 lệnh mỗi nhịp (20 lệnh mỗi giây), nên dán chậm hơn trước. Đừng xoá <code>config/voxelsprout/command_pace.json</code>: xoá là về 20 lệnh mỗi nhịp.",
+        "<b>Máy farm thì đừng dán bằng BuildPrint</b>: server có lệnh dựng máy riêng. Quản trị vào trang quản trị, thẻ <b>Máy farm</b>, để server tự dựng, máy bạn không phải gửi lệnh nào.")),
     ("kho-qua", "Boss, raid khó quá thì sao?", ds(
         f"<b>Lì Đòn</b>: trong một trận, chết từ lần thứ {LI_DON['tuLanChet']} trở đi thì quái trận đó đánh riêng bạn nhẹ dần, mỗi lần {LI_DON['moiLanPhanTram']}%, tối đa {LI_DON['tranPhanTram']}%.",
         f"Đánh một mình thì boss và raid đánh nhẹ hơn {NHE_MOT_MINH}%.",

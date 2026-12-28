@@ -332,11 +332,11 @@ final class TuKiemMaiAmKhach {
 			for (int i = 0; i < inv.getContainerSize(); i++) tui.add(inv.getItem(i).copy());
 			inv.clearContent();
 
+			KhachGhe.goHet(); // lượt ghé và giờ thử lại còn từ trước, khoá theo id lò nên trùng với lò thử
 			Vat.goHet(); // vật của sổ thật: hết bài thì dựng lại
 			tam[0] = Files.createTempDirectory("dq-maiam-khach");
 			SoNha.tep = tam[0].resolve("maiam.json");
 			SoNha.so = new SoNha.So();
-			SoNha.so.phut = 1000;
 			SoNha.daGhi = "";
 			CauHinh.doc(Path.of("khong-co-tep-nay"));
 			KhachGhe.tuNhip = false;
@@ -389,6 +389,8 @@ final class TuKiemMaiAmKhach {
 			KhachGhe.giay(s, 1);
 			kiem("nha khong du 2 loai hop ai, hay chua do: khong co khach", motLoai && GIA.isEmpty(), motLoai + " " + GIA.size());
 
+			// đặt ngay ở đây: đồng hồ phút của DqMaiAm vẫn chạy trên sổ tạm, đặt sớm thì có lúc đã nhảy thêm một phút
+			SoNha.so.phut = 1000;
 			o[0] = lo(1, bep, "sach");
 			KhachGhe.giay(s, 1);
 			long moc = o[0].khachSau;

@@ -227,6 +227,7 @@ export default {
 export class McServer extends DurableObject<Env> {
 	private busy = false;
 	private tunnels = 0;
+	private coloDO: Promise<string> | null = null; // xem noiChay()
 	private closing = false; // đang lưu để tắt: không nhận thêm người vào
 	private dangTai?: ExecProcess; // lượt "Tải thế giới hiện tại" đang chạy
 	private tatLuc = 0; // lần bấm Tắt gần nhất: ai đang đợi từ trước đó thì thôi, không bật lại
@@ -565,6 +566,16 @@ export class McServer extends DurableObject<Env> {
 		return (id) => nho?.members?.find((m) => m.id === id)?.name ?? id.slice(0, 8);
 	}
 
+	/** Mã sân bay nơi Durable Object đang chạy; không đổi khi nó còn sống nên hỏi được một lần là thôi. */
+	private noiChay(): Promise<string> {
+		return (this.coloDO ??= fetch("https://www.cloudflare.com/cdn-cgi/trace", { signal: AbortSignal.timeout(5000) })
+			.then(async (r) => /^colo=([A-Z]{3})$/m.exec(await r.text())?.[1] ?? "?")
+			.catch(() => {
+				this.coloDO = null;
+				return "?";
+			}));
+	}
+
 	// ---------- Đường vào game: WebSocket của mod "duongham" <-> cổng Minecraft trong container ----------
 	private async play(request: Request): Promise<Response> {
 		if (request.headers.get("upgrade")?.toLowerCase() !== "websocket") return json({ error: "cần websocket" }, 426);
@@ -575,6 +586,10 @@ export class McServer extends DurableObject<Env> {
 		if (!c) return json({ error: "không có container" }, 503);
 		if (this.closing) return json({ error: "server đang tắt" }, 503);
 		if (this.tunnels >= MAX_TUNNELS) return json({ error: "quá nhiều kết nối" }, 429);
+		// đo đường đi: người chơi vào Cloudflare ở sân bay nào, Durable Object đang chạy ở đâu (chỉ mã sân bay, không ghi IP);
+		// nơi container chạy là dòng [vi-tri] trong log của server
+		const coloNguoi = (request.cf as { colo?: string } | undefined)?.colo ?? "?";
+		this.ctx.waitUntil(this.noiChay().then((d) => console.log(`[do-tre] nguoi vao colo=${coloNguoi} do=${d}`)));
 		const [client, ws] = Object.values(new WebSocketPair()) as [WebSocket, WebSocket];
 		ws.binaryType = "arraybuffer";
 		ws.accept();
@@ -996,7 +1011,14 @@ export class McServer extends DurableObject<Env> {
 
 	private async pipeInto(cmd: string[], feed: (stdin: WritableStream) => Promise<void>): Promise<void> {
 		const p = await this.ctx.container!.exec(cmd, { stdin: "pipe", stdout: "ignore", stderr: "ignore" });
-		await feed(p.stdin!);
+		try {
+			await feed(p.stdin!);
+		} catch (e) {
+			// thiếu gói hay R2 lỗi giữa chừng: tiến trình giải nén còn ngồi chờ đầu vào, giết nó trước khi thử bản khác
+			p.kill(9);
+			await p.exitCode.catch(() => -1);
+			throw e;
+		}
 		if ((await p.exitCode) !== 0) throw new Error("giải nén bản lưu thất bại");
 	}
 
@@ -1091,12 +1113,22 @@ export class McServer extends DurableObject<Env> {
 		const days = (await this.settings()).keepDays;
 		const good = new Set(keepSaved(all, days, Date.now()).map((x) => x.id));
 		const keep = all.filter((x) => manKey(x.id) === current || (good.has(x.id) && x.id !== drop));
-		if (keep.length === all.length) return;
-		const used = new Set(keep.flatMap((x) => x.packs));
-		const gone = all.filter((x) => !keep.includes(x));
-		const keys = [...gone.map((x) => manKey(x.id)), ...new Set(gone.flatMap((x) => x.packs).filter((n) => !used.has(n)).map(packKey))];
-		await this.ctx.storage.put("saved", keep); // bỏ khỏi danh sách trước, xóa tệp sau
-		for (let i = 0; i < keys.length; i += 1000) await this.env.WORLD.delete(keys.slice(i, i + 1000));
+		// "xoaCho": tệp của bản đã bỏ mà chưa xoá xong (R2 lỗi, hay Worker bị thay giữa chừng)
+		let cho = (await this.ctx.storage.get<string[]>("xoaCho")) ?? [];
+		if (keep.length !== all.length) {
+			const used = new Set(keep.flatMap((x) => x.packs));
+			const gone = all.filter((x) => !keep.includes(x));
+			const keys = [...gone.map((x) => manKey(x.id)), ...new Set(gone.flatMap((x) => x.packs).filter((n) => !used.has(n)).map(packKey))];
+			cho = [...new Set([...cho, ...keys])];
+			await this.ctx.storage.put({ saved: keep, xoaCho: cho }); // bỏ khỏi danh sách cùng lúc ghi việc xoá, xóa tệp sau
+		}
+		while (cho.length) {
+			const lo = cho.slice(0, 1000);
+			await this.env.WORLD.delete(lo);
+			const xong = new Set(lo);
+			cho = ((await this.ctx.storage.get<string[]>("xoaCho")) ?? []).filter((k) => !xong.has(k));
+			await this.ctx.storage.put("xoaCho", cho);
+		}
 	}
 
 	private async shutdown(reason: string): Promise<void> {

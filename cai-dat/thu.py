@@ -1,6 +1,6 @@
 """Thử bộ cài trong hồ sơ người dùng giả (tên có dấu), không đụng máy thật. Chạy sau tools/goi_cai.py: python -X utf8 cai-dat/thu.py
 --nguon: chỉ thử nguồn khi chưa dựng lại gói (bỏ phép so với tai/ và mods-cho-ban-be.zip); vẫn cần tai/ để lấy danh sách mod."""
-import hashlib,html,json,os,pathlib,re,shutil,subprocess,sys,threading,http.server,functools,zipfile
+import hashlib,html,json,os,pathlib,re,shutil,subprocess,sys,threading,http.server,functools,winreg,zipfile
 R=pathlib.Path(__file__).resolve().parent.parent; T=R/'.ai-tmp'/'thu-cai'/'Nguyễn Test'; W=R/'.ai-tmp'/'thu-cai'/'web'
 NGUON='--nguon' in sys.argv
 # trang tải và trang hướng dẫn ai cũng mở được: không được có toạ độ hay chỉ đường tới căn cứ, máy farm, nhà ai. Toạ độ chỉ ghi trong sách trong game
@@ -29,8 +29,16 @@ def moi(ten):
     d=T/ten
     for x in('Roaming','Local','Desktop'):(d/x).mkdir(parents=True)
     return d
+KHOA=r'Software\dq-thu-cai' # khoá thử riêng: bộ cài chạy thử không bao giờ đụng lựa chọn card đồ hoạ thật
+def xoa_khoa():
+    for k in(KHOA+r'\gpu',KHOA):
+        try: winreg.DeleteKey(winreg.HKEY_CURRENT_USER,k)
+        except OSError: pass
+def gpu():
+    with winreg.OpenKey(winreg.HKEY_CURRENT_USER,KHOA+r'\gpu') as k: return {v[0].lower():v[1] for v in(winreg.EnumValue(k,i) for i in range(winreg.QueryInfoKey(k)[1]))}
+xoa_khoa()
 def chay(d,ps1=False,may=None):
-    e=dict(os.environ,APPDATA=str(d/'Roaming'),LOCALAPPDATA=str(d/'Local'),USERPROFILE=str(d),DQ_THU='1',DQ_GOC=f'http://127.0.0.1:{s.server_port}',DQ_MAY=str(may or ''))
+    e=dict(os.environ,APPDATA=str(d/'Roaming'),LOCALAPPDATA=str(d/'Local'),USERPROFILE=str(d),DQ_THU='1',DQ_GOC=f'http://127.0.0.1:{s.server_port}',DQ_MAY=str(may or ''),DQ_GPU_KHOA='HKCU:\\'+KHOA+r'\gpu')
     lenh=['powershell.exe','-Command',f"if((Get-ExecutionPolicy) -ne 'AllSigned'){{Set-ExecutionPolicy -Scope Process Bypass}}; & '{str(W/'CaiMod-DQ.ps1').replace(chr(39),chr(39)*2)}'"] if ps1 else [str(W/'CaiMod-DQ.bat')] # đúng lệnh của mục Run with PowerShell
     p=subprocess.run(lenh,env=e,capture_output=True,timeout=300)
     chay.ra=p.stdout.decode('utf8','replace')
@@ -51,17 +59,22 @@ assert 'XONG!' not in chay.ra and 'thường đã chọn sẵn' not in chay.ra a
 # launcher chính thức: bản Microsoft Store dùng tệp hồ sơ tên khác; có tệp nào ghi tệp đó
 HS=('launcher_profiles.json','launcher_profiles_microsoft_store.json'); cu={'profiles':{'cu':{'name':'cũ','lastVersionId':'1.21'}},'version':3}
 for ten,co_tep in (('s chỉ Store',HS[1:]),('t cả hai',HS)):
-    d=moi(ten); mc=d/'Roaming/.minecraft'; mc.mkdir()
+    d=moi(ten); mc=d/'Roaming/.minecraft'; (mc/'mods').mkdir(parents=True); (mc/'mods/cua-toi.jar').write_bytes(b'x')
     for x in co_tep:(mc/x).write_text(json.dumps(cu),'utf8')
-    assert chay(d)==0 and len(list((mc/'mods').iterdir()))==n and 'XONG!' in chay.ra and 'thường đã chọn sẵn' in chay.ra
+    for _ in range(2): assert chay(d)==0 and 'XONG!' in chay.ra and 'thường đã chọn sẵn' in chay.ra
+    rieng_mc=mc/'home/Server-DQ'
+    assert len(list((rieng_mc/'mods').iterdir()))==n and [x.name for x in(mc/'mods').iterdir()]==['cua-toi.jar'] and not(mc/'mods-cu').exists()
     assert sorted(x.name for x in mc.glob('launcher_profiles*.json'))==sorted(co_tep)
     for x in co_tep:
         p=json.loads((mc/x).read_text('utf8'))['profiles']; v=p['dq-server']['lastVersionId']
-        assert p['cu']==cu['profiles']['cu'] and (mc/'versions'/v/f'{v}.json').is_file() and json.loads((mc/(x+'.truoc-dq')).read_text('utf8'))==cu
+        assert p['cu']==cu['profiles']['cu'] and (mc/'versions'/v/f'{v}.json').is_file() and os.path.samefile(p['dq-server']['gameDir'],rieng_mc)
+        assert json.loads((mc/(x+'.truoc-dq')).read_text('utf8'))==cu,'chạy lần hai đè mất bản sao lưu trước khi cài'
+d=moi('u chính thức đã cài'); mc=d/'Roaming/.minecraft'; (mc/'mods').mkdir(parents=True); (mc/'mods/the-darkness-1.0.0.jar').write_bytes(b'x'); (mc/HS[0]).write_text(json.dumps(cu),'utf8')
+assert chay(d)==0 and len(list((mc/'mods').iterdir()))==n and not(mc/'home').exists() and 'gameDir' not in json.loads((mc/HS[0]).read_text('utf8'))['profiles']['dq-server']
 c=moi('c prism + đã cài'); prism(c); m=la(c,'duongham-1.0.0.jar'); assert chay(c)==0 and len(list(m.iterdir()))==n
 # cập nhật từ gói cũ (nhiều jar riêng) và từ jar gộp: nhận ra đúng bản đang chơi, gỡ hết jar cũ kẻo trùng mod, đổi tên tại chỗ
 def chu(s): b=s.encode(); return len(b).to_bytes(2,'big')+b
-for ten,cac_jar in (('h gói cũ',('duongham-1.6.1.jar','dq-canbang-1.0.jar','dq-ruong-1.0.jar')),('i jar gộp',('the-darkness-1.0.0.jar',))):
+for ten,cac_jar in (('h gói cũ',('duongham-1.6.1.jar','dq-canbang-1.0.jar','dq-ruong-1.0.jar')),('i jar gộp',('the-darkness-1.0.0.jar','shut-up-dead-entities-1.3.1.jar'))):
     d=moi(ten); ins=prism(d)/'instances/cua-toi'; m=ins/'minecraft/mods'; m.mkdir(parents=True)
     for x in cac_jar:(m/x).write_bytes(b'x')
     (ins/'instance.cfg').write_text('[General]\nname=Server bạn bè (example.com)\n','utf8')
@@ -98,20 +111,37 @@ def dong(d,k):return next((l.split(':',1)[1] for l in (d/'options.txt').read_tex
 def iris(d):return dict(l.split('=',1) for l in (d/'config/iris.properties').read_text('utf8').splitlines() if '=' in l)
 g0=i.parent; hinh=[f'file/{t}' for t in g['goiHinh']]; lech=[f'file/{t}' for t in g['goiLech']]
 assert json.loads(dong(g0,'resourcePacks'))==['vanilla','fabric']+hinh and json.loads(dong(g0,'incompatibleResourcePacks'))==lech
-assert all((g0/f['path']).is_file() for f in g['files']+g['cauHinh']); I=iris(g0); assert I['shaderPack']=='ComplementaryUnbound_r5.10.1.zip' and I['enableShaders'] in('true','false')
+assert all((g0/f['path']).is_file() for f in g['files']+g['cauHinh']); I=iris(g0); assert I['shaderPack']=='ComplementaryUnbound_r5.10.1.zip' and I['enableShaders']=='false','shader phải tắt sẵn'
+assert dong(g0,'renderDistance')=='8' and dong(g0,'particles')=='1' and dong(g0,'version'),'máy mới thiếu cài đặt mặc định'
 f=moi('f người chơi đã chỉnh'); m=la(f,'duongham-1.2.1.jar'); q=m.parent; (q/'config').mkdir()
 (q/'options.txt').write_text('fov:0.5\nresourcePacks:["vanilla","file/Của tôi.zip","file/dq-cu.zip"]\nincompatibleResourcePacks:["file/Của tôi.zip"]\n','utf8')
 (q/'config/iris.properties').write_text('shaderPack=BSL.zip\nenableShaders=false\n','utf8')
 rieng=next(x for x in g['cauHinh'] if 'iris' not in x['path'])
 if rieng:(q/rieng['path']).parent.mkdir(parents=True,exist_ok=True); (q/rieng['path']).write_text('cua toi','utf8')
 for _ in range(2): # chạy lại lần hai không được đổi thêm gì
-    assert chay(f)==0; assert json.loads(dong(q,'resourcePacks'))==['vanilla','file/Của tôi.zip']+hinh and dong(q,'fov')=='0.5'
+    assert chay(f)==0; assert json.loads(dong(q,'resourcePacks'))==['vanilla','file/Của tôi.zip']+hinh and dong(q,'fov')=='0.5' and dong(q,'renderDistance') is None and dong(q,'particles') is None
     assert json.loads(dong(q,'incompatibleResourcePacks'))==lech+['file/Của tôi.zip']
     assert iris(q)=={'shaderPack':'BSL.zip','enableShaders':'false'} and (not rieng or (q/rieng['path']).read_text('utf8')=='cua toi')
 h=g0/'config/iris.properties'; h.write_text(h.read_text('utf8').replace('enableShaders='+I['enableShaders'],'enableShaders=nguoi-choi-doi'),'utf8'); assert chay(a)==0 and iris(g0)['enableShaders']=='nguoi-choi-doi'
 # nhoè theo nhịp tim: mức gốc của mod thì hạ về 0, người chơi tự chỉnh số khác thì giữ
 h=g0/'config/enhancedvisuals-client.json'; assert '"heartbeatBlurIntensity": 0.0' in h.read_text('utf8')
 for truoc,sau in (('50.0','0.0'),('20.0','20.0')): h.write_text('{"handlers":{"heartbeat":{"heartbeatBlurIntensity": '+truoc+',"a":50.0}}}','utf8'); assert chay(a)==0 and h.read_text('utf8')=='{"handlers":{"heartbeat":{"heartbeatBlurIntensity": '+sau+',"a":50.0}}}',truoc
+# particle_core (hạt nhiều luồng) và nhịp lệnh BuildPrint: máy mới nhận bản của gói, máy cài từ trước được sửa một lần, người chơi chỉnh lại thì để yên
+pc=g0/'config/particle_core_disabled_optimizations_v2.json'; nhip=g0/'config/voxelsprout/command_pace.json'
+def js(f): return json.loads(f.read_text('utf-8-sig'))
+assert js(pc)['disableOptimizations']==['ASYNC'] and js(nhip)['example.com']['opPerTick']==1
+for x in(pc,nhip): (x.parent/(x.name+'.dq')).unlink(missing_ok=True)
+khac={'opPerTick':20,'costFactor':1,'reader':2,'shortCommands':False}
+pc.write_text(json.dumps({'_Disable_Optimizations_Options':{'ASYNC':'x'},'disableOptimizations':['MOVE']}),'utf8')
+nhip.write_text(json.dumps({'khac.vn':khac,'example.com':{'opPerTick':10,'costFactor':4,'reader':2,'shortCommands':True}}),'utf8')
+assert chay(a)==0 and js(pc)=={'_Disable_Optimizations_Options':{'ASYNC':'x'},'disableOptimizations':['MOVE','ASYNC']},js(pc)
+assert js(nhip)=={'khac.vn':khac,'example.com':{'opPerTick':1,'costFactor':4,'reader':2,'shortCommands':True}},js(nhip)
+for x,v in((pc,'{"disableOptimizations":["NONE"]}'),(nhip,'{"example.com":{"opPerTick":5,"costFactor":1,"reader":2,"shortCommands":false}}')): x.write_text(v,'utf8')
+assert chay(a)==0 and pc.read_text('utf8')=='{"disableOptimizations":["NONE"]}' and '"opPerTick":5' in nhip.read_text('utf8'),'sửa lại lần hai, đè lựa chọn người chơi'
+# tệp mặc định NONE của mod, chưa có mục cho server: thêm đủ
+for x in(pc,nhip): (x.parent/(x.name+'.dq')).unlink()
+pc.write_text('{"disableOptimizations":["NONE"]}','utf8'); nhip.write_text(json.dumps({'khac.vn':khac}),'utf8')
+assert chay(a)==0 and js(pc)['disableOptimizations']==['ASYNC'] and js(nhip)=={'khac.vn':khac,'example.com':{'opPerTick':1,'costFactor':1,'reader':2,'shortCommands':False}},(js(pc),js(nhip))
 # RAM: máy dưới 15 GB thì mức đặt tay cao hơn mức đích bị hạ (hướng dẫn cũ khuyên 6 GB cho mọi máy); từ 15 GB giữ mức người chơi tự đặt
 def so(f,k): return int(next(l.split('=',1)[1] for l in f.read_text('utf8').splitlines() if l.startswith(k+'=')))
 for may,san,dich,bao in ((8,6144,3584,2),(12,6144,4608,2),(8,3072,3584,0),(16,8192,8192,0)): # (GB máy, MB đặt sẵn, MB sau khi cài, số dòng báo hạ)
@@ -120,6 +150,31 @@ for may,san,dich,bao in ((8,6144,3584,2),(12,6144,4608,2),(8,3072,3584,0),(16,81
     assert chay(d,may=may)==0
     ra=(so(ins/'instance.cfg','MaxMemAlloc'),so(lg,'minecraft.xmx'),chay.ra.count('hạ RAM'))
     assert ra==(dich,dich,bao), f'máy {may} GB, đặt sẵn {san}: (Prism, Legacy, dòng báo) = {ra}, cần {(dich,dich,bao)}'
+# card đồ hoạ: javaw.exe của launcher được đặt High performance, lựa chọn người dùng đã đặt thì giữ
+d=moi('v card'); pr=prism(d); jp=[pr/'java/java-runtime-epsilon/bin/javaw.exe',pr/'java/zulu 25/bin/javaw.exe',d/'Roaming/.tlauncher/jvms/x/bin/javaw.exe']
+for x in jp: x.parent.mkdir(parents=True); x.write_bytes(b'')
+(d/'Roaming/.minecraft/versions').mkdir(parents=True)
+xoa_khoa()
+with winreg.CreateKey(winreg.HKEY_CURRENT_USER,KHOA+r'\gpu') as k: winreg.SetValueEx(k,str(jp[1]),0,winreg.REG_SZ,'GpuPreference=1;')
+for _ in range(2): assert chay(d)==0
+v=gpu(); assert [v.get(str(x).lower()) for x in jp]==['GpuPreference=2;','GpuPreference=1;','GpuPreference=2;'],v
+# MultiMC và PolyMC: cùng định dạng Prism, cài vào bản chơi riêng, khai sẵn intermediary; .minecraft có mod khác thì để yên
+d=moi('w multimc polymc'); mm=d/'MultiMC'; mm.mkdir(); (mm/'multimc.cfg').write_text('InstanceDir=instances\n','utf8'); (mm/'MultiMC.exe').write_bytes(b'')
+pm=d/'Roaming/PolyMC'; pm.mkdir(); (pm/'polymc.cfg').write_text('[General]\n','utf8'); m=la(d)
+for _ in range(2): assert chay(d)==0 and 'XONG!' in chay.ra and 'chọn Java 25' in chay.ra
+assert [x.name for x in m.iterdir()]==['sodium-khac.jar']
+for goc in(mm,pm):
+    ins=goc/'instances/dq-server'; assert len(list((ins/'minecraft/mods').iterdir()))==n and not(ins/'minecraft/mods-cu').exists()
+    ph={c['uid']:c['version'] for c in json.loads((ins/'mmc-pack.json').read_text('utf-8-sig'))['components']}
+    assert ph=={'net.minecraft':g['minecraft'],'net.fabricmc.intermediary':g['minecraft'],'net.fabricmc.fabric-loader':g['fabric']},ph
+    assert 'InstanceType=OneSix' in(ins/'instance.cfg').read_text('utf8') and 'MaxMemAlloc=' in(ins/'instance.cfg').read_text('utf8')
+assert 'net.fabricmc.intermediary' not in(a/'Roaming/PrismLauncher/instances/dq-server/mmc-pack.json').read_text('utf-8-sig') # Prism giữ như cũ
+# Modrinth App, CurseForge, ATLauncher: không tự cài được thì chỉ đường nhập tay
+d=moi('x chỉ modrinth'); (d/'Roaming/ModrinthApp').mkdir(); (d/'Roaming/ModrinthApp/app.db').write_bytes(b'x')
+(d/'curseforge/minecraft/Instances').mkdir(parents=True); (d/'Roaming/ATLauncher/instances').mkdir(parents=True)
+assert chay(d)==1 and all(t in chay.ra for t in('Modrinth App','CurseForge App','ATLauncher','#launcher-khac'))
+prism(d); assert chay(d)==0 and 'Modrinth App' in chay.ra
+xoa_khoa()
 # HUONG_DAN trong zip: chỗ nào bảo chép config cũng phải dặn không đè (bỏ qua tệp đã có, hoặc chỉ chép tệp chưa có)
 hd=hd_nguon.decode('utf-8-sig').splitlines()
 de=[l for l in hd if 'config' in l and 'chép' in l.lower() and 'Bỏ qua' not in l and 'chưa có' not in l]
