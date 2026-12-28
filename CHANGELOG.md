@@ -2407,3 +2407,64 @@ Tên 11 mod server thêm vào không có trong kho ở bản này.
 - Bộ điều khiển là một Worker với Durable Object (SQLite). Thế giới được giữ bằng snapshot của container: tắt autosave, `save-all flush`, chụp, bật lại. Snapshot lỗi thì không hủy container.
 - Trạng thái lấy từ `mc-monitor` (Prometheus) tại `:8080/metrics`.
 - Thư mục `seed` không nằm trong kho; muốn tự dựng phải tự cung cấp.
+
+---
+
+# The Darkness Nightfall Lib
+
+Changelog of the library mod in `mod-lib/` (mod id `the-darkness-lib`). It has its own version numbers and its own tags, `lib-v<version>`.
+Nhật ký của mod thư viện ở `mod-lib/`. Thư viện có số bản và thẻ riêng, dạng `lib-v<bản>`.
+
+| Bản | Ngày | Loại | Điểm chính |
+|---|---|---|---|
+| [lib-v0.2.1](#lib-v021--2026-12-26) | 2026-12-26 | Mới | Mod thư viện mang dữ liệu tự viết của gói (30 phù phép, giao dịch dân làng, đồ rơi máy farm) và tự sửa bảng rơi đồ kiểu cũ của mod khác ngay trong bộ nhớ. |
+
+## lib-v0.2.1 · 2026-12-26
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Mới: bản đầu tiên của mod thư viện The Darkness Nightfall Lib (bản thử, Beta). Gộp ba bước dựng 0.1.0, 0.2.0, 0.2.1 |
+| Điểm chính | Mod thư viện mang dữ liệu tự viết của gói (30 phù phép, giao dịch dân làng, đồ rơi máy farm) và tự sửa bảng rơi đồ kiểu cũ của mod khác ngay trong bộ nhớ. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.19 trở lên |
+| Cần có | Fabric API. Không cần mod The Darkness |
+| Phía chạy | Client và server, một jar |
+| Mod id · tệp jar | `the-darkness-lib` · `darkness-lib-0.2.1.jar` |
+| Mã nguồn | `mod-lib/`: 5 tệp Java của mod, 2 tệp Java của bài thử, 1.263 dòng |
+| Thế giới | Thêm vào thế giới đang chơi được. Chưa thử việc gỡ thư viện ra khi đồ đã có phù phép của nó |
+
+**English summary:** First version of The Darkness Nightfall Lib, a small standalone Fabric library mod kept in `mod-lib/`. It ships the pack's own hand-written data as ordinary mod data (30 enchantments with English and Vietnamese names, gear-balance villager trades, farm machine loot), so three datapack folders are no longer needed as separate files. It also repairs old-format loot tables of other mods in memory, just before the game decodes them, and falls back to the original table when the game refuses the repaired one. It does not depend on the core mod and does not contain any file taken from another mod. Tested at dedicated-server start and on `/reload` with a 157-mod set; singleplayer has not been tested yet.
+
+### Thêm
+- Dữ liệu tự viết của gói nằm trong jar như dữ liệu mod thường, giữ nguyên mã định danh: 149 tệp, gồm 30 phù phép, 16 giao dịch dân làng (14 giao dịch gốc của game bị thay), 11 bảng rơi đồ, 56 hàm, 5 loại sát thương, 1 thành tựu và 30 tệp tag. Lấy từ ba gói `datapacks/phuphep`, `datapacks/canbang` (bỏ phần giao dịch viết cho mod Weapons Expanded) và `datapacks/mayfarm` lúc dựng; tag có ở hai gói được gộp.
+- Tên 30 phù phép bằng tiếng Anh và tiếng Việt (`assets/dq/lang`).
+- Sửa bảng rơi đồ kiểu cũ trong bộ nhớ: nhiều mod còn viết bảng rơi đồ theo khoá cũ (`functions`, `conditions`, `function`). Minecraft 26.4.1 không từ chối các bảng này mà lặng lẽ bỏ qua khoá cũ, nên server vẫn chạy nhưng đồ rơi sai (phiến dọc nhân đôi, phiến đôi mất một, phần thưởng chỉ ra một món, đồ hiếm rơi mọi lần). Thư viện đổi JSON sang khoá mới ngay trước khi game giải mã, chỉ với sổ đăng ký bảng rơi đồ. Không tệp nào của mod khác bị chép hay phát lại.
+- Quay về bảng gốc: bảng đã sửa mà bị game từ chối (lỗi giải mã, ngoại lệ, hoặc phần tự kiểm của chính bảng đó báo lỗi) thì dùng lại bảng gốc, ghi tên bảng ra log, việc nạp đi tiếp. Bảng gốc cũng hỏng thì game nhận lỗi của bảng gốc như khi không có thư viện.
+- Một dòng tóm tắt cho mỗi lần nạp dữ liệu: `[dqlib] sua bang roi: <đã sửa>/<đã thấy>, quay ve ban goc <n>, hong ca hai <n>, loi <n>`, kèm năm không gian tên có nhiều bảng được sửa nhất.
+- Lệnh bảng điều khiển `dqlib-tukiem`: kiểm mọi mã định danh đi kèm đã được nạp, so nội dung với jar cho các tệp ghi đè game gốc, đọc lại số liệu của lần nạp thành công gần nhất.
+- Công tắc tắt phần sửa bảng rơi đồ: tham số JVM `-Ddqlib.sualoot=false` hoặc dòng `sua_loot=false` trong `config/darkness-lib.properties`.
+- Bộ kiểm lúc dựng: tên jar không được trùng mẫu tên jar của mod chính, danh sách không gian tên được phép, không có mã định danh hay nội dung của mod khác (so cả từng byte lẫn theo JSON với các jar trong bộ mod), nội dung trùng từng byte với thư mục `datapacks/`, và danh sách tệp trong jar.
+- Bài thử ngoài game: `thu/kiem_moc.sh` soát điểm móc trên bytecode của jar game (cả server lẫn client), `thu/thu_moc_hong.sh` đưa tám biến thể mixin hỏng và đòi bộ soát bắt đủ, `thu/thu_sua_loot.sh` thử phần quay về bảng gốc, bộ đếm và công tắc, `thu/doi_chieu.sh` so bộ đổi Java với công cụ Python trên hai bộ bảng (1.554 và 1.543 bảng, lệch 0).
+
+### Thông số kỹ thuật
+
+| Thông số | Giá trị |
+|---|---|
+| Mod id · bản | `the-darkness-lib` · 0.2.1 |
+| Tệp jar | `darkness-lib-0.2.1.jar`, 123.149 byte |
+| sha256 của jar | `bd1b9a2291b13358335008fae79153411046de67525a90653ac4fe9b3d1279a3` |
+| Phụ thuộc | minecraft 26.4.1, fabricloader 0.19 trở lên, fabric-api |
+| Entrypoint `main` | `dqlib.DarknessLib` |
+| Mixin | `dqlib.mixin.LoadFromResourceMixin`, bọc `Decoder.parse` trong `RegistryLoadTask$PendingRegistration.loadFromResource`; `required: false`, `require = 0` |
+| Dữ liệu trong jar | 149 tệp · 5 không gian tên (`canbang`, `dq`, `giap`, `mayfarm`, `minecraft`) |
+| Số bảng được sửa trên bộ 157 mod | 1.542 trên 10.640 bảng, quay về bảng gốc 0 |
+| Giấy phép | PolyForm Noncommercial 1.0.0 |
+
+### Ghi chú kỹ thuật
+- Đã thử trên server thử với bộ 157 mod: 1.542 trên 10.640 bảng được sửa, không bảng nào phải quay về bảng gốc, `/reload` cho cùng số; đồ rơi của bốn bảng lấy mẫu giống hệt gói `sualoot`. Một bảng cố ý làm hỏng sau khi sửa và một bản sao của bảng `shipping_bin` (Farming for Blockheads) đều quay về bảng gốc, server vẫn lên. Hai cách tắt đều có tác dụng.
+- Gói datapack dạng tệp có cùng mã định danh vẫn thắng dữ liệu trong thư viện. Tag thì cộng dồn: gỡ một mục khỏi tag ở gói tệp không làm mục đó biến mất vì thư viện vẫn thêm vào; muốn bỏ hẳn thì dùng `"replace": true`.
+- Giới hạn đã biết: bảng đã sửa trỏ tới một bảng rơi đồ, điều kiện, bộ sửa vật phẩm hay tag không tồn tại thì việc quay về bảng gốc không cứu được (lỗi chỉ lộ ra lúc game khoá sổ đăng ký). Bộ mod nào không khởi động được vì thế thì tắt phần sửa.
+- Chưa xử lý: số dạng `{min, max}` thiếu `type` (trong gói này là các mod của Moog, đã có MoogsStructureLib lo), và điều kiện hay bộ sửa vật phẩm viết theo kiểu cũ.
+- Mixin là tuỳ chọn: bản game sau đổi chỗ móc thì game vẫn lên, không bảng nào được sửa, thư viện báo một dòng cảnh báo mỗi lần nạp và `dqlib-tukiem` báo hỏng.
+- Phần giao dịch của `canbang` viết cho Weapons Expanded và các gói `bonusloot`, `sualoot`, `congtrinh`, `chinhmod` không nằm trong jar.
+- Chưa thử: chơi đơn và client thật; trường hợp cả bảng đã sửa lẫn bảng gốc đều hỏng; `/reload` thất bại; phù phép trên đồ sau khi gỡ thư viện.
+- Lời ghi ra log của thư viện là tiếng Việt không dấu.

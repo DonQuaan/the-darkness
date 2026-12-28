@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "the-darkness-lib",
+  "version": "0.2.1",
+  "name": "The Darkness Nightfall Lib",
+  "description": "Hand-written data of The Darkness Nightfall pack (enchantments, gear balance trades and ready-made farm loot) shipped as ordinary mod data. Repairs old-format loot tables in memory while they load.",
+  "authors": ["Nguyễn Vũ Đông Quân"],
+  "contact": { "homepage": "https://github.com/DonQuaan/the-darkness", "sources": "https://github.com/DonQuaan/the-darkness" },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "icon": "assets/the-darkness-lib/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dqlib.DarknessLib"]
+  },
+  "mixins": ["dqlib.mixins.json"],
+  "depends": { "minecraft": "26.4.1", "fabricloader": ">=0.19", "fabric-api": "*" }
+}

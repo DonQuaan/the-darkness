@@ -32,6 +32,10 @@ Gói mod Minecraft **Fabric 26.4.1** dựng quanh một mod tự viết, *The Da
 | Quản trị và bản đồ (`quantri`, `src/`) | Trang quản trị, bản đồ web công khai, sao lưu thế giới tăng dần |
 | Phía người chơi (`duongham`) | Mẹo công thức trên vật phẩm, các màn hình phím **G**. Từ v1.4.3, mod dựng từ kho này không mở kết nối nào ra ngoài từ máy người chơi |
 
+### The Darkness Nightfall Lib
+
+`mod-lib/` là một mod thứ hai, nhỏ (mod id `the-darkness-lib`), có số bản riêng và thẻ riêng dạng `lib-v*`. Mod mang dữ liệu tự viết của gói (30 phù phép, cân bằng giao dịch dân làng, đồ rơi máy farm) như dữ liệu mod thường, và sửa bảng rơi đồ kiểu cũ của mod khác ngay trong bộ nhớ; bảng đã sửa mà bị game từ chối thì dùng lại bảng gốc. Thư viện không cần mod tự viết ở trên, và mod tự viết cũng không cần thư viện. Dựng bằng `bash mod-lib/build.sh`: cần những thứ như `mod/build.sh`, thêm `client-mods/fabric-api-*.jar` và các jar của gói trong `server-mods/`. Thay đổi của thư viện nằm ở cuối [CHANGELOG.md](CHANGELOG.md).
+
 ## Chơi
 
 1. Tải tệp `.mrpack` của bản **v1.4.0** ở [Releases](../../releases). Từ đó tới nay gói không đổi.
@@ -82,6 +86,7 @@ Vài phần không có trong kho vì sinh ra hoặc sửa từ tệp của mod k
 | Thư mục | Nội dung |
 |---|---|
 | `mod/` | Mod tự viết: mỗi gói Java là một phần (`dqboss`, `dqraid`, `dqduan`, `dqmay`, `dqruong`, `dqcanbang`, `dqquai`, `dqtoiuu`, `quantri`, `duongham`, `dqchung` phần dùng chung) |
+| `mod-lib/` | Mod thư viện The Darkness Nightfall Lib: kịch bản dựng kèm các cổng soát dữ liệu, phần sửa bảng rơi đồ, các bài thử chạy ngoài game |
 | `src/` | Worker Cloudflare: trang quản trị, bản đồ web (`/map`), sao lưu tăng dần lên R2, bật tắt container, trang tải |
 | `cai-dat/` | Trang tải, bộ cài một lần bấm cho Windows (`.bat` + PowerShell 5.1), trang hướng dẫn và sách hướng dẫn trong game |
 | `datapacks/` | Datapack tự viết: sách hướng dẫn, phù phép mới, cân bằng giao dịch, mốc tiến độ |

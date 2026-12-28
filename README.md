@@ -32,6 +32,10 @@ A Minecraft **Fabric 26.4.1** modpack built around one custom mod, *The Darkness
 | Admin and map (`quantri`, `src/`) | Web admin panel, public web map, incremental world backups |
 | Player side (`duongham`) | Recipe hints on item tooltips, the **G** key screens. From v1.4.3 the mod built from this repository makes no outbound connection from the player's computer |
 
+### The Darkness Nightfall Lib
+
+`mod-lib/` holds a second, small mod (id `the-darkness-lib`) with its own version numbers and its own `lib-v*` tags. It carries the pack's hand-written data (30 enchantments, villager trade balance, farm machine loot) as ordinary mod data, and it repairs old-format loot tables of other mods in memory, falling back to the original table when the game refuses the repaired one. It does not need the custom mod above, and the custom mod does not need it. Build it with `bash mod-lib/build.sh`: same prerequisites as `mod/build.sh`, plus `client-mods/fabric-api-*.jar` and the pack's jars in `server-mods/`. Its changes are listed at the end of [CHANGELOG.md](CHANGELOG.md).
+
 ## Playing
 
 1. Download the `.mrpack` file of release **v1.4.0** from [Releases](../../releases). The pack itself has not changed since then.
@@ -82,6 +86,7 @@ Some parts are not in this repository because they are generated from, or edited
 | Folder | Content |
 |---|---|
 | `mod/` | The custom mod: one Java package per part (`dqboss`, `dqraid`, `dqduan`, `dqmay`, `dqruong`, `dqcanbang`, `dqquai`, `dqtoiuu`, `quantri`, `duongham`, `dqchung` shared code) |
+| `mod-lib/` | The library mod The Darkness Nightfall Lib: build script with its data gates, the loot-table repair, tests that run outside the game |
 | `src/` | Cloudflare Worker: admin panel, web map (`/map`), incremental backups to R2, container start and stop, download page |
 | `cai-dat/` | Download page, one-click Windows installer (`.bat` + PowerShell 5.1), guide page and the in-game guide book |
 | `datapacks/` | Own datapacks: guide book, new enchantments, trade balance, advancements |
