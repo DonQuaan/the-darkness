@@ -10,10 +10,10 @@ A Minecraft **Fabric 26.4.1** modpack built around one custom mod, *The Darkness
 
 | | |
 |---|---|
-| Latest version | Pack: **v1.4.0** (beta). Custom mod and source: **v1.4.7** (pre-release). See [Releases](../../releases) |
+| Latest version | Pack: **v1.4.0** (beta). Custom mod and source: **v1.4.8** (pre-release). See [Releases](../../releases) |
 | Minecraft · Loader | 26.4.1 · Fabric |
 | Mods by other authors | 219 on the client, 172 on the server (downloaded from Modrinth at install time) |
-| Custom mod | `the-darkness`, one jar for both client and server, about 390 Java files |
+| Custom mod | `the-darkness`, one jar for both client and server, about 410 Java files |
 | Languages in game | Vietnamese (guide book, tooltips, messages) |
 | License | [PolyForm Noncommercial 1.0.0](LICENSE.md); commercial use needs a paid licence, see [COMMERCIAL.md](COMMERCIAL.md) |
 | Changes per version | [CHANGELOG.md](CHANGELOG.md) |
@@ -29,6 +29,7 @@ A Minecraft **Fabric 26.4.1** modpack built around one custom mod, *The Darkness
 | Nightfall (`dqkhu`) | 24 dark land cells around the world spawn; clear roots, beat a warden and build a lighthouse to light each one for good. Off by default |
 | Spirit (`dqlinh`) | Gear you use a lot earns levels that belong to the player; 12 legendary items can awaken one ability each. Off by default |
 | Hearth (`dqmaiam`) | A campfire becomes the hearth of a home: furnish it, raise it through ten tiers, rest there to gain Warmth. Off by default |
+| Ancient History (`dqcosu`) | Twelve cases written onto structures that really exist in your world: brush for clues, submit a verdict, find the buried chest. Off by default |
 | Chests (`dqruong`) | Iron, gold, diamond and netherite chests |
 | Balance (`dqcanbang`, `dqquai`) | Gear tuning across mods, and mobs that grow stronger as in-game days pass |
 | Server load (`dqtoiuu`) | Entity selector index, item merging, and guards that keep the server alive when another mod throws |
@@ -45,7 +46,7 @@ A Minecraft **Fabric 26.4.1** modpack built around one custom mod, *The Darkness
 2. Import it in a launcher that reads Modrinth packs: Modrinth App, Prism Launcher, MultiMC or GDLauncher. The launcher downloads every mod from Modrinth.
 3. Give the instance more memory than the launcher default: the pack loads about 220 mods.
 
-Releases v1.4.1 to v1.4.7 are source milestones of the custom mod; v1.4.3 to v1.4.7 attach the mod jar only. They do change a running server: v1.4.1 changes balance and rewards right away (enhancement up to +10, rune stone affixes working again, boss and raid rewards, a longer wait between raids), and v1.4.3 gives the twelve bosses new lines. Only the systems of the 1.5 line, added from v1.4.3 on, sit behind switches that are off by default. Read [CHANGELOG.md](CHANGELOG.md) before swapping the jar. These versions have been tested on a dedicated server, not yet on a real client.
+Releases v1.4.1 to v1.4.8 are source milestones of the custom mod; v1.4.3 to v1.4.7 attach the mod jar only, v1.4.8 has no jar. They do change a running server: v1.4.1 changes balance and rewards right away (enhancement up to +10, rune stone affixes working again, boss and raid rewards, a longer wait between raids), and v1.4.3 gives the twelve bosses new lines. Only the systems of the 1.5 line, added from v1.4.3 on, sit behind switches that are off by default. Read [CHANGELOG.md](CHANGELOG.md) before swapping the jar. These versions have been tested on a dedicated server, not yet on a real client.
 
 What works where:
 
@@ -88,7 +89,7 @@ Some parts are not in this repository because they are generated from, or edited
 
 | Folder | Content |
 |---|---|
-| `mod/` | The custom mod: one Java package per part (`dqboss`, `dqraid`, `dqduan`, `dqmay`, `dqruong`, `dqcanbang`, `dqquai`, `dqtoiuu`, `quantri`, `duongham`, `dqkhu`, `dqlinh`, `dqmaiam`, `dqchung` shared code) |
+| `mod/` | The custom mod: one Java package per part (`dqboss`, `dqraid`, `dqduan`, `dqmay`, `dqruong`, `dqcanbang`, `dqquai`, `dqtoiuu`, `quantri`, `duongham`, `dqkhu`, `dqlinh`, `dqmaiam`, `dqcosu`, `dqchung` shared code) |
 | `mod-lib/` | The library mod The Darkness Nightfall Lib: build script with its data gates, the loot-table repair, tests that run outside the game |
 | `src/` | Cloudflare Worker: admin panel, web map (`/map`), incremental backups to R2, container start and stop, download page |
 | `cai-dat/` | Download page, one-click Windows installer (`.bat` + PowerShell 5.1), guide page and the in-game guide book |

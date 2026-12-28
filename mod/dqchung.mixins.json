@@ -2,7 +2,7 @@
   "required": true,
   "package": "dqchung.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": ["LivingEntityMixin", "McEndgameDamageMixin", "DoBenMixin"],
+  "mixins": ["LivingEntityMixin", "McEndgameDamageMixin", "DoBenMixin", "DatLangMixin"],
   "server": ["HardcoreRevivalManagerMixin", "LootTableMixin", "ServerClockManagerMixin", "ServerClockInstanceMixin"],
   "injectors": { "defaultRequire": 1 }
 }

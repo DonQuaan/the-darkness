@@ -262,6 +262,7 @@ final class Viec {
 		if (dqkhu.DqKhu.coMan()) m.nut("khu", "Màn Đêm");
 		if (dqlinh.DqLinh.coMan(p)) m.nut("linh", "Khí Linh");
 		if (dqmaiam.DqMaiAm.coMan(p)) m.nut("maiam", "Mái Ấm");
+		if (dqcosu.DqCoSu.coMan(p)) m.nut("cosu", "Cổ Sử");
 		return m;
 	}
 
@@ -335,6 +336,7 @@ final class Viec {
 			case "khu" -> lenh(p, "khu");
 			case "linh" -> lenh(p, "linh");
 			case "maiam" -> lenh(p, "maiam");
+			case "cosu" -> lenh(p, "cosu");
 			case "quaylai" -> lenh(p, "dq quaylai");
 			case "sach" -> lenh(p, "dq sach");
 			case "giap" -> lenh(p, "dq giap");

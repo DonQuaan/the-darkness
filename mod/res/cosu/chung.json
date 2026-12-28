@@ -1,0 +1,263 @@
+{
+ "nuoc": [
+  {
+   "ma": "thoda",
+   "ten": "Thợ Đá",
+   "mo": "Nước Thợ Đá xây xong mới đặt tên. Họ có cây cầu làm hết hai đời thợ, vì đời đầu chê đá ở mỏ gần chưa đủ nặng. Công thợ trả bằng đá, ai nhận cũng phải tự gánh về.",
+   "dau": [
+    "ba vạch đục song song",
+    "hình đuôi én khắc nổi",
+    "vệt vữa trộn vỏ sò"
+   ],
+   "luat": {
+    "tamvoi": {
+     "ten": "Tay Dài",
+     "mo": "Đứng trong đất này, tay với xa thêm hai khối khi đặt và phá."
+    },
+    "khom": {
+     "ten": "Vững Chân",
+     "mo": "Đi khom nhanh gấp đôi, trên mép tường cũng như giữa sân."
+    }
+   }
+  },
+  {
+   "ma": "duongxa",
+   "ten": "Đường Xa",
+   "mo": "Nước Đường Xa không vẽ ranh giới, chỉ vẽ đường. Hỏi nhà ở đâu thì họ đáp còn mấy ngày nữa tới. Trẻ con ở đó biết thắt nút thừng trước khi biết tự buộc tóc.",
+   "dau": [
+    "nút thừng thắt kép giấu đầu",
+    "dấu móng ngựa ấn lõm",
+    "miếng vải tẩm sáp bọc ngoài"
+   ],
+   "luat": {
+    "buoc": {
+     "ten": "Đường Bằng",
+     "mo": "Bước thẳng lên khối cao một mà không cần nhảy. Đất không níu chân."
+    },
+    "roi": {
+     "ten": "Dốc Quen",
+     "mo": "Rơi cao thêm năm khối nữa mới bắt đầu thấy đau."
+    }
+   }
+  },
+  {
+   "ma": "demtrang",
+   "ten": "Đêm Trắng",
+   "mo": "Nước Đêm Trắng làm việc khi trời tối và ngủ giữa trưa. Nhà nào tắt đèn trước canh ba thì hàng xóm sang gõ cửa hỏi thăm. Họ ghi mọi thứ bằng phấn, vì dưới trăng phấn dễ đọc hơn mực.",
+   "dau": [
+    "vệt phấn trắng quệt khép vòng",
+    "hình ngọn đèn hai bấc",
+    "lớp bạc tráng sáng như gương"
+   ],
+   "luat": {
+    "lang": {
+     "ten": "Đất Lặng",
+     "mo": "Quái không tự sinh ngoài trời. Hang sâu và nhà quên thắp đuốc thì vẫn phải tự lo."
+    },
+    "sang": {
+     "ten": "Đêm Sáng",
+     "mo": "Ban đêm nhìn rõ mặt người, không cần cầm đuốc."
+    }
+   }
+  },
+  {
+   "ma": "chuong",
+   "ten": "Chuông",
+   "mo": "Nước Chuông ít nói, việc gì cũng có tiếng gõ riêng. Ba tiếng ngắn là gọi họp, một tiếng dài là nhà có khách. Thợ đúc bị phạt nếu làm ra hai quả chuông kêu giống nhau.",
+   "dau": [
+    "hình cái dùi gỗ khắc chìm",
+    "sợi dây đồng tết ba",
+    "khuyên đồng gõ nghe rất trong"
+   ],
+   "luat": {
+    "canh": {
+     "ten": "Chuông Canh",
+     "mo": "Quái tới sau lưng trong vòng 16 khối thì có tiếng chuông nhỏ, chỉ người bị rình nghe thấy."
+    },
+    "do": {
+     "ten": "Chuông Dò",
+     "mo": "Khom người đứng yên ba giây, chuông chỉ hướng hố khai gần nhất còn mẩu chưa đào."
+    }
+   }
+  }
+ ],
+ "co": [
+  {
+   "ma": "chay",
+   "chu": "một trận cháy"
+  },
+  {
+   "ma": "giac",
+   "chu": "giặc tới"
+  },
+  {
+   "ma": "dich",
+   "chu": "dịch bệnh"
+  },
+  {
+   "ma": "han",
+   "chu": "ba năm hạn"
+  },
+  {
+   "ma": "lu",
+   "chu": "nước lũ"
+  }
+ ],
+ "vet": [
+  [
+   "một lớp tro dày ngang mắt cá chân",
+   "nền đất đỏ như gạch nung dưới lớp tro"
+  ],
+  [
+   "một dãy mộ đắp vội chưa kịp khắc tên",
+   "hàng cọc gỗ cắm vội thay bia mộ"
+  ],
+  [
+   "cửa cài then từ bên trong và đồ đạc còn nguyên chỗ",
+   "mâm bát úp ngay ngắn sau cánh cửa cài then trong"
+  ],
+  [
+   "cái giếng bị lấp đá tới miệng",
+   "miệng giếng chèn kín đá cuội và cái gầu bỏ không"
+  ],
+  [
+   "hàng cột nhà đổ cùng một phía",
+   "cột kèo nằm dài cùng quay ngọn về một hướng"
+  ]
+ ],
+ "thoi": [
+  {
+   "ma": "khaidat",
+   "ten": "Khai Đất"
+  },
+  {
+   "ma": "dungmoc",
+   "ten": "Dựng Mốc"
+  },
+  {
+   "ma": "duongdai",
+   "ten": "Đường Dài"
+  },
+  {
+   "ma": "luaxa",
+   "ten": "Lửa Xa"
+  },
+  {
+   "ma": "nuoclon",
+   "ten": "Nước Lớn"
+  },
+  {
+   "ma": "tatden",
+   "ten": "Tắt Đèn"
+  }
+ ],
+ "ten": {
+  "thap": [
+   "Tháp Gió",
+   "Tháp Trống",
+   "Tháp Sương",
+   "Tháp Đá Xám",
+   "Tháp Mỏ Neo",
+   "Tháp Quạ",
+   "Tháp Chim Cắt",
+   "Tháp Nghiêng Vai",
+   "Tháp Ngóng",
+   "Tháp Lỡ Hẹn",
+   "Tháp Rêu",
+   "Tháp Áo Tơi"
+  ],
+  "tan_tich": [
+   "Nền Cũ",
+   "Vách Đổ",
+   "Sân Rêu",
+   "Thềm Gãy",
+   "Móng Ba Gian",
+   "Cổng Không Nhà",
+   "Bậc Đá Mòn",
+   "Tường Dây Leo",
+   "Sân Phơi Cũ",
+   "Cột Lẻ",
+   "Ngõ Đá",
+   "Hiên Trống"
+  ],
+  "den_co": [
+   "Đền Lặng",
+   "Đền Ba Bậc",
+   "Đền Cột Tròn",
+   "Đền Mái Sụp",
+   "Đền Hương Tàn",
+   "Đền Cửa Hẹp",
+   "Đền Thềm Cao",
+   "Đền Lá Rụng",
+   "Đền Nước Đọng",
+   "Đền Cau Già",
+   "Đền Gác Mây",
+   "Đền Quên Tên"
+  ],
+  "trai_nha": [
+   "Trại Lúa",
+   "Trại Củi",
+   "Nhà Giếng",
+   "Nhà Cối Xay",
+   "Trại Bò Cũ",
+   "Nhà Hàng Rào",
+   "Trại Ngựa Già",
+   "Nhà Đầu Dốc",
+   "Trại Rơm",
+   "Nhà Hai Bếp",
+   "Trại Cỏ Tranh",
+   "Nhà Vườn Cải"
+  ],
+  "bang": [
+   "Trạm Tuyết",
+   "Lều Băng",
+   "Bến Giá",
+   "Kho Sương Muối",
+   "Chòi Tuyết Phủ",
+   "Dốc Buốt",
+   "Trạm Củi Ướt",
+   "Lều Da Gấu",
+   "Bếp Tuyết",
+   "Hiên Băng Nhọn",
+   "Trạm Áo Bông",
+   "Trạm Khói Lạnh"
+  ],
+  "phu_thuy": [
+   "Chòi Thuốc",
+   "Chòi Đầm",
+   "Gác Lá Khô",
+   "Bếp Rễ Cây",
+   "Lều Sậy",
+   "Chum Đắng",
+   "Chòi Nấm",
+   "Gác Sàn Rêu",
+   "Chòi Mèo Mun",
+   "Lều Đom Đóm",
+   "Bếp Khói Xanh",
+   "Vạc Nghiêng"
+  ],
+  "illager": [
+   "Đồn Cờ Rách",
+   "Đồn Rào Nhọn",
+   "Chốt Đèo",
+   "Đồn Sân Tập",
+   "Kho Cung Tên",
+   "Lũy Đá",
+   "Đồn Gỗ Sồi",
+   "Chốt Trống Thủng",
+   "Đồn Gác Cụt",
+   "Đồn Khiên Vỡ",
+   "Bãi Buộc Ngựa",
+   "Chốt Hai Cổng"
+  ]
+ },
+ "loai": {
+  "thap": "tháp canh",
+  "tan_tich": "khu nhà đổ",
+  "den_co": "đền cổ",
+  "trai_nha": "trại nhà",
+  "bang": "trạm băng",
+  "phu_thuy": "chòi phù thuỷ",
+  "illager": "đồn lính"
+ }
+}

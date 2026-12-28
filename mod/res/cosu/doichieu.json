@@ -1,0 +1,185 @@
+[
+ {
+  "ma": "lo_gom",
+  "v": 1,
+  "tap": 1,
+  "kieu": "doichieu",
+  "thu": 1,
+  "ten": "Lò Gốm Tắt Sớm",
+  "mo": "Ở {A} có mẻ chum xếp xong mà chưa nung. Củi đã chất, cửa lò mới trát được một nửa. Nhà buôn muối ở {B} đặt mẻ ấy, chờ mãi không thấy giao.",
+  "vai": {
+   "A": [
+    "trai_nha",
+    "tan_tich"
+   ],
+   "B": [
+    "thap",
+    "den_co"
+   ]
+  },
+  "mau": [
+   {
+    "ma": "m1",
+    "o": "A",
+    "rang": [
+     "NUOC2"
+    ],
+    "chu": "Chữ than trên vách lều thợ: «Chum sáu, vò ba.» Nay đếm lại vẫn đủ. Sáu cái chum có {dau1}. Ba cái vò có {dau2}."
+   },
+   {
+    "ma": "m2",
+    "o": "A",
+    "rang": [
+     "CO2"
+    ],
+    "chu": "Gạt cỏ quanh chỗ người ở, thấy {vet}. Cái bàn xoay còn giữa lều, bên trên là một cục đất đã nhào, chưa ai nặn."
+   },
+   {
+    "ma": "m3",
+    "o": "B",
+    "rang": [
+     "NUOCKHONG",
+     "CO2"
+    ],
+    "chu": "Sổ nhà buôn muối: «Đồ có {dausai} là ta mua nơi khác, gửi lò làm mẫu. Nhớ đòi về.» Trang sau: «Tới đòi. Không gặp ai, chỉ thấy {vet}.»"
+   },
+   {
+    "ma": "m4",
+    "o": "B",
+    "rang": [
+     "NAM"
+    ],
+    "chu": "Bó thẻ tre buộc cạnh sổ, thẻ đầu ghi: «Lò nhóm lửa năm {nam}. Hết một năm khắc một khấc.» Đếm cả bó được {tuoi} khấc. Sau khấc cuối là cật tre trơn."
+   }
+  ],
+  "luan": "Lò ở {A} do người nước {nuoc} dựng. Năm {namcuoi}, thời {thoi}, vì {co}, nhà lò bỏ đi khi bốn mươi cái chum chưa kịp nung. Nhà buôn muối ghi họ ôm tiền cọc đi mất. Sổ ấy sai. Tiền cọc chưa ra khỏi đất này.",
+  "loi": "«Nhà buôn muối đặt bốn mươi chum, ta chưa nung được cái nào. Tiền cọc ta không đụng tới. Từ giữa {A}, đi {buoc} bước về phía {huong}. Ta chôn nông, sợ người sau ngại đào.»",
+  "sach": [
+   "Bà Khuê coi lò ở {A} có lệ gõ từng cái chum trước khi bán. Cái nào kêu đục, bà đập ngay trước mặt khách rồi đi lấy chổi. Nhà buôn muối thích lệ ấy, đặt liền bốn mươi cái, đưa cọc một nửa.",
+   "Năm {namcuoi}, vì {co}, việc ngừng khi cửa lò mới trát được một nửa. Bà Khuê đi sau cùng và quay lại hai lần. Lần đầu lấy túi tiền cọc. Lần sau đem túi ấy đi chôn, vì chum chưa giao cho người ta.",
+   "Người buôn muối tới đòi, không gặp ai, về ghi vào sổ: «Lò nợ ta tiền cọc.» Con ông chép lại dòng ấy sang sổ mới. Cháu ông cũng chép. Ba đời giữ sổ rất kỹ, không đời nào mang theo cái xẻng."
+  ]
+ },
+ {
+  "ma": "lop_hoc",
+  "v": 1,
+  "tap": 1,
+  "kieu": "doichieu",
+  "thu": 5,
+  "ten": "Chín Mươi Chữ Còn Lại",
+  "mo": "Lớp học ở {A} đóng cửa khi sách mới dạy được hơn hai phần ba. Người góp gạo nuôi thầy ở {B} còn giữ sổ, dòng cuối bỏ trống.",
+  "vai": {
+   "A": [
+    "trai_nha",
+    "den_co"
+   ],
+   "B": [
+    "trai_nha",
+    "tan_tich"
+   ]
+  },
+  "mau": [
+   {
+    "ma": "m1",
+    "o": "A",
+    "rang": [
+     "NUOC2"
+    ],
+    "chu": "Trong lớp có mười bảy cái ghế thấp và một cái bàn dài. Dưới mặt ghế nào cũng có {dau1}. Cái bàn thì có {dau2}."
+   },
+   {
+    "ma": "m2",
+    "o": "A",
+    "rang": [
+     "CO2"
+    ],
+    "chu": "Vách lớp đóng đinh để treo thẻ chữ, mỗi ngày học một thẻ. Đếm được hai trăm mười cái đinh, không còn thẻ nào. Ngoài sân có {vet}."
+   },
+   {
+    "ma": "m3",
+    "o": "B",
+    "rang": [
+     "NUOCKHONG",
+     "CO2"
+    ],
+    "chu": "Giấy tặng đồ: «Món nào có {dausai} là ta chở từ xứ ta sang cho lớp, thợ bên ấy không làm kiểu này.» Mặt sau: «Ghé thăm, gặp {vet}. Không gặp trò nào.»"
+   },
+   {
+    "ma": "m4",
+    "o": "B",
+    "rang": [
+     "NAM"
+    ],
+    "chu": "Sổ góp gạo nuôi thầy, trang bìa đề: «Mở lớp năm {nam}.» Cứ tròn một năm lại thêm một dòng, không sót năm nào. Đếm được {tuoi} dòng. Dòng chót chưa điền số gạo."
+   }
+  ],
+  "luan": "Lớp ở {A} là của người nước {nuoc}. Năm {namcuoi}, thời {thoi}, lớp nghỉ vì {co}. Sách có ba trăm chữ, thầy Lẫm mới dạy tới chữ thứ hai trăm mười. Thẻ dạy rồi thầy chia cho trò mang về. Thẻ chưa dạy thầy không chia, vì cầm về cũng không biết đọc.",
+  "loi": "«Chín mươi chữ chưa dạy, ta xếp đúng thứ tự trong hòm. Từ giữa {A}, đi {buoc} bước về phía {huong}. Trò nào quay lại thì học tiếp từ chữ thứ hai trăm mười một. Đừng học nhảy.»",
+  "sach": [
+   "Thầy Lẫm ở {A} dạy mỗi ngày một chữ. Trò xin học hai chữ, thầy bảo để dành cho ngày mai. Mười bảy cái ghế cao bằng nhau, nên trò lớn phải co chân, trò bé thì đung đưa.",
+   "Năm {namcuoi}, lớp nghỉ vì {co}. Thầy gỡ hai trăm mười thẻ trên vách, chia cho mười bảy trò, mỗi trò mười hai thẻ, còn dư sáu. Sáu thẻ ấy thầy đưa cả cho trò nhỏ nhất, vì nó hay quên.",
+   "Nhiều năm sau, người ở {B} gặp một bà lão biết đọc đúng mười tám chữ. Hỏi học ở đâu, bà nói học ở {A}. Hỏi lớp ấy tan lâu chưa, bà cãi: «Lớp nghỉ thôi, đã tan đâu.»"
+  ]
+ },
+ {
+  "ma": "nha_khoa",
+  "v": 1,
+  "tap": 1,
+  "kieu": "doichieu",
+  "thu": 9,
+  "ten": "Chìa Thứ Hai",
+  "mo": "Ông thợ khoá ở {A} bán khoá cho khắp vùng, rồi lò của ông nguội. Ở {B} vẫn còn một ổ khoá nhà ấy lắp, và một lá thư của bên thông gia.",
+  "vai": {
+   "A": [
+    "tan_tich",
+    "trai_nha"
+   ],
+   "B": [
+    "trai_nha",
+    "thap"
+   ]
+  },
+  "mau": [
+   {
+    "ma": "m1",
+    "o": "A",
+    "rang": [
+     "NUOC2"
+    ],
+    "chu": "Lều thợ khoá còn hai món nặng không ai khiêng nổi: cái đe và cái tủ sáu mươi ba ngăn. Đe có {dau1}. Tủ có {dau2}. Ngăn nào cũng trống."
+   },
+   {
+    "ma": "m2",
+    "o": "A",
+    "rang": [
+     "CO2"
+    ],
+    "chu": "Trên giá là một ổ khoá làm dở, đã có lỗ tra chìa mà chưa có ruột. Phía sau lều, chỗ nhà thợ ở, còn {vet}."
+   },
+   {
+    "ma": "m3",
+    "o": "B",
+    "rang": [
+     "NUOCKHONG",
+     "CO2"
+    ],
+    "chu": "Thư bà thông gia: «Đồ có {dausai} là của hồi môn, ta sắm bên này cho con gái mang theo. Ta sang thăm con, bên ấy chỉ còn {vet}. May nó đã về với ta từ trước.»"
+   },
+   {
+    "ma": "m4",
+    "o": "B",
+    "rang": [
+     "NAM"
+    ],
+    "chu": "Mặt ổ khoá cửa khắc: «Lắp năm {nam}. Mỗi năm nhà khoá tới tra dầu một lần.» Tra xong một lần thì vạch một vạch lên khung cửa. Có {tuoi} vạch. Dầu trong ổ đã khô."
+   }
+  ],
+  "luan": "Nhà khoá ở {A} là người nước {nuoc}. Năm {namcuoi}, thời {thoi}, họ bỏ lò vì {co}. Ổ nào bán ra, nhà ấy cũng giữ lại một chìa phòng khi khách đánh mất. Sáu mươi ba ổ là sáu mươi ba chìa. Tới đời ông Then thì không còn cách nào đem trả từng nhà.",
+  "loi": "«Chìa của khách ta xâu thành một chùm, mỗi chìa buộc một thẻ tên. Từ giữa {A}, đi {buoc} bước về phía {huong}. Nhà nào kẹt cửa thì tới mà lấy. Lấy xong nhớ lấp lại cho nhà khác.»",
+  "sach": [
+   "Mua khoá của ông Then ở {A} thì có hai chìa, nhưng khách chỉ được cầm một. Ai hỏi chìa kia, ông đáp: «Ở chỗ tôi, để lúc mất khỏi phải phá cửa.» Có người không chịu. Ông bán cho họ một cái then gỗ.",
+   "Năm {namcuoi}, nhà ông bỏ lò vì {co}. Đe để lại, tủ để lại. Chùm chìa thì ông xách theo, được một quãng thì đứng lại. Ông nói với vợ rằng cầm chìa nhà người ta mà đi xa, trông giống ăn trộm.",
+   "Trong chùm có một chìa không đề tên khách, chỉ đề «nhà mình». Tra sổ mới biết tủ còn thừa một ngăn, nên ông tự bán cho mình một ổ, đúng giá, có mặc cả. Đó là ổ thứ sáu mươi ba."
+  ]
+ }
+]

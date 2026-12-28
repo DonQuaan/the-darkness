@@ -1,0 +1,196 @@
+[
+ {
+  "ma": "ba_den",
+  "v": 1,
+  "tap": 1,
+  "kieu": "thutu",
+  "thu": 2,
+  "ten": "Ba Ngọn Đèn",
+  "mo": "{A}, {B} và {C} hẹn nhau đêm nào cũng thắp một ngọn đèn cho hai nơi kia nhìn thấy. Rồi từng nơi một thôi thắp.",
+  "vai": {
+   "A": [
+    "thap"
+   ],
+   "B": [
+    "trai_nha",
+    "bang"
+   ],
+   "C": [
+    "den_co",
+    "tan_tich"
+   ]
+  },
+  "mau": [
+   {
+    "ma": "m1",
+    "o": "A",
+    "rang": [
+     "TRUOC"
+    ],
+    "chu": "Tờ tuần đêm nhét trong khe vách: «{X} tối đã ba đêm, gõ cửa không ai ra. {Y} còn sáng, có người rót nước cho uống, hỏi thăm từng nơi.»"
+   },
+   {
+    "ma": "m2",
+    "o": "B",
+    "rang": [
+     "TRUOC"
+    ],
+    "chu": "Sổ phát dầu: «Phần của {X} để quá tháng không ai tới lĩnh, chuyển sang cho {Y}. Bên ấy ký nhận, xin thêm một bó bấc.»"
+   },
+   {
+    "ma": "m3",
+    "o": "C",
+    "rang": [
+     "CO2"
+    ],
+    "chu": "Thư người đi hỏi tin: «Ta đã tới {cuoi_an}. Bình dầu còn già nửa. Bên cạnh là {vet}. Ta đậy nắp bình lại rồi về.»"
+   },
+   {
+    "ma": "m4",
+    "o": "C",
+    "rang": [
+     "NUOC1",
+     "CO2"
+    ],
+    "chu": "Giấy kê đồ của {cuoi_an}: một cây đèn, thợ tại chỗ làm lấy, có {dau}. Ở lề giấy, người kê vẽ cảnh ngay chỗ để đèn: {vet}."
+   }
+  ],
+  "luan": "Đèn ở {dautien} tắt trước, {cuoi} tắt sau cùng, vì {co}. Người gác đèn cuối là chị Vọng, dân nước {nuoc}. Hai phía đã tối cả mà chị còn thắp thêm bốn mươi mốt đêm. Đêm nào chị cũng ghi vào sổ trực hai chữ: không đáp.",
+  "loi": "«Phần dầu của {dautien} ta không dùng, họ chưa nhắn là thôi. Đứng ở {cuoi}, nhìn về {dautien} mà đi {buoc} bước. Ta chôn dầu ở đó, cho gần họ hơn được chừng ấy.»",
+  "sach": [
+   "Chị Vọng ra gác đèn ở {cuoi} năm mười chín tuổi. Lên đèn xong thì nhìn hai phía, thấy đủ hai đốm sáng mới nấu cơm. Thiếu một đốm thì phải cho người đi hỏi. Mười năm liền chị chưa phải ăn cơm muộn.",
+   "{dautien} tối trước. Người đi hỏi trở về, nói ở đó không còn ai để hỏi. Rồi tới lượt nơi thứ hai. Chị Vọng vẫn lên đèn, vẫn nhìn hai phía, chờ tàn một que củi mới đi vo gạo.",
+   "Sổ trực có bốn mươi mốt dòng «không đáp». Dòng bốn mươi hai mới viết ngày, chưa viết gì thêm. Trang ấy gập góc, kiểu người ta đánh dấu chỗ để mai mở ra cho nhanh."
+  ]
+ },
+ {
+  "ma": "van_co",
+  "v": 1,
+  "tap": 1,
+  "kieu": "thutu",
+  "thu": 6,
+  "ten": "Ván Cờ Ba Phe",
+  "mo": "{A}, {B} và {C} chơi chung một ván cờ ba phe, mỗi nước đi là một lá thư. Ván ấy chưa ai thắng.",
+  "vai": {
+   "A": [
+    "trai_nha",
+    "tan_tich"
+   ],
+   "B": [
+    "thap",
+    "illager"
+   ],
+   "C": [
+    "tan_tich",
+    "phu_thuy"
+   ]
+  },
+  "mau": [
+   {
+    "ma": "m1",
+    "o": "A",
+    "rang": [
+     "TRUOC"
+    ],
+    "chu": "Thư báo nước cờ bị trả về, còn nguyên nếp gấp. Người đưa thư đề ngoài bì: «{X} hết người nhận. {Y} thì có, họ còn xin đi lại một nước.»"
+   },
+   {
+    "ma": "m2",
+    "o": "B",
+    "rang": [
+     "TRUOC"
+    ],
+    "chu": "Bản chép ván cờ: «Quân của {X} đứng yên từ nước thứ chín mươi. Quân của {Y} còn đi tới nước một trăm linh bốn, ăn thêm được một quân tốt.»"
+   },
+   {
+    "ma": "m3",
+    "o": "C",
+    "rang": [
+     "CO2"
+    ],
+    "chu": "Lá thư cờ sau chót, gửi đi từ {cuoi_an}: «Chỗ ta giờ có {vet}. Nước này ta nghĩ hơi lâu, đừng giục.»"
+   },
+   {
+    "ma": "m4",
+    "o": "C",
+    "rang": [
+     "NUOC1",
+     "CO2"
+    ],
+    "chu": "Hộp quân cờ của {cuoi_an}, người ở đó tự đẽo, đế quân nào cũng có {dau}. Hộp lót giấy nháp, trên giấy phác cảnh nhà mình dạo ấy: {vet}."
+   }
+  ],
+  "luan": "Phe {dautien} bỏ ván trước. {cuoi} bỏ sau cùng, vì {co}. Người giữ bàn cờ tới phút ấy là ông Khế, dân nước {nuoc}. Hai phe kia đã im, ông muốn thắng lúc nào cũng được. Ông không đi thêm nước nào, vì chưa tới lượt ông.",
+  "loi": "«Quân của {dautien} ta gói riêng, chôn trên lối sang nhà họ. Rời {cuoi}, quay mặt về {dautien}, đi {buoc} bước. Thế cờ ta nhớ. Bao giờ rảnh thì họ cứ đi tiếp.»",
+  "sach": [
+   "Ông Khế bày ván ấy năm hai mươi tuổi. Một nước cờ đi mười ngày mới tới, gặp mưa thì hai mươi. Có lần ông ăn được quân xe, báo tin sang, bên kia viết lại: «Xe nào?»",
+   "Thư từ {dautien} thôi tới trước. Ít lâu sau phe còn lại cũng im. Ông Khế ngày nào cũng lau quân cờ của cả ba phe, lau xong đặt đúng ô cũ. Có quân nhích sang một ô là ông thắng. Ông không nhích.",
+   "Lúc phải rời {cuoi} vì {co}, ông chép thế cờ ra giấy, gấp nhỏ cất vào ngực áo. Dưới hình bàn cờ ông ghi: «Nước thứ một trăm linh năm. Lượt {dautien}.»"
+  ]
+ },
+ {
+  "ma": "thang_thuoc",
+  "v": 1,
+  "tap": 1,
+  "kieu": "thutu",
+  "thu": 10,
+  "ten": "Thang Thuốc Ba Phần",
+  "mo": "Bài thuốc ho chia làm ba phần. {A}, {B}, {C} mỗi nơi giữ một phần, thề không nói phần mình cho hai nơi kia.",
+  "vai": {
+   "A": [
+    "phu_thuy",
+    "den_co"
+   ],
+   "B": [
+    "trai_nha",
+    "den_co"
+   ],
+   "C": [
+    "den_co",
+    "phu_thuy"
+   ]
+  },
+  "mau": [
+   {
+    "ma": "m1",
+    "o": "A",
+    "rang": [
+     "TRUOC"
+    ],
+    "chu": "Đơn thuốc viết tay: «Vị của {X} hết hẳn, hai mùa rồi không ai gửi. Vị của {Y} tháng nào cũng về đủ. Sắc tạm, uống cho đỡ rát cổ.»"
+   },
+   {
+    "ma": "m2",
+    "o": "B",
+    "rang": [
+     "TRUOC"
+    ],
+    "chu": "Gói lá khô, vỏ gói là thư cũ của {X} đem dùng lại. Mực mới đè lên mực cũ: «Lá {Y} vừa hái sáng nay. Giấy của nhà đã nghỉ, bỏ thì phí.»"
+   },
+   {
+    "ma": "m3",
+    "o": "C",
+    "rang": [
+     "CO2"
+    ],
+    "chu": "Sổ hái lá của {cuoi_an}: «Được nửa giỏ. Dọc lối ra vườn có {vet}. Mai hái tiếp nửa kia, nếu còn ai cần.»"
+   },
+   {
+    "ma": "m4",
+    "o": "C",
+    "rang": [
+     "NUOC1",
+     "CO2"
+    ],
+    "chu": "Cối giã thuốc mang về từ {cuoi_an}, đồ nhà ấy tự làm, thân cối có {dau}. Nắp cối khắc thêm sau, tả cảnh nhà ấy lúc bỏ lại: {vet}."
+   }
+  ],
+  "luan": "Bếp thuốc ở {dautien} nguội trước, ở {cuoi} nguội sau cùng, vì {co}. Người giữ phần cuối là bà Ngải, dân nước {nuoc}. Có một phần thì không sắc được thang nào. Bà vẫn giữ lời thề thêm mấy năm, dù hai người bắt bà thề đã đi cả.",
+  "loi": "«Phần của ta là: lá phơi trong bóng râm, đừng phơi nắng. Có thế thôi. Rời {cuoi}, nhắm {dautien}, đi {buoc} bước, ta chôn hạt giống ở đó. Hai phần kia, ai biết thì ghép vào.»",
+  "sach": [
+   "Ba nhà thuốc xé bài thuốc làm ba vì sợ có nhà bán riêng. Mỗi tháng họ gặp nhau một lần, từng người bỏ vị của mình vào nồi, hai người kia quay mặt đi. Thuốc rất hay. Ba nhà không ưa nhau.",
+   "Thuốc từ {dautien} thôi về trước. Bà Ngải viết thư hỏi mùa màng, hỏi con cháu, dòng chót mới hỏi phần bài thuốc. Không ai đáp. Nơi thứ hai cũng thế. Rồi nhà bà ở {cuoi} đóng cửa vì {co}.",
+   "Người ta hỏi bà lấy gì chữa ho bây giờ. Bà dặn: uống nước ấm, đắp chăn kín cổ, đêm ho nhiều thì kê gối cao. Thuốc của ba nhà, bà nói, bán được phần lớn cũng nhờ có câu dặn ấy."
+  ]
+ }
+]

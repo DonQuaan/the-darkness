@@ -53,6 +53,12 @@ public final class DqMaiAm {
 		return ManMaiAm.hienNut(p);
 	}
 
+	/** Chỗ các lò {x, y, z} ở Overworld, cho hệ khác tránh; rỗng khi maiam tắt. */
+	public static java.util.List<int[]> choLo() {
+		if (may == null || !CongTac.bat("maiam")) return java.util.List.of();
+		return SoNha.so.lo.values().stream().map(l -> new int[] {l.x, l.y, l.z}).toList();
+	}
+
 	public static void dangKy() {
 		// đăng ký trước các lát để cấu hình, sổ và may đã sẵn khi chúng nghe SERVER_STARTED
 		ServerLifecycleEvents.SERVER_STARTED.register(s -> {

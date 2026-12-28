@@ -1,0 +1,236 @@
+[
+ {
+  "ma": "kho_giong",
+  "v": 1,
+  "tap": 1,
+  "kieu": "loichung",
+  "thu": 4,
+  "ten": "Ống Thóc Thứ Bốn Mươi",
+  "choi": "co",
+  "mo": "Một kho thóc giống bị bỏ lại, không giấy nào ghi rõ ở đâu, vì sao. Bốn người từng khai, một người khai sai. Lời khai còn ở {A} và {B}.",
+  "vai": {
+   "A": [
+    "trai_nha",
+    "tan_tich"
+   ],
+   "B": [
+    "den_co",
+    "thap"
+   ],
+   "C": [],
+   "D": [],
+   "E": []
+  },
+  "nhan": [
+   "Cụ Mão Đánh Xe",
+   "Cô Nhạn Đong Thóc",
+   "Ông Tỵ Canh Kho",
+   "Bà Sót Gánh Cơm"
+  ],
+  "mau": [
+   {
+    "ma": "m1",
+    "o": "A",
+    "rang": [
+     "NOI2"
+    ],
+    "chu": "Cụ Mão Đánh Xe: «Chuyến áp chót tôi đổ thóc giống ở {X} rồi sang {Y}. Chuyến sau quay lại, một trong hai nơi không còn ai mở cửa kho. Nơi nào thì con trâu nhớ, tôi không nhớ.»"
+   },
+   {
+    "ma": "m2",
+    "o": "A",
+    "rang": [
+     "NOI2"
+    ],
+    "chu": "Cô Nhạn Đong Thóc: «Đấu sơn đỏ chỉ đong thóc giống. Mùa ấy tôi đong đấu đỏ cho {X} và {Y}. Một nơi cất vào kho, một nơi đem gieo. Người ta không dặn, tôi cũng không hỏi.»"
+   },
+   {
+    "ma": "m3",
+    "o": "B",
+    "rang": [
+     "CO2"
+    ],
+    "chu": "Ông Tỵ Canh Kho: «Tôi canh tới lúc không còn gì để canh. Thứ cuối cùng tôi thấy ở đó là {vet}. Tôi khai một lần, đừng bắt khai lại.»"
+   },
+   {
+    "ma": "m4",
+    "o": "B",
+    "rang": [
+     "CO2"
+    ],
+    "chu": "Bà Sót Gánh Cơm: «Tôi gánh cơm tới như mọi bữa, gọi mãi không ai thưa. Quanh kho chỉ có {vet}. Cơm mười hai người ăn, tôi lại gánh về.»"
+   },
+   {
+    "ma": "m5",
+    "o": "B",
+    "rang": [
+     "CO2"
+    ],
+    "chu": "Tờ vẽ nền kho giống của thợ đo đất, cạnh nào cũng ghi đủ số bước. Trong hình có {vet}. Cuối tờ đề: «Ta không hỏi ai. Thước chạm tới đâu, ta ghi tới đó.»"
+   }
+  ],
+  "luan": "Kho giống ở {noithat} bị bỏ vì {co}. {nguoisai} khai sai. Chiều trước hôm bỏ kho, người ấy lén mang một ống thóc về nhà rồi không dám quay lại. Bị hỏi thì phải tả, mà tả thì phải đoán. Ống ấy là ống thứ bốn mươi của kho.",
+  "loi": "«Ta mang ống thóc đi trả. Từ {noisai} về {noithat} ta đếm từng bước, tới đúng giữa đường thì chân không chịu đi nữa. Thóc ta chôn ngay chỗ đứng. Ai gieo thì gieo giúp.»",
+  "sach": [
+   "Kho ở {noithat} giữ bốn mươi ống thóc giống. Lệ kho: đói cũng không ăn, thiếu một hạt cũng phải ghi sổ. Người giữ sổ làm ba mươi năm, mới phải ghi bảy lần, cả bảy lần đều do chuột.",
+   "{nguoisai} lấy một ống lúc chiều, không ghi sổ, định gặt xong thì trả hai. Hôm sau kho bị bỏ vì {co}. Ít lâu sau có người tới hỏi chuyện. Người ấy đành tả một nơi mà hôm đó mình không có mặt.",
+   "Người giữ sổ biết kho thiếu một ống, cũng biết ai lấy. Ông từng ghé nhà ấy, đếm được bảy cái bát và một nồi cháo loãng. Tối đó ông mở sổ, ghi thêm dòng thứ tám: «Chuột.»"
+  ]
+ },
+ {
+  "ma": "bo_cau",
+  "v": 1,
+  "tap": 1,
+  "kieu": "loichung",
+  "thu": 8,
+  "ten": "Hai Mươi Sáu Con Chim",
+  "choi": "noi",
+  "mo": "Một chuồng bồ câu đưa thư đã vắng người nuôi. Hỏi bốn người về nó thì ba người nói đúng, một người lầm. Giấy ghi lời họ còn ở {A} và {B}.",
+  "vai": {
+   "A": [
+    "trai_nha",
+    "thap"
+   ],
+   "B": [
+    "trai_nha",
+    "tan_tich"
+   ],
+   "C": [],
+   "D": [],
+   "E": []
+  },
+  "nhan": [
+   "Chú Bảy Đan Lồng",
+   "Bà Thìn Bán Đậu",
+   "Anh Cả Đưa Tin",
+   "Cô Út Nhặt Lông"
+  ],
+  "mau": [
+   {
+    "ma": "m1",
+    "o": "A",
+    "rang": [
+     "CO2"
+    ],
+    "chu": "Chú Bảy Đan Lồng: «Tôi giao bốn cái lồng mới theo lời đặt. Tới chuồng chim chỉ gặp {vet}, không gặp ai trả tiền. Lồng ấy giờ tôi nhốt gà.»"
+   },
+   {
+    "ma": "m2",
+    "o": "A",
+    "rang": [
+     "CO2"
+    ],
+    "chu": "Bà Thìn Bán Đậu: «Thằng cháu tôi sang chuồng chim xin trứng, về kể ở đó có {vet}. Nó mới tám tuổi, chưa biết bịa. Từ dạo ấy tôi ế mỗi tháng hai đấu đậu.»"
+   },
+   {
+    "ma": "m3",
+    "o": "B",
+    "rang": [
+     "NOI2"
+    ],
+    "chu": "Anh Cả Đưa Tin: «Hồi chuồng còn đông, có hai nơi trả công tôi bằng trứng chim là {X} và {Y}. Nhà không nuôi thì lấy đâu ra trứng. Chuồng ở một trong hai chỗ đó.»"
+   },
+   {
+    "ma": "m4",
+    "o": "B",
+    "rang": [
+     "NOI2"
+    ],
+    "chu": "Cô Út Nhặt Lông: «Tôi nhặt lông chim về nhồi gối. Lông rụng nhiều nhất ở {X} với {Y}. Chim thay lông ở nhà nó, tôi nghĩ thế, nên chuồng chỉ quanh hai nơi ấy.»"
+   },
+   {
+    "ma": "m5",
+    "o": "B",
+    "rang": [
+     "NOI2"
+    ],
+    "chu": "Ống thư buộc chân chim, khắc hai tên: {X}, {Y}. Theo lệ, một tên là chỗ thả chim, một tên là chỗ chuồng. Khắc từ lúc chim mới ra ràng, chưa ai nghĩ sẽ có ngày phải hỏi tới."
+   }
+  ],
+  "luan": "Chuồng chim ở {noithat}, của người nước {nuoc}, vắng người nuôi vì {co}. {nguoisai} chỉ sai chỗ mà không biết mình sai. Ông Cưu nuôi chim đang dắt đàn sang nơi ở mới. Dạo ấy chim ăn một nơi, ngủ một nơi, và không báo cho ai.",
+  "loi": "«Chim chỉ nhớ đường về {noithat}. Ta muốn dắt chúng sang {noisai} nên đặt máng đậu ở chính giữa hai nơi. Tiền công đưa thư của đàn chim, ta chôn dưới máng. Tiền ấy ta không tiêu.»",
+  "sach": [
+   "Ông Cưu ở {noithat} trả công cho bồ câu như trả công người. Mỗi chuyến thư một xu, bỏ vào ống tre có khắc hình con chim. Có người cười. Ông bảo lỡ có con nào đòi thì phải có mà đưa.",
+   "Ông bỏ chuồng cũ vì {co}, dọn sang {noisai}. Chim không hiểu chuyện dọn nhà. Chiều nào hai mươi sáu con cũng bay về {noithat}, đậu thành hàng ở chỗ cũ, đợi có người ra đếm.",
+   "Ông đặt máng đậu ở giữa đường rồi ngồi chờ. Tháng đầu có bốn con ghé. Tháng sau mười một. Tới mùa lạnh thì ông đếm được hai mươi bảy, đếm lại vẫn hai mươi bảy. Có một con lạ. Ông ghi sổ, trả công từ hôm ấy."
+  ]
+ },
+ {
+  "ma": "con_dieu",
+  "v": 1,
+  "tap": 1,
+  "kieu": "loichung",
+  "thu": 12,
+  "ten": "Con Diều Không Đuôi",
+  "choi": "noi",
+  "mo": "Con bé Bống năm tuổi được đưa đi khỏi nhà, không nhớ nhà mình ở đâu. Bốn người kể lại, một người kể sai. Lời kể còn ở {A} và {B}.",
+  "vai": {
+   "A": [
+    "trai_nha",
+    "tan_tich"
+   ],
+   "B": [
+    "trai_nha",
+    "den_co"
+   ],
+   "C": [],
+   "D": [],
+   "E": []
+  },
+  "nhan": [
+   "Ông Phất Dán Diều",
+   "Bà Tơ Se Dây",
+   "Chú Đảm Chèo Đò",
+   "Dì Lụm Trông Trẻ"
+  ],
+  "mau": [
+   {
+    "ma": "m1",
+    "o": "A",
+    "rang": [
+     "CO2"
+    ],
+    "chu": "Ông Phất Dán Diều: «Tôi gánh ba chục con diều tới hội thả diều ở quê con bé. Sân hội không người, có {vet}. Tôi ngồi nghỉ một lúc rồi gánh cả ba chục con về.»"
+   },
+   {
+    "ma": "m2",
+    "o": "A",
+    "rang": [
+     "CO2"
+    ],
+    "chu": "Bà Tơ Se Dây: «Cha con bé ngủ nhờ nhà tôi một đêm. Nửa đêm ông ấy ngồi dậy, tả quê mình giờ có {vet}, tả xong lại nằm. Cuộn dây diều đặt từ trước, ông ấy không lấy nữa.»"
+   },
+   {
+    "ma": "m3",
+    "o": "B",
+    "rang": [
+     "NOI2"
+    ],
+    "chu": "Chú Đảm Chèo Đò: «Bống hỏi thì chú chỉ: nhà con ở {X}, không thì ở {Y}. Chú chở người, nhớ bến chứ không nhớ xóm. Ăn cơm đi, mai chú chỉ lại.»"
+   },
+   {
+    "ma": "m4",
+    "o": "B",
+    "rang": [
+     "NOI2"
+    ],
+    "chu": "Dì Lụm Trông Trẻ: «Người bế con tới nói vội có hai cái tên, {X} và {Y}. Một là nhà con, một là chỗ họ còn phải đi tiếp. Dì nhớ được có thế, con đừng đi hỏi ai nữa.»"
+   },
+   {
+    "ma": "m5",
+    "o": "B",
+    "rang": [
+     "NOI2"
+    ],
+    "chu": "Cái đuôi diều con bé nắm theo từ nhà, xé từ sổ hội: «Diều của {X} thi với diều của {Y}, ai rơi trước thì khao.» Sân nhà nó là một trong hai. Giấy không biết dỗ trẻ."
+   }
+  ],
+  "luan": "Nhà của Bống ở {noithat}, nơi người ta đã bỏ đi vì {co}. {nguoisai} biết mà chỉ sang chỗ khác. Con bé đã hai lần tự gói cơm đi tìm nhà. Người chép sử ngồi gần đó, nghe được câu dỗ trẻ, chép luôn vào sổ như lời khai.",
+  "loi": "«Bống lớn rồi thì đi từ {noisai}, ta đi từ {noithat}, gặp nhau ở chính giữa. Ta sẽ chỉ nhà cho đúng. Ta có tuổi rồi, sợ lỡ hẹn, nên chôn sẵn con diều ở chỗ ấy.»",
+  "sach": [
+   "Bống có con diều đang dán dở. Lúc rời {noithat}, người lớn bảo chỉ được mang một thứ. Nó bỏ con diều lại, cầm theo cái đuôi. Nó nói diều thiếu đuôi thì thế nào cũng phải đi tìm nó.",
+   "Hai lần người ta gặp nó ngoài đường với nắm cơm gói lá. Lần thứ ba nó không đi, nó hỏi. {nguoisai} chỉ cho nó một nơi khác. Nhà cũ đã bỏ vì {co}, có về cũng không ai mở cửa.",
+   "Bống lớn lên có tới chỗ hẹn hay không, sổ không chép. Cái đuôi diều thì còn ở {B}. Nó đứt hai lần, được nối hai lần. Mối nối đầu vụng, thắt đến năm nút. Mối nối sau chỉ một nút, rất chắc."
+  ]
+ }
+]

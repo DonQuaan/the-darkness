@@ -5,6 +5,7 @@ Mọi bản của The Darkness, mới nhất ở trên. Mỗi bản mở đầu 
 
 | Bản | Ngày | Loại | Điểm chính | Mod của người khác |
 |---|---|---|---|---|
+| [v1.4.8](#v148--2026-12-28) | 2026-12-28 | Vừa | Server tìm các di tích có thật trong thế giới rồi viết lên đó 12 vụ án lịch sử. Người chơi cầm chổi đào chứng cứ, nộp lời luận, tính ra chỗ chôn và đào hòm lên. Vụ khép rồi thì đất quanh đó chạy luật của nước xưa. | server 172 (+0, −0) · client 219 (+0, −0) |
 | [v1.4.7](#v147--2026-12-26) | 2026-12-26 | Vừa | Nhận một bếp lửa trại làm lò của nhà. Nhà đủ đầy thì nâng lò được; ngồi nghỉ quanh lò thì bình Hơi Ấm đầy lên và dùng dần lúc đi cày. Nhà còn có chuyện để kể, khách lạ ghé ngồi và món đem ra khoe. | server 172 (+0, −0) · client 219 (+0, −0) |
 | [v1.4.6](#v146--2026-12-26) | 2026-12-26 | Vừa | Món đồ dùng lâu thì có hồn: càng đánh quái và làm đúng "việc ruột" của món thì hồn càng lên cấp, cho thêm chút sát thương hoặc giảm chút sát thương nhận; 12 món huyền thoại lên cấp 10 thì thức tỉnh được để mở một chiêu riêng. | server 172 (+0, −0) · client 219 (+0, −0) |
 | [v1.4.5](#v145--2026-12-26) | 2026-12-26 | Vừa | Quanh điểm sinh có 24 ô đang chìm trong bóng tối; nhóm dọn Rễ Đêm bằng ba cách, hạ Thủ Khu, dựng Hải Đăng để thắp từng ô, và vùng sáng càng rộng thì cả nhóm càng mạnh. | server 172 (+0, −0) · client 219 (+0, −0) |
@@ -40,6 +41,90 @@ Mọi bản của The Darkness, mới nhất ở trên. Mỗi bản mở đầu 
 | [v0.4.0](#v040--2026-12-22) | 2026-12-22 | Nhỏ | Tạo sẵn 20 chunk quanh người chơi; sửa lỗi danh sách trắng làm container thoát. | không đếm được (danh sách mod không nằm trong kho ở bản này) |
 | [v0.3.0](#v030--2026-12-22) | 2026-12-22 | Lớn | Chuyển từ Paper sang Fabric 26.4.1 với bộ mod server, giữ thế giới cũ. | server 11 (theo lời ghi của bản; tệp mod không nằm trong kho) · client không ghi |
 | [v0.2.0](#v020--2026-12-22) | 2026-12-22 | Lớn | Server Paper 26.4.1 chạy trên Cloudflare Containers, nhập thế giới đang chơi, có trang quản trị bật, tắt, lưu. | server 1 (plugin Chunky) · client 0 |
+
+## v1.4.8 · 2026-12-28
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Vừa: hệ thứ tư của nâng cấp 1.5 (Cổ Sử, Tập Một, phần server), sau công tắc tắt. Bản mã nguồn, chưa phát hành lên server |
+| Điểm chính | Server tìm các di tích có thật trong thế giới rồi viết lên đó 12 vụ án lịch sử. Người chơi cầm chổi đào chứng cứ, nộp lời luận, tính ra chỗ chôn và đào hòm lên. Vụ khép rồi thì đất quanh đó chạy luật của nước xưa. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 172 (+0, −0) · client 219 (+0, −0) |
+| Mod tự viết | the-darkness 1.4.7 → 1.4.8 |
+| Mã nguồn | 416 tệp Java, 93.601 dòng (+8.308 so với 1.4.7; không kể thư viện `mod-lib/`) |
+| Người chơi phải cài lại gói | Không |
+| Thế giới | Giữ nguyên |
+
+**English summary:** The fourth system of the 1.5 upgrade is in, server side only and behind switches that are off by default. "Ancient History" finds structures that really exist in your Overworld and writes twelve historical cases onto them, so each world gets its own set of answers. Players brush dig sites with the vanilla brush to uncover clues, then submit a three-part verdict; a wrong one only says how many parts were right and locks the case for a while. A correct verdict reveals a last message, and working out the burial spot from it leads to a chest that closes the case. Rewards are Star Dust, split by how many people helped, and a written book. Closed cases can also turn the land around them into the territory of one of four old nations, with small rules such as longer reach or no monsters spawning under open sky; none of them changes the damage of an attack. No world reset and no client reinstall.
+
+### Thêm
+- Server: hệ Cổ Sử (công tắc `cosu`). Server đọc các tệp vùng của Overworld trên một luồng nền để tìm công trình có thật: chỉ đọc, không nạp và không sinh chunk, làm 50 ms nghỉ 50 ms, tự chờ khi server chạy quá 40 ms mỗi nhịp. Vùng mới nạp trong lúc hệ bật cũng được ghi nhận.
+- Server: di tích dùng được là công trình cấp 1 và 2 thuộc bảy họ: tháp, tàn tích, đền cổ, trại và nhà bỏ hoang, công trình băng, nhà phù thuỷ, trại illager. Làng, hầm mỏ, hầm ngục và công trình dưới biển không được tính. Di tích phải nằm trong 4.000 khối quanh điểm sinh, cách điểm sinh ít nhất 96 khối, cách nhau ít nhất 96 khối. Có từ 6 di tích dùng được thì server mới viết sử.
+- Server: 12 vụ của Tập Một: Lò Gốm Tắt Sớm, Chín Mươi Chữ Còn Lại, Chìa Thứ Hai, Ba Ngọn Đèn, Ván Cờ Ba Phe, Thang Thuốc Ba Phần, Mười Hai Đõ Ong, Cái Kiệu Không, Sáu Tảng Băng, Ống Thóc Thứ Bốn Mươi, Hai Mươi Sáu Con Chim, Con Diều Không Đuôi. Nơi chốn, chứng cứ và đáp án bốc theo hạt giống và di tích của từng thế giới, nên mỗi thế giới một bộ sử riêng. Vụ nào chưa đủ di tích thì chờ, cứ 5 phút có người chơi lại thử viết một lần.
+- Server: bốn kiểu suy luận, mỗi kiểu ba vụ: đối chiếu dấu vết, xếp thứ tự trước sau, lần theo đường đi, tìm lời chứng lệch. Vụ chỉ được ghi vào sổ khi bộ giải thấy các mẩu chứng dẫn tới đúng một đáp án.
+- Server: hố khai nằm cạnh di tích, mỗi vụ có 4 hoặc 5 mẩu chứng. Cầm chổi của game bấm vào hố, 4 lượt thì xong một lớp và ra một mẩu; các lượt cách nhau nửa giây, mỗi lượt mòn chổi 1 điểm. Ai quét một lượt trong lớp vừa xong thì có công ở vụ đó.
+- Server: lời luận ba vế, nộp được khi chỉ còn thiếu nhiều nhất một mẩu. Chỉ người đã tự quét ở vụ đó mới được nộp. Sai thì server chỉ báo đúng mấy vế, khoá vụ 20 phút có người chơi và bớt 20 % phần thưởng luận mỗi lần, không xuống dưới 40 %.
+- Server: hòm chôn. Luận đúng thì hồ sơ hiện Lời Để Lại; từ đó tự tính ra chỗ chôn, không màn nào in toạ độ chỗ này. Đứng trong 12 khối quanh chỗ chôn rồi bấm "Đào thử ở đây" thì hòm hiện ra, mở hòm là khép vụ. Mỗi người đào thử được 30 giây một lần.
+- Server: thưởng Tàn Tinh cho mỗi người có công, tính theo số người. Phần luận: 200 khi một người, 140 khi hai người, 110 khi từ ba người. Phần hòm: 100, 70, 55. Khép vụ thì mỗi người có công nhận thêm một cuốn sách kể lại vụ đó; khép đủ 12 vụ thì ai có công từ 6 vụ nhận cuốn "Cổ Sử, Tập Một".
+- Server: phải đủ 60 phút chơi (không tính lúc treo máy) mới nhận thưởng; chưa đủ, đang vắng hay túi đầy thì phần của mình được giữ lại. Sổ của thế giới và hồ sơ người chơi được đối chiếu với nhau nên một phần thưởng không trả hai lần.
+- Server: bốn nước xưa và Cổ Pháp (công tắc `cosu.phap`). Khép một vụ thì 128 khối quanh nơi chính của vụ thành đất của một nước, người có công chọn một trong hai luật của nước ấy. Đủ 3 vụ cùng một nước thì cả hai luật cùng chạy, bán kính 192 khối. Lần chọn đầu miễn phí; đổi luật tốn 60 Tàn Tinh và cách lần trước 20 phút có người chơi.
+- Server: tám luật, chỉ có tác dụng khi đứng trong đất:
+  - Thợ Đá: Tay Dài (tay với xa thêm 2 khối khi đặt và phá), Vững Chân (đi khom nhanh gấp đôi).
+  - Đường Xa: Đường Bằng (bước thẳng lên khối cao một, đất không níu chân), Dốc Quen (rơi cao thêm 5 khối mới bắt đầu mất máu).
+  - Đêm Trắng: Đất Lặng (quái không tự sinh ở chỗ thấy trời), Đêm Sáng (nhìn rõ trong tối).
+  - Chuông: Chuông Canh (quái ở sau lưng trong 16 khối thì có tiếng chuông, chỉ mình nghe), Chuông Dò (khom người đứng yên 3 giây thì biết hướng hố khai gần nhất còn mẩu, trong 1.500 khối, 60 giây một lần).
+- Server: không luật nào cộng sát thương gây ra hay giảm sát thương của đòn đánh. Riêng Dốc Quen làm cú rơi nhẹ hơn.
+- Server: lệnh `/cosu`, `/cosu dao` (như nút "Đào thử ở đây") và năm màn: danh sách vụ, hồ sơ vụ án, lời luận, sổ tay, Cổ Pháp. Nút "Cổ Sử" ở hàng cuối phím G chỉ hiện khi bạn có công ở một vụ chưa khép, hoặc đang cách một hố còn mẩu không quá 64 khối.
+- Server: chỉ đường và Chuông Dò bỏ qua hố của vụ đã khép.
+- Server: lệnh quản trị `dq15-cosu`: `dem` (đếm di tích và số vụ viết được, chạy được cả khi `cosu` tắt), `dem chitiet`, `dem lai`, `dung`, `xem`, `viet`, `giai <mã>` (in đáp án và chỗ chôn), `luulai xacnhan` (cất sổ cũ rồi viết lại, bị từ chối khi đã có vụ luận đúng).
+- Server: hai công tắc mới, đều tắt sẵn: `cosu`, `cosu.phap`.
+- Công cụ: sáu bài tự kiểm mới: `dq15-tukiem-cosu-nen`, `-viet`, `-dao`, `-luan`, `-chu` và bài trọn vòng `dq15-tukiem-cosu`.
+
+### Thay đổi
+- Server: có thêm một sổ vùng chung cho các hệ khai lãnh thổ. Cùng sổ này lo phép tránh nhà: khi viết sử, di tích phải cách vùng bảo vệ, máy farm, công trình đã khánh thành, lò Mái Ấm và giường người chơi hơn 48 khối, chỗ chôn hơn 24 khối; hố khai vướng nhà trong 8 khối thì tự dời.
+- Server: Mái Ấm cho hệ khác hỏi chỗ các lò để tránh; luật của Mái Ấm giữ nguyên.
+- Server: quái tự sinh qua thêm một bước hỏi Đất Lặng; không có đất nào chạy luật này thì kết quả như cũ.
+- Công cụ: bài tự kiểm công tắc trả từng công tắc về trạng thái trước khi thử; bài trọn vòng Mái Ấm dọn túi thêm một lần trước khi bắt đầu.
+
+### Sửa lỗi
+- Không có lỗi nào của bản đang chạy trên server được sửa ở bản này; các lỗi tìm ra khi tự kiểm và soát mã đều nằm trong mã mới, sau công tắc tắt.
+
+### Thông số kỹ thuật
+
+| Thông số | Trước | Sau |
+|---|---|---|
+| the-darkness | 1.4.7 | 1.4.8 |
+| Công tắc | 50 | 52 (2 mục mới tắt sẵn) |
+| Tệp cấu hình mới | — | `dq-cosu.json` |
+| dq-cosu.json `toiThieu`, `capToiDa`, `banKinh`, `cachDiTich` | — | 6, 2, 4000, 96 |
+| dq-cosu.json `noiGan`, `noiXa` (nơi phụ cách nơi chính) | — | 200, 1500 |
+| dq-cosu.json `tranhNha`, `tranhSinh`, `tranhChon` | — | 48, 96, 24 |
+| dq-cosu.json `quetLamMs`, `quetNghiMs`, `quetMsToiDa` | — | 50, 50, 40 |
+| dq-cosu.json `luotMoiLop`, `cachLuot`, `dungHo`, `goHo` | — | 4, 10, 48, 64 |
+| dq-cosu.json `khoaPhut`, `giamSai`, `saiThap` | — | 20, 0,2, 0,4 |
+| dq-cosu.json `banKinhChon`, `daoCachGiay` | — | 12, 30 |
+| dq-cosu.json `ttLuan`, `ttHom`, `phutToiThieu` | — | [200, 140, 110], [100, 70, 55], 60 |
+| dq-cosu.json `banKinhDat`, `banKinhDat3` | — | 128, 192 |
+| dq-cosu.json `giaDoiLuat`, `doiLuatPhut`, `nutXa` | — | 60, 20, 64 |
+| Mixin mới | — | một mixin sinh quái, không bắt buộc áp |
+| Tệp mới trong thế giới | — | `quantri/cosu.json`, `quantri/cosu-ditich.json` (chỉ khi bật `cosu`) |
+| Dữ liệu mới của người chơi | — | các khoá `cosu.tra.*` trong hồ sơ, chỉ có ở người đã nhận thưởng |
+| Minecraft · Fabric loader | 26.4.1 · 0.20.1 | 26.4.1 · 0.20.1 |
+| RAM · loại máy chứa | 8G · standard-4 | 8G · standard-4 |
+
+### Ghi chú kỹ thuật
+- Không cần client mới. Hố khai và hòm là thực thể sẵn có của game: `block_display` cho hình, `text_display` cho chữ, `interaction` để bấm. Hệ không đặt và không phá khối nào.
+- Tàn Tinh giờ có hai nguồn: Màn Đêm và Cổ Sử. Người bị bỏ xa vẫn được nhân hệ số bắt kịp như trước.
+- Cùng hạt giống và cùng bộ di tích đã khám phá thì ra cùng bộ sử. Nhưng phép tránh nhà dựa vào giường của người đang online (và sổ giường của Ảnh Đêm nếu đã nạp), nên mất sổ rồi viết lại lúc khác có thể ra vụ khác. Vụ đã ghi thì không đổi.
+- Thế giới vừa tạo mà lúc bật hệ chưa có tệp vùng nào trên đĩa: hệ chỉ nhận di tích ở những vùng được nạp từ lúc đó. Muốn đọc lại tệp vùng thì khởi động lại server sau khi đã khám phá, hoặc dùng `dq15-cosu dem lai`.
+- Chơi đơn dùng được qua `/cosu`, với số mặc định khi không có tệp cấu hình. Giới hạn: màn phím G chưa có ở chơi đơn nên không có nút "Cổ Sử"; không có vùng bảo vệ, máy farm và công trình khánh thành để tránh, chỉ còn giường và lò Mái Ấm; thế giới mới có ít di tích nên phải đi xa mới có sử.
+- Đất Lặng làm farm quái lộ thiên trong đất ra ít hơn. Nó không áp quanh người đang đứng ở máy farm sống nhờ quái tự nhiên, trong 128 khối.
+- Sổ vụ án hỏng thì hệ tự ngưng và giữ lại bản hỏng, không viết đè.
+- Khi công tắc `cosu` tắt, hố, hòm và mọi tác dụng của luật được gỡ, sổ được giữ; `/cosu` vẫn nằm trong gợi ý gõ lệnh nhưng trả lời "Không có lệnh này.", và hệ không ghi gì vào hồ sơ người chơi.
+- Chia sẻ đáp án giữa bạn bè là được phép, hệ không chặn: mẩu chứng và kết quả vốn là của chung cả server.
+- Chưa thử với người chơi thật: hình hố và hòm, cảm giác bấm chổi, chữ trên năm màn, độ khó của 12 vụ, việc tính ra chỗ chôn ngoài thực địa, cảm giác của tám luật.
+
+---
 
 ## v1.4.7 · 2026-12-26
 

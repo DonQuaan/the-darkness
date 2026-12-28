@@ -19,6 +19,7 @@ import java.util.Deque;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
@@ -52,6 +53,8 @@ final class TuKiem {
 	private static final boolean BAT = "local-test-token-000000".equals(System.getenv("BRIDGE_TOKEN"));
 	private static final Deque<Buoc> VIEC = new ArrayDeque<>();
 	private static final List<String> NHAT = new ArrayList<>(); // mọi thứ các hàm nghe và hàm lệnh thử đã nhận
+	/** Khoá nào đang có hiệu lực ngay trước khi bài gõ lệnh lên mọi khoá; cuối bài so lại. */
+	private static final Map<String, Boolean> TRUOC = new TreeMap<>();
 	private static int cho;
 	private static int dat;
 	private static int hong;
@@ -249,6 +252,8 @@ final class TuKiem {
 		});
 		dongHoThat(s);
 		VIEC.add(() -> {
+			List<String> lech = TRUOC.keySet().stream().filter(k -> CongTac.bat(k) != TRUOC.get(k)).toList();
+			kiem("sau bai, moi khoa ve trang thai cu", !TRUOC.isEmpty() && lech.isEmpty(), TRUOC.size() + " khoa, lech " + lech);
 			DqChung.LOG.info("[Thu] TONG: {} dat, {} hong", dat, hong);
 			return 0;
 		});
@@ -297,13 +302,18 @@ final class TuKiem {
 		Set<String> tatCa = new TreeSet<>(CongTac.KHOA);
 		tatCa.addAll(dung);
 		List<String> loi = new ArrayList<>();
+		TRUOC.clear();
+		for (String k : tatCa) TRUOC.put(k, CongTac.bat(k));
+		TreeMap<String, Boolean> cu = new TreeMap<>();
 		for (String k : tatCa) { // gõ lệnh thật, không gọi CongTac.dat
+			cu.put(k, CongTac.bat(k)); // khoá cha đứng trước và vừa được bật, nên đây là trạng thái của riêng khoá này
 			lenhMc(s, "congtac " + k + " tat");
 			boolean daTat = !CongTac.bat(k);
 			lenhMc(s, "congtac " + k + " bat");
 			if (!daTat || !CongTac.bat(k)) loi.add(k);
 		}
 		kiem("lenh /congtac <khoa> tat|bat chay duoc voi tung khoa", loi.isEmpty(), tatCa.size() + " khoa, hong " + loi);
+		cu.forEach((k, b) -> lenhMc(s, "congtac " + k + (b ? " bat" : " tat"))); // không để lại các hệ đang ngủ ở trạng thái bật cho bài sau
 		List<String> bang = lenhNghe(s, "congtac");
 		List<String> sot = tatCa.stream().filter(k -> bang.stream().noneMatch(d -> d.startsWith(k + ": "))).toList();
 		kiem("/congtac liet ke du khoa", sot.isEmpty(), bang.size() + " dong, sot " + sot);

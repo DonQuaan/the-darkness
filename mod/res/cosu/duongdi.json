@@ -1,0 +1,278 @@
+[
+ {
+  "ma": "xe_ong",
+  "v": 1,
+  "tap": 1,
+  "kieu": "duongdi",
+  "thu": 3,
+  "ten": "Mười Hai Đõ Ong",
+  "mo": "Một xe chở mười hai đõ ong, mỗi đõ là một khúc cây rỗng có tổ bên trong, đi mãi không tới nơi. Giấy tờ của chuyến ấy còn sót ở {A} và {B}.",
+  "vai": {
+   "A": [
+    "trai_nha",
+    "phu_thuy"
+   ],
+   "B": [
+    "thap",
+    "illager"
+   ],
+   "C": [
+    "trai_nha",
+    "den_co",
+    "tan_tich",
+    "phu_thuy",
+    "thap",
+    "illager"
+   ],
+   "D": [
+    "trai_nha",
+    "den_co",
+    "tan_tich",
+    "phu_thuy",
+    "thap",
+    "illager"
+   ],
+   "E": [
+    "trai_nha",
+    "den_co",
+    "tan_tich",
+    "phu_thuy",
+    "thap",
+    "illager"
+   ]
+  },
+  "mau": [
+   {
+    "ma": "m1",
+    "o": "A",
+    "rang": [
+     "HUONG"
+    ],
+    "chu": "Tờ dặn phu xe: «Ngày phủ chiếu, đêm mới đi. Ra khỏi cổng chỗ lấy ong thì quay càng xe về phía {huong}, giữ nguyên hướng ấy tới khi có người ra nhận.»"
+   },
+   {
+    "ma": "m2",
+    "o": "A",
+    "rang": [
+     "NGAY"
+    ],
+    "chu": "Phiếu kho: «Dầu đèn cho xe ong, tính vừa đủ {ngay} đường, từ lúc đi tới lúc giao. Phu xin thêm một cút phòng khi hỏng xe. Không cho.»"
+   },
+   {
+    "ma": "m3",
+    "o": "B",
+    "rang": [
+     "HODI"
+    ],
+    "chu": "Sổ người gác đường: «Xe ong, mười hai đõ, cửa đõ trát bùn. Nơi lấy hàng: {loai}. Có ghé tai nghe từng đõ, còn sống cả. Cho qua.»"
+   },
+   {
+    "ma": "m4",
+    "o": "B",
+    "rang": [
+     "DENKHONG"
+    ],
+    "chu": "Thư của người đi tìm xe: «Đã hỏi {X}. Bên ấy không đặt đõ nào, cũng không có ai bị đốt. Tôi hỏi tiếp chỗ khác.»"
+   },
+   {
+    "ma": "m5",
+    "o": "B",
+    "rang": [
+     "PHAN"
+    ],
+    "chu": "Lời khai của người phu: «Gãy trục. Cả quãng đường chia đều ra thì đi được {a} phần, còn {b} phần nữa mới tới. Ông Lụa không chửi, chỉ hỏi mượn con dao.»"
+   }
+  ],
+  "luan": "Xe ong rời {di}, hẹn giao ở {den}. Đi được {a} phần, còn {b} phần thì gãy trục. Nắng lên mà cửa đõ vẫn trát bùn. Ông Lụa cạy cửa cho cả mười hai đõ ngay bên đường, rồi viết giấy nhận lỗi. Giấy ấy không ai mang tới {den}.",
+  "loi": "«Cứ đường thẳng từ {di} tới {den} mà đi {a} phần, chừa lại {b} phần. Ta thả ong ở đó. Đồ nghề chôn dưới chỗ bánh xe. Từ nay ta chở ngói, không chở thứ biết thở nữa.»",
+  "sach": [
+   "Ông Lụa chở ong thuê ba mươi năm. Đêm đi, ngày phủ chiếu cho mát. Mỗi lần dừng xe, ông áp tai vào từng đõ, nghe đủ mười hai tiếng rồi mới ăn cơm. Phu xe đói lắm, nhưng cũng nín thở cho ông nghe.",
+   "Vườn ở {den} hai mùa có hoa mà không có quả nên mới đặt ong. Xe từ {di} đi, dọc đường gãy trục. Tới trưa, nghe chỉ còn chín tiếng. Ông mượn dao cạy bùn đủ mười hai cửa, kể cả ba cửa đã im.",
+   "Người ở {den} chờ một tháng rồi gạch tên ông trong sổ. Ba năm sau, vườn ấy sai quả đến gãy cành. Họ khen giống cây tốt. Không ai hỏi ong ở đâu ra."
+  ]
+ },
+ {
+  "ma": "ruoc_dau",
+  "v": 1,
+  "tap": 1,
+  "kieu": "duongdi",
+  "thu": 7,
+  "ten": "Cái Kiệu Không",
+  "mo": "Một đoàn rước dâu đi đủ người, tới nơi thì kiệu không có ai ngồi. Giấy tờ và lời kể còn ở {A} và {B}.",
+  "vai": {
+   "A": [
+    "trai_nha",
+    "den_co"
+   ],
+   "B": [
+    "thap",
+    "tan_tich"
+   ],
+   "C": [
+    "trai_nha",
+    "den_co",
+    "tan_tich",
+    "phu_thuy",
+    "thap",
+    "illager"
+   ],
+   "D": [
+    "trai_nha",
+    "den_co",
+    "tan_tich",
+    "phu_thuy",
+    "thap",
+    "illager"
+   ],
+   "E": [
+    "trai_nha",
+    "den_co",
+    "tan_tich",
+    "phu_thuy",
+    "thap",
+    "illager"
+   ]
+  },
+  "mau": [
+   {
+    "ma": "m1",
+    "o": "A",
+    "rang": [
+     "HUONG"
+    ],
+    "chu": "Giấy xem ngày của thầy tướng: «Rước dâu cứ nhắm thẳng hướng {huong}, từ cổng nhà gái tới cổng nhà trai. Hướng ấy hợp tuổi cô dâu. Tuổi chú rể thì nhà trai chưa trả tiền xem.»"
+   },
+   {
+    "ma": "m2",
+    "o": "A",
+    "rang": [
+     "NGAY"
+    ],
+    "chu": "Sổ nhà bếp: «Nắm cơm cho hai mươi mốt người, từ nhà gái sang nhà trai là {ngay} đường, tới nơi thì vừa hết. Cô dâu dặn gói thêm một phần để riêng.»"
+   },
+   {
+    "ma": "m3",
+    "o": "B",
+    "rang": [
+     "HODI"
+    ],
+    "chu": "Người giữ cầu ghi: «Có đám cưới qua cầu, trống to, lọng đỏ. Rước dâu từ: {loai}. Cô vén rèm hỏi tôi đường nhánh bên trái đi đâu. Tôi bảo đi đâu cũng được.»"
+   },
+   {
+    "ma": "m4",
+    "o": "B",
+    "rang": [
+     "DENKHONG"
+    ],
+    "chu": "Người bán trầu kể: «Nghe có đám, tôi gánh trầu tới {X} chờ nhà trai mở cỗ. Hỏi hết lượt, ở đó không nhà nào cưới vợ cho con. Trầu héo, tôi lại gánh về.»"
+   },
+   {
+    "ma": "m5",
+    "o": "B",
+    "rang": [
+     "PHAN"
+    ],
+    "chu": "Lời người đánh trống: «Đường chia đều thì đã qua {a} phần, còn {b} phần. Cô dâu bảo dừng, xuống kiệu, cởi giày thêu, xỏ giày cỏ. Tôi đang dở hồi trống nên không hỏi.»"
+   }
+  ],
+  "luan": "Đoàn rước dâu rời {di}, định tới {den}. Được {a} phần đường, còn {b} phần thì cô Lài, người nước {nuoc}, xuống kiệu rẽ lối khác. Cô chôn sính lễ lại đó, không cầm món nào. Phu kiệu khiêng tiếp cái kiệu không, vì tiền công đã nhận đủ.",
+  "loi": "«Sính lễ đủ mười hai món. Theo đường thẳng từ {di} sang {den}, qua {a} phần, chừa {b} phần, là chỗ ta xuống kiệu. Ai đào được thì trả nhà trai giúp. Nói ta đi đường khác, vẫn khoẻ.»",
+  "sach": [
+   "Bà mối tới nhà cô Lài ở {di} ba lần. Lần đầu cô bận gặt. Lần thứ hai vẫn bận gặt. Lần thứ ba ruộng đã trơ gốc rạ, cô đành gật. Nhà trai ở {den} gửi mười hai món sính lễ, kèm giấy kê từng món.",
+   "Kiệu đi từ lúc còn sương. Tới một quãng vắng, cô vén rèm hỏi còn xa không. Phu kiệu đáp còn {b} phần đường. Cô ngồi im một lát rồi nói: «Thế thì còn kịp.» Phu kiệu tưởng cô nói kịp giờ lành.",
+   "Nhà trai ở {den} mở kiệu, chỉ thấy tờ giấy kê sính lễ. Mười hai món đều gạch ngang, bên cạnh ghi «đã trả, chôn dọc đường». Dưới cùng thêm một dòng: «Giày cỏ và phần cơm là của tôi.»"
+  ]
+ },
+ {
+  "ma": "xe_bang",
+  "v": 1,
+  "tap": 1,
+  "kieu": "duongdi",
+  "thu": 11,
+  "ten": "Sáu Tảng Băng",
+  "mo": "Giữa mùa nóng, một xe bò chở sáu tảng băng ra khỏi hầm. Xe không tới nơi. Giấy tờ của chuyến ấy rải ở {A} và {B}.",
+  "vai": {
+   "A": [
+    "trai_nha",
+    "tan_tich"
+   ],
+   "B": [
+    "illager",
+    "thap"
+   ],
+   "C": [
+    "trai_nha",
+    "den_co",
+    "tan_tich",
+    "phu_thuy",
+    "thap",
+    "illager"
+   ],
+   "D": [
+    "trai_nha",
+    "den_co",
+    "tan_tich",
+    "phu_thuy",
+    "thap",
+    "illager"
+   ],
+   "E": [
+    "trai_nha",
+    "den_co",
+    "tan_tich",
+    "phu_thuy",
+    "thap",
+    "illager"
+   ]
+  },
+  "mau": [
+   {
+    "ma": "m1",
+    "o": "A",
+    "rang": [
+     "HUONG"
+    ],
+    "chu": "Giấy giao việc: «Sáu tảng băng, ủ trấu dày hai gang. Ra khỏi hầm là đi một mạch hướng {huong} cho tới nhà người đặt. Đừng ghé đâu. Băng không biết chờ.»"
+   },
+   {
+    "ma": "m2",
+    "o": "A",
+    "rang": [
+     "NGAY"
+    ],
+    "chu": "Chữ than trên thành xe: «Cả chuyến là {ngay} đường, chưa kể lúc cho bò nghỉ. Nghỉ nhiều thì thành xe chở nước.»"
+   },
+   {
+    "ma": "m3",
+    "o": "B",
+    "rang": [
+     "HODI"
+    ],
+    "chu": "Sổ trạm cân: «Xe băng, nhẹ hơn giấy kê ba mươi cân. Xuất xứ: {loai}. Sàn xe nhỏ nước ròng ròng. Muốn phạt mà không tìm ra điều nào nói về nước.»"
+   },
+   {
+    "ma": "m4",
+    "o": "B",
+    "rang": [
+     "DENKHONG"
+    ],
+    "chu": "Giấy trả lời của {X}: «Chúng tôi không đặt băng, xin đừng giao tới đây.» Bên dưới, nét chữ khác: «Nhưng nếu có thừa thì cho xin một miếng.»"
+   },
+   {
+    "ma": "m5",
+    "o": "B",
+    "rang": [
+     "PHAN"
+    ],
+    "chu": "Gậy dắt bò, cả quãng đường chia thành khấc đều nhau: {a} khấc đã bôi than, {b} khấc còn trắng. Ngang khấc đen sau chót có chữ: «Bỏ xe. Băng còn bằng nắm tay.»"
+   }
+  ],
+  "luan": "Băng lấy ở {di}, đất nước {nuoc}, hẹn giao tới {den}. Qua {a} phần đường, còn {b} phần thì sáu tảng chỉ còn một miếng bằng nắm tay. Anh Tuất tháo bò cho ăn cỏ, chôn cái cưa cho nhẹ người, bọc miếng băng vào trấu rồi chạy bộ quãng còn lại.",
+  "loi": "«Cái cưa băng nặng quá, đeo theo thì chạy không nổi. Nối thẳng {di} với {den}, đi {a} phần, còn {b} phần thì dừng mà đào. Đất chỗ ấy ướt là nước của ta, đừng tưởng có mạch.»",
+  "sach": [
+   "Ở {den} có đứa bé bảy tuổi sốt mãi không lui. Nó nghe kể có thứ nước cứng như đá, cầm vào thì buốt tay, nên đòi xem một lần. Cha nó đặt sáu tảng, vì hầm băng không bán lẻ.",
+   "Anh Tuất đánh xe từ {di}. Lúc đầu nước nhỏ dọc đường, chó chạy theo liếm. Về sau chó cũng thôi. Lúc bỏ xe, anh thọc tay vào đống trấu, mò mãi mới gặp một chỗ còn lạnh.",
+   "Anh tới {den} lúc gà lên chuồng, trong bát chỉ có nước. Đứa bé nhúng một ngón tay, để yên một lúc rồi nói: «Còn lạnh.» Cha nó trả đủ tiền sáu tảng."
+  ]
+ }
+]

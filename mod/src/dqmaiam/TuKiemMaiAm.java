@@ -460,6 +460,13 @@ final class TuKiemMaiAm {
 			b.get().setNoGravity(true);
 		});
 		cho(105); // hết thời gian được che lúc mới vào
+		// quà lúc mới vào (Sổ Tay Săn Boss, DqBoss nghe JOIN) được hẹn qua hàng việc của server nên có thể tới sau lần dọn túi ở trên và nằm ngay trên tay
+		lam(() -> {
+			for (ServerPlayer p : new ServerPlayer[] {a.get(), b.get()}) {
+				LOG.info("[Thu] tay {} truoc khi don: {}", p.getGameProfile().name(), p.getMainHandItem());
+				p.getInventory().clearContent();
+			}
+		});
 
 		// ---------- Hệ tắt ----------
 		lam(() -> {
@@ -508,10 +515,12 @@ final class TuKiemMaiAm {
 			kiem("chua nha: man co nut Nhan bep; bam la co lo", ba && l != null && l.cho().equals(lo), ManMaiAm.loiCuoi);
 			int truoc = ManMaiAm.lanMan;
 			chuotPhai(p, lo);
-			kiem("chuot phai tay khong vao lo mo man", ManMaiAm.lanMan == truoc + 1, ManMaiAm.lanMan - truoc);
+			kiem("chuot phai tay khong vao lo mo man", ManMaiAm.lanMan == truoc + 1,
+				ManMaiAm.lanMan - truoc + ", tay " + p.getMainHandItem() + ", cui " + p.isSecondaryUseActive() + ", khoi " + w.getBlockState(lo));
 			tui(p, new ItemStack(Items.STICK));
+			truoc = ManMaiAm.lanMan;
 			chuotPhai(p, lo);
-			kiem("tay dang cam do thi khong mo man", ManMaiAm.lanMan == truoc + 1, ManMaiAm.lanMan - truoc);
+			kiem("tay dang cam do thi khong mo man", ManMaiAm.lanMan == truoc, ManMaiAm.lanMan - truoc);
 			p.getInventory().clearContent();
 			ManHinh.mo(p, "viec");
 			truoc = ManMaiAm.lanMan;
