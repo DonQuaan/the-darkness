@@ -34,16 +34,26 @@ import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Relative;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Bộ tự kiểm, chỉ có trên server thử (tools/maythu.sh): lệnh console dqchung-tukiem (chạy lúc chưa ai online), kết quả ở log, dòng [Thu].
@@ -167,6 +177,71 @@ final class TuKiem {
 	}
 
 	// ---------- Khung ----------
+	/** Chốt có thật sự được đăng ký lúc mở thế giới này không: các câu dưới chỉ gọi thẳng soat. */
+	private static void tranCaoThat(MinecraftServer s) throws IOException {
+		int day = s.overworld().getMinY(), dinh = s.overworld().getMaxY();
+		Path that = s.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve(TranCao.TEP);
+		String chu = Files.exists(that) ? Files.readString(that) : "khong co tep";
+		if (dinh <= TranCao.GOC) {
+			kiem("the gioi dang mo o tran goc: khong co tep nho", !Files.exists(that), chu);
+			return;
+		}
+		boolean dung = false;
+		if (Files.exists(that)) {
+			var o = com.google.gson.JsonParser.parseString(chu).getAsJsonObject().getAsJsonObject(TranCao.KHOA);
+			dung = o.get("day").getAsInt() == day && o.get("dinh").getAsInt() == dinh;
+		}
+		kiem("the gioi dang mo o tran " + dinh + ": chot da nho dung do cao that", dung, chu);
+	}
+
+	/** Trần cao: nâng thì nhớ, hạ thì không cho mở, xoá tệp nhớ thì mở lại được. */
+	private static void tranCao(MinecraftServer s) throws IOException {
+		tranCaoThat(s);
+		Path thuMuc = Files.createTempDirectory("trancao"), f = thuMuc.resolve("quantri/tran-cao.json");
+		TranCao.soat(f, -64, 319);
+		kiem("tran goc: khong ghi gi", !Files.exists(f), "");
+		TranCao.soat(f, -64, 1023);
+		TranCao.soat(f, -64, 1023);
+		kiem("nang len 1023: nho lai", Files.exists(f) && Files.readString(f).contains("1023"), "");
+		boolean chan = false;
+		try {
+			TranCao.soat(f, -64, 319);
+		} catch (IllegalStateException e) {
+			chan = e.getMessage().contains("1023");
+		}
+		kiem("ha ve 319: khong cho mo, tep nho giu nguyen", chan && Files.readString(f).contains("1023"), "");
+		Files.createDirectories(thuMuc.resolve("datapacks/trancao"));
+		boolean chiTat = false;
+		try {
+			TranCao.soat(f, -64, 319);
+		} catch (IllegalStateException e) {
+			chiTat = e.getMessage().contains("DataPacks.Disabled") && !e.getMessage().contains("Hay dat lai");
+		}
+		Files.delete(thuMuc.resolve("datapacks/trancao"));
+		Files.delete(thuMuc.resolve("datapacks"));
+		kiem("goi con do ma bi tat: loi chi dung cach bat lai", chiTat && Files.readString(f).contains("1023"), "");
+		TranCao.soat(f, -64, 2031);
+		kiem("nang tiep: nho so moi", Files.readString(f).contains("2031"), "");
+		for (String x : List.of("", "{ hong", "{}", "{\"minecraft:overworld\":{\"day\":-64}}")) {
+			Files.writeString(f, x);
+			boolean dung = false;
+			try {
+				TranCao.soat(f, -64, 319);
+			} catch (IllegalStateException e) {
+				dung = Files.readString(f).equals(x);
+			}
+			kiem("tep nho hong, tran goc: khong cho mo [" + x + "]", dung, "");
+		}
+		TranCao.soat(f, -64, 1023);
+		kiem("tep nho hong, tran cao con do: mo va ghi lai", Files.readString(f).contains("1023"), "");
+		Files.delete(f);
+		TranCao.soat(f, -64, 319);
+		kiem("xoa tep nho: mo lai duoc voi tran goc", !Files.exists(f), "");
+		kiem("dinh vung: 319 tro len la khong noc, thap hon giu nguyen", TranCao.dinhVung(318) == 318 && TranCao.dinhVung(319) > 4096 && TranCao.dinhVung(1023) > 4096, "");
+		Files.delete(f.getParent());
+		Files.delete(thuMuc);
+	}
+
 	private static void kiem(String ten, boolean ok, Object thay) {
 		if (ok) dat++;
 		else hong++;
@@ -239,6 +314,7 @@ final class TuKiem {
 			return 0;
 		});
 		VIEC.add(() -> {
+			tranCao(s);
 			kiem("Discord nhan dung hai dia chi webhook", Discord.hopLe("https://discord.com/api/webhooks/1/a") && Discord.hopLe("https://discordapp.com/api/webhooks/1/a"), "");
 			kiem("Discord tu choi dia chi la", !Discord.hopLe(null) && !Discord.hopLe("") && !Discord.hopLe("http://discord.com/api/webhooks/1/a")
 				&& !Discord.hopLe("https://discord.com.ke.gian/api/webhooks/1/a") && !Discord.hopLe("https://vi.du/api/webhooks/1/a"), "");
@@ -248,6 +324,28 @@ final class TuKiem {
 		});
 		VIEC.add(() -> {
 			congThuc(s);
+			return 0;
+		});
+		boolean[] giuTam = new boolean[1];
+		VIEC.add(() -> {
+			giuTam[0] = s.overworld().setChunkForced(0, 0, true); // chưa ai online: không giữ chunk thì hỏi đồ rơi quanh đó không ra món nào
+			return 60;
+		});
+		VIEC.add(() -> {
+			try {
+				namCham(s);
+			} finally {
+				if (giuTam[0]) s.overworld().setChunkForced(0, 0, false); // server thử đã giữ sẵn chunk này thì trả nguyên: bộ chạy sau (dqtoiuu) cần nó
+			}
+			return 0;
+		});
+		VIEC.add(() -> {
+			var khoa = Class.forName("com.serilum.stackrefill_common_fabric.config.ConfigHandler").getField("refillAfterDroppingLastItem");
+			kiem("Stack Refill: nem mon cuoi thi tay khong tu day lai", !khoa.getBoolean(null), khoa.get(null));
+			return 0;
+		});
+		VIEC.add(() -> {
+			chupGanCongTrinh(s);
 			return 0;
 		});
 		VIEC.add(() -> {
@@ -659,6 +757,77 @@ final class TuKiem {
 			goi.muc() > 0 && goi.byteThem() <= CongThuc.TOI_DA_BYTE && goi.byteCaiDat() <= CongThuc.TOI_DA_BYTE && CongThuc.anToan(),
 			ds.size() + " cong thuc, " + goi.muc() + " muc, goi them " + goi.byteThem() + " byte, goi cai dat " + goi.byteCaiDat() + " byte");
 		CongTac.dat("congthuc", cu);
+	}
+
+	/** Nam châm trong túi và trong ba lô: đồ tự ném thì nằm yên, đồ khác (quái rơi, người khác ném, rơi lúc chết) vẫn hút như trước. */
+	private static void namCham(MinecraftServer s) throws Exception {
+		ServerLevel w = s.overworld();
+		Nguoi a = new Nguoi(w, "ThuNamChamA"), b = new Nguoi(w, "ThuNamChamB");
+		a.setPos(4.5, 300, 8.5);
+		b.setPos(4.5, 300, 8.5);
+		List<ItemEntity> ds = new ArrayList<>();
+		try {
+			ItemEntity tuNem = a.drop(new ItemStack(Items.STICK), true, Prediction.SERVER_ONLY);
+			ItemEntity nguoiKhac = b.drop(new ItemStack(Items.STICK), true, Prediction.SERVER_ONLY);
+			ItemEntity rot = a.drop(new ItemStack(Items.STICK), false, Prediction.SERVER_ONLY); // rơi lúc chết, tràn túi: không có tên người ném
+			ds.addAll(List.of(tuNem, nguoiKhac, rot));
+			ItemEntity dong = new ItemEntity(w, 12.5, 300, 8.5, new ItemStack(Items.WHEAT, 30)), it = a.drop(new ItemStack(Items.WHEAT, 5), true, Prediction.SERVER_ONLY);
+			var gop = ItemEntity.class.getDeclaredMethod("merge", ItemEntity.class, ItemStack.class, ItemEntity.class, ItemStack.class);
+			gop.setAccessible(true);
+			gop.invoke(null, dong, dong.getItem(), it, it.getItem());
+			kiem("nem vao dong co san: ca chong van la do minh nem", dong.getItem().getCount() == 35 && DoNem.cuaMinh(dong, a) && !DoNem.cuaMinh(dong, b), dong.getItem());
+			it.discard();
+			kiem("nem do: con du 40 nhip cho nhat", ds.stream().allMatch(ItemEntity::hasPickUpDelay) && DoNem.cuaMinh(tuNem, a) && !DoNem.cuaMinh(nguoiKhac, a) && !DoNem.cuaMinh(rot, a), "");
+			for (ItemEntity e : ds) {
+				w.addFreshEntity(e); // người giả của Fabric không thả vào thế giới; đã có sẵn thì game bỏ qua
+				e.setNoPickUpDelay();
+				e.setPos(8.5, 300, 8.5);
+				e.setDeltaMovement(Vec3.ZERO);
+			}
+			ItemStack loi = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse("relics_artifacts:magnet_core")));
+			a.getInventory().setItem(20, loi);
+			Class.forName("net.xsoras.relicsartifacts.item.MagnetCoreItem").getMethod("onPlayerTick", Player.class).invoke(null, a);
+			kiem("Magnet Core: khong keo lai do minh tu nem", !loi.isEmpty() && tuNem.getDeltaMovement().equals(Vec3.ZERO), loi + " " + tuNem.getDeltaMovement());
+			kiem("Magnet Core: van keo do nguoi khac nem va do rot", nguoiKhac.getDeltaMovement().x < -0.1 && rot.getDeltaMovement().x < -0.1, nguoiKhac.getDeltaMovement() + " " + rot.getDeltaMovement());
+
+			String goi = "com.tiviacz.travelersbackpack.inventory.";
+			Class<?> balo = Class.forName(goi + "BackpackWrapper"), moKieu = Class.forName(goi + "OpenContext"), nam = Class.forName(goi + "upgrades.magnet.MagnetUpgrade");
+			ItemStack mon = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse("travelersbackpack:netherite")));
+			balo.getMethod("initializeSize", ItemStack.class).invoke(null, mon);
+			var tao = balo.getConstructor(ItemStack.class, moKieu, Player.class);
+			Object kieu = moKieu.getField("EQUIPPED").get(null), o = tao.newInstance(mon, kieu, a), oNang = balo.getMethod("getUpgrades").invoke(o);
+			oNang.getClass().getMethod("setStackInSlot", int.class, ItemStack.class).invoke(oNang, 0, new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse("travelersbackpack:magnet_upgrade"))));
+			var tim = (java.util.Optional<?>) balo.getMethod("getUpgrade", Class.class).invoke(tao.newInstance(mon, kieu, a), nam);
+			kiem("ba lo thu co nang cap nam cham", tim.isPresent(), mon);
+			if (tim.isEmpty()) return;
+			for (ItemEntity e : ds) {
+				e.setPos(6.5, 300, 8.5);
+				e.tickCount = 81; // ba lô chờ quá 80 nhịp mới đụng tới đồ chủ nó ném
+			}
+			var hut = nam.getMethod("teleportNearbyItems", Vec3.class, Level.class, Player.class);
+			hut.invoke(tim.get(), a.position(), w, a);
+			kiem("ba lo dang mang: khong dua ve do minh tu nem", tuNem.getX() == 6.5, tuNem.position());
+			kiem("ba lo dang mang: van dua ve do khac", nguoiKhac.getX() == 4.5 && rot.getX() == 4.5, nguoiKhac.position() + " " + rot.position());
+			hut.invoke(tim.get(), new Vec3(4.5, 299, 8.5), w, a);
+			kiem("ba lo dat duoi dat: van hut do nem vao", tuNem.getX() == 4.5, tuNem.position());
+		} finally {
+			ds.forEach(ItemEntity::discard);
+		}
+	}
+
+	/** Exposure hỏi tên công trình ở chỗ nằm ngoài khung mọi công trình: phải trả lời "không", không được ném lỗi (mất tấm ảnh). */
+	private static void chupGanCongTrinh(MinecraftServer s) throws Exception {
+		ServerLevel w = s.overworld();
+		var hoi = Class.forName("io.github.mortuusars.exposure.world.level.LevelUtil").getDeclaredMethod("lambda$getStructuresAt$0", ServerLevel.class, BlockPos.class, Structure.class);
+		hoi.setAccessible(true);
+		Structure loai = w.registryAccess().lookupOrThrow(Registries.STRUCTURE).iterator().next();
+		Object thay;
+		try {
+			thay = hoi.invoke(null, w, new BlockPos(8, 300, 8), loai);
+		} catch (java.lang.reflect.InvocationTargetException loi) {
+			thay = loi.getCause();
+		}
+		kiem("Exposure: dung ngoai khung cong trinh thi khong loi", Boolean.FALSE.equals(thay), thay);
 	}
 
 	/** Chạy một nhịp phút và trả về các dòng "phut", "tre" mà nhịp đó ghi thêm vào sổ. */

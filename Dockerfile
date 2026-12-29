@@ -18,6 +18,8 @@ RUN mkdir -p /opt/san && cd /opt/san \
  && ls -d .fabric libraries versions && rm -rf eula.txt logs server.properties mods
 ENV FABRIC_LAUNCHER=/opt/fabric.jar
 
+# Khuôn công trình đã nâng cấp sẵn (cách làm: khuon/HUONG-DAN.txt; thiếu khuon.zip vẫn dựng và chạy được)
+COPY khuon /khuon
 # Mod tải sẵn từ Modrinth (đã kiểm sha512); itzg chép /mods vào /data/mods mỗi lần chạy.
 # Chia bốn lớp: đứt mạng khi đẩy lên chỉ phải gửi lại một phần, đổi vài mod cũng chỉ đẩy lại lớp đó (phat_hanh.sh đếm lại đủ số mod).
 COPY server-mods/[A-Ca-c]* /mods/

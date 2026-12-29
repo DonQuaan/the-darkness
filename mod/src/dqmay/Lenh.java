@@ -55,6 +55,11 @@ final class Lenh {
 			j.addProperty("trangThai", m.trangThai);
 			j.addProperty("canGat", m.congTac != null);
 			if (m.congTac == null) j.addProperty("coNguoi", Canh.coNguoi(s, m));
+			if (Mau.chayXa(m.ten)) {
+				j.addProperty("giuChunk", LongQuai.dangGiu(m.id));
+				j.addProperty("quaiLong", LongQuai.soQuai(m.id));
+			}
+			if (m.tuMay != null) j.addProperty("tuMay", m.tuMay);
 			if (m.cho != null) j.add("cho", mang(m.cho));
 			if (m.hop2 != null) j.add("hop2", mang(m.hop2));
 			if (m.cotId != null) j.add("cot", mang(m.cot));
@@ -71,6 +76,8 @@ final class Lenh {
 		o.add("thongTin", Mau.thongTin());
 		o.addProperty("mspt", Math.round(Canh.mspt(s) * 10) / 10.0);
 		if (Viec.loiCuoi != null) o.addProperty("loiCuoi", Viec.loiCuoi);
+		if (Doi.dang != null) o.addProperty("dangDoi", true);
+		if (Doi.ketQua != null) o.add("doi", Doi.ketQua);
 		return o;
 	}
 
@@ -85,6 +92,7 @@ final class Lenh {
 	/** Đất đá tự nhiên chưa có trong các tag bên dưới. */
 	private static final java.util.Set<String> DAT_DA = java.util.Set.of("gravel", "clay", "end_stone", "bedrock", "obsidian", "sulfur", "sulfur_spike", "potent_sulfur", "cinnabar",
 		"calcite", "smooth_basalt", "amethyst_block", "dripstone_block", "pointed_dripstone", "magma_block", "sandstone", "red_sandstone", "bee_nest",
+		"moss_carpet", "wild_garlic", // mọc sẵn trong rừng gỗ đỏ và đồng cỏ
 		"raw_iron_block", "raw_copper_block"); // hai khối này nằm sẵn trong mạch quặng lớn
 
 	/** Đất đá, cây cỏ tự nhiên. Game không nhớ ai đặt khối nào nên mọi thứ khác coi là của người chơi. */
@@ -224,8 +232,13 @@ final class Lenh {
 
 	static JsonObject go(MinecraftServer s, String id) {
 		So.May m = So.may.get(id);
+		return m != null && Doi.dang == null && Doi.doDang(m) ? kq("may dang doi do, go lai lenh doi de lam tiep") : goThang(s, id);
+	}
+
+	static JsonObject goThang(MinecraftServer s, String id) {
+		So.May m = So.may.get(id);
 		if (m == null) return kq("khong co may " + id);
-		if (Viec.ban()) return kq("dang ban voi mot may khac");
+		if (Viec.ban() || Doi.dang != null) return kq("dang ban voi mot may khac");
 		// người treo máy trong hộp sẽ rơi khi máy biến mất: từ chối giống lúc đặt
 		ServerLevel w = Canh.chieu(s, m.chieu);
 		AABB hop = new AABB(m.x, m.y, m.z, m.x + m.dx, m.y + m.dy, m.z + m.dz);
@@ -247,6 +260,7 @@ final class Lenh {
 	static JsonObject gat(MinecraftServer s, String id, boolean bat) {
 		So.May m = So.may.get(id);
 		if (m == null) return kq("khong co may " + id);
+		if (Doi.dang != null || Doi.doDang(m)) return kq("dang doi may, doi xong da");
 		String loi = Canh.gat(s, m, bat);
 		if (loi == null) {
 			m.ngatLag = false; // người quản trị đã quyết, bộ canh không tự đổi lại

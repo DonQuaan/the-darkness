@@ -167,6 +167,24 @@ final class TuKiemTranKhu {
 		st.setBaseValue(cu);
 	}
 
+	/** Giết 400 xác sống ở chỗ con vừa chết rồi đếm đá rune rơi ra; dọn sạch trước khi trả lời. */
+	private static int daRune(ServerLevel w, ServerPlayer p, Mob cho, boolean khongRoi) {
+		var hop = cho.getBoundingBox().inflate(4);
+		var truoc = w.getEntitiesOfClass(ItemEntity.class, hop);
+		for (int i = 0; i < 400; i++) {
+			Mob m = EntityTypes.ZOMBIE.create(w, EntitySpawnReason.COMMAND);
+			m.snapTo(cho.getX(), cho.getY(), cho.getZ(), 0, 0);
+			if (khongRoi) m.addTag(dqboss.DqBoss.KHONG_ROI);
+			w.addFreshEntity(m);
+			ket(m, p);
+			m.discard();
+		}
+		var roi = w.getEntitiesOfClass(ItemEntity.class, hop, e -> !truoc.contains(e));
+		int n = (int) roi.stream().filter(e -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(e.getItem().getItem()).getNamespace().equals("runeforged")).count();
+		roi.forEach(Entity::discard);
+		return n;
+	}
+
 	private static void ve(ServerPlayer p, double x, double z) {
 		ServerLevel w = p.level();
 		int bx = (int) Math.floor(x), bz = (int) Math.floor(z);
@@ -252,6 +270,7 @@ final class TuKiemTranKhu {
 			dau[1] = HoSo.tanTinh(ai.apply(B));
 			moc.run();
 			kiem("mo tran Chien", TranKhu.moChien(ai.apply(A), O1, 0) && the() == 1, the());
+			Tinh.thuPhien(O1, 0, ai.apply(A).getUUID(), 800); // đang Tĩnh dở 80 % rồi đánh thắng: vẫn chỉ một phần thưởng
 		});
 		doi("co quai", 200, () -> danh(ai.apply(A)));
 		doi("tran xong", 600, () -> TranKhu.dang == null);
@@ -419,18 +438,23 @@ final class TuKiemTranKhu {
 		cho(30);
 		lam(() -> {
 			danh(ai.apply(A));
+			var truoc = w.getEntitiesOfClass(ItemEntity.class, new AABB(quanh).inflate(48, 128, 48));
 			ket(boss[0], ai.apply(A));
+			// đồ của con chết ra ngay trong đòn kết liễu, nên chỉ đếm món mới có trong đúng đòn đó
+			var roi = w.getEntitiesOfClass(ItemEntity.class, new AABB(quanh).inflate(48, 128, 48), e -> !truoc.contains(e));
+			kiem("Thu Khu chet: khong roi do", roi.isEmpty(), roi.stream().map(e -> e.getItem().toString()).toList());
 			// cùng tick, chưa tới nhịp nào của trận: thắng phải được ghi ngay ở đòn kết liễu
 			long ngay = HoSo.tanTinh(ai.apply(A)) - tt[0];
 			kiem("don ket lieu giet duoc Thu Khu", boss[0].isDeadOrDying(), boss[0].getHealth());
 			kiem("Thu Khu chet la thang ngay, khong doi nhip", TranKhu.dang == null && BanCo.oSo(O3).thu && ngay == CauHinh.ttThuKhu[1], "+" + ngay);
+			int[] da = {daRune(w, ai.apply(A), boss[0], true), daRune(w, ai.apply(A), boss[0], false)};
+			kiem("Runeforged khong tha da rune tu con khong roi do (400 con), quai thuong van co", da[0] == 0 && da[1] > 0, da[0] + " / " + da[1]);
 		});
 		cho(30);
 		lam(() -> {
 			long a = HoSo.tanTinh(ai.apply(A)) - tt[0];
-			List<ItemEntity> roi = w.getEntitiesOfClass(ItemEntity.class, new AABB(quanh).inflate(48, 128, 48));
 			kiem("Thu Khu chet: TT mot lan, o da qua", BanCo.oSo(O3).thu && a == CauHinh.ttThuKhu[1] && TranKhu.dang == null, "+" + a);
-			kiem("Thu Khu chet: khong tim, khong roi do", ai.apply(A).getMaxHealth() == tim[0] && roi.isEmpty(), roi.stream().map(e -> e.getItem().toString()).toList());
+			kiem("Thu Khu chet: khong tim", ai.apply(A).getMaxHealth() == tim[0], ai.apply(A).getMaxHealth());
 			kiem("Thu Khu xong: tra the, het quai", the() == 0 && quai(w).isEmpty(), quai(w).size());
 			kiem("Thu Khu khong goi lai", TranKhu.dang == null && BanCo.oSo(O3).thu && !TranKhu.moThuKhu(ai.apply(A), O3), "");
 

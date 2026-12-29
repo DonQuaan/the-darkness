@@ -1,0 +1,13 @@
+{
+ "pack": {
+  "description": "Tran xay the gioi thuong: y 1023. Da bat thi khong duoc go, khong duoc ha",
+  "min_format": [
+   129,
+   0
+  ],
+  "max_format": [
+   129,
+   0
+  ]
+ }
+}

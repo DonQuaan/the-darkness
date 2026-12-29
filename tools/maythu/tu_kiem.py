@@ -3,10 +3,11 @@
 #   Boss (20 phút) và raid (13 phút) để riêng mỗi bộ một máy, im=90: chạy chung với bộ khác là hỏng lẫn nhau (chúng đổi giờ, công tắc, thả quái).
 #   dq15-tukiem-khu-tran cũng chạy riêng (đổi công tắc và thả quái) nên không nằm trong BO.
 #   dq15-tukiem-linh-chieu cũng vậy (thả quái, đổi công tắc): chạy riêng.
+#   quantri-tukiem-napthem (4 phút, có quãng im hơn 90 giây lúc đo từng lô) cũng chạy riêng, im=120.
 # Trong container tệp này tự chạy lại với chữ "trong" (sv.sh bat that 8G rồi gọi lệnh qua RCON). quantri-tukiem phải chạy trước dqquai-tukiem.
 import os, pathlib, re, subprocess, sys, time
 
-BO = "quantri-tukiem quantri-tukiem-khoaten quantri-tukiem-soat quantri-tukiem-web quantri-tukiem-tenct quantri-tukiem-g4 quantri-tukiem-kho quantri-tukiem-ghep quantri-tukiem-lenh dqchung-tukiem dqduan-tukiem dqmay-tukiem dqruong-tukiem dqquai-tukiem dqtoiuu-tukiem dq15-tukiem-khu-nen dq15-tukiem-khu-banco dq15-tukiem-khu-den dq15-tukiem-khu-gop dq15-tukiem-khu dq15-tukiem-linh-nen dq15-tukiem-linh-viec dq15-tukiem-linh-suc dq15-tukiem-linh dq15-tukiem-maiam-nen dq15-tukiem-maiam-lo dq15-tukiem-maiam-hoi dq15-tukiem-maiam-chuyen dq15-tukiem-maiam-khach dq15-tukiem-maiam dq15-tukiem-cosu-nen dq15-tukiem-cosu-viet dq15-tukiem-cosu-dao dq15-tukiem-cosu-luan dq15-tukiem-cosu-chu dq15-tukiem-cosu".split()
+BO = "quantri-tukiem quantri-tukiem-khoaten quantri-tukiem-soat quantri-tukiem-web quantri-tukiem-tenct quantri-tukiem-g4 quantri-tukiem-kho quantri-tukiem-ghep quantri-tukiem-lenh dqchung-tukiem dqduan-tukiem dqmay-tukiem dqruong-tukiem dqquai-tukiem dqtoiuu-tukiem dq15-tukiem-khu-nen dq15-tukiem-khu-banco dq15-tukiem-khu-den dq15-tukiem-khu-gop dq15-tukiem-khu dq15-tukiem-linh-nen dq15-tukiem-linh-viec dq15-tukiem-linh-suc dq15-tukiem-linh dq15-tukiem-maiam-nen dq15-tukiem-maiam-lo dq15-tukiem-maiam-hoi dq15-tukiem-maiam-chuyen dq15-tukiem-maiam-khach dq15-tukiem-maiam dq15-tukiem-cosu-nen dq15-tukiem-cosu-viet dq15-tukiem-cosu-dao dq15-tukiem-cosu-luan dq15-tukiem-cosu-chu dq15-tukiem-cosu dq15-tukiem-dathat-nen dq15-tukiem-dathat-phap dq15-tukiem-dathat-nghe dq15-tukiem-dathat-dien dq15-tukiem-dathat-hieu dq15-tukiem-dathat dq15-tukiem-cuudao-nen dq15-tukiem-cuudao-nguon dq15-tukiem-cuudao-canh dq15-tukiem-cuudao-vo dq15-tukiem-cuudao-suc dq15-tukiem-cuudao-chany dq15-tukiem-cuudao".split()
 
 
 def trong(im, bo):

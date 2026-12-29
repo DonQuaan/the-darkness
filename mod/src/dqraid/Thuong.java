@@ -95,8 +95,8 @@ final class Thuong {
 		p.sendSystemMessage(Raid.hien("📦 Túi tiếp tế đợt " + dot + " đã tới: thịt, tên, táo vàng và thuốc.", ChatFormatting.GREEN), false);
 	}
 
-	/** Quà thắng raid. phan = đóng góp so với người góp nhiều nhất (0..1). */
-	static void trao(ServerPlayer p, No n) {
+	/** Quà thắng raid. phan = đóng góp so với người góp nhiều nhất (0..1). doThoi: chỉ trả lại phần đồ, kinh nghiệm đã nhận rồi. Đồ nằm trọn trong kho, hoặc trọn trong túi nếu kho không chứa hết. Trả lời đồ có vào kho không. */
+	static boolean trao(ServerPlayer p, No n, boolean doThoi) {
 		double he = 0.5 + 0.5 * Math.clamp(n.phan(), 0, 1);
 		int dot = n.dot();
 		int[] co = dem(dot, he, n.moi());
@@ -109,7 +109,7 @@ final class Thuong {
 		for (int i = 0; i < mon.length; i++) if (co[i] > 0) qua.add(new ItemStack(mon[i], co[i]));
 		int bac = dot >= (n.moi() ? MOC_NETHERITE : 9) ? 3 : dot >= 5 ? 2 : 1;
 		for (int i = 0; i < co[5]; i++) qua.addAll(sach(p, bac));
-		int xp = co[6];
+		int xp = doThoi ? 0 : co[6];
 		int cuongHoa = 0;
 		for (ItemStack s : QuaSuc.sachCuongHoa(p, co[7])) {
 			cuongHoa += s.getCount();
@@ -122,8 +122,9 @@ final class Thuong {
 			coDa[i] = s.getCount();
 			if (!s.isEmpty()) qua.add(s);
 		}
-		if (qua.isEmpty() && xp == 0) return;
-		for (ItemStack s : qua) if (!s.isEmpty()) dua(p, s);
+		if (qua.isEmpty() && xp == 0) return false;
+		boolean vaoKho = DauTruong.dungDuoc() && Kho.co() && Kho.catTron(p, qua, n);
+		if (!vaoKho) for (ItemStack s : qua) dua(p, s);
 		monQuy(p, "minecraft:diamond", co[0]);
 		monQuy(p, "minecraft:netherite_scrap", co[2]);
 		monQuy(p, "minecraft:netherite_ingot", co[3]);
@@ -131,7 +132,9 @@ final class Thuong {
 		monQuy(p, "giap:sach/cuong_hoa", cuongHoa);
 		for (int i = 0; i < da.length; i++) monQuy(p, da[i], coDa[i]);
 		p.giveExperiencePoints(xp);
-		p.sendSystemMessage(Raid.hien("🏆 " + (n.tu() > 0 ? "Quà thêm" : "Quà thắng raid") + ": đồ quý, sách phù phép" + (cuongHoa > 0 ? ", " + cuongHoa + " Sách Cường Hoá" : "") + (coDa[0] + coDa[1] + coDa[2] > 0 ? ", đá rune" : "") + " và " + xp + " kinh nghiệm. Túi đầy thì đồ nằm dưới chân.", ChatFormatting.GOLD), false);
+		p.sendSystemMessage(Raid.hien("🏆 " + (n.tu() > 0 ? "Quà thêm" : "Quà thắng raid") + ": đồ quý, sách phù phép" + (cuongHoa > 0 ? ", " + cuongHoa + " Sách Cường Hoá" : "") + (coDa[0] + coDa[1] + coDa[2] > 0 ? ", đá rune" : "") + (doThoi ? "" : " và " + xp + " kinh nghiệm") + ". " + (vaoKho ? "Đồ nằm trong Kho chiến lợi phẩm cạnh thùng góp." : "Túi đầy thì đồ nằm dưới chân."), ChatFormatting.GOLD), false);
+		if (vaoKho && xp > 0) Raid.so.choKn.merge(p.getStringUUID(), xp, Integer::sum);
+		return vaoKho;
 	}
 
 	/** Sách phù phép từ datapack phuphep; chưa có bảng thì trả chai kinh nghiệm. */
@@ -159,17 +162,25 @@ final class Thuong {
 		return sau.tu() > 0 && sau.tu() == truoc.dot() ? new No(sau.dot(), sau.phan(), truoc.tu(), sau.moi()) : sau;
 	}
 
-	/** Đưa quà và còn nhớ trong sổ tới khi túi được ghi xuống đĩa (Raid.daLuu). */
+	/** Đưa quà và còn nhớ trong sổ tới khi người được ghi xuống đĩa (Raid.daLuu); quà vào kho thì đồ nhớ tới khi chunk có rương được ghi (Kho.daGhi), kinh nghiệm vẫn theo người. */
 	static void traoChoLuu(ServerPlayer p, No n) {
-		trao(p, n);
-		Raid.so.choLuu.merge(p.getStringUUID(), n, Thuong::gop);
+		if (!trao(p, n, false)) Raid.so.choLuu.merge(p.getStringUUID(), n, Thuong::gop);
 	}
 
 	static void traNo(ServerPlayer p) {
 		if (!p.isAlive()) return; // đang ở màn hình chết: chờ hồi sinh, kẻo đồ mất theo xác
-		No n = Raid.so.no.remove(p.getStringUUID());
-		if (n == null) return;
-		traoChoLuu(p, n);
+		Kho.doiTem(p.level().getServer());
+		String u = p.getStringUUID();
+		No n = Raid.so.no.remove(u), d = Raid.so.noDo.remove(u);
+		Integer kn = Raid.so.noKn.remove(u);
+		if (n == null && d == null && kn == null) return;
+		if (d != null && !trao(p, d, true)) Raid.so.choDo.merge(u, d, Thuong::gop);
+		if (kn != null) {
+			p.giveExperiencePoints(kn);
+			Raid.so.choKn.merge(u, kn, Integer::sum);
+			p.sendSystemMessage(Raid.hien("🏆 Trả lại " + kn + " kinh nghiệm thắng raid bị mất khi server tắt đột ngột.", ChatFormatting.GOLD), false);
+		}
+		if (n != null) traoChoLuu(p, n);
 		Raid.luu();
 	}
 }

@@ -14,6 +14,7 @@ import net.minecraft.commands.Commands;
 public final class NenChung implements ModInitializer {
 	@Override
 	public void onInitialize() {
+		TranCao.dangKy(); // đứng đầu: thế giới mở bằng trần thấp hơn thì phải dừng trước mọi việc khác
 		HoSo.dangKy();
 		SuatTai.dangKy();
 		ThoiQuen.dangKy();
@@ -22,7 +23,9 @@ public final class NenChung implements ModInitializer {
 		dqlinh.DqLinh.dangKy();
 		dqmaiam.DqMaiAm.dangKy();
 		dqcosu.DqCoSu.dangKy();
+		dqcuudao.DqCuuDao.dangKy();
 		CongThuc.dangKy();
+		dqdathat.DqDatHat.dangKy();
 		choiDon();
 	}
 

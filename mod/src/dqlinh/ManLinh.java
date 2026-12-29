@@ -49,9 +49,11 @@ final class ManLinh {
 				tran ? 1 : (d - Hon.tong(cap)) / (Hon.tong(cap + 1) - Hon.tong(cap))).mon(l.icon));
 			m.them(Khoi.muc("Việc ruột: " + l.viec + "."));
 			if (!l.huyenThoai()) continue;
-			String chieu = "Chiêu: " + l.chieu + " (hồi " + CauHinh.hoiChieuGiay + " giây).";
+			boolean coChieu = CongTac.bat("linh.chieu"); // chiêu đang tắt thì đừng mời trả Tàn Tinh vì nó
+			String chieu = !coChieu ? "Chiêu chưa mở." : "Chiêu: " + l.chieu + " (hồi " + CauHinh.hoiChieuGiay + " giây).";
 			if (Hon.daThuc(p, l)) {
 				if (l.ma.equals(deo)) m.them(Khoi.dong("Đang đeo. " + chieu));
+				else if (!coChieu) m.them(Khoi.dong(chieu).mau("gray"));
 				else m.them(Khoi.the(chieu).nut("deo:" + l.ma, "Đeo chiêu"));
 			} else if (cap >= CauHinh.capChuaThuc) {
 				m.them(Khoi.the("Thức I mở trần cấp " + CauHinh.capThucI + ". " + chieu).nut("thuc:" + l.ma, "Thức I, " + CauHinh.giaThucI + " Tàn Tinh"));

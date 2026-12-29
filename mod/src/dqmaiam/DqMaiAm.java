@@ -59,6 +59,20 @@ public final class DqMaiAm {
 		return SoNha.so.lo.values().stream().map(l -> new int[] {l.x, l.y, l.z}).toList();
 	}
 
+	/**
+	 * Đất Biết Hát nạp Hơi Ấm: giay giây ở đúng tốc độ lò bậc 1, không quá trần của người đó.
+	 * false = không cộng gì (maiam tắt, chưa có nhà, đang nghỉ ở lò, đang cày hay chưa yên đủ như ở lò, đã đầy).
+	 */
+	public static boolean napTuDat(ServerPlayer p, int giay) {
+		if (may == null || !CongTac.bat("maiam") || SoNha.so.ngung || giay <= 0) return false;
+		if (SoNha.loCua(p.getUUID()) == null || HoiAm.dangNghi(p) || !HoiAm.yenDu(p)) return false;
+		int tran = HoiAm.tranGiay(p);
+		double co = HoiAm.giay(p);
+		if (co >= tran) return false;
+		HoSo.ghiThuc(p, "maiam.hoi", Math.min(tran, co + (double) NangLo.bang(1).nap() * giay));
+		return true;
+	}
+
 	public static void dangKy() {
 		// đăng ký trước các lát để cấu hình, sổ và may đã sẵn khi chúng nghe SERVER_STARTED
 		ServerLifecycleEvents.SERVER_STARTED.register(s -> {

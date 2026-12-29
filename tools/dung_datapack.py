@@ -1,6 +1,7 @@
 """Dựng trọn bộ datapack cho một thư mục mod bất kỳ, không sửa datapacks/.
   python -I -X utf8 tools/dung_datapack.py --mods <thư mục jar> --ra <thư mục ra> [--day-du server-mods] [--nguon datapacks]
   --chi-soat    chỉ soát thư mục --ra có sẵn, không dựng
+  --tran-cao    kèm cả datapack nâng trần xây (mặc định bỏ)
   --khong-sinh  không chạy các trình sinh (bonusloot, congtrinh, sualoot): chỉ dùng cho bài thử với datapack giả
 Mã 0 khi cổng soát đạt. "Namespace vắng": id mod có trong --day-du mà không jar nào của --mods khai (dù jar khác còn thư mục cùng tên),
 hoặc namespace không là id của ai mà chỉ --day-du có thư mục.
@@ -16,6 +17,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
 GOC = pathlib.Path(__file__).resolve().parent.parent
 SINH = ("bonusloot", "congtrinh", "sualoot")
+TUY_CHON = ("trancao",)  # đổi thế giới không quay lại được: ai muốn thì tự bật, xem datapacks/trancao/README.txt
 ID = re.compile(r"#?([a-z0-9_.-]+):[a-z0-9_./-]+")
 NHOM = ("alternatives", "group", "sequence")
 DIEU_KIEN_NAP = "fabric:load_conditions"
@@ -408,6 +410,7 @@ def main():
     a.add_argument("--nguon", default=str(GOC / "datapacks"))
     a.add_argument("--chi-soat", action="store_true")
     a.add_argument("--khong-sinh", action="store_true")
+    a.add_argument("--tran-cao", action="store_true")
     t = a.parse_args()
     mods, ra, nguon = (pathlib.Path(x).resolve() for x in (t.mods, t.ra, t.nguon))
     bo_du = pathlib.Path(t.day_du).resolve()
@@ -425,7 +428,7 @@ def main():
     if not t.khong_sinh:
         chay_con("loot.py", [str(ra / "bonusloot"), *thieu], DQ_MODS=str(mods), DQ_DAY_DU=str(bo_du))
         chay_con("congtrinh.py", [str(ra / "congtrinh"), *thieu], DQ_MODS=str(mods))
-    goi_tay = [d.name for d in sorted(nguon.iterdir()) if d.is_dir() and d.name not in SINH]
+    goi_tay = [d.name for d in sorted(nguon.iterdir()) if d.is_dir() and d.name not in SINH and (t.tran_cao or d.name not in TUY_CHON)]
     for g in goi_tay:
         shutil.copytree(nguon / g, ra / g)
     tia = Tia(ra, goi_tay, vang)

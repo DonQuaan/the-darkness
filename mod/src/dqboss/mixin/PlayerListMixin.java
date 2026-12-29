@@ -3,6 +3,7 @@ package dqboss.mixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dqboss.DqBoss;
+import dqduan.DqDuan;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.PlayerList;
 import net.minecraft.world.level.portal.TeleportTransition;
@@ -11,12 +12,13 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Mọi đường ghi túi (tự lưu, thoát game, tắt server, mod khác gọi) đều qua đây: lúc này sổ boss mới được ghi theo. */
+/** Mọi đường ghi túi (tự lưu, thoát game, tắt server, mod khác gọi) đều qua đây: lúc này sổ boss, phần góp Bảng Dự Án mới được ghi theo. */
 @Mixin(PlayerList.class)
 abstract class PlayerListMixin {
 	@Inject(method = "save", at = @At("TAIL"))
 	private void dqboss$daGhiTui(ServerPlayer p, CallbackInfo c) {
 		DqBoss.daGhiTui(p.getUUID());
+		DqDuan.daGhiTui(p.getUUID());
 	}
 
 	/**

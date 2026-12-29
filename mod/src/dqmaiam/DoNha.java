@@ -1,5 +1,6 @@
 package dqmaiam;
 
+import dqchung.SuatTai;
 import dqchung.CongTac;
 import dqchung.DemMs;
 import dqduan.DuAnApi;
@@ -53,7 +54,7 @@ final class DoNha {
 	}
 
 	/** Mili giây trung bình mỗi nhịp; bài thử thay. */
-	static ToDoubleFunction<MinecraftServer> msNhip = s -> s.getAverageTickTimeNanos() / 1e6;
+	static ToDoubleFunction<MinecraftServer> msNhip = s -> SuatTai.nhipNs(s) / 1e6;
 	/** Lò nằm trong một công trình đã khánh thành; bài thử thay. */
 	static Predicate<SoNha.Lo> trongCongTrinh = l -> {
 		for (int[] h : DuAnApi.hopCongTrinh("minecraft:overworld")) {

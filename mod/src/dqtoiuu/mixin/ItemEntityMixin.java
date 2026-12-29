@@ -5,6 +5,7 @@ import dqtoiuu.DungHinh;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
@@ -44,6 +45,14 @@ abstract class ItemEntityMixin extends Entity implements DungHinh {
 	@Override
 	public void dqtoiuu$luc(long luc) {
 		dqtoiuu$lucNhan = luc;
+	}
+
+	/** Game tự gộp hai món: một bên không do GopDo nhận (người chơi ném vào đống đồ của máy) thì cả chồng được giữ như đồ người chơi, xem GopDo. */
+	@Inject(method = "merge(Lnet/minecraft/world/entity/item/ItemEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/item/ItemEntity;Lnet/minecraft/world/item/ItemStack;)V", at = @At("HEAD"))
+	private static void dqtoiuu$giuChong(ItemEntity nhan, ItemStack monNhan, ItemEntity cho, ItemStack monCho, CallbackInfo ci) {
+		if (((DungHinh) cho).dqtoiuu$luc() == 0) ((DungHinh) nhan).dqtoiuu$luc(0);
+		// game bỏ tên người ném của món bị gộp: ném 5 lúa cạnh đống 30 lúa là nam châm của chính người đó kéo cả về (xem DoNem)
+		if (nhan.getOwner() == null && cho.getOwner() != null) nhan.setThrower(cho.getOwner());
 	}
 
 	@Inject(method = "tick", at = @At("HEAD"), cancellable = true)

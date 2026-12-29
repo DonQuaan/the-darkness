@@ -1,0 +1,49 @@
+{
+  "_": "Cửu Đạo. Mọi khoá thiếu thì dùng mặc định. Sửa xong: /dq15-cuudao tailai",
+  "diem": {
+    "khaison": { "than": 1, "thachanh": 1, "vangnether": 1, "sat": 2, "dong": 2, "vang": 3, "dado": 3, "lapis": 3, "kimcuong": 8, "ngoc": 8, "codai": 20, "khac": 3, "da": 0.05 },
+    "satphat": { "quai": 3, "hang": 10, "boss": 200, "raid": 150 },
+    "viendu": { "di": 1, "thuyen": 0.5, "bay": 0.2, "ruong": 15 },
+    "kientao": { "dat": 0.4, "dua": 0.1 },
+    "dienvien": { "cay": 0.3, "bidua": 0.5, "mia": 0.1, "go": 0.25 },
+    "hoathuc": { "mon": 0.5, "banhkem": 2 },
+    "nguan": { "ca": 4, "boi": 1 },
+    "nguthu": { "sinh": 4, "thuan": 15, "cuoi": 0.4 },
+    "phukhi": { "ban": 4, "de": 1 }
+  },
+  "quangThem": [
+    "new_ores_26_3_neo:angelite_ore",
+    "new_ores_26_3_neo:bronze_ore",
+    "new_ores_26_3_neo:deepslate_bronze_ore",
+    "new_ores_26_3_neo:moonstone_ore",
+    "new_ores_26_3_neo:onyx_ore",
+    "new_ores_26_3_neo:platinum_ore",
+    "new_ores_26_3_neo:ruby_ore",
+    "new_ores_26_3_neo:sapphire_ore",
+    "new_ores_26_3_neo:silver_ore",
+    "new_ores_26_3_neo:steel_ore",
+    "new_ores_26_3_neo:sunstone_ore",
+    "new_ores_26_3_neo:tanzanite_ore",
+    "new_ores_26_3_neo:topaz_ore",
+    "new_ores_26_3_neo:turmaline_ore",
+    "new_ores_26_3_neo:uranium_ore"
+  ],
+  "loaiTruMon": ["minecraft:honey_bottle"],
+  "loaiTruDat": ["minecraft:scaffolding"],
+  "tuoi": { "nguong": 250, "nguongIt": 500, "nguongDa": 100, "hoi": 10, "hoiLua": 25 },
+  "tranPhutDao": 40,
+  "tranPhutTong": 60,
+  "heSoMay": 0.2,
+  "buGio": { "heSo": 0.5, "tranDao": 800, "tranTong": 3000 },
+  "canhGioi": [
+    { "tuVi": 500, "xp": 100, "ngoc": 0, "thoi": 0, "o": 2 },
+    { "tuVi": 3000, "xp": 1000, "ngoc": 16, "thoi": 0, "o": 5 },
+    { "tuVi": 10000, "xp": 4000, "ngoc": 64, "thoi": 1, "o": 10 }
+  ],
+  "voKiep": {
+    "hanGiay": 360, "choPhut": 10, "tranhNha": 48, "xa": 64, "phanCong": 0.9, "nhipMs": 38,
+    "trucCo": { "boss": ["moc_tinh", "tho_mo", "pharaoh"], "mau": 0.35, "satThuong": 0.6 },
+    "kimDan": { "boss": ["tuong_quan", "heo_vuong", "bang_vuong"], "mau": 0.7, "satThuong": 0.8 }
+  },
+  "vanKiep": {}
+}

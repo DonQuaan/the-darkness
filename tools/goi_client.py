@@ -5,7 +5,7 @@ Gọi từ tools/mods.py. Chạy riêng để kiểm file đã đóng:  python t
 import hashlib, io, json, pathlib, random, struct, sys, urllib.request, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PACK_VERSION = "1.5.1"
+PACK_VERSION = "1.6.0"
 BAN_CAN = "1.3.0"  # bản cũ hơn bản này không vào được server (đổi khi thêm/bỏ mod mà cả hai phía phải có); trang tải và HUONG_DAN.txt lấy từ đây
 MC, LOADER = "26.4.1", "0.20.1"
 DATA_VERSION = 5141  # world_version của 26.4.1 (version.json trong client.jar)
@@ -178,7 +178,7 @@ CÓ TỪ BẢN 1.0
 * Cưỡi rồng: hai chiêu dời sang phím ; và ' (dấu chấm phẩy và dấu nháy).
 * Bản vẽ .litematic (BuildPrint): chép file vào thư mục schematics trong thư mục game, bấm Insert để mở bảng.
 * Bản đồ: bấm J. Danh sách điểm đánh dấu mở bằng nút ngay trong bản đồ đó.
-* Chín máy farm dùng chung đã dựng sẵn, tới bằng cột dịch chuyển. Cách dùng: https://pack.example.com/huong-dan . Raid không tự tới: chuông sáng, ai rung thì mới đánh.
+* Máy farm dùng chung đã dựng sẵn, tới bằng cột dịch chuyển. Cách dùng: https://pack.example.com/huong-dan . Raid không tự tới: chuông sáng, ai rung thì mới đánh.
 * Boss: vào lần đầu được phát Sổ Tay Săn Boss. Hạ boss lần đầu được thêm tim vĩnh viễn.
 * Hiệu ứng để mức nhẹ sẵn. Muốn tắt: Options > Video Settings > Particles = Minimal; máu và bụi trên màn hình tắt ở Mods > EnhancedVisuals; shader bật tắt bằng phím K.
 

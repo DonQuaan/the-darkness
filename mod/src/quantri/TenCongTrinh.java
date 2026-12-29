@@ -71,6 +71,7 @@ public final class TenCongTrinh {
 	static void dangKy() {
 		ServerTickEvents.END_SERVER_TICK.register(TenCongTrinh::tick);
 		TuKiemTenCongTrinh.dangKy();
+		TuKiemNapThem.dangKy();
 	}
 
 	private static void tick(MinecraftServer s) {

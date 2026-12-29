@@ -23,6 +23,20 @@ final class So {
 		int[] congTac;
 		double msptThem;
 		boolean ngatLag;
+		/** Cần gạt lần cuối nhìn thấy: chunk chưa nạp thì không đọc được, mà máy chạy xa cần biết để nạp (xem LongQuai). */
+		boolean bat;
+		/** Máy này dời từ máy nào sang, và đồ trong kho máy cũ đã chuyển xong chưa (xem Doi). */
+		String tuMay;
+		boolean daChuyen;
+		/** Đồ đã xếp vào máy này trong lần chạy server hiện tại nhưng chưa ghi được đĩa: gõ lại lệnh thì không xếp lần nữa. */
+		transient boolean daXep;
+		/** Máy đang bị dời đi: rương của đất cũ đã trả; làm tiếp thì không nạp đồ lần hai. */
+		boolean daTraDat;
+		/** Thú của đất cũ đã trả trong lần chạy này; và đã đọc lại thấy trên đĩa. Chưa thấy trên đĩa mà server bật lại thì phải trả lại. */
+		transient boolean daTraThu;
+		boolean thuTrenDia;
+		/** Máy đang bị dời đi lúc bắt đầu gỡ còn nguyên hay đã bị xây đè; null = chưa gỡ ô nào (đặt ngay trước ô đầu tiên). */
+		Boolean conNguyen;
 		/** Số lần bộ canh ngắt trong tối toiNgat (xem Canh.toi). */
 		int soNgat;
 		long toiNgat;

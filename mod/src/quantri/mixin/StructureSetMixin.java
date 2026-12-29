@@ -40,7 +40,10 @@ abstract class StructureSetMixin {
 				return structure.generate(holder, dimension, registries, generator, biomes, sampler, random, templates, seed, pos, height, valid);
 			} catch (RuntimeException e) {
 				quantri$log.error("Cong trinh {} loi tai chunk {} {} (lan {})", holder.getRegisteredName(), pos, dimension.identifier(), i, e);
-				if (i == 3) return null;
+				if (i == 3) {
+					quantri.LoiCongTrinh.bao();
+					return null;
+				}
 			}
 		}
 	}

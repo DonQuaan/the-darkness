@@ -183,8 +183,8 @@ final class ManKhu {
 		m.them(Khoi.the("Chiến: giữ vòng " + CauHinh.chienGiay[Math.clamp(os.sau, 1, 2) - 1] + " giây.").nut("chien:" + c.ma(), "Chiến"));
 		m.them(Khoi.the("Tĩnh: lửa trại cháy cách Rễ không quá 5 khối, ngồi trong " + CauHinh.tinhBanKinh + " khối, thêm củi hai lần.")
 			.nut("tinh:" + c.ma(), "Tĩnh"));
-		m.them(Khoi.dong(os.cong != -1 && os.cong != c.i() ? "Cống: ô này đã cống ở Rễ khác."
-			: "Cống: cầm hàng rồi chuột phải vào Rễ, còn thiếu " + Math.ceilDiv(CauHinh.congDiem * 10 * os.sau - r.diem, 10) + " điểm hàng."));
+		m.them(Khoi.dong(GopHang.congO(os) != -1 && GopHang.congO(os) != c.i() ? "Cống: ô này đã cống ở Rễ khác."
+			: "Cống: cầm hàng rồi chuột phải vào Rễ, còn thiếu " + Math.ceilDiv(CauHinh.congDiem * 10 * os.sau - GopHang.diemCo(os, c.i()), 10) + " điểm hàng."));
 		return m;
 	}
 
@@ -229,10 +229,12 @@ final class ManKhu {
 	static void chiHuong(ServerPlayer p) {
 		if (!CongTac.bat("khu") || !BanCo.chim(p) || Den.cap(p) < CAP_CHI_HUONG || TranKhu.dangTrong(p) || Tinh.dangTinh(p)) return;
 		double gan = Double.MAX_VALUE, gx = 0, gz = 0;
-		for (BanCo.OSo os : BanCo.so.o.values()) {
-			if (!os.sang.isEmpty()) continue;
-			for (BanCo.ReSo r : os.re) {
-				if (r.xong) continue;
+		for (var e : BanCo.so.o.entrySet()) {
+			if (!BanCo.moDuoc(e.getKey())) continue; // ô chưa mở được thì tới nơi cũng không làm gì được
+			BanCo.OSo os = e.getValue();
+			for (int i = 0; i < os.re.size(); i++) {
+				BanCo.ReSo r = os.re.get(i);
+				if (r.xong && !Re.oThuKhu(os, i)) continue;
 				double dx = r.x + 0.5 - p.getX(), dz = r.z + 0.5 - p.getZ(), d = dx * dx + dz * dz;
 				if (d < gan) {
 					gan = d;

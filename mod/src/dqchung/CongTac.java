@@ -23,11 +23,15 @@ import net.minecraft.world.level.storage.LevelResource;
 public final class CongTac {
 	static final List<String> KHOA = List.of("g1.the", "g1.ru", "g2", "g2.bay", "g3", "g3.danhtiep", "g3.bosssang", "g4.nha", "g4.quaylai", "g4.naptruoc",
 		"g5.veinminer", "g5.may", "g5.van", "g5.itquai", "g7", "g8", "g8.tui", "g9", "g10", "g10.gopchung",
-		"g11.loc", "g12", "discord", "toiuu", "sodo", "khoaten", "tencongtrinh", "skin", "rune", "bandomo", "suattai", "thoiquen", "anhdem", "boss15", "boss15.vang", "boss15.khung", "boss15.loi", "boss15.choang", "boss15.ngaunhien", "boss15.pha",
+		"g11.loc", "g12", "discord", "toiuu", "toiuu.nhipchunk", "toiuu.khuon", "toiuu.phong", "sodo", "khoaten", "tencongtrinh", "skin", "rune", "bandomo", "napthem", "suattai", "thoiquen", "anhdem", "boss15", "boss15.vang", "boss15.khung", "boss15.loi", "boss15.choang", "boss15.ngaunhien", "boss15.pha",
 		"khu", "khu.quai", "khu.phuc", "linh", "linh.satthuong", "linh.chieu",
 		"maiam", "maiam.nep", "maiam.vang", "maiam.khach",
 		"cosu", "cosu.phap",
-		"congthuc", "gioihanlenh", "sinhchunk");
+		"congthuc", "gioihanlenh", "sinhchunk",
+		"dathat", "dathat.ngam", "dathat.behai",
+		"may", "may.long", "may.xuong",
+		"cuudao", "cuudao.suc", "cuudao.kiep", "cuudao.chany",
+		"g3.dautruong");
 	/**
 	 * Các mục có từ trước 1.5: chưa ai đặt thì BẬT. Mục thêm vào KHOA từ 1.5 trở đi KHÔNG ghi vào đây, nên chưa ai đặt thì TẮT và phải bật tay:
 	 * hệ mới lên server ở trạng thái ngủ. Riêng "congthuc" bật sẵn theo yêu cầu của chủ server. Khoá tên quản trị chỉ bật sẵn ở bản của server riêng (phần ký phía người chơi chỉ có ở bản đó).

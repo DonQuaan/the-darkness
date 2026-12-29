@@ -20,6 +20,8 @@ final class CauHinh {
 	/** Trên mức này suốt giayNgatHet giây thì tắt mọi máy một lượt. */
 	static double msptNgatHet = 62, giayNgatHet = 20;
 	static int banKinhBao = 128, msMoiTick = 40, toiDaKhoi = 4_000_000;
+	/** Số quái lồng sống cùng lúc của một máy khi không ai đứng gần. */
+	static int tranLong = 24;
 	static List<Vung> canCu = List.of();
 	static Set<String> modPha = Set.of();
 
@@ -38,6 +40,7 @@ final class CauHinh {
 			giayOnDinh = so(o, "giayOnDinh", 180);
 			banKinhBao = (int) so(o, "banKinhBao", 128);
 			msMoiTick = Math.clamp((int) so(o, "msMoiTick", 40), 1, 900);
+			tranLong = (int) so(o, "tranLong", 24);
 			toiDaKhoi = (int) so(o, "toiDaKhoi", 4_000_000);
 		} catch (Exception e) {
 			DqMay.LOG.error("[May] dq-may.json hong, dung mac dinh: {}", e.toString());

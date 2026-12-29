@@ -6,6 +6,7 @@ import dqchung.SoDo;
 import java.util.Map;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.storage.LevelResource;
 import org.jspecify.annotations.Nullable;
 
 /** Điều kiện, nộp, khoá, công. */
@@ -33,9 +34,28 @@ final class Luan {
 		if (v.tt == SoSu.TrangThai.LUAN || v.tt == SoSu.TrangThai.XONG) return "Vụ này đã luận xong.";
 		if (!moDuoc(v)) return "Chưa đủ mẩu để luận.";
 		// người ngoài nộp sai sẽ kéo phần luận của cả nhóm xuống
-		if (!v.cong.contains(p.getUUID())) return "Phải tự tay quét ít nhất một lớp của vụ này mới được luận.";
+		if (!v.cong.contains(p.getUUID()) && !boTrong(v)) return "Phải tự tay quét ít nhất một lớp của vụ này mới được luận.";
 		if (SoSu.so.phut < v.khoaToi) return "Đang khoá, còn " + (v.khoaToi - SoSu.so.phut) + " phút.";
 		return null;
+	}
+
+	/** Số ngày thật mọi người có công đều vắng thì vụ mở cho người khác luận. */
+	static final int NGAY_VANG = 7;
+
+	/**
+	 * Mọi người có công đã nghỉ chơi: mẩu tìm rồi không quét lại được nên không ai khác vào được danh sách, vụ kẹt mãi. Giờ sửa của tệp người chơi là lần
+	 * cuối họ thoát hay được tự lưu. Người có công vẫn giữ nguyên phần của mình. Không thấy tệp của ai thì coi như người đó còn chơi.
+	 */
+	static boolean boTrong(SoSu.Vu v) {
+		if (v.cong.isEmpty() || DqCoSu.may == null) return false;
+		var dir = DqCoSu.may.getWorldPath(LevelResource.PLAYER_DATA_DIR);
+		long han = System.currentTimeMillis() - NGAY_VANG * 86_400_000L;
+		for (var u : v.cong) {
+			if (DqCoSu.may.getPlayerList().getPlayer(u) != null) return false;
+			long luc = dir.resolve(u + ".dat").toFile().lastModified(); // 0 = không có tệp
+			if (luc == 0 || luc > han) return false;
+		}
+		return true;
 	}
 
 	/** null = bị từ chối, không tính lượt. */
@@ -51,7 +71,7 @@ final class Luan {
 		boolean het = dung == v.that.size();
 		if (SoDo.dangMo()) SoDo.ghi("cosuluan", p.getUUID(), Map.of("vu", v.ma, "ve", dung, "sai", v.sai));
 		if (!het) {
-			v.sai++;
+			if (v.cong.contains(p.getUUID())) v.sai++; // người ngoài luận vụ bỏ trống: chỉ bị khoá, không kéo phần của người có công đang vắng
 			v.khoaToi = SoSu.so.phut + CauHinh.khoaPhut;
 			SoSu.luu();
 			return new KetQua(false, dung);

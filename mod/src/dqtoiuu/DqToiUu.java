@@ -1,5 +1,6 @@
 package dqtoiuu;
 
+import dqchung.SuatTai;
 import java.util.List;
 import java.util.Locale;
 import java.util.function.BooleanSupplier;
@@ -81,6 +82,7 @@ public final class DqToiUu implements DedicatedServerModInitializer {
 				c.getSource().sendSuccess(() -> Component.literal("Đã thả van. " + trangThai()), true);
 				return 1;
 			}))));
+		KhoKhuon.dangKy();
 		TuKiemToiUu.khoiDong();
 	}
 
@@ -117,7 +119,7 @@ public final class DqToiUu implements DedicatedServerModInitializer {
 
 	private static void tick(MinecraftServer s) {
 		nhipSinh++; // theo tick chứ không theo lần gọi: mỗi tick gọi một lần cho từng thế giới
-		if (s.getTickCount() % NHIP == 0) nhip(s, s.getAverageTickTimeNanos() / 1e6);
+		if (s.getTickCount() % NHIP == 0) nhip(s, SuatTai.nhipNs(s) / 1e6);
 	}
 
 	/** Một nhịp chỉnh van theo thời gian tick trung bình. */
@@ -214,5 +216,15 @@ public final class DqToiUu implements DedicatedServerModInitializer {
 		return c != MobCategory.MONSTER && c != MobCategory.MISC && CongTac.bat("toiuu") && m.getTarget() == null && !m.isPassenger() && !m.isVehicle() && !m.isLeashed()
 			&& !m.hasCustomName() && m.hurtTime == 0 && !(m instanceof OwnableEntity o && o.getOwnerReference() != null) && !(m instanceof AgeableMob a && a.getAge() != 0) && !(m instanceof Animal n && n.isInLove())
 			&& !(m instanceof Bee || m instanceof Armadillo || m instanceof Tadpole || m instanceof Allay || "untitledduckmod".equals(EntityType.getKey(m.getType()).getNamespace()) || m instanceof Sheep c2 && c2.isSheared()) && xaNguoi(m);
+	}
+
+	/** Lấy dần từng phần tử tới khi quá hạn tính từ phần tử đầu; phần tử đầu luôn được lấy. */
+	public static <T> java.util.stream.Stream<T> trongHan(java.util.stream.Stream<T> ds, long ns) {
+		long[] han = {0};
+		return ds.takeWhile(x -> {
+			long nay = System.nanoTime();
+			if (han[0] == 0) han[0] = nay + ns;
+			return nay < han[0];
+		});
 	}
 }

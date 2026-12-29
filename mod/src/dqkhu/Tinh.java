@@ -30,6 +30,8 @@ final class Tinh {
 	private static final int TREO = 60;
 	/** Vắng người quá số giây này thì phiên đóng. */
 	private static final int VANG = 60;
+	/** Số nhịp không bấm nữa thì coi là đã buông chuột. */
+	private static final int BUONG_CHUOT = 20;
 
 	private record Khoa(BanCo.O o, int i) {}
 
@@ -40,6 +42,9 @@ final class Tinh {
 		int tien, giay, cui, yen;
 		Vec3 cho;
 		float ngang, doc;
+		/** Chồng vừa lấy củi ra, và tới nhịp nào thì nó mới được đem cống. */
+		ItemStack chong = ItemStack.EMPTY;
+		long chongToi;
 	}
 
 	private static final class Phien {
@@ -113,10 +118,48 @@ final class Tinh {
 		if (TranKhu.dangDanh(o, i)) return tuChoi(p, DANG_TRAN);
 		Nguoi n = PHIEN.get(new Khoa(o, i)).ai.get(p.getUUID());
 		if (n.cui >= 2 || n.tien < moc(n)) return tuChoi(p, "Chưa cần thêm củi.");
+		n.chong = p.getMainHandItem();
+		n.chongToi = p.level().getGameTime() + BUONG_CHUOT;
 		p.getMainHandItem().shrink(1);
 		n.cui++;
 		GopHang.bao(p, "Đã thêm củi.");
 		return true;
+	}
+
+	/**
+	 * Vẫn đang giữ chuột với chồng vừa lấy củi ra: game bấm lại mỗi 4 tick, lần bấm sau mà rơi xuống đường cống là mất cả chồng gỗ.
+	 * Buông chuột đủ BUONG_CHUOT nhịp thì chồng ấy cống được như thường.
+	 */
+	static boolean vuaLayCui(ServerPlayer p, BanCo.O o, int i) {
+		if (!dangNgoi(p, o, i)) return false;
+		Nguoi n = PHIEN.get(new Khoa(o, i)).ai.get(p.getUUID());
+		long nay = p.level().getGameTime();
+		if (n.chong != p.getMainHandItem() || nay > n.chongToi) return false;
+		n.chongToi = nay + BUONG_CHUOT;
+		return true;
+	}
+
+	/** Người này đã nhận thưởng của Rễ bằng cách khác (đánh thắng ở chính Rễ đó): phiên Tĩnh dở của họ không trả thêm. */
+	static void daThuong(BanCo.O o, int i, UUID u) {
+		Phien ph = PHIEN.get(new Khoa(o, i));
+		if (ph != null) ph.ai.remove(u);
+	}
+
+	/** Cho bộ tự kiểm: dựng thẳng một phiên đang Tĩnh dở, khỏi cần lửa trại. */
+	static void thuPhien(BanCo.O o, int i, UUID u, int phanNghin) {
+		Nguoi n = new Nguoi();
+		n.tien = (int) ((long) dich() * phanNghin / 1000);
+		PHIEN.computeIfAbsent(new Khoa(o, i), k -> new Phien(BanCo.oSo(o))).ai.put(u, n);
+	}
+
+	/** Cho bộ tự kiểm: rút lại một lần thêm củi. */
+	static void boCui(ServerPlayer p, BanCo.O o, int i) {
+		PHIEN.get(new Khoa(o, i)).ai.get(p.getUUID()).cui--;
+	}
+
+	/** Cho bộ tự kiểm: đặt đồng hồ riêng của một người ở phần nghìn của đích. */
+	static void datTien(ServerPlayer p, BanCo.O o, int i, int phanNghin) {
+		PHIEN.get(new Khoa(o, i)).ai.get(p.getUUID()).tien = (int) ((long) dich() * phanNghin / 1000);
 	}
 
 	static void tick(MinecraftServer s) {
@@ -128,6 +171,7 @@ final class Tinh {
 			Phien ph = e.getValue();
 			for (int g = 0; g < heSoThu; g++) {
 				if (ph.os != BanCo.oSo(k.o()) || ph.os.re.get(k.i()).xong || !ph.os.sang.isEmpty()) {
+					if (ph.os == BanCo.oSo(k.o()) && ph.os.re.get(k.i()).xong) tra(w, ph); // người khác dọn Rễ bằng Chiến hay Cống
 					it.remove();
 					break;
 				}
@@ -183,7 +227,14 @@ final class Tinh {
 		}
 		if (xong.isEmpty()) return false;
 		for (ServerPlayer p : xong) giayXong = ph.ai.get(p.getUUID()).giay;
-		// Rễ xong: ai đã qua 75 % đồng hồ riêng đều được, kể cả người chậm vài giây
+		tra(w, ph);
+		BanCo.xongRe(k.o(), k.i(), "tinh");
+		return false;
+	}
+
+	/** Rễ xong: ai đã qua 75 % đồng hồ riêng đều được, kể cả người chậm vài giây. Mỗi người một lần mỗi ô (os.tinh). */
+	private static void tra(ServerLevel w, Phien ph) {
+		int dich = dich();
 		long tt = CauHinh.ttRe[ph.os.sau - 1];
 		for (var e : ph.ai.entrySet()) {
 			if ((long) e.getValue().tien * 4 < (long) dich * 3 || !ph.os.tinh.add(e.getKey())) continue;
@@ -195,8 +246,6 @@ final class Tinh {
 				BanCo.no(e.getKey(), tt);
 			}
 		}
-		BanCo.xongRe(k.o(), k.i(), "tinh");
-		return false;
 	}
 
 	private static int dich() {

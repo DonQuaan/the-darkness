@@ -8,6 +8,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import dqchung.TranCao;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
@@ -188,7 +189,7 @@ final class Lenh {
 			v.addProperty("ten", x.ten);
 			v.addProperty("chieu", x.chieu);
 			v.add("tu", toaDo(x.hop[0], -64, x.hop[2]));
-			v.add("den", toaDo(x.hop[3], 319, x.hop[5]));
+			v.add("den", toaDo(x.hop[3], TranCao.dinhGhi(DqDuan.may), x.hop[5]));
 			ds.add(v);
 		}
 		JsonObject o = new JsonObject();

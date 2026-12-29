@@ -66,12 +66,17 @@ final class Canh {
 	static String gat(MinecraftServer s, So.May m, boolean bat) {
 		if (!"xong".equals(m.trangThai)) return "may chua dat xong";
 		Boolean dang = dangBat(s, m);
+		if (dang == null && m.congTac != null && Mau.chayXa(m.ten) && chieu(s, m.chieu) != null) { // máy chạy xa thì gạt từ xa cũng được
+			chieu(s, m.chieu).getChunk(m.congTac[0] >> 4, m.congTac[2] >> 4);
+			dang = dangBat(s, m);
+		}
 		if (dang == null) return m.congTac == null ? "may khong co cong tac" : "chunk chua nap hoac mat can gat";
 		if (dang != bat) {
 			ServerLevel w = chieu(s, m.chieu);
 			BlockState b = w.getBlockState(m.cong());
 			((LeverBlock) b.getBlock()).pull(b, w, m.cong(), null);
 		}
+		m.bat = bat; // chunk có thể nhả ngay sau đó, LongQuai hỏi lại thì không đọc được cần nữa
 		return null;
 	}
 

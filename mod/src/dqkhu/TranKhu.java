@@ -108,7 +108,7 @@ final class TranKhu {
 	static BooleanSupplier trangMau = TranKhu::dangTrangMau;
 	static BooleanSupplier vanKhep = () -> FabricLoader.getInstance().getObjectShare().get("dqtoiuu:dangKhep") instanceof BooleanSupplier b && b.getAsBoolean();
 	static BiPredicate<ServerLevel, BlockPos> bossGan = (w, p) -> dqboss.RaidApi.coTranGan(w, Vec3.atCenterOf(p));
-	static DoubleSupplier nhipMs = () -> may == null ? 0 : may.getAverageTickTimeNanos() / 1e6;
+	static DoubleSupplier nhipMs = () -> may == null ? 0 : SuatTai.nhipNs(may) / 1e6;
 	static Predicate<SuatTai.The> duocChay = SuatTai.The::duocChay;
 
 	private TranKhu() {}
@@ -337,6 +337,7 @@ final class TranKhu {
 		}
 		t.nguoi.forEach((u, n) -> {
 			if (!duCong(n, t.tuoi)) return;
+			if (!t.thu) Tinh.daThuong(t.o, t.i, u);
 			ServerPlayer p = s.getPlayerList().getPlayer(u);
 			if (p != null && p.isAlive()) {
 				HoSo.congTanTinh(p, tt, "khu");
@@ -430,6 +431,7 @@ final class TranKhu {
 			throw new IllegalStateException(x);
 		}
 		if (!(e instanceof Mob m)) return false;
+		m.addTag(dqboss.DqBoss.KHONG_ROI);
 		m.snapTo(t.tam.getX() + 0.5, t.tam.getY(), t.tam.getZ() + 0.5, 0, 0);
 		int nguoi = Math.max(1, coMat(w, t.tam, t.vong).size());
 		m.getAttribute(Attributes.SCALE).addOrReplacePermanentModifier(new AttributeModifier(ma("co"), CO_THU_KHU - 1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
@@ -468,6 +470,7 @@ final class TranKhu {
 
 	/** Bảng đồ không chép sang con mới, và chỉ đặt được qua dữ liệu lưu. */
 	private static void khongRoiDo(Mob m) {
+		m.addTag(dqboss.DqBoss.KHONG_ROI);
 		var ra = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, m.registryAccess());
 		m.saveWithoutId(ra);
 		CompoundTag tag = ra.buildResult();

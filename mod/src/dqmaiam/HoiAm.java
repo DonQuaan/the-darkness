@@ -139,6 +139,12 @@ final class HoiAm {
 		return t == null ? LAU : t.yen;
 	}
 
+	/** Đủ yên như điều kiện nghỉ ở lò: không đang cày, đã yên cayGiay giây, chưa đứng nhìn một chỗ quá yenGiay. */
+	static boolean yenDu(ServerPlayer p) {
+		TT t = NGUOI.get(p.getUUID());
+		return t == null || t.giayCay == 0 && t.yen >= CauHinh.cayGiay && t.dung <= CauHinh.yenGiay;
+	}
+
 	/** Người đầu tiên được hỏi trong tick tính luôn cho cả server, để ai nghỉ cùng lò cũng thấy nhau. */
 	static void moiGiay(ServerPlayer p) {
 		if (!CongTac.bat("maiam")) return;

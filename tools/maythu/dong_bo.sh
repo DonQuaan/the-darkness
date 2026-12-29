@@ -2,7 +2,7 @@
 # Đưa đúng bộ mod, datapack, cấu hình đang có trong cây này lên một máy thử đã bật (image máy thử thường cũ hơn).
 #   tools/maythu/dong_bo.sh h5     chỉ gửi jar khác sha1, xoá jar thừa; kèm sv.sh, client.sh, thu_client.py, thu.py, soatmixin.jar (cả server lẫn client)
 set -e
-cd "$(dirname "$0")/../.."; H=${1:?h1..h7}; M=tools/maythu.sh; T=.ai-tmp/dong-bo-$H; rm -rf "$T"; mkdir -p "$T/mods" "$T/client/them"
+cd "$(dirname "$0")/../.."; H=${1:?h1..h7}; M=tools/maythu.sh; T=.ai-tmp/dong-bo-${CUM:-3}-$H; rm -rf "$T"; mkdir -p "$T/mods" "$T/client/them"
 trap 'rm -rf "$T" "$T.tgz"' EXIT
 "$M" chay "$H" 'cd /mods && sha1sum *.jar' 120 > "$T/co.txt"
 find server-mods mod/dist -name '*.jar' -print0 | xargs -0 sha1sum > "$T/can.txt"

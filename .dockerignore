@@ -2,6 +2,7 @@ seed-world-truoc-pregen
 node_modules
 client-mods
 *.zip
+!khuon/khuon.zip
 .git
 .ai-tmp
 .secrets/

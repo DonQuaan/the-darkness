@@ -20,6 +20,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.Util;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
@@ -78,6 +79,12 @@ public final class SuatTai {
 	private static long tong;
 	private static int demNhip;
 	private static long dauNhip;
+	/** Phần cuối nhịp (sự kiện END_SERVER_TICK) của 100 nhịp gần nhất. Game chốt số đo của nó trước sự kiện này nên không thấy việc các hệ làm ở đó. */
+	private static final long[] CUOI = new long[100];
+	private static final long[] GAN = new long[100];
+	private static int viTriCuoi;
+	private static long dauCuoi, tongCuoi;
+	private static volatile long cuoiNs;
 	/** Sau khi server sẵn sàng còn nạp dở nhiều thứ: chừng này mili giây đầu không đưa vào cửa sổ. */
 	private static final long CHO_DAU_MS = 30_000;
 	private static long choDen;
@@ -169,6 +176,23 @@ public final class SuatTai {
 			case VUC -> NHUONG[1];
 			case RE, DO_KIEP -> NHUONG[0];
 		};
+	}
+
+	/** Thời gian trung bình một nhịp, gồm cả việc các hệ làm ở cuối nhịp. Dùng số này để quyết định bớt tải; gọi từ luồng nào cũng được. */
+	public static long nhipNs(MinecraftServer s) {
+		return s.getAverageTickTimeNanos() + cuoiNs;
+	}
+
+	/** Độ dài của tối đa 100 nhịp gần nhất, gồm cả việc cuối nhịp, xếp tăng dần. Luồng nào đọc cũng được: chỉ để hiển thị. */
+	public static long[] nhipGanDay() {
+		return Arrays.stream(GAN.clone()).filter(v -> v > 0).sorted().toArray();
+	}
+
+	static void cuoi(long ns) {
+		tongCuoi += ns - CUOI[viTriCuoi];
+		CUOI[viTriCuoi] = ns;
+		viTriCuoi = (viTriCuoi + 1) % CUOI.length;
+		cuoiNs = tongCuoi / CUOI.length;
 	}
 
 	static double trungBinhMs() {
@@ -273,11 +297,18 @@ public final class SuatTai {
 		// đầu nhịp trước mọi mod, cuối nhịp sau mọi mod: việc các hệ làm ở END_SERVER_TICK cũng phải được tính
 		Identifier dau = Identifier.fromNamespaceAndPath("dqchung", "do_dau");
 		Identifier cuoi = Identifier.fromNamespaceAndPath("dqchung", "do_cuoi");
+		ServerTickEvents.END_SERVER_TICK.addPhaseOrdering(dau, Event.DEFAULT_PHASE);
+		ServerTickEvents.END_SERVER_TICK.register(dau, s -> dauCuoi = System.nanoTime());
 		ServerTickEvents.START_SERVER_TICK.addPhaseOrdering(dau, Event.DEFAULT_PHASE);
 		ServerTickEvents.START_SERVER_TICK.register(dau, s -> dauNhip = System.nanoTime());
 		ServerTickEvents.END_SERVER_TICK.addPhaseOrdering(Event.DEFAULT_PHASE, cuoi);
 		ServerTickEvents.END_SERVER_TICK.register(cuoi, s -> {
-			if (dauNhip != 0) nhip(System.nanoTime() - dauNhip);
+			long nay = System.nanoTime();
+			cuoi(nay - dauCuoi);
+			if (dauNhip != 0) {
+				GAN[viTriCuoi] = nay - dauNhip;
+				nhip(nay - dauNhip);
+			}
 			DemMs.nhip();
 		});
 		CommandRegistrationCallback.EVENT.register((d, r, moi) -> d.register(Commands.literal("dq15-tai")
@@ -290,7 +321,7 @@ public final class SuatTai {
 
 	private static List<String> baoCao() {
 		List<String> ra = new ArrayList<>();
-		ra.add(String.format(Locale.ROOT, "Nhịp: trung bình thô %.1f ms, trung bình cắt đuôi %.1f ms (dùng để quyết định nhường), p95 %.1f ms (%d nhịp). Công tắc suattai: %s.", trungBinhMs(), trungBinhCatMs(), p95Ms(), soMau, CongTac.bat("suattai") ? "bật" : "tắt"));
+		ra.add(String.format(Locale.ROOT, "Nhịp: trung bình thô %.1f ms, trung bình cắt đuôi %.1f ms (dùng để quyết định nhường), p95 %.1f ms (%d nhịp), riêng cuối nhịp %.2f ms. Công tắc suattai: %s.", trungBinhMs(), trungBinhCatMs(), p95Ms(), soMau, cuoiNs / 1e6, CongTac.bat("suattai") ? "bật" : "tắt"));
 		ra.add("Thẻ: " + (SO.isEmpty() ? "không có" : String.join(", ", SO.stream().map(t -> t.loai + " " + t.ma + (t.trongRaid ? " (theo raid)" : "") + (t.duocChay() ? "" : " (đang nhường)")).toList())));
 		List<String> bac = Arrays.stream(Loai.values()).filter(SuatTai::dangNhuong).map(Loai::name).toList();
 		ra.add("Bậc đang nhường: " + (bac.isEmpty() ? "không có" : String.join(", ", bac) + (CongTac.bat("suattai") ? "" : " (công tắc tắt nên chưa áp dụng)")));

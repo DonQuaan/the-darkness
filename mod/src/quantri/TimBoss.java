@@ -199,6 +199,10 @@ final class TimBoss {
 		return null;
 	}
 
+	static List<Boss> cacBoss() {
+		return List.copyOf(boss.values());
+	}
+
 	static int soBoss() {
 		return boss.size();
 	}

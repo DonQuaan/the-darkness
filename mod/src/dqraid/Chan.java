@@ -13,6 +13,7 @@ import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.animal.golem.AbstractGolem;
 import net.minecraft.world.entity.decoration.BlockAttachedEntity;
 import net.minecraft.world.entity.monster.Enemy;
@@ -84,9 +85,26 @@ public final class Chan {
 		return tac != null && tac != nan && nan.tickCount > 0 && (nan instanceof LivingEntity || nan instanceof VehicleEntity || nan instanceof BlockAttachedEntity) && camDoiCho(nan);
 	}
 
-	/** Đạn, nanh, vex, khối ném... sinh ra trong lúc quái raid đang tick cũng là của raid. */
+	/** Thú của người chơi. Chủ đang vắng thì game không trả về ai; thú đã thuần mà không rõ chủ là quái thì vẫn tính là của người chơi. */
+	static boolean thuNha(Entity e) {
+		if (!(e instanceof OwnableEntity o) || o.getOwnerReference() == null) return false;
+		LivingEntity chu = o.getOwner();
+		return chu instanceof Player || chu == null && e instanceof TamableAnimal t && t.isTame();
+	}
+
+	/**
+	 * Đạn, nanh, vex, khối ném... sinh ra trong lúc quái raid đang tick cũng là của raid. Trừ thú của người chơi: vẹt trên vai bị đánh rơi xuống
+	 * là game dựng lại nó ngay giữa đòn của con quái, gắn dấu raid cho nó thì hết raid nó bị xoá mất.
+	 */
 	static void khiNap(Entity e) {
+		// quái raid chết mới rơi ra chiến lợi phẩm; con đang chết mà nổ hạ luôn một người thì đồ của người ấy không phải chiến lợi phẩm
+		if (e instanceof ItemEntity i && tac instanceof LivingEntity l && l.isDeadOrDying() && cuaRaid(l)
+			&& i.level().players().stream().noneMatch(x -> x.isDeadOrDying() && x.deathTime == 0 && x.distanceToSqr(i) < 9)) Kho.nhan(i);
 		if (e instanceof ItemEntity || e instanceof ExperienceOrb || e instanceof Player) return;
+		if (thuNha(e)) {
+			e.removeTag(DO); // con đã dính dấu từ bản trước, còn đậu trên vai
+			return;
+		}
 		if (Raid.nhanLai(e)) return;
 		if (tac != null && cuaRaid(tac) && !cuaRaid(e)) {
 			e.addTag(DO);
@@ -109,6 +127,11 @@ public final class Chan {
 		return e.isRemoved() && e.getRemovalReason() != null && e.getRemovalReason().shouldSave();
 	}
 
+	/** Các con được gọi thêm còn sống trong thế giới. */
+	static java.util.Collection<Mob> conKeo() {
+		return keo.values();
+	}
+
 	/** Thân hiện tại của con được gọi thêm có UUID này, null nếu sổ không có. Cho bộ tự kiểm. */
 	static @Nullable Mob keoCua(UUID u) {
 		return keo.get(u);
@@ -128,7 +151,8 @@ public final class Chan {
 			nan.clearFire();
 			return false;
 		}
-		if (!cam(ai) && !cam(dan)) return true; // cả boss và lính của boss, không riêng quái raid
+		// cả boss và lính của boss, không riêng quái raid. Đòn không mang tên ai (nanh đã mất chủ, phép của quái mod) mà ra trong lượt tick của chúng thì cũng là của chúng
+		if (!cam(ai) && !cam(dan) && (ai != null || dan != null || !camDot(nan))) return true;
 		return duocNham(nan);
 	}
 

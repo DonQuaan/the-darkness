@@ -5,6 +5,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dqchung.CongTac;
+import dqchung.TranCao;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -108,7 +109,7 @@ public final class VungBaoVe {
 		for (JsonElement e : json.getAsJsonArray("vung")) {
 			JsonObject o = e.getAsJsonObject();
 			int[] a = so(o.getAsJsonArray("tu")), b = so(o.getAsJsonArray("den"));
-			v.add(new Vung(o.get("chieu").getAsString(), Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.min(a[2], b[2]), Math.max(a[0], b[0]), Math.max(a[1], b[1]), Math.max(a[2], b[2])));
+			v.add(new Vung(o.get("chieu").getAsString(), Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.min(a[2], b[2]), Math.max(a[0], b[0]), TranCao.dinhVung(Math.max(a[1], b[1])), Math.max(a[2], b[2])));
 		}
 		return List.copyOf(v);
 	}

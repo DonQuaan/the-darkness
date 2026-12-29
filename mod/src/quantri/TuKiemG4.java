@@ -846,6 +846,11 @@ final class TuKiemG4 {
 			VungBaoVe.docNha(f);
 			VungBaoVe.gop();
 			kiem("doc vungnha.json: vung moi duoc bao ve, Can cu giu nguyen", !truoc && VungBaoVe.gan(w, o, 0) && VungBaoVe.gan(w, new BlockPos(8, 100, 8), 0), "");
+			boolean coNoc = !VungBaoVe.gan(w, o.above(40), 0);
+			Files.writeString(f, "{\"vung\":[{\"chieu\":\"minecraft:overworld\",\"tu\":[" + (o.getX() - 2) + ",-64," + (o.getZ() - 2) + "],\"den\":[" + (o.getX() + 2) + ",319," + (o.getZ() + 2) + "]}]}");
+			VungBaoVe.docNha(f);
+			VungBaoVe.gop();
+			kiem("vung khai toi y 319 thi khong co noc, vung khai thap hon van co noc", coNoc && VungBaoVe.gan(w, o.atY(1000), 0) && VungBaoVe.gan(w, o, 0), "");
 			Files.writeString(f, "{ hong");
 			VungBaoVe.docNha(f);
 			VungBaoVe.gop();

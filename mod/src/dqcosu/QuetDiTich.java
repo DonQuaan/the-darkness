@@ -1,5 +1,6 @@
 package dqcosu;
 
+import dqchung.SuatTai;
 import com.google.gson.JsonParser;
 import dqchung.CongTac;
 import java.io.IOException;
@@ -302,7 +303,7 @@ final class QuetDiTich {
 			for (int[] v : vung) dia.put(v[0] + "," + v[1], moc(goc, v));
 			long[] tu = {System.nanoTime()};
 			Nghi nghi = () -> {
-				while (s.getAverageTickTimeNanos() > tranNs) Thread.sleep(1000);
+				while (SuatTai.nhipNs(s) > tranNs) Thread.sleep(1000);
 				if (System.nanoTime() - tu[0] < lamMs * 1_000_000L) return;
 				Thread.sleep(nghiMs);
 				tu[0] = System.nanoTime();

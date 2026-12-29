@@ -37,6 +37,7 @@ h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mo);
 #cap button[aria-pressed=true]{background:var(--mat);color:var(--chu);border-color:var(--vien2);border-style:solid}
 #cap button[aria-pressed=false] canvas{opacity:.4}
 #antt{font-size:12px;text-align:left}
+#mucnap .hang{gap:6px}#nap{width:100%}#naptin{min-height:18px}#napbar{height:3px;background:var(--vien);border-radius:2px;overflow:hidden}#napbar i{display:block;height:100%;width:0;background:var(--chu);transition:width .3s}
 #lienket{gap:14px}#lienket a{color:var(--mo)}
 #cap canvas{width:20px;height:20px;flex:none}#cap span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cap em{font-style:normal;color:var(--mo);font-family:var(--mono);font-size:11px}
 #nhom{flex:1;min-width:0}
@@ -138,6 +139,11 @@ input[type=search],input[type=number],select{font-size:16px}
 <div id="tiendo" role="progressbar" aria-label="Tiến độ quét" hidden><i></i></div>
 <div id="tk" class="nho mo" role="status"></div>
 </div>
+<div class="muc" id="mucnap" hidden>
+<button type="button" id="nap">Nạp thêm công trình và boss ở vùng đang xem</button>
+<div id="napbar" role="progressbar" aria-label="Tiến độ nạp thêm" hidden><i></i></div>
+<div id="naptin" class="nho mo" role="status"></div>
+</div>
 <div class="muc" id="mucmay" hidden>
 <div class="dau"><h2>Máy farm</h2><span id="demmay" class="nho mo so"></span></div>
 <ul id="dsmay"></ul>
@@ -185,7 +191,7 @@ input[type=search],input[type=number],select{font-size:16px}
 // Đường dẫn: ?qt=1 gọi /api/bando[/tam|/o|/nhiet|/diem] (cần khoá); không thì /bd/quet, /bd/tam, /bd/o, /bd/nhiet, /bd/diem (chỉ vùng đã có người tới)
 const QT = new URLSearchParams(location.search).get('qt') === '1';
 const GOC = QT ? '/api/bando' : '/bd';
-const API = { ds: QT ? GOC : GOC + '/quet', tam: GOC + '/tam', o: GOC + '/o', nhiet: GOC + '/nhiet', diem: GOC + '/diem', may: GOC + '/may' };
+const API = { ds: QT ? GOC : GOC + '/quet', tam: GOC + '/tam', o: GOC + '/o', nhiet: GOC + '/nhiet', diem: GOC + '/diem', may: GOC + '/may', so: GOC + '/so', nap: GOC + '/nap', ct: GOC + '/ct' };
 
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
@@ -213,6 +219,7 @@ const luu = () => { try { localStorage.setItem('bd.opt', JSON.stringify({ lop, c
 let chieu = 'minecraft:overworld', sanSang = null, saiKhoa = false, loiCuoi = '';
 let tt = null, ct = { capTen: TEN_CAP, ho: {}, ct: {}, toiThieu: [] };
 let quet = null; // {x,z,r} đang hỏi; ketQua giữ phần đã nhận
+let dsQ = []; // phần của lượt quét quanh tâm; ds = phần đó cộng các ô trong sổ nạp thêm
 let ds = [], info = null, the = 0; // the: đổi chiều hoặc vùng quét thì bỏ câu trả lời cũ
 let nhiet = { o: new Map(), biome: {}, co: false }, ban = 0; // ban: tăng khi dữ liệu tô địa hình đổi
 let chon = null, diem = null, tpCho = '';
@@ -827,7 +834,7 @@ function diemSinh() { return chieu === 'minecraft:overworld' ? tt?.diemSinh || i
 function nguoiO() { return !QT ? [] : tt?.nguoi ? tt.nguoi.filter(p => p.chieu === chieu) : info?.nguoi || []; }
 function lamGiau(p) {
   const m = ct.ct[p.id];
-  p.cap = m && m.cap >= 0 && m.cap <= 5 ? m.cap : -1;
+  p.cap = m && m.cap >= 0 && m.cap <= 5 ? m.cap : p.capGoc ?? -1;
   p.ten = m?.ten || p.tenGoc || p.id;
   p.boss = m ? !!m.boss : !!p.boss;
   p.khoaTim = khongDau(p.ten + ' ' + p.tenGoc + ' ' + p.id);
@@ -982,7 +989,14 @@ async function duaToi(p, ten, ghi) {
   const c = dim === 'minecraft:overworld' ? 'tp ' + ten + ' ' + p.x + ' 320 ' + p.z
     : 'spreadplayers ' + p.x + ' ' + p.z + ' 0 24 ' + (dim === 'minecraft:the_nether' ? 'under 120 ' : '') + 'false ' + ten;
   const j = await goi('/api/cmd', null, { cmd: 'execute in ' + dim + ' run ' + c });
-  ghi.textContent = j.ok ? 'Đã đưa ' + ten + ' tới' : 'Không đưa được: ' + (j.output || 'không có chỗ đứng an toàn');
+  // trần thế giới có thể cao hơn 320 nhiều: chunk nạp xong thì đặt lại ngay trên nóc thật, để không kẹt trong công trình cao (chunk chưa nạp thì lệnh báo hỏng, đợi một giây rồi thử lại)
+  let toiNoc = dim !== 'minecraft:overworld';
+  for (let i = 0; i < 6 && j.ok && !toiNoc; i++) {
+    const n = await goi('/api/cmd', null, { silent: true, cmd: 'execute in ' + dim + ' positioned ' + p.x + ' 0 ' + p.z + ' positioned over motion_blocking run tp ' + ten + ' ~ ~40 ~' });
+    toiNoc = n.ok;
+    if (!toiNoc) await new Promise(r => setTimeout(r, 1000));
+  }
+  ghi.textContent = j.ok ? 'Đã đưa ' + ten + ' tới' + (toiNoc ? '' : ', nhưng đất ở đó nạp chậm nên mới tới y 320: nếu bị kẹt trong khối thì bấm lại') : 'Không đưa được: ' + (j.output || 'không có chỗ đứng an toàn');
 }
 
 // ---------- Thông tin một điểm ----------
@@ -1121,7 +1135,10 @@ function dongTrangThai() {
   t.textContent = sanSang ? (tt?.ngay != null ? 'Ngày ' + tt.ngay : '● đang chạy') + (tt?.doKho ? ' · bậc thế giới ' + tt.doKho.bac + '/' + tt.doKho.toiDa : '') + (tt?.kyQuan?.ten ? ' · ★ Kỳ Quan: ' + tt.kyQuan.ten.join(', ') : '') : sanSang === false ? '○ server đang tắt' : '…';
   const k = $('tk'), bar = $('tiendo');
   bar.hidden = !info || info.xong || !sanSang;
-  if (info) {
+  if (dungSo()) {
+    const c = soO();
+    k.textContent = trongSo(c.ct) + ' công trình đã nạp ở chiều này, ' + trongSo(c.boss) + ' nơi có boss' + (c.xa ? ' · đủ trong ' + trongSo(c.xa) + ' khối quanh tâm' : '') + ' · đang mở toàn bản đồ';
+  } else if (info) {
     bar.firstChild.style.width = Math.floor(info.tienDo * 100) + '%';
     k.textContent = (info.xong ? 'Đã quét xong' : 'Đang quét ' + Math.floor(info.tienDo * 100) + '%') + ' · ' + trongSo(ds.length) + ' công trình trong ' + trongSo(info.r) + ' khối quanh ' + info.x + ', ' + info.z + (QT && (tt?.hatGiong || info.seed) ? ' · hạt giống ' + (tt?.hatGiong || info.seed) : '') + (QT ? '' : tt?.mo ? ' · đang mở toàn bản đồ' : ' · chỉ vùng đã khám phá, cập nhật trễ 30-60 phút');
     if (info.cat) k.append(el('div', 'Danh sách bị cắt bớt vì quá nhiều. Giảm bán kính để thấy đủ.', 'xau'));
@@ -1129,7 +1146,7 @@ function dongTrangThai() {
 }
 
 // ---------- Vòng cập nhật ----------
-const luc = { tt: 0, tam: 0, ds: 0, nhiet: 0, may: 0 }, dangHoi = {};
+const luc = { tt: 0, tam: 0, ds: 0, nhiet: 0, may: 0, so: 0 }, dangHoi = {};
 async function mot(ten, fn) {
   if (dangHoi[ten]) return;
   dangHoi[ten] = true;
@@ -1182,7 +1199,7 @@ function batDauQuet() {
   // công khai: mod tự chọn tâm và bán kính, gửi kèm cho đủ tham số
   quet = { x: Math.round(p.x), z: Math.round(p.z), r: QT ? Number($('qr').value) || 3000 : 8000 };
   if (QT) { $('qx').value = quet.x; $('qz').value = quet.z; }
-  the++; ds = []; info = null; chon = null; veThe(); capNhatDs();
+  the++; dsQ = []; info = null; chon = null; veThe(); gopDs();
   nhin.x = quet.x; nhin.z = quet.z; khopKhung(); luc.ds = 0;
   dongTrangThai(); ve();
 }
@@ -1192,21 +1209,124 @@ function khopKhung() {
 }
 async function hoiDs() {
   // đã xong mà còn hỏi (bản công khai, mỗi phút) thì lấy lại cả danh sách, danh sách cũ vẫn hiện trong lúc chờ
-  const n = the, tu0 = info?.xong ? 0 : ds.length;
+  const n = the, tu0 = info?.xong ? 0 : dsQ.length;
   const j = await goi(API.ds, { chieu, x: quet.x, z: quet.z, r: quet.r, tu: tu0 });
   if (n !== the || j.cho) return;
   // server bắt đầu quét lại (người khác đổi vùng, khởi động lại) thì nhận lại từ đầu
-  if (tu0 && (j.tong < tu0 || (info && j.tienDo < info.tienDo))) { ds = []; info = null; luc.ds = 0; capNhatDs(); return; }
+  if (tu0 && (j.tong < tu0 || (info && j.tienDo < info.tienDo))) { dsQ = []; info = null; luc.ds = 0; gopDs(); return; }
   const tu = j.tong == null ? 0 : tu0; // mod cũ trả cả danh sách
   const lanDau = !info;
   const moi = (j.ds || []).map(p => lamGiau({ id: p.id, tenGoc: p.ten, nhom: p.nhom, x: p.x, z: p.z, boss: p.boss, daSinh: !!p.daSinh }));
-  if (tu === 0) ds = moi; else ds.push(...moi);
+  if (tu === 0) dsQ = moi; else dsQ.push(...moi);
   info = { x: j.x, z: j.z, r: j.r, xong: j.xong, tienDo: j.xong ? 1 : j.tienDo || 0, cat: !!j.cat, seed: j.seed, canCu: j.canCu, nguoi: j.nguoi, diemSinh: j.diemSinh, luc: Date.now() };
   if (lanDau && !QT && !chonM) { nhin.x = j.x; nhin.z = j.z; }
-  if (chon) chon = ds.find(p => p.id === chon.id && p.x === chon.x && p.z === chon.z) || chon;
-  if (moi.length || lanDau || tu === 0) capNhatDs(); else if (info.xong) veDanhSach();
+  if (moi.length || lanDau || tu === 0) gopDs(); else if (info.xong) veDanhSach();
   dongTrangThai(); capNhatPhu();
 }
+
+// ---------- Sổ nạp thêm: công trình đã quét, tải theo ô đang nhìn ----------
+let so = null, napTat = false, daHoiSo = false, tinNap = '', hanTin = 0, choTu = 0, dangGui = false;
+const oCt = new Map(); // khoá "mức|tx|tz" của chiều đang xem -> { ds, ban, quet, tong, luc, dang }
+const soO = () => so?.chieu?.find(c => c.chieu === chieu);
+const dungSo = () => !QT && !!so?.mo && !!soO();
+async function hoiSo() {
+  const dim = chieu;
+  try {
+    const j = await goi(API.so, { chieu });
+    if (dim !== chieu) return;
+    so = j.mo && j.chieu ? j : null; napTat = !!j.tat;
+  } catch (e) { if (!daHoiSo) loiCuoi = ''; } // mod bản cũ chưa có sổ: vẫn xem được kiểu cũ
+  daHoiSo = true; choTu = Date.now();
+  if (dungSo()) {
+    const c = soO();
+    info = { x: quet?.x ?? 0, z: quet?.z ?? 0, r: c.xa, xong: true, tienDo: 1, cat: false, diemSinh: tt?.diemSinh, luc: Date.now() };
+    if (dsQ.length) { dsQ = []; gopDs(); }
+  } else if (!so && oCt.size) { oCt.clear(); info = null; gopDs(); }
+  dongTrangThai(); veNap(); bomCt(); ve();
+}
+/** Các ô phủ khung nhìn: gần thì đủ mọi công trình, thu nhỏ thì chỉ nơi có boss và cấp 4 trở lên. */
+function oCanCt() {
+  const muc = nhin.s >= .1 ? 0 : 1, canh = muc ? 16384 : 4096, w = (map.clientWidth || 800) / 2 / nhin.s, h = (map.clientHeight || 600) / 2 / nhin.s, ra = [];
+  for (let a = Math.floor((nhin.x - w) / canh); a <= Math.floor((nhin.x + w) / canh); a++) for (let b = Math.floor((nhin.z - h) / canh); b <= Math.floor((nhin.z + h) / canh); b++) {
+    if (Math.abs(a) <= 8000 && Math.abs(b) <= 8000) ra.push({ muc, tx: a, tz: b, k: muc + '|' + a + '|' + b, xa: Math.hypot((a + .5) * canh - nhin.x, (b + .5) * canh - nhin.z) });
+  }
+  return ra.sort((p, q) => p.xa - q.xa).slice(0, 64);
+}
+let dangCt = 0;
+function bomCt() {
+  const c = soO();
+  if (!sanSang || !c || !dangXem()) return;
+  const now = Date.now();
+  for (const w of oCanCt()) {
+    if (dangCt >= 4) break;
+    const o = oCt.get(w.k);
+    if (o && (o.dang || (o.ban === c.ban && !o.loi) || now - o.luc < (o.loi ? 5000 : 10000))) continue;
+    taiCtO(w, c.ban);
+  }
+}
+async function taiCtO(w, banSo) {
+  const dim = chieu, o = oCt.get(w.k) || { ds: [], quet: 0, tong: 0 };
+  oCt.set(w.k, o); o.dang = true; dangCt++;
+  try {
+    const j = await goi(API.ct, { chieu: dim, muc: w.muc, tx: w.tx, tz: w.tz });
+    if (dim !== chieu) return;
+    const moi = (j.ds || []).map(([i, x, z, that]) => { const l = j.loai[i]; return lamGiau({ id: l.id, tenGoc: l.ten, nhom: l.nhom, capGoc: l.cap, boss: l.boss, x, z, daSinh: !!that }); });
+    // ghi số bản đang hỏi, không ghi số trong câu trả lời: Worker có thể trả bản nhớ 10 giây trước
+    Object.assign(o, { ds: moi, ban: j.ban >= banSo ? banSo : -1, quet: j.quet || 0, tong: j.tong || 0, loi: false });
+    if (oCt.size > 120) for (const k of oCt.keys()) { if (oCt.size <= 80) break; if (!oCanCt().some(v => v.k === k)) oCt.delete(k); }
+    gopDs();
+  } catch { o.loi = true; } finally { o.dang = false; o.luc = Date.now(); dangCt--; veNap(); bomCt(); }
+}
+/** Trang quản trị: trong vòng vừa quét đã có bản đọc từ đất thật, ô trong sổ chỉ bù phần ngoài. Lượt quét chạm trần thì vành ngoài chưa xét, vẫn lấy từ sổ. */
+function gopDs() {
+  const m = new Map(dsQ.map(p => [p.id + p.x + ',' + p.z, p]));
+  for (const o of oCt.values()) for (const p of o.ds) {
+    const k = p.id + p.x + ',' + p.z;
+    if (!m.has(k) && !(QT && info?.xong && !info.cat && Math.max(Math.abs(p.x - info.x), Math.abs(p.z - info.z)) <= info.r)) m.set(k, p);
+  }
+  ds = [...m.values()];
+  if (chon) chon = m.get(chon.id + chon.x + ',' + chon.z) || chon;
+  capNhatDs();
+}
+const TEN_LO = { chung: 'Đang nạp lô vừa bấm', quantri: 'Đang nạp theo lệnh trang quản trị', tudong: 'Đang tự quét quanh tâm và bù loại mới' };
+function noiNap(t, giay) { tinNap = t; hanTin = Date.now() + giay * 1000; veNap(); }
+function veNap() {
+  $('mucnap').hidden = !soO() && !napTat;
+  if (!soO()) {
+    $('nap').disabled = true; $('napbar').hidden = true;
+    $('naptin').textContent = napTat ? 'Nạp thêm công trình đang tắt.' + (QT ? ' Bật khoá napthem ở tab Công tắc.' : '') : '';
+    return;
+  }
+  const lo = so.lo.find(l => l.loai !== 'tudong') || so.lo[0], cho = Math.max(0, Math.ceil((so.choGiay || 0) - (Date.now() - choTu) / 1000)), khach = so.lo.some(l => l.loai === 'chung');
+  const o = oCanCt().map(w => oCt.get(w.k)).filter(Boolean), thieu = o.some(x => x.quet < x.tong);
+  $('nap').disabled = dangGui || !sanSang || (!QT && (khach || cho > 0));
+  $('napbar').hidden = !lo;
+  if (lo) $('napbar').firstChild.style.width = Math.floor(100 * lo.xong / Math.max(1, lo.tong)) + '%';
+  $('naptin').textContent = sanSang === false ? 'Server đang tắt nên chưa quét được.'
+    : Date.now() < hanTin ? tinNap
+    : lo ? (TEN_LO[lo.loai] || 'Đang nạp') + ': ' + lo.xong + '/' + lo.tong + ' vùng, thêm ' + trongSo(lo.them) + ' công trình' + (lo.chieu !== chieu ? ' (' + (TEN_CHIEU[lo.chieu] || lo.chieu) + ')' : '') + (so.nhuong ? '. Server đang bận, tạm chờ' : '')
+    : !QT && cho > 0 ? 'Bấm tiếp được sau ' + cho + ' giây.'
+    : thieu ? 'Vùng đang xem còn chỗ chưa quét, bấm nút để nạp.' : 'Vùng đang xem đã nạp đủ.';
+}
+$('nap').onclick = async () => {
+  const w = map.clientWidth || 800, h = map.clientHeight || 600, q = { chieu, x: Math.round(nhin.x), z: Math.round(nhin.z) };
+  if (dangGui) return;
+  dangGui = true; $('nap').disabled = true;
+  try {
+    const j = QT ? await goi(API.nap, null, { viec: 'chay', ...q, r: Math.round(kep(Math.max(w, h) / 2 / nhin.s, 1000, 12000)) }) : await goiNapKhach(q);
+    if (j.so?.mo && j.so.chieu) { so = j.so; choTu = Date.now(); }
+    if (!j.ok) noiNap(j.loi || 'Chưa nạp được.', 8); else if (j.gop) noiNap('Đã có lô đang chạy, lần bấm này gộp vào đó.', 5); else hanTin = 0;
+    luc.so = Date.now() - 1500;
+  } catch (e) { noiNap(e.message, 8); }
+  dangGui = false; veNap();
+};
+async function goiNapKhach(q) {
+  const r = await fetch(API.nap + '?' + new URLSearchParams(q), { method: 'POST', signal: AbortSignal.timeout(25000) }), j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || 'Lỗi ' + r.status);
+  return j;
+}
+setInterval(() => { if (soO() && !document.hidden) veNap(); }, 1000);
+
 async function hoiNhiet() {
   // chỉ phụ thuộc chiều: quét lại vùng khác không làm số liệu này cũ đi
   const dim = chieu, j = await goi(API.nhiet, { chieu: dim });
@@ -1227,7 +1347,10 @@ function nhip() {
   // công khai không có vị trí người chơi nên hỏi thưa hơn
   if (now - luc.tam > (QT ? 5000 : 20000)) { luc.tam = now; mot('tam', hoiTam); }
   // quét xong rồi thì công khai hỏi lại mỗi phút để thấy vùng mới khám phá
-  if (quet && (!info || !info.xong ? now - luc.ds > 2000 : !QT && now - info.luc > 60000 && now - luc.ds > 60000)) {
+  if (now - luc.so > (so?.lo?.length ? 3000 : 20000)) { luc.so = now; mot('so', hoiSo); }
+  bomCt();
+  // trang bạn bè đọc sổ nạp thêm; chỉ quét kiểu cũ khi chưa mở cả bản đồ hoặc server còn bản mod cũ
+  if (quet && daHoiSo && !dungSo() && (!info || !info.xong ? now - luc.ds > 2000 : !QT && now - info.luc > 60000 && now - luc.ds > 60000)) {
     luc.ds = now;
     mot('ds', hoiDs);
   }
@@ -1235,7 +1358,7 @@ function nhip() {
   if (now - luc.nhiet > (lop.dia && lop.kieu !== 'cao' ? 10000 : 60000)) { luc.nhiet = now; mot('nhiet', hoiNhiet); }
   bomO();
 }
-function batDau() { tt = null; info = null; ds = []; quet = null; luc.tt = luc.tam = luc.ds = luc.nhiet = luc.may = 0; nhip(); }
+function batDau() { tt = null; info = null; ds = []; dsQ = []; quet = null; so = null; daHoiSo = false; oCt.clear(); luc.so = luc.tt = luc.tam = luc.ds = luc.nhiet = luc.may = 0; nhip(); }
 
 // ---------- Kéo, chụm, lăn ----------
 const ngon = new Map();
@@ -1372,7 +1495,7 @@ $('to').onclick = () => phongEm(1.6, W / 2, H / 2);
 $('nho').onclick = () => phongEm(1 / 1.6, W / 2, H / 2);
 $('vetam').onclick = () => { if (!quet) return; dungBay(); nhin.x = info?.x ?? quet.x; nhin.z = info?.z ?? quet.z; khopKhung(); ve(); henGiai(); };
 $('chieu').onchange = () => {
-  chieu = $('chieu').value; chonM = null; diem = null; docDiem(null); veDsMay();
+  chieu = $('chieu').value; oCt.clear(); luc.so = 0; chonM = null; diem = null; docDiem(null); veDsMay();
   nhiet = { o: new Map(), biome: {}, co: false }; luc.nhiet = 0;
   batDauQuet(); capNhatLop(); nhip();
 };
@@ -1391,7 +1514,7 @@ async function taiCt(lan) {
     if (!r.ok) throw new Error(r.status);
     const j = await r.json(); ct = { capTen: j.capTen || TEN_CAP, ho: j.ho || {}, ct: j.ct || {}, toiThieu: j.toiThieu || [] };
   } catch { if (lan < 3) setTimeout(() => taiCt(lan + 1), 5000 * (lan + 1)); return; }
-  if (lan) { ds.forEach(lamGiau); nhoLoc = null; ban++; veCapNut(); veGiai(); veDanhSach(); veThe(); ve(); }
+  if (lan) { dsQ.forEach(lamGiau); for (const o of oCt.values()) o.ds.forEach(lamGiau); ds.forEach(lamGiau); nhoLoc = null; ban++; veCapNut(); veGiai(); veDanhSach(); veThe(); ve(); }
 }
 (async () => {
   $('fquet').hidden = !QT;

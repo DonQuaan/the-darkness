@@ -1,0 +1,88 @@
+{
+ "ten": "bo",
+ "tenHien": "Máy bò",
+ "chieu": "overworld",
+ "kichThuoc": [
+  9,
+  8,
+  13
+ ],
+ "choDung": [
+  5,
+  1,
+  10
+ ],
+ "congTac": [
+  7,
+  2,
+  10
+ ],
+ "cot": [
+  1,
+  1,
+  10
+ ],
+ "bien": [
+  "Gạt cần để chạy",
+  "Đi xa vẫn chạy",
+  "Rương có tên"
+ ],
+ "chayXa": true,
+ "xuong": {
+  "buong": [
+   [
+    2,
+    2,
+    1,
+    6,
+    6,
+    5
+   ]
+  ],
+  "ngan": [
+   {
+    "vat": [
+     "minecraft:beef"
+    ],
+    "o": [
+     [
+      1,
+      1,
+      7
+     ],
+     [
+      2,
+      1,
+      7
+     ]
+    ]
+   },
+   {
+    "vat": [
+     "minecraft:leather"
+    ],
+    "o": [
+     [
+      3,
+      1,
+      7
+     ],
+     [
+      4,
+      1,
+      7
+     ]
+    ]
+   }
+  ]
+ },
+ "msptThem": 0.2,
+ "kho": "2 rương đôi, mỗi rương một loại, biển trên rương ghi tên món; rương nào đầy thì phần thừa của món đó bỏ, mọi rương đều đầy thì máy nghỉ",
+ "yeuCauCho": "Thế giới thường, đất phẳng, chỗ trống 9 x 8 x 13, cửa quay về nam. Góc máy thấp hơn mặt đất 1 khối để sàn ngang mặt đất.",
+ "cachDung": [
+  "Gạt cần cạnh cửa: máy chạy, gạt lại là tắt",
+  "Thịt bò sống và da nằm riêng hai ngăn",
+  "Không phải đứng chờ: trong lúc server còn người chơi, máy vẫn chạy dù không ai đứng gần"
+ ],
+ "nangSuat": "khoảng 970 thịt bò sống và 470 da mỗi giờ"
+}

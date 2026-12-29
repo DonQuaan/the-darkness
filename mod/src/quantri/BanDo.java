@@ -1,5 +1,6 @@
 package quantri;
 
+import dqchung.SuatTai;
 import com.google.gson.JsonArray;
 import dqchung.CongTac;
 import com.google.gson.JsonObject;
@@ -219,11 +220,6 @@ final class BanDo {
 			}
 		}
 
-		private static boolean daQuaBuocCongTrinh(CompoundTag t) {
-			String s = t.getStringOr("status", t.getStringOr("Status", ""));
-			return !s.isEmpty() && !s.endsWith("empty");
-		}
-
 		/** Công trình thật sự bắt đầu ở chunk đã sinh này, thuộc bộ đang xét. */
 		private List<CongTrinh> trongChunk(CompoundTag chunk, StructureSet bo, ChunkPos cp) {
 			CompoundTag starts = chunk.getCompoundOrEmpty("structures").getCompoundOrEmpty("starts");
@@ -236,6 +232,11 @@ final class BanDo {
 			}
 			return kq;
 		}
+	}
+
+	static boolean daQuaBuocCongTrinh(CompoundTag t) {
+		String s = t.getStringOr("status", t.getStringOr("Status", ""));
+		return !s.isEmpty() && !s.endsWith("empty");
 	}
 
 	/** Thứ tự xét: gần trước. Mở cả bản đồ thì vùng đã tới đi hết rồi mới tới phần còn lại, kẻo chạm trần TOI_DA mà thiếu chỗ đã khám phá. */
@@ -269,9 +270,11 @@ final class BanDo {
 		t.setDaemon(true);
 		return t;
 	});
-	private final DaToi daToi;
+	final DaToi daToi;
 	private final OBanDo nen;
 	private final Nhiet nhiet;
+	/** Nút nạp thêm công trình: sổ cộng dồn, quét theo lô. */
+	final NapThem nap;
 	private final LinkedHashMap<String, Viec> viec = new LinkedHashMap<>(16, 0.75f, true);
 	private final Map<String, Viec> viecChung = new HashMap<>();
 	private final Object motDiem = new Object();
@@ -286,10 +289,11 @@ final class BanDo {
 		nen = new OBanDo(luong, this::nhuong, daToi);
 		for (ServerLevel l : server.getAllLevels()) {
 			Identifier id = l.dimension().identifier();
-			if (id.getNamespace().equals("mcendgame")) continue; // phòng dungeon dựng tạm, không phải thế giới để xem
+			if (id.getNamespace().equals("mcendgame") || id.toString().equals("thapdem:san")) continue; // phòng dungeon dựng tạm và chiều sân đấu của 2.0, không phải thế giới để xem
 			cacChieu.put(id.toString(), new OBanDo.Chieu(l));
 			daToi.xepNapCu(id.toString(), goc.resolve("dimensions/" + id.getNamespace() + "/" + id.getPath() + "/region"), l.getChunkSource().chunkScanner());
 		}
+		nap = new NapThem(server, cacChieu.values(), goc.resolve("quantri/congtrinh"), daToi, luong, ghi);
 		luong.execute(this::napCu);
 		ServerTickEvents.END_SERVER_TICK.register(this::moiTick);
 		ServerLivingEntityEvents.AFTER_DEATH.register((e, nguon) -> {
@@ -309,12 +313,13 @@ final class BanDo {
 			Thread.currentThread().interrupt();
 		}
 		daToi.luu();
+		nap.ghiCuoi();
 		DaToi.ghiAnToan(nhiet.file(), nhiet.json());
 	}
 
 	/** Server đang chậm thì luồng bản đồ đứng chờ. */
 	private void nhuong() {
-		while (server.getAverageTickTimeNanos() > 40_000_000L) {
+		while (SuatTai.nhipNs(server) > 40_000_000L) {
 			try {
 				Thread.sleep(1000);
 			} catch (InterruptedException e) {
@@ -350,9 +355,16 @@ final class BanDo {
 			nhiet.sangNgay(homNay());
 			cacChieu.values().forEach(c -> nhiet.ghi(c.w, c.id));
 		}
+		nap.moSo();
 		boolean doiAnh = daToi.xoay(System.currentTimeMillis());
-		if (doiAnh) nhiet.xoay(daToi);
-		if (doiAnh || t % 1200 == 0) ghi.execute(daToi::luu);
+		if (doiAnh) {
+			nhiet.xoay(daToi);
+			nap.doiChieu();
+		}
+		if (doiAnh || t % 1200 == 0) {
+			ghi.execute(daToi::luu);
+			nap.luuNen();
+		}
 		if (doiAnh || t % 6000 == 0) {
 			String chu = nhiet.json();
 			ghi.execute(() -> DaToi.ghiAnToan(nhiet.file(), chu));
@@ -380,7 +392,7 @@ final class BanDo {
 		return c;
 	}
 
-	private static int toaDo(JsonObject b, String k) {
+	static int toaDo(JsonObject b, String k) {
 		return Math.clamp(Bridge.so(b, k, 0), -29_999_999, 29_999_999);
 	}
 
@@ -630,6 +642,23 @@ final class BanDo {
 		return o;
 	}
 
+	/** Đường /bando/so, nap: luồng chính; ct, ds: luồng HTTP. */
+	JsonObject so(JsonObject b) {
+		return nap.so(b, congKhai(b), moHet(b));
+	}
+
+	JsonObject nap(JsonObject b) {
+		return nap.nap(b, congKhai(b), moHet(b));
+	}
+
+	JsonObject ct(JsonObject b) {
+		return nap.ct(b, congKhai(b), moHet(b));
+	}
+
+	JsonObject ds(JsonObject b) {
+		return nap.ds(congKhai(b), moHet(b));
+	}
+
 	// ---------- Tên và nhóm ----------
 	/** Bảng src/congtrinh.json đóng trong jar: cùng nguồn với trang bản đồ. */
 	private static final Map<String, JsonObject> CT = docBang();
@@ -642,8 +671,79 @@ final class BanDo {
 		} catch (Exception e) {
 			Bridge.LOG.error("[BanDo] khong doc duoc congtrinh.json, thieu ten va co boss: {}", e.toString());
 		}
+		for (JsonObject c : docThuMuc("dq2/congtrinh")) {
+			JsonObject o = new JsonObject();
+			o.add("ten", c.get("ten"));
+			o.add("cap", c.get("hang_ruong"));
+			o.addProperty("boss", c.get("kieu").getAsString().equals("san_boss"));
+			m.putIfAbsent("thapdem:" + c.get("ma").getAsString(), o);
+		}
 		return m;
 	}
+
+	/** Tệp dữ liệu .json trong một thư mục của jar (công trình, boss của Miền Thắp Đêm); chưa có thư mục đó thì rỗng. */
+	private static List<JsonObject> docThuMuc(String duong) {
+		List<JsonObject> ra = new ArrayList<>();
+		var tm = net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("the-darkness").flatMap(m -> m.findPath(duong));
+		if (tm.isEmpty()) return ra;
+		try (var ds = java.nio.file.Files.list(tm.get())) {
+			for (Path p : ds.filter(x -> x.toString().endsWith(".json")).sorted().toList()) ra.add(JsonParser.parseString(java.nio.file.Files.readString(p)).getAsJsonObject());
+		} catch (Exception e) {
+			Bridge.LOG.error("[BanDo] doc {} loi, thieu ten va co boss cua mot so cong trinh", duong, e);
+		}
+		return ra;
+	}
+
+	/** Cấp khó 0-5 trong bảng, -1 nếu chưa có. */
+	static int cap(String id) {
+		var c = CT.get(id);
+		return c != null && c.has("cap") ? c.get("cap").getAsInt() : -1;
+	}
+
+	/**
+	 * Mọi boss cho trang hướng dẫn: [tên, tim thêm, nơi gặp bằng chữ, [mã công trình có boss đó]]. Đọc từ dữ liệu đang chạy: danh sách tim,
+	 * bảng công trình, boss của Miền Thắp Đêm. Thêm boss vào các tệp ấy là trang có, không phải sửa ở đây.
+	 */
+	static JsonArray dsBoss() {
+		JsonArray ra = new JsonArray();
+		var co = new java.util.HashSet<String>();
+		Map<String, String> goi = new HashMap<>();
+		dqboss.BossApi.danhSach().forEach(b -> goi.put(b.ten(), "Gọi ra " + b.noiGoi()));
+		for (var b : TimBoss.cacBoss()) {
+			JsonArray noi = new JsonArray();
+			CT.forEach((id, c) -> {
+				if (coBoss(id) && bossTrong(c).stream().anyMatch(t -> b.hien().contains(t) || t.contains(b.hien()))) noi.add(id);
+			});
+			JsonArray m = new JsonArray();
+			m.add(b.hien());
+			m.add(b.mau() / 2.0);
+			m.add(goi.getOrDefault(b.hien(), ""));
+			m.add(noi);
+			ra.add(m);
+			co.add(b.hien());
+		}
+		for (JsonObject b : BOSS2) {
+			String ten = b.get("ten").getAsString();
+			if (!co.add(ten)) continue;
+			JsonArray m = new JsonArray();
+			m.add(ten);
+			m.add(0);
+			m.add(b.has("noi_gap") ? b.get("noi_gap").getAsString() : "Miền Thắp Đêm");
+			m.add(new JsonArray());
+			ra.add(m);
+		}
+		return ra;
+	}
+
+	/** Tên boss trong ghi chú của bảng: "Boss: A, B. câu khác". */
+	private static List<String> bossTrong(JsonObject c) {
+		String g = c.has("ghiChu") ? c.get("ghiChu").getAsString() : "";
+		if (!g.startsWith("Boss: ")) return List.of();
+		int het = g.indexOf('.');
+		return List.of(g.substring(6, het < 0 ? g.length() : het).split(", "));
+	}
+
+	private static final List<JsonObject> BOSS2 = docThuMuc("dq2/boss");
 
 	/** Dự phòng cho công trình chưa có trong bảng: khớp theo đường dẫn của mã, mục đầu tiên chứa chuỗi là lấy. */
 	private static final String[][] TEN = {

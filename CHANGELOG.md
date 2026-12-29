@@ -5,6 +5,7 @@ Mọi bản của The Darkness, mới nhất ở trên. Mỗi bản mở đầu 
 
 | Bản | Ngày | Loại | Điểm chính | Mod của người khác |
 |---|---|---|---|---|
+| [v1.6.0](#v160--2026-12-29) | 2026-12-29 | Tính năng | Trần xây thế giới thường lên y 1023. Thêm Đất Biết Hát, Cửu Đạo, đấu trường raid, máy farm mới và nút nạp thêm công trình, tất cả tắt sẵn bằng công tắc. Kèm các phần chống rớt mạng và sửa lỗi lối chơi. | server 172 (+0, −0) · client 218 (+0, −0) |
 | [v1.5.1](#v151--2026-12-28) | 2026-12-28 | Vá | Vào server là biết sẵn mọi công thức chế tạo. Lệnh xây của người có op có trần mỗi giây, chủ server có lệnh sinh trước đất, raid bớt lặp. Kèm chín lỗi tìm ra khi soát mã. | server 172 (+0, −0) · client 218 (+0, −0) |
 | [v1.5.0](#v150--2026-12-28) | 2026-12-28 | Lớn | Bản này gom bốn hệ mới là Màn Đêm, Khí Linh, Mái Ấm, Cổ Sử cùng khung boss 1.5. Các hệ mới đều tắt sẵn và được mở dần bằng công tắc; bạn không phải cài lại gói và thế giới giữ nguyên. | server 172 (+0, −0) · client 218 (+0, −1) |
 | [v1.4.8](#v148--2026-12-28) | 2026-12-28 | Vừa | Server tìm các di tích có thật trong thế giới rồi viết lên đó 12 vụ án lịch sử. Người chơi cầm chổi đào chứng cứ, nộp lời luận, tính ra chỗ chôn và đào hòm lên. Vụ khép rồi thì đất quanh đó chạy luật của nước xưa. | server 172 (+0, −0) · client 219 (+0, −0) |
@@ -43,6 +44,133 @@ Mọi bản của The Darkness, mới nhất ở trên. Mỗi bản mở đầu 
 | [v0.4.0](#v040--2026-12-22) | 2026-12-22 | Nhỏ | Tạo sẵn 20 chunk quanh người chơi; sửa lỗi danh sách trắng làm container thoát. | không đếm được (danh sách mod không nằm trong kho ở bản này) |
 | [v0.3.0](#v030--2026-12-22) | 2026-12-22 | Lớn | Chuyển từ Paper sang Fabric 26.4.1 với bộ mod server, giữ thế giới cũ. | server 11 (theo lời ghi của bản; tệp mod không nằm trong kho) · client không ghi |
 | [v0.2.0](#v020--2026-12-22) | 2026-12-22 | Lớn | Server Paper 26.4.1 chạy trên Cloudflare Containers, nhập thế giới đang chơi, có trang quản trị bật, tắt, lưu. | server 1 (plugin Chunky) · client 0 |
+
+## v1.6.0 · 2026-12-29
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Tính năng: tăng số giữa; thêm hệ mới sau công tắc tắt, nâng trần xây, kèm sửa lỗi |
+| Điểm chính | Trần xây thế giới thường lên y 1023. Thêm Đất Biết Hát, Cửu Đạo, đấu trường raid, máy farm mới và nút nạp thêm công trình, tất cả tắt sẵn bằng công tắc. Kèm các phần chống rớt mạng và sửa lỗi lối chơi. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 172 (+0, −0) · client 218 (+0, −0) |
+| Mod tự viết | the-darkness 1.5.1 → 1.6.0 |
+| Mã nguồn | 515 tệp Java, 116.705 dòng trong `mod/` (+23.514 so với 1.5.1; không kể thư viện `mod-lib/`) |
+| Người chơi phải cài lại gói | Không bắt buộc: gói từ 1.3.0 trở lên vẫn vào được. Cài lại thì được các sửa phía client của bản này |
+| Thế giới | Giữ nguyên. Trần xây nâng lên y 1023; đã có khối trên y 319 thì không hạ lại được |
+
+**English summary:** Version 1.6.0 is a feature update on top of 1.5.1. The Overworld build limit is raised to y 1023, and this cannot be lowered again once blocks exist above y 319. New systems are added behind switches that are off by default: the Singing Land, the Nine Paths, a raid arena, new farm machines, and a button that loads more structures and bosses. A command lets operators move existing farm machines. The release also reduces some causes of disconnects and stutter, with a resumable connection that is off by default and has not yet run on a real network. Gameplay bugs in raids, Nightfall, Ancient History, Spirit and the project board are fixed. Packs from 1.3.0 on can still join, so reinstalling is optional, but only a reinstalled pack gets the client-side fixes.
+
+### Thêm
+Các hệ mới dưới đây đều tắt sẵn, trừ khi ghi khác.
+
+- **Trần xây y 1023** cho thế giới thường (datapack `trancao`, bật sẵn trên server).
+  - Đáy vẫn là y -64, địa hình sinh ra không đổi. Nether và The End giữ nguyên.
+  - Mod nhớ trần cao nhất đã dùng. Mở thế giới bằng trần thấp hơn thì server dừng ngay, trước khi đọc chunk nào.
+  - Vùng bảo vệ và vùng bay quanh căn cứ có đỉnh từ y 319 trở lên nay kéo lên hết trời.
+  - Điều đổi khi chơi: xây sàn càng cao thì máy quái dưới đất càng ít lượt sinh, sàn tối trên cao vẫn sinh quái; sàn đặc trên cao làm tối phần đất bên dưới.
+  - Ở chunk có từ trước, từ khoảng y 600 mưa thành tuyết và nước hở trời đóng băng dần.
+  - Thang máy (Elevator) chỉ nối hai tầng cách nhau tối đa 384 khối.
+- **Đất Biết Hát** (công tắc `dathat`, `dathat.ngam`, `dathat.behai`, tắt sẵn).
+  - Nghe đất để gom nốt, soạn và diễn bài để đất làm theo; ô đất nhớ bài, có bè hai.
+  - Không thêm vật phẩm hay sinh vật mới.
+- **Cửu Đạo** (công tắc `cuudao`, `cuudao.suc`, `cuudao.kiep`, `cuudao.chany`, tắt sẵn).
+  - Chín đạo tu vi theo việc làm trong game.
+  - Đào trả lại chính khối vừa đặt thì không được điểm.
+  - Không thêm vật phẩm hay sinh vật mới.
+- **Nút nạp thêm công trình và boss** (công tắc `napthem`, tắt sẵn).
+  - Có ở trang quản trị, bản đồ và trang hướng dẫn.
+  - Phần công khai cần bật thêm `bandomo`.
+- **Đấu trường raid** (công tắc `g3.dautruong`, tắt sẵn).
+  - Khi bật, raid diễn ra trong một đấu trường do mod dựng.
+  - Đồ rơi của quái raid, quà boss trong raid và quà thắng raid vào Kho chiến lợi phẩm cạnh thùng góp ở căn cứ.
+  - Kho không chứa hết hoặc thiếu rương thì quà phát thẳng cho người thắng; túi đầy thì đồ rơi dưới chân, chỉ người đó nhặt được.
+  - Lượt ghi rương đầu bị lỗi thì kho ghi lại; tắt server vẫn nhớ quà còn nợ.
+- **Tám máy farm mới** (công tắc `may`, `may.long`, `may.xuong`, tắt sẵn; phải bật cả ba).
+  - Bò, cừu 16 màu, cà rốt vàng, sắt, ngọc Ender, phù thuỷ, canh biển, vườn.
+  - Lồng quái chạy được khi không ai đứng gần, miễn là có ít nhất một người online. Máy quỷ lửa có từ trước cũng chạy xa như vậy khi bật đủ ba công tắc.
+- **Lệnh dời cụm máy** `/dqmay doi <mã> <x y z>` cho người quản trị (không cần công tắc).
+  - Dựng máy mới, chuyển đồ trong kho sang, rồi gỡ máy cũ chỉ ở ô còn đúng khối của máy.
+- **Nối lại khi rớt mạng** (ô `noiLai` của Worker, ở tab Cài đặt của trang quản trị, tắt sẵn).
+  - Cần gói client mới. Tắt thì đi đường hầm kiểu cũ.
+- **Ba phần bớt lag** (công tắc `toiuu.khuon`, `toiuu.phong`, `toiuu.nhipchunk`, tắt sẵn).
+  - `toiuu.khuon`: dùng khuôn công trình nâng cấp sẵn, cần tệp kho khuôn lúc dựng image.
+  - `toiuu.phong`: Roguelike Dungeons xây phòng tối đa 5 ms mỗi nhịp.
+  - `toiuu.nhipchunk`: không dồn chunk vào đường mạng yếu.
+
+### Thay đổi
+Các phần này có hiệu lực ngay, không theo công tắc.
+
+- Server: bỏ lượt tự lưu của game khi vừa có bản lưu đủ trong 6 phút.
+- Server: người đã bị mời ra mà đường mạng đã chết được gỡ hẳn sau 3 giây.
+- Server: số đo tải ở trang quản trị và các van bớt tải của raid, Màn Đêm, Cổ Sử, Cửu Đạo, Đất Biết Hát, Mái Ấm, bản đồ và nạp thêm nay tính cả việc cuối nhịp. Bộ ngắt máy farm và lệnh sinh trước chunk vẫn đo như cũ.
+- Gói client: ở đường hầm kiểu cũ, client tự đóng kết nối khi đường im 30 giây.
+
+### Sửa lỗi
+
+- Khí Linh: sát thương chiêu của `linh.chieu` chỉ tính một lần. Trước đây chỉ số tăng sát thương trên đồ nhân vào chiêu, và đòn lặp của Thương Tĩnh Lặng bị nhân hai lần.
+- Gói client: sửa lỗi Nycto làm client tự ngắt.
+- Server: sửa lỗi Exposure làm người chơi văng khi chụp ảnh cạnh công trình.
+- Đồ tự ném không còn bị nam châm của chính người ném kéo về.
+- Tay không còn tự đầy lại sau khi ném món cuối (cấu hình `stackrefill.json`).
+- Raid: vẹt đậu vai không còn bị xoá khi dọn quái cuối trận.
+- Bảng Dự Án: sổ góp được ghi cùng lúc với túi.
+- Màn Đêm, Cổ Sử, Khí Linh, bảy lỗi:
+  - Giữ chuột thêm củi không còn nuốt cả chồng gỗ.
+  - Rễ cống dở bị dọn bằng cách khác thì ô vẫn cống được, hàng đã cống được tính sang.
+  - Người đã Tĩnh qua 75 % vẫn có phần khi Rễ xong bằng cách khác, không trả hai lần.
+  - Đèn cấp 3 không còn chỉ vào Rễ chưa mở được.
+  - Hai người cùng quét một hố đều có công.
+  - Vụ án mở cho người khác khi mọi người có công vắng quá 7 ngày; họ luận sai không làm giảm phần của người vắng.
+  - Không còn mời đeo chiêu lúc chiêu chưa mở.
+- Màn Đêm: Thủ Khu không còn rơi đá rune của Runeforged.
+- Raid tại nhà: sát thương không nguồn không còn đánh trúng dân làng.
+
+### Thông số kỹ thuật
+
+| Thông số | Trước (1.5.1) | Sau (1.6.0) |
+|---|---|---|
+| the-darkness | 1.5.1 | 1.6.0 |
+| Trần xây thế giới thường | y 319 | y 1023 |
+| Công tắc mới, tắt sẵn | — | `dathat`, `dathat.ngam`, `dathat.behai`, `cuudao`, `cuudao.suc`, `cuudao.kiep`, `cuudao.chany`, `napthem`, `g3.dautruong`, `may`, `may.long`, `may.xuong`, `toiuu.khuon`, `toiuu.phong`, `toiuu.nhipchunk` |
+| Minecraft · Fabric loader | 26.4.1 · 0.20.1 | 26.4.1 · 0.20.1 |
+
+### Giới hạn đã biết
+
+- Cửu Đạo:
+  - Dấu khối thường mất sau khi khởi động lại: ô cũ cho lại điểm đào lẫn điểm đặt.
+  - Đặt, phá rồi dời sang ô mới vẫn có điểm đặt.
+  - Khối mất do cháy, nổ, hay do mod gỡ không qua thao tác phá thì dấu còn.
+  - Cầm đũa xây ở tay chính thì gặt chuột phải và đập tay không có điểm.
+  - Sổ quặng hỏng thì ngừng cho điểm.
+  - Bánh quy, bánh mì, bánh bí, cà rốt vàng không ra điểm.
+  - Chưa kiểm tre, raid thật, nhà thật, vùng bảo vệ của võ kiếp.
+- Đất Biết Hát: hoà giọng qua màn hình và nút `tieng` chưa có câu kiểm; chưa thử với thuyền thật.
+- Nút nạp thêm: chưa kiểm trên server thật.
+- Trần cao, số đo trên máy thử:
+  - Sinh đất mới chậm hơn: 153 xuống 134 chunk mỗi giây. Mỗi chunk nặng thêm 22 %.
+  - Thỉnh thoảng có một nhịp khựng dài hơn. Chưa đo với 10 người.
+- Đấu trường: `/dautruong go` chưa nối tiếp được nếu server khởi động lại giữa chừng. Chưa có người thật chơi thử.
+- Máy farm: chưa thử trên server thật, chưa có người chơi thật xem máy mới.
+- Đường mạng: phần Worker của bản này (kể cả đường mặc định khi `noiLai` tắt) mới chạy trên bàn thử, chưa chạy trên mạng thật. Phần nối lại cũng vậy.
+
+### Ghi chú kỹ thuật
+
+- Trần cao:
+  - Trước khi lên bản, sao lưu thế giới. Cần khởi động lại; `/reload` không đổi được chiều cao.
+  - Không gỡ hay tắt datapack `trancao` sau khi đã xây trên y 319: các khối phía trên trần mới sẽ mất.
+  - Gói mod cho người tự dựng không kèm sẵn datapack này; riêng server dựng bằng `Dockerfile` của kho công khai thì bật sẵn.
+- Dời cụm máy:
+  - Chỉ dời khi không ai online, máy đang nghỉ và vừa có bản lưu mới.
+  - Không khởi động lại server giữa lúc đang dời.
+  - Suốt lượt dời, lệnh gạt cần và gỡ lẻ của cả hai máy bị chặn; từ lúc đồ bắt đầu chuyển, rương và việc đặt khối ở cả hai máy bị khoá.
+  - Không dùng `go` rồi `dat` thay cho `doi` với máy đã bị xây đè.
+- Đấu trường: soát nền, đọc hết kết quả, dựng, đợi báo xong rồi mới bật `g3.dautruong`.
+- Khí Linh: chỉ bật `linh.chieu` sau khi server đã chạy bản này.
+- Khi lên bản, chép cả `stackrefill.json` và gói ngôn ngữ `duongham`.
+- Đường mạng: lên jar server trước, rồi Worker lúc không ai online, rồi gói client. Lên Worker xong phải tự vào server một lần bằng gói client cũ trước khi báo mọi người.
+- Nút nạp thêm: ngoài server và Worker chính, phải dựng lại trang hướng dẫn và lên lại trang tải; thiếu bước này thì nút ở bản đồ và trang hướng dẫn trả lỗi 405.
+
+---
 
 ## v1.5.1 · 2026-12-28
 

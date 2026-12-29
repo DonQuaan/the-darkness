@@ -11,6 +11,7 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.commands.CommandPermissionLevels;
@@ -29,6 +30,16 @@ import org.slf4j.LoggerFactory;
 /** Raid quái: đủ số ngày trong game (10, mỗi raid đã đánh thêm 2, trần 30) thì chuông ở nhà sáng, rung chuông là đánh. */
 public final class DqRaid implements DedicatedServerModInitializer {
 	static final Logger LOG = LoggerFactory.getLogger("dqraid");
+
+	/** Cho LevelMixin, NoMixin: ô thuộc đấu trường hay kho chiến lợi phẩm. */
+	public static boolean khoa(net.minecraft.world.level.Level w, net.minecraft.core.BlockPos p) {
+		return DauTruong.khoa(w, p);
+	}
+
+	/** Cho HoiSinhMixin. */
+	public static net.minecraft.world.level.portal.@org.jspecify.annotations.Nullable TeleportTransition hoiSinh(ServerPlayer p, net.minecraft.world.level.portal.TeleportTransition.PostTeleportTransition sau) {
+		return DauTruong.hoiSinh(p, sau);
+	}
 
 	/** Cho LuuNguoiMixin. */
 	public static void daLuuNguoi(ServerPlayer p) {
@@ -62,16 +73,38 @@ public final class DqRaid implements DedicatedServerModInitializer {
 				&& RaidApi.chuongSang() && Chuong.laChuong(x.level(), cham.getBlockPos())) Chuong.rung(x);
 			return InteractionResult.PASS;
 		});
+		UseBlockCallback.EVENT.register((p, w, tay, cham) -> {
+			if (!(p instanceof ServerPlayer x)) return InteractionResult.PASS;
+			if (Kho.giu(w, cham.getBlockPos()) && Kho.dangGhi()) {
+				x.sendSystemMessage(Raid.hien("Kho đang cất chiến lợi phẩm, đợi một chút rồi mở.", net.minecraft.ChatFormatting.YELLOW), true);
+				return InteractionResult.FAIL;
+			}
+			if (!DauTruong.nuaLot(x, tay, cham)) return InteractionResult.PASS;
+			x.sendSystemMessage(Raid.hien("Sát đấu trường quá, không đủ chỗ cho nửa còn lại.", net.minecraft.ChatFormatting.RED), true);
+			return InteractionResult.FAIL;
+		});
 		LenhChoi.dang("dq cancu", (p, a) -> Chuong.toiCanCu(p, false));
 		LenhChoi.dang("dq desau", (p, a) -> Chuong.deSau(p));
 		LenhChoi.dang("dq danhtiep", (p, a) -> Chuong.danhTiep(p));
+		LenhChoi.dang("dq thamgia", (p, a) -> DauTruong.thamGia(p));
+		LenhChoi.dang("dq roitran", (p, a) -> DauTruong.roiTran(p));
+		PlayerBlockBreakEvents.BEFORE.register((w, p, o, s, be) -> {
+			if (!DauTruong.khoa(w, o)) return true;
+			if (p instanceof ServerPlayer x) x.sendSystemMessage(Raid.hien(Kho.giu(w, o) ? "Kho chiến lợi phẩm không phá được." : "Đấu trường không phá được.", net.minecraft.ChatFormatting.RED), true);
+			return false;
+		});
+		dqboss.RaidApi.khoRaid = (p, m) -> DauTruong.dungDuoc() && Kho.co() && Kho.cat(p.level().getServer(), java.util.List.of(m)).isEmpty();
 		ServerLivingEntityEvents.AFTER_DEATH.register(Raid::khiChet);
 		ServerLivingEntityEvents.MOB_CONVERSION.register((cu, moi, p) -> Raid.doiXac(cu, moi));
 		ServerPlayConnectionEvents.JOIN.register((h, gui, s) -> s.execute(() -> Thuong.traNo(h.player)));
+		ServerPlayConnectionEvents.JOIN.register((h, gui, s) -> s.execute(() -> {
+			if (DauTruong.coPhien() && !DauTruong.laThanhVien(h.player)) h.player.sendSystemMessage(DauTruong.loiMoi("⚔ Đang có raid ở đấu trường. "), false);
+		}));
 		ServerPlayerEvents.AFTER_RESPAWN.register((cu, moi, conSong) -> Raid.veSan(moi));
 		ServerPlayerEvents.AFTER_RESPAWN.register((cu, moi, conSong) -> moi.level().getServer().execute(() -> Thuong.traNo(moi)));
 		CommandRegistrationCallback.EVENT.register((d, r, moi) -> {
 			lenh(d);
+			XayDau.lenh(d);
 			TuKiem.lenh(d);
 		});
 	}

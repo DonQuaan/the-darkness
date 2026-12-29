@@ -1,5 +1,7 @@
 package dqlinh;
 
+import com.mojang.brigadier.StringReader;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dqboss.BossApi;
 import dqchung.CongTac;
 import dqchung.Guc;
@@ -26,11 +28,15 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.item.ItemParser;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -41,10 +47,12 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.LevelResource;
@@ -256,6 +264,22 @@ final class TuKiemLinhChieu {
 		ThucTinh.chon(p, l);
 	}
 
+	private static final Identifier BO_NHAN = Identifier.fromNamespaceAndPath("dqlinh", "thu_bo_nhan");
+
+	/** Đội mũ có "increased_damage" +100 % của MCEndgame và gắn bộ nhân ATTACK_DAMAGE +50 %. */
+	private static void tangSatThuong(ServerPlayer p) throws CommandSyntaxException {
+		// đọc thẳng thay vì qua lệnh: sai dạng dữ liệu thì lỗi hiện ở log
+		ItemStack mu = new ItemParser(p.level().registryAccess()).parse(new StringReader("minecraft:leather_helmet[mcendgame:custom_attributes=[{type:{ckey:\"increased_damage\"},tier:1,"
+			+ "rolls:[{bounds:{min:1.0d,max:1.0d},percentRoll:1.0d,enhancements:{}}],slot:\"head\"}]]")).createItemStack(1);
+		p.setItemSlot(EquipmentSlot.HEAD, mu);
+		p.getAttribute(Attributes.ATTACK_DAMAGE).addTransientModifier(new AttributeModifier(BO_NHAN, 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+	}
+
+	private static void goBoNhan(ServerPlayer p) {
+		p.getAttribute(Attributes.ATTACK_DAMAGE).removeModifier(BO_NHAN);
+		p.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
+	}
+
 	private static int soVat(ServerLevel w, BlockPos san) {
 		return w.getEntitiesOfClass(Entity.class, new AABB(san).inflate(24), e -> !e.isRemoved() && e.entityTags().contains(Chieu.THE)).size();
 	}
@@ -293,6 +317,7 @@ final class TuKiemLinhChieu {
 		DON.add(buoc(() -> {
 			Chieu.tocDoThu = 1;
 			Chieu.huyHet();
+			HeSoMoi.go("thu-lap");
 			donQuai();
 			hien.forEach(Entity::discard);
 			CU.forEach((p, st) -> w.setBlock(p, st, 18));
@@ -452,6 +477,7 @@ final class TuKiemLinhChieu {
 
 		// Vệt nắng. Món của chiêu để tay kia, tay chính cầm gậy: sát thương không được theo món đang cầm
 		double[] so = new double[1];
+		double[] nen = new double[1];
 		lam(() -> {
 			ServerPlayer p = ai.get();
 			deo(w, p, san, LoaiLinh.PHARAOH);
@@ -473,6 +499,31 @@ final class TuKiemLinhChieu {
 			kiem("pharaoh: 6 con gan nhat, moi con mot don, khong qua 8 khoi", ok && don.equals(List.of(1, 1, 1, 1, 1, 1, 0, 0)), don);
 			kiem("pharaoh: nguoi chua danh lan nao, tay cam gay, mau mat dung sat thuong Kiem Mat Troi (+-5%)",
 				ds.subList(0, 6).stream().allMatch(m -> gan(mat(m), so[0], 0.05)) && mat(ds.get(6)) == 0, so[0] + " / " + ds.stream().map(TuKiemLinhChieu::mat).toList());
+		});
+
+		// Đồ có "tăng sát thương" +100 % của MCEndgame và một bộ nhân thuộc tính: đòn chiêu vẫn ra đúng số
+		lam(() -> deo(w, ai.get(), san, LoaiLinh.PHARAOH));
+		cho(3);
+		lam(() -> {
+			ServerPlayer p = ai.get();
+			so[0] = p.getAttributeValue(Attributes.ATTACK_DAMAGE);
+			Mob m = quaiTran(w, san, 0, 2);
+			m.hurtServer(w, p.damageSources().playerAttack(p), 5);
+			nen[0] = mat(m);
+			donQuai();
+			tangSatThuong(p);
+		});
+		cho(30); // hồi đòn đánh thường
+		lam(() -> {
+			ServerPlayer p = ai.get();
+			Mob m = quaiTran(w, san, 0, 2);
+			m.hurtServer(w, p.damageSources().playerAttack(p), 5);
+			kiem("bo thu: mu tang sat thuong that su lam don thuong manh hon", nen[0] > 0 && mat(m) > 1.5 * nen[0], nen[0] + " -> " + mat(m));
+			donQuai();
+			Mob dich = quaiTran(w, san, 0, 3);
+			boolean ok = Chieu.dung(p);
+			kiem("pharaoh: do co chi so MCEndgame va bo nhan thuoc tinh, don chieu van dung so (+-1%)", ok && trung(dich) == 1 && gan(mat(dich), so[0], 0.01), so[0] + " / " + mat(dich));
+			goBoNhan(p);
 		});
 
 		// Đội +5 %
@@ -613,6 +664,73 @@ final class TuKiemLinhChieu {
 			trung(QUAI.getFirst()) + " goc " + so[0] + " lap " + (mat(QUAI.getFirst()) - so[0])));
 		cho(20);
 		lam(() -> kiem("nuot_sang: khong lap lan nua", trung(QUAI.getFirst()) == 2 && gan(mat(QUAI.getFirst()), 2 * so[0], 0.01), mat(QUAI.getFirst())));
+
+		// Lặp đòn khi người đánh có bộ nhân và hệ số của HeSoMoi, quái còn giáp: đòn lặp bằng đúng đòn gốc
+		lam(() -> deo(w, ai.get(), san, LoaiLinh.NUOT_SANG));
+		cho(3);
+		lam(() -> tangSatThuong(ai.get()));
+		cho(30);
+		lam(() -> {
+			ServerPlayer p = ai.get();
+			HeSoMoi.dangKyGay("thu-lap", 0.5, (q, nan) -> 0.5);
+			Mob m = quai(w, san, 0, 2);
+			Chieu.dung(p);
+			m.damageCooldownTime = 0;
+			m.hurtServer(w, p.damageSources().playerAttack(p), 5);
+			so[0] = mat(m);
+		});
+		cho(15);
+		lam(() -> {
+			Entity m = QUAI.getFirst();
+			kiem("nuot_sang: co bo nhan, don lap bang dung don goc (ti le 1,0)", trung(m) == 2 && so[0] > 0 && gan(mat(m) - so[0], so[0], 0.01),
+				trung(m) + " goc " + so[0] + " lap " + (mat(m) - so[0]));
+			HeSoMoi.go("thu-lap");
+			goBoNhan(ai.get());
+		});
+
+		// Lặp đòn với thương cường hoá cấp 10: phần nhân theo món áp cho cả đòn lặp
+		lam(() -> deo(w, ai.get(), san, LoaiLinh.NUOT_SANG));
+		cho(3);
+		lam(() -> CustomData.update(DataComponents.CUSTOM_DATA, ai.get().getMainHandItem(), x -> x.putInt("giap_vk", 10)));
+		cho(30);
+		lam(() -> {
+			ServerPlayer p = ai.get();
+			Mob m = quai(w, san, 0, 2);
+			Chieu.dung(p);
+			m.damageCooldownTime = 0;
+			m.hurtServer(w, p.damageSources().playerAttack(p), 5);
+			so[0] = mat(m);
+		});
+		cho(15);
+		lam(() -> {
+			Entity m = QUAI.getFirst();
+			kiem("nuot_sang: thuong cuong hoa, don lap bang don goc", trung(m) == 2 && so[0] > 0 && gan(mat(m) - so[0], so[0], 0.01),
+				trung(m) + " goc " + so[0] + " lap " + (mat(m) - so[0]));
+		});
+
+		// Đòn kế bị khiên đỡ (sau một đòn thường cùng con quái): đòn lặp không được mang số của đòn trước
+		lam(() -> deo(w, ai.get(), san, LoaiLinh.NUOT_SANG));
+		cho(30);
+		lam(() -> {
+			ServerPlayer p = ai.get();
+			Mob m = quai(w, san, 0, 2);
+			m.hurtServer(w, p.damageSources().playerAttack(p), 5);
+			so[0] = mat(m);
+			m.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));
+			m.startUsingItem(InteractionHand.OFF_HAND);
+		});
+		cho(30);
+		lam(() -> {
+			ServerPlayer p = ai.get();
+			Mob m = (Mob) QUAI.getFirst();
+			Chieu.dung(p);
+			m.damageCooldownTime = 0;
+			m.hurtServer(w, p.damageSources().playerAttack(p), 5);
+			kiem("bo thu: khien cua quai do duoc don", so[0] > 0 && mat(m) == so[0], so[0] + " -> " + mat(m));
+			m.stopUsingItem(); // hạ khiên trước khi đòn lặp tới, để số của đòn lặp lộ ra
+		});
+		cho(15);
+		lam(() -> kiem("nuot_sang: don bi do thi don lap bang 0", mat(QUAI.getFirst()) == so[0], so[0] + " -> " + mat(QUAI.getFirst()) + ", so lan trung " + trung(QUAI.getFirst())));
 
 		// Hoàn đòn: đòn vật lý lên người mặc giáp, số trước giáp lớn hơn hẳn máu thực mất
 		lam(() -> {

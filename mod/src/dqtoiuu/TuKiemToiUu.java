@@ -17,6 +17,8 @@ import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtIo;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
@@ -81,7 +83,11 @@ final class TuKiemToiUu {
 				VIEC.add(() -> thuVan(s));
 				VIEC.add(() -> dungMay(s));
 				VIEC.add(() -> oDangCam(s));
-				VIEC.add(() -> chonTheoNhan(s));
+				VIEC.add(() -> {
+					boolean giuTam = s.overworld().setChunkForced(0, 0, true);
+					choQuai(s, s.getTickCount() + 200, giuTam);
+				});
+				VIEC.add(TuKiemToiUu::khoKhuon);
 				VIEC.add(() -> thuaLuot(s.overworld()));
 				VIEC.add(() -> doNam(s.overworld()));
 				int han = s.getTickCount() + 1200;
@@ -94,6 +100,63 @@ final class TuKiemToiUu {
 				c.getSource().sendSuccess(() -> Component.literal("da hen, xem log [Thu]"), false);
 				return 1;
 			})));
+	}
+
+	/** Kho khuôn: có và lành thì dùng; thiếu, hỏng, tắt công tắc hay kho của bản game khác thì phải ra đúng kết quả của game. */
+	private static void khoKhuon() throws Exception {
+		var that = KhoKhuon.kho;
+		boolean khoa = CongTac.bat("toiuu.khuon");
+		CompoundTag lanh = khuonThu(1), hong2 = khuonThu(2), thieu = khuonThu(3), game = khuonThu(100), nang = khuonThu(200);
+		var tep = java.nio.file.Files.createTempFile("khuon-thu", ".zip");
+		var tepCu = java.nio.file.Files.createTempFile("khuon-cu", ".zip");
+		try {
+			var b = new java.io.ByteArrayOutputStream();
+			NbtIo.writeCompressed(nang, b);
+			java.util.Map<String, byte[]> muc = Map.of(KhoKhuon.tenCua(lanh), b.toByteArray(), KhoKhuon.tenCua(hong2), java.util.Arrays.copyOf(b.toByteArray(), b.size() / 2));
+			for (var t : List.of(tep, tepCu)) try (var z = new java.util.zip.ZipOutputStream(java.nio.file.Files.newOutputStream(t))) {
+				for (var e : muc.entrySet()) {
+					z.putNextEntry(new java.util.zip.ZipEntry(t == tep ? e.getKey() : "1" + e.getKey().substring(e.getKey().indexOf('-'))));
+					z.write(e.getValue());
+					z.closeEntry();
+				}
+			}
+			KhoKhuon.kho = KhoKhuon.mo(tep);
+			CongTac.dat("toiuu.khuon", true);
+			kiem("kho khuon: khuon co trong kho thi lay ban nang cap san", KhoKhuon.nangCap(lanh, 100, () -> game).equals(nang), "");
+			kiem("kho khuon: muc trong kho bi cut thi ra ket qua cua game", KhoKhuon.nangCap(hong2, 100, () -> game) == game, "");
+			kiem("kho khuon: khuon khong co trong kho thi ra ket qua cua game", KhoKhuon.nangCap(thieu, 100, () -> game) == game, "");
+			kiem("kho khuon: khuon da dung ban thi khong dung kho", KhoKhuon.nangCap(lanh, Integer.MAX_VALUE, () -> game) == game, "");
+			CongTac.dat("toiuu.khuon", false);
+			kiem("kho khuon: tat cong tac thi nhu game goc", KhoKhuon.nangCap(lanh, 100, () -> game) == game, "");
+			kiem("kho khuon: kho cua ban game khac thi khong nhan", KhoKhuon.mo(tepCu) == null, "");
+		} finally {
+			if (KhoKhuon.kho != that && KhoKhuon.kho != null) KhoKhuon.kho.close();
+			KhoKhuon.kho = that;
+			CongTac.dat("toiuu.khuon", khoa);
+			java.nio.file.Files.deleteIfExists(tep);
+			java.nio.file.Files.deleteIfExists(tepCu);
+		}
+		int[] xay = {0};
+		DqToiUu.trongHan(java.util.stream.IntStream.range(0, 50).boxed(), 5_000_000).forEach(i -> {
+			xay[0]++;
+			long han = System.nanoTime() + 2_000_000;
+			while (System.nanoTime() < han) Thread.onSpinWait();
+		});
+		int[] cham = {0};
+		DqToiUu.trongHan(java.util.stream.Stream.of(1, 2, 3), 5_000_000).forEach(i -> {
+			cham[0]++;
+			long han = System.nanoTime() + 10_000_000;
+			while (System.nanoTime() < han) Thread.onSpinWait();
+		});
+		kiem("Roguelike: moi nhip chi xay trong 5 ms roi nghi", xay[0] >= 2 && xay[0] <= 4, xay[0] + "/50 phong");
+		kiem("Roguelike: phong nang hon ca han thi van xay mot phong moi nhip, khong dung hinh", cham[0] == 1, cham[0]);
+	}
+
+	private static CompoundTag khuonThu(int so) {
+		CompoundTag t = new CompoundTag();
+		t.putInt("so", so);
+		t.putString("chu", "khuon thu ".repeat(40) + so);
+		return t;
 	}
 
 	private static boolean co(String mod) {
@@ -460,6 +523,17 @@ final class TuKiemToiUu {
 		tha(w, o, new ItemStack(que, 61), 10);
 		var chong = w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(o).inflate(2), x -> x.getItem().is(que));
 		kiem("gop do: chong co phan cua nguoi choi thi khong bao gio tan o day", chong.size() == 1 && chong.getFirst().getItem().getCount() == 64 && ((DungHinh) chong.getFirst()).dqtoiuu$luc() == 0, chong.size() + " cuc");
+		// game tự gộp (không qua GopDo): đồ người chơi ném vào đống của máy, đống lớn hơn nên nó nhận
+		var ngo = net.minecraft.world.item.Items.WHEAT;
+		tha(w, o, new ItemStack(ngo, 30), 10);
+		tha(w, o, new ItemStack(ngo, 5), 40);
+		var ngoRoi = w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(o).inflate(2), x -> x.getItem().is(ngo));
+		boolean hai = ngoRoi.size() == 2 && ((DungHinh) ngoRoi.getFirst()).dqtoiuu$luc() != 0;
+		((dqtoiuu.mixin.ItemEntityInvoker) ngoRoi.getFirst()).dqtoiuu$gop(ngoRoi.getLast());
+		w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(o).inflate(2), x -> x.getItem().is(ngo) && ((DungHinh) x).dqtoiuu$luc() != 0).forEach(x -> ((DungHinh) x).dqtoiuu$luc(cu));
+		tha(w, o, new ItemStack(ngo, 64), 10);
+		a = dem(w, o, ngo);
+		kiem("gop do: nguoi choi nem vao dong cua may, game tu gop thi ca chong khong bi lam tan", hai && a[0] == 99, a[0] + " mon, " + a[1] + " cuc, luc dau hai cuc " + hai);
 		w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(o).inflate(6)).forEach(net.minecraft.world.entity.Entity::discard);
 	}
 
@@ -541,6 +615,17 @@ final class TuKiemToiUu {
 		kiem("o dang cam: doc tat giong het doc NBT, ca 9 o", sai.isEmpty(), sai);
 		kiem("duong dan khac van doc NBT", net.minecraft.server.commands.data.DataCommands.getSingleTag(net.minecraft.commands.arguments.NbtPathArgument.NbtPath.of("foodLevel"), noi) != null, "");
 		p.getInventory().setSelectedSlot(0);
+	}
+
+	/** Quái thả vào chunk chưa tới lượt chạy thì cách duyệt nào cũng không thấy: giữ chunk rồi đợi, tối đa 200 tick. */
+	private static void choQuai(MinecraftServer s, int han, boolean giuTam) throws Exception {
+		ServerLevel w = s.overworld();
+		if (!w.isPositionEntityTicking(new BlockPos(8, 250, 8)) && s.getTickCount() < han) {
+			VIEC.addFirst(() -> choQuai(s, han, giuTam));
+			return;
+		}
+		chonTheoNhan(s);
+		if (giuTam) w.setChunkForced(0, 0, false);
 	}
 
 	/** Bộ chọn type=#nhãn đi qua chỉ mục phải ra đúng danh sách, đúng thứ tự như duyệt hết mọi entity. */

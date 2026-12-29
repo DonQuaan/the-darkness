@@ -1,0 +1,215 @@
+{
+ "ten": "vuon",
+ "tenHien": "Máy vườn",
+ "chieu": "minecraft:overworld",
+ "kichThuoc": [
+  31,
+  8,
+  27
+ ],
+ "canGat": [
+  29,
+  3,
+  24
+ ],
+ "cho": [
+  27,
+  2,
+  24
+ ],
+ "choDung": [
+  27,
+  2,
+  24
+ ],
+ "cot": [
+  1,
+  2,
+  24
+ ],
+ "bien": [
+  "Gạt cần để chạy",
+  "Đi xa vẫn chạy",
+  "Rương có tên"
+ ],
+ "chayXa": true,
+ "xuong": {
+  "ruong": [
+   [
+    1,
+    2,
+    1,
+    9,
+    2,
+    9
+   ],
+   [
+    11,
+    2,
+    1,
+    19,
+    2,
+    9
+   ],
+   [
+    21,
+    2,
+    1,
+    29,
+    2,
+    9
+   ],
+   [
+    1,
+    2,
+    11,
+    9,
+    2,
+    19
+   ],
+   [
+    11,
+    2,
+    11,
+    19,
+    2,
+    19
+   ],
+   [
+    21,
+    2,
+    11,
+    29,
+    2,
+    19
+   ]
+  ],
+  "ngan": [
+   {
+    "vat": [
+     "minecraft:sugar_cane"
+    ],
+    "o": [
+     [
+      1,
+      2,
+      21
+     ],
+     [
+      2,
+      2,
+      21
+     ]
+    ]
+   },
+   {
+    "vat": [
+     "minecraft:wheat"
+    ],
+    "o": [
+     [
+      3,
+      2,
+      21
+     ],
+     [
+      4,
+      2,
+      21
+     ]
+    ]
+   },
+   {
+    "vat": [
+     "minecraft:wheat_seeds"
+    ],
+    "o": [
+     [
+      5,
+      2,
+      21
+     ],
+     [
+      6,
+      2,
+      21
+     ]
+    ]
+   },
+   {
+    "vat": [
+     "minecraft:potato",
+     "minecraft:poisonous_potato"
+    ],
+    "o": [
+     [
+      7,
+      2,
+      21
+     ],
+     [
+      8,
+      2,
+      21
+     ]
+    ]
+   },
+   {
+    "vat": [
+     "minecraft:nether_wart"
+    ],
+    "o": [
+     [
+      9,
+      2,
+      21
+     ],
+     [
+      10,
+      2,
+      21
+     ]
+    ]
+   },
+   {
+    "vat": [
+     "minecraft:melon_slice"
+    ],
+    "o": [
+     [
+      11,
+      2,
+      21
+     ],
+     [
+      12,
+      2,
+      21
+     ]
+    ]
+   },
+   {
+    "vat": [
+     "minecraft:cactus"
+    ],
+    "o": [
+     [
+      13,
+      2,
+      21
+     ],
+     [
+      14,
+      2,
+      21
+     ]
+    ]
+   }
+  ]
+ },
+ "msptThem": 0.2,
+ "yeuCauCho": "Thế giới thường, đất phẳng, chỗ trống 31 x 8 x 27, cửa quay về nam. Góc máy thấp hơn mặt đất 2 khối.",
+ "cachDung": "1) Gạt cần cạnh cửa: máy chạy, gạt lại là tắt. 2) Mía, lúa mì, khoai tây, bướu Nether, dưa hấu, xương rồng tự lớn, tự gặt, tự trồng lại; mỗi món một ngăn. 3) Không phải đứng chờ: trong lúc server còn người chơi, máy vẫn chạy dù không ai đứng gần.",
+ "nangSuat": "mỗi giờ khoảng 175 mía, 95 lúa mì, 290 khoai tây, 250 bướu Nether, 450 miếng dưa hấu và 40 xương rồng",
+ "kho": "7 rương đôi, mỗi rương một loại, biển trên rương ghi tên món; rương nào đầy thì phần thừa của món đó bỏ, mọi rương đều đầy thì máy nghỉ"
+}

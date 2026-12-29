@@ -485,9 +485,91 @@ final class TuKiemSoat {
 		VIEC.add(() -> {
 			kiem("ban luu cat nhieu goi noi tiep goc mot goi: tung goi dung co, dung ma bam, khoi phuc lai khop tung khoi", kq[0].startsWith("ok"), kq[0]);
 			bk[0].commit("tukiem-soat-nhieu", false);
+			kiem("chup xong thi ghi nho de bo luot tu luu", Backup.vuaChup(), "");
 			Files.deleteIfExists(THEM);
 			Files.deleteIfExists(GOC);
 		});
+		tuLuu(s);
+		noiKet(s);
+	}
+
+	/** Game bỏ lượt tự lưu khi vừa có bản lưu đủ, và vẫn tự lưu khi bản lưu gần nhất đã cũ. Nhìn vào level.dat để biết có ghi thật không. */
+	private static void tuLuu(MinecraftServer s) {
+		var dat = s.getWorldPath(net.minecraft.world.level.storage.LevelResource.LEVEL_DATA_FILE);
+		var goc = java.nio.file.attribute.FileTime.fromMillis(1_000_000_000_000L);
+		long that = Backup.chupXong;
+		for (boolean moi : new boolean[] {true, false}) {
+			VIEC.add(() -> {
+				Files.setLastModifiedTime(dat, goc);
+				Backup.chupXong = System.nanoTime() - (moi ? 0 : 361_000_000_000L);
+				var m = MinecraftServer.class.getDeclaredMethod("autoSave");
+				m.setAccessible(true);
+				m.invoke(s);
+				cho = 60;
+			});
+			VIEC.add(() -> {
+				boolean ghi = !Files.getLastModifiedTime(dat).equals(goc);
+				kiem(moi ? "vua chup xong: game bo luot tu luu" : "ban luu da cu hon 6 phut: game tu luu nhu thuong", ghi != moi, "level.dat duoc ghi = " + ghi);
+				Backup.chupXong = that;
+			});
+		}
+	}
+
+	/** Một kết nối có đường ra kẹt cứng: mọi gói gửi đi nằm mãi trên đường. */
+	private static final class NoiKep {
+		final List<Object> gui = new java.util.concurrent.CopyOnWriteArrayList<>();
+		final net.minecraft.network.Connection noi = new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);
+		final io.netty.channel.embedded.EmbeddedChannel kenh = new io.netty.channel.embedded.EmbeddedChannel(new io.netty.channel.ChannelOutboundHandlerAdapter() {
+			@Override
+			public void write(io.netty.channel.ChannelHandlerContext c, Object goi, io.netty.channel.ChannelPromise p) {
+				gui.add(goi);
+			}
+		});
+		final net.minecraft.server.network.ServerConfigurationPacketListenerImpl may;
+
+		NoiKep(MinecraftServer s, boolean noiLai) {
+			kenh.pipeline().addLast("timeout", new io.netty.handler.timeout.ReadTimeoutHandler(30));
+			kenh.pipeline().addLast("packet_handler", noi);
+			kenh.pipeline().fireChannelActive();
+			may = new net.minecraft.server.network.ServerConfigurationPacketListenerImpl(s, noi, net.minecraft.server.network.CommonListenerCookie.createInitial(new GameProfile(UUID.randomUUID(), "ThuNoiKep"), false));
+			if (noiLai) ((NoiLai.Ket) noi).quantri$batNoiLai();
+			kenh.runPendingTasks();
+		}
+
+		long hanDoc() {
+			return ((io.netty.handler.timeout.IdleStateHandler) kenh.pipeline().get("timeout")).getReaderIdleTimeInMillis();
+		}
+
+		/** Câu hỏi giữ nối đã treo chừng này giây: có bị đá không. */
+		boolean biDa(int giay) throws Exception {
+			var c = net.minecraft.server.network.ServerCommonPacketListenerImpl.class;
+			var luc = c.getDeclaredField("keepAliveTime");
+			var treo = c.getDeclaredField("keepAlivePending");
+			var hoi = c.getDeclaredMethod("keepConnectionAlive");
+			for (var x : List.of(luc, treo, hoi)) ((java.lang.reflect.AccessibleObject) x).setAccessible(true);
+			gui.clear();
+			luc.setLong(may, net.minecraft.util.Util.getMillis() - giay * 1000L);
+			treo.setBoolean(may, true);
+			hoi.invoke(may);
+			kenh.runPendingTasks();
+			return gui.stream().anyMatch(g -> g instanceof net.minecraft.network.protocol.common.ClientboundDisconnectPacket);
+		}
+	}
+
+	/** Hạn chờ chỉ nới cho đường nối lại được; bị đá lúc đường kẹt thì kết nối vẫn phải đóng. */
+	private static void noiKet(MinecraftServer s) {
+		NoiKep[] k = new NoiKep[2];
+		VIEC.add(() -> {
+			k[0] = new NoiKep(s, false);
+			k[1] = new NoiKep(s, true);
+			kiem("duong thuong giu han cua game: treo 16 giay la bi da, doc 30 giay", k[0].biDa(16) && k[0].hanDoc() == 30_000, k[0].hanDoc() + " " + k[0].gui);
+			boolean som = k[1].biDa(58);
+			kiem("duong noi lai duoc: treo 58 giay chua bi da, doc 75 giay", !som && k[1].hanDoc() == 75_000, k[1].hanDoc() + " " + k[1].gui);
+			kiem("duong noi lai duoc: treo 61 giay thi bi da", k[1].biDa(61), k[1].gui);
+			kiem("loi da chua ghi xong thi ket noi con mo", k[0].noi.isConnected() && k[1].noi.isConnected(), "");
+			cho = 100;
+		});
+		VIEC.add(() -> kiem("loi da ket tren duong: qua 3 giay ket noi van duoc dong han", !k[0].noi.isConnected() && !k[1].noi.isConnected(), k[0].noi.isConnected() + " " + k[1].noi.isConnected()));
 	}
 
 	private static final java.nio.file.Path GOC = java.nio.file.Path.of("backup-tukiem-goc.bin"), THEM = java.nio.file.Path.of("world/quantri/tukiem-ngaunhien.bin");

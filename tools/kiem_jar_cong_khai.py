@@ -10,6 +10,7 @@ dòng vào bảng là một quyết định phải ghi lý do, vì bảng này c
 import json, pathlib, re, sys, zipfile
 
 GOC = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # tools/loc_mod.py, dùng ở bước đối chứng
 
 # Lớp và tệp chỉ thuộc bản của server riêng (mod/rieng/): có mặt trong jar công khai là lỗi.
 LOP_RIENG = re.compile(r"^(duongham/(Tunnel|KiemMod|KhoaTen)(\$[^/]*)?\.class|duongham/rieng/.*|rieng\.mixins\.json|fabric\.rieng\.json|the-darkness-rieng\.json)$")
@@ -165,6 +166,18 @@ def main(a):
             loi.append("đối chứng: jar riêng không bị bắt ở nhóm chuỗi")
             print("LỖI", loi[-1])
         print(f"đối chứng: jar riêng bị bắt {len(l2)} chỗ")
+        # Lớp nào có mã nguồn bị phép lọc công khai đổi (toạ độ quanh căn cứ, tên hạ tầng riêng) thì trong jar công khai phải KHÁC
+        # jar riêng; giống nhau nghĩa là jar công khai dựng thẳng từ mã chưa lọc và còn mang hằng số thật.
+        import loc_mod
+        with zipfile.ZipFile(duong) as cong, zipfile.ZipFile(doi_chung) as rieng:
+            ten_cong, ten_rieng = set(cong.namelist()), set(rieng.namelist())
+            doi = loc_mod.java_doi(GOC / "mod")
+            for j in doi:
+                lop = j[:-5] + ".class"
+                if lop in ten_cong and lop in ten_rieng and cong.read(lop) == rieng.read(lop):
+                    loi.append(f"chua-loc: {lop} giống hệt jar riêng dù mã nguồn có chỗ phải lọc")
+                    print("LỖI", loi[-1])
+        print(f"đối chứng: {len(doi)} lớp có mã phải lọc, đã so với jar riêng")
     print("SẠCH" if not loi else f"HỎNG: {len(loi)} lỗi")
     return 1 if loi else 0
 

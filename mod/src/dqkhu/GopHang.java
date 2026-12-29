@@ -32,6 +32,7 @@ final class GopHang {
 			Tinh.themCui(p, o, i);
 			return true;
 		}
+		if (Tinh.vuaLayCui(p, o, i)) return true;
 		if (bangDiem(tay) == 0) return false;
 		nop(p, o, i);
 		return true;
@@ -55,16 +56,36 @@ final class GopHang {
 		return 0;
 	}
 
+	/**
+	 * Rễ đang giữ lượt cống của ô, -1 = còn trống. Mỗi ô chỉ một Rễ dọn được bằng Cống; Rễ cống dở mà xong bằng Chiến, Tĩnh thì chưa tính là đã dùng lượt,
+	 * không thì ô hết đường cống và hàng đã góp mất trắng.
+	 */
+	static int congO(BanCo.OSo os) {
+		if (os.cong < 0 || os.cong >= os.re.size()) return os.cong;
+		BanCo.ReSo r = os.re.get(os.cong);
+		return r.xong && !"cong".equals(r.cach) ? -1 : os.cong;
+	}
+
+	/** Điểm x10 Rễ i đang có, kể cả hàng cống dở ở Rễ đã dọn bằng cách khác: lần nộp tới sẽ chuyển sang đây. */
+	static int diemCo(BanCo.OSo os, int i) {
+		boolean theo = os.cong != i && os.cong >= 0 && os.cong < os.re.size() && congO(os) == -1;
+		return os.re.get(i).diem + (theo ? os.re.get(os.cong).diem : 0);
+	}
+
 	static boolean nop(ServerPlayer p, BanCo.O o, int i) {
 		if (!CongTac.bat("khu")) return false;
 		if (p.isCreative() || p.isSpectator()) return tuChoi(p, "Chế độ này không cống được.");
 		BanCo.OSo os = BanCo.oSo(o);
 		if (os == null || i < 0 || i >= os.re.size() || os.re.get(i).xong || !BanCo.moDuoc(o)) return tuChoi(p, "Rễ này chưa cống được.");
 		if (TranKhu.dangDanh(o, i)) return tuChoi(p, Tinh.DANG_TRAN);
-		if (os.cong != -1 && os.cong != i) return tuChoi(p, "Ô này đã cống ở Rễ khác.");
+		if (congO(os) != -1 && congO(os) != i) return tuChoi(p, "Ô này đã cống ở Rễ khác.");
 		if (diem(p.getMainHandItem()) == 0) return tuChoi(p, "Món này không nhận (đồ có tên, phép hay hư hại cũng không).");
 		BanCo.ReSo r = os.re.get(i);
 		int can = CauHinh.congDiem * 10 * os.sau;
+		if (os.cong != -1 && os.cong != i) { // Rễ cống dở đã được dọn bằng cách khác: hàng đã góp theo sang đây
+			r.diem = diemCo(os, i);
+			os.re.get(os.cong).diem = 0;
+		}
 		os.cong = i;
 		r.diem += nhan(p, can - r.diem);
 		if (r.diem >= can) {

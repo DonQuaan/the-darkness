@@ -11,6 +11,9 @@ import org.jspecify.annotations.Nullable;
 public final class RaidApi {
 	private RaidApi() {}
 
+	/** Mod raid cắm vào: cất món quà của boss trong raid vào kho chung. true = đã cất hết; false = đưa phần còn lại cho người chơi như cũ. */
+	public static java.util.function.BiPredicate<net.minecraft.server.level.ServerPlayer, net.minecraft.world.item.ItemStack> khoRaid = (p, s) -> false;
+
 	public static final class Boss {
 		private final Tran t;
 		private boolean haDuoc;

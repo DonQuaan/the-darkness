@@ -25,6 +25,7 @@ final class Canh {
 
 	/** Không thả trong vùng bảo vệ khi bên ngoài còn chỗ; bị vây kín mới thả bên trong để raid vẫn chạy. */
 	static @Nullable Vec3 tim(ServerLevel w, ServerPlayer muc, List<ServerPlayer> nguoi, EntityType<?> loai, RandomSource r) {
+		if (DauTruong.coPhien()) return DauTruong.choTha(w, nguoi, loai, r);
 		Vec3 ra = haiVong(w, muc, nguoi, loai, r, true);
 		if (ra != null || CauHinh.vung.isEmpty()) return ra;
 		ra = haiVong(w, muc, nguoi, loai, r, false);

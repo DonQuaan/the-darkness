@@ -232,7 +232,7 @@ nut("wither", "que_lua", "Wither", "minecraft:wither_skeleton_skull", "4 cát li
 nut("hau_ky", "wither", "Hầm ngục MCEndgame", "mcendgame:dungeon_device", "Dungeon Device: 4 thỏi Netherite, 4 obsidian, 1 Sao Nether. Cửa vào hầm ngục nhiều cấp.", co("mcendgame:dungeon_device"), 150, [("minecraft:diamond", 6)], "goal")
 nut("tuyet_dinh", "hau_ky", "Chúa tể hầm ngục", "mcendgame:crystal_forge", "Hạ boss trong hầm ngục, mang Crystal về ghép Crystal Forge để độ trang bị.", [co("mcendgame:crystal_forge")], 250, [("minecraft:netherite_scrap", 3)], "challenge")
 
-# ---------- Chín máy farm ----------
+# ---------- Máy farm ----------
 # Tên (cũng là tên cột dịch chuyển), biển, cách dùng, công suất đọc từ json của mod dqmay nên sửa máy là trang đổi theo.
 # mã máy: (ra món gì, đứng ở đâu, tay cầm gì, bật tắt, một dòng cho sách trong game)
 MAY_VIET = {
@@ -249,6 +249,13 @@ MAY_VIET = {
              "Gạt cần cạnh tường tây, gạt lại để tắt", "Đem bí đổi ngọc."),
     "sach": ("Sách phù phép (mua bằng ngọc lục bảo)", "Sát quầy của thủ thư", "Ngọc lục bảo và 1 cuốn sách thường", "Không cần bật; bấm nút đá cạnh cửa sắt phía tây để vào", ""),
 }
+# máy xưởng: cùng một cách dùng, chỉ khác món
+TU_CHAY = {
+    "bo": "Thịt bò, da", "cuu": "Len đủ 16 màu, mỗi màu một rương; thịt cừu", "ca-rot-vang": "Cà rốt vàng, cà rốt", "sat": "Sắt thỏi, hoa anh túc", "ender": "Ngọc Ender",
+    "phu-thuy": "Đá đỏ, bụi phát sáng, thuốc súng, đường, lọ thuỷ tinh, que gỗ, mắt nhện", "canh-bien": "Mảnh và tinh thể lăng trụ, cá",
+    "vuon": "Mía, lúa mì, khoai tây, bướu Nether, dưa hấu, xương rồng",
+}
+MAY_VIET |= {m: (mon, "Không cần đứng chờ: còn người chơi trong server là máy chạy", "Không cần cầm gì", "Gạt cần cạnh cửa, gạt lại để tắt", "") for m, mon in TU_CHAY.items()}
 MAY = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in (GOC / "mod" / "res" / "data" / "dqmay" / "may").glob("*.json")}
 assert set(MAY) == set(MAY_VIET), f"máy lệch: {sorted(set(MAY) ^ set(MAY_VIET))}"
 TEN_MAY = {m: MAY[m]["tenHien"] for m in MAY_VIET}
@@ -281,6 +288,8 @@ def cong_suat(ma):
         m = re.search(CONG_SUAT[ma][0], s)
         assert m, f"json máy {ma} đổi câu công suất, sửa lại CONG_SUAT"
         return CONG_SUAT[ma][1].format(*m.groups())
+    if ma in TU_CHAY:  # cột này đã ghi "Mỗi giờ"
+        s = re.sub(r"^mỗi giờ | mỗi giờ", "", s)
     s = gon(s)
     return s[:1].upper() + s[1:]
 
@@ -349,6 +358,7 @@ CHU_DE = [
     *(("Máy farm (tiếp)", dau + "\n".join(f"• {TEN_MAY[m].removeprefix('Máy ').capitalize()}: {MAY_VIET[m][4]}" for m in ds)) for dau, ds in (
         ("Tới bằng cột cùng tên. Gạt cần để chạy.\n\n", ("da", "cat", "go", "bot-xuong")),
         ("", ("blaze", "may-quai", "slime", "ngoc")))),
+    ("Máy farm (tiếp)", "Gạt cần rồi đi đâu cũng được, đồ tự vào rương có tên:\n" + "\n".join(f"• {TEN_MAY[m].removeprefix('Máy ').capitalize()}" for m in TU_CHAY)),
     ("Nhà sách", f"Cột {TEN_MAY['sach']}. {DOI} đổi 1 ngọc. Đứng sát quầy, cầm ngọc và 1 sách. Tu sửa (Mending): {GIA_MENDING} ngọc. Phép boss không bán."),
     ("Thang, nội thất", "Thang máy: 8 len quanh Ngọc Ender. Nhảy để lên, Shift để xuống. Bàn mộc: rìu, kéo, 4 ván."),
     ("Bản đồ, giờ", "Bản đồ web hiện vùng đã khám phá (bấm dưới). Vắng người hoặc cả nhóm treo máy ban ngày thì trời đứng yên."),
@@ -358,7 +368,7 @@ CHU_DE = [
     ("Netherite (tiếp)", "Phôi mới = phôi bậc trước + 4 sắt, vàng, ngọc lục bảo hoặc kim cương.\nPhôi Netherit Kim Cương KHÔNG gắn thẳng lên giáp kim cương: phải đi đủ từng bậc."),
     ("Thanh máu", "Quá 10 tim thì các tim chồng thành một hàng. Số nhỏ bên trái (3x) là số lớp tim, mỗi lớp một màu.\nGiáp, đói, hấp thụ cũng vậy."),
     ("Tự xây máy farm", "Bấm Insert, thẻ Local, bấm bản vẽ tên \"TD-\", bấm Load.\nBóng xanh là khối còn thiếu. Không thấy: thẻ Loaded, bấm con mắt."),
-    ("Bản vẽ (tiếp)", "Position: dời.\nRotation: xoay.\nMaterials: vật liệu cần.\n9 máy chung đã dựng sẵn, tới bằng cột. Bản vẽ để xây thêm máy riêng."),
+    ("Bản vẽ (tiếp)", "Position: dời.\nRotation: xoay.\nMaterials: vật liệu cần.\nMáy chung đã dựng sẵn, tới bằng cột. Bản vẽ để xây thêm máy riêng."),
     ("Khó quá thì sao?", f"Chết từ lần {LI_DON['tuLanChet']} trong một trận: quái trận đó đánh bạn nhẹ dần, tối đa {LI_DON['tranPhanTram']}%.\nĐánh một mình: nhẹ {NHE_MOT_MINH}%."),
     ("Khó quá (tiếp)", f"Hồi sinh quay lại sân: {LI_DON['cheHoiSinhGiay']} giây quái không đụng, đánh trúng nó là hết.\nWarden: raid đủ {WARDEN_NGUOI} người, {WARDEN_CON} con.\nRủ bạn: G, nút Rủ."),
     ("Cường Hoá", "Đặt Sách Cường Hoá ở đe cùng giáp có dòng hoặc vũ khí. Tối đa +10: cấp 1-5 tốn 1-5 cuốn, cấp 6-10 tốn 5 cuốn mỗi cấp.\nBoss cho 3 cuốn (4 boss cuối: 6), thắng raid cho thêm."),
@@ -585,7 +595,7 @@ PHAN_MOI = [
         "Bóng mờ màu xanh hiện ngay chỗ bạn đứng là khối còn thiếu. Đặt đúng khối vào thì bóng mất.",
         "Trong bảng đó: <b>Position</b> để dời, <b>Rotation</b> để xoay, <b>Materials</b> xem cần bao nhiêu vật liệu.",
         "Không thấy bóng: Insert, thẻ <b>Loaded</b>, bấm hình con mắt cạnh tên bản vẽ.",
-        "9 máy dùng chung đã dựng sẵn, tới bằng cột dịch chuyển. Bản vẽ là để ai thích thì tự xây thêm máy riêng.") +
+        "Máy dùng chung đã dựng sẵn, tới bằng cột dịch chuyển. Bản vẽ là để ai thích thì tự xây thêm máy riêng.") +
         f"<h3>{len(BAN_VE)} bản vẽ (rộng × cao × dài)</h3>" +
         '<p class="muc">Cài tay thì tải tệp rồi chép vào thư mục <code>schematics</code> trong thư mục game.</p>' +
         ds(*map(muc_ban_ve, BAN_VE))),
@@ -654,14 +664,14 @@ PHAN = [
         "<b>Cường Hoá tới +10</b>: đặt Sách Cường Hoá ở đe cùng giáp có dòng hoặc vũ khí. Cấp 1-5 tốn số cuốn bằng cấp, cấp 6-10 tốn 5 cuốn mỗi cấp (tổng 40 cuốn một món), mỗi lần thêm 3 × cấp kinh nghiệm. Giáp +10 có dòng mạnh gấp 3, vũ khí +10 thêm 40 % sát thương. Sách có từ boss (quà đủ: 3 cuốn, bốn boss cuối 6 cuốn) và từ quà thắng raid. Giáp huyền thoại của boss cũng có một dòng và Cường Hoá được.",
         "<b>Đá rune</b>: quà đủ của boss kèm 2 Đá Gia Cố và 1 Đá Tôi Luyện, bốn boss cuối thêm 1 Đá Thăng Hoa; thắng raid cũng có, từ đợt 10 có Đá Thăng Hoa. Ghép 1 đá với 1 món ở bàn chế tạo. <b>Đá Tái Rèn xoá cả phù phép của món</b>: đừng dùng lên đồ đã ép sách.",
         "<b>Độ khó từng người</b>: tính theo số ngày game bạn có mặt, không vượt bậc thế giới.",
-        "<b>Chín máy farm</b> dùng chung, miễn phí. Xem mục <a href=\"#may-farm\">Chín máy farm</a> và <a href=\"#nha-sach\">Nhà sách phép</a>.",
+        f"<b>{len(MAY_VIET)} máy farm</b> dùng chung, miễn phí. Xem mục <a href=\"#may-farm\">Máy farm</a> và <a href=\"#nha-sach\">Nhà sách phép</a>.",
         "<b>Đồ hiếm</b>: đứng một chỗ đánh quái lâu thì chỗ đó không ra kim cương, sách nữa trong một lúc. Đi chỗ khác là có tiếp.",
-        "<b>Bản đồ web</b>: <a href=\"/map\">pack.example.com/map</a>, hiện vùng đã khám phá, cập nhật trễ 30-60 phút.",
+        "<b>Bản đồ web</b>: <a href=\"/map\">pack.example.com/map</a>, công trình, boss và máy farm. Bấm <b>Nạp thêm</b> để server quét rộng hơn.",
         "<b>Đồng hồ nghỉ</b>: không ai online, hoặc cả nhóm treo máy ban ngày, thì trời đứng yên. Không phải server lỗi.",
         "<b>Thang máy</b>: 8 len quanh 1 Ngọc Ender. Đặt hai khối thẳng cột, đứng lên nhảy để lên, Shift để xuống.",
         "<b>Nội thất</b>: ghép Carpenter Bench (1 rìu, 1 kéo, 4 ván), đặt xuống rồi mở ra để làm bàn ghế.",
         "<b>Túi đồ</b>: chuột giữa để sắp xếp túi hoặc rương. Rê chuột vào hộp Shulker là thấy đồ bên trong.")),
-    ("may-farm", "Chín máy farm", '<p class="muc">Cả chín máy đã dựng sẵn, ai cũng dùng được. Mở một cột dịch chuyển bất kỳ rồi chọn tên máy. Số mỗi giờ đo trên máy thử, trên server thật có thể khác.</p>' +
+    ("may-farm", "Máy farm", f'<p class="muc">Cả {len(MAY_VIET)} máy đã dựng sẵn, ai cũng dùng được. Mở một cột dịch chuyển bất kỳ rồi chọn tên máy. Số mỗi giờ đo trên máy thử, trên server thật có thể khác.</p>' +
         f'<p class="muc">Cột gần căn cứ nhất tên Home, toạ độ có trong Cẩm nang DQ, trang Máy farm (quyển cũ chưa ghi thì ghép quyển mới); {e(COT_GAN[1])}.</p><div class="ds-may">' + "".join(map(the_may, MAY_VIET)) + "</div>"),
     ("nha-sach", "Nhà sách phép", nha_sach()),
     ("lo-trinh", "Lộ trình", lo_trinh),
@@ -669,6 +679,12 @@ PHAN = [
     ("boss", f"Boss gọi bằng {OBS}", f'<p class="muc">Tới đúng nơi, đặt một khối {OBS}, để lễ vật trong túi, tay cầm vật dẫn, ngồi (Shift) và chuột phải vào khối đó hai lần. Máu tăng theo số người; góp từ 3% sát thương là có phần thưởng. Xếp từ dễ tới khó.</p>' +
         bang(("Boss", "Máu", "Nơi gặp", "Cầm", "Lễ vật trong túi", "Mẹo", "Thêm tim"), [(b["ten"], b["mau"], b["noi"], b["cam"][1], ", ".join(f"{n} {t_}" for n, _, t_ in b["le"]), b["meo"], f"+{b['tim']:g}") for b in BOSS]) +
         "<h3>Boss khác được thêm tim lần đầu hạ</h3>" + bang(("Boss", "Thêm tim"), [(b["hien"], f"+{b['mau'] / 2:g}") for b in khac])),
+    # Hai danh sách này do server trả (đường /bd/ds của Worker): công trình hay boss mới vào server là trang có, không cần sinh lại tệp
+    ("tren-ban-do", "Công trình và boss trên bản đồ", """<p class="muc">Lấy thẳng từ server, kèm chỗ gần tâm thế giới nhất. Xem đủ mọi chỗ ở <a href="/map">bản đồ</a>.</p>
+<p><button type="button" id="nap" disabled>Nạp thêm công trình và boss</button></p><p id="naptin" class="nho" role="status">Đang hỏi server…</p>
+<details class="nhom" id="ndboss" hidden><summary>Boss <span></span></summary><div class="cuon"><table><thead><tr><th>Boss</th><th>Nơi gặp</th><th>Thêm tim</th></tr></thead><tbody id="dsboss"></tbody></table></div></details>
+<details class="nhom" id="ndct" hidden><summary>Công trình <span></span></summary><div class="cuon"><table><thead><tr><th>Công trình</th><th>Độ khó</th><th>Chiều</th><th>Đã thấy</th><th>Gần tâm nhất</th></tr></thead><tbody id="dsct"></tbody></table></div></details>
+"""),
     ("phu-phep", "30 phù phép mới", '<p class="muc">Bậc 1 có ở bàn phù phép và thủ thư bậc 5. Bậc 2 và 3 là đồ quý: rương hiếm trong công trình và boss.</p>' + bang(("Bậc", "Phép", "Cấp tối đa", "Dùng cho", "Tác dụng"), PHEP)),
     ("quai", "Quái mạnh yếu", ds(
         "Quái ngoài tự nhiên có hạng: yếu, thường, khoẻ, tinh nhuệ, hung thần. Ngày càng dài thì quái hạng cao càng nhiều.",
@@ -696,7 +712,8 @@ css += """
 main{max-width:52rem}
 nav{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.95rem}
 input{box-sizing:border-box;width:100%;font:inherit;color:inherit;background:var(--nen);border:1px solid var(--vach);padding:.6rem .8rem;margin:1rem 0 .5rem}
-input:focus-visible{outline:3px solid #888;outline-offset:2px}
+input:focus-visible,button:focus-visible{outline:3px solid #888;outline-offset:2px}
+#nap{font:inherit;font-weight:600;color:var(--nen);background:var(--chu);border:1px solid var(--chu);padding:.6rem 1rem;cursor:pointer}#nap:disabled{opacity:.45;cursor:default}
 section ul{list-style:disc;padding-left:1.3rem}
 section ul li{display:list-item;border:0;padding:0;margin:.45rem 0}
 h3{font-size:1.05rem;margin:1.5rem 0 .5rem}
@@ -751,6 +768,84 @@ document.addEventListener("click", ev => {
 const len = document.getElementById("len"), cuon = () => { len.hidden = scrollY < 600; };
 addEventListener("scroll", cuon, { passive: true });
 cuon();
+
+// ---------- Danh sách lấy từ server và nút nạp thêm ----------
+const $ = id => document.getElementById(id), soVi = n => Number(n).toLocaleString("vi-VN");
+const CHIEU = { "minecraft:overworld": "Thế giới thường", "minecraft:the_nether": "Địa ngục", "minecraft:the_end": "The End", "thapdem:mien": "Miền Thắp Đêm" };
+const CAP = ["Cảnh trang trí", "Dễ", "Cẩn thận", "Khó", "Rất khó", "Trùm"];
+let so = null, luc = 0, banCu = "", coDs = false, tin = "", hanTin = 0, dangGui = false;
+const hoi = async (duong, kieu) => {
+	const r = await fetch("/bd/" + duong, { method: kieu || "GET", signal: AbortSignal.timeout(20000) }), j = await r.json().catch(() => ({}));
+	if (!r.ok) throw Object.assign(new Error(j.error || "Lỗi " + r.status), { tat: r.status === 503 });
+	return j;
+};
+const hang = (bang, o) => {
+	const tr = document.createElement("tr");
+	tr.className = "muc";
+	for (const [ten, chu] of o) { const td = document.createElement("td"); td.dataset.ten = ten; td.textContent = chu; tr.append(td); }
+	bang.append(tr);
+};
+const veDs = j => {
+	const ten = new Map(j.ct.map(c => [c[0], c])), boss = $("dsboss"), ct = $("dsct");
+	boss.textContent = ct.textContent = "";
+	for (const [t, tim, noi, ma] of j.boss) {
+		const cho = ma.map(m => ten.get(m)).filter(Boolean).map(c => c[1] + " (" + c[6] + ", " + c[7] + (c[4] === "minecraft:overworld" ? "" : ", " + (CHIEU[c[4]] || c[4])) + ")");
+		hang(boss, [["Boss", t], ["Nơi gặp", noi || cho.slice(0, 3).join("; ") || (ma.length ? "Trong công trình chưa nạp tới, bấm nút nạp thêm" : "Không gắn với công trình nào trên bản đồ")], ["Thêm tim", tim ? "+" + soVi(tim) : "không"]]);
+	}
+	for (const c of [...j.ct].sort((a, b) => b[3] - a[3] || b[2] - a[2] || a[1].localeCompare(b[1], "vi"))) {
+		hang(ct, [["Công trình", c[1] + (c[3] ? " · có boss" : "")], ["Độ khó", CAP[c[2]] || "Chưa phân cấp"], ["Chiều", CHIEU[c[4]] || c[4]], ["Đã thấy", soVi(c[5]) + " chỗ"], ["Gần tâm nhất", c[6] + ", " + c[7]]]);
+	}
+	$("ndboss").hidden = !j.boss.length; $("ndct").hidden = !j.ct.length;
+	$("ndboss").querySelector("span").textContent = "(" + j.boss.length + ")";
+	$("ndct").querySelector("span").textContent = "(" + j.ct.length + " loại, " + soVi(j.ct.reduce((t, c) => t + c[5], 0)) + " chỗ)";
+	coDs = true;
+	if (o.value) loc();
+};
+const veTin = () => {
+	const cho = so ? Math.max(0, Math.ceil(so.choGiay - (Date.now() - luc) / 1000)) : 0, lo = so && (so.lo.find(l => l.loai !== "tudong") || so.lo[0]);
+	$("nap").disabled = dangGui || !so || cho > 0 || so.lo.some(l => l.loai === "chung");
+	$("naptin").textContent = Date.now() < hanTin || !so ? tin : lo ? (lo.loai === "chung" ? "Đang nạp" : "Server đang tự quét") + " " + (CHIEU[lo.chieu] || lo.chieu) + ": " + lo.xong + "/" + lo.tong + " vùng, thêm " + soVi(lo.them) + " công trình" + (so.nhuong ? ". Server đang bận, tạm chờ" : "")
+		: cho > 0 ? "Bấm tiếp được sau " + cho + " giây." : "Bấm để server quét rộng thêm một lô.";
+};
+const docSo = async () => {
+	try {
+		const j = await hoi("so");
+		luc = Date.now();
+		so = j.mo ? j : null;
+		if (!so) tin = j.tat ? "Nạp thêm công trình đang tắt, nên chỉ có danh sách boss." : "Chủ server đang tắt phần xem trước vùng chưa tới, nên chỉ có danh sách boss.";
+	} catch (e) {
+		so = null;
+		tin = e.tat ? "Server đang tắt hoặc chưa trả lời nên chưa nạp thêm được." : e.message;
+	}
+	const ban = so ? so.chieu.map(c => c.ban).join() : "";
+	if (!coDs || (so && ban !== banCu)) {
+		try {
+			const d = await hoi("ds");
+			veDs(d); banCu = d.ban ?? ban; // Worker nhớ danh sách 30 giây: nhận bản cũ thì lần sau hỏi lại
+			if (d.ngu) tin = "Server đang tắt nên chưa nạp thêm được. Danh sách này chép lúc " + new Date(d.luc).toLocaleString("vi-VN") + ".";
+		} catch { /* giữ danh sách đang hiện */ }
+	}
+	veTin();
+};
+$("nap").onclick = async () => {
+	if (dangGui) return;
+	dangGui = $("nap").disabled = true;
+	try {
+		const j = await hoi("nap", "POST");
+		if (j.so && j.so.mo) { so = j.so; luc = Date.now(); }
+		if (!j.ok) { tin = j.loi; hanTin = Date.now() + 8000; }
+	} catch (e) { tin = e.message; hanTin = Date.now() + 8000; }
+	dangGui = false;
+	veTin();
+};
+// đang quét thì hỏi mỗi 5 giây (danh sách ở Worker nhớ 30 giây), không thì mỗi phút; chỉ khi mục này đang trong tầm nhìn
+let thay = false, hoiLuc = 0, ban = false;
+new IntersectionObserver(d => { thay = d.at(-1).isIntersecting; }, { rootMargin: "400px" }).observe($("tren-ban-do"));
+setInterval(async () => {
+	if (!thay || document.hidden) return;
+	if (!ban && Date.now() - hoiLuc > (so && so.lo.length ? 5000 : 60000)) { ban = true; hoiLuc = Date.now(); await docSo(); ban = false; }
+	veTin();
+}, 1000);
 """
 
 TRANG.write_text(f"""<!doctype html>

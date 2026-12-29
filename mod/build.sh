@@ -9,6 +9,7 @@
 # Không có rieng/:  dist/the-darkness-<bản>.jar là bản công khai.
 # Có rieng/:        dist/the-darkness-<bản>.jar là bản riêng, dist-cong-khai/the-darkness-<bản>.jar là bản công khai
 #                   (thư mục riêng, vì mọi công cụ phát hành lấy trọn dist/ làm thư mục mods của server).
+# Khi có rieng/, jar công khai dựng từ bản mã đã qua tools/loc_mod.py (không dựng thẳng từ src/); mã thoát 3 = bản lọc còn sót.
 # Biến môi trường cho công cụ: NGUON (thư mục mod cần dựng, mặc định thư mục này), RA (thư mục jar ra, mặc định dist),
 # CONGTRINH (tệp congtrinh.json), CHI_BIEN_DICH=1 (chỉ biên dịch, không đóng jar).
 set -e
@@ -60,6 +61,17 @@ json.dump(goc, open(sys.argv[1], 'w', encoding='utf8', newline='\n'), ensure_asc
 
 if [ -d "$N/rieng" ]; then
 	dung rieng "$RA/the-darkness-$V.jar" rieng
+	if [ -z "$CHI_BIEN_DICH" ]; then
+		# Jar công khai dựng từ mã ĐÃ LỌC (toạ độ quanh căn cứ thật dời về quanh gốc, như bản xuất công khai): hằng số trong lớp
+		# biên dịch không được mang toạ độ thật. Bản lọc còn sót thì KHÔNG dựng jar công khai và xoá jar công khai cũ.
+		if python -I -X utf8 ../tools/loc_mod.py "$(cygpath -m "$N")" "$(cygpath -m "$T/loc")"; then
+			N="$T/loc"
+		else
+			rm -f "$RA-cong-khai"/the-darkness-*.jar
+			echo "KHONG DUNG jar cong khai: ban loc con sot (xem tren); jar rieng van dung xong" >&2
+			exit 3
+		fi
+	fi
 	dung congkhai "$RA-cong-khai/the-darkness-$V.jar"
 else
 	dung congkhai "$RA/the-darkness-$V.jar"

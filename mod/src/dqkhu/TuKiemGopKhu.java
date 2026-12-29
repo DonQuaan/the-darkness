@@ -276,6 +276,19 @@ final class TuKiemGopKhu {
 			int con = p.getInventory().getItem(10).getCount();
 			kiem("Shift nop het cung loai, chi lay du", BanCo.oSo(O1).re.get(0).xong && conCam(p) == 0 && con == 28, conCam(p) + " " + con);
 			p.getInventory().clearContent();
+
+			banMoi(s, dung, re0, re1);
+			cam(p, Items.STONE, 64);
+			GopHang.nop(p, O1, 0);
+			int daGop = BanCo.oSo(O1).re.get(0).diem;
+			BanCo.xongRe(O1, 0, "chien");
+			int coSan = GopHang.diemCo(BanCo.oSo(O1), 1);
+			cam(p, Items.STONE, 5);
+			boolean sang = GopHang.nop(p, O1, 1);
+			kiem("man Re tinh ca hang cong do cua Re kia", coSan == daGop && GopHang.diemCo(BanCo.oSo(O1), 1) == BanCo.oSo(O1).re.get(1).diem, coSan + " / " + daGop);
+			kiem("Re cong do bi don bang Chien: cong tiep Re kia, hang cu theo sang", daGop > 0 && sang && conCam(p) == 0 && BanCo.oSo(O1).re.get(1).diem > daGop && BanCo.oSo(O1).re.get(0).diem == 0 && BanCo.oSo(O1).cong == 1,
+				daGop + " -> " + BanCo.oSo(O1).re.get(1).diem);
+			p.getInventory().clearContent();
 		});
 
 		// ---- Tĩnh một người ----
@@ -297,6 +310,16 @@ final class TuKiemGopKhu {
 			return i >= 60;
 		});
 		lam(() -> {
+			ItemStack giu = a.get().getMainHandItem().copy();
+			cam(a.get(), Items.OAK_LOG, 64);
+			BanCo.OSo goO = BanCo.oSo(O1);
+			boolean canTruoc = Tinh.canCui(a.get(), O1, 0);
+			Re.bam.bam(a.get(), O1, 0);
+			int sauMot = conCam(a.get());
+			for (int lan = 0; lan < 3; lan++) Re.bam.bam(a.get(), O1, 0);
+			kiem("giu chuot khi them cui: chi mat mot khuc go", canTruoc && sauMot == 63 && conCam(a.get()) == 63 && goO.re.get(0).diem == 0 && goO.cong == -1, sauMot + " " + conCam(a.get()) + " " + goO.re.get(0).diem);
+			Tinh.boCui(a.get(), O1, 0);
+			a.get().setItemInHand(InteractionHand.MAIN_HAND, giu);
 			kiem("khong them cui thi khong xong", Tinh.giay(O1, 0, id[0]) == 120 && !BanCo.oSo(O1).re.get(0).xong, Tinh.giay(O1, 0, id[0]));
 			cam(a.get(), Items.OAK_LOG, 2);
 			boolean x = Re.cham(a.get(), vat(w, re0, true).get(0));
@@ -382,6 +405,24 @@ final class TuKiemGopKhu {
 			kiem("cham vai giay nhung qua 75 % van nhan va duoc ghi", y == CauHinh.ttRe[0] && os.tinh.contains(id[1]), y);
 			kiem("duoi 75 % khong nhan, khong bi ghi", z == 0 && !os.tinh.contains(id[2]), z);
 			dua(ba.get(), xa);
+
+			// ---- Rễ đang Tĩnh dở thì người khác dọn bằng Chiến ----
+			banMoi(s, dung, re0, re1);
+			Tinh.heSoThu = 1;
+			Tinh.mo(a.get(), O1, 0);
+		});
+		cho(40);
+		lam(() -> {
+			Tinh.datTien(a.get(), O1, 0, 760);
+			Tinh.datTien(b.get(), O1, 0, 740);
+			tt[0] = HoSo.tanTinh(a.get());
+			tt[1] = HoSo.tanTinh(b.get());
+			BanCo.xongRe(O1, 0, "chien");
+		});
+		cho(30);
+		lam(() -> {
+			long x = HoSo.tanTinh(a.get()) - tt[0], y = HoSo.tanTinh(b.get()) - tt[1];
+			kiem("Re xong bang Chien: nguoi da Tinh qua 75 % van nhan, duoi thi khong", x == CauHinh.ttRe[0] && y == 0, x + " " + y);
 
 			// ---- phiên tự đóng ----
 			banMoi(s, dung, re0, re1);

@@ -26,7 +26,7 @@ import net.minecraft.server.level.ServerLevel;
  * Sao lưu chỉ phần thay đổi. Tệp không đổi (cùng cỡ và giờ sửa) không cần đọc lại; tệp đổi được cắt khối 64 KB,
  * chỉ khối có mã băm mới được nén vào gói. Trong lúc đọc, Minecraft vẫn chạy bình thường, chỉ tạm ngừng ghi đĩa.
  */
-final class Backup {
+public final class Backup {
 	private static final Path DIR = Path.of(System.getProperty("java.io.tmpdir"), "quantri");
 	private static final List<String> EXTRA = List.of("ops.json", "whitelist.json", "banned-players.json", "banned-ips.json", "usercache.json");
 	private static final int MAX_PACKS_IDLE = 30;
@@ -92,6 +92,14 @@ final class Backup {
 		}
 	}
 
+	/** Lần chụp gần nhất đã nằm hẳn trên đĩa. Chỉ được đặt sau khi mọi việc ghi đĩa của lần chụp ấy xong. */
+	static volatile long chupXong = System.nanoTime() - 3_600_000_000_000L;
+
+	/** Trong 6 phút vừa rồi đã có lần chụp ghi hết thế giới ra đĩa. */
+	public static boolean vuaChup() {
+		return System.nanoTime() - chupXong < 360_000_000_000L;
+	}
+
 	/** null = máy farm đang dán hoặc gỡ, chưa chụp gì. Hỏi và chụp trong cùng một việc của luồng game nên không chen được lượt mới. */
 	private Long thuChup() throws Exception {
 		CompletableFuture<Long> f = new CompletableFuture<>();
@@ -118,7 +126,10 @@ final class Backup {
 			}
 		});
 		Long stall = f.get(120, TimeUnit.SECONDS);
-		if (stall != null) ghi.get(120, TimeUnit.SECONDS); // game đã chạy tiếp; ở đây mới đợi ổ đĩa
+		if (stall != null) {
+			ghi.get(120, TimeUnit.SECONDS); // game đã chạy tiếp; ở đây mới đợi ổ đĩa
+			chupXong = System.nanoTime();
+		}
 		return stall;
 	}
 

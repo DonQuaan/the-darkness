@@ -3,6 +3,7 @@ package dqlinh;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dqboss.BossApi;
 import dqchung.CongTac;
+import dqchung.DonDung;
 import dqchung.Guc;
 import dqchung.HoSo;
 import dqchung.LenhChoi;
@@ -60,6 +61,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /** Chiêu của món đã qua Thức I. Hồi chiêu và mọi hiệu lực chỉ nằm trong RAM. */
 final class Chieu {
@@ -75,6 +78,9 @@ final class Chieu {
 	private static final boolean CO_MCE = FabricLoader.getInstance().isModLoaded("mcendgame");
 	/** Số nhịp hồi trừ đi mỗi nhịp; chỉ bài thử đặt khác 1. */
 	static int tocDoThu = 1;
+	private static final Logger LOG = LoggerFactory.getLogger("dqlinh");
+	/** Đã báo một lần là mixin của DonDung không áp. */
+	private static boolean daBao;
 	/** Cho bài thử: lời từ chối gần nhất của dung(). */
 	static String loiCuoi = "";
 
@@ -294,8 +300,17 @@ final class Chieu {
 		vuKhiChieu = vuKhi;
 		try {
 			e.damageCooldownTime = 0;
+			DonDung.ep(e, p, dame); // MCEndgame: đòn ra đúng dame dù đồ có chỉ số tăng sát thương
+			// số chia trước chỉ còn tác dụng khi mixin của DonDung không áp được (MCEndgame đổi hàm)
+			float mau = e.getHealth() + e.getAbsorptionAmount();
 			e.hurtServer(w, new DamageSource(kieu, null, p), CO_MCE ? (float) (dame / heSoThuoc(p)) : dame);
+			// đòn bị đỡ hay né cũng không đi qua tinh(), nên chỉ báo khi quái mất máu thật
+			if (CO_MCE && !daBao && DonDung.conCho() && e.getHealth() + e.getAbsorptionAmount() < mau) {
+				daBao = true;
+				LOG.warn("Chieu: don trung ma khong ep duoc so truoc giap (MCEndgame doi ham?), sat thuong chieu co the sai");
+			}
 		} finally {
+			DonDung.thoi();
 			dangChieu = false;
 			vuKhiChieu = ItemStack.EMPTY;
 		}
@@ -471,7 +486,7 @@ final class Chieu {
 			Integer het = CHO_LAP.get(p.getUUID());
 			if (het != null && nay < het && nguon.getDirectEntity() == p && laQuai(e)) {
 				CHO_LAP.remove(p.getUUID());
-				// MCEndgame: "nhan" là số đã tính xong trước giáp, "goc" là số đưa vào (bị bỏ qua)
+				// MCEndgame bỏ qua "goc"; "nhan" là số trước giáp, chưa qua HeSoMoi và SatThuong, bằng 0 khi đòn bị đỡ
 				LAP.add(new Lap(p, e, CO_MCE ? nhan : goc, MonLinh.vuKhi(p, nguon).copy(), nay + 11));
 			}
 		}
@@ -508,7 +523,10 @@ final class Chieu {
 		for (Lap l : List.copyOf(LAP)) {
 			if (nay < l.luc) continue;
 			LAP.remove(l);
-			if (l.nan.isAlive() && l.p.isAlive() && !Guc.dangGuc(l.p) && l.nan.level() == l.p.level()) don(l.p, l.nan, l.dame, l.vuKhi);
+			if (l.nan.isAlive() && l.p.isAlive() && !Guc.dangGuc(l.p) && l.nan.level() == l.p.level()) {
+				DonDung.lap(l.nan, l.p, l.vuKhi);
+				don(l.p, l.nan, l.dame, l.vuKhi);
+			}
 		}
 	}
 

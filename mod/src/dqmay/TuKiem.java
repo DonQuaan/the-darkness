@@ -43,6 +43,7 @@ final class TuKiem {
 	static void lenh(CommandDispatcher<CommandSourceStack> d) {
 		if (!BAT) return;
 		mauGia();
+		TuKiemXuong.mauGia();
 		ServerTickEvents.END_SERVER_TICK.register(TuKiem::tick);
 		d.register(Commands.literal("dqmay-tukiem").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 			.executes(c -> {
@@ -91,12 +92,12 @@ final class TuKiem {
 		}
 	}
 
-	private static boolean coWaystones() {
+	static boolean coWaystones() {
 		return net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("waystones");
 	}
 
 	/** Có cột dịch chuyển mang tên này, dùng chung, và người chưa từng chạm vào nó cũng thấy trong danh sách. */
-	private static boolean coCot(MinecraftServer s, String ten) {
+	static boolean coCot(MinecraftServer s, String ten) {
 		return net.blay09.mods.waystones.api.WaystonesAPI.getAllWaystones(s).stream().anyMatch(c -> c.getName().getString().equals(ten) && c.getVisibility() == net.blay09.mods.waystones.api.WaystoneVisibility.GLOBAL
 			&& net.blay09.mods.waystones.core.WaystoneIndexManager.getTargets(net.fabricmc.fabric.api.entity.FakePlayer.get(s.overworld())).stream().anyMatch(d -> d.getWaystoneUid().equals(c.getWaystoneUid())));
 	}
@@ -149,7 +150,9 @@ final class TuKiem {
 			viec.clear();
 			Canh.giaMspt = -1;
 			Canh.giaGio = -1;
+			LongQuai.giaNguoi = -1;
 			CongTac.dat("g5.may", true);
+			CongTac.dat("may", false);
 			CauHinh.doc();
 		}
 	}
@@ -561,6 +564,9 @@ final class TuKiem {
 		lam(() -> {
 			Khoi.trongHop(w, new Khoi(DX + 2, DY, DZ + 2).hop(A.offset(-1, 0, -1))).forEach(Entity::discard);
 			dungNen(w);
+			// sàn đá ở y 199, hỏi từ sát trần: phải tìm được dù cách hơn 384 khối
+			BlockPos sat = new BlockPos(A.getX() + 10, w.getMaxY() - 2, A.getZ() + 3), cho = Viec.choGan(w, EntityTypes.ARMOR_STAND.create(w, EntitySpawnReason.COMMAND), sat);
+			xem("tim cho dung tu y " + sat.getY() + " xuong san y 199: " + (cho == null ? "khong thay" : "y " + cho.getY()), cho != null && cho.getY() == A.getY());
 		});
 		viec.add(new BooleanSupplier() {
 			int t;
@@ -638,6 +644,7 @@ final class TuKiem {
 		lam(() -> quayDoi(s, w));
 		daoMach(w, false, "tat g5.veinminer: dao mot ra mot");
 		daoMach(w, true, "bat g5.veinminer: dao mot khoi vo ca mach");
+		TuKiemXuong.kichBan(s, w, TuKiem::xem, TuKiem::lam, TuKiem::doi);
 		lam(() -> {
 			xem("hoan tac sau g5 khop 100%", khop(truoc, chup(w)));
 			// để lại một máy cho bước khởi động lại

@@ -479,6 +479,16 @@ final class TuKiemCoSuDao {
 		lam("dao het", () -> {
 			// nhiều lượt trong một nhịp: bỏ khoảng cách lượt cho đoạn này
 			CauHinh.cachLuot = 0;
+			// B luôn bấm ngay sau A, rơi vào nhịp chờ chung của hố: không tính lượt nhưng vẫn có công ở lớp đó
+			int daCo = v.tim.size();
+			boolean aDuoc = HoKhai.quet(a.get(), d);
+			CauHinh.cachLuot = 10;
+			boolean bDuoc = HoKhai.quet(b.get(), d);
+			int dem = HoKhai.luotDo(d);
+			CauHinh.cachLuot = 0;
+			for (int i = 0; i < 40 && v.tim.size() == daCo; i++) HoKhai.quet(a.get(), d);
+			kiem("B bam trong nhip cho cua A: khong tinh luot, van co cong o lop do", aDuoc && !bDuoc && dem == 1 && v.tim.size() == daCo + 1
+				&& List.copyOf(v.tim.values()).getLast().contains(b.get().getUUID()), dem + " " + daCo + " -> " + v.tim.size());
 			for (int i = 0; i < 40 && HoKhai.lopQuet(d) > 1; i++) HoKhai.quet(a.get(), d);
 			boolean truoc = hoGan(a.get()) == d && HoKhai.lopCon(d) == 1;
 			v.tt = SoSu.TrangThai.XONG;

@@ -146,7 +146,11 @@ final class HoKhai {
 			l.ai.clear();
 		}
 		int now = DqCoSu.may.getTickCount();
-		if (now - l.luc < CauHinh.cachLuot) return false;
+		if (now - l.luc < CauHinh.cachLuot) {
+			// nhịp chờ tính chung cho cả hố: người cùng quét mà luôn bấm sau người kia vài tick vẫn phải có công ở lớp đang dở
+			if (l.dem > 0) l.ai.put(p.getUUID(), p);
+			return false;
+		}
 		l.luc = now;
 		l.dem++;
 		l.ai.put(p.getUUID(), p);

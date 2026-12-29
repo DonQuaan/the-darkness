@@ -47,6 +47,27 @@ final class Cot {
 		m.cotId = null;
 	}
 
+	/** Dời máy: chỉ xoá cột của chính máy; cột người chơi tự đặt trong hộp cũ thì để nguyên. */
+	static void goRieng(ServerLevel w, So.May m) {
+		if (!CO || m.cotId == null) return;
+		try {
+			Ws.goRieng(w, m.cotId);
+		} catch (RuntimeException | LinkageError e) {
+			DqMay.LOG.error("[May] khong xoa duoc cot dich chuyen cua {}", m.id, e);
+		}
+		m.cotId = null;
+	}
+
+	/** Đặt lại tên cột theo tên máy: lúc máy cũ còn đó thì cột mới phải mang số 2 ở cuối. */
+	static void doiTen(ServerLevel w, So.May m) {
+		if (!CO || m.cotId == null) return;
+		try {
+			Ws.ten(w, m.cotId, Mau.tenHien(m.ten));
+		} catch (RuntimeException | LinkageError e) {
+			DqMay.LOG.error("[May] khong doi duoc ten cot dich chuyen cua {}", m.id, e);
+		}
+	}
+
 	/** Lớp riêng để server không có Waystones không phải nạp lớp của mod đó. */
 	private static final class Ws {
 		static String dat(ServerLevel w, BlockPos p, String ten) {
@@ -69,11 +90,29 @@ final class Cot {
 			MinecraftServer s = w.getServer();
 			var bo = WaystonesAPI.getAllWaystones(s).stream().filter(c -> c.getWaystoneUid().toString().equals(m.cotId)
 				|| c.getDimension() == w.dimension() && moiThem(m, nen, c.getPos())).toList();
-			for (Waystone c : bo) {
-				WaystonesAPI.removeWaystoneFromDatabase(s, c);
-				WaystoneIndexManager.waystoneRemoved(c);
-				WaystoneSyncManager.sendWaystoneRemovalToAll(s, c, true);
-			}
+			bo.forEach(c -> xoa(s, c));
+		}
+
+		static void goRieng(ServerLevel w, String id) {
+			MinecraftServer s = w.getServer();
+			WaystonesAPI.getAllWaystones(s).stream().filter(c -> c.getWaystoneUid().toString().equals(id)).toList().forEach(c -> xoa(s, c));
+		}
+
+		static void ten(ServerLevel w, String id, String ten) {
+			MinecraftServer s = w.getServer();
+			var kho = SavedDataWaystonesStore.get(s);
+			Waystone c = kho.getWaystoneById(UUID.fromString(id)).orElseThrow();
+			String moi = ten;
+			for (int i = 2; kho.findWaystoneByName(moi).filter(k -> !k.getWaystoneUid().equals(c.getWaystoneUid())).isPresent(); i++) moi = ten + " " + i;
+			((MutableWaystone) c).setName(Component.literal(moi));
+			kho.updateWaystone(c);
+			WaystoneSyncManager.sendWaystoneUpdateToAll(s, c);
+		}
+
+		private static void xoa(MinecraftServer s, Waystone c) {
+			WaystonesAPI.removeWaystoneFromDatabase(s, c);
+			WaystoneIndexManager.waystoneRemoved(c);
+			WaystoneSyncManager.sendWaystoneRemovalToAll(s, c, true);
 		}
 
 		private static boolean moiThem(So.May m, Khoi nen, BlockPos p) {

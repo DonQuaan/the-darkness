@@ -22,10 +22,14 @@
     "LootrApiMixin",
     "LostRelicsMixin",
     "NaturalSpawnerMixin",
+    "PlayerChunkSenderMixin",
+    "RoguelikePhongMixin",
     "RangedAttackGoalMixin",
     "RangedBowAttackGoalMixin",
     "ServerLevelMixin",
     "SpawnStateMixin",
+    "KhuonMixin",
+    "KhuonNguonMixin",
     "TickKhoiMixin"
   ],
   "injectors": {

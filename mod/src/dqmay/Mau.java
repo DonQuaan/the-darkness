@@ -113,6 +113,16 @@ record Mau(String ten, JsonObject tt, Khoi khoi) {
 		return thongTin().get(ten) instanceof JsonObject o && (o.has("canQuai") && o.get("canQuai").getAsBoolean() || o.has("chiSinh"));
 	}
 
+	/** Máy có lồng quái chạy cả khi không ai đứng gần ("chayXa"). */
+	static boolean chayXa(String ten) {
+		return thongTin().get(ten) instanceof JsonObject o && o.has("chayXa") && o.get("chayXa").getAsBoolean();
+	}
+
+	/** Phần "xuong" (xem Xuong), null nếu máy chạy bằng đá đỏ. */
+	static JsonObject xuong(String ten) {
+		return thongTin().get(ten) instanceof JsonObject o && o.has("xuong") ? o.getAsJsonObject("xuong") : null;
+	}
+
 	/** Ba dòng biển "bien"; null nếu không khai. */
 	String[] bien() {
 		if (!tt.has("bien") || tt.get("bien").isJsonNull()) return null;

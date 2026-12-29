@@ -62,6 +62,18 @@ final class PhanThuong {
 	// ---------- Chia ----------
 	/** duoc: những người có phần. cong: những người đủ công thật (tính "dìu bạn mới"). trongRaid: giữ cách chia cũ. */
 	static void trao(LoaiBoss l, ServerLevel w, Vec3 cho, Set<UUID> duoc, Set<UUID> cong, boolean trongRaid) {
+		quaRaid = trongRaid;
+		try {
+			chia(l, w, cho, duoc, cong, trongRaid);
+		} finally {
+			quaRaid = false;
+		}
+	}
+
+	/** Đang chia quà của boss trong raid: món quà vào kho chiến lợi phẩm nếu có. */
+	private static boolean quaRaid;
+
+	private static void chia(LoaiBoss l, ServerLevel w, Vec3 cho, Set<UUID> duoc, Set<UUID> cong, boolean trongRaid) {
 		boolean moi = !trongRaid && CongTac.bat("g10");
 		Set<UUID> lanDau = duoc.stream().filter(u -> !SoTran.daHa(l, u)).collect(Collectors.toSet());
 		// Có bạn đủ công hạ lần đầu thì cả đội được quà đủ. Phải chơi từ 1 giờ: server không xác thực tài khoản, tên mới ai cũng tạo được.
@@ -215,6 +227,7 @@ final class PhanThuong {
 	}
 
 	static void dua(ServerPlayer p, ItemStack s) {
+		if (quaRaid && RaidApi.khoRaid.test(p, s)) return;
 		if (p.getInventory().add(s) && s.isEmpty()) return;
 		ItemEntity e = new ItemEntity(p.level(), p.getX(), p.getY() + 0.3, p.getZ(), s);
 		e.setTarget(p.getUUID()); // túi đầy: rơi dưới chân, chỉ mình người đó nhặt được

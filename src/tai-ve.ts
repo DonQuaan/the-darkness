@@ -16,8 +16,9 @@ const TAI_XUONG = /\/([\w.+-]+\.(?:bat|ps1|mrpack|zip|jar|litematic))$/;
 
 export default {
 	async fetch(request: Request, env: EnvTai): Promise<Response> {
-		if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405, headers: { allow: "GET, HEAD" } });
 		const url = new URL(request.url);
+		// POST duy nhất được đi qua: nút nạp thêm công trình; không thân, không đầu nào của người gọi ngoài IP
+		if (request.method !== "GET" && request.method !== "HEAD" && !(request.method === "POST" && url.pathname === "/bd/nap")) return new Response(null, { status: 405, headers: { allow: "GET, HEAD" } });
 		if (url.protocol === "http:" && url.hostname.endsWith(".example.com")) { // file cài phải đi qua https để không bị tráo giữa đường
 			url.protocol = "https:";
 			return Response.redirect(url.href, 301);

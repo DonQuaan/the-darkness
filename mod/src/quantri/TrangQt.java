@@ -84,14 +84,19 @@ final class TrangQt {
 
 	/**
 	 * Máy farm đang được dán hoặc gỡ (mã máy), null nếu rảnh: việc đó chạy nhiều tick sau khi lệnh đã trả lời. Luồng chính.
-	 * Đọc thẳng dqmay.Viec.dang vì mod đó chưa có cửa hỏi; bên đó đổi tên thì bài tự kiểm báo.
+	 * Đọc thẳng dqmay.Viec.dang và dqmay.Doi.dang vì mod đó chưa có cửa hỏi; bên đó đổi tên thì bài tự kiểm báo.
 	 */
 	static String mayDangLam() {
 		if (!FabricLoader.getInstance().isModLoaded("dqmay")) return null;
 		try {
 			Object viec = truong(Class.forName("dqmay.Viec"), "dang").get(null);
+			String ten = "may";
+			if (viec == null) { // dời máy: đồ đi từ kho này sang kho kia, bản lưu không được chụp ở giữa
+				viec = truong(Class.forName("dqmay.Doi"), "dang").get(null);
+				ten = "cu";
+			}
 			if (viec == null) return null;
-			Object may = truong(viec.getClass(), "may").get(viec);
+			Object may = truong(viec.getClass(), ten).get(viec);
 			return (String) truong(may.getClass(), "id").get(may);
 		} catch (ReflectiveOperationException e) {
 			Bridge.LOG.warn("Khong hoi duoc dqmay dang lam gi: {}", e.toString());

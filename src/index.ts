@@ -3,6 +3,7 @@ import { version as BAN } from "../package.json";
 import BANDO_HTML from "./bando.html";
 import { baoCapNhat } from "./caidat";
 import CONGTRINH from "./congtrinh.json";
+import { KIEU, SoPhien, type Dau, type Noi } from "./duongham";
 import PANEL_HTML from "./panel.html";
 
 interface Env {
@@ -58,6 +59,7 @@ function keepSaved(list: Saved[], days: number, now: number): Saved[] {
 // Cài đặt chỉnh từ trang quản trị; áp dụng ở lần bật kế tiếp
 const DEFAULTS = {
 	autosave: true, autosaveMinutes: 3, idleHours: 48, autoWake: true,
+	noiLai: false, // đường hầm nối lại được (kiểu dq2); tắt thì client mới cũng đi kiểu cũ và giữ hạn chờ của game gốc
 	difficulty: "normal", maxPlayers: 10, viewDistance: 8, simulationDistance: 6,
 	motd: "Server ban be", whitelist: false,
 	gamemode: "survival", forceGamemode: false, allowFlight: true, spawnProtection: 0,
@@ -84,6 +86,7 @@ function cleanSettings(input: unknown, base: Settings): Settings {
 		autosaveMinutes: int(v.autosaveMinutes, 1, 120, base.autosaveMinutes),
 		idleHours: int(v.idleHours, 0, 720, base.idleHours),
 		autoWake: bool(v.autoWake, base.autoWake),
+		noiLai: bool(v.noiLai, base.noiLai),
 		difficulty: pick(v.difficulty, ["peaceful", "easy", "normal", "hard"], base.difficulty),
 		maxPlayers: int(v.maxPlayers, 1, 20, base.maxPlayers),
 		viewDistance: int(v.viewDistance, 4, 16, base.viewDistance),
@@ -118,7 +121,7 @@ const BRIDGE_PORT = 8081; // mod quantri trong server
 const GAME_PORT = 25565;
 const MAX_TUNNELS = 60;
 const HISTORY = 200;
-const ADMIN_PATHS = ["log", "logfile", "members", "member", "cmd", "check", "history", "stats", "rules", "mods", "settings", "backups", "kho", "kho/chuyen", "kho/banluu", "kho/hoantac", "dotkich", "bando", "bando/tam", "bando/o", "bando/nhiet", "bando/diem", "bando/may", "may", "congtac", "sodo"].map((n) => "/api/" + n);
+const ADMIN_PATHS = ["log", "logfile", "members", "member", "cmd", "check", "history", "stats", "rules", "mods", "settings", "backups", "kho", "kho/chuyen", "kho/banluu", "kho/hoantac", "dotkich", "bando", "bando/tam", "bando/o", "bando/nhiet", "bando/diem", "bando/may", "bando/so", "bando/nap", "bando/ct", "bando/ds", "may", "congtac", "sodo"].map((n) => "/api/" + n);
 // kiểm đầu vào của kho đồ, raid và bản đồ
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CHIEU = /^[a-z0-9_.-]{1,64}:[a-z0-9_./-]{1,64}$/;
@@ -148,11 +151,11 @@ function yeuCauMay(b: Record<string, unknown> | null): { than: Record<string, un
 
 // ---------- Bản đồ ----------
 // việc (đuôi đường dẫn) -> đường của mod
-const MOD_BANDO: Record<string, string> = { quet: "/bando", tam: "/bando/tam", o: "/bando/o", nhiet: "/bando/nhiet", diem: "/bando/diem", may: "/may" };
+const MOD_BANDO: Record<string, string> = { quet: "/bando", tam: "/bando/tam", o: "/bando/o", nhiet: "/bando/nhiet", diem: "/bando/diem", may: "/may", so: "/bando/so", nap: "/bando/nap", ct: "/bando/ct", ds: "/bando/ds" };
 // người lạ xem bản đồ: mỗi câu trả lời dùng lại một lúc (ms), số lần thật sự hỏi server bị chặn theo cửa sổ 10 giây
-const TUOI_BANDO: Record<string, number> = { status: 5000, tam: 10_000, o: 20_000, nhiet: 10_000, diem: 10_000, quet: 5000, may: 10_000 };
+const TUOI_BANDO: Record<string, number> = { status: 5000, tam: 10_000, o: 20_000, nhiet: 10_000, diem: 10_000, quet: 5000, may: 10_000, so: 3000, ct: 10_000, ds: 30_000 };
 // ô bản đồ đi theo loạt tới 80 cái mỗi khung nhìn (kể cả ô chưa ai tới và lần hỏi lại) nên đếm riêng, khỏi ăn hết lượt của tâm, danh sách, điểm bấm
-const LUOT = { o: { ip: 400, chung: 1200 }, khac: { ip: 200, chung: 500 } };
+const LUOT = { o: { ip: 400, chung: 1200 }, khac: { ip: 200, chung: 500 }, nap: { ip: 5, chung: 30 } };
 const NHO_BANDO = 400;
 const CT_JSON = JSON.stringify(CONGTRINH);
 // cùng hình với cai-dat/favicon.svg (trang tải)
@@ -163,9 +166,15 @@ const CSP_BANDO = "default-src 'self'; script-src 'unsafe-inline'; style-src 'un
 function thamSoBanDo(viec: string, q: URLSearchParams): Record<string, unknown> | null {
 	if (viec === "tam") return {};
 	if (viec === "may") return { viec: "ds" };
+	if (viec === "ds") return {};
 	const chieu = q.get("chieu") ?? "";
+	if (viec === "so" && !chieu) return {};
 	if (!CHIEU.test(chieu)) return null;
-	if (viec === "nhiet") return { chieu };
+	if (viec === "nhiet" || viec === "so") return { chieu };
+	if (viec === "ct") {
+		const muc = soNguyen(q.get("muc"), 0, 1), tx = soNguyen(q.get("tx"), -8000, 8000), tz = soNguyen(q.get("tz"), -8000, 8000);
+		return muc === null || tx === null || tz === null ? null : { chieu, muc, tx, tz };
+	}
 	if (viec === "o") {
 		const buoc = Number(q.get("buoc"));
 		if (![16, 32, 64].includes(buoc)) return null;
@@ -178,6 +187,24 @@ function thamSoBanDo(viec: string, q: URLSearchParams): Record<string, unknown> 
 	if (viec === "diem") return { chieu, x, z };
 	const r = soNguyen(q.get("r"), 1, 8000), tu = soNguyen(q.get("tu") ?? "0", 0, 6000);
 	return r === null || tu === null ? null : { chieu, x, z, r, tu };
+}
+/** Nút nạp thêm công trình. Không ghi chiều = để server chọn (công khai) hoặc mọi chiều (quản trị). Sai thì null. */
+function thamSoNap(b: Record<string, unknown>, congKhai: boolean): Record<string, unknown> | null {
+	const so = (v: unknown, lo: number, hi: number) => soNguyen(v === undefined || v === null ? null : String(v), lo, hi);
+	const p: Record<string, unknown> = {};
+	if (!congKhai && b.viec === "dung") return { viec: "dung" };
+	if (b.chieu) {
+		if (typeof b.chieu !== "string" || !CHIEU.test(b.chieu)) return null;
+		p.chieu = b.chieu;
+	}
+	if (b.x !== undefined || b.z !== undefined) {
+		p.x = so(b.x, -30_000_000, 30_000_000);
+		p.z = so(b.z, -30_000_000, 30_000_000);
+		if (p.x === null || p.z === null) return null;
+	}
+	if (congKhai) return p;
+	const r = so(b.r, 1, 100_000);
+	return r === null ? null : { ...p, viec: "chay", r };
 }
 /**
  * Máy farm cho lớp bản đồ: chỉ giữ thứ người xem cần (không mã máy, người đặt, số đo). Máy đang dán hoặc gỡ thì chưa hiện.
@@ -227,6 +254,7 @@ export default {
 export class McServer extends DurableObject<Env> {
 	private busy = false;
 	private tunnels = 0;
+	private phien = new SoPhien((dau) => this.closing || this.tunnels >= MAX_TUNNELS ? null : this.noiGame(dau));
 	private coloDO: Promise<string> | null = null; // xem noiChay()
 	private closing = false; // đang lưu để tắt: không nhận thêm người vào
 	private dangTai?: ExecProcess; // lượt "Tải thế giới hiện tại" đang chạy
@@ -290,12 +318,17 @@ export class McServer extends DurableObject<Env> {
 	}
 
 	// ---------- Bản đồ cho bạn bè (không cần khoá) ----------
-	/** Chỉ GET, luôn ép congKhai ở đây (mod coi thiếu cờ là quản trị), không đánh thức server, lỗi nội bộ không lộ ra ngoài. */
+	/** Chỉ GET (trừ nút nạp thêm), luôn ép congKhai ở đây (mod coi thiếu cờ là quản trị), không đánh thức server, lỗi nội bộ không lộ ra ngoài. */
 	private async banDoCongKhai(request: Request, url: URL): Promise<Response> {
-		if (request.method !== "GET") return json({ error: "chỉ GET" }, 405);
 		const viec = url.pathname.slice("/bd/".length), q = url.searchParams;
+		if (viec === "nap") return this.napChoKhach(request, q);
+		if (request.method !== "GET") return json({ error: "chỉ GET" }, 405);
 		if (!Object.hasOwn(TUOI_BANDO, viec)) return json({ error: "không tìm thấy" }, 404);
-		if (viec !== "status" && !this.ctx.container?.running) return json({ error: "server đang tắt" }, 503);
+		if (viec !== "status" && !this.ctx.container?.running) {
+			// trang hướng dẫn vẫn xem được danh sách của lần server chạy gần nhất
+			const cu = viec === "ds" ? await this.ctx.storage.get<Record<string, unknown>>("bandoDs") : undefined;
+			return cu ? json({ ...cu, ngu: true }) : json({ error: "server đang tắt" }, 503);
+		}
 		let p: Record<string, unknown> | null = {};
 		let tu = 0;
 		if (viec === "quet") {
@@ -323,10 +356,38 @@ export class McServer extends DurableObject<Env> {
 			const data = await muc.tra;
 			if (data.cho) this.nho.delete(khoa); // ô chưa tính xong: lần sau hỏi lại
 			if (viec === "may") return json(mayChoBanDo(data, true));
+			if (viec === "ds") await this.nhoDs(data, now);
 			return json(viec === "quet" && Array.isArray(data.ds) ? { ...data, ds: data.ds.slice(tu) } : data);
 		} catch {
 			this.nho.delete(khoa);
 			return json({ error: "chưa lấy được bản đồ, thử lại sau vài giây" }, 503);
+		}
+	}
+
+	private lucDs = 0; // -1 = đã bỏ bản cất
+
+	/** Cất danh sách cho lúc server tắt, thưa nhất 5 phút một lần. Chủ server tắt phần xem trước thì bỏ luôn bản cất. */
+	private async nhoDs(data: Record<string, unknown>, now: number) {
+		if (data.mo ? now - this.lucDs < 300_000 : this.lucDs < 0) return;
+		if (data.mo && !(data.ct as unknown[] | undefined)?.length) return; // sổ chưa đọc xong: giữ bản cất cũ
+		this.lucDs = data.mo ? now : -1;
+		if (data.mo) await this.ctx.storage.put("bandoDs", { ...data, luc: now }).catch(() => {});
+		else await this.ctx.storage.delete("bandoDs");
+	}
+
+	/** Người lạ bấm nạp thêm: không đánh thức server. Trần mỗi lô, giãn cách và gộp yêu cầu trùng nằm ở mod (cả server chung một lượt); ở đây chỉ chặn bấm dồn. */
+	private async napChoKhach(request: Request, q: URLSearchParams): Promise<Response> {
+		if (request.method !== "POST") return json({ error: "chỉ POST" }, 405);
+		if (!this.ctx.container?.running) return json({ error: "Server đang tắt nên chưa quét được. Khi có người bật server thì bấm lại.", ngu: true }, 503);
+		const p = thamSoNap(Object.fromEntries(q), true);
+		if (!p) return json({ error: "tham số bản đồ không hợp lệ" }, 400);
+		if (!this.conLuot("nap", request.headers.get("cf-connecting-ip") ?? "", Date.now())) return json({ error: "Bấm nhanh quá, chờ vài giây rồi bấm lại." }, 429);
+		try {
+			const tra = await this.bridge<Record<string, unknown>>(MOD_BANDO.nap!, { ...p, congKhai: true }, 10_000);
+			if (tra.ok) for (const k of this.nho.keys()) if (k.startsWith("so")) this.nho.delete(k);
+			return json(tra);
+		} catch {
+			return json({ error: "Server chưa trả lời, thử lại sau vài giây." }, 503);
 		}
 	}
 
@@ -495,12 +556,21 @@ export class McServer extends DurableObject<Env> {
 			case "/api/bando/tam":
 			case "/api/bando/o":
 			case "/api/bando/nhiet":
-			case "/api/bando/diem": {
+			case "/api/bando/diem":
+			case "/api/bando/so":
+			case "/api/bando/ct":
+			case "/api/bando/ds": {
 				if (request.method !== "GET") return json({ error: "chỉ GET" }, 405);
 				const viec = path.split("/")[3] ?? "quet";
 				const p = thamSoBanDo(viec, url.searchParams);
 				if (!p) return json({ error: viec === "quet" ? "vùng quét không hợp lệ (bán kính tối đa 8000)" : "tham số bản đồ không hợp lệ" }, 400);
 				return json(await this.bridge(MOD_BANDO[viec]!, p));
+			}
+			case "/api/bando/nap": {
+				if (request.method !== "POST") return json({ error: "chỉ POST" }, 405);
+				const p = thamSoNap(body ?? {}, false);
+				if (!p) return json({ error: "phạm vi nạp thêm không hợp lệ" }, 400);
+				return json(await this.bridge(MOD_BANDO.nap!, p));
 			}
 			case "/api/bando/may":
 				if (request.method !== "GET") return json({ error: "chỉ GET" }, 405);
@@ -523,6 +593,10 @@ export class McServer extends DurableObject<Env> {
 				if (typeof khoa !== "string" || !/^[a-z0-9.]{1,40}$/.test(khoa) || typeof bat !== "boolean") return json({ error: "công tắc không hợp lệ" }, 400);
 				const tra = await this.viecGhiSo(`${bat ? "bật" : "tắt"} công tắc ${khoa}`, "/congtac", { khoa, bat });
 				this.nho.clear(); // đổi luật bản đồ công khai thì không trả ô đã nhớ theo luật cũ
+				if (khoa === "bandomo" || khoa === "napthem") {
+					await this.ctx.storage.delete("bandoDs");
+					this.lucDs = 0;
+				}
 				return tra;
 			}
 			case "/api/sodo": {
@@ -584,8 +658,10 @@ export class McServer extends DurableObject<Env> {
 		if (goi !== "du") console.log("nguoi vao thieu mod:", goi.slice(0, 80));
 		const c = this.ctx.container;
 		if (!c) return json({ error: "không có container" }, 503);
-		if (this.closing) return json({ error: "server đang tắt" }, 503);
-		if (this.tunnels >= MAX_TUNNELS) return json({ error: "quá nhiều kết nối" }, 429);
+		// kiểu 2: có thể là nối lại một phiên đang chơi, nên hai câu hỏi dưới đây để dành tới lúc mở phiên mới
+		const kieu2 = (await this.settings()).noiLai && (request.headers.get("sec-websocket-protocol") ?? "").split(",").some((x) => x.trim() === KIEU);
+		if (!kieu2 && this.closing) return json({ error: "server đang tắt" }, 503);
+		if ((kieu2 ? this.phien.choChao : this.tunnels) >= MAX_TUNNELS) return json({ error: "quá nhiều kết nối" }, 429);
 		// đo đường đi: người chơi vào Cloudflare ở sân bay nào, Durable Object đang chạy ở đâu (chỉ mã sân bay, không ghi IP);
 		// nơi container chạy là dòng [vi-tri] trong log của server
 		const coloNguoi = (request.cf as { colo?: string } | undefined)?.colo ?? "?";
@@ -593,6 +669,28 @@ export class McServer extends DurableObject<Env> {
 		const [client, ws] = Object.values(new WebSocketPair()) as [WebSocket, WebSocket];
 		ws.binaryType = "arraybuffer";
 		ws.accept();
+		if (kieu2) {
+			this.phien.vao(ws);
+			return new Response(null, { status: 101, webSocket: client, headers: { "sec-websocket-protocol": KIEU } });
+		}
+		// gói client cũ: một WebSocket là một phiên
+		const dau: Dau = {
+			send: (b) => ws.send(b),
+			cho: async () => undefined,
+			dong: () => { try { ws.close(1000); } catch { /* đã đóng */ } },
+		};
+		const noi = this.noiGame(dau);
+		ws.addEventListener("message", (e) => {
+			if (e.data instanceof ArrayBuffer) noi.nhan(new Uint8Array(e.data));
+			else noi.dong();
+		});
+		ws.addEventListener("close", () => noi.dong());
+		ws.addEventListener("error", () => noi.dong());
+		return new Response(null, { status: 101, webSocket: client });
+	}
+
+	/** Phía game của một phiên: chờ server sẵn sàng, mở TCP tới container, chuyển byte hai chiều. */
+	private noiGame(dau: Dau): Noi {
 		this.tunnels++;
 		let open = true;
 		let writer: WritableStreamDefaultWriter<Uint8Array> | null = null;
@@ -604,40 +702,42 @@ export class McServer extends DurableObject<Env> {
 			open = false;
 			this.tunnels--;
 			onData?.();
-			try { ws.close(1000); } catch { /* đã đóng */ }
+			dau.dong();
 			socket?.close().catch(() => undefined);
 		};
-		ws.addEventListener("message", (e) => {
-			if (!(e.data instanceof ArrayBuffer)) return close();
-			const b = new Uint8Array(e.data);
-			if (writer) writer.write(b).catch(close);
-			else if (waiting.reduce((n, x) => n + x.length, b.length) > 65536) close();
-			else {
-				waiting.push(b);
-				onData?.();
-			}
-		});
-		ws.addEventListener("close", close);
-		ws.addEventListener("error", close);
 		this.ctx.waitUntil((async () => {
 			try {
 				if (!(await this.metrics())?.healthy) {
-					const first = await this.greet(ws, () => waiting, (f) => { onData = f; }, () => open);
+					const first = await this.greet(dau, () => waiting, (f) => { onData = f; }, () => open);
 					if (!first) return close();
 					waiting = [first];
 				}
 				if (!open) return; // client đã rớt trong lúc chờ: đừng mở nối TCP không ai đóng
-				socket = c.getTcpPort(GAME_PORT).connect("container:" + GAME_PORT);
+				socket = this.ctx.container!.getTcpPort(GAME_PORT).connect("container:" + GAME_PORT);
 				const w = socket.writable.getWriter();
 				for (const b of waiting) await w.write(b);
 				writer = w;
 				waiting = [];
 				const doc = docKhoi(socket.readable as ReadableStream<Uint8Array>);
-				for (let b = await doc(); b && open; b = await doc()) ws.send(b);
+				for (let b = await doc(); b && open; b = await doc()) {
+					dau.send(b);
+					await dau.cho();
+				}
 			} catch { /* mất kết nối */ }
 			close();
 		})());
-		return new Response(null, { status: 101, webSocket: client });
+		return {
+			nhan: (b) => {
+				if (!open) return;
+				if (writer) writer.write(b).catch(close);
+				else if (waiting.reduce((n, x) => n + x.length, b.length) > 65536) close();
+				else {
+					waiting.push(b);
+					onData?.();
+				}
+			},
+			dong: close,
+		};
 	}
 
 	/**
@@ -645,7 +745,7 @@ export class McServer extends DurableObject<Env> {
 	 * và họ được giữ ở màn hình đăng nhập (gửi gói hỏi định kỳ để game không báo hết giờ) cho tới khi vào được.
 	 * Trả về đúng phần đăng nhập ban đầu của client để chuyển cho server.
 	 */
-	private async greet(ws: WebSocket, chunks: () => Uint8Array[], listen: (f: (() => void) | null) => void, isOpen: () => boolean): Promise<Uint8Array | null> {
+	private async greet(ws: Pick<Dau, "send">, chunks: () => Uint8Array[], listen: (f: (() => void) | null) => void, isOpen: () => boolean): Promise<Uint8Array | null> {
 		const all = () => concat(chunks());
 		const packet = async (index: number): Promise<{ id: number; body: Uint8Array; end: number } | null> => {
 			const until = Date.now() + 15_000;
@@ -1204,7 +1304,11 @@ export class McServer extends DurableObject<Env> {
 				await this.ctx.storage.put("lastHealthy", now);
 				await this.boSuCoBat();
 				if (m.players > 0) await this.ctx.storage.put("lastActive", now);
-				const h = await this.bridge<{ draining: boolean }>("/health").catch(() => null);
+				const h = await this.bridge<{ draining: boolean; bandoDs?: boolean }>("/health").catch(() => null);
+				if (h?.bandoDs === false && this.lucDs >= 0) { // tắt công tắc bằng lệnh trong game: bỏ danh sách công trình đang cất
+					await this.ctx.storage.delete("bandoDs");
+					this.lucDs = -1;
+				}
 				if (h?.draining) {
 					viec = "luu";
 					await this.shutdown("drain");

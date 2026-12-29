@@ -14,7 +14,7 @@
   },
   "refillAfterDroppingLastItem": {
     "//": "Whether the main hand is refilled when its last item is dropped with the drop key.",
-    "value": true
+    "value": false
   },
   "refillBuckets": {
     "//": "Whether buckets are refilled. When disabled, a bucket that is emptied or filled stays in the hand instead of being swapped for another bucket from the inventory.",

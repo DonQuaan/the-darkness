@@ -122,6 +122,7 @@ body.khoa>#khoaman{display:flex!important;flex-direction:column;gap:10px;max-wid
 <label>Giữ bản lưu trong (ngày) <input type="number" name="keepDays" min="1" max="60"></label>
 <label>Tự tắt khi vắng người (giờ, 0 = không bao giờ) <input type="number" name="idleHours" min="0" max="720"></label>
 <label>Tự bật khi có người vào <input type="checkbox" name="autoWake"></label>
+<label>Nối lại khi rớt mạng (từ lượt vào kế tiếp, cần gói client mới) <input type="checkbox" name="noiLai"></label>
 <h2>Người chơi</h2>
 <label>Số người tối đa * <input type="number" name="maxPlayers" min="1" max="20"></label>
 <label>Chỉ cho người trong danh sách <input type="checkbox" name="whitelist"></label>
@@ -168,6 +169,11 @@ body.khoa>#khoaman{display:flex!important;flex-direction:column;gap:10px;max-wid
 </section>
 
 <section data-tab="Bản đồ"><h2>Bản đồ</h2>
+<div id="napthem"><div class="row"><select id="napchieu" aria-label="Chiều cần nạp"><option value="">Mọi chiều</option></select>
+<select id="napr" aria-label="Phạm vi nạp"><option value="6000">6.000 khối quanh tâm</option><option value="12000" selected>12.000 khối quanh tâm</option><option value="20000">20.000 khối quanh tâm</option><option value="30000">30.000 khối quanh tâm</option></select>
+<button id="napnut">Nạp thêm công trình và boss</button><button id="napdung" disabled>Dừng</button></div>
+<div id="napbar" class="bar" role="progressbar" aria-label="Tiến độ nạp" hidden><i></i></div>
+<p id="napmsg" role="status"></p><p id="napso" class="dim"></p></div>
 <iframe id="bando" data-src="/map?qt=1" title="Bản đồ thế giới"></iframe>
 </section>
 
@@ -865,12 +871,19 @@ const CONG_TAC = {
   'rune': 'Đá rune: dòng giảm sát thương (tối đa 30 %) và dòng sát thương vật lý có tác dụng. Tắt nếu mất cân bằng.',
   'g5.veinminer': 'Giữ Shift đào một quặng là rơi cả mạch.',
   'g5.may': 'Server quá nặng kéo dài thì tắt hết máy farm cùng lúc; máy bị ngắt hai lần trong tối thì nghỉ tới 6 giờ sáng. Tắt mục này, máy vẫn chạy và vẫn bị ngắt từng cái khi lag.',
+  'may': 'Nhóm máy farm chạy xa. Tắt mục này là tắt cả lồng chạy xa lẫn máy xưởng; máy cũ vẫn chạy như trước.',
+  'may.long': 'Lồng quái của máy farm vẫn sinh quái khi không ai đứng gần, miễn là có người đang chơi. Không ai chơi thì máy nghỉ, server vẫn tự ngủ.',
+  'may.xuong': 'Ruột của các máy bò, cừu, cà rốt vàng, sắt, ngọc Ender, phù thuỷ, canh biển, vườn: thu hoạch, chia ngăn, chế đồ. Tắt thì các máy đó đứng yên.',
   'g5.van': 'Van số quái mở lại sớm hơn sau khi server nhẹ bớt (dưới 38 ms mỗi tick thay vì 34).',
   'g5.itquai': 'Người đứng ở máy farm không cần quái thì quanh họ chỉ còn vài con quái, và máy quái, máy slime không bị van số quái chặn.', 'g7': 'Đồng hồ ngày đêm dừng khi vắng người hoặc ai cũng treo máy.',
   'g8': 'Độ khó theo số ngày từng người đã chơi.', 'g8.tui': 'Người mới được nhận túi đồ khởi đầu một lần.',
   'g9': 'Bớt đồ hiếm khi đứng mãi một chỗ giết quái.', 'g10': 'Dìu bạn đánh boss: boss bớt máu, quà lặp có giới hạn.',
   'g10.gopchung': 'Nhiều người góp chung lễ vật gọi boss.', 'g11.loc': 'Màn hình tiến độ (phím L) chỉ hiện cây Hành trình DQ, ẩn cây của game và của mod.',
   'toiuu': 'Các bản sửa cho đỡ tốn máy: thú ở xa mọi người chạy thưa, đồ rơi nằm yên chạy thưa, dơi và cá thử sinh so le, bốn mod Ender Zoology, Lootr, Lost Relics, Fighting Styles.', 'g12': 'Giáp mới chỉ có một dòng tốt, đổi được.',
+  'toiuu.khuon': 'Lấy khuôn công trình đã nâng cấp sẵn trong image: gặp công trình kiểu cũ lần đầu, server đứng khoảng 4 giây thay vì 25. Đổi mod mà chưa làm lại kho khuôn thì tắt.',
+  'toiuu.phong': 'Hầm Roguelike xây dần, mỗi nhịp tối đa 5 ms, thay vì 50 phòng một lúc. Đỡ khựng khi đi ra đất mới.',
+  'toiuu.nhipchunk': 'Gửi đất chậm lại cho người mạng rất yếu để đánh và mở rương không bị xếp hàng. Chỉ bật khi có người mạng dưới khoảng 150 KB mỗi giây; mạng khá hơn thì không lợi.',
+  'g3.dautruong': 'Đấu trường raid: mọi raid diễn ra trong một đấu trường riêng thay vì ngay tại làng.',
   'discord': 'Gửi tin lên Discord khi chuông sáng và khi có người rủ.', 'sodo': 'Ghi sổ đo (vào ra, phút chơi) để chỉnh game.',
   'khoaten': 'Khoá tên quản trị: quyền op chỉ bật ở máy đã xác nhận trong thẻ Thành viên. Tắt thì ai gõ đúng tên quản trị cũng có quyền op.',
   'tencongtrinh': 'Bước vào công trình thì hiện tên tiếng Việt, độ khó và giáp nên có.',
@@ -890,6 +903,13 @@ const CONG_TAC = {
   'maiam.khach': 'Khách lạ ghé ngồi bên lò và kể chuyện. Tắt thì không có khách mới ghé.',
   'cosu': 'Cổ Sử: server tìm phế tích có thật trên đĩa rồi viết lên đó các vụ án lịch sử; người chơi cầm chổi đào chứng cứ, luận đáp án và đào hòm. Tắt thì server như chưa có hệ này; vụ đã viết và phần thưởng đã nhận được giữ.',
   'cosu.phap': 'Cổ Pháp: đất quanh vụ đã khép chạy luật của nước xưa (tầm với, bước chân, đêm sáng, quái không tự sinh ngoài trời). Tắt thì mọi tác dụng được gỡ; lựa chọn luật được giữ.',
+  'cuudao': 'Cửu Đạo: mỗi việc người chơi vốn làm cho điểm vào một trong chín nghề, đủ điểm thì lên cảnh giới. Người chơi gõ /tuvi để khai mở. Tắt thì server như chưa có hệ này; điểm đã có được giữ.',
+  'cuudao.suc': 'Sức của cảnh giới và huyệt: sát thương, tim, thuộc tính. Tắt thì mất tác dụng, điểm vẫn tính.',
+  'cuudao.kiep': 'Độ kiếp, bài thử trước khi lên Trúc Cơ và Kim Đan. Tắt thì không mở được; Luyện Khí vẫn lên được.',
+  'cuudao.chany': 'Chân ý, khả năng riêng của chính đạo từ Kim Đan. Tắt thì không chạy; lựa chọn chính đạo được giữ.',
+  'dathat': 'Đất Biết Hát: mỗi vùng đất có một câu nhạc; người chơi đứng yên nghe, ghép thành bài rồi để server đàn, đất làm theo. Tắt thì server như chưa có hệ này; kho câu, bài và ô nhớ đã có được giữ.',
+  'dathat.ngam': 'Đóng dấu ô nhớ và đất ngân: đủ ba bài khác nhau thì đất nhớ mãi một việc. Tắt thì không đếm Ngấm và ô nhớ ngừng tác dụng; sổ được giữ.',
+  'dathat.behai': 'Bè hai: người thứ hai hoà giọng khi bạn đang đàn, hoà thuận thì tác dụng lâu hơn.',
   'boss15': 'Nhóm luật boss của bản 1.5. Tắt thì mọi mục boss15 bên dưới tắt theo.',
   'boss15.vang': 'Đánh boss: chết thì hồi sinh ở bệ cạnh sân (giường giữ nguyên), chỗ boss mọc cột dịch chuyển, boss không hồi máu khi sân vắng và chỉ đặt lại khi vắng đủ 5 phút. Không áp cho boss trong raid.',
   'boss15.khung': 'Khung trận boss 1.5: mọi đòn có vệt báo trước ít nhất 1,2 giây; đòn phép từ 18 sát thương trở lên bị giáp giảm như đòn thường. Áp cho mọi boss, cả boss trong raid.',
@@ -900,7 +920,8 @@ const CONG_TAC = {
   'congthuc': 'Ai vào server cũng được mở sẵn mọi công thức trong sổ công thức, không cần nhặt nguyên liệu trước. Tắt thì không trao thêm; công thức đã mở được giữ.',
   'gioihanlenh': 'Người có op gõ /fill, /setblock, /clone quá nhanh (quá số lệnh hoặc số khối mỗi giây) thì lệnh thừa bị từ chối. Console, khối lệnh và datapack không bị chặn.',
   'sinhchunk': 'Cho phép lệnh dq15-sinhchunk sinh trước đất Overworld khi server không có ai. Tắt thì không sinh; tiến độ đã có được giữ.',
-  'bandomo': 'Bản đồ công khai hiện toàn bộ biome và công trình, kể cả vùng chưa ai tới. Vẫn không hiện người chơi, căn cứ, chỗ chết. Tắt thì chỉ hiện vùng đã tới, trễ 30-60 phút.'
+  'napthem': 'Nút nạp thêm công trình và boss ở tab Bản đồ, trang bản đồ và trang hướng dẫn (hai trang sau cần bật cả bandomo); có người mở bản đồ thì server tự quét dần quanh tâm. Tắt thì việc đang quét dừng, bản đồ về lượt quét cũ (tối đa 6.000 công trình); kết quả đã quét được giữ.',
+  'bandomo': 'Bản đồ công khai hiện toàn bộ biome và công trình, kể cả vùng chưa ai tới; có bật napthem thì bạn bè bấm nạp thêm được từng lô nhỏ. Vẫn không hiện người chơi, căn cứ, chỗ chết. Tắt thì chỉ hiện vùng đã tới, trễ 30-60 phút.'
 };
 let coWebhook = true;
 function veCongTac(ds) {
@@ -933,8 +954,42 @@ async function congTac() {
   } catch (e) { $('switches').textContent = e.message; }
 }
 
+// ---------- Nạp thêm công trình lên bản đồ ----------
+const TEN_CHIEU = { 'minecraft:overworld': 'Thế giới thường', 'minecraft:the_nether': 'Địa ngục', 'minecraft:the_end': 'The End', 'thapdem:mien': 'Miền Thắp Đêm' };
+const LO = { quantri: 'Lô của bạn', chung: 'Lô bấm từ trang bạn bè', tudong: 'Tự quét quanh tâm và bù loại mới' };
+const soVi = n => Number(n).toLocaleString('vi-VN');
+let napTin = '', napHan = 0, napGoi = false;
+function veNap(s) {
+  if (s.tat) { $('napnut').disabled = $('napdung').disabled = true; $('napbar').hidden = true; $('napso').textContent = ''; $('napmsg').textContent = 'Nạp thêm công trình đang tắt. Bật khoá napthem ở tab Công tắc.'; return; }
+  const lo = s.lo || [], ds = s.chieu || [], c = $('napchieu'), dau = lo[0];
+  for (const x of ds) if (![...c.options].some(o => o.value === x.chieu)) { const o = document.createElement('option'); o.value = x.chieu; o.textContent = TEN_CHIEU[x.chieu] || x.chieu; c.append(o); }
+  const xong = lo.reduce((t, l) => t + l.xong, 0), tong = lo.reduce((t, l) => t + l.tong, 0);
+  $('napbar').hidden = !dau; $('napbar').firstChild.style.width = Math.floor(100 * xong / Math.max(1, tong)) + '%';
+  $('napnut').disabled = napGoi; $('napdung').disabled = napGoi || !dau;
+  $('napmsg').textContent = Date.now() < napHan ? napTin
+    : dau ? LO[dau.loai] + ' (' + (TEN_CHIEU[dau.chieu] || dau.chieu) + '): ' + dau.xong + '/' + dau.tong + ' vùng, thêm ' + soVi(dau.them) + ' công trình. Tổng còn ' + (tong - xong) + ' vùng.' + (s.nhuong ? ' Server đang bận nên tạm chờ.' : '')
+    : s.dung ? 'Đã dừng. Bấm nạp để quét tiếp từ chỗ dở.' : s.cuoi ? 'Xong. Lô gần nhất thêm ' + soVi(s.cuoi.them) + ' công trình.' : '';
+  $('napso').textContent = ds.map(x => (TEN_CHIEU[x.chieu] || x.chieu) + ': ' + (x.cho ? 'đang đọc sổ' : soVi(x.ct) + ' công trình, ' + soVi(x.boss) + ' nơi có boss, đủ trong ' + soVi(x.xa) + ' khối quanh tâm' + (x.thieu ? ', ' + x.thieu + ' vùng chờ bù loại mới' : ''))).join(' · ');
+}
+async function napDoc() {
+  if (!ready) { $('napnut').disabled = $('napdung').disabled = true; $('napbar').hidden = true; $('napmsg').textContent = 'Cần bật server để nạp thêm.'; return; }
+  try { veNap(await api('bando/so')); } catch (e) { $('napmsg').textContent = e.message; }
+}
+async function napGui(than) {
+  if (napGoi) return;
+  napGoi = true;
+  $('napnut').disabled = $('napdung').disabled = true;
+  try {
+    const j = await api('bando/nap', than);
+    if (!j.ok) { napTin = j.loi; napHan = Date.now() + 8000; } else napHan = 0;
+    napGoi = false; veNap(j.so);
+  } catch (e) { napGoi = false; napTin = e.message; napHan = Date.now() + 8000; await napDoc(); }
+}
+$('napnut').onclick = () => napGui({ viec: 'chay', chieu: $('napchieu').value, r: Number($('napr').value) });
+$('napdung').onclick = () => napGui({ viec: 'dung' });
+
 // ---------- Tab ----------
-const loaders = [null, members, rules, settings, backups, history, mods, raid, null, mayfarm, congTac], sections = [...document.querySelectorAll('section')];
+const loaders = [null, members, rules, settings, backups, history, mods, raid, napDoc, mayfarm, congTac], sections = [...document.querySelectorAll('section')];
 function show(i) { tab = i; const khung = sections[i].querySelector('iframe[data-src]'); if (khung && !khung.src) khung.src = khung.dataset.src; sections.forEach((s, k) => s.classList.toggle('on', k === i)); [...$('nav').children].forEach((b, k) => b.classList.toggle('on', k === i)); if (loaders[i]) guard(loaders[i])(); }
 sections.forEach((s, i) => $('nav').append(btn(s.dataset.tab, () => show(i))));
 const every = (fn, ms) => (async () => { for (;;) { if (!document.hidden) await guard(fn)(); await new Promise(r => setTimeout(r, ms)); } })();
@@ -945,7 +1000,7 @@ function vao() {
   show(tab);
   if (daChay) return;
   daChay = true;
-  every(status, 3000); every(stats, 3000); every(async () => { if (tab === 1 && ready) await members(); }, 5000); every(async () => { if (tab === 7) await raid(); }, 3000); every(async () => { if (tab === 9) await mayfarm(); }, 3000); pumpLog();
+  every(status, 3000); every(stats, 3000); every(async () => { if (tab === 1 && ready) await members(); }, 5000); every(async () => { if (tab === 7) await raid(); }, 3000); every(async () => { if (tab === 9) await mayfarm(); }, 3000); every(async () => { if (tab === 8) await napDoc(); }, 3000); pumpLog();
 }
 $('khoaman').onsubmit = async e => {
   e.preventDefault();

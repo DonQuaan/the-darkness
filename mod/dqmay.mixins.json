@@ -2,6 +2,6 @@
   "required": true,
   "package": "dqmay.mixin",
   "compatibilityLevel": "JAVA_25",
-  "server": ["LevelMixin", "NoMixin", "TickMixin", "LuatMixin", "SinhMixin", "DuaXayMixin", "VeinMinerMixin"],
+  "server": ["LevelMixin", "NoMixin", "TickMixin", "LuatMixin", "SinhMixin", "DuaXayMixin", "VeinMinerMixin", "LongQuaiMixin", "KhoThucTheAccessor", "QuanLyThucTheAccessor"],
   "injectors": { "defaultRequire": 1 }
 }

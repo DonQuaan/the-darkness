@@ -23,6 +23,8 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.UUID;
+
 /** Phím G và Bảng Dự Án Chung. Chỉ chạy ở server, mọi luật kiểm ở server. */
 public final class DqDuan implements DedicatedServerModInitializer {
 	static final Logger LOG = LoggerFactory.getLogger("dqduan");
@@ -100,6 +102,11 @@ public final class DqDuan implements DedicatedServerModInitializer {
 			Lenh.dangKy(d);
 			TuKiem.lenh(d);
 		});
+	}
+
+	/** Mixin gọi ngay sau khi game ghi túi của một người (kể cả khi hệ khác lưu mọi túi): đồ họ góp đã rời túi trên đĩa thì sổ cũng phải ghi có. */
+	public static void daGhiTui(UUID u) {
+		So.chot(u);
 	}
 
 	/** Đọc sổ lúc mở thế giới rồi dựng lại các tệp suy ra từ sổ. */

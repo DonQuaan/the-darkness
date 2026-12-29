@@ -1,0 +1,43 @@
+{
+  "ho": {
+    "nuoc": "Nước",
+    "damlay": "Đầm Lầy",
+    "tuyet": "Tuyết",
+    "khonong": "Khô Nóng",
+    "rung": "Rừng",
+    "nui": "Núi",
+    "dongco": "Đồng Cỏ"
+  },
+  "viec": {
+    "lang": { "ten": "Lặng", "goiY": "Có tiếng gì đó trong đêm yên, khi không ai rình quanh.", "tacDung": "Quái không tự sinh ngoài trời." },
+    "tu": { "ten": "Tụ", "goiY": "Có tiếng gì đó quanh tổ ong.", "tacDung": "Đi khom thì thú hiền lại gần." },
+    "soi": { "ten": "Soi", "goiY": "Có tiếng gì đó ở sâu, nơi không thấy trời.", "tacDung": "Khom yên, quặng quanh đây đáp lại." },
+    "am": { "ten": "Ấm", "goiY": "Có tiếng gì đó bên đống lửa.", "tacDung": "Không bị cóng." }
+  },
+  "vi": {
+    "gan": "Chỗ này gần nơi đã nghe. Đi xa hơn một chút rồi thử lại.",
+    "mai": "Ở dưới mái thì đất không cất tiếng. Ra chỗ thấy trời.",
+    "du": "Chỗ này đã kể hết những gì nó biết."
+  },
+  "loiBai": {
+    "saiDat": "Đất này không nhận ra mình trong bài.",
+    "chuaBietDat": "Bạn chưa nghe trọn câu của đất này.",
+    "khongViec": "Bài chưa nói đất cần làm gì.",
+    "haiViec": "Một bài chỉ nhờ đất một việc.",
+    "nhieuViec": "Câu việc chỉ nhắc lại được một lần.",
+    "tronLat": "Không trộn câu việc thuận với câu lật.",
+    "doDai": "Bài cần 2 đến 6 câu, không quá 32 nốt.",
+    "nhieuDem": "Một bài chỉ chở được ba khúc đệm."
+  },
+  "hieuUng": {
+    "soi": "Đất đáp: {quang}.",
+    "ngan": "Đất đang ngân «{ten}» của {nguoi}",
+    "nguoiTruoc": "một người đi trước",
+    "than": "quặng than",
+    "sat": "quặng sắt",
+    "dong": "quặng đồng",
+    "vang": "quặng vàng",
+    "daDo": "quặng đá đỏ",
+    "lapis": "quặng lapis"
+  }
+}

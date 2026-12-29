@@ -32,6 +32,7 @@
   "Cầm kiếm chém",
   "Đồ: xuống thang"
  ],
+ "chayXa": true,
  "msptThem": 0.5,
  "yeuCauCho": "Overworld (Nether không dùng được: nước bay hơi), tránh sông/biển. Hộp 21 x 29 x 13 (x, y, z); sàn phòng đánh ở cao 9 tính từ góc dán, kho nằm dưới sàn đó. Đặt ngầm được (file chỉ dọn ruột máy).",
  "cachDung": "1) Vào cửa gỗ, gạt cần cạnh cửa: đèn trong buồng tắt, máy chạy. 2) Đứng ô vàng, chém vào khe. Kiếm có Looting III và Lưỡi Quét thì ra nhiều nhất. 3) Lấy que lửa: xuống thang ở góc phòng, có 25 rương đôi. 4) Nghỉ thì gạt cần tắt rồi chém nốt con còn lại. Đừng đặt đuốc gần buồng quỷ.",

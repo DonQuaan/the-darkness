@@ -615,7 +615,13 @@ final class TuKiem {
 		So.luu();
 		So.ghiXong();
 		kiem("do gop chua duoc ghi truoc khi tui nguoi choi ghi", docTep("\"da\":64") == false && docTep("\"go\":10") == false, So.chuGhi().substring(0, 60));
-		So.chot(a.getUUID());
+		try { // đúng đường mọi hệ dùng để ghi túi (tự lưu, saveAll của hệ khác): ghi túi của ai thì sổ ghi có phần của người đó
+			var luu = net.minecraft.server.players.PlayerList.class.getDeclaredMethod("save", ServerPlayer.class);
+			luu.setAccessible(true);
+			luu.invoke(s.getPlayerList(), a);
+		} catch (ReflectiveOperationException e) {
+			throw new IllegalStateException(e);
+		}
 		So.ghiXong();
 		kiem("nguoi thoat: chi phan cua ho vao so", docTep("\"da\":64") && !docTep("\"go\":10") && So.daGop() == 74, So.daGop());
 		So.chotHet();
@@ -922,6 +928,20 @@ final class TuKiem {
 		var tep = So.tep().resolveSibling("vungnha.json");
 		var vung = Bay.docVung(tep);
 		kiem("/duan vungnha ghi vungnha.json cung dang vung bao ve", vung.size() == 1 && vung.getFirst().x2() == 30 && vung.getFirst().y1() == -64, tl + " " + vung);
+		kiem("vung nha khong co noc: qua y 319 van trong vung", vung.size() == 1 && vung.getFirst().y2() > 4096, vung);
+		int den = -1;
+		try {
+			den = com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(tep)).getAsJsonObject().getAsJsonArray("vung").get(0).getAsJsonObject().getAsJsonArray("den").get(1).getAsInt();
+		} catch (java.io.IOException e) {
+			DqDuan.LOG.warn("[Thu] {}", e.toString());
+		}
+		kiem("vungnha.json ghi tran that cua the gioi", den == s.overworld().getMaxY(), den);
+		var cao = new net.minecraft.world.phys.Vec3(20.5, 1000, 30.5);
+		boolean coKhoa = So.d.mo.remove("bay.vungnha"), khong = Bay.trongVung("minecraft:overworld", cao);
+		So.d.mo.add("bay.vungnha");
+		kiem("bay vung nha: y 1000 tren nha van trong vung, ngoai hop va duoi day thi khong", !khong && Bay.trongVung("minecraft:overworld", cao) && Bay.trongVung("minecraft:overworld", cao.with(net.minecraft.core.Direction.Axis.Y, 60))
+			&& !Bay.trongVung("minecraft:overworld", cao.add(30, 0, 0)) && !Bay.trongVung("minecraft:the_nether", cao) && !Bay.trongVung("minecraft:overworld", cao.with(net.minecraft.core.Direction.Axis.Y, -70)), khong);
+		if (!coKhoa) So.d.mo.remove("bay.vungnha");
 		// tệp hỏng rồi tắt bật lại: chỉ còn sổ, mở thế giới phải dựng lại tệp
 		So.luu();
 		So.dong();

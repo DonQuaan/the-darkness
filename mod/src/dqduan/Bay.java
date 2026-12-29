@@ -5,6 +5,7 @@ import com.google.gson.JsonParser;
 import dqchung.CongTac;
 import dqchung.Guc;
 import dqchung.SuKien;
+import dqchung.TranCao;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -19,6 +20,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Bay trong vùng nhà (thưởng chương 1 và 3). Chỉ gỡ quyền bay do chính mod này cấp: dấu "dqduan.bay" đi theo dữ liệu người chơi,
@@ -33,8 +35,8 @@ final class Bay {
 	private static final int SAU_DON = 200;
 
 	record Vung(String chieu, int x1, int y1, int z1, int x2, int y2, int z2) {
-		boolean chua(ServerPlayer p) {
-			return p.getX() >= x1 && p.getX() < x2 + 1 && p.getY() >= y1 && p.getY() < y2 + 1 && p.getZ() >= z1 && p.getZ() < z2 + 1 && So.chieu(p.level()).equals(chieu);
+		boolean chua(String o, Vec3 p) {
+			return p.x >= x1 && p.x < x2 + 1 && p.y >= y1 && p.y < y2 + 1 && p.z >= z1 && p.z < z2 + 1 && o.equals(chieu);
 		}
 	}
 
@@ -57,7 +59,7 @@ final class Bay {
 				var o = e.getAsJsonObject();
 				JsonArray a = o.getAsJsonArray("tu"), b = o.getAsJsonArray("den");
 				ra.add(new Vung(o.get("chieu").getAsString(), Math.min(a.get(0).getAsInt(), b.get(0).getAsInt()), Math.min(a.get(1).getAsInt(), b.get(1).getAsInt()),
-					Math.min(a.get(2).getAsInt(), b.get(2).getAsInt()), Math.max(a.get(0).getAsInt(), b.get(0).getAsInt()), Math.max(a.get(1).getAsInt(), b.get(1).getAsInt()),
+					Math.min(a.get(2).getAsInt(), b.get(2).getAsInt()), Math.max(a.get(0).getAsInt(), b.get(0).getAsInt()), TranCao.dinhVung(Math.max(a.get(1).getAsInt(), b.get(1).getAsInt())),
 					Math.max(a.get(2).getAsInt(), b.get(2).getAsInt())));
 			}
 			return List.copyOf(ra);
@@ -68,10 +70,14 @@ final class Bay {
 	}
 
 	static boolean trongVung(ServerPlayer p) {
-		if (So.d.mo.contains("bay.cancu")) for (Vung v : canCu) if (v.chua(p)) return true;
+		return trongVung(So.chieu(p.level()), p.position());
+	}
+
+	static boolean trongVung(String o, Vec3 p) {
+		if (So.d.mo.contains("bay.cancu")) for (Vung v : canCu) if (v.chua(o, p)) return true;
 		if (So.d.mo.contains("bay.vungnha")) {
 			So.Xay x = Xay.cua(So.d.vungNha);
-			if (x != null && new Vung(x.chieu, x.hop[0], -64, x.hop[2], x.hop[3], 319, x.hop[5]).chua(p)) return true;
+			if (x != null && new Vung(x.chieu, x.hop[0], -64, x.hop[2], x.hop[3], TranCao.dinhVung(TranCao.GOC), x.hop[5]).chua(o, p)) return true;
 		}
 		return false;
 	}

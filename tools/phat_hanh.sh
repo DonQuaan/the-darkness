@@ -23,7 +23,7 @@ doi(){ local i; for i in $(seq 1 "$3"); do [ "$(st "$1")" = "$2" ] && return 0; 
 dang_chay(){ npx wrangler deployments list --json 2>/dev/null | J 'd[-1]["versions"][0]["version_id"] if len(d[-1]["versions"])==1 else ""'; }
 tu_bat(){ A -d "{\"autoWake\":$1}" "$U/api/settings" | J 'd["autoWake"]'; }
 # dấu vết của mọi thứ đi vào image và Worker: đổi một byte là phải chuẩn bị lại
-dau(){ find Dockerfile .dockerignore entry.sh server-mods mod/dist datapacks cauhinh seed src wrangler.jsonc package.json package-lock.json tsconfig.json -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-16; }
+dau(){ find Dockerfile .dockerignore entry.sh server-mods mod/dist datapacks khuon cauhinh seed src wrangler.jsonc package.json package-lock.json tsconfig.json -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-16; }
 
 kiem(){ # đợi sẵn sàng rồi kiểm; trả về khác 0 nếu có gì sai
   local sai=0 p c
@@ -32,8 +32,9 @@ kiem(){ # đợi sẵn sàng rồi kiểm; trả về khác 0 nếu có gì sai
   for p in mods members "log?from=-1"; do A "$U/api/$p" > "$T/${p%%\?*}.json"; done
   A -d '{"cmd":"datapack list enabled","silent":true}' "$U/api/cmd" > "$T/datapack.json"
   A -d '{"cmd":"gamerule keep_inventory","silent":true}' "$U/api/cmd" > "$T/rule.json"
+  A "$U/api/logfile" > "$T/logfile.txt"
   python -I -X utf8 - "$(cygpath -m "$T")" "$(cat "$T/members.truoc" 2>/dev/null)" <<'P' || sai=1
-import glob, json, os, sys
+import glob, json, os, re, sys
 t, truoc = sys.argv[1], sys.argv[2]
 doc = lambda n: json.load(open(f"{t}/{n}.json", encoding="utf8"))
 hong = 0
@@ -52,6 +53,11 @@ kiem("khong mat thanh vien", not truoc or n >= int(truoc), f"{n} (truoc: {truoc 
 d = doc("datapack")["output"]
 for x in sorted(os.listdir("datapacks")):
     if os.path.isdir("datapacks/" + x): kiem("datapack " + x, x in d)
+f = "datapacks/trancao/data/minecraft/dimension_type/overworld.json"
+if os.path.exists(f):
+    x = json.load(open(f, encoding="utf8")); muon = f"y {x['min_y']}..{x['min_y'] + x['height'] - 1}"
+    co = re.findall(r"\[TranCao\] do cao the gioi: (y -?\d+\.\.\d+)", open(f"{t}/logfile.txt", encoding="utf8", errors="replace").read())
+    kiem("chot chong ha tran dang canh " + muon, co[-1:] == [muon], co[-1:] or "KHONG co dong [TranCao] trong log: chot khong chay, dung de ai xay tren y 319")
 kiem("giu do khi chet", "true" in doc("rule")["output"], doc("rule")["output"])
 QUEN = ("true_ending:other/enter_portal", "Tried to get pref item", "datasync:entitlements", "ExposureJadePlugin")  # lỗi vô hại có sẵn của mod (datasync: hỏi đồ trang trí của tài khoản không bản quyền; Exposure: chú thích Jade của máy ảnh không có trên server)
 log = doc("log")["text"].splitlines()
@@ -67,10 +73,13 @@ can_docker(){ docker version >/dev/null 2>&1 || { echo "Docker trong WSL chua ch
 
 case "$1" in
 chuan-bi)
+  python -I -X utf8 tools/thu_tran_cao.py || exit 2 # datapack trancao bị hạ hay lệch bản game thì bản mới không mở được thế giới
+  python -I -X utf8 tools/kiem_jar_tran_cao.py || exit 2 # lên trần mới mà jar chưa có chốt chống hạ trần thì sau này mất datapack là mất khối
   can_docker; npx tsc --noEmit || exit 2
   python -I -X utf8 tools/kiem_bo_mod.py || exit 2 # datapack trỏ tới công trình không mod nào có thì server không lên
   python -I -X utf8 tools/sinh_cach_lam.py --kiem || exit 2 # đổi bộ mod thì mẹo "Làm ở bàn rèn" phải sinh lại
   python -I -X utf8 tools/sua_loot.py --kiem || { echo "bang roi do lech voi bo mod: chay lai python -I -X utf8 tools/sua_loot.py"; exit 2; }
+  python -I -X utf8 tools/kiem_khuon.py || exit 2 # đổi mod mà quên làm lại kho khuôn thì công trình có thể sinh theo luật cũ
   rm -f "$T/san-sang"; h=$(dau); I="mc-chuan-bi:v$V"
   npx wrangler containers build . -t "$I" > "$T/build.log" 2>&1 || { tail -20 "$T/build.log"; echo "KHONG dung duoc image"; exit 2; }
   can=$(ls server-mods/*.jar mod/dist/*.jar | wc -l)

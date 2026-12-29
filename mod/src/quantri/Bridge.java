@@ -1,5 +1,6 @@
 package quantri;
 
+import dqchung.SuatTai;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -47,6 +48,8 @@ public final class Bridge implements DedicatedServerModInitializer {
 	private BanDo banDo;
 	private Members members;
 	private byte[] token;
+	/** Hàm xử lý theo đường, cho bộ tự kiểm gọi đúng đường của trang mà không mở kết nối. */
+	private final java.util.Map<String, Handler> duong = new java.util.concurrent.ConcurrentHashMap<>();
 
 	interface Handler {
 		Object handle(JsonObject body) throws Exception;
@@ -54,6 +57,7 @@ public final class Bridge implements DedicatedServerModInitializer {
 
 	@Override
 	public void onInitializeServer() {
+		NoiLai.dangKy();
 		KhoaTen.dangKy(); // trước mọi lối thoát sớm: thiếu BRIDGE_TOKEN vẫn phải khoá
 		String t = System.getenv("BRIDGE_TOKEN");
 		if (t == null || t.length() < 16) {
@@ -104,6 +108,7 @@ public final class Bridge implements DedicatedServerModInitializer {
 		route("/backup/file", b -> backup.file(str(b, "what")));
 		KhoDo kho = new KhoDo(s);
 		banDo = new BanDo(s);
+		TuKiemNapThem.mo(banDo, duong);
 		route("/kho", b -> new CoNull(onServer(io(() -> kho.xem(kho.mo(str(b, "id")))))));
 		route("/kho/chuyen", b -> onServer(io(() -> {
 			java.util.List<String> o = null;
@@ -120,7 +125,12 @@ public final class Bridge implements DedicatedServerModInitializer {
 		route("/bando/o", banDo::o);
 		route("/bando/nhiet", b -> onServer(() -> banDo.nhiet(b)));
 		route("/bando/diem", banDo::diem);
-		route("/health", b -> Map.of("players", s.getPlayerCount(), "draining", Files.exists(Path.of("/tmp/draining"))));
+		route("/bando/so", b -> onServer(() -> banDo.so(b)));
+		route("/bando/nap", b -> onServer(() -> banDo.nap(b)));
+		route("/bando/ct", banDo::ct);
+		route("/bando/ds", banDo::ds);
+		route("/health", b -> Map.of("players", s.getPlayerCount(), "draining", Files.exists(Path.of("/tmp/draining")),
+			"bandoDs", dqchung.CongTac.bat("bandomo") && dqchung.CongTac.bat("napthem")));
 		route("/chat", b -> onServer(() -> {
 			boolean before = CleanChat.isOn("client");
 			CleanChat.configure(str(b, "show"));
@@ -192,6 +202,7 @@ public final class Bridge implements DedicatedServerModInitializer {
 	}
 
 	private void route(String path, Handler h) {
+		duong.put(path, h);
 		http.createContext(path, x -> {
 			int code = 200;
 			Object out;
@@ -233,8 +244,8 @@ public final class Bridge implements DedicatedServerModInitializer {
 	// ---------- Số liệu ----------
 	private JsonObject stats() {
 		JsonObject o = new JsonObject();
-		long[] t = Arrays.stream(server.getTickTimesNanos()).filter(v -> v > 0).sorted().toArray();
-		double avg = server.getAverageTickTimeNanos() / 1e6;
+		long[] t = SuatTai.nhipGanDay();
+		double avg = SuatTai.nhipNs(server) / 1e6;
 		double rate = server.tickRateManager().tickrate();
 		o.addProperty("mspt", round(avg));
 		o.addProperty("mspt95", t.length == 0 ? 0 : round(t[(int) ((t.length - 1) * 0.95)] / 1e6));

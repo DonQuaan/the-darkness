@@ -1,0 +1,109 @@
+{
+ "ten": "canh-bien",
+ "tenHien": "Máy canh biển",
+ "chieu": "minecraft:overworld",
+ "kichThuoc": [
+  9,
+  8,
+  13
+ ],
+ "canGat": [
+  7,
+  2,
+  10
+ ],
+ "cho": [
+  5,
+  1,
+  10
+ ],
+ "choDung": [
+  5,
+  1,
+  10
+ ],
+ "cot": [
+  1,
+  1,
+  10
+ ],
+ "bien": [
+  "Gạt cần để chạy",
+  "Đi xa vẫn chạy",
+  "Rương có tên"
+ ],
+ "chayXa": true,
+ "xuong": {
+  "buong": [
+   [
+    2,
+    2,
+    1,
+    6,
+    6,
+    5
+   ]
+  ],
+  "ngan": [
+   {
+    "vat": [
+     "minecraft:prismarine_shard"
+    ],
+    "o": [
+     [
+      1,
+      1,
+      7
+     ],
+     [
+      2,
+      1,
+      7
+     ]
+    ]
+   },
+   {
+    "vat": [
+     "minecraft:prismarine_crystals"
+    ],
+    "o": [
+     [
+      3,
+      1,
+      7
+     ],
+     [
+      4,
+      1,
+      7
+     ]
+    ]
+   },
+   {
+    "vat": [
+     "minecraft:cod",
+     "minecraft:salmon",
+     "minecraft:tropical_fish",
+     "minecraft:pufferfish"
+    ],
+    "o": [
+     [
+      5,
+      1,
+      7
+     ],
+     [
+      6,
+      1,
+      7
+     ]
+    ]
+   }
+  ]
+ },
+ "msptThem": 0.2,
+ "yeuCauCho": "Thế giới thường, đất phẳng, chỗ trống 9 x 8 x 13, cửa quay về nam. Góc máy thấp hơn mặt đất 1 khối để sàn ngang mặt đất.",
+ "cachDung": "1) Gạt cần cạnh cửa: máy chạy, gạt lại là tắt. 2) Mảnh lăng trụ, tinh thể lăng trụ và cá: mỗi món một ngăn. 3) Không phải đứng chờ: trong lúc server còn người chơi, máy vẫn chạy dù không ai đứng gần.",
+ "nangSuat": "khoảng 620 mảnh lăng trụ, 230 tinh thể lăng trụ và 250 cá mỗi giờ",
+ "kho": "3 rương đôi, mỗi rương một loại, biển trên rương ghi tên món; rương nào đầy thì phần thừa của món đó bỏ, mọi rương đều đầy thì máy nghỉ"
+}

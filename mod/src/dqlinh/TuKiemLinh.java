@@ -394,12 +394,17 @@ final class TuKiemLinh {
 			go(p, "linh");
 			go(p, "dq bam linh thuc:pharaoh");
 			String m = man();
+			kiem("chieu dang tat: man khong moi deo chieu", !m.contains("deo:pharaoh") && m.contains("Chiêu chưa mở"), m.contains("deo:"));
+			CongTac.dat("linh.chieu", true);
+			go(p, "linh");
+			m = man();
 			phai("nut Thuc I mo duoc, tru dung 150", Hon.daThuc(p, LoaiLinh.PHARAOH) && HoSo.tanTinh(p) == 150 && m.contains("deo:pharaoh"), HoSo.tanTinh(p));
 			go(p, "dq bam linh thuc:pharaoh");
 			kiem("nut Thuc I cu sau khi da thuc: tu choi, khong tru them", HoSo.tanTinh(p) == 150, HoSo.tanTinh(p));
 			go(p, "dq bam linh deo:pharaoh");
 			m = man();
 			phai("nut Deo chieu", HoSo.docChu(p, "linh.chon").equals("pharaoh") && m.contains("Đang đeo"), HoSo.docChu(p, "linh.chon"));
+			CongTac.dat("linh.chieu", false);
 		});
 		cho(25);
 		lam(() -> {

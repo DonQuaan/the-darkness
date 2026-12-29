@@ -3,8 +3,8 @@
   "package": "quantri.mixin",
   "compatibilityLevel": "JAVA_25",
   "server": [
-    "AbstractVillagerAccessor", "CayLenhMixin", "LenhNguoiChoiMixin", "GioiHanLenhMixin", "SinhChunkThucMixin", "PlayerListAccessor", "AnvilMenuMixin", "BaseSpawnerMixin", "ContainerMenuMixin", "CrafterBlockMixin", "GrindstoneMenuMixin", "HoiSinhMixin", "ItemCombinerMenuMixin", "ItemMixin",
-    "LivingEntityMixin", "LuuNenMixin", "McEndgameDamageMixin", "NoiseColumnMixin", "PlayerListMixin", "ServerLoginAccessor", "OpCommandMixin", "DeOpCommandsMixin", "DedicatedPlayerListMixin", "RepairItemRecipeMixin", "ResultSlotAccessor", "RuneforgedGiantMixin", "RuneforgedHealthMixin", "ServerPlayerMixin", "StructureSetMixin", "StructureTemplateManagerMixin", "SurfaceExtensionsMixin", "TrialSpawnerMixin",
+    "AbstractVillagerAccessor", "CayLenhMixin", "LenhNguoiChoiMixin", "GioiHanLenhMixin", "SinhChunkThucMixin", "PlayerListAccessor", "AnvilMenuMixin", "BaseSpawnerMixin", "ContainerMenuMixin", "CrafterBlockMixin", "GrindstoneMenuMixin", "HanChoMixin", "NoiKetMixin", "HoiSinhMixin", "ItemCombinerMenuMixin", "ItemMixin",
+    "LivingEntityMixin", "LuuNenMixin", "McEndgameDamageMixin", "NoiseColumnMixin", "PlayerListMixin", "ServerLoginAccessor", "OpCommandMixin", "DeOpCommandsMixin", "DedicatedPlayerListMixin", "RepairItemRecipeMixin", "ResultSlotAccessor", "RuneforgedGiantMixin", "RuneforgedHealthMixin", "ServerPlayerMixin", "StructureSetMixin", "StructureTemplateManagerMixin", "SurfaceExtensionsMixin", "TrialSpawnerMixin", "TuLuuMixin",
     "VungBaoVeCongMixin", "VungBaoVeLevelMixin", "VungBaoVeLuatMixin", "VungBaoVeMutantMixin", "VungBaoVeNoMixin", "VungBaoVeThienThachMixin", "VungBaoVeTickMixin", "CayTienDoMixin"
   ],
   "injectors": { "defaultRequire": 1 }

@@ -2,6 +2,7 @@ package quantri;
 
 import dqboss.SucBen;
 import dqcanbang.Rune;
+import dqchung.DonDung;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -37,7 +38,7 @@ public final class SatThuong {
 		if (ke == null || goc <= 0) return goc;
 		double he = 1;
 		if (ke instanceof Player nguoiDanh) {
-			ItemStack vk = nguon.getWeaponItem();
+			ItemStack vk = DonDung.vuKhi(nan, ke, nguon.getWeaponItem());
 			if (vk != null && !vk.isEmpty()) he *= CanBang.vuKhi(vk) * (1 + 0.04 * Sach.capVuKhi(vk));
 			he *= CanBang.dan(nguon.getDirectEntity());
 			if (nan instanceof Enemy) {

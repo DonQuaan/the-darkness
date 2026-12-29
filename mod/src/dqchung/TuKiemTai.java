@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -25,7 +26,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Tự kiểm SuatTai và DemMs, chỉ có trên server thử: lệnh dq15-tukiem-tai, kết quả ở log, dòng [Thu].
- * Chạy trọn trong một lệnh nên không nhịp thật nào xen vào giữa số đo giả.
+ * Phần số đo giả chạy trọn trong một lệnh nên không nhịp thật nào xen vào; hai câu cuối cần 105 nhịp thật.
  */
 final class TuKiemTai {
 	private static final Logger LOG = LoggerFactory.getLogger("dqchung");
@@ -37,13 +38,29 @@ final class TuKiemTai {
 
 	static void khoiDong() {
 		if (!BAT) return;
+		ServerTickEvents.END_SERVER_TICK.register(TuKiemTai::lamNang);
 		CommandRegistrationCallback.EVENT.register((d, r, moi) -> d.register(Commands.literal("dq15-tukiem-tai")
 			.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_OWNERS)).executes(c -> {
-				if (c.getSource().getEntity() != null) return 0;
+				if (c.getSource().getEntity() != null || nang > 0) return 0;
 				chay(c.getSource().getServer());
 				c.getSource().sendSuccess(() -> Component.literal("xong, xem log [Thu]"), false);
 				return 1;
 			})));
+	}
+
+	/** Còn chừng này nhịp thật bị làm nặng thêm 10 ms ở END_SERVER_TICK, đúng chỗ các hệ làm việc. */
+	private static int nang;
+
+	private static void lamNang(MinecraftServer s) {
+		if (nang == 0) return;
+		long han = System.nanoTime() + 10_000_000;
+		while (System.nanoTime() < han) Thread.onSpinWait();
+		if (--nang > 0) return;
+		double them = (SuatTai.nhipNs(s) - s.getAverageTickTimeNanos()) / 1e6;
+		kiem("viec that o cuoi nhip (10 ms) lam so do tai tang theo", them > 9 && them < 14, String.format("%.2f ms", them));
+		long[] gan = SuatTai.nhipGanDay();
+		kiem("nhip gan day tren trang quan tri cung tinh viec cuoi nhip", gan.length == 100 && gan[0] > 9_900_000, gan.length + " nhip, ngan nhat " + (gan.length == 0 ? 0 : gan[0] / 1e6));
+		LOG.info("[Thu] TONG: {} dat, {} hong", dat, hong);
 	}
 
 	private static void kiem(String ten, boolean ok, Object thay) {
@@ -67,6 +84,7 @@ final class TuKiemTai {
 			cauHinh();
 			boss(s);
 			demMs();
+			cuoiNhip(s);
 		} catch (Exception e) {
 			hong++;
 			LOG.error("[Thu] HONG: nem loi", e);
@@ -76,7 +94,7 @@ final class TuKiemTai {
 			CongTac.dat("suattai", tai);
 			CongTac.dat("sodo", sodo);
 		}
-		LOG.info("[Thu] TONG: {} dat, {} hong", dat, hong);
+		nang = 105;
 	}
 
 	private static SuatTai.The xin(SuatTai.Loai l, String ma) {
@@ -142,6 +160,18 @@ final class TuKiemTai {
 		var sau = xin(RE, "sau");
 		kiem("the cua hoat dong da chet duoc don, the dang song thi giu", conLai && !chet.conGiu() && sau != null, SuatTai.soThe());
 		SuatTai.tra(sau);
+	}
+
+	/** Số để bớt tải phải thấy việc làm ở cuối nhịp, thứ mà số của game không tính. */
+	private static void cuoiNhip(MinecraftServer s) {
+		for (int i = 0; i < 100; i++) SuatTai.cuoi(0);
+		long khong = SuatTai.nhipNs(s) - s.getAverageTickTimeNanos();
+		for (int i = 0; i < 50; i++) SuatTai.cuoi(20_000_000);
+		long nua = SuatTai.nhipNs(s) - s.getAverageTickTimeNanos();
+		for (int i = 0; i < 100; i++) SuatTai.cuoi(20_000_000);
+		long du = SuatTai.nhipNs(s) - s.getAverageTickTimeNanos();
+		for (int i = 0; i < 100; i++) SuatTai.cuoi(0);
+		kiem("viec o cuoi nhip duoc cong vao so do tai", khong == 0 && nua == 10_000_000 && du == 20_000_000, khong + " / " + nua + " / " + du);
 	}
 
 	/** Thẻ của đủ năm loại, giữ từ lúc còn nhẹ tải. */

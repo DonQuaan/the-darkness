@@ -224,8 +224,12 @@ final class Viec {
 		BlockState s = moi.o[n];
 		if (s == null) return;
 		BlockPos p = moi.vi(goc, n);
-		// bỏ block entity cũ trước, không cho rơi đồ
-		if (w.getBlockState(p).hasBlockEntity()) w.setBlock(p, Blocks.AIR.defaultBlockState(), CO);
+		// bỏ block entity cũ trước, không cho rơi đồ; phải hỏi tới nó đã: ở chunk vừa nạp nó còn là dữ liệu chờ, setBlock với cờ CO không gỡ
+		// phần chờ ấy nên đồ cũ sẽ chui vào rương mới đặt đúng ô này
+		if (w.getBlockState(p).hasBlockEntity()) {
+			w.getBlockEntity(p);
+			w.setBlock(p, Blocks.AIR.defaultBlockState(), CO);
+		}
 		w.setBlock(p, s, CO);
 		CompoundTag c = moi.be.get(n);
 		BlockEntity b = c == null ? null : w.getBlockEntity(p);
@@ -286,7 +290,7 @@ final class Viec {
 		var canh = new ArrayList<>(List.of(new BlockPos(may.x - 2, o.getY(), o.getZ()), new BlockPos(may.x + may.dx + 1, o.getY(), o.getZ()),
 			new BlockPos(o.getX(), o.getY(), may.z - 2), new BlockPos(o.getX(), o.getY(), may.z + may.dz + 1)));
 		canh.sort(Comparator.comparingDouble(q -> q.distSqr(o)));
-		BlockPos cho = canh.stream().map(q -> choGan(e, q)).filter(Objects::nonNull).findFirst().orElse(canh.getFirst());
+		BlockPos cho = canh.stream().map(q -> choGan(w, e, q)).filter(Objects::nonNull).findFirst().orElse(canh.getFirst());
 		e.teleportTo(cho.getX() + 0.5, cho.getY(), cho.getZ() + 0.5);
 		e.setDeltaMovement(Vec3.ZERO);
 		e.resetFallDistance();
@@ -306,14 +310,14 @@ final class Viec {
 				}
 	}
 
-	private Entity nap(CompoundTag n, ProblemReporter loi) {
+	static Entity nap(ServerLevel w, CompoundTag n, ProblemReporter loi) {
 		return EntityType.loadEntityRecursive(TagValueInput.create(loi, w.registryAccess(), n), w, EntitySpawnReason.LOAD, EntityProcessor.NOP);
 	}
 
 	private void themCu() {
 		try (var loi = new ProblemReporter.ScopedCollector(DqMay.LOG)) {
 			for (CompoundTag n : moi.thucThe) {
-				Entity e = nap(n, loi);
+				Entity e = nap(w, n, loi);
 				if (e == null) continue;
 				Entity cuoi = w.getEntity(e.getUUID());
 				if (cuoi != null) cuoi.discard(); // thú đã thuần còn đó: thay bằng bản chụp
@@ -325,7 +329,7 @@ final class Viec {
 	private void themMoi() {
 		try (var loi = new ProblemReporter.ScopedCollector(DqMay.LOG)) {
 			for (CompoundTag n : moi.thucThe) {
-				Entity e = nap(Khoi.doiCho(n, goc), loi);
+				Entity e = nap(w, Khoi.doiCho(n, goc), loi);
 				if (e == null) throw new IllegalStateException("khong tao duoc thuc the " + n.getCompoundOrEmpty("nbt").getStringOr("id", "?"));
 				e.getSelfAndPassengers().forEach(x -> x.addTag("dqmay." + may.id));
 				w.tryAddFreshEntityWithPassengers(e);
@@ -338,7 +342,7 @@ final class Viec {
 		AABB h = moi.hop(goc).inflate(1);
 		for (ServerPlayer p : List.copyOf(w.players())) {
 			if (!h.intersects(p.getBoundingBox()) || p.isSpectator() || on(p)) continue;
-			BlockPos cho = choGan(p, p.blockPosition());
+			BlockPos cho = choGan(w, p, p.blockPosition());
 			if (cho != null) p.teleportTo(cho.getX() + 0.5, cho.getY(), cho.getZ() + 0.5);
 			// giữa biển không có chỗ khô, mà thả xuống mặt nước thì người đang treo máy chìm dần: đưa về điểm hồi sinh
 			else p.teleport(p.findRespawnPositionAndUseSpawnBlock(false, TeleportTransition.DO_NOTHING));
@@ -350,31 +354,31 @@ final class Viec {
 	private boolean on(ServerPlayer p) {
 		BlockPos q = p.blockPosition();
 		return w.noCollision(p, p.getBoundingBox()) && w.getFluidState(BlockPos.containing(p.getEyePosition())).isEmpty() && !(w.getFluidState(q).getType() instanceof LavaFluid)
-			&& (coSan(q) || nuoc(q) || nuoc(q.below()));
+			&& (coSan(w, q) || nuoc(q) || nuoc(q.below()));
 	}
 
 	private boolean nuoc(BlockPos q) {
 		return w.getFluidState(q).getType() instanceof WaterFluid;
 	}
 
-	private boolean coSan(BlockPos q) {
+	private static boolean coSan(ServerLevel w, BlockPos q) {
 		return !w.getBlockState(q.below()).getCollisionShape(w, q.below()).isEmpty();
 	}
 
 	/** Ô khô có sàn gần q nhất trong cùng cột, null nếu không có. Không tìm xuyên qua nước xuống hang dưới đáy biển. */
-	private BlockPos choGan(Entity e, BlockPos q) {
+	static BlockPos choGan(ServerLevel w, Entity e, BlockPos q) {
 		boolean xuong = true;
-		for (int d = 0; d < 384; d++) {
-			if (dung(e, q.above(d))) return q.above(d);
-			if (xuong && dung(e, q.below(d))) return q.below(d);
+		for (int d = 0; d < w.getHeight(); d++) {
+			if (dung(w, e, q.above(d))) return q.above(d);
+			if (xuong && dung(w, e, q.below(d))) return q.below(d);
 			xuong &= w.getFluidState(q.below(d)).isEmpty();
 		}
 		return null;
 	}
 
-	private boolean dung(Entity e, BlockPos q) {
+	private static boolean dung(ServerLevel w, Entity e, BlockPos q) {
 		if (q.getY() <= w.getMinY() || q.getY() >= w.getMaxY()) return false;
 		AABB hop = e.getDimensions(e.getPose()).makeBoundingBox(q.getX() + 0.5, q.getY(), q.getZ() + 0.5);
-		return w.noCollision(e, hop) && w.getFluidState(q).isEmpty() && w.getFluidState(q.above()).isEmpty() && coSan(q);
+		return w.noCollision(e, hop) && w.getFluidState(q).isEmpty() && w.getFluidState(q.above()).isEmpty() && coSan(w, q);
 	}
 }

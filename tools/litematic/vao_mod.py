@@ -23,7 +23,7 @@ BANG = {
     "cat": {"tenHien": "Máy cát", "bien": [GAT, "Bấm nút đổi cát", "Rương trước mặt"], "cachDung": [
         "Gạt cần ở trụ bên phải: máy chạy", "Bấm nút trên trụ bên trái mỗi dãy để đổi Cát, Cát đỏ, Sỏi", "Lấy đồ ở rương của dãy đó",
         "Gạt cần lại là tắt. Dãy đầy thì phần thừa tự mất"]},
-    "blaze": {"tenHien": "Máy quỷ lửa", "bien": [GAT, "Cầm kiếm chém", "Đồ: xuống thang"], "cachDung": [
+    "blaze": {"tenHien": "Máy quỷ lửa", "chayXa": True, "bien": [GAT, "Cầm kiếm chém", "Đồ: xuống thang"], "cachDung": [
         "Vào cửa gỗ, gạt cần cạnh cửa: đèn trong buồng tắt, máy chạy", "Đứng ô vàng, chém vào khe. Kiếm có Looting III và Lưỡi Quét thì ra nhiều nhất",
         "Lấy que lửa: xuống thang ở góc phòng, có 25 rương đôi", "Nghỉ thì gạt cần tắt rồi chém nốt con còn lại. Đừng đặt đuốc gần buồng quỷ"]},
     "may-quai": {"tenHien": "Máy quái", "canQuai": True, "bien": [GAT, "Đứng yên ở đây", "Đồ: nhảy giếng"], "cachDung": [
@@ -130,7 +130,7 @@ def dua(ten):
     chieu = str(tt["chieu"]).split()[0].removeprefix("minecraft:")
     ra = {"ten": ten, "tenHien": lay("tenHien", tt["ten"]), "chieu": CHIEU.get(chieu, "minecraft:overworld"), "kichThuoc": [int(v) for v in tho["size"]],
           "canGat": gat, "cho": list(cho), "choDung": list(cho), "cot": list(cot) if cot else None, "bien": bien}
-    ra |= {k: lay(k) for k in ("hop2", "lenhSauDan", "slimeChunk", "yGoc", "chiSinh", "canQuai") if lay(k) is not None}
+    ra |= {k: lay(k) for k in ("hop2", "lenhSauDan", "slimeChunk", "yGoc", "chiSinh", "canQuai", "chayXa", "xuong") if lay(k) is not None}
     ra |= {"msptThem": lay("msptThem", 0), "yeuCauCho": bang.get("yeuCauCho") or re.sub(r"\s*(Dán|/place)[^.]*\.?", "", tt["yeuCauCho"]),
            "cachDung": cau_choi(bang.get("cachDung") or tt["cachDung"]), "nangSuat": lay("nangSuat", ""),
            "kho": tt.get("kho") if isinstance(tt.get("kho"), str) else ""}

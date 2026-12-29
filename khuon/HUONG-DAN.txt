@@ -1,0 +1,11 @@
+# Kho khuôn công trình đã nâng cấp sẵn
+
+`khuon.zip` (không vào git, 143 MB, 14.910 khuôn) chứa khuôn công trình của các mod và datapack, đã nâng lên đúng bản game đang dùng. Dockerfile chép thư mục này vào `/khuon`; mã đọc nó là `mod/src/dqtoiuu/KhoKhuon.java`, công tắc `toiuu.khuon` (tắt sẵn). Thiếu tệp thì server vẫn chạy, log ghi `[KhoKhuon] khong co`, gặp công trình lần đầu sẽ khựng như trước.
+
+Tên mỗi mục là `<data version>-<sha1 của khuôn gốc>.nbt`, nên mod đổi khuôn hay game lên bản mới thì khuôn cũ tự bị bỏ qua. **Ngoại lệ:** mod có thể mang luật nâng cấp riêng (hiện có friendsandfoes và variantsandventures); chúng đổi luật mà khuôn giữ nguyên thì tên không đổi theo. Vì vậy đổi mod ngoài hay datapack ở server là làm lại kho. Jar The Darkness chỉ thêm khuôn đã ở đúng data version của game thì không cần.
+
+**Cách làm lại** (khoảng 10 phút trên máy thử có đúng bộ mod mới):
+1. `sv.sh bat that 8G`, rồi `sv.sh r "dq15-khuon nap"`. Lệnh này nâng cấp lại mọi khuôn từ đầu, không đọc kho cũ. Đợi dòng `TONG khuon nap` trong log.
+2. `python3 nen_khuon.py` (`tools/maythu/nen_khuon.py`): nén `/data/khuon` thành `/khuon/khuon.zip`. Số khuôn phải gần bằng lần trước.
+3. Bật lại server thử, `sv.sh r "dq15-khuon soat"`: dòng `TONG khuon soat` phải ghi `0 lech, 0 thieu`.
+4. Lấy `/khuon/khuon.zip` về đặt vào thư mục này, chạy `python -I -X utf8 tools/kiem_khuon.py --ghi` rồi commit `dau.json`. `phat_hanh.sh chuan-bi` so dấu này với `server-mods/`, lệch là dừng.

@@ -10,10 +10,10 @@ Gói mod Minecraft **Fabric 26.4.1** dựng quanh một mod tự viết, *The Da
 
 | | |
 |---|---|
-| Bản mới nhất | **v1.5.1** (gói, mod tự viết và mã nguồn). Xem [Releases](../../releases) |
+| Bản mới nhất | **v1.6.0** (gói, mod tự viết và mã nguồn). Xem [Releases](../../releases) |
 | Minecraft · Loader | 26.4.1 · Fabric |
 | Mod của người khác | 218 ở máy người chơi, 172 ở server (tải từ Modrinth lúc cài) |
-| Mod tự viết | `the-darkness`, một jar cho cả hai phía, khoảng 420 tệp Java |
+| Mod tự viết | `the-darkness`, một jar cho cả hai phía, khoảng 520 tệp Java |
 | Ngôn ngữ trong game | Tiếng Việt (sách hướng dẫn, mẹo trên vật phẩm, lời báo) |
 | Giấy phép | [PolyForm Noncommercial 1.0.0](LICENSE.md); dùng để kiếm tiền phải mua giấy phép, xem [COMMERCIAL.md](COMMERCIAL.md) |
 | Thay đổi từng bản | [CHANGELOG.md](CHANGELOG.md) |
@@ -42,11 +42,11 @@ Gói mod Minecraft **Fabric 26.4.1** dựng quanh một mod tự viết, *The Da
 
 ## Chơi
 
-1. Tải tệp `.mrpack` của bản **v1.5.1** ở [Releases](../../releases).
+1. Tải tệp `.mrpack` của bản **v1.6.0** ở [Releases](../../releases).
 2. Nhập vào launcher đọc được gói Modrinth, như Modrinth App hoặc Prism Launcher. Launcher tự tải từng mod từ Modrinth.
 3. Cấp cho gói nhiều RAM hơn mức mặc định của launcher: gói nạp khoảng 220 mod.
 
-Các bản v1.4.1 tới v1.5.0 là mốc mã nguồn của mod tự viết; v1.4.3 tới v1.4.7 và v1.5.0 chỉ kèm tệp jar của mod, v1.4.8 không có jar. Chúng có làm đổi server đang chạy: v1.4.1 đổi cân bằng và phần thưởng ngay (Cường Hoá tới +10, dòng của đá rune có tác dụng trở lại, quà boss và raid, raid thưa dần), v1.4.3 đổi lời của 12 boss. Chỉ các hệ của dòng 1.5, thêm từ v1.4.3 trở đi, mới nằm sau công tắc tắt sẵn. Đọc [CHANGELOG.md](CHANGELOG.md) trước khi thay jar. v1.5.1 mở sẵn mọi công thức khi vào server, đặt trần lệnh xây cho người có op và đổi cách raid chọn trùm, chủ đề, đều có hiệu lực ngay khi thay jar. Vài phần chưa thử với người chơi thật, CHANGELOG có ghi rõ.
+Các bản v1.4.1 tới v1.5.0 là mốc mã nguồn của mod tự viết; v1.4.3 tới v1.4.7 và v1.5.0 chỉ kèm tệp jar của mod, v1.4.8 không có jar. Chúng có làm đổi server đang chạy: v1.4.1 đổi cân bằng và phần thưởng ngay (Cường Hoá tới +10, dòng của đá rune có tác dụng trở lại, quà boss và raid, raid thưa dần), v1.4.3 đổi lời của 12 boss. Chỉ các hệ của dòng 1.5, thêm từ v1.4.3 trở đi, mới nằm sau công tắc tắt sẵn. Đọc [CHANGELOG.md](CHANGELOG.md) trước khi thay jar. v1.5.1 mở sẵn mọi công thức khi vào server, đặt trần lệnh xây cho người có op và đổi cách raid chọn trùm, chủ đề, đều có hiệu lực ngay khi thay jar. v1.6.0 đổi ngay nhịp tự lưu, cách gỡ kết nối bị kẹt và chuyện ném đồ; các hệ mới của nó tắt sẵn cho tới khi bạn bật. Trần xây cao hơn là một datapack riêng, bạn tự bật. Vài phần chưa thử với người chơi thật, CHANGELOG có ghi rõ.
 
 Chạy được gì ở đâu:
 
@@ -77,6 +77,7 @@ Những thứ phải tự chuẩn bị vì không phát lại được ở đây
 - `mod/lib`, `mod/clib`: các jar của Minecraft 26.4.1 (thuộc Mojang, lấy từ launcher chính thức), Fabric Loader và sponge-mixin (lấy từ trang của từng dự án).
 - Gói hình của Arcana Novum (`polymer-pack.zip`, mod tự sinh khi server chạy lần đầu): chép thành `them-client/resourcepacks/dq-hinh-arcana-polymer.zip` trước khi đóng gói.
 - Thư mục `seed/`: thế giới khởi đầu mà `Dockerfile` chép vào image.
+- Không bắt buộc, `khuon/khuon.zip`: khuôn công trình đã nâng cấp sẵn, để lần đầu gặp công trình cũ server không đứng. Thiếu thì image vẫn dựng được và game tự nâng cấp lúc chạy. Cách làm ở `khuon/HUONG-DAN.txt`.
 - Thư mục `tai-lieu/`: nơi `tools/phat_hanh.sh` ghi mốc lùi.
 
 Mọi tên miền đã thay bằng `example.com`, tên Worker và bucket bằng `your-*`, mã tài khoản bằng `YOUR_CLOUDFLARE_ACCOUNT_ID`; khoá đọc từ thư mục `.secrets/` do bạn tự tạo (đã nằm trong `.gitignore`). Toạ độ trong cấu hình và trong các bài tự kiểm là toạ độ mẫu quanh gốc (0, 0): đổi `cauhinh/quantri-vungbaove.json` và hằng `SPAWN`, `HOME` trong `mod/src/quantri/DonTheGioi.java` theo thế giới của bạn.
@@ -93,7 +94,7 @@ Vài phần không có trong kho vì sinh ra hoặc sửa từ tệp của mod k
 | `mod-lib/` | Mod thư viện The Darkness Nightfall Lib: kịch bản dựng kèm các cổng soát dữ liệu, phần sửa bảng rơi đồ, các bài thử chạy ngoài game |
 | `src/` | Worker Cloudflare: trang quản trị, bản đồ web (`/map`), sao lưu tăng dần lên R2, bật tắt container, trang tải |
 | `cai-dat/` | Trang tải, bộ cài một lần bấm cho Windows (`.bat` + PowerShell 5.1), trang hướng dẫn và sách hướng dẫn trong game |
-| `datapacks/` | Datapack tự viết: sách hướng dẫn, phù phép mới, cân bằng giao dịch, mốc tiến độ |
+| `datapacks/` | Datapack tự viết: sách hướng dẫn, phù phép mới, cân bằng giao dịch, mốc tiến độ; `trancao` là gói tuỳ chọn nâng trần xây lên y 1023, đọc `README.txt` của nó trước khi bật. Dựng server bằng `Dockerfile` là bật luôn mọi thư mục ở đây: không muốn nâng trần thì xoá `datapacks/trancao` trước lần dựng đầu, vì đã nâng thì không hạ lại được |
 | `cauhinh/`, `them-client/` | Cấu hình server, cấu hình mặc định phía người chơi, chữ tiếng Việt đè lên chữ của một mod, bản vẽ máy farm (`.litematic`) |
 | `tools/` | Tải mod (kiểm sha512), đóng gói `.mrpack` và `.zip`, phát hành, dựng máy farm bằng Python, máy thử trên Cloudflare, các bộ kiểm |
 | `mods.lock.json` | Mod của người khác: chỉ có đường dẫn Modrinth và mã băm, không có tệp jar nào trong kho này |

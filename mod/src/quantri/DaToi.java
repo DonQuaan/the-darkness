@@ -77,6 +77,30 @@ final class DaToi {
 		return a != null && (a[i >> 6] & 1L << i) != 0;
 	}
 
+	/** Số chunk trong hình vuông n x n ô 32 chunk (góc rx, rz) có trong ảnh đang công bố. */
+	int demCong(String chieu, int rx, int rz, int n) {
+		var m = cong.get(chieu);
+		int t = 0;
+		if (m != null) for (int a = 0; a < n * n; a++) {
+			long[] v = m.get(ChunkPos.pack(rx + a % n, rz + a / n));
+			if (v != null) for (long x : v) t += Long.bitCount(x);
+		}
+		return t;
+	}
+
+	/** Cho bộ tự kiểm: nhớ ảnh đang công bố, chạy kết quả trả về là đặt lại như cũ. */
+	Runnable giuAnh() {
+		var c = cong;
+		var h = cho;
+		long l = lucCho;
+		return () -> {
+			cong = c;
+			cho = h;
+			lucCho = l;
+			doi = true;
+		};
+	}
+
 	/** Tới hạn thì công bố ảnh của lượt trước và chụp ảnh mới; trả true khi vừa đổi. */
 	boolean xoay(long gio) {
 		if (!daNapCu || gio - lucCho < TRE_MS) return false;

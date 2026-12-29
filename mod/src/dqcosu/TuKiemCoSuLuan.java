@@ -444,6 +444,26 @@ final class TuKiemCoSuLuan {
 		kiem("nguoi khong co cong nop sai: tu choi, khong khoa, khong tinh lan sai, ho so khong co cosu", tuChoi && baoQ != null && baoQ.contains("tự tay quét")
 			&& v.sai == 0 && v.khoaToi == 0 && !v.cong.contains(q.getUUID()) && Luan.lyDo(p, v) == null && khoaCosu(q).isEmpty(), baoQ + " " + v.sai + " " + v.khoaToi + " " + khoaCosu(q));
 
+		// mọi người có công đã nghỉ chơi quá 7 ngày thì người khác luận được
+		var congCu = List.copyOf(v.cong);
+		java.util.UUID vang = java.util.UUID.randomUUID();
+		var tepVang = DqCoSu.may.getWorldPath(net.minecraft.world.level.storage.LevelResource.PLAYER_DATA_DIR).resolve(vang + ".dat");
+		java.nio.file.Files.createDirectories(tepVang.getParent());
+		java.nio.file.Files.write(tepVang, new byte[0]);
+		v.cong.clear();
+		v.cong.add(vang);
+		String moiVang = Luan.lyDo(q, v);
+		boolean dat = tepVang.toFile().setLastModified(System.currentTimeMillis() - (Luan.NGAY_VANG + 1) * 86_400_000L);
+		String vangLau = Luan.lyDo(q, v);
+		Luan.KetQua ngoai = Luan.nop(q, v, traLoi(v, 1));
+		kiem("nguoi ngoai luan sai vu bo trong: vu bi khoa, phan cua nguoi vang khong giam", ngoai != null && !ngoai.dung() && v.sai == 0 && v.khoaToi > SoSu.so.phut && Luan.nop(q, v, traLoi(v, 0)) == null, ngoai + " " + v.sai + " " + v.khoaToi);
+		v.khoaToi = 0;
+		v.cong.addAll(congCu);
+		String conNguoi = Luan.lyDo(q, v);
+		v.cong.remove(vang);
+		java.nio.file.Files.delete(tepVang);
+		kiem("nguoi co cong nghi choi qua 7 ngay: nguoi khac luan duoc; con mot nguoi choi thi khong", dat && moiVang != null && vangLau == null && conNguoi != null, moiVang + " / " + vangLau + " / " + conNguoi);
+
 		for (int sai = 1; sai <= 3; sai++) {
 			v.khoaToi = 0;
 			Luan.KetQua k = Luan.nop(p, v, traLoi(v, sai));
@@ -967,7 +987,9 @@ final class TuKiemCoSuLuan {
 		CoPhap.moiGiay(p);
 		String chieu = Level.OVERWORLD.identifier().toString();
 		boolean du = true;
-		for (SoVung.Loai l : SoVung.Loai.values()) du &= SoVung.manh(chieu, p.getX(), p.getZ(), l) > 0;
+		// chỉ tám loại của Cổ Sử: enum còn loại của hệ khác, Cổ Sử không khai nên ở đây luôn bằng 0
+		for (SoVung.Loai l : List.of(SoVung.Loai.TAM_VOI, SoVung.Loai.KHOM, SoVung.Loai.BUOC, SoVung.Loai.ROI, SoVung.Loai.LANG, SoVung.Loai.SANG, SoVung.Loai.CANH, SoVung.Loai.DO))
+			du &= SoVung.manh(chieu, p.getX(), p.getZ(), l) > 0;
 		double g2 = don(san.w, m, gay), c2 = don(san.w, p, chiu);
 		kiem("du tam luat: sat thuong gay va chiu khong doi", du && g > 0 && c > 0 && Math.abs(g2 / g - 1) <= 0.008 && Math.abs(c2 / c - 1) <= 0.008,
 			du + " " + g + " " + g2 + " " + c + " " + c2);

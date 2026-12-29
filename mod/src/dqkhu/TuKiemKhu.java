@@ -455,6 +455,19 @@ final class TuKiemKhu {
 		cho(25);
 		lam(() -> {
 			kiem("Den cap 3: dong huong toi Re gan nhat", ManKhu.huongCuoi.equals("Rễ: tây, 6 khối"), ManKhu.huongCuoi);
+			// Rễ ở ô chưa mở được nằm gần hơn: không được chỉ tới đó
+			var khoaO = BanCo.so.o.entrySet().stream().filter(e -> !e.getValue().re.isEmpty() && e.getValue().sang.isEmpty() && !BanCo.moDuoc(e.getKey())).findFirst();
+			ManKhu.huongCuoi = "";
+			khoaO.ifPresent(e -> {
+				BanCo.ReSo r = e.getValue().re.getFirst();
+				int rx = r.x, rz = r.z;
+				r.x = a.get().blockPosition().getX() + 2;
+				r.z = a.get().blockPosition().getZ();
+				ManKhu.chiHuong(a.get());
+				r.x = rx;
+				r.z = rz;
+			});
+			kiem("Den cap 3: khong chi toi Re cua o chua mo duoc", khoaO.isPresent() && ManKhu.huongCuoi.equals("Rễ: tây, 6 khối"), khoaO.isPresent() + " " + ManKhu.huongCuoi);
 			HoSo.ghiSo(a.get(), "khu.den", 0);
 			ManKhu.huongCuoi = "";
 		});

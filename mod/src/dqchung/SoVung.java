@@ -19,7 +19,7 @@ import quantri.VungBaoVe;
 
 /** Sổ vùng chung: các hệ khai lãnh thổ tròn kèm luật. Mỗi loại tác dụng chỉ lấy nguồn mạnh nhất, không cộng. Chỉ dùng trên luồng server. */
 public final class SoVung {
-	public enum Loai { TAM_VOI, KHOM, BUOC, ROI, LANG, SANG, CANH, DO }
+	public enum Loai { TAM_VOI, KHOM, BUOC, ROI, LANG, SANG, CANH, DO, TU, SOI, AM_DAT }
 
 	/** Hình tròn trên mặt bằng. */
 	public record Vung(String chieu, int x, int z, int r, Map<Loai, Double> luat) {}

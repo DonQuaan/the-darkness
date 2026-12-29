@@ -138,7 +138,7 @@ final class Chuong {
 		return false;
 	}
 
-	private static Component nut(String chu, String lenh) {
+	static Component nut(String chu, String lenh) {
 		return Component.literal(chu).withStyle(x -> x.withColor(ChatFormatting.AQUA).withClickEvent(new ClickEvent.RunCommand(lenh)).withInsertion("qt:hien"));
 	}
 
@@ -167,15 +167,17 @@ final class Chuong {
 		Raid.Phien ph = new Raid.Phien();
 		ph.chuong = true;
 		ph.dem = Raid.BAO_TRUOC;
+		ph.dauTruong = DauTruong.dungDuoc();
 		Raid.so.phien = ph;
 		Raid.luu();
 		String ten = p.getGameProfile().name();
 		for (ServerPlayer x : Raid.online(s)) {
-			var tin = Raid.hien("🔔 " + ten + " rung chuông! Quái tới sau 2 phút. ", ChatFormatting.GOLD).append(nut("[Tới căn cứ]", "/dq cancu"));
+			var tin = ph.dauTruong ? DauTruong.loiMoi("🔔 " + ten + " rung chuông! Raid mở ở đấu trường sau 2 phút. ")
+				: Raid.hien("🔔 " + ten + " rung chuông! Quái tới sau 2 phút. ", ChatFormatting.GOLD).append(nut("[Tới căn cứ]", "/dq cancu"));
 			if (Raid.gan(x, Raid.TAM_NHA) && !daDeSau(x)) tin.append(" ").append(nut("[Để sau]", "/dq desau"));
 			x.sendSystemMessage(tin, false);
 			if (x.connection == null) continue;
-			x.connection.send(new ClientboundSetSubtitleTextPacket(Component.literal("Quái tới sau 2 phút")));
+			x.connection.send(new ClientboundSetSubtitleTextPacket(Component.literal(ph.dauTruong ? "Bấm Đồng ý trong khung chat để vào đấu trường" : "Quái tới sau 2 phút")));
 			x.connection.send(new ClientboundSetTitleTextPacket(Component.literal("RAID!").withStyle(ChatFormatting.RED)));
 		}
 		Raid.am(s, SoundEvents.RAID_HORN.value(), 1);
@@ -194,7 +196,7 @@ final class Chuong {
 		if (!bat() || p.isSpectator() || !p.isAlive()) return false;
 		Raid.Phien ph = Raid.so.phien;
 		if (ph == null || !ph.chuong || !ph.gd.equals("BAO")) return tra(p, "Bây giờ không hoãn được.");
-		if (!Raid.gan(p, Raid.TAM_NHA)) return tra(p, "Chỉ người đang ở nhà mới bấm Để sau được.");
+		if (!Raid.gan(p, Raid.TAM_NHA) && !DauTruong.laThanhVien(p)) return tra(p, "Chỉ người đang ở nhà mới bấm Để sau được.");
 		if (daDeSau(p)) return tra(p, "Bạn đã dùng Để sau cho trận này rồi.");
 		Raid.so.deSau.put(p.getStringUUID(), Raid.so.soRaid + 1);
 		Raid.so.phien = null;
@@ -280,7 +282,7 @@ final class Chuong {
 	}
 
 	/** Chỗ đứng lọt, có sàn, không ngập, gần điểm cho trước. */
-	private static @Nullable Vec3 choDung(ServerLevel w, ServerPlayer p, BlockPos goc) {
+	static @Nullable Vec3 choDung(ServerLevel w, ServerPlayer p, BlockPos goc) {
 		var co = p.getDimensions(net.minecraft.world.entity.Pose.STANDING);
 		for (int r = 0; r <= 4; r++) for (int dy : new int[] {0, -1, 1, -2, 2, -3}) for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) {
 			if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;

@@ -1,0 +1,159 @@
+{
+ "ten": "ca-rot-vang",
+ "tenHien": "Máy cà rốt vàng",
+ "chieu": "minecraft:overworld",
+ "kichThuoc": [
+  24,
+  9,
+  17
+ ],
+ "canGat": [
+  22,
+  3,
+  14
+ ],
+ "cho": [
+  20,
+  2,
+  14
+ ],
+ "choDung": [
+  20,
+  2,
+  14
+ ],
+ "cot": [
+  1,
+  2,
+  14
+ ],
+ "bien": [
+  "Gạt cần để chạy",
+  "Đi xa vẫn chạy",
+  "Rương có tên"
+ ],
+ "chayXa": true,
+ "xuong": {
+  "buong": [
+   [
+    1,
+    3,
+    1,
+    5,
+    7,
+    5
+   ],
+   [
+    7,
+    3,
+    1,
+    11,
+    7,
+    5
+   ]
+  ],
+  "ruong": [
+   [
+    14,
+    2,
+    1,
+    22,
+    2,
+    9
+   ]
+  ],
+  "ngan": [
+   {
+    "vat": [
+     "minecraft:golden_carrot"
+    ],
+    "o": [
+     [
+      1,
+      2,
+      11
+     ],
+     [
+      2,
+      2,
+      11
+     ]
+    ]
+   },
+   {
+    "vat": [
+     "minecraft:carrot"
+    ],
+    "o": [
+     [
+      3,
+      2,
+      11
+     ],
+     [
+      4,
+      2,
+      11
+     ]
+    ]
+   },
+   {
+    "vat": [
+     "minecraft:gold_nugget"
+    ],
+    "o": [
+     [
+      5,
+      2,
+      11
+     ],
+     [
+      6,
+      2,
+      11
+     ]
+    ]
+   },
+   {
+    "vat": [
+     "minecraft:gold_ingot"
+    ],
+    "o": [
+     [
+      7,
+      2,
+      11
+     ],
+     [
+      8,
+      2,
+      11
+     ]
+    ]
+   }
+  ],
+  "che": [
+   {
+    "vao": {
+     "minecraft:gold_ingot": 1
+    },
+    "ra": "minecraft:gold_nugget",
+    "so": 9,
+    "khiDuoi": 64
+   },
+   {
+    "vao": {
+     "minecraft:gold_nugget": 8,
+     "minecraft:carrot": 1
+    },
+    "ra": "minecraft:golden_carrot",
+    "so": 1
+   }
+  ]
+ },
+ "msptThem": 0.2,
+ "yeuCauCho": "Thế giới thường, đất phẳng, chỗ trống 24 x 9 x 17, cửa quay về nam. Góc máy thấp hơn mặt đất 2 khối.",
+ "cachDung": "1) Gạt cần cạnh cửa: máy chạy, gạt lại là tắt. 2) Máy tự trồng cà rốt, lấy vàng hạt từ piglin thây ma rồi tự chế thành cà rốt vàng. 3) Muốn nhanh hơn thì bỏ thỏi vàng vào rương ghi Bỏ thỏi vàng. 4) Không phải đứng chờ: trong lúc server còn người chơi, máy vẫn chạy dù không ai đứng gần.",
+ "nangSuat": "khoảng 150 tới 190 cà rốt vàng mỗi giờ, dư khoảng 85 cà rốt",
+ "kho": "4 rương đôi, mỗi rương một loại, biển trên rương ghi tên món; rương nào đầy thì phần thừa của món đó bỏ, mọi rương đều đầy thì máy nghỉ"
+}

@@ -36,6 +36,8 @@ import org.slf4j.LoggerFactory;
 public final class DqBoss implements DedicatedServerModInitializer {
 	public static final String THE = "dqboss";
 	public static final String LINH = "dqboss.linh";
+	/** Con mang thẻ này chết thì mod ngoài cũng không được thả thêm đồ. */
+	public static final String KHONG_ROI = "dqboss.khongroi";
 	static final String VAT = "dqboss.vat";
 	/** Dấu để CleanChat của mod quantri không lọc tin này. */
 	static final String DAU_HIEN = "qt:hien";

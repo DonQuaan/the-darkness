@@ -1,6 +1,7 @@
 package dqraid;
 
 import dqchung.SuKien.TrangThaiRaid;
+import java.util.function.BiPredicate;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -46,6 +47,40 @@ public final class RaidApi {
 	/** Hàm này được gọi ngay trước khi "Tới căn cứ" đưa người chơi đi, để ghi điểm Quay lại. */
 	public static void ngheTruocKhiToiCanCu(Consumer<ServerPlayer> f) {
 		Chuong.truocKhiToi.add(f);
+	}
+
+	// ---------- Đấu trường (công tắc "g3.dautruong") ----------
+	/** Raid mở lúc này có diễn ra trong đấu trường không: công tắc bật và đã dựng xong. */
+	public static boolean coDauTruong() {
+		return DauTruong.dungDuoc();
+	}
+
+	/** Ô mặt sàn ở tâm đấu trường (đứng ở y + 1), null nếu chưa có. Sàn bát giác phẳng, cách tâm tới 26 khối. */
+	public static @org.jspecify.annotations.Nullable BlockPos tamDauTruong() {
+		return coDauTruong() ? DauTruong.cho.o(0, 0, 0) : null;
+	}
+
+	/** Chiều có đấu trường, null nếu chưa có. */
+	public static @org.jspecify.annotations.Nullable ServerLevel theGioiDauTruong(net.minecraft.server.MinecraftServer s) {
+		return coDauTruong() ? DauTruong.san(s) : null;
+	}
+
+	/** Như bấm "Đồng ý tham gia": chỉ nhận khi đang có phiên raid ở đấu trường. Nhớ chỗ cũ, đưa vào sân, chết thì hồi sinh trong sân, hết trận tự về. */
+	public static boolean thamGia(ServerPlayer p) {
+		return DauTruong.thamGia(p);
+	}
+
+	/**
+	 * Mod đặt khối tạm trong trận khai cách nhận ra ô ấy (true = đang là khối tạm). Soát nền đấu trường gặp ô như vậy thì từ chối dựng,
+	 * để khối tạm không bị chép làm đất đá cũ. Gọi một lần lúc khởi tạo.
+	 */
+	public static void khaiKhoiTam(BiPredicate<ServerLevel, BlockPos> la) {
+		XayDau.KHOI_TAM.add(la);
+	}
+
+	/** Cất vào bốn rương chiến lợi phẩm; trả về phần không vừa (hoặc cả danh sách nếu chưa có kho). Các chồng đưa vào bị trừ dần. */
+	public static java.util.List<net.minecraft.world.item.ItemStack> catVaoKho(net.minecraft.server.MinecraftServer s, java.util.List<net.minecraft.world.item.ItemStack> ds) {
+		return Kho.cat(s, ds);
 	}
 
 	/** Quanh chỗ này (96 khối) có đang đánh raid hay đánh boss không. */

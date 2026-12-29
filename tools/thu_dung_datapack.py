@@ -178,6 +178,15 @@ def ca_gia():
         thu(f"từ chối --ra {ten}", ma != 0 and "DỪNG: --ra" in out and not (ra / "g").exists(), out)
 
 
+    # gói tuỳ chọn: mặc định không vào gói, gọi tên mới vào
+    nguon = GIA / "tuy_chon" / "nguon"
+    viet(nguon, {"g/data/co/tags/item/a.json": {"values": []}, "trancao/data/minecraft/dimension_type/overworld.json": {"height": 1088}})
+    for them, co in (((), False), (("--tran-cao",), True)):
+        ra = GIA / "tuy_chon" / f"ra{len(them)}"
+        ma, out = chay(*chung, "--nguon", nguon, "--ra", ra, "--khong-sinh", *them)
+        thu(f"trancao {'có' if co else 'không'} trong gói khi gọi {them or 'mặc định'}", ma == 0 and (ra / "g").is_dir() and (ra / "trancao").exists() == co, out)
+
+
 # ---------- bộ mod thật ----------
 
 def bo_thieu():
@@ -199,9 +208,9 @@ def ca_that():
     ra = TAM / "t-daydu"
     ma, out = chay("--mods", GOC / "server-mods", "--ra", ra)
     thu("bộ đủ: mã 0, không tỉa gì", ma == 0 and "việc đã làm (0)" in out, out[-2000:])
-    goc, moi = cay(GOC / "datapacks"), cay(ra)
+    goc, moi = {k: v for k, v in cay(GOC / "datapacks").items() if not k.startswith("trancao/")}, cay(ra)
     lech = sorted(k for k in goc.keys() | moi.keys() if goc.get(k) != moi.get(k))
-    thu(f"bộ đủ: {len(moi)} tệp giống từng byte với datapacks/", not lech, f"{len(lech)} lệch, đầu tiên {lech[:8]}")
+    thu(f"bộ đủ: {len(moi)} tệp giống từng byte với datapacks/ (trừ trancao, gói tuỳ chọn)", not lech, f"{len(lech)} lệch, đầu tiên {lech[:8]}")
 
     ra = TAM / "t-thieu"
     ma, out = chay("--mods", bo_thieu(), "--ra", ra)
