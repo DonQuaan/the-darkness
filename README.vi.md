@@ -10,7 +10,7 @@ Gói mod Minecraft **Fabric 26.4.1** dựng quanh một mod tự viết, *The Da
 
 | | |
 |---|---|
-| Bản mới nhất | **v2.0.0** (gói, mod tự viết và mã nguồn). Xem [Releases](../../releases) |
+| Bản mới nhất | **v2.0.1** (gói, mod tự viết và mã nguồn). Xem [Releases](../../releases) |
 | Minecraft · Loader | 26.4.1 · Fabric |
 | Mod của người khác | 218 ở máy người chơi, 172 ở server (tải từ Modrinth lúc cài) |
 | Mod tự viết | `the-darkness`, một jar cho cả hai phía, khoảng 1.190 tệp Java |
@@ -42,7 +42,7 @@ Gói mod Minecraft **Fabric 26.4.1** dựng quanh một mod tự viết, *The Da
 
 ## Chơi
 
-1. Tải tệp `.mrpack` của bản **v2.0.0** ở [Releases](../../releases).
+1. Tải tệp `.mrpack` của bản **v2.0.1** ở [Releases](../../releases).
 2. Nhập vào launcher đọc được gói Modrinth, như Modrinth App hoặc Prism Launcher. Launcher tự tải từng mod từ Modrinth.
 3. Cấp cho gói nhiều RAM hơn mức mặc định của launcher: gói nạp khoảng 220 mod.
 

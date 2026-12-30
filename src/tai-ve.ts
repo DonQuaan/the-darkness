@@ -1,8 +1,10 @@
 /** Trang tải mod pack.example.com: trang web và file nhỏ lấy từ tai/ (tools/goi_cai.py), file zip lớn lấy từ R2. */
+import { trangBanDo } from "./ban-do";
+
 interface EnvTai {
 	TAI: Fetcher;
 	KHO: R2Bucket;
-	MC: Fetcher; // Worker your-game-worker: trang bản đồ công khai và /bd/*
+	MC: Fetcher; // Worker your-game-worker: dữ liệu bản đồ công khai /bd/*
 }
 
 const TEN_CU = "files.example.com", TEN_MOI = "pack.example.com";
@@ -32,13 +34,12 @@ export default {
 		if (duong === "/ban-do" || duong === "/ban-do/" || duong === "/map/") return Response.redirect(url.origin + "/map" + url.search, 301);
 		if (BAN_DO.test(duong)) {
 			if (url.searchParams.has("qt")) return Response.redirect(url.origin + "/map", 302);
+			// trang bản đồ trả ngay ở đây: sửa trang không phải tắt server game
+			const trang = trangBanDo(duong);
+			if (trang) return trang;
 			// chỉ chuyển địa chỉ và IP người gọi (để giới hạn tần suất): khoá hay cookie gửi kèm không đi qua cửa này
 			const ip = request.headers.get("cf-connecting-ip");
-			const hoi = () => env.MC.fetch(new Request(url, { method: request.method, headers: ip ? { "cf-connecting-ip": ip } : {} }));
-			const tra = await hoi();
-			if (tra.status !== 404 || !duong.startsWith("/map")) return tra;
-			url.pathname = duong.replace("/map", "/ban-do"); // Worker game đã lùi về bản cũ, chỉ biết /ban-do
-			return hoi();
+			return env.MC.fetch(new Request(url, { method: request.method, headers: ip ? { "cf-connecting-ip": ip } : {} }));
 		}
 		const res = duong === `/${ZIP}` ? await tuKho(request, env.KHO) : url.hostname === TEN_CU && duong === "/goi.json" ? await goiTenCu(request, env.TAI) : await env.TAI.fetch(request);
 		const out = res.status === 404 ? new Response(KHONG_CO, { status: 404, headers: { "content-type": "text/html; charset=utf-8" } }) : new Response(res.body, res);

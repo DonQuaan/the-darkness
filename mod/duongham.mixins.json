@@ -2,6 +2,6 @@
   "required": true,
   "package": "duongham.mixin",
   "compatibilityLevel": "JAVA_25",
-  "client": ["ChatComponentMixin", "CameraMixin", "LivingEntityMixin", "ToastManagerMixin", "KeyboardHandlerMixin", "AdvancementToastAccessor", "ModelManagerMixin", "NyctoBloodBarrierMixin"],
+  "client": ["ChatComponentMixin", "CameraMixin", "LivingEntityMixin", "ToastManagerMixin", "KeyboardHandlerMixin", "AdvancementToastAccessor", "ModelManagerMixin", "NyctoBloodBarrierMixin", "EndersoulVeMixin", "VetCanhMixin"],
   "injectors": { "defaultRequire": 1 }
 }

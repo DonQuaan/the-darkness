@@ -203,7 +203,7 @@ const HUONG = ['Bắc', 'Đông Bắc', 'Đông', 'Đông Nam', 'Nam', 'Tây Nam
 const cach = (p, c) => Math.round(Math.hypot(p.x - c.x, p.z - c.z));
 const huong = (p, c) => HUONG[Math.round(Math.atan2(p.x - c.x, c.z - p.z) / (Math.PI / 4) + 8) % 8];
 const TEN_NHOM = { lang: 'Làng', dia_nguc: 'Pháo đài / Bastion', tau: 'Tàu', thap: 'Tháp / tiền đồn', bien: 'Biển', duoi_dat: 'Dưới đất', nether: 'Địa ngục', end: 'The End', khac: 'Khác' };
-const TEN_CHIEU = { 'minecraft:overworld': 'Thế giới thường', 'minecraft:the_nether': 'Địa ngục', 'minecraft:the_end': 'The End' };
+const TEN_CHIEU = { 'minecraft:overworld': 'Thế giới thường', 'minecraft:the_nether': 'Địa ngục', 'minecraft:the_end': 'The End', 'thapdem:mien': 'Miền Thắp Đêm' };
 const MAU_CAP = ['#9e9e9e', '#43a047', '#c0ca33', '#ffb300', '#f4511e', '#d500f9'];
 const TEN_CAP = ['Cảnh trang trí', 'Dễ', 'Cẩn thận', 'Khó', 'Rất khó', 'Trùm'];
 
@@ -274,7 +274,9 @@ const BIOME_MOD = {
   snowblossom_grove: 'Lùm hoa tuyết', snowy_coniferous_forest: 'Rừng lá kim tuyết', snowy_fir_clearing: 'Trảng linh sam tuyết', snowy_maple_woods: 'Rừng phong tuyết', spider_nest: 'Ổ nhện', subtropics: 'Cận nhiệt đới', tropics: 'Nhiệt đới', tundra: 'Đài nguyên', undergrowth: 'Tầng cây rậm Nether', visceral_heap: 'Đống nội tạng',
   volcanic_plains: 'Đồng tro núi lửa', volcano: 'Núi lửa', wasteland: 'Vùng đất chết', wasteland_steppe: 'Thảo nguyên đất chết', wetland: 'Đất ngập nước', wintry_origin_valley: 'Thung lũng khởi nguyên mùa đông', withered_abyss: 'Vực héo tàn', woodland: 'Rừng thưa',
   crystal_peaks: 'Đỉnh pha lê End', infestation: 'Vùng End nhiễm ký sinh', shadowlands: 'Vùng bóng tối', void_barrens: 'Đất cằn hư không' };
+const VUNG_MIEN = { bai_trieu: 'Bãi Triều', bien_sau: 'Biển Sâu', bau_troi: 'Bầu Trời', co_may: 'Cỗ Máy', nether: 'Hoả Ngục', the_end: 'Hư Vô', long_dat: 'Lòng Đất', nghia_dia: 'Nghĩa Địa', nui_bang: 'Núi Băng', phe_tich: 'Phế Tích', rung_dam: 'Rừng Đầm', sa_mac: 'Sa Mạc', san_chuong: 'Sân Chuông' };
 function tenBiome(id) {
+  if (id.startsWith('thapdem:') && VUNG_MIEN[id.slice(8)]) return VUNG_MIEN[id.slice(8)];
   if (!id) return 'Chưa rõ';
   const i = id.indexOf(':'), mien = id.slice(0, i), duong = id.slice(i + 1);
   const vi = mien === 'minecraft' ? BIOME_VI[duong] : BIOME_MOD[duong];
@@ -296,7 +298,8 @@ function hslRgb(h, s, l) {
   const f = n => { const k = (n + h / 30) % 12, a = s * Math.min(l, 1 - l); return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); };
   return [f(0), f(8), f(4)];
 }
-const nhoMau = new Map();
+const MAU_MIEN = { bai_trieu: '#e9d8a6', bien_sau: '#1f4e99', bau_troi: '#a8d8f0', co_may: '#c77d3a', nether: '#b3261e', the_end: '#8e6bb8', long_dat: '#6b5b4b', nghia_dia: '#7d8a80', nui_bang: '#e8f4fa', phe_tich: '#a89f91', rung_dam: '#2e7d32', sa_mac: '#f4d35e', san_chuong: '#d98ca6' };
+const nhoMau = new Map([...Object.entries(MAU_MIEN)].map(([k, m]) => ['thapdem:' + k, hexRgb(m)]));
 function mauBiome(id) {
   let c = nhoMau.get(id);
   if (c) return c;
@@ -837,7 +840,7 @@ function lamGiau(p) {
   p.cap = m && m.cap >= 0 && m.cap <= 5 ? m.cap : p.capGoc ?? -1;
   p.ten = m?.ten || p.tenGoc || p.id;
   p.boss = m ? !!m.boss : !!p.boss;
-  p.khoaTim = khongDau(p.ten + ' ' + p.tenGoc + ' ' + p.id);
+  p.khoaTim = khongDau(p.ten + ' ' + p.tenGoc + ' ' + p.id + (m?.loai ? ' ' + m.loai + ' ' + mang(m.trum).join(' ') : ''));
   return p;
 }
 let nhoLoc = null;
@@ -936,10 +939,12 @@ function veThe() {
   const c = info || p;
   const vitri = el('div');
   vitri.append(el('div', 'x ' + p.x + ', z ' + p.z + ' · cách tâm ' + trongSo(cach(p, c)) + ' khối, hướng ' + huong(p, c), 'so nho'),
-    el('div', (p.daSinh ? 'Vùng này đã có người tới, có thể đã bị khám phá.' : 'Chưa ai tới: công trình sẽ hiện ra khi bạn đến.') + (TEN_NHOM[p.nhom] ? ' Loại: ' + TEN_NHOM[p.nhom] + '.' : ''), 'nho mo'));
+    el('div', (p.daSinh ? 'Vùng này đã có người tới, có thể đã bị khám phá.' : 'Chưa ai tới: công trình sẽ hiện ra khi bạn đến.') + (m?.loai ? ' ' + m.loai + '.' : TEN_NHOM[p.nhom] ? ' Loại: ' + TEN_NHOM[p.nhom] + '.' : ''), 'nho mo'));
   than.append(vitri);
   if (mang(ho?.canhBao).length) than.append(el('div', '⚠ ' + mang(ho.canhBao).join(' '), 'canhbao'));
 
+  if (m?.viec) muc('Việc phải làm', el('div', m.viec, 'nho'));
+  if (mang(m?.trum).length) muc('Boss có thể ra (mỗi trận một con)', el('div', mang(m.trum).join(', '), 'nho'));
   const quai = mang(m?.quai);
   if (quai.length || m?.spawner) {
     const q = el('div', null, 'quai'); for (const t of quai) q.append(el('span', t));
@@ -1510,7 +1515,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { lu
 // Bảng cấp khó và tên tiếng Việt của công trình. Lỗi mạng thì thử lại ngầm (sau 5, 10, 15 giây), trang vẫn mở như thường.
 async function taiCt(lan) {
   try {
-    const r = await fetch('/map/ct.json', { signal: AbortSignal.timeout(15000) });
+    const r = await fetch('/map/ct.json?v=2', { /* tăng v khi đổi bảng công trình: trình duyệt nhớ tệp này một giờ */ signal: AbortSignal.timeout(15000) });
     if (!r.ok) throw new Error(r.status);
     const j = await r.json(); ct = { capTen: j.capTen || TEN_CAP, ho: j.ho || {}, ct: j.ct || {}, toiThieu: j.toiThieu || [] };
   } catch { if (lan < 3) setTimeout(() => taiCt(lan + 1), 5000 * (lan + 1)); return; }

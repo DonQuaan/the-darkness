@@ -66,6 +66,8 @@ kiem("log khong co loi la", not la, "\n     ".join([""] + [x[:220] for x in la[:
 print("\n".join(x[:200] for x in log if any(k in x for k in ("Done (", "[CanBang]", "[VungBaoVe]", "[DqBoss]", "lam moi"))))
 sys.exit(hong > 0)
 P
+  # chưa đi thử đường vào thì Worker hỏng vẫn báo xong; thử ba lần vì mạng của máy này chớp một cái không phải là bản lỗi
+  for p in 1 2 3; do node tools/thu_vao.mjs "$U" && break; [ "$p" = 3 ] && sai=1 || cho 5; done
   for p in log members cmd settings backups; do c=$(curl -s -o /dev/null -w '%{http_code}' -m 15 "$U/api/$p"); [ "$c" = 401 ] || { echo "HONG: /api/$p khong khoa tra $c"; sai=1; }; done
   return $sai
 }
@@ -79,6 +81,8 @@ chuan-bi)
   python -I -X utf8 tools/kiem_bo_mod.py || exit 2 # datapack trỏ tới công trình không mod nào có thì server không lên
   python -I -X utf8 tools/sinh_cach_lam.py --kiem || exit 2 # đổi bộ mod thì mẹo "Làm ở bàn rèn" phải sinh lại
   python -I -X utf8 tools/sua_loot.py --kiem || { echo "bang roi do lech voi bo mod: chay lai python -I -X utf8 tools/sua_loot.py"; exit 2; }
+  bash tools/kiem_nhip.sh || exit 2
+  bash tools/thu_ham/chay.sh > "$T/ham.log" 2>&1 || { grep -v '^DAT' "$T/ham.log" | tail -20; echo "duong ham truot ban thu"; exit 2; }
   python -I -X utf8 tools/kiem_khuon.py || exit 2 # đổi mod mà quên làm lại kho khuôn thì công trình có thể sinh theo luật cũ
   rm -f "$T/san-sang"; h=$(dau); I="mc-chuan-bi:v$V"
   npx wrangler containers build . -t "$I" > "$T/build.log" 2>&1 || { tail -20 "$T/build.log"; echo "KHONG dung duoc image"; exit 2; }
@@ -119,7 +123,7 @@ len)
   moc "da chuyen sang ban moi"; [ "$(st 'd["running"]')" = False ] || { echo "LA: container da chay truoc khi bat, tat lai"; A -X POST "$U/api/stop"; echo; }
   DANG="bat ban moi"; A -X POST "$U/api/start" | head -c 300; echo
   if kiem; then huy; moc "XONG v$V, vao choi duoc"
-  else DANG=; echo "BAN MOI CO LOI. Bao moi nguoi dung vao, roi chay: tools/phat_hanh.sh lui"; exit 1; fi;;
+  else DANG=; echo "BAN MOI CO LOI, autoWake DANG TAT. Chay lai tools/phat_hanh.sh kiem truoc: neu dat het thi chi la mang chop, bat lai autoWake o trang quan tri."; echo "Van hong thi bao moi nguoi dung vao, roi chay: tools/phat_hanh.sh lui (mat phan choi tu luc len ban)"; exit 1; fi;;
 lui)
   read -r v OLD KEY < <(tail -1 "$D/tai-lieu/moc-lui.txt" 2>/dev/null); [[ "$OLD" =~ $UUID && "$KEY" =~ ^inc/man/ ]] || { echo "khong co moc de lui"; exit 2; }
   echo "lui ve worker $OLD, ban luu $KEY (moi thu choi tu luc len v$v se mat)"; [ "$2" = "chac-chan" ] || { echo "them tu 'chac-chan' de chay that"; exit 2; }

@@ -30,11 +30,12 @@ abstract class HanChoMixin {
 
 	/**
 	 * Game chỉ đóng kết nối sau khi lời đá đã ghi xong. Đường đang kẹt thì lời ấy không bao giờ ghi xong, người cũ ở lại thế giới và chính họ vào lại
-	 * cũng bị treo ở màn đăng nhập. Quá 3 giây chưa đóng thì đóng thẳng.
+	 * cũng bị treo ở màn đăng nhập. Quá 3 giây chưa đóng thì đóng thẳng. Đường nối lại được thì chờ 10 giây: mạng chậm mà
+	 * còn sống thì lời đá phải xếp sau phần đất đang gửi, đóng sớm quá là họ không đọc được lý do.
 	 */
 	@Inject(method = "disconnect(Lnet/minecraft/network/DisconnectionDetails;)V", at = @At("TAIL"))
 	private void quantri$dongHan(DisconnectionDetails vi, CallbackInfo ci) {
-		CompletableFuture.delayedExecutor(3, TimeUnit.SECONDS).execute(() -> {
+		CompletableFuture.delayedExecutor(((NoiLai.Ket) connection).quantri$noiLai() ? 10 : 3, TimeUnit.SECONDS).execute(() -> {
 			if (connection.isConnected()) connection.disconnect(vi);
 		});
 	}

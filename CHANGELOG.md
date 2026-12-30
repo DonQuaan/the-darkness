@@ -5,6 +5,7 @@ Mọi bản của The Darkness, mới nhất ở trên. Mỗi bản mở đầu 
 
 | Bản | Ngày | Loại | Điểm chính | Mod của người khác |
 |---|---|---|---|---|
+| [v2.0.1](#v201--2026-12-30) | 2026-12-30 | Bản vá ổn định | Vá hai lỗi crash phía người chơi, bỏ một mod gây crash khỏi gói, gộp hai nhánh chống rớt mạng và sửa lỗi | server 172 (+0, −0) · client 217 (+0, −1: bỏ smoothscroll) |
 | [v2.0.0](#v200--2026-12-30) | 2026-12-30 | Siêu big update | Phần gốc của 2.0: 214 boss, 520 quái, 264 vũ khí, 60 công cụ, 280 công trình, 151 cơ chế, 12 bậc, 12 vai, Miền Thắp Đêm, raid mới và Uy Hiếp. Tất cả tắt sẵn bằng công tắc. | server 172 (+0, −0) · client 218 (+0, −0) |
 | [v1.6.0](#v160--2026-12-29) | 2026-12-29 | Tính năng | Trần xây thế giới thường lên y 1023. Thêm Đất Biết Hát, Cửu Đạo, đấu trường raid, máy farm mới và nút nạp thêm công trình, tất cả tắt sẵn bằng công tắc. Kèm các phần chống rớt mạng và sửa lỗi lối chơi. | server 172 (+0, −0) · client 218 (+0, −0) |
 | [v1.5.1](#v151--2026-12-28) | 2026-12-28 | Vá | Vào server là biết sẵn mọi công thức chế tạo. Lệnh xây của người có op có trần mỗi giây, chủ server có lệnh sinh trước đất, raid bớt lặp. Kèm chín lỗi tìm ra khi soát mã. | server 172 (+0, −0) · client 218 (+0, −0) |
@@ -45,6 +46,50 @@ Mọi bản của The Darkness, mới nhất ở trên. Mỗi bản mở đầu 
 | [v0.4.0](#v040--2026-12-22) | 2026-12-22 | Nhỏ | Tạo sẵn 20 chunk quanh người chơi; sửa lỗi danh sách trắng làm container thoát. | không đếm được (danh sách mod không nằm trong kho ở bản này) |
 | [v0.3.0](#v030--2026-12-22) | 2026-12-22 | Lớn | Chuyển từ Paper sang Fabric 26.4.1 với bộ mod server, giữ thế giới cũ. | server 11 (theo lời ghi của bản; tệp mod không nằm trong kho) · client không ghi |
 | [v0.2.0](#v020--2026-12-22) | 2026-12-22 | Lớn | Server Paper 26.4.1 chạy trên Cloudflare Containers, nhập thế giới đang chơi, có trang quản trị bật, tắt, lưu. | server 1 (plugin Chunky) · client 0 |
+
+## v2.0.1 · 2026-12-30
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Bản vá ổn định: tăng số cuối |
+| Điểm chính | Vá hai lỗi crash phía người chơi, bỏ một mod gây crash khỏi gói, gộp hai nhánh chống rớt mạng và sửa lỗi |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 172 (+0, −0) · client 217 (+0, −1: bỏ smoothscroll) |
+| Mod tự viết | the-darkness 2.0.0 → 2.0.1 |
+| Người chơi phải cài lại gói | Nên cài lại để hết crash. Gói 2.0.0 vẫn vào được server |
+| Thế giới | Giữ nguyên, không đặt lại |
+
+**English summary:** Version 2.0.1 is a stability release. It patches two client crashes (Mutant Monsters renderers sharing an entity random source, and an Elytra Trails null pointer), removes the smoothscroll mod from the client pack, and merges two reviewed branches for connection stability and bug fixes. The 30-second stall under market and mail load is not fixed. Real clients running the patches show no crash, but the original crashes were intermittent and could not be reproduced on demand.
+
+### Sửa lỗi
+- Crash client khi vẽ Endersoul và Mutant Enderman («Accessing LegacyRandomSource from multiple threads»): số rung hình lấy từ nguồn riêng.
+- Crash client của Elytra Trails sau khi hạ boss: nhóm vệt đã mất thì coi như không có vệt.
+- Crash ở túi đồ Sáng tạo: gói người chơi không còn smoothscroll (bộ cài chuyển jar cũ sang `mods-cu`).
+- Gộp các sửa lỗi đã soát của hai nhánh: ném đồ và búa nam châm; hạn chờ và đường hầm khi mạng yếu.
+
+### Bảng các vấn đề của đợt ổn định
+
+| Vấn đề | Kết quả | Bằng chứng |
+|---|---|---|
+| Server khựng khoảng 0,25 giây mỗi 30 giây khi chợ và thư có giao dịch | Chưa sửa | Đo hai cách sửa trên máy thử, 10 người giả: bỏ SYNC vẫn khựng 232 đến 267 ms; chỉ ghi tệp đồ vẫn 245 đến 281 ms. Kết luận: thời gian nằm ở việc ghi tệp đồ (khoảng 25 ms mỗi người), không phải thống kê hay thành tựu. Đã trả về cách ghi của 2.0.0, thêm một dòng log khi lượt ghi từ 100 ms |
+| Crash client: smoothscroll (6 lần) | Đã sửa trong gói | Mod đã bỏ khỏi `mods.lock.json` và `tools/mods.py`; client thật mở túi Sáng tạo và cuộn không văng |
+| Crash client: LegacyRandomSource ở Endersoul (1 lần) | Giảm nhẹ | Mixin client trên đúng lệnh trong báo cáo crash; luồng thứ hai là của mod nào chưa rõ |
+| Ngắt kết nối cùng lỗi ấy ở hạt khiên máu Nycto (1 lần) | Đã sửa từ 1.6.0 | `NyctoBloodBarrierMixin`, sau thời điểm ngắt |
+| Crash client: Elytra Trails (1 lần) | Đã sửa trong mã | Mixin client `VetCanhMixin`; client thật bay Elytra và hạ quái không văng |
+| `dqchung/TuKiemThoiQuen` dùng ngẫu nhiên và luồng | Không phải thủ phạm | Lớp bài thử, dùng nguồn ngẫu nhiên riêng, không nằm trong điểm vào client |
+| Ngắt kết nối lúc 02:34 ngày 30/12 | Chưa điều tra | Không đọc log server thật trong đợt này |
+| Công tắc tắt chờ «tới cứu» khi gục | Chưa làm | Hết hạn mức của đợt |
+| Lỗi đấu trường raid (rương, gọi raid trong sân) | Chưa làm | Ngoài phạm vi đợt này |
+
+### Giới hạn đã biết
+- Khựng mỗi 30 giây khi có giao dịch còn nguyên như 2.0.0; càng đông người càng lâu.
+
+### Chưa kiểm chứng
+- Ba sửa đổi phía client đã chạy trên client thật, không văng. Hai lỗi crash gốc chỉ thỉnh thoảng xảy ra nên chưa gây lại được để chứng minh đã hết.
+- Phần Worker chống rớt mạng đã qua bàn thử đường hầm; chưa thử trên mạng yếu thật.
+- Không đo với người chơi thật.
+
+---
 
 ## v2.0.0 · 2026-12-30
 

@@ -4,6 +4,7 @@ import java.util.function.Predicate;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Đồ người chơi tự tay ném ra (phím Q, thả ngoài khung túi) thì nam châm của chính người đó không được kéo về, nằm bao lâu cũng vậy:
@@ -21,5 +22,10 @@ public final class DoNem {
 	/** Điều kiện chọn đồ của nam châm, bớt đi đồ p tự ném. */
 	public static Predicate<ItemEntity> bot(Predicate<? super ItemEntity> goc, Player p) {
 		return e -> goc.test(e) && !cuaMinh(e, p);
+	}
+
+	/** Như bot, khi nam châm chỉ cho biết tâm hút: người ném mà mắt đang ở đúng tâm ấy thì chính là người mang nam châm. */
+	public static Predicate<ItemEntity> botTai(Predicate<? super ItemEntity> goc, Vec3 tam) {
+		return e -> goc.test(e) && !(e.getOwner() instanceof Player p && p.getEyePosition().equals(tam));
 	}
 }

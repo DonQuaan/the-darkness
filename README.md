@@ -10,7 +10,7 @@ A Minecraft **Fabric 26.4.1** modpack built around one custom mod, *The Darkness
 
 | | |
 |---|---|
-| Latest version | **v2.0.0** (pack, custom mod and source). See [Releases](../../releases) |
+| Latest version | **v2.0.1** (pack, custom mod and source). See [Releases](../../releases) |
 | Minecraft · Loader | 26.4.1 · Fabric |
 | Mods by other authors | 218 on the client, 172 on the server (downloaded from Modrinth at install time) |
 | Custom mod | `the-darkness`, one jar for both client and server, about 1,190 Java files |
@@ -42,7 +42,7 @@ A Minecraft **Fabric 26.4.1** modpack built around one custom mod, *The Darkness
 
 ## Playing
 
-1. Download the `.mrpack` file of release **v2.0.0** from [Releases](../../releases).
+1. Download the `.mrpack` file of release **v2.0.1** from [Releases](../../releases).
 2. Import it in a launcher that reads Modrinth packs, such as Modrinth App or Prism Launcher. The launcher downloads every mod from Modrinth.
 3. Give the instance more memory than the launcher default: the pack loads about 220 mods.
 

@@ -569,7 +569,12 @@ final class TuKiemSoat {
 			kiem("loi da chua ghi xong thi ket noi con mo", k[0].noi.isConnected() && k[1].noi.isConnected(), "");
 			cho = 100;
 		});
-		VIEC.add(() -> kiem("loi da ket tren duong: qua 3 giay ket noi van duoc dong han", !k[0].noi.isConnected() && !k[1].noi.isConnected(), k[0].noi.isConnected() + " " + k[1].noi.isConnected()));
+		VIEC.add(() -> {
+			kiem("loi da ket tren duong thuong: qua 3 giay ket noi duoc dong han", !k[0].noi.isConnected(), "");
+			kiem("loi da ket tren duong noi lai duoc: 5 giay chua bi cat, con kip doc ly do", k[1].noi.isConnected(), "");
+			cho = 140;
+		});
+		VIEC.add(() -> kiem("loi da ket tren duong noi lai duoc: qua 10 giay thi dong han", !k[1].noi.isConnected(), ""));
 	}
 
 	private static final java.nio.file.Path GOC = java.nio.file.Path.of("backup-tukiem-goc.bin"), THEM = java.nio.file.Path.of("world/quantri/tukiem-ngaunhien.bin");

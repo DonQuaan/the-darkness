@@ -181,7 +181,7 @@ CH_BOSS = json.loads((GOC / "cauhinh" / "dq-boss.json").read_text(encoding="utf-
 QT_BOSS = json.loads((GOC / "cauhinh" / "quantri-boss.json").read_text(encoding="utf-8"))["boss"]
 TIM = {b["ma"]: b["mau"] for b in QT_BOSS}
 BOSS = []
-for khoi in re.split(r"^\t[A-Z_]+\(", ma_java, flags=re.M)[1:]:
+for khoi in re.split(r"^\tstatic final LoaiBoss [A-Z_]+ = goc\(", ma_java, flags=re.M)[1:]:
     ma, ten_b = re.match(r'"(\w+)", "([^"]+)"', khoi).groups()
     if not CH_BOSS.get(ma, {}).get("bat", True):
         continue
@@ -622,6 +622,14 @@ PHAN = [
         "Không biết món này ghép sao? Mở túi, rê chuột vào món trong danh sách JEI rồi bấm <b>R</b> (công thức) hoặc <b>U</b> (dùng làm gì).",
         "Đồ bạn đã có từ trước: nút tương ứng tự sáng khi món còn trong người. Cất trong rương thì cầm ra lại.")),
     *PHAN_MOI,
+    ("ban-2-0", "Mới ở bản 2.0: Miền Thắp Đêm", ds(
+        "<b>Sổ Thắp Đêm</b>: gõ <code>/so</code>, hoặc bấm <b>G</b> rồi chọn Sổ Thắp Đêm. Mọi trang của bản 2.0 nằm ở đây; không biết làm gì thì bấm <b>Giờ làm gì?</b>",
+        "<b>Vào Miền Thắp Đêm</b>: hạ một boss bất kỳ thì lối mở. Gõ <code>/mien</code>, đứng yên 5 giây; gõ <code>/mien</code> lần nữa để về chỗ cũ. Miền có 13 vùng: Bãi Triều, Biển Sâu, Bầu Trời, Cỗ Máy, Hoả Ngục, Hư Vô, Lòng Đất, Nghĩa Địa, Núi Băng, Phế Tích, Rừng Đầm, Sa Mạc, Sân Chuông.",
+        "<b>Công trình trong Miền</b>: sân đấu boss, ổ quái, di tích câu đố, chốn hiểm, làng nghỉ, bia chữ. Mở <a href=\"/map\">bản đồ</a>, chọn chiều <b>Miền Thắp Đêm</b>, bấm vào một chỗ để xem việc phải làm, quái và boss ở đó.",
+        "<b>214 boss mới</b>: vào sân đấu boss, đốt đủ bốn bệ lửa thì một boss của vùng đó ra. Danh sách đầy đủ ở mục Công trình và boss trên trang này.",
+        "<b>520 loài quái mới</b> thay hình cho quái tự nhiên theo vùng. Có loài hiền giúp được bạn, có loài trộm đồ rồi chạy.",
+        "<b>Vài cơ chế nên thử</b>: giơ khiên đúng lúc đòn tới thì không mất máu và phản đòn; quái đang ướt, buốt hay cháy mà trúng nguyên tố khác thì nổ lan; <code>/doi moi &lt;tên&gt;</code> để lập đội, thấy máu và hướng của nhau.",
+        "Vũ khí, vai, lò rèn 12 bậc, raid mới và Uy Hiếp có trong bản này nhưng <b>server chưa bật</b>.")),
     ("moi", "Mới ở bản 1.2 và 1.3", ds(
         "<b>Cài lại gói mod</b> ở <a href=\"/\">pack.example.com</a>: bản cũ hơn " + BAN_CAN + " không vào được server.",
         "<b>Bếp chung</b>: đặt bàn bếp (<b>Cooking Table</b>), tủ lạnh, lò nướng, bồn rửa, tủ và kệ sát nhau thành một dãy. Chuột phải vào bàn bếp là thấy mọi món nấu được từ đồ trong túi và trong cả dãy bếp; bấm vào món, bấm lần nữa là nấu. Cách ghép bàn: nung 1 quyển sách ra sách nấu ăn, ghép sách đó với 2 kim cương và 2 bàn chế tạo, rồi thêm 3 đá và 5 đất nung. Tìm bằng JEI: <code>@cooking</code>.",

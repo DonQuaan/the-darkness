@@ -1,6 +1,7 @@
 // Thử đường hầm khi mạng xấu, chạy hết trên máy này, khoảng 100 giây. Không đụng server thật.
+//   tools/thu_ham/chay.sh                    chạy trọn: tự bật và tắt wrangler dev
 //   node tools/thu_ham/thu.mjs <thư mục lớp hoặc jar của mod> <cổng wrangler dev> [cu|moi] [chữ trong tên ca]
-// Mỗi ca: "game server" giả (TCP) <- Worker thử <- proxy phá mạng <- Tunnel.java <- "game client" giả. Server gửi 140 KB/giây như lúc khám phá,
+// Mỗi ca: "game server" giả (TCP) <- Worker thử (đúng src/index.ts, container giả) <- proxy phá mạng <- Tunnel.java <- "game client" giả. Server gửi 140 KB/giây như lúc khám phá,
 // hỏi còn đó không mỗi 15 giây và đá sau HAN giây không trả lời; client tự bỏ sau DOC giây không nhận gì. Đúng cách Minecraft làm.
 import { spawn } from "node:child_process";
 import net from "node:net";
@@ -24,12 +25,15 @@ function docKhung(nhan) {
 }
 const soat = () => { let n = 0; const o = { sai: 0, get n() { return n; }, them(b) { for (const x of b) if (x !== byteThu(n++)) o.sai++; } }; return o; };
 
+const goiW = (d) => fetch(`http://127.0.0.1:${WR}/${d}`).then((r) => r.text()).catch(() => "");
+
 async function ca(ten, pha, { tocDo = Infinity, sau = null, duong = "", dai: DAI = 75 } = {}) {
 	const kq = { ten, khung: 0, lyDo: "", ngat: null, svDong: null, wsMo: 0 };
 	const len = soat(), xuong = soat();
 	let sv;
 	const congGame = await nghe((s) => {
-		sv = s; s.setNoDelay(true);
+		const dau = !sv; // chỉ tính kết nối của người chơi: Worker mở thêm một kết nối trắng thì không được tưởng là họ
+		sv ??= s; s.setNoDelay(true);
 		let gui = 0, choTra = false, hoi = Date.now();
 		s.on("error", () => {});
 		s.on("data", docKhung((l, b) => { if (l === 1) choTra = false; else len.them(b); }));
@@ -39,7 +43,7 @@ async function ca(ten, pha, { tocDo = Infinity, sau = null, duong = "", dai: DAI
 			if (choTra && cho >= HAN * 1000) { kq.ngat ??= giay(); kq.lyDo ||= "server da: Timed out"; s.end(khung(2, Buffer.from("Timed out"))); clearInterval(t); }
 			else if (!choTra && cho >= 15000) { choTra = true; hoi = Date.now(); s.write(khung(1, Buffer.alloc(8))); }
 		}, 50);
-		s.on("close", () => { clearInterval(t); kq.svDong = giay(); });
+		s.on("close", () => { clearInterval(t); if (dau) kq.svDong = giay(); });
 		s.da = (chu) => { clearInterval(t); s.end(khung(2, Buffer.from(chu))); };
 	});
 	// proxy phá mạng: `im` = nuốt hết mà không đóng (mạng khựng), chỉ các kết nối cũ hoặc tất cả
@@ -80,7 +84,7 @@ async function ca(ten, pha, { tocDo = Infinity, sau = null, duong = "", dai: DAI
 	}, 50);
 	await doi(6000);
 	const luc = giay();
-	await pha({ ds, mang, cl, java, da: (c) => sv.da(c), quen: () => fetch(`http://127.0.0.1:${WR}/quen/${congGame}`), khungCu: () => { for (const n of ds) n.im = true; }, giu: doi });
+	await pha({ ds, mang, cl, java, da: (c) => sv.da(c), quen: () => goiW(`quen/${congGame}`), tat: () => goiW(`tat/${congGame}`), khungCu: () => { for (const n of ds) n.im = true; }, giu: doi });
 	while (giay() - luc < DAI - 8 && !(dut && kq.svDong)) await doi(100);
 	clearInterval(t);
 	await doi(1500);
@@ -104,6 +108,8 @@ const CA = [
 	["mat mang roi thoat, 8 giay sau co lai", async (x) => { x.khungCu(); x.mang.tat = true; await x.giu(300); x.cl.end(); await x.giu(8000); x.mang.tat = false; }, { sau: (k) => !k.saiLen && k.svDong && k.svDong - k.luc < 20 }],
 	["thoat ngay luc mang vua mat", async (x) => { x.khungCu(); x.cl.end(); }, { sau: (k) => !k.saiLen && k.svDong && k.svDong - k.luc < 12 }],
 	["mod moi gap Worker cu, ket noi kep", async (x) => x.khungCu(), { duong: "workercu/", sau: (k) => k.dut && k.ngat - k.luc > 25 && k.ngat - k.luc < 36 }],
+	["tat o noiLai luc dang choi roi ket noi kep", async (x) => { await x.tat(); x.khungCu(); }],
+	["tat o noiLai, thoat luc ket noi dang kep", async (x) => { await x.tat(); x.khungCu(); await x.giu(500); x.cl.end(); }, { sau: (k) => !k.saiLen && k.svDong && k.svDong - k.luc < 6 }],
 	["server da nguoi choi", async (x) => x.da("Bi da"), { sau: (k) => kin(k) && k.lyDo.endsWith("Bi da") }],
 	["server da luc ket noi dang kep", async (x) => { x.khungCu(); await x.giu(500); x.da("Bi da"); }, { sau: (k) => kin(k) && k.lyDo.endsWith("Bi da") }],
 	["mod moi gap Worker cu", async () => {}, { duong: "workercu/" }],
@@ -111,7 +117,33 @@ const CA = [
 	["may nguoi choi sap", async (x) => x.java.kill("SIGKILL"), { sau: (k) => k.svDong && k.svDong - k.luc < 35 }],
 	["may nguoi choi mat dien, WebSocket khong dong", async (x) => { x.khungCu(); x.java.kill("SIGKILL"); }, { sau: (k) => k.svDong && k.svDong - k.luc < 95, dai: 100 }],
 ];
-const kq = await Promise.all(CA.filter((c) => c[0].includes(LOC)).map(([t, p, o]) => ca(t, p, o)));
-for (const { kq: k, dat } of kq) console.log(`${dat ? "DAT " : "HONG"} ${k.ten} | con noi: ${!k.dut}${k.dut ? `, dut sau ${(k.ngat - k.luc).toFixed(1)} giay (${k.lyDo})` : ""} | khung dai nhat ${k.dai.toFixed(1)} giay | noi lai ${k.noiLai} | byte xuong ${k.xuong} len ${k.len}, sai ${k.saiXuong}/${k.saiLen} | server dong sau ${k.svDong ? (k.svDong - k.luc).toFixed(1) : "-"}`);
+
+// Lời chào của Worker lúc server chưa sẵn sàng (greet), bằng gói Minecraft thật: xem danh sách server, và bấm vào chơi rồi đợi server lên.
+async function chao() {
+	const nhanDuoc = [];
+	const cong = await nghe((s) => { s.on("error", () => {}); s.on("data", (b) => { nhanDuoc.push(b); s.write("CHAO TU GAME"); }); });
+	const goi = (id, ...than) => { const b = Buffer.concat([Buffer.from([id]), ...than]); return Buffer.concat([Buffer.from([b.length]), b]); };
+	const bat = (kieu) => goi(0, Buffer.from([0x81, 0x02, 4]), Buffer.from("thu."), Buffer.from([0x63, 0xdd, kieu]));
+	const mo = async () => {
+		const w = new WebSocket(`ws://127.0.0.1:${WR}/workercu/${cong}?goi=du`), nhan = [];
+		w.binaryType = "arraybuffer"; w.onmessage = (e) => nhan.push(Buffer.from(e.data)); w.onerror = () => {};
+		await new Promise((r, x) => { w.onopen = r; w.onclose = x; });
+		return { w, chu: () => Buffer.concat(nhan).toString("latin1") };
+	};
+	await goiW(`ngu/${cong}/0`);
+	const xem = await mo(), hoi = Buffer.from("12345678");
+	xem.w.send(Buffer.concat([bat(1), goi(0)])); await doi(300); xem.w.send(goi(1, hoi)); await doi(1500);
+	const a = xem.chu().includes('"protocol":257') && xem.chu().endsWith("\x0112345678") && !nhanDuoc.length;
+	const vao = await mo(), dau = Buffer.concat([bat(2), goi(0, Buffer.from([3]), Buffer.from("Thu"), Buffer.alloc(16))]);
+	vao.w.send(dau); await doi(4000);
+	const b = vao.chu().includes("duongham:cho") && !nhanDuoc.length;
+	await goiW(`ngu/${cong}/1`); await doi(4500);
+	const c = Buffer.concat(nhanDuoc).equals(dau) && vao.chu().endsWith("CHAO TU GAME");
+	vao.w.close();
+	return [["chao: xem danh sach luc server chua san sang", a], ["chao: bam vao choi thi duoc giu lai doi server", b], ["chao: server len thi game nhan dung goi dang nhap, khong thua khong thieu", c]];
+}
+const [kq, loiChao] = await Promise.all([Promise.all(CA.filter((c) => c[0].includes(LOC)).map(([t, p, o]) => ca(t, p, o))), "chao".includes(LOC) ? chao() : []]);
+for (const [t, dat] of loiChao) { console.log(`${dat ? "DAT " : "HONG"} ${t}`); kq.push({ dat }); }
+for (const { kq: k, dat } of kq) if (k) console.log(`${dat ? "DAT " : "HONG"} ${k.ten} | con noi: ${!k.dut}${k.dut ? `, dut sau ${(k.ngat - k.luc).toFixed(1)} giay (${k.lyDo})` : ""} | khung dai nhat ${k.dai.toFixed(1)} giay | noi lai ${k.noiLai} | byte xuong ${k.xuong} len ${k.len}, sai ${k.saiXuong}/${k.saiLen} | server dong sau ${k.svDong ? (k.svDong - k.luc).toFixed(1) : "-"}`);
 console.log(`KET QUA ${KIEU}: ${kq.filter((x) => x.dat).length}/${kq.length} dat`);
-process.exit(0);
+process.exit(kq.length && kq.every((x) => x.dat) ? 0 : 1);

@@ -4227,18 +4227,6 @@
    }
   ],
   [
-   "smooth-scroll",
-   {
-    "filename": "smoothscroll-3.1.3.jar",
-    "url": "https://cdn.modrinth.com/data/CllP7wW0/versions/enT8CuqS/smoothscroll-3.1.3.jar",
-    "size": 107205,
-    "hashes": {
-     "sha512": "d634e3a0a208ee6f3798ee24e67b0601a0ef920a2d448b2ae70bf54724d89ddf30cade74f242128795eb6ec7ea9c01d5873cc1b7b149b1022bf8a1e50fe8bfa2",
-     "sha1": "841370fb339127320adcb1d9c6a4905d8ed1c30e"
-    }
-   }
-  ],
-  [
    "sodium",
    {
     "filename": "sodium-fabric-0.9.4+mc26.4.jar",

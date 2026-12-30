@@ -139,7 +139,10 @@ public final class SoTG {
 	 */
 	private static void xaCungTui(MinecraftServer s) {
 		if (goc == null || BAN.isEmpty()) return;
+		long dau = System.nanoTime();
 		s.getPlayerList().saveAll();
+		long ms = (System.nanoTime() - dau) / 1_000_000;
+		if (ms >= 100) Khoi2.LOG.info("[2.0] ghi so kem {} nguoi choi het {} ms", s.getPlayerList().getPlayerCount(), ms);
 		xa();
 	}
 

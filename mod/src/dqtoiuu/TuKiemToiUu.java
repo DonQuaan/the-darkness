@@ -46,6 +46,8 @@ final class TuKiemToiUu {
 	private TuKiemToiUu() {}
 
 	/** Phép thử cần qua nhiều tick: mỗi tick chạy một bước. */
+	/** Mức van lúc mod vừa nạp, trước mọi nhịp và mọi bộ tự kiểm. */
+	private static final double LUC_BAT = DqToiUu.muc();
 	private static final Deque<Buoc> VIEC = new ArrayDeque<>();
 
 	private interface Buoc {
@@ -322,7 +324,10 @@ final class TuKiemToiUu {
 	private static void van(MinecraftServer s) {
 		var nguoi = s.getPlayerList();
 		int goc = nguoi.getSimulationDistance();
-		kiem("server moi bat: van mo het, khong khep", DqToiUu.muc() == Double.POSITIVE_INFINITY && !DqToiUu.dangKhep(), DqToiUu.trangThai());
+		kiem("server vua bat: van mo het", LUC_BAT == Double.POSITIVE_INFINITY, LUC_BAT);
+		// bộ chạy trước có thể vừa làm server nặng thật: cho van thời gian mở lại rồi mới bắt đầu
+		for (int i = 0; i < 60 && DqToiUu.muc() != Double.POSITIVE_INFINITY; i++) nhip(s, 0, 20);
+		kiem("server nhe: van mo het, khong khep", DqToiUu.muc() == Double.POSITIVE_INFINITY && !DqToiUu.dangKhep(), DqToiUu.trangThai());
 		kiem("tick > 400 de van duoc phep khep", s.getTickCount() > 400, s.getTickCount());
 
 		nhip(s, 100, 50);

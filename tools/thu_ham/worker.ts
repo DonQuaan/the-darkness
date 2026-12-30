@@ -1,42 +1,43 @@
-// Worker thử đường hầm trên máy: đúng mã src/duongham.ts, phía game là một cổng TCP cục bộ (?cong=). Kiểu cũ giữ như bản 1.5.1 để so.
+// Worker thử đường hầm trên máy: chạy đúng McServer của src/index.ts (play, noiGame, greet, cài đặt), chỉ thay container bằng một cổng TCP cục bộ.
+//   /<cổng game>?goi=du           đường vào, ô noiLai bật        /workercu/<cổng>?goi=du    như Worker chưa bật noiLai
+//   /quen/<cổng>  Durable Object khởi động lại    /tat/<cổng>  tắt ô noiLai    /ngu/<cổng>/<0|1>  server chưa sẵn sàng, đã sẵn sàng
 import { connect } from "cloudflare:sockets";
-import { DurableObject } from "cloudflare:workers";
-import { KIEU, SoPhien, type Dau, type Noi } from "../../src/duongham";
+import { McServer } from "../../src/index";
 
-interface Env { MC: DurableObjectNamespace<ThuHam> }
-export default { fetch: (r: Request, env: Env) => env.MC.getByName("thu").fetch(r) };
+interface Env { MC: DurableObjectNamespace }
+export default {
+	fetch(r: Request, env: Env) {
+		const u = new URL(r.url), p = u.pathname.split("/").slice(1), viec = p.length > 1 ? p.shift()! : "vao", cong = p[0]!;
+		u.pathname = "/play";
+		return env.MC.getByName(cong).fetch(new Request(u, r.headers.get("upgrade") ? { headers: [...r.headers, ["x-thu", viec + " " + cong]] } : { headers: { "x-thu": [viec, ...p].join(" ") } }));
+	},
+};
 
-export class ThuHam extends DurableObject<Env> {
-	private so = new Map<string, SoPhien>();
-	async fetch(r: Request): Promise<Response> {
-		const [, dau, sau] = new URL(r.url).pathname.split("/"), cong = sau ?? dau!;
-		if (dau === "quen") { this.so.delete(cong); return new Response("da quen"); } // như Durable Object vừa khởi động lại
-		const [client, ws] = Object.values(new WebSocketPair()) as [WebSocket, WebSocket];
-		ws.binaryType = "arraybuffer";
-		ws.accept();
-		if (dau !== "workercu" && r.headers.get("sec-websocket-protocol") === KIEU) {
-			let s = this.so.get(cong);
-			if (!s) this.so.set(cong, s = new SoPhien((d) => this.noi(cong, d)));
-			s.vao(ws);
-			return new Response(null, { status: 101, webSocket: client, headers: { "sec-websocket-protocol": KIEU } });
-		}
-		const noi = this.noi(cong, { send: (b) => ws.send(b), cho: async () => undefined, dong: () => { try { ws.close(1000); } catch { /* đã đóng */ } } });
-		ws.addEventListener("message", (e) => { if (e.data instanceof ArrayBuffer) noi.nhan(new Uint8Array(e.data)); else noi.dong(); });
-		ws.addEventListener("close", () => noi.dong());
-		ws.addEventListener("error", () => noi.dong());
-		return new Response(null, { status: 101, webSocket: client });
+export class ThuHam extends (McServer as unknown as new (ctx: DurableObjectState, env: unknown) => { fetch(r: Request): Promise<Response> }) {
+	private that: DurableObjectState;
+	private cong = 0;
+	private khoe = true;
+	private daDat = false;
+	constructor(ctx: DurableObjectState, env: unknown) {
+		super(ctx, env);
+		this.that = ctx;
+		const container = { running: true, getTcpPort: () => ({ connect: () => connect("127.0.0.1:" + this.cong) }) };
+		const gia = new Proxy(ctx, { get: (c, k) => {
+			if (k === "container") return container;
+			const v = Reflect.get(c, k, c) as unknown;
+			return typeof v === "function" ? v.bind(c) : v;
+		} });
+		Object.defineProperty(this, "ctx", { value: gia });
+		Object.assign(this, { metrics: async () => (this.khoe ? { healthy: true, players: 0 } : null), noiChay: async () => "?" });
 	}
-	private noi(cong: string, dau: Dau): Noi {
-		const s = connect("127.0.0.1:" + cong), w = s.writable.getWriter();
-		let mo = true;
-		const dong = () => { if (mo) { mo = false; dau.dong(); s.close().catch(() => undefined); } };
-		this.ctx.waitUntil((async () => {
-			try {
-				const r = (s.readable as ReadableStream<Uint8Array>).getReader();
-				for (let x = await r.read(); !x.done && mo; x = await r.read()) { dau.send(x.value); await dau.cho(); }
-			} catch { /* mất kết nối */ }
-			dong();
-		})());
-		return { nhan: (b) => { if (mo) w.write(b).catch(dong); }, dong };
+	async fetch(r: Request): Promise<Response> {
+		const [viec, cong, so] = r.headers.get("x-thu")!.split(" ");
+		this.cong = Number(cong);
+		const dat = (noiLai: boolean) => { this.daDat = true; return this.that.storage.put({ settings: { noiLai, autoWake: false }, settingsVersion: 2 }); };
+		if (viec === "quen") this.that.abort("thu khoi dong lai");
+		if (viec === "tat") { await dat(false); return new Response("da tat"); }
+		if (viec === "ngu") { this.khoe = so === "1"; return new Response("khoe " + this.khoe); }
+		if (!this.daDat) await dat(viec !== "workercu");
+		return super.fetch(r);
 	}
 }

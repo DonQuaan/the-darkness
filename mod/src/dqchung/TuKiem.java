@@ -53,6 +53,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -764,7 +765,7 @@ final class TuKiem {
 		ServerLevel w = s.overworld();
 		Nguoi a = new Nguoi(w, "ThuNamChamA"), b = new Nguoi(w, "ThuNamChamB");
 		a.setPos(4.5, 300, 8.5);
-		b.setPos(4.5, 300, 8.5);
+		b.setPos(4.5, 300, 10.5); // hai người không đứng trùng khít nhau: bùa nam châm nhận ra chủ bằng chỗ mắt
 		List<ItemEntity> ds = new ArrayList<>();
 		try {
 			ItemEntity tuNem = a.drop(new ItemStack(Items.STICK), true, Prediction.SERVER_ONLY);
@@ -789,6 +790,20 @@ final class TuKiem {
 			Class.forName("net.xsoras.relicsartifacts.item.MagnetCoreItem").getMethod("onPlayerTick", Player.class).invoke(null, a);
 			kiem("Magnet Core: khong keo lai do minh tu nem", !loi.isEmpty() && tuNem.getDeltaMovement().equals(Vec3.ZERO), loi + " " + tuNem.getDeltaMovement());
 			kiem("Magnet Core: van keo do nguoi khac nem va do rot", nguoiKhac.getDeltaMovement().x < -0.1 && rot.getDeltaMovement().x < -0.1, nguoiKhac.getDeltaMovement() + " " + rot.getDeltaMovement());
+
+			for (ItemEntity e : ds) e.setDeltaMovement(Vec3.ZERO);
+			ItemStack bua = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse("arcananovum:magnetism_charm")));
+			var chu = bua.getItem().getClass().getDeclaredField("this$0");
+			chu.setAccessible(true);
+			Object loaiBua = chu.get(bua.getItem());
+			loaiBua.getClass().getMethod("initializeArcanaTag", ItemStack.class).invoke(loaiBua, bua);
+			var hutBua = loaiBua.getClass().getDeclaredMethod("passiveSuck", ServerLevel.class, ItemStack.class, AABB.class, AABB.class, Vec3.class);
+			hutBua.setAccessible(true);
+			hutBua.invoke(loaiBua, w, bua, new AABB(a.getEyePosition(), a.getEyePosition()).inflate(8), null, a.getEyePosition());
+			kiem("Charm of Magnetism: khong keo lai do minh tu nem", tuNem.getDeltaMovement().equals(Vec3.ZERO), tuNem.getDeltaMovement());
+			kiem("Charm of Magnetism: van keo do nguoi khac nem va do rot", nguoiKhac.getDeltaMovement().x < -0.1 && rot.getDeltaMovement().x < -0.1, nguoiKhac.getDeltaMovement() + " " + rot.getDeltaMovement());
+			hutBua.invoke(loaiBua, w, bua, new AABB(new Vec3(4.5, 299, 8.5), new Vec3(4.5, 299, 8.5)).inflate(8), null, new Vec3(4.5, 299, 8.5));
+			kiem("Charm of Magnetism dat o bia da: van hut do nem vao", tuNem.getDeltaMovement().x < -0.1, tuNem.getDeltaMovement());
 
 			String goi = "com.tiviacz.travelersbackpack.inventory.";
 			Class<?> balo = Class.forName(goi + "BackpackWrapper"), moKieu = Class.forName(goi + "OpenContext"), nam = Class.forName(goi + "upgrades.magnet.MagnetUpgrade");

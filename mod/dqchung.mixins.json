@@ -4,6 +4,6 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": ["LivingEntityMixin", "McEndgameDamageMixin", "DoBenMixin", "DatLangMixin", "HeightmapMixin",
     "CuuDaoStatMixin", "CuuDaoDeMixin", "CuuDaoPhepMixin", "CuuDaoSinhMixin", "CuuDaoThuanMixin", "CuuDaoRuongMixin", "CuuDaoAnMixin", "CuuDaoNoiMixin", "CuuDaoDuaMixin", "CuuDaoKiepMixin", "CuuDaoDatMixin", "CuuDaoLuuMixin", "CuuDaoPistonMixin"],
-  "server": ["BaLoNamChamMixin", "ExposureCongTrinhMixin", "HardcoreRevivalManagerMixin", "LootTableMixin", "MagnetCoreMixin", "ServerClockManagerMixin", "ServerClockInstanceMixin"],
+  "server": ["BaLoNamChamMixin", "BuaNamChamMixin", "ExposureCongTrinhMixin", "HardcoreRevivalManagerMixin", "LootTableMixin", "MagnetCoreMixin", "ServerClockManagerMixin", "ServerClockInstanceMixin"],
   "injectors": { "defaultRequire": 1 }
 }

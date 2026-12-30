@@ -1,8 +1,7 @@
 import { DurableObject } from "cloudflare:workers";
 import { version as BAN } from "../package.json";
-import BANDO_HTML from "./bando.html";
+import { trangBanDo } from "./ban-do";
 import { baoCapNhat } from "./caidat";
-import CONGTRINH from "./congtrinh.json";
 import { KIEU, SoPhien, type Dau, type Noi } from "./duongham";
 import PANEL_HTML from "./panel.html";
 
@@ -157,10 +156,8 @@ const TUOI_BANDO: Record<string, number> = { status: 5000, tam: 10_000, o: 20_00
 // ô bản đồ đi theo loạt tới 80 cái mỗi khung nhìn (kể cả ô chưa ai tới và lần hỏi lại) nên đếm riêng, khỏi ăn hết lượt của tâm, danh sách, điểm bấm
 const LUOT = { o: { ip: 400, chung: 1200 }, khac: { ip: 200, chung: 500 }, nap: { ip: 5, chung: 30 } };
 const NHO_BANDO = 400;
-const CT_JSON = JSON.stringify(CONGTRINH);
 // cùng hình với cai-dat/favicon.svg (trang tải)
 const FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#000"/><path d="M16 4 27 10 16 16 5 10z" fill="#fff"/><path d="M5 10 16 16v12L5 22z" fill="#999"/><path d="M27 10 16 16v12l11-6z" fill="#5c5c5c"/><path d="M5 10l11 6v4l-3-1v-3l-3-1v3l-5-3z" fill="#fff"/></svg>`;
-const CSP_BANDO = "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-ancestors 'self'"; // trang quản trị nhúng được
 
 /** Chỉ lấy đúng những tham số đã biết (không bao giờ có congKhai của người gọi); sai thì null. */
 function thamSoBanDo(viec: string, q: URLSearchParams): Record<string, unknown> | null {
@@ -240,13 +237,8 @@ export default {
 		if (doc && duong === "/favicon.svg") return new Response(FAVICON, { headers: { "content-type": "image/svg+xml", "cache-control": "public, max-age=86400" } });
 		if (doc && (duong === "/ban-do" || duong === "/ban-do/" || duong === "/map/")) return Response.redirect(url.origin + "/map" + url.search, 301);
 		if (doc && duong === "/ban-do/ct.json") return Response.redirect(url.origin + "/map/ct.json", 301);
-		if (doc && duong === "/map") {
-			// no-transform: Cloudflare không chèn script đo lượt xem (CSP chặn nó, console báo lỗi)
-			return new Response(BANDO_HTML, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store, no-transform", "content-security-policy": CSP_BANDO, "x-content-type-options": "nosniff" } });
-		}
-		if (doc && duong === "/map/ct.json") {
-			return new Response(CT_JSON, { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=3600" } });
-		}
+		const banDo = doc ? trangBanDo(duong) : null;
+		if (banDo) return banDo;
 		return env.MC.getByName("main").fetch(request);
 	},
 } satisfies ExportedHandler<Env>;
@@ -653,13 +645,15 @@ export class McServer extends DurableObject<Env> {
 	// ---------- Đường vào game: WebSocket của mod "duongham" <-> cổng Minecraft trong container ----------
 	private async play(request: Request): Promise<Response> {
 		if (request.headers.get("upgrade")?.toLowerCase() !== "websocket") return json({ error: "cần websocket" }, 426);
-		const goi = new URL(request.url).searchParams.get("goi");
+		const hoi = new URL(request.url).searchParams, goi = hoi.get("goi");
 		if (goi === null) return baoCapNhat();
 		if (goi !== "du") console.log("nguoi vao thieu mod:", goi.slice(0, 80));
 		const c = this.ctx.container;
 		if (!c) return json({ error: "không có container" }, 503);
 		// kiểu 2: có thể là nối lại một phiên đang chơi, nên hai câu hỏi dưới đây để dành tới lúc mở phiên mới
-		const kieu2 = (await this.settings()).noiLai && (request.headers.get("sec-websocket-protocol") ?? "").split(",").some((x) => x.trim() === KIEU);
+		// ô noiLai tắt thì không mở phiên kiểu 2 mới, nhưng phiên đang chơi vẫn được nối tiếp (client ghi noi=1)
+		const bat = (await this.settings()).noiLai;
+		const kieu2 = (bat || hoi.get("noi") === "1") && (request.headers.get("sec-websocket-protocol") ?? "").split(",").some((x) => x.trim() === KIEU);
 		if (!kieu2 && this.closing) return json({ error: "server đang tắt" }, 503);
 		if ((kieu2 ? this.phien.choChao : this.tunnels) >= MAX_TUNNELS) return json({ error: "quá nhiều kết nối" }, 429);
 		// đo đường đi: người chơi vào Cloudflare ở sân bay nào, Durable Object đang chạy ở đâu (chỉ mã sân bay, không ghi IP);
@@ -670,7 +664,7 @@ export class McServer extends DurableObject<Env> {
 		ws.binaryType = "arraybuffer";
 		ws.accept();
 		if (kieu2) {
-			this.phien.vao(ws);
+			this.phien.vao(ws, !bat);
 			return new Response(null, { status: 101, webSocket: client, headers: { "sec-websocket-protocol": KIEU } });
 		}
 		// gói client cũ: một WebSocket là một phiên

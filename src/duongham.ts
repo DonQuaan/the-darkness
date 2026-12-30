@@ -180,8 +180,8 @@ export class SoPhien {
 	choChao = 0;
 	constructor(private readonly moNoi: (dau: Dau) => Noi | null) {}
 
-	/** Nhận một WebSocket vừa accept(). */
-	vao(ws: WebSocket): void {
+	/** Nhận một WebSocket vừa accept(). chiCu: chỉ nối tiếp phiên đang có, không mở phiên mới. */
+	vao(ws: WebSocket, chiCu = false): void {
 		let phien: Phien | null = null, cho = true;
 		this.choChao++;
 		const hetCho = () => { clearTimeout(cham); if (cho) { cho = false; this.choChao--; } };
@@ -193,7 +193,7 @@ export class SoPhien {
 			hetCho();
 			const m = typeof d === "string" ? MA_PHIEN.exec(d) : null;
 			if (!m) return ws.close(1008);
-			phien = this.tim(m[1]!, Number(m[2]));
+			phien = this.tim(m[1]!, Number(m[2]), chiCu);
 			if (!phien || !phien.gan(ws, Number(m[2]))) {
 				phien = null;
 				ws.close(KHONG_CO);
@@ -204,9 +204,9 @@ export class SoPhien {
 		ws.addEventListener("error", () => mat(1006));
 	}
 
-	private tim(ma: string, daNhan: number): Phien | null {
+	private tim(ma: string, daNhan: number, chiCu: boolean): Phien | null {
 		const co = this.so.get(ma);
-		if (co || daNhan > 0) return co ?? null;
+		if (co || daNhan > 0 || chiCu) return co ?? null;
 		const moi = new Phien(() => this.so.delete(ma));
 		const noi = this.moNoi(moi);
 		if (!noi) {

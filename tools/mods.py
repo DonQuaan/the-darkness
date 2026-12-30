@@ -49,7 +49,7 @@ advancements-fullscreen advancements-search
 not-enough-animations 3dskinlayers itemphysic-lite particle-interactions fwa chat-heads locator-heads immersive-overlays
 status-effect-bars armor-hud pick-up-notifier effect-insights horsestatsvanilla immersive-hotbar smooth-gui fancy-toasts ok-zoomer renice-shot
 particle-effects make_bubbles_pop dripsounds sound-controller music-notification controlling debugify moreculling crash-assistant dark-loading-screen
-chatanimation smooth-scroll chunks-fade-in better-end-sky lambdabettergrass wavey-capes drop-confirm
+chatanimation chunks-fade-in better-end-sky lambdabettergrass wavey-capes drop-confirm
 imprint sb-enchantment-effects chest-tracker-port leave-my-bars-alone
 entity-pin-cushions natural-waters cut-through clickthrough-plus adaptive-tooltips stonecutting-upgrade areas
 overflowing-bars sodium-shadowy-path-blocks better-snow-coverage foodeffecttooltips rsls real-arrow-tip minecraft-cursor""".split()
