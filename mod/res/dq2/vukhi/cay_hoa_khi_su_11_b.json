@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hoa_khi_su_11_b",
+ "ten": "Trường Hoả Thương Rạng Đông",
+ "loai": "cay",
+ "vai": "hoa_khi_su",
+ "bac": 11,
+ "nhanh": "b",
+ "he": "loi",
+ "nen": "crossbow",
+ "hinh": "weaponmod:musketbayonet.netherite",
+ "danh": 38.3,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "no_lan", "so": {"moi": 5, "he": 1.175, "ban_kinh": 3.761}}, {"ma": "phan_doi", "so": {"he": 0.652, "tam": 5.818}}],
+ "mo_ta": ["Thương vàng ròng dưới nắng sớm. Mỗi nhát đâm kéo theo vệt sáng dài trên mặt đất."],
+ "nguon": {"lo_ren": "cay_hoa_khi_su_10_b"}
+}

@@ -1,0 +1,41 @@
+{
+ "ma": "t05_4",
+ "ten": "Ngã Tư Lồng Sắt Đỏ",
+ "mat_bang": "t05",
+ "bien_the": 4,
+ "vung": "nether",
+ "kieu": "o_quai",
+ "tham_so": {
+  "so_do": "sao",
+  "so_o": 16,
+  "mai": "kin",
+  "ban_kinh": 23,
+  "cao_tuong": 5,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nether_lon_an_nam",
+  "q_nether_linh_canh_tro",
+  "q_nether_thu_san_tan_do",
+  "q_nether_quan_thu_ma_nan"
+ ],
+ "viec": "Dọn ba lượt thú lò trong bốn dãy lồng, lượt cuối có cai ngục; chui qua vách vỡ để vòng ra sau lưng chúng.",
+ "su": "Bốn dãy lồng đều ngoảnh về một tháp giữa, nơi chùm chìa khoá đã không còn. Vài vách bị húc thủng ra ngoài, vài lồng khoá chặt mà bên trong trống không.",
+ "moc": {
+  "be": [
+   [8, 1, 23],
+   [23, 1, 8],
+   [38, 1, 23]
+  ],
+  "ruong": [
+   [26, 1, 20],
+   [18, 1, 3],
+   [43, 1, 28]
+  ],
+  "cua": [
+   [23, 1, 46]
+  ]
+ },
+ "kich_thuoc": [47, 29, 47]
+}

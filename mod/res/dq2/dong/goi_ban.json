@@ -1,0 +1,14 @@
+{
+ "ma": "goi_ban",
+ "ten": "Gọi Bạn",
+ "loai": "congcu",
+ "lop": "dq2vukhi.DongGoiBan",
+ "so": {
+  "hoi": {
+   "mac": 1200.0,
+   "tu": 600.0,
+   "den": 3600.0
+  }
+ },
+ "mo_ta": "Đánh dấu chỗ đứng cho cả đội thấy."
+}

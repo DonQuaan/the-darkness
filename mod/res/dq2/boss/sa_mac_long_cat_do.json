@@ -1,0 +1,84 @@
+{
+ "ma": "sa_mac_long_cat_do",
+ "ten": "Lõi Cát Đỏ",
+ "danh_hieu": "Khối Nung Đổi Chất",
+ "hang": "B",
+ "vung": "sa_mac",
+ "he": "tro",
+ "than": "blaze",
+ "kieu": "BAY",
+ "chi_so": {"mau": 930, "giap": 9, "chem": 8, "chem_phep": false, "toc_do": 0.27, "co": 1.7, "so_gd": 2, "nghi": 52},
+ "nhip": "doi_pha",
+ "rgb": "FF7A2F",
+ "thanh": "RED",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "magma_block", "lech": 1.0, "cao": 0.0, "co": 0.55},
+  {"khoi": "red_sand", "lech": 1.0, "cao": -0.45, "co": 0.35},
+  {"khoi": "orange_stained_glass", "lech": 1.0, "cao": 0.35, "co": 0.4},
+  {"khoi": "red_terracotta", "lech": 1.0, "cao": 0.7, "co": 0.25}
+ ],
+ "chieu": [
+  {
+   "ten": "Vệt Nung",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 3, "dai": 20, "rong": 0.9, "xoe": 30},
+   "dau_hieu": "đường cát trước mặt nó sáng thành từng dải"
+  },
+  {
+   "ten": "Nảy Đè",
+   "modun": "bo_nhao",
+   "gd": 1,
+   "di": false,
+   "st": 11.0,
+   "so": {"lan": 2, "ban_kinh": 3.2, "dau_dat": 40},
+   "dau_hieu": "khối lửa xẹp hẳn xuống trước khi bật"
+  },
+  {
+   "ten": "Gai Lưu Ly",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"so": 3, "toc": 0.42, "song": 100},
+   "dau_hieu": "bề mặt trong dần, nổi vân sắc rồi bắn mảnh ra"
+  },
+  {
+   "ten": "Hơi Mù Sôi",
+   "modun": "chiu_chung",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"ban_kinh": 3.0, "nguoi": 2},
+   "dau_hieu": "hơi trắng xì ra từ mọi phía rồi dồn vào một vòng sáng"
+  },
+  {
+   "ten": "Hút Nền Mới",
+   "modun": "day_troi",
+   "gd": 2,
+   "di": false,
+   "st": 6.0,
+   "so": {"so": 1, "mau": 4, "lau": 90},
+   "dau_hieu": "nó nằm bẹt, nền dâng lên quấn lấy chân một người"
+  }
+ ],
+ "cach_pha": [{"ma": "khac_he", "so": {"st": 0.05, "han": 240, "choang": 80}, "loi": "Gốm đang nung đỏ: đánh đòn hệ Triều cho lạnh mà nứt, không có thì nhảy bổ chí mạng!"}],
+ "luat_san": [{"ma": "nuoc_dang", "so": {"cao": 1}}],
+ "loi": {
+  "ra_mat": [
+   "(Khối đỏ lăn qua cát, và cát hoá thành tiếng kính vỡ.)",
+   "(Nó nằm lên đá, đá chuyển màu. Nó nằm lên đất, đất nung cứng lại.)",
+   "(Từ lõi phát ra tiếng lách tách, như lò gốm chưa kịp nguội.)"
+  ],
+  "doi_pha": ["(Lớp vỏ sôi lên. Nó uống luôn cái nền dưới mình và đổi sang một màu khác.)"],
+  "thua": ["(Lõi nguội dần, cuối cùng chỉ còn là một hòn đá bình thường.)", "(Tiếng lách tách thưa đi, rồi im hẳn.)"]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Tàn Lõi Đỏ",
+ "y_tuong": "Khối lõi nung lấy tính của nền dưới nó: khi giòn như lưu ly, khi cứng như gốm, khi phì hơi mù. Gốm nung nóng sợ lạnh đột ngột, nên đòn hệ Triều, hay một cú bổ chí mạng, làm nó nứt.",
+ "noi_gap": "Sân boss vùng Sa Mạc trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Để dành món hệ Triều cho lúc vỏ nó đổi sáng; không có thì nhảy lên mà bổ cho ra đòn chí mạng."
+}

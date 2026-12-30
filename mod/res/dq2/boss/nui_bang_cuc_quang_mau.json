@@ -1,0 +1,113 @@
+{
+ "ma": "nui_bang_cuc_quang_mau",
+ "ten": "Cực Quang Mẫu",
+ "danh_hieu": "Ngọn Đèn Của Biển Băng",
+ "hang": "B",
+ "vung": "nui_bang",
+ "he": "quang",
+ "than": "ghast",
+ "kieu": "BAY",
+ "chi_so": {"mau": 1480, "giap": 6, "chem": 4.5, "chem_phep": true, "toc_do": 0.24, "co": 2.0, "so_gd": 3, "nghi": 54},
+ "nhip": "doi_pha",
+ "rgb": "C77DFF",
+ "thanh": "PURPLE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "sea_lantern", "lech": 4.6, "cao": -5.0, "co": 0.9},
+  {"khoi": "purple_stained_glass", "lech": 4.6, "cao": -3.0, "co": 1.2},
+  {"khoi": "lime_stained_glass", "lech": 4.6, "cao": -3.0, "co": 1.2},
+  {"khoi": "sea_lantern", "lech": 4.6, "cao": -5.0, "co": 0.9},
+  {"khoi": "pearlescent_froglight", "lech": 2.0, "cao": 0.6, "co": 1.2}
+ ],
+ "chieu": [
+  {
+   "ten": "Kim Băng",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"so": 5, "dai": 18, "rong": 0.8, "xoe": 60},
+   "hieu_ung": "slowness:40:0",
+   "dau_hieu": "Dưới vành chuông xoè ra năm vạch vàng nhạt như nan quạt, đốm sáng chạy dọc từng vạch"
+  },
+  {
+   "ten": "Rủ Tua",
+   "modun": "bo_nhao",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"lan": 3, "ban_kinh": 2.5, "dau_dat": 60},
+   "dau_hieu": "Chuông trôi lên cao, một bóng tròn bám dưới chân người, khựng lại rồi chuông bổ xuống đúng đó"
+  },
+  {
+   "ten": "Co Chuông",
+   "modun": "vanh_khuyen",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"trong": 6, "ngoai": 20},
+   "bao": 32,
+   "dau_hieu": "Vành chuông thắt lại, vòng cực quang loang khắp mặt băng, chỉ chừa khoảng ngay dưới lòng chuông"
+  },
+  {
+   "ten": "Đổi Cực",
+   "ghep": ["trong_luc", "an_toan"],
+   "cach_tick": 70,
+   "chu_ky": true,
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "dau_hieu": "Ba vòng tím mang mũi tên chỉ xuống hiện trên băng, liền sau đó cả sân rung, chỉ mấy vòng sáng là yên"
+  },
+  {
+   "ten": "Rèm Cực Quang",
+   "modun": "an_toan",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 2, "ban_kinh": 3},
+   "bao": 56,
+   "dau_hieu": "Chuông ngân dài, cả sân sắp nổ sáng, chỉ hai vòng sáng trên mặt băng là chỗ yên"
+  },
+  {
+   "ten": "Triều Thăng",
+   "modun": "trong_luc",
+   "gd": 2,
+   "di": false,
+   "st": 4.5,
+   "so": {"ban_kinh": 5, "lau": 80, "nang": 1},
+   "dau_hieu": "Ba cột sáng dựng từ mặt băng, mũi tên trong cột chỉ ngược lên trời, bước vào là bị hất bay"
+  },
+  {
+   "ten": "Đuối Lượn",
+   "modun": "dan_duoi",
+   "gd": 3,
+   "di": true,
+   "st": 5.5,
+   "so": {"so": 4, "toc": 0.26, "song": 100},
+   "dau_hieu": "Bốn khối sáng tách khỏi vành chuông, lượn quanh một vòng rồi đuổi theo người"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "dut_xich",
+   "so": {"so": 4, "mau": 3, "choang": 100},
+   "loi": "Từ giai đoạn hai, bốn dây tua căng ra nuôi máu cho chuông. Chém đứt mắt xích sáng của cả bốn dây thì chuông rơi xuống!"
+  }
+ ],
+ "luat_san": [{"ma": "lang_troi", "so": {"so": 7, "toc": 0.04}}],
+ "loi": {
+  "ra_mat": [
+   "Các con lái mỏi tay rồi. Buông ra cho mẹ.",
+   "Đêm dài lắm con à. Nằm xuống mặt băng này, mẹ hát cho nghe.",
+   "Đừng nhìn về phía bờ nữa. Ở đây có đèn, có mẹ, con còn thiếu gì đâu."
+  ],
+  "doi_pha": ["Con lại đòi thức thêm. Vậy mẹ kéo rèm xuống, tắt hết sao cho dễ ngủ.", "Mẹ thả đàn đuối đi tìm con đây. Nhắm mắt lại đi, đừng tính đường về."],
+  "thua": ["Mẹ tắt đèn đây. Trong tối, các con sẽ nhớ giọng mẹ.", "Con lớn rồi, không chịu ngủ nữa. Lái về cho cẩn thận, băng còn mỏng lắm."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Cần Câu Cực Quang",
+ "y_tuong": "Con sứa khổng lồ treo trên biển băng như mặt trăng thứ hai, giọng ru dịu mà muốn giữ người lại mãi. Người chơi đứng trên phiến trôi, chớp lúc chuông bổ xuống để chém, rồi cắt dây tua kéo nó rơi hẳn.",
+ "noi_gap": "Sân boss vùng Núi Băng trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đừng đuổi theo chuông, đợi nó bổ xuống mắc lại mà chém, và từ giai đoạn hai cắt đủ bốn dây tua cho cả chuông rơi xuống."
+}

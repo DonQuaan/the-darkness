@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_x_tho_tai_dai",
+ "ten": "Thỏ Trắng Nhát Người",
+ "loai": "hien",
+ "vung": "nui_bang",
+ "he": "tro",
+ "than": "rabbit",
+ "chi_so": {"mau": 14, "danh": 0, "danh_phep": false, "toc": 1.25, "co": 1.06},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "ngay",
+ "thuong": {},
+ "chien_loi_pham": ["Dấu Chân Tí Hon"],
+ "y_tuong": "Con thỏ cứ giữ một quãng với người, đến gần là nó lùi, nên muốn ngắm thì đứng lại mà nhìn, đừng rượt theo kẻo hụt chân xuống dốc.",
+ "diem_yeu": "Nó không cắn ai; cứ để yên là được.",
+ "noi_gap": "Sườn tuyết thoáng vào ban ngày."
+}

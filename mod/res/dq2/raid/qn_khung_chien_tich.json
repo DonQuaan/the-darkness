@@ -1,0 +1,10 @@
+{
+ "ma": "qn_khung_chien_tich",
+ "ten": "Khung sáng treo chiến tích",
+ "kieu": "quan_nhu",
+ "nhom": "trang_tri",
+ "bieu_tuong": "minecraft:glow_item_frame",
+ "mo_ta": "4 khung vật phẩm phát sáng. Treo món kiếm được sau trận lên tường sảnh, hoặc gắn ngoài rương để tối vẫn biết trong đó có gì.",
+ "so": {"gia": 35, "tran_ngay": 2},
+ "nhan": {"minecraft:glow_item_frame": 4}
+}

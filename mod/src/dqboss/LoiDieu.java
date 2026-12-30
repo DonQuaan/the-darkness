@@ -98,14 +98,14 @@ final class LoiDieu {
 	private record Doan(ServerPlayer p, Vec3 cho, Vec3 truoc, String ne) {}
 
 	private static Chieu.Dien chamDoan(Tran t, List<Doan> ds, Chieu.Dien d) {
-		return i -> {
+		return Mau.coDut(i -> {
 			if (d.tick(i)) return true;
 			for (Doan x : ds) {
 				Vec3 doi = x.p.position().subtract(x.cho).horizontal();
 				if (doi.length() >= 1.5 && !Tran.huongDoi(doi, x.truoc).equals(x.ne)) t.noiPhu(Tran.LoiPhu.DOAN_SAI);
 			}
 			return false;
-		};
+		}, d::dut);
 	}
 
 	// ---------- Cột thu lôi ----------
@@ -276,10 +276,10 @@ final class LoiDieu {
 		}
 		rieng(t).vong = tat;
 		Chieu.Dien ghep = Mau.noi(ds, 0);
-		return chamDoan(t, doan, i -> {
+		return chamDoan(t, doan, Mau.coDut(i -> {
 			if (i == 0 || i == 4 || i == 8) Ve.am(t.w, t.boss.position(), SoundEvents.NOTE_BLOCK_BELL, 2, 0.8 + 0.1 * i);
 			return ghep.tick(i);
-		});
+		}, ghep::dut));
 	}
 
 	/** Ba vòng ôm quanh, tâm cách chân 4 khối; có cột cách chân 3 tới 5 khối thì một vòng phủ lên nó. */
@@ -297,10 +297,10 @@ final class LoiDieu {
 		}
 		rieng(t).vong = tam;
 		Chieu.Dien d = Mau.vongNo(t, tam, R_SET, 24, 0xFFF176, no, trung);
-		return i -> {
+		return Mau.coDut(i -> {
 			if (i < 24 && i % 4 == 0) for (Vec3 c : chan) Ve.hat(t.w, Ve.bui(0x40C4FF, 2), c.add(0, 0.15, 0), 8, 0.15, 0.02, 0.15, 0);
 			return d.tick(i);
-		};
+		}, d::dut);
 	}
 
 	// ---------- Bổ Nhào ----------

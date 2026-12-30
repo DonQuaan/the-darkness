@@ -1,0 +1,14 @@
+{
+ "ma": "linhcu_ong_nhom_thap",
+ "ten": "Ống Nhòm Tháp Gãy",
+ "loai": "congcu",
+ "bac": 2,
+ "he": "quang",
+ "nen": "spyglass",
+ "hinh": "",
+ "toc_dao": 6,
+ "ben": 600,
+ "dong": [{"ma": "doc_ke", "so": {"hoi": 40}}],
+ "mo_ta": ["Chuột phải khi nhìn thẳng một con quái ở gần để đọc hệ, nết và điểm yếu của nó.", "Nhặt ở tháp canh cũ, dùng trước khi bước vào chỗ có quái lạ."],
+ "nguon": {"congtrinh": "t02"}
+}

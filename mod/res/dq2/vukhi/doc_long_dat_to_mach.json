@@ -1,0 +1,22 @@
+{
+ "ma": "doc_long_dat_to_mach",
+ "ten": "Tâm Mạch Nguyên Thuỷ",
+ "loai": "doc",
+ "vai": "te_tu",
+ "bac": 9,
+ "nhanh": "",
+ "he": "gai",
+ "nen": "golden_sword",
+ "hinh": "",
+ "danh": 20.8,
+ "toc": 1.4,
+ "tam": 0,
+ "giap": 0,
+ "dong": [
+  {"ma": "gai_chong", "so": {"chong": 8, "he": 0.06, "lau": 120}},
+  {"ma": "hut_mau", "so": {"phan": 0.08, "tran": 2.5}},
+  {"ma": "vung_he", "so": {"ban_kinh": 3, "he": 0.15, "lau": 100, "hoi": 180}}
+ ],
+ "mo_ta": ["Cắm gai vào một con rồi giữ nhịp, mạch sống của nó chảy về tay bạn.", "Chuột phải để mạch gai mọc dưới chân, rồi lùa quái đứng trong đó."],
+ "nguon": {"boss": "long_dat_to_mach"}
+}

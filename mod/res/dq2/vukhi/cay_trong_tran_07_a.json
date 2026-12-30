@@ -1,0 +1,18 @@
+{
+ "ma": "cay_trong_tran_07_a",
+ "ten": "Khúc Khải Hoàn Hồn Hoả",
+ "loai": "cay",
+ "vai": "trong_tran",
+ "bac": 7,
+ "nhanh": "a",
+ "he": "quang",
+ "nen": "goat_horn",
+ "hinh": "xercamusic:lyre",
+ "danh": 18.9,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dung_nhip", "so": {"nhip": 17, "cua": 5, "cong": 0.133, "toi_da": 6}}, {"ma": "nap_song", "so": {"can": 9, "he": 1.636, "dai": 10.182, "hoi": 53}}],
+ "mo_ta": ["Đàn lyre vang khúc khải hoàn, lửa hồn bốc theo từng nốt. Giữ nhịp thì đòn mỗi lúc một nặng."],
+ "nguon": {"lo_ren": "cay_trong_tran_06"}
+}

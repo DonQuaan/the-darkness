@@ -1,0 +1,22 @@
+{
+ "ma": "q_san_chuong_chuong_dong_song",
+ "ten": "Chuông Lạc Hồn",
+ "loai": "thu_dich",
+ "vung": "san_chuong",
+ "he": "loi",
+ "than": "shulker",
+ "chi_so": {"mau": 34, "danh": 6, "danh_phep": true, "toc": 0.9, "co": 0.9},
+ "net": [
+  {"ma": "canh_giu", "so": {"ban_kinh": 12, "hoi": 0.02}},
+  {"ma": "giap_truoc", "so": {"chiu": 0.35, "goc": 70}},
+  {"ma": "nem_vat", "so": {"tam": 12, "st": 5, "nhip": 80}}
+ ],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Quả Lắc Đồng"],
+ "y_tuong": "Nó canh một chỗ, đòn đánh từ phía trước chỉ còn một phần, và ném vật theo đường cong có thể lách. Người chơi vòng sang hai bên hoặc phía sau để đánh trọn đòn.",
+ "diem_yeu": "Nó không rời chỗ canh xa được, nên đứng ngoài tầm ném là an toàn nhưng cũng khó đánh tới nó.",
+ "noi_gap": "Vết Nứt, bám trên vách quanh miệng khe"
+}

@@ -1,0 +1,121 @@
+{
+ "ma": "nether_hong_lien_vu_co",
+ "ten": "Hồng Liên Vũ Cơ",
+ "danh_hieu": "Đoá Sen Nở Trên Biển Lửa",
+ "hang": "A",
+ "vung": "nether",
+ "he": "tro",
+ "than": "blaze",
+ "kieu": "BO",
+ "chi_so": {"mau": 2370, "giap": 14, "chem": 10, "chem_phep": false, "toc_do": 0.28, "co": 3.2, "so_gd": 3, "nghi": 46},
+ "nhip": "doi_pha",
+ "rgb": "FF5C93",
+ "thanh": "PINK",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "pink_stained_glass", "lech": 2.1, "cao": -5.6, "co": 1.5},
+  {"khoi": "shroomlight", "lech": 1.9, "cao": -2.6, "co": 0.5},
+  {"khoi": "red_stained_glass", "lech": 2.1, "cao": -5.5, "co": 1.3},
+  {"khoi": "cherry_leaves", "lech": 0, "cao": -0.1, "co": 1.2},
+  {"khoi": "pink_stained_glass", "lech": 2.1, "cao": -5.6, "co": 1.5},
+  {"khoi": "shroomlight", "lech": 1.9, "cao": -2.6, "co": 0.5},
+  {"khoi": "red_stained_glass", "lech": 2.1, "cao": -5.5, "co": 1.3},
+  {"khoi": "pink_stained_glass", "lech": 0, "cao": 1.0, "co": 0.6}
+ ],
+ "chieu": [
+  {
+   "ten": "Lụa Quét",
+   "modun": "vanh_khuyen",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"trong": 5.5, "ngoai": 16},
+   "bao": 32,
+   "dau_hieu": "tám dải lụa thu về quá vai, vành màu từ ngoài khép dần vào, chỉ vòng trắng sát chân nàng là yên"
+  },
+  {
+   "ten": "Mưa Cánh Sen",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": true,
+   "st": 9.5,
+   "so": {"ban_kinh": 2, "them": 4, "xa": 9},
+   "bao": 28,
+   "dau_hieu": "cánh sen rơi lả tả, nhiều vòng tròn nhỏ hiện dưới chân và quanh mỗi người rồi khép lại"
+  },
+  {
+   "ten": "Sổ Nghiệp",
+   "modun": "khien_phan",
+   "gd": 1,
+   "di": false,
+   "st": 8,
+   "so": {"lau": 80},
+   "bao": 36,
+   "dau_hieu": "nàng khép tay mỉm cười, những cánh kính đỏ dựng kín dần quanh người, lúc kín rồi thì ai chém vào là đòn dội lại người ấy"
+  },
+  {
+   "ten": "Xoay Vũ",
+   "modun": "tia_xoay",
+   "gd": 2,
+   "di": false,
+   "st": 7,
+   "so": {"so": 4, "dai": 18, "lau": 150, "do": 1.9},
+   "bao": 34,
+   "dau_hieu": "bốn dải lụa lửa căng thẳng như nan quạt, chấm trắng chạy trước cho biết lụa sẽ quay về bên nào"
+  },
+  {
+   "ten": "Khép Đài",
+   "ghep": ["hut", "an_toan"],
+   "cach_tick": 52,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 13,
+   "dau_hieu": "đài sen dựng cánh làm mọi thứ trôi dốc về nhuỵ, nhuỵ sắp nổ thì vài vòng sáng hiện ra, cánh khép lại chỉ chừa mấy chỗ ấy"
+  },
+  {
+   "ten": "Hoa Đăng",
+   "modun": "mam_hoi_mau",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "mau": 12, "hoi": 0.0045, "lau": 220},
+   "dau_hieu": "mầm sen thắp đèn mọc quanh nàng, mỗi mầm kéo một sợi sáng về nuôi nàng"
+  },
+  {
+   "ten": "Độc Vũ",
+   "modun": "doi_o",
+   "gd": 3,
+   "di": false,
+   "st": 8,
+   "so": {"o": 3, "dot": 5, "sang": 0.25},
+   "bao": 36,
+   "dau_hieu": "nàng chìa tay mời, vài ô nhỏ sáng xanh giữa sàn viền đỏ, bước vừa xong là bộ ô khác sáng lên"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "dut_xich",
+   "so": {"so": 3, "mau": 4, "choang": 100},
+   "loi": "Hồi hai nàng buông ba dải lụa nối vào cột để nuôi máu. Chém đứt mắt xích sáng giữa mỗi dải, đứt hết là nàng ngã."
+  }
+ ],
+ "luat_san": [{"ma": "lang_troi", "so": {"so": 7, "toc": 0.035}}],
+ "loi": {
+  "ra_mat": [
+   "Quý khách tới đúng giờ quá. Đêm nay Hồng Liên chỉ múa tiễn.",
+   "Thiếp trải sen làm chiếu. Sàn có hơi nóng, mong quý khách đừng chê.",
+   "Khách lần trước vỗ tay sớm một nhịp. Chỗ ngồi ấy tới nay vẫn trống."
+  ],
+  "doi_pha": [
+   "Lụa thiếp buông cho khách ngắm. Xưa nay chưa ai dám chạm lưỡi gươm vào.",
+   "Còn điệu cuối, mời quý khách bước cùng. Ô nào sáng thì đặt chân, thiếp không nhắc hai lần đâu."
+  ],
+  "thua": ["Sen tàn thì xuống bùn, mùa sau lại nở. Quý khách đâu có mùa sau.", "Thiếp hụt mất một bước. Cánh sen này, quý khách giữ giùm."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Cánh Sen Còn Ấm",
+ "y_tuong": "Vũ nữ lửa múa giữa đài sen trên biển dung nham, lễ độ mà ghi nhớ từng nhát chém. Người chơi phải nép sát khi lụa quét, dừng tay khi kính sen khép, chạy cùng chiều lụa quay và chém đứt ba dải lụa nuôi nàng. Phiến sen trôi quanh sân chở người và đỡ bớt đòn.",
+ "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì nàng hiện ra giữa đài sen",
+ "meo": "Kính đỏ khép quanh nàng thì ngừng chém; lụa quay thì chạy cùng chiều; chém đứt mắt xích giữa ba dải lụa để nàng ngã."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_the_end_x_dung_rao",
+ "ten": "Kẻ Dựng Rào Vực",
+ "loai": "thu_dich",
+ "vung": "the_end",
+ "he": "tich",
+ "than": "pillager",
+ "chi_so": {"mau": 30, "danh": 5, "danh_phep": false, "toc": 1.0, "co": 1.05},
+ "net": [{"ma": "dung_tuong", "so": {"dai": 3, "lau": 100, "nhip": 180}}, {"ma": "giu_khoang_cach", "so": {"tu": 7, "den": 13}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Then Rào Đá Nhạt"],
+ "y_tuong": "Hắn dựng tường tạm chắn đúng đường chạy rồi lùi ra bắn, nên đừng rút lui theo đường thẳng mà phải rẽ ngang hoặc chờ tường tan.",
+ "diem_yeu": "Tường chỉ đứng vài giây; giữa hai lần dựng hắn hở hẳn, áp sát lúc đó là hắn chỉ còn lùi.",
+ "noi_gap": "Hành lang hẹp và cầu đá quanh các thành End."
+}

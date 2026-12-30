@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hiep_si_04",
+ "ten": "Trường Kiếm Đuốc Canh",
+ "loai": "cay",
+ "vai": "hiep_si",
+ "bac": 4,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "diamond_sword",
+ "hinh": "knightarmorweapons:knight_long_sword",
+ "danh": 10.0,
+ "toc": 1.6,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "the_thu", "so": {"cua": 12, "he": 1.457, "hoi": 118}}],
+ "mo_ta": ["Lưỡi dài của người gác đuốc, nặng tay mà không vướng khiên.", "Chặn được đòn đúng lúc thì trả lại một nhát, không cần đổi thế."],
+ "nguon": {"lo_ren": "cay_hiep_si_03"}
+}

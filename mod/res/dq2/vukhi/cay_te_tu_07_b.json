@@ -1,0 +1,18 @@
+{
+ "ma": "cay_te_tu_07_b",
+ "ten": "Bùa Tẩy Hồn Hoả",
+ "loai": "cay",
+ "vai": "te_tu",
+ "bac": 7,
+ "nhanh": "b",
+ "he": "suong",
+ "nen": "nether_star",
+ "hinh": "arcananovum:cleansing_charm",
+ "danh": 19.0,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "soi_sang", "so": {"he": 0.257, "lau": 133}}, {"ma": "hut_mau", "so": {"phan": 0.072, "tran": 2.568}}],
+ "mo_ta": ["Bùa bạc khắc chữ tẩy uế. Kẻ bị bùa soi không còn chỗ nấp trước cả đội."],
+ "nguon": {"lo_ren": "cay_te_tu_06"}
+}

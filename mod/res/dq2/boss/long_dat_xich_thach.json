@@ -1,0 +1,136 @@
+{
+ "ma": "long_dat_xich_thach",
+ "ten": "Xích Thạch Công Thần",
+ "danh_hieu": "Trái Tim Lò Rèn",
+ "hang": "A",
+ "vung": "long_dat",
+ "he": "loi",
+ "than": "iron_golem",
+ "kieu": "BO",
+ "chi_so": {"mau": 2360, "giap": 14, "chem": 12, "chem_phep": false, "toc_do": 0.24, "co": 3.6, "so_gd": 3, "nghi": 60},
+ "nhip": "cham_nang",
+ "rgb": "FF5148",
+ "thanh": "RED",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "blast_furnace", "lech": 2.9, "cao": -3.2, "co": 1.3},
+  {"khoi": "redstone_block", "lech": 2.9, "cao": -2.4, "co": 0.9},
+  {"khoi": "waxed_copper_block", "lech": 2.9, "cao": -3.2, "co": 1.3},
+  {"khoi": "lightning_rod", "lech": 2.9, "cao": -1.4, "co": 1.6}
+ ],
+ "chieu": [
+  {
+   "ten": "Nện Lò",
+   "ghep": ["vong_no", "song"],
+   "cach_tick": 30,
+   "chu_ky": true,
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "rgb": "FF5148",
+   "so": {},
+   "dau_hieu": "vòng đỏ khép dưới chân người, nổ xong thì một vành sóng từ chân nó lan sát đất"
+  },
+  {
+   "ten": "Dòng Chảy",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "rgb": "FF5148",
+   "so": {"so": 5, "dai": 22, "rong": 1, "xoe": 30},
+   "bao": 36,
+   "dau_hieu": "năm vạch đỏ như mạch điện xoè ra trên sàn, tiếng tích dồn lên rồi cả năm cùng phóng"
+  },
+  {
+   "ten": "Pháo Quặng",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": true,
+   "st": 10,
+   "rgb": "FF5148",
+   "so": {"ban_kinh": 3, "them": 2, "xa": 8},
+   "bao": 30,
+   "dau_hieu": "ba vòng đỏ hiện quanh mỗi người, khép dần rồi quặng rơi xuống nổ tung"
+  },
+  {
+   "ten": "Van Xả",
+   "modun": "cuong_phong",
+   "gd": 1,
+   "di": false,
+   "st": 7,
+   "so": {"lau": 50, "luc": 0.45},
+   "dau_hieu": "chữ báo hướng gió hiện lên, van sắp xả hơi quét ngang cả sân: tìm cột mà nấp"
+  },
+  {
+   "ten": "Tia Hàn",
+   "modun": "tia_xoay",
+   "gd": 2,
+   "di": false,
+   "st": 8,
+   "rgb": "BFE9FF",
+   "so": {"so": 1, "dai": 22, "lau": 90, "do": 1.6},
+   "bao": 30,
+   "dau_hieu": "một vệt trắng xanh vươn dài từ thân nó rồi quét quanh sân như kim đồng hồ"
+  },
+  {
+   "ten": "Đảo Cực",
+   "modun": "lua_nuoc",
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "so": {"dot": 2, "so": 4},
+   "bao": 50,
+   "dau_hieu": "bệ đỏ và bệ băng mọc quanh nó; nền rực đỏ thì lên bệ xanh, nền phủ băng thì lên bệ đỏ"
+  },
+  {
+   "ten": "Lõi Đồng Rơi",
+   "modun": "hau_quan",
+   "gd": 2,
+   "di": true,
+   "st": 11,
+   "rgb": "FF9E40",
+   "so": {"so": 2, "han": 240},
+   "dau_hieu": "lõi sáng văng ra nằm trên sàn, một bệ cầu dao sáng ở phía kia: nhặt lõi mang về bệ"
+  },
+  {
+   "ten": "Đại Pháo Công Thành",
+   "ghep": ["hang_no", "cuong_phong"],
+   "cach_tick": 24,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 14,
+   "rgb": "FF5148",
+   "so": {},
+   "dau_hieu": "chuỗi vòng đỏ chạy thẳng về phía người, rồi luồng hơi nóng quạt ngang cả sân"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "can_du",
+   "so": {"so": 2, "giu": 60, "choang": 100},
+   "loi": "Hai cầu dao hiện thành hai vòng sáng! Đứng lên cả hai cùng lúc ba giây. Một mình thì đẩy khối đe vào một vòng."
+  }
+ ],
+ "luat_san": [{"ma": "cot_sup", "so": {"so": 6, "ben": 2}}],
+ "loi": {
+  "ra_mat": ["Thành nào bản tướng cũng phá. Địch còn chẳng có tường.", "Chiến báo còn thiếu một dòng. Các ngươi vừa đủ.", "Lệnh: tiến. Không giữ đạn. Không nhận hàng."],
+  "doi_pha": [
+   "Dựng trụ. Đóng mạch. Mặt đất này theo lệnh bản tướng.",
+   "Trinh sát xong. Bây giờ mới là đánh.",
+   "Đạn cạn thì bản tướng làm đạn. Bản tướng chính là pháo.",
+   "Đại pháo vào vị trí. Thành cuối cùng: các ngươi."
+  ],
+  "thua": [
+   "Báo cáo: pháo đã tắt. Nòng chưa từng quay lui.",
+   "Bản tướng ngừng bắn theo lệnh của chính mình. Không theo lệnh ai.",
+   "Cứ tháo lấy chiến lợi phẩm. Các ngươi không lắp lại nổi đâu."
+  ]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Cờ Lê Công Thần",
+ "y_tuong": "Người máy lò rèn coi cả mặt sân là mạch điện: vạch đỏ, bệ hai màu, cột che nứt dần. Đóng hai cầu dao cùng lúc thì dòng điện đánh ngược vào tim lò, nó khựng lại để cả đội xông vào.",
+ "noi_gap": "Sân boss vùng Lòng Đất trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Cột che được cả hơi xả lẫn tia nhưng nứt dần nên nhớ đổi cột; hai cầu dao sáng thì đứng giữ cả hai cùng lúc."
+}

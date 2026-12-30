@@ -1,0 +1,18 @@
+{
+ "ma": "q_rung_dam_gau_to_ong",
+ "ten": "Gấu Giữ Mật",
+ "loai": "trung_lap",
+ "vung": "rung_dam",
+ "he": "gai",
+ "than": "panda",
+ "chi_so": {"mau": 33, "danh": 6, "danh_phep": false, "toc": 0.97, "co": 1.14},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.02}}, {"ma": "day_lui", "so": {"luc": 0.9, "nhip": 80}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "ngay",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mật Rừng Sẫm", "Sáp Cổ"],
+ "y_tuong": "Nó canh hốc mật và không rời hốc quá xa. Đánh trúng nó thì bị hất lùi, nên hãy đứng ngoài tầm mà đợi.",
+ "diem_yeu": "Chỉ về đúng hốc nó mới hồi máu, nên đánh cho nó rời hốc.",
+ "noi_gap": "Hốc cây lớn ở rừng già, ban ngày."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_san_chuong_x_de_gia",
+ "ten": "Dê Già Giữ Sân",
+ "loai": "trung_lap",
+ "vung": "san_chuong",
+ "he": "gai",
+ "than": "goat",
+ "chi_so": {"mau": 40, "danh": 6, "danh_phep": false, "toc": 1.1, "co": 1.3},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 9, "hoi": 0.02}}, {"ma": "lao_toi", "so": {"tam": 9, "luc": 1.2, "nhip": 90}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "ngay",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Sừng Dê Mẻ"],
+ "y_tuong": "Để yên thì nó chỉ quanh quẩn ở góc sân quen, lỡ chọc giận thì chờ nó khựng lấy đà rồi bước ngang, hoặc rời khỏi góc ấy vì nó không đuổi xa.",
+ "diem_yeu": "Cú lao đi thẳng một đường; rời xa chỗ nó canh là hết chuyện.",
+ "noi_gap": "Góc cỏ cạnh bậc thềm Sân Chuông, ban ngày."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_long_dat_cai_nguc_sat",
+ "ten": "Vệ Binh Gỉ",
+ "loai": "tinh_anh",
+ "vung": "long_dat",
+ "he": "huyet",
+ "than": "iron_golem",
+ "chi_so": {"mau": 77, "danh": 10, "danh_phep": false, "toc": 0.97, "co": 1.49},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 10, "hoi": 0.01}}, {"ma": "day_lui", "so": {"luc": 1.1, "nhip": 100}}, {"ma": "giap_truoc", "so": {"chiu": 0.25, "goc": 80}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Lõi Sắt Cổ", "Mảnh Ấn Mỏ"],
+ "y_tuong": "Vệ binh gỉ đứng giữ cửa kho, đòn từ trước mặt chỉ trúng lớp gỉ. Mỗi cú trúng hất bạn lùi, nên nhớ lùi về phía có chỗ trống, rồi đánh vòng từ sau lưng để trúng khớp hở.",
+ "diem_yeu": "Khớp sau lưng hở, đánh từ phía sau thì giáp không đỡ.",
+ "noi_gap": "Cửa kho quặng niêm phong ở tầng sâu nhất."
+}

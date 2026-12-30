@@ -1,0 +1,41 @@
+{
+ "ma": "n07_4",
+ "ten": "Ba Đảo Trên Băng",
+ "mat_bang": "n07",
+ "bien_the": 4,
+ "vung": "nui_bang",
+ "kieu": "o_quai",
+ "tham_so": {
+  "so_do": "tam_dao",
+  "so_dinh": 2,
+  "rong": 20,
+  "dai": 19,
+  "cao_dinh": 8,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_nui_bang_bong_hut_am",
+  "q_nui_bang_soi_dong_tuyet",
+  "q_nui_bang_phu_thu_tuyet",
+  "q_nui_bang_nhen_treo_vach"
+ ],
+ "viec": "Chặn ba lượt quái kéo lên từ mặt hồ; lượt cuối có con đầu đàn, đứng trên lối đá mà đánh.",
+ "su": "Ba cái ghế đặt ở ba đảo, cái nào cũng quay mặt sang hai cái kia. Một cái đã bị băng từ vách lấn tới sát chân, chiếc chăn vắt trên đó cứng đơ.",
+ "moc": {
+  "be": [
+   [20, 3, 31],
+   [7, 3, 16],
+   [28, 3, 17]
+  ],
+  "ruong": [
+   [5, 2, 14],
+   [31, 2, 15]
+  ],
+  "cua": [
+   [18, 2, 44]
+  ]
+ },
+ "kich_thuoc": [43, 19, 45],
+ "chim": 1
+}

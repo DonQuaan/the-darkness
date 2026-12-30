@@ -1,0 +1,23 @@
+{
+ "ma": "danh_hieu_deo_duoc",
+ "cc": "CC-175",
+ "ten": "Danh hiệu đeo được",
+ "nhom": "Tiến trình và danh hiệu",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcDanhHieuDeoDuoc",
+ "so": {
+  "tran_gio": 200,
+  "can_tho_san": 500,
+  "can_long_dat": 500,
+  "can_dem": 150,
+  "can_gan": 50,
+  "can_san_chua": 5,
+  "manh_tho_san": 0.06,
+  "manh_long_dat": 0.06,
+  "manh_dem": 0.05,
+  "manh_gan": 0.08,
+  "manh_san_chua": 0.05
+ },
+ "mo_ta": "Năm danh hiệu mở bằng việc đã làm (hạ quái, đào sâu, săn đêm, liều mạng, hạ boss). Đeo đúng một cái thì chữ hiện cạnh tên và có một lợi nhỏ từ 5 tới 8 phần trăm khi đúng tình huống.",
+ "cach_choi": "Chơi như thường để đạt mốc, mở Sổ Thắp Đêm, chọn trang Danh hiệu đeo được rồi bấm Đeo. Đổi cái khác khi tình huống đổi: xuống hầm sâu, đi đêm hay đánh boss."
+}

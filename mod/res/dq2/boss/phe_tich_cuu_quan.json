@@ -1,0 +1,80 @@
+{
+ "ma": "phe_tich_cuu_quan",
+ "ten": "Cựu Quan Thu Tô",
+ "danh_hieu": "Người Đòi Món Nợ Trăm Năm",
+ "hang": "B",
+ "vung": "phe_tich",
+ "he": "tich",
+ "than": "witch",
+ "kieu": "BO",
+ "chi_so": {"mau": 1000, "giap": 8, "chem": 6, "chem_phep": true, "toc_do": 0.24, "co": 1.6, "so_gd": 2, "nghi": 56},
+ "nhip": "doi_pha",
+ "rgb": "5E35B1",
+ "thanh": "PURPLE",
+ "mac": {"MAINHAND": {"mon": "paper"}},
+ "trang_suc": [
+  {"khoi": "gold_block", "lech": 0.95, "cao": -0.15, "co": 0.26},
+  {"khoi": "barrel", "lech": 1.0, "cao": -0.45, "co": 0.38},
+  {"khoi": "hay_block", "lech": 0.95, "cao": 0.35, "co": 0.32},
+  {"khoi": "black_wool", "lech": 0.6, "cao": 0.75, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Lính Lệ",
+   "modun": "goi_linh",
+   "gd": 1,
+   "di": true,
+   "st": 0,
+   "so": {"so": 2, "song": 600, "khien": 1},
+   "dau_hieu": "gõ bàn tính ba tiếng, lính lệ chạy ra đứng chắn: hạ hết mới đánh được quan"
+  },
+  {
+   "ten": "Siết Nợ",
+   "modun": "day_troi",
+   "gd": 1,
+   "di": false,
+   "st": 5,
+   "so": {"so": 2, "mau": 3, "lau": 70},
+   "dau_hieu": "vòng xiềng mực đen vẽ quanh chân người thiếu tô, chém đứt để gỡ"
+  },
+  {
+   "ten": "Đóng Triện",
+   "modun": "doi_o",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"o": 3, "dot": 3, "sang": 0.35},
+   "dau_hieu": "con dấu khổng lồ in ô vuông khắp sân, chỉ ô sáng xanh là chừa lại"
+  },
+  {
+   "ten": "Ném Nghiên Mực",
+   "modun": "vung",
+   "gd": 2,
+   "di": true,
+   "st": 3,
+   "so": {"ban_kinh": 2.5, "so": 3, "lau": 140},
+   "dau_hieu": "nó nhúng tay áo rồi vung nghiên lên cao, mực đổ thành vũng nằm lại trên sàn"
+  },
+  {
+   "ten": "Xét Sổ",
+   "modun": "quay_mat",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"goc": 60, "lau": 24},
+   "dau_hieu": "nó mở sổ, ngẩng nhìn qua gọng kính sáng loá: quay mặt đi chỗ khác"
+  }
+ ],
+ "cach_pha": [{"ma": "can_du", "so": {"so": 3, "giu": 30, "choang": 90}, "loi": "Nộp đủ cân! Đứng lên hoặc đẩy đe vào cả ba bàn cân cùng một lúc thì quan hết cớ, đứng ngẩn ra."}],
+ "luat_san": [{"ma": "cay_hoi", "so": {"so": 3, "hoi": 0.5}}],
+ "loi": {
+  "ra_mat": ["Còn thiếu tô ba vụ. Ngươi trả thay đi.", "Mất mùa là việc của trời, thu tô là việc của ta.", "Sổ ghi một trăm năm, chưa nhà nào được gạch nợ."],
+  "doi_pha": ["Khất nữa à? Vậy thì tính lãi, lãi mẹ đẻ lãi con!"],
+  "thua": ["Xoá sổ... ta xoá sổ cho ngươi.", "Thóc trong kho mục cả rồi. Ta giữ làm gì suốt bấy lâu?"]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Bàn Tính Đồng Đen",
+ "y_tuong": "Quan thu tô không chịu nghỉ việc: sai lính lệ chắn trước mặt, siết xiềng người thiếu nợ, đóng triện cả sân. Muốn hắn cứng họng phải cân đủ cùng lúc ba bàn. Bụi lúa trong kho hồi sức cho kẻ đứng gần, kể cả hắn.",
+ "noi_gap": "Sân boss vùng Phế Tích trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Chơi một mình thì đẩy đe vào hai bàn cân rồi tự đứng lên bàn còn lại."
+}

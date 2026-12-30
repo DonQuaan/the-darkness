@@ -1,0 +1,185 @@
+{
+ "ma": "san_chuong_mat_da",
+ "ten": "Giám Quân Mắt Gỗ",
+ "danh_hieu": "Kẻ Phạt Người Cử Động",
+ "hang": "B",
+ "vung": "san_chuong",
+ "he": "quang",
+ "than": "bogged",
+ "kieu": "BO",
+ "chi_so": {
+  "mau": 1230,
+  "giap": 8,
+  "chem": 8,
+  "chem_phep": false,
+  "toc_do": 0.2,
+  "co": 1.9,
+  "so_gd": 2,
+  "nghi": 78
+ },
+ "nhip": "cham_nang",
+ "rgb": "FFF59D",
+ "thanh": "YELLOW",
+ "mac": {
+  "HEAD": {
+   "mon": "carved_pumpkin"
+  },
+  "CHEST": {
+   "mon": "leather_chestplate",
+   "nhuom": "6D4C2F"
+  },
+  "LEGS": {
+   "mon": "leather_leggings",
+   "nhuom": "6D4C2F"
+  },
+  "MAINHAND": {
+   "mon": "golden_spear"
+  }
+ },
+ "trang_suc": [
+  {
+   "khoi": "stripped_oak_log",
+   "lech": 1.0,
+   "cao": -0.15,
+   "co": 0.35
+  },
+  {
+   "khoi": "stripped_oak_log",
+   "lech": 1.0,
+   "cao": -0.15,
+   "co": 0.35
+  },
+  {
+   "khoi": "ochre_froglight",
+   "lech": 0.9,
+   "cao": 0.55,
+   "co": 0.35
+  },
+  {
+   "khoi": "ochre_froglight",
+   "lech": 0.9,
+   "cao": 0.55,
+   "co": 0.35
+  }
+ ],
+ "chieu": [
+  {
+   "ten": "Mở Mắt Phán",
+   "modun": "dung_yen",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {
+    "kiem": 40
+   },
+   "dau_hieu": "hai hốc gỗ hé sáng từ từ, tiếng kẽo kẹt",
+   "bao": 40
+  },
+  {
+   "ten": "Cành Quật",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 9.0,
+   "so": {
+    "tam": 16,
+    "toc": 0.5
+   },
+   "dau_hieu": "một tay gỗ rạp sát mặt đất, bụi dồn thành vành"
+  },
+  {
+   "ten": "Rễ Bắt Tội",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {
+    "so": 5,
+    "dai": 18,
+    "rong": 0.6,
+    "xoe": 25
+   },
+   "dau_hieu": "đất phồng thành những đường rễ chĩa về phía người bị chọn"
+  },
+  {
+   "ten": "Đóng Dấu Sáng",
+   "modun": "vong_no",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {
+    "ban_kinh": 3,
+    "them": 3,
+    "xa": 9
+   },
+   "dau_hieu": "ấn sáng in dưới chân từng người, khép lại dần"
+  },
+  {
+   "ten": "Mắt Không Chớp",
+   "modun": "quay_mat",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {
+    "goc": 65,
+    "lau": 30
+   },
+   "dau_hieu": "con mắt gỗ lớn hé dần trên đỉnh đầu hắn"
+  },
+  {
+   "ten": "Trụ Canh Mắt",
+   "modun": "mam_hoi_mau",
+   "gd": 2,
+   "di": true,
+   "st": 0.0,
+   "so": {
+    "so": 2,
+    "mau": 12,
+    "hoi": 0.008,
+    "lau": 260
+   },
+   "dau_hieu": "khúc gỗ có mắt trồi lên, nảy mầm đội hoa rồi nối tia hồi máu vào hắn"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "can_du",
+   "so": {
+    "so": 2,
+    "giu": 40,
+    "choang": 100
+   },
+   "loi": "Đứng vào cả hai ô sáng cùng lúc, đứng cho vững. Một mình thì đẩy đe!"
+  }
+ ],
+ "luat_san": [
+  {
+   "ma": "goc_khuat",
+   "so": {
+    "so": 5
+   }
+  }
+ ],
+ "loi": {
+  "ra_mat": [
+   "Đứng yên. Ta chưa cho phép ai động đậy.",
+   "Hàng lính trước ngươi còn đứng kia, mọc rễ cả rồi.",
+   "Gỗ không biết mỏi mắt. Người thì có."
+  ],
+  "doi_pha": [
+   "Ngọ nguậy nhiều thế. Vậy đừng hòng nhìn ta nữa."
+  ],
+  "thua": [
+   "Mắt ta mỏi rồi... cho ta chợp một lát.",
+   "Được. Nghỉ. Cả hàng nghỉ."
+  ]
+ },
+ "thuong": {
+  "than_hon": 3,
+  "tro_canh": 22
+ },
+ "ky_vat": "Nhựa Mắt Canh",
+ "y_tuong": "Trò tượng đá trong sân trận: mắt gỗ mở thì không được nhúc nhích, phải chọn chỗ dừng sau tường từ trước, rồi đứng vững đúng ô cân để bắt hắn choáng.",
+ "noi_gap": "Sân boss vùng Sân Chuông trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Mắt hắn mở thì đứng yên, mắt lớn trên đầu thì quay đi hoặc nấp sau tường, rồi giữ hai ô sáng cùng lúc để làm hắn choáng."
+}

@@ -1,0 +1,151 @@
+{
+ "ma": "bien_sau_thuy_tinh",
+ "ten": "Thuỷ Tinh",
+ "danh_hieu": "Chúa Nước Dâng",
+ "hang": "A",
+ "vung": "bien_sau",
+ "he": "trieu",
+ "than": "giant",
+ "kieu": "BO",
+ "chi_so": {"mau": 2480, "giap": 14, "chem": 11.5, "chem_phep": true, "toc_do": 0.24, "co": 1.0, "so_gd": 4, "nghi": 40},
+ "nhip": "don_dap",
+ "rgb": "2F9BFF",
+ "thanh": "BLUE",
+ "mac": {
+  "HEAD": {"mon": "golden_helmet", "vien": ["diamond", "tide"]},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "2F9BFF", "vien": ["diamond", "tide"]},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "14539A", "vien": ["diamond", "tide"]},
+  "FEET": {"mon": "leather_boots", "nhuom": "0B2E5C"},
+  "MAINHAND": {"mon": "trident"}
+ },
+ "trang_suc": [
+  {"khoi": "prismarine", "lech": 2.8, "cao": -4.0, "co": 1.3},
+  {"khoi": "sea_lantern", "lech": 2.4, "cao": -0.4, "co": 1.0},
+  {"khoi": "blue_ice", "lech": 2.8, "cao": -6.0, "co": 1.3},
+  {"khoi": "sea_lantern", "lech": 2.4, "cao": -0.4, "co": 1.0},
+  {"khoi": "light_blue_stained_glass", "lech": 2.8, "cao": -5.0, "co": 1.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Vỗ Núi",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"ban_kinh": 5, "them": 1, "xa": 8},
+   "bao": 32,
+   "dau_hieu": "Vòng xanh hiện dưới chân từng người và vài chỗ quanh đó, khép dần rồi nổ tung bọt nước"
+  },
+  {
+   "ten": "Tam Xoa Sấm",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"so": 3, "dai": 28, "rong": 1.1, "xoe": 24},
+   "bao": 28,
+   "dau_hieu": "Ông chĩa cây đinh ba, ba vạch xanh chạy dài trên mặt đất rồi bọt nước xé dọc vạch"
+  },
+  {
+   "ten": "Gió Giật Triều",
+   "modun": "cuong_phong",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"lau": 80, "luc": 0.6},
+   "dau_hieu": "Gió rít trước cơn lũ, bọt nước bay ngang cả vịnh về một phía, phải tìm vật chắn mà núp"
+  },
+  {
+   "ten": "Thuỷ Tộc",
+   "modun": "goi_linh",
+   "gd": 1,
+   "di": true,
+   "st": 0,
+   "so": {"so": 4, "song": 500, "khien": 0},
+   "dau_hieu": "Mấy vòng xoáy mở ra quanh chân ông, thuỷ quân nhô lên theo sóng"
+  },
+  {
+   "ten": "Nước Dâng, Núi Cao",
+   "modun": "cao_thap",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"dot": 3, "cao": 1.2},
+   "bao": 44,
+   "dau_hieu": "Nước gầm lớn dần, vòng đỏ sát đất hay vòng tím ngang ngực báo tầng nào sắp ngập"
+  },
+  {
+   "ten": "Ba Sính Lễ",
+   "modun": "hau_quan",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"so": 3, "han": 300},
+   "dau_hieu": "Ba lễ vật sáng rơi xuống quanh vịnh, một bệ đá sáng lên ở phía khác chờ người mang về"
+  },
+  {
+   "ten": "Vòi Rồng Đôi",
+   "modun": "loc_duoi",
+   "gd": 2,
+   "di": true,
+   "st": 6,
+   "so": {"so": 2, "toc": 0.2, "lau": 160, "ban_kinh": 2.5},
+   "dau_hieu": "Hai cột nước xoáy dựng lên, uốn theo người gần nhất, chạm khối đá thì vỡ tan"
+  },
+  {
+   "ten": "Phù Trên Đầu Sóng",
+   "ghep": ["moc_no", "song"],
+   "cach_tick": 70,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 12,
+   "dau_hieu": "Ba khối phù đếm ngược hiện quanh người, rồi một vành sóng từ chân ông lan ra sát đất"
+  },
+  {
+   "ten": "Lặng Trước Bão",
+   "modun": "vanh_khuyen",
+   "gd": 3,
+   "di": false,
+   "st": 11.5,
+   "so": {"trong": 6, "ngoai": 22},
+   "bao": 60,
+   "dau_hieu": "Ông đứng lặng ba giây, một vành rộng khắp vịnh hiện lên, chỉ quanh chân ông còn trống"
+  },
+  {
+   "ten": "Ba Nhát Gươm Triều",
+   "modun": "do_khien",
+   "gd": 4,
+   "di": false,
+   "st": 11.5,
+   "so": {"nhat": 3, "cua": 10},
+   "dau_hieu": "Ông hạ thấp tay, vạch trắng của gươm triều loé lên trước mặt ba lần, mỗi lần một nhát"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "can_du",
+   "so": {"so": 3, "giu": 20, "choang": 100},
+   "loi": "Khi ba ô sáng hiện quanh ông, đè đủ cả ba cùng lúc là Sơn Tinh ghì ông lại. Thiếu người thì đẩy khối đe vào ô."
+  }
+ ],
+ "luat_san": [{"ma": "nuoc_dang", "so": {"cao": 3}}],
+ "loi": {
+  "ra_mat": [
+   "Năm nào ta cũng tới. Năm nay ta mang theo cả biển.",
+   "Voi chín ngà, gà chín cựa, ngựa chín hồng mao. Ta cũng có đủ, chỉ tới trễ một buổi sáng!",
+   "Hắn sai các ngươi ra giữ núi sao? Hắn vẫn thế, toàn nhờ người khác."
+  ],
+  "doi_pha": [
+   "Núi cao thêm một thước, nước ta dâng thêm một trượng. Đắp đê đi!",
+   "Ta đã đứng ngoài cổng thành ấy bao nhiêu mùa lũ. Hôm nay sóng mang theo phù của ta!",
+   "Voi, gà, ngựa cũng không cứu được các ngươi đâu. Gươm triều, ra!"
+  ],
+  "thua": ["Cứ giữ lấy đỉnh núi của các ngươi. Năm sau ta lại tới.", "Nước rút rồi. Nhắn với hắn, sính lễ năm nay ta gửi trước."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Ấn Sơn Thuỷ",
+ "y_tuong": "Đánh lại chuyện Sơn Tinh, Thuỷ Tinh ở phe núi. Nước lên dần qua bốn giai đoạn, chỗ khô ít đi, đội vừa giữ gò đá vừa mang sính lễ về bệ, và chia nhau đè ba ô để Sơn Tinh ghì ông lại.",
+ "noi_gap": "Sân boss ở Biển Sâu thắp đủ bốn bệ lửa, hoặc lần manh mối boss ẩn Biển Sâu rồi mang lễ vật tới chỗ hẹn; chỗ gọi phải thoáng trên đầu",
+ "meo": "Đè đủ ba ô sáng bằng người hoặc khối đe là ông bị ghì lại, còn thấy vành rộng phủ cả vịnh thì chạy sát vào chân ông."
+}

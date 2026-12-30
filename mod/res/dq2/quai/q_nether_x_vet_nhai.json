@@ -1,0 +1,17 @@
+{
+ "ma": "q_nether_x_vet_nhai",
+ "ten": "Vẹt Nhại Tiếng Lạ",
+ "loai": "hien",
+ "vung": "nether",
+ "he": "loi",
+ "than": "parrot",
+ "chi_so": {"mau": 8, "danh": 0, "danh_phep": false, "toc": 1.0, "co": 1.0},
+ "net": [{"ma": "theo_dan", "so": {"ban_kinh": 8}}],
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Lông Đuôi Ám Khói", "Hạt Dưa Cháy"],
+ "y_tuong": "Cho nó ăn hạt để thuần rồi để nó đậu lên vai, hễ nghe nó nhại tiếng gầm gừ lạ thì dừng bước và nhìn quanh vì có quái đang ở gần.",
+ "diem_yeu": "Mình nhỏ máu ít; đi qua dung nham thì giữ nó trên vai.",
+ "noi_gap": "Tán rừng nấm lệch, nơi yên ắng."
+}

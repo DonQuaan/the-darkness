@@ -1,0 +1,18 @@
+{
+ "ma": "q_rung_dam_dia_khong_lo",
+ "ten": "Ổ Đỉa Tách Thân",
+ "loai": "thu_dich",
+ "vung": "rung_dam",
+ "he": "huyet",
+ "than": "slime",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 1.11, "co": 1.06},
+ "net": [{"ma": "hut_mau", "so": {"phan": 0.5}}, {"ma": "phan_than", "so": {"so": 2, "mau": 0.35}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Nhớt Đỉa"],
+ "y_tuong": "Mỗi lần cắn nó hút máu về cho mình. Còn nửa máu thì tách thành đỉa con, nên dồn đánh dứt điểm hoặc tìm chỗ rộng để quét cả đám.",
+ "diem_yeu": "Đỡ được cú cắn thì nó không hút được giọt nào.",
+ "noi_gap": "Nước nông đầm lầy, nhất là khi trời mưa."
+}

@@ -1,0 +1,52 @@
+{
+ "ma": "t02_2",
+ "ten": "Đồn Vuông Đáy Biển",
+ "mat_bang": "t02",
+ "bien_the": 2,
+ "vung": "bien_sau",
+ "kieu": "o_quai",
+ "tham_so": {
+  "hinh": "vuong",
+  "vat": 7,
+  "huong_gay": 300,
+  "xe": 0,
+  "loe": 0,
+  "troi": 0,
+  "quay": 19,
+  "quay_cao": 3,
+  "quay_hinh": "vuong",
+  "quay_ho": 40,
+  "quay_thap": 9,
+  "nga": 0,
+  "cau": 0,
+  "thap": [
+   [0, 0, 9, 24]
+  ],
+  "so_be": 3,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_bien_sau_thuyen_truong",
+  "q_bien_sau_ho_ve_den",
+  "q_bien_sau_cua_rong",
+  "q_bien_sau_ran_nuoc"
+ ],
+ "viec": "Giữ sân đồn qua ba lượt quái biển sâu; lượt cuối có thủ lĩnh, bốn góc tường là chỗ đứng cao dễ phòng.",
+ "su": "Sổ trực đặt trên tầng cao chỉ còn một trang: đêm thứ chín, nước vào tới bậc cuối cùng mà chuông vẫn chưa ai gõ.",
+ "moc": {
+  "be": [
+   [7, 2, 27],
+   [20, 2, 5],
+   [33, 2, 27]
+  ],
+  "ruong": [
+   [20, 15, 13],
+   [20, 1, 14]
+  ],
+  "cua": [
+   [20, 1, 39]
+  ]
+ },
+ "kich_thuoc": [41, 27, 41]
+}

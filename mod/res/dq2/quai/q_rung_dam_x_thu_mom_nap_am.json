@@ -1,0 +1,17 @@
+{
+ "ma": "q_rung_dam_x_thu_mom_nap_am",
+ "ten": "Thú Mõm Nắp Ấm",
+ "loai": "tinh_anh",
+ "vung": "rung_dam",
+ "he": "gai",
+ "than": "sniffer",
+ "chi_so": {"mau": 88, "danh": 9, "danh_phep": true, "toc": 1.0, "co": 1.0},
+ "net": [{"ma": "keo_gan", "so": {"tam": 11, "luc": 0.8, "nhip": 140}}, {"ma": "hut_mau", "so": {"phan": 0.6}}, {"ma": "de_vung", "so": {"ban_kinh": 2.5, "st": 2, "lau": 90}}],
+ "do_hiem": "hiem",
+ "gio": "ngay",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Nắp Ấm Khổng Lồ", "Dịch Tiêu Hóa"],
+ "y_tuong": "Nó hút người lại gần để đớp lấy máu và nhễu dịch ra đất, người chơi phải bật ra khỏi vũng ngay khi bị kéo và chỉ lao vào đánh giữa hai lần hút.",
+ "diem_yeu": "Không đớp trúng ai thì không hồi máu, bắn từ xa rồi né lúc nó kéo là bào được.",
+ "noi_gap": "Trảng cây ăn sâu bọ giữa rừng sâu."
+}

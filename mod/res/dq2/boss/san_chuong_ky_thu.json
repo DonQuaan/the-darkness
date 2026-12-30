@@ -1,0 +1,100 @@
+{
+ "ma": "san_chuong_ky_thu",
+ "ten": "Đốc Quân Cưỡi Thú",
+ "danh_hieu": "Vó Đạp Cổng Sân",
+ "hang": "A",
+ "vung": "san_chuong",
+ "he": "gai",
+ "than": "ravager",
+ "kieu": "BO",
+ "chi_so": {"mau": 2350, "giap": 10, "chem": 10, "chem_phep": false, "toc_do": 0.31, "co": 2.1, "so_gd": 2, "nghi": 32},
+ "nhip": "don_dap",
+ "rgb": "A1887F",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "barrel", "lech": 0.0, "cao": -0.1, "co": 1.5},
+  {"khoi": "red_wool", "lech": 2.4, "cao": -1.4, "co": 0.55},
+  {"khoi": "hay_block", "lech": 2.4, "cao": -2.4, "co": 0.55},
+  {"khoi": "iron_bars", "lech": 0.0, "cao": 1.4, "co": 1.1}
+ ],
+ "chieu": [
+  {
+   "ten": "Vó Thú Húc",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 12.0,
+   "so": {"lan": 2, "dai": 16, "rong": 2.5, "toc": 1.2},
+   "dau_hieu": "thú cào đất ba lần rồi cúi đầu, một vệt dài kẻ sẵn trước sừng"
+  },
+  {
+   "ten": "Rống Dựng Vó",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 9.0,
+   "so": {"tam": 16, "toc": 0.6},
+   "dau_hieu": "thú chồm hai chân trước lên cao rồi nện cả thân xuống"
+  },
+  {
+   "ten": "Giáo Phóng Từ Yên",
+   "modun": "an_toan",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"so": 3, "ban_kinh": 2.5},
+   "dau_hieu": "chuông báo dồn, vài vòng sáng hiện quanh người trong sân, ngoài vòng đều trúng giáo"
+  },
+  {
+   "ten": "Đạp Vòng",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 11.0,
+   "so": {"trong": 4.5, "ngoai": 13},
+   "dau_hieu": "thú xoay tại chỗ, bụi cuộn thành vành khuyên bên ngoài"
+  },
+  {
+   "ten": "Mầm Dưỡng Thú",
+   "modun": "mam_hoi_mau",
+   "gd": 2,
+   "di": false,
+   "st": 0.0,
+   "so": {"so": 2, "mau": 8, "hoi": 0.005, "lau": 200},
+   "dau_hieu": "hai mầm đội hoa trồi lên quanh sân, tia sáng nối từ mầm vào thú"
+  },
+  {
+   "ten": "Quăng Xích Cương",
+   "modun": "xich_keo",
+   "gd": 2,
+   "di": false,
+   "st": 10.0,
+   "so": {"so": 1, "mau": 3, "luc": 0.45, "lau": 70},
+   "dau_hieu": "tiếng huýt trên lưng, dây cương bằng xích vươn dần tới người đứng xa"
+  },
+  {
+   "ten": "Đạp Đổ Cổng Sân",
+   "ghep": ["lao", "vanh_khuyen"],
+   "cach_tick": 38,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11.0,
+   "so": {},
+   "dau_hieu": "thú lùi ba bước, thở ra khói trắng rồi ủi thẳng như phá cổng"
+  }
+ ],
+ "cach_pha": [{"ma": "du_tuong", "so": {"choang": 100}, "loi": "Đứng trước cột đá hay bức tường, đợi thú húc tới rồi né cho nó đâm sầm vào."}],
+ "luat_san": [{"ma": "hai_tang", "so": {"cao": 3, "be": 4}}],
+ "loi": {
+  "ra_mat": ["Tránh cổng! Vó của ta không biết rẽ.", "Thú của ta ba hôm chưa được chạy. Ngươi tới thật đúng lúc.", "Ngồi trên lầu yên này, tường của ngươi chỉ cao tới gối ta."],
+  "doi_pha": ["Cho nó ăn mầm non! Nó bắt đầu nổi máu rồi.", "Lại sát đây, xem ngươi chịu được mấy cú giậm."],
+  "thua": ["Ghìm lại... ghìm lại đã! Cương đứt mất rồi!", "Đừng đánh nó nữa. Để ta dắt nó về chuồng."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Yên Cương Đốc Quân",
+ "y_tuong": "Con thú phá cổng chở đốc quân ngồi kín trong lầu yên trên lưng: húc theo vệt, mưa giáo từ trên cao, mầm dưỡng tiếp sức cho thú. Dụ nó húc vào cột là lúc đánh.",
+ "noi_gap": "Sân boss vùng Sân Chuông trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đứng trước cột đá hay tường chờ thú húc tới rồi né cho nó đâm vào; thấy mầm trồi lên thì đánh gãy ngay kẻo thú hồi máu."
+}

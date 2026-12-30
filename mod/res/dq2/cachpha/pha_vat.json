@@ -1,0 +1,23 @@
+{
+ "ma": "pha_vat",
+ "ten": "Phá Tế Đàn",
+ "lop": "dqboss.CpPhaVat",
+ "so": {
+  "so": {
+   "mac": 3.0,
+   "tu": 2.0,
+   "den": 5.0
+  },
+  "mau": {
+   "mac": 12.0,
+   "tu": 6.0,
+   "den": 30.0
+  },
+  "choang": {
+   "mac": 80.0,
+   "tu": 60.0,
+   "den": 100.0
+  }
+ },
+ "mo_ta": "Phá các vật đang nuôi boss."
+}

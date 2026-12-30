@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_x_cay_tuyet",
+ "ten": "Gã Cày Tuyết",
+ "loai": "thu_dich",
+ "vung": "nui_bang",
+ "he": "tro",
+ "than": "husk",
+ "chi_so": {"mau": 34, "danh": 7, "danh_phep": false, "toc": 0.97, "co": 1.14},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.25, "goc": 70}}, {"ma": "lao_toi", "so": {"tam": 11, "nhip": 110}}],
+ "mac": {"CHEST": {"mon": "iron_chestplate"}, "OFFHAND": {"mon": "shield"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lưỡi Cày Gỉ Sét"],
+ "y_tuong": "Hắn che tấm ván trước ngực rồi lao thẳng tới, chém chính diện gần như phí sức, hãy bước ngang cho hắn lao hụt rồi đánh vào sau lưng.",
+ "diem_yeu": "Lao hụt thì phơi lưng; hai bên sườn không có giáp.",
+ "noi_gap": "Bãi tuyết phẳng và rộng."
+}

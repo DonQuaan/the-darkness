@@ -1,0 +1,118 @@
+{
+ "ma": "the_end_van_thiet",
+ "ten": "Vẫn Thiết Cự Linh",
+ "danh_hieu": "Kẻ Gác Lò Sao Nguội",
+ "hang": "B",
+ "vung": "the_end",
+ "he": "loi",
+ "than": "iron_golem",
+ "kieu": "BO",
+ "chi_so": {"mau": 1250, "giap": 10, "chem": 10, "chem_phep": false, "toc_do": 0.22, "co": 4, "so_gd": 3, "nghi": 64},
+ "nhip": "cham_nang",
+ "rgb": "E8625A",
+ "thanh": "RED",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "red_stained_glass", "lech": 4, "cao": -3.6, "co": 1.5},
+  {"khoi": "polished_deepslate", "lech": 4, "cao": -3.6, "co": 1.1},
+  {"khoi": "raw_iron_block", "lech": 4, "cao": -3.6, "co": 1},
+  {"khoi": "magma_block", "lech": 4, "cao": -3.6, "co": 1.2},
+  {"khoi": "blue_stained_glass", "lech": 4, "cao": -3.6, "co": 1.5},
+  {"khoi": "polished_deepslate", "lech": 4, "cao": -3.6, "co": 1.1},
+  {"khoi": "raw_iron_block", "lech": 4, "cao": -3.6, "co": 1},
+  {"khoi": "sea_lantern", "lech": 4, "cao": -3.6, "co": 1.2}
+ ],
+ "chieu": [
+  {
+   "ten": "Búa Lò Sao",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"tam": 16, "toc": 0.5},
+   "bao": 34,
+   "dau_hieu": "hắn dừng chân, vòng báo dưới gầm chân co nhỏ dần, rồi một vành sóng thấp chạy sát sàn lan ra mọi phía"
+  },
+  {
+   "ten": "Thạch Mang Cực",
+   "modun": "tra_dan",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 2, "toc": 0.36, "mau_boss": 0.02},
+   "bao": 34,
+   "rgb": "E8625A",
+   "dau_hieu": "một cục đá sao viền đỏ rực tụ trước ngực hắn, đường ngắm chỉ vào một người, rồi hai cục trôi chậm về phía người ấy"
+  },
+  {
+   "ten": "Đảo Cực",
+   "modun": "hut",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"ban_kinh": 13, "lau": 60, "luc": 0.1, "tam_no": 4.5},
+   "bao": 40,
+   "rgb": "5AA9E8",
+   "dau_hieu": "một vòng xanh thật rộng hiện quanh hắn, dưới chân hắn là vòng nhỏ sắp nổ; dứt tiếng báo thì bụi sàn và cả bạn bị kéo về đó"
+  },
+  {
+   "ten": "Vành Đai",
+   "modun": "tia_xoay",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"so": 2, "dai": 16, "lau": 130, "do": 1.9},
+   "bao": 34,
+   "dau_hieu": "hai luồng sáng vươn ra từ chân hắn, chấm trắng chạy quanh báo trước chúng sắp quét về bên nào"
+  },
+  {
+   "ten": "Từ Bão",
+   "modun": "day_troi",
+   "gd": 2,
+   "di": false,
+   "st": 7,
+   "so": {"so": 2, "mau": 3, "lau": 70},
+   "bao": 36,
+   "rgb": "5AA9E8",
+   "dau_hieu": "vòng xích khép dần dưới chân từng người bị nhắm, tới khi khít thì siết lại"
+  },
+  {
+   "ten": "Lao Quỹ Đạo",
+   "modun": "lao",
+   "gd": 3,
+   "di": false,
+   "st": 13,
+   "so": {"lan": 2, "dai": 20, "rong": 2.5, "toc": 1.2},
+   "bao": 28,
+   "rgb": "E8625A",
+   "dau_hieu": "một vệt dài và rộng kẻ sẵn trên sàn về phía bạn, hắn trượt hết vệt ấy rồi kẻ vệt thứ hai"
+  },
+  {
+   "ten": "Lò Sập",
+   "modun": "chiu_chung",
+   "gd": 3,
+   "di": false,
+   "st": 6.5,
+   "so": {"ban_kinh": 3.5, "nguoi": 2},
+   "bao": 80,
+   "dau_hieu": "một vòng trắng mở ra cách hắn vài bước, trên đầu vòng hiện số người đã vào và số người còn thiếu"
+  }
+ ],
+ "cach_pha": [{"ma": "tra_dan_du", "so": {"so": 3, "choang": 100}, "loi": "Đá sao hắn ném ra bay chậm lắm. Đánh cho nó dội ngược vào ngực hắn, đủ ba tảng là hắn choáng!"}],
+ "luat_san": [{"ma": "cot_sup", "so": {"so": 4, "ben": 2}}],
+ "loi": {
+  "ra_mat": [
+   "Quỳ. Lò còn nguội, ta chưa cần tới các ngươi.",
+   "Vào hàng. Tù nhân mới của lò phải đứng cho thẳng.",
+   "Đứng vào vạch. Ta hút tới đâu, các ngươi theo tới đó.",
+   "Câm miệng. Nhấc đá. Ta đếm tới ba."
+  ],
+  "doi_pha": ["Lò đỏ rồi. Tay nào còn rảnh, xích lại.", "Ai cho trả đá về lò? Ta ra lệnh: dừng tay."],
+  "thua": ["Canh lò đi. Từ giờ các ngươi không được rời.", "Lò tắt. Điểm danh. Thiếu một tên. Là ta."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Xẻng Nam Tinh",
+ "y_tuong": "Cai lò bị bỏ quên, trong ngực còn nguyên hai cực nam châm: lúc hút người vào, lúc ném đá ra. Người chơi học cách coi đá của hắn là đạn của mình, đứng lại đợi từng tảng trôi tới rồi đánh ngược vào đúng bộ ngực đã ném nó.",
+ "noi_gap": "Sân boss vùng Hư Vô: đốt đủ bốn bệ lửa, tới lượt thì hắn dậy điểm danh",
+ "meo": "Đừng chạy khỏi tảng đá sao, đợi nó trôi tới tầm tay rồi đánh trả; vòng xanh kéo chân thì chạy ngược ra, còn vòng trắng hiện lên thì phải bước vào."
+}

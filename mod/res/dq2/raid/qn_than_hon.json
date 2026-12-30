@@ -1,0 +1,10 @@
+{
+ "ma": "qn_than_hon",
+ "ten": "Lọ Than Hồn",
+ "kieu": "quan_nhu",
+ "nhom": "nguyen_lieu",
+ "bieu_tuong": "minecraft:blaze_powder",
+ "mo_ta": "1 Than Hồn, thứ thường phải hạ boss hạng B hay dọn vòng cuối ổ quái mới có. Bù phần còn thiếu để rèn xong trước khi đụng boss mạnh hơn.",
+ "so": {"gia": 60, "tran_ngay": 2},
+ "nhan": {"nl:than_hon": 1}
+}

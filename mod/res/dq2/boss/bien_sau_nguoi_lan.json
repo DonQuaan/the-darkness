@@ -1,0 +1,103 @@
+{
+ "ma": "bien_sau_nguoi_lan",
+ "ten": "Người Lặn Chuông",
+ "danh_hieu": "Kẻ Kéo Neo",
+ "hang": "A",
+ "vung": "bien_sau",
+ "he": "huyet",
+ "than": "iron_golem",
+ "kieu": "BO",
+ "chi_so": {"mau": 2360, "giap": 10, "chem": 10, "chem_phep": false, "toc_do": 0.25, "co": 1.8, "so_gd": 2, "nghi": 72},
+ "nhip": "cham_nang",
+ "rgb": "C77B42",
+ "thanh": "RED",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "bell", "lech": 1.7, "cao": -0.6, "co": 0.8},
+  {"khoi": "iron_chain", "lech": 1.7, "cao": -2.2, "co": 0.9},
+  {"khoi": "anvil", "lech": 1.7, "cao": -3.8, "co": 0.6},
+  {"khoi": "oxidized_copper", "lech": 1.7, "cao": -2.2, "co": 0.45}
+ ],
+ "chieu": [
+  {
+   "ten": "Quăng Neo",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"so": 2, "dai": 20, "rong": 1.5, "xoe": 45},
+   "dau_hieu": "Hắn xoay neo trên đầu, hai vệt neo in thẳng lên sàn"
+  },
+  {
+   "ten": "Giật Neo Về",
+   "modun": "song_khep",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"tam": 16, "toc": 0.4},
+   "dau_hieu": "Xích trên đất căng thẳng và rung, một vành sóng từ rìa sân dội vào giữa"
+  },
+  {
+   "ten": "Dậm Giày Chì",
+   "modun": "cao_thap",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"dot": 2, "cao": 1.2},
+   "dau_hieu": "Một chân nhấc rất cao, bùn cuộn lên thành bụi đỏ sát sàn hoặc tím ngang ngực"
+  },
+  {
+   "ten": "Chuông Úp",
+   "modun": "moc_no",
+   "gd": 2,
+   "di": true,
+   "st": 11.5,
+   "so": {"so": 2, "ban_kinh": 4, "han": 110},
+   "dau_hieu": "Chuông đồng gõ dồn, mồi nổ rơi quanh người kèm vòng đếm khép lại"
+  },
+  {
+   "ten": "Đấm Khoang",
+   "modun": "do_khien",
+   "gd": 2,
+   "di": false,
+   "st": 14,
+   "so": {"nhat": 2, "cua": 8},
+   "dau_hieu": "Kính mũ lặn đỏ lên, nắm đấm kéo về sau rồi một vạch sáng loé trước mặt"
+  },
+  {
+   "ten": "Xả Hơi Nén",
+   "modun": "tia_xoay",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"so": 2, "dai": 14, "lau": 90, "do": 2.2},
+   "dau_hieu": "Van sau lưng rít, chấm trắng chạy quanh chân hắn báo hướng hơi sẽ quét"
+  },
+  {
+   "ten": "Kéo Lê Neo",
+   "ghep": ["lao", "song_khep"],
+   "cach_tick": 30,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "dau_hieu": "Neo kẻ một vệt dài trước mặt hắn, hắn lê theo rồi giật xích cho vành sóng dội từ rìa sân vào"
+  }
+ ],
+ "cach_pha": [{"ma": "lo_loi", "so": {"mo": 110, "st": 0.02, "choang": 80}, "loi": "Chốt xích sau lưng hở sáng thì vòng ra sau mà đánh, lúc ấy hắn xoay người rất chậm."}],
+ "luat_san": [{"ma": "nuoc_dang", "so": {"cao": 1}}],
+ "loi": {
+  "ra_mat": [
+   "Dưới này không ai nghe ngươi gọi đâu.",
+   "Chiếc neo này ghì được cả con tàu. Đôi chân ngươi thì chịu được bao lâu?",
+   "Dây chuông rung rồi... ta cứ tưởng có người tới đón ta lên."
+  ],
+  "doi_pha": ["Nước đang tràn vào khoang. Hít một hơi cho sâu, chưa ai được nổi lên đâu!"],
+  "thua": ["Nhẹ quá... cuối cùng cũng nổi lên được.", "Cắt dây neo giùm ta. Mang nặng ngần ấy là đủ rồi."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Mắt Xích Neo Cổ",
+ "y_tuong": "Một khối giáp lặn nặng nề vung neo xích giữa khoang ngập nước; né neo, nhảy qua sóng kéo về và đánh vào chốt xích sau lưng khi nó hở.",
+ "noi_gap": "Sân boss vùng Biển Sâu trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Né vệt neo rồi nhảy qua vành sóng kéo về; lúc chốt xích sau lưng sáng thì chạy vòng ra sau mà đánh."
+}

@@ -1,0 +1,12 @@
+{
+ "ma": "cay_tien_hoa_vu_khi",
+ "cc": "CC-034",
+ "ten": "Cây tiến hoá vũ khí",
+ "nhom": "Vũ khí và rèn",
+ "loai": "luat_moi",
+ "trong_he": "bac",
+ "tep": "mod/src/dq2vukhi/LoRen.java",
+ "so": {},
+ "mo_ta": "Tới bậc VII, vũ khí của mỗi vai rẽ làm hai nhánh, mỗi nhánh thêm một nết đánh riêng. Lên bậc XII thì hai nhánh nhập lại, món có đủ nết của cả hai.",
+ "cach_choi": "Ở bậc VI, so hai nhánh trong trang Lò Rèn rồi chọn nhánh hợp với đội mình. Chọn nhầm cũng không sao: đổi sang nhánh kia tốn 1 Sáp Rạng Đông, bậc giữ nguyên."
+}

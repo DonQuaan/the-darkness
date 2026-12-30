@@ -1,0 +1,18 @@
+{
+ "ma": "cay_chu_su_02",
+ "ten": "Quyền Trượng Than Hồng",
+ "loai": "cay",
+ "vai": "chu_su",
+ "bac": 2,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "echo_shard",
+ "hinh": "enchantable_staffs:iron_staff",
+ "danh": 8.6,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "vung_he", "so": {"ban_kinh": 2.591, "he": 0.189, "lau": 70, "hoi": 241}}],
+ "mo_ta": ["Đầu trượng sắt còn ấm hơi lò. Chuột phải để đặt một vùng hại dưới chân rồi dụ địch vào."],
+ "nguon": {"lo_ren": "cay_chu_su_01"}
+}

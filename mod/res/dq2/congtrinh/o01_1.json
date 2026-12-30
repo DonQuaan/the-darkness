@@ -1,0 +1,49 @@
+{
+ "ma": "o01_1",
+ "ten": "Luỹ Vành Ngập Triều",
+ "mat_bang": "o01",
+ "bien_the": 1,
+ "vung": "bai_trieu",
+ "kieu": "san_boss",
+ "tham_so": {
+  "ban_kinh": 22,
+  "long_san": 13,
+  "bac_khan_dai": 3,
+  "cao_bac": 1,
+  "tuong": 1,
+  "cung_sap": 150,
+  "huong_sap": [200],
+  "hinh": "tron",
+  "dai": 0,
+  "hoc": 4,
+  "thap": 2,
+  "cao_thap": 17,
+  "so_be": 4,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_bai_trieu_cam_coc",
+  "q_bai_trieu_co_thu",
+  "q_bai_trieu_trung_hao",
+  "q_bai_trieu_do_thong"
+ ],
+ "viec": "Thắp đủ bốn bệ lửa quanh lòng sân để gọi chủ tướng bãi triều ra đấu; hạ xong thì ba ngày game sau sân mới mở lại.",
+ "su": "Nước rút để lộ một nửa khán đài, nửa kia đã theo sóng ra khơi. Trên hàng ghế còn lại, vỏ hà bám kín chỗ người ta từng đặt tay.",
+ "moc": {
+  "be": [
+   [28, 2, 28],
+   [16, 2, 28],
+   [16, 2, 16],
+   [28, 2, 16]
+  ],
+  "ruong": [
+   [30, 1, 7],
+   [41, 7, 23]
+  ],
+  "cua": [
+   [22, 1, 44]
+  ]
+ },
+ "kich_thuoc": [45, 24, 45]
+}

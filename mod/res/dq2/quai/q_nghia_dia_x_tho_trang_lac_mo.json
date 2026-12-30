@@ -1,0 +1,17 @@
+{
+ "ma": "q_nghia_dia_x_tho_trang_lac_mo",
+ "ten": "Thỏ Trắng Lạc Mộ",
+ "loai": "hien",
+ "vung": "nghia_dia",
+ "he": "quang",
+ "than": "rabbit",
+ "chi_so": {"mau": 8, "danh": 0, "danh_phep": false, "toc": 1.0, "co": 0.95},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 4, "den": 8}}],
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Túm Lông Trắng"],
+ "y_tuong": "Nó nhảy trước mặt người đi đêm, cứ giữ một quãng không cho bắt, ai thong thả đi theo sẽ được dạo hết những lối mộ khuất.",
+ "diem_yeu": "Nhát gan, lao tới là nó lùi ra; đứng xa mà ngắm.",
+ "noi_gap": "Cỏ mọc quanh các bia đá nghiêng, mọi giờ"
+}

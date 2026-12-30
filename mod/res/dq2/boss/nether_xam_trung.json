@@ -1,0 +1,68 @@
+{
+ "ma": "nether_xam_trung",
+ "ten": "Xám Trùng Chúa",
+ "danh_hieu": "Kẻ Bỏ Lại Vỏ Mình",
+ "hang": "B",
+ "vung": "nether",
+ "he": "tro",
+ "than": "silverfish",
+ "kieu": "BO",
+ "chi_so": {"mau": 970, "giap": 6, "chem": 7, "chem_phep": false, "toc_do": 0.29, "co": 3.2, "so_gd": 3, "nghi": 44},
+ "nhip": "doi_pha",
+ "rgb": "BDBDBD",
+ "thanh": "WHITE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "light_gray_concrete_powder", "lech": 1.1, "cao": -0.2, "co": 0.5},
+  {"khoi": "gray_concrete_powder", "lech": 0.75, "cao": 0.2, "co": 0.4},
+  {"khoi": "tuff", "lech": 1.35, "cao": -0.35, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Triều Tro Cháy",
+   "modun": "an_toan",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "bao": 60,
+   "so": {"so": 2, "ban_kinh": 2.5},
+   "dau_hieu": "tro dựng thành vách xám, chỉ vài vòng vỏ sáng còn nguội"
+  },
+  {
+   "ten": "Trồi Đớp",
+   "modun": "lan_troi",
+   "gd": 1,
+   "di": false,
+   "st": 8.5,
+   "so": {"lan": 3, "ban_kinh": 2.5, "dan": 24},
+   "dau_hieu": "nó chúi xuống, vệt tro vụn bò theo chân người"
+  },
+  {"ten": "Lột Vỏ", "modun": "vanh_khuyen", "gd": 2, "di": false, "st": 6.5, "so": {"trong": 4, "ngoai": 15}, "dau_hieu": "lưng nó nứt một đường sáng từ đầu tới đuôi"},
+  {
+   "ten": "Ấu Trùng Mượn Vỏ",
+   "modun": "goi_linh",
+   "gd": 2,
+   "di": false,
+   "st": 0.0,
+   "so": {"so": 3, "song": 500, "khien": 1},
+   "dau_hieu": "mảnh vỏ cũ khẽ lắc dù không có gió, rồi lính phát sáng chui ra che cho nó"
+  },
+  {"ten": "Quăng Mình", "modun": "do_khien", "gd": 3, "di": false, "st": 12.0, "so": {"nhat": 2, "cua": 8}, "dau_hieu": "thân cuộn lại như lò xo"}
+ ],
+ "cach_pha": [{"ma": "lo_loi", "so": {"mo": 80, "st": 0.03, "choang": 70}, "loi": "Vỏ sau lưng nó tách ra, lộ đốt non. Vòng ra sau mà đánh!"}],
+ "luat_san": [{"ma": "san_thu_hep", "so": {"con": 0.72}}],
+ "loi": {
+  "ra_mat": [
+   "(Lớp tro nứt thành hình một thân dài, rồi thứ bên trong bò ra.)",
+   "(Cái vỏ nó vừa bỏ vẫn còn giữ nguyên hình, miệng há về phía bạn.)",
+   "(Tiếng sột soạt vòng quanh. Tro đang khép lại thành một cái tổ.)"
+  ],
+  "doi_pha": ["(Nó trườn khỏi lớp da xám. Bãi tro co lại theo, chật hơn trước.)", "(Vỏ cuối rách toạc. Thứ còn lại mỏng, đỏ và cực kỳ nhanh.)"],
+  "thua": ["(Nó cố lột thêm lần nữa, nhưng bên dưới chẳng còn gì.)", "(Cái vỏ rỗng sụp xuống thành một nắm tro nguội.)"]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Vảy Trùng Xám",
+ "y_tuong": "Trùng chúa lặn trong tro và lột vỏ hai lần, mỗi lần lột thì bãi tro khép hẹp lại. Người chơi chạy vòng cho vệt tro quay chậm, núp vào vòng vỏ sáng khi tro tràn và vòng ra sau đánh đốt non.",
+ "noi_gap": "Sân boss vùng Hoả Ngục trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Khi lưng nó mở sáng thì đứng sau mà đánh; càng về sau sân càng hẹp nên đừng ham ra rìa."
+}

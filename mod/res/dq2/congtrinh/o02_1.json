@@ -1,0 +1,43 @@
+{
+ "ma": "o02_1",
+ "ten": "Tổ Kén Vành Hư Không",
+ "mat_bang": "o02",
+ "bien_the": 1,
+ "vung": "the_end",
+ "kieu": "san_boss",
+ "tham_so": {
+  "bo_cuc": "vong",
+  "so_tru": 5,
+  "so_ken": 5,
+  "cao_tru": 26,
+  "ban_kinh": 17,
+  "so_be": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_the_end_canh_buom_ve",
+  "q_the_end_sau_tu_qua",
+  "q_the_end_cung_thu_thap_tim",
+  "q_the_end_phu_keo_mep"
+ ],
+ "viec": "Thắp đủ bốn bệ lửa trong lòng vành trụ để gọi chủ tổ của cõi Hư Không ra đấu; hạ xong thì ba ngày game sau tổ mới giăng lại.",
+ "su": "Năm trụ đá còn giữ nguyên năm sợi dây, sợi nào cũng căng về giữa. Trong kén lớn nhất có một chiếc gối đá, lõm đúng một chỗ đầu nằm.",
+ "moc": {
+  "be": [
+   [26, 2, 27],
+   [14, 2, 27],
+   [14, 2, 15],
+   [26, 2, 15]
+  ],
+  "ruong": [
+   [20, 14, 24],
+   [9, 2, 27]
+  ],
+  "cua": [
+   [20, 2, 40]
+  ]
+ },
+ "kich_thuoc": [40, 35, 41],
+ "chim": 1
+}

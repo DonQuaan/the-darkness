@@ -1,0 +1,18 @@
+{
+ "ma": "q_bien_sau_sua_den",
+ "ten": "Kỳ Nhông Đèn Biển",
+ "loai": "hien",
+ "vung": "bien_sau",
+ "he": "quang",
+ "than": "axolotl",
+ "chi_so": {"mau": 15, "danh": 0, "danh_phep": false, "toc": 0.97, "co": 0.98},
+ "net": [{"ma": "chua_ban", "so": {"ban_kinh": 6, "hoi": 0.04, "nhip": 80, "nguoi": 1}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Nhớt Sáng Lành"],
+ "y_tuong": "Buộc dây mà dắt nó theo. Cứ vài giây nó hồi một tim cho người đang bị thương gần nhất trong sáu bước, nhiều con cũng không cộng dồn. Đừng để nó rời nước quá lâu kẻo nó lả đi.",
+ "diem_yeu": "Ra khỏi nước lâu là lả đi, máu rất ít.",
+ "noi_gap": "Hang ngập nước dưới rạn san hô."
+}

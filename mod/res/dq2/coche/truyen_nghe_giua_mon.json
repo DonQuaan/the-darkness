@@ -1,0 +1,17 @@
+{
+ "ma": "truyen_nghe_giua_mon",
+ "cc": "CC-040",
+ "ten": "Truyền nghề giữa món",
+ "nhom": "Vũ khí và rèn",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcTruyenNgheGiuaMon",
+ "so": {
+  "hao": 1,
+  "toi_da": 11,
+  "cap_moi_pham": 2,
+  "tran_gio": 3,
+  "khoa_an": "dq2an"
+ },
+ "mo_ta": "Món rèn ở tay phụ truyền bậc và ấn đang khảm sang món rèn ở tay chính, hao một bậc. Món cho về bậc một, không món nào mất, tên tự đặt và phép trên mỗi món còn nguyên.",
+ "cach_choi": "Cầm món nhận ở tay chính, món cho ở tay phụ, mở trang Truyền nghề giữa món trong Sổ Thắp Đêm rồi bấm Truyền nghề hai lần. Tốn cấp kinh nghiệm."
+}

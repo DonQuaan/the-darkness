@@ -48,6 +48,7 @@ public final class DqChung implements DedicatedServerModInitializer {
 	public void onInitializeServer() {
 		ManHinh.khoiDong();
 		TuKiem.khoiDong();
+		Ten2.dangKy();
 		ServerLifecycleEvents.SERVER_STARTING.register(s -> {
 			Dia.mo();
 			CongTac.mo(s);

@@ -1,0 +1,18 @@
+{
+ "ma": "q_nether_mr_cot_than_hai_nhip",
+ "ten": "Cốt Than Hai Nhịp",
+ "loai": "thu_dich",
+ "vung": "nether",
+ "he": "tro",
+ "than": "wither_skeleton",
+ "chi_so": {"mau": 34, "danh": 6, "danh_phep": false, "toc": 0.96, "co": 1.05},
+ "net": [{"ma": "nem_vat", "so": {"tam": 14, "st": 6, "nhip": 90}}, {"ma": "nhay_cao", "so": {"luc": 0.9, "nhip": 130, "ban_kinh": 3}}],
+ "mac": {"MAINHAND": {"mon": "blaze_rod"}, "HEAD": {"mon": "chainmail_helmet"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "E8641E"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Ống Than Rỗng", "Đốt Xương Nung"],
+ "y_tuong": "Hai loại vòng hạt, hai cách né. Vòng nhỏ là hòn than sắp rơi, tránh sang hai bước là qua. Vòng đỏ rộng là cả bộ xương sắp giậm xuống, phải chạy hẳn ra ngoài.",
+ "diem_yeu": "Đứng sát chân thì nó không quăng than được. Né xong vòng đỏ, quay lại chém ngay chỗ nó vừa rơi.",
+ "noi_gap": "Bãi tro xám giữa các cột bazan."
+}

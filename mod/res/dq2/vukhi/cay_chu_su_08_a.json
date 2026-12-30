@@ -1,0 +1,18 @@
+{
+ "ma": "cay_chu_su_08_a",
+ "ten": "Hoả Trượng Lửa Cổ",
+ "loai": "cay",
+ "vai": "chu_su",
+ "bac": 8,
+ "nhanh": "a",
+ "he": "tro",
+ "nen": "nether_star",
+ "hinh": "enchantable_staffs:netherite_staff",
+ "danh": 21.4,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "vung_he", "so": {"ban_kinh": 3.136, "he": 0.27, "lau": 97, "hoi": 186}}, {"ma": "day_set", "so": {"so": 4, "he": 0.541, "tam": 6.841, "nhip": 46}}],
+ "mo_ta": ["Trượng đá sẫm màu, lửa âm ỉ như than ngàn năm. Chuỗi lửa nối tiếp nhanh hơn trước."],
+ "nguon": {"lo_ren": "cay_chu_su_07_a"}
+}

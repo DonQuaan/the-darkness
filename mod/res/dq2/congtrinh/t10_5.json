@@ -1,0 +1,37 @@
+{
+ "ma": "t10_5",
+ "ten": "Sân Treo Bốn Trụ Đổ",
+ "mat_bang": "t10",
+ "bien_the": 5,
+ "vung": "phe_tich",
+ "kieu": "san_boss",
+ "tham_so": {
+  "so_do": "san",
+  "so_san": 1,
+  "chenh_cao": 6
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_phe_tich_cam_co",
+  "q_phe_tich_linh_khien_muc",
+  "q_phe_tich_doi_goi_chuong"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa trên sân treo thì chủ tướng phế tích ra đấu; nấp sau vách đổ để né đòn xa, ba ngày game sau sân mở lại.",
+ "su": "Trên bệ cờ còn khắc bốn cái tên, ba cái đã bị cạo trắng. Sợi xích ở trụ đông đứt ngang, đầu đứt nhẵn như bị chém.",
+ "moc": {
+  "be": [
+   [16, 7, 16],
+   [28, 7, 16],
+   [16, 7, 28],
+   [28, 7, 28]
+  ],
+  "ruong": [
+   [22, 1, 19],
+   [20, 7, 10]
+  ],
+  "cua": [
+   [22, 1, 45]
+  ]
+ },
+ "kich_thuoc": [45, 29, 47]
+}

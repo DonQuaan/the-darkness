@@ -1,0 +1,73 @@
+{
+ "ma": "rung_dam_tieu_phu_khoa_rung",
+ "ten": "Tiều Phu Khoá Rừng",
+ "danh_hieu": "Người Rào Lối Về",
+ "hang": "B",
+ "vung": "rung_dam",
+ "he": "huyet",
+ "than": "vindicator",
+ "kieu": "BO",
+ "chi_so": {"mau": 1100, "giap": 8, "chem": 9, "chem_phep": false, "toc_do": 0.27, "co": 1.6, "so_gd": 2, "nghi": 76},
+ "nhip": "cham_nang",
+ "rgb": "8D6E63",
+ "thanh": "RED",
+ "mac": {"MAINHAND": {"mon": "iron_axe"}},
+ "trang_suc": [
+  {"khoi": "oak_fence", "lech": 0.95, "cao": -0.3, "co": 0.55},
+  {"khoi": "stripped_oak_log", "lech": 0.8, "cao": 0.3, "co": 0.3},
+  {"khoi": "oak_fence", "lech": 0.95, "cao": -0.3, "co": 0.55},
+  {"khoi": "iron_chain", "lech": 0.6, "cao": -0.1, "co": 0.45}
+ ],
+ "chieu": [
+  {
+   "ten": "Đóng Cọc Rào",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 8, "cach": 2, "ban_kinh": 1.5, "cach_tick": 3, "hang": 2},
+   "dau_hieu": "hắn cắm rìu xuống, cọc gỗ nhú lên nối nhau chạy về phía người"
+  },
+  {
+   "ten": "Bổ Đôi",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"lan": 1, "dai": 16, "rong": 1.2, "toc": 1.25},
+   "dau_hieu": "rìu giơ quá đầu, lưỡi rìu kêu rít"
+  },
+  {
+   "ten": "Rìu Xoay Về",
+   "modun": "loc_duoi",
+   "gd": 1,
+   "di": true,
+   "st": 6,
+   "so": {"so": 1, "toc": 0.22, "lau": 120, "ban_kinh": 1.5},
+   "dau_hieu": "hắn vung rìu ra sau ngang hông, ném đi một vòng gió xoáy"
+  },
+  {
+   "ten": "Đốn Cây Đổ",
+   "modun": "tia_xoay",
+   "gd": 2,
+   "di": true,
+   "st": 6,
+   "so": {"so": 1, "dai": 16, "lau": 110, "do": 2},
+   "dau_hieu": "tiếng gỗ răng rắc, bóng cây ngả dần quét qua sân"
+  },
+  {"ten": "Vai Húc", "modun": "do_khien", "gd": 2, "di": false, "st": 10, "so": {"nhat": 1, "cua": 8}, "dau_hieu": "hắn hạ vai và thở mạnh"},
+  {"ten": "Chém Quét Gốc", "modun": "song", "gd": 2, "di": false, "st": 9, "so": {"tam": 14, "toc": 0.55, "so": 2, "cach": 18}, "dau_hieu": "rìu kéo lê sát đất, toé lửa"}
+ ],
+ "cach_pha": [{"ma": "du_tuong", "so": {"choang": 90}, "loi": "Đứng trước bức rào nhử hắn Bổ Đôi, né ngang phút cuối: rìu cắm ngập, hắn kẹt tại chỗ!"}],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 8}}],
+ "loi": {
+  "ra_mat": ["Vào rừng thì dễ. Ta chưa cho ai ra.", "Cọc này ta đẽo sáng nay. Còn thiếu đúng một khoảng chỗ ngươi đứng.", "Cổng cũ ngươi vừa phá, ta đóng mất ba ngày đấy."],
+  "doi_pha": ["Rào chưa đủ kín. Ta đốn thêm!"],
+  "thua": ["Lối về... hoá ra ở phía này.", "Ta rào mãi, rốt cuộc người bị nhốt trong này là ta."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Lưỡi Rìu Rào",
+ "y_tuong": "Hắn rào kín khoảng rừng bằng những bức chắn và cọc gỗ. Người chơi dùng chính rào của hắn: núp sau nó tránh gió rìu, và nhử hắn bổ thẳng vào cho rìu mắc lại.",
+ "noi_gap": "Sân boss vùng Rừng Đầm trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đứng sát một bức rào, đợi rìu giơ quá đầu rồi bước ngang: hắn đâm vào rào và đứng ngây ra."
+}

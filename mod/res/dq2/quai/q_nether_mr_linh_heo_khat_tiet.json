@@ -1,0 +1,18 @@
+{
+ "ma": "q_nether_mr_linh_heo_khat_tiet",
+ "ten": "Lính Heo Khát Tiết",
+ "loai": "thu_dich",
+ "vung": "nether",
+ "he": "gai",
+ "than": "piglin",
+ "chi_so": {"mau": 32, "danh": 6, "danh_phep": false, "toc": 1.04, "co": 1.12},
+ "net": [{"ma": "hut_mau", "so": {"phan": 0.8}}, {"ma": "lao_toi", "so": {"tam": 10, "luc": 1.2, "nhip": 90}}],
+ "mac": {"MAINHAND": {"mon": "golden_axe"}, "HEAD": {"mon": "leather_helmet", "nhuom": "FF3030"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "141414"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Nanh Sứt Nhuộm Đỏ"],
+ "y_tuong": "Nó bổ rìu hay húc mà trúng là vết thương trên mình khép lại gần bằng chừng máu bạn mất. Vạch hạt chỉ về phía mình thì bước ngang hoặc dựng khiên ngay, đừng đứng lại đổi đòn.",
+ "diem_yeu": "Dụ nó húc vào vách thì nó chôn chân tới hai giây. Lúc ấy lùi khỏi tầm rìu mà bắn, đứng sát vẫn bị nó bổ rồi hút lại máu.",
+ "noi_gap": "Cổng đá đen đổ nát và lối vào pháo đài cũ."
+}

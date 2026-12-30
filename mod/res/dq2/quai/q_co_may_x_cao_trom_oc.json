@@ -1,0 +1,17 @@
+{
+ "ma": "q_co_may_x_cao_trom_oc",
+ "ten": "Cáo Cót Trộm Ốc",
+ "loai": "thu_dich",
+ "vung": "co_may",
+ "he": "tich",
+ "than": "fox",
+ "chi_so": {"mau": 24, "danh": 4, "danh_phep": false, "toc": 1.25, "co": 0.9},
+ "net": [{"ma": "cap_do", "so": {"so": 2, "toc": 0.3}}, {"ma": "so_sang", "so": {"muc": 11, "chiu": 1.5}}],
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Đuôi Lò Xo", "Ốc Vít Sứt"],
+ "y_tuong": "Nó rình túi mà đớp trúng là giật nguyên liệu trong túi rồi chạy, người chơi phải bỏ trận đang đánh để đuổi theo; hạ được nó thì lấy lại gấp đôi.",
+ "diem_yeu": "Chỗ sáng làm nó yếu và lùi ra, hãy dồn nó vào vùng có đuốc.",
+ "noi_gap": "Kho linh kiện đổ, sau các dãy kệ"
+}

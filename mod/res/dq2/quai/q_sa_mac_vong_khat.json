@@ -1,0 +1,18 @@
+{
+ "ma": "q_sa_mac_vong_khat",
+ "ten": "Vong Chết Khát",
+ "loai": "thu_dich",
+ "vung": "sa_mac",
+ "he": "tich",
+ "than": "vex",
+ "chi_so": {"mau": 36, "danh": 7, "danh_phep": false, "toc": 1.11, "co": 1.14},
+ "net": [{"ma": "hut_mau", "so": {"phan": 0.5}}, {"ma": "manh_dem", "so": {"gay": 0.35, "toc": 0.15}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Giọt Hồn Khô"],
+ "y_tuong": "Mỗi nhát trúng nó hồi lại một nửa số máu vừa lấy của bạn. Ban đêm nó đánh mạnh và nhanh hơn, nên hãy dồn đòn trong vài nhịp ngắn.",
+ "diem_yeu": "Đỡ được đòn thì nó không hồi gì, đánh dồn nhanh là thắng.",
+ "noi_gap": "Dọc đường lữ hành cũ, cạnh giếng cạn, chỉ về đêm."
+}

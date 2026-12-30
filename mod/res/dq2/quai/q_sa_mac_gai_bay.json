@@ -1,0 +1,18 @@
+{
+ "ma": "q_sa_mac_gai_bay",
+ "ten": "Kẻ Gài Bẫy Lăng",
+ "loai": "thu_dich",
+ "vung": "sa_mac",
+ "he": "loi",
+ "than": "pillager",
+ "chi_so": {"mau": 34, "danh": 6, "danh_phep": false, "toc": 0.97, "co": 1.06},
+ "net": [{"ma": "de_vung", "so": {"ban_kinh": 2, "st": 2, "lau": 80}}, {"ma": "tang_hinh", "so": {"lau": 60, "nhip": 200}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "3C3C3C"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "6B7A3A"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lẫy Bẫy Đồng", "Khăn Che Bụi"],
+ "y_tuong": "Nó đi trước vài bước và để lại vũng lôi trên đường, vũng sáng lên thì người chơi phải né. Khi nó mờ đi thì đừng vung đòn vào chỗ trống, đòn trúng sẽ làm nó hiện ra.",
+ "diem_yeu": "Vũng nó để lại tồn tại lâu nên dễ tránh bằng cách đi lối khác.",
+ "noi_gap": "Lối vào và hành lang đền cát, trại bỏ hoang cạnh lăng."
+}

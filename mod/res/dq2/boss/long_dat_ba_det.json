@@ -1,0 +1,106 @@
+{
+ "ma": "long_dat_ba_det",
+ "ten": "Bà Dệt Mạch Bạc",
+ "danh_hieu": "Người Nối Chỉ Vận Mệnh",
+ "hang": "A",
+ "vung": "long_dat",
+ "he": "tich",
+ "than": "spider",
+ "kieu": "BO",
+ "chi_so": {"mau": 2470, "giap": 10, "chem": 10, "chem_phep": false, "toc_do": 0.27, "co": 2.0, "so_gd": 2, "nghi": 60},
+ "nhip": "trieu_hoi",
+ "rgb": "C9DDEB",
+ "thanh": "WHITE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "cobweb", "lech": 1.4, "cao": -0.1, "co": 0.45},
+  {"khoi": "white_wool", "lech": 1.4, "cao": -0.1, "co": 0.3},
+  {"khoi": "cobweb", "lech": 1.4, "cao": -0.1, "co": 0.45},
+  {"khoi": "iron_block", "lech": 1.4, "cao": -0.1, "co": 0.2},
+  {"khoi": "cobweb", "lech": 1.4, "cao": -0.1, "co": 0.45},
+  {"khoi": "white_wool", "lech": 1.4, "cao": -0.1, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Nối Chỉ",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": false,
+   "st": 8,
+   "so": {"so": 2, "toc": 0.24, "song": 120},
+   "dau_hieu": "Hai mối chỉ treo lơ lửng trước ngực bà rồi bám theo người, chạm vách thì đứt"
+  },
+  {
+   "ten": "Rút Chỉ",
+   "modun": "bom_gan",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"ban_kinh": 4.5, "so": 1},
+   "dau_hieu": "Một gói thuốc nổ buộc chỉ treo trên đầu ai đó, vòng quanh chân đếm từng giây"
+  },
+  {
+   "ten": "Thoi Bạc Phóng",
+   "modun": "tra_dan",
+   "gd": 1,
+   "di": false,
+   "st": 9.5,
+   "so": {"so": 2, "toc": 0.35, "mau_boss": 0.02},
+   "dau_hieu": "Bà quay thoi rồi thả quả cầu chỉ bay chậm: đánh trúng thì cầu dội ngược về bà"
+  },
+  {
+   "ten": "Mầm Tơ Hộ Mệnh",
+   "modun": "mam_hoi_mau",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 2, "mau": 8, "hoi": 0.005, "lau": 240},
+   "dau_hieu": "Bà giăng chỉ từ ngực sang mầm tơ đứng im, sợi còn nối thì bà còn hồi máu"
+  },
+  {
+   "ten": "Chân Kim Dậm",
+   "modun": "vung",
+   "gd": 2,
+   "di": true,
+   "st": 3,
+   "so": {"ban_kinh": 2.5, "lau": 140, "nhip": 10, "so": 3},
+   "hieu_ung": "slowness:40:1",
+   "dau_hieu": "Tám chân co lại rồi cắm xuống, tơ lan thành từng mảng dính dưới chân người"
+  },
+  {
+   "ten": "Tơ Quấn Gót",
+   "modun": "day_troi",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 2, "mau": 4, "lau": 80},
+   "dau_hieu": "Bà búng chân trước, vòng chỉ sáng thít quanh cổ chân: chém vài nhát mới đứt"
+  },
+  {
+   "ten": "Dệt Ô Thêu Kim",
+   "ghep": ["doi_o", "ban_loat"],
+   "cach_tick": 28,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "dau_hieu": "Sàn dệt thành ô, vài ô sáng lên, liền sau đó một chùm kim bạc phóng ra"
+  }
+ ],
+ "cach_pha": [{"ma": "tra_dan_du", "so": {"so": 3, "choang": 90}, "loi": "Đánh cho quả cầu chỉ dội ngược về bà, đủ ba quả là chỉ rối quanh chân và bà choáng."}],
+ "luat_san": [{"ma": "xac_linh", "so": {"st": 0.015}}],
+ "loi": {
+  "ra_mat": [
+   "Khung cửi của bà còn thiếu một sợi. Cháu đứng yên để bà đo thử.",
+   "Chỉ bạc này buộc vào ai thì người ấy chưa về được đâu.",
+   "Đừng có giằng. Càng giằng chỉ càng thít, bà dặn rồi đấy."
+  ],
+  "doi_pha": ["Rối hết đường kim của bà rồi. Để bà dệt lại cho dày hơn.", "Hư quá. Lần này bà khâu cả chân lẫn tay."],
+  "thua": ["Đứt sợi cuối rồi. Duyên nợ giữa bà với cháu tới đây là hết.", "Tấm vải bỏ dở mất thôi. Cháu đem mảnh tơ về mà vá áo."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Tơ Mạch Bạc",
+ "y_tuong": "Bà dệt buộc người chơi bằng chỉ: mối chỉ đuổi theo, nút nổ treo đầu, vòng tơ quấn gót. Chiếc thoi bà phóng ra là thứ duy nhất dội ngược được, đánh trả đủ lượt thì chính bà bị rối.",
+ "noi_gap": "Sân đấu vùng lòng đất, đốt đủ bốn bệ lửa thì có lúc bà dệt lần theo ánh sáng mà tới",
+ "meo": "Đừng đỡ cho qua: đánh thẳng vào quả cầu chỉ cho nó bay ngược về bà, đủ ba quả là bà rối chỉ."
+}

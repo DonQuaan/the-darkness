@@ -1,0 +1,22 @@
+{
+ "ma": "q_san_chuong_mr_ong_tu_duc_chuong",
+ "ten": "Ông Từ Đúc Chuông",
+ "loai": "tinh_anh",
+ "vung": "san_chuong",
+ "he": "loi",
+ "than": "piglin_brute",
+ "chi_so": {"mau": 96, "danh": 10, "danh_phep": false, "toc": 0.85, "co": 1.35},
+ "net": [
+  {"ma": "canh_giu", "so": {"ban_kinh": 9, "hoi": 0.03}},
+  {"ma": "keo_gan", "so": {"tam": 10, "luc": 1.2, "nhip": 140}},
+  {"ma": "nhay_cao", "so": {"luc": 0.9, "nhip": 130, "ban_kinh": 4}}
+ ],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "3B3B3B"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "D0661F"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Khuôn Đúc Chuông", "Tạp Dề Da Cháy"],
+ "y_tuong": "Ông giữ bệ đúc, không đi quá chín khối: đứng xa thì bị sợi dây giật vào, đứng gần thì ăn cú nện rộng bốn khối. Thấy dây căng hãy nép sau cột, lỡ bị kéo tới thì chạy hẳn ra khỏi vòng đỏ rồi quay lại ngay, vì ngơi tay ba giây là ông hồi máu bên bệ.",
+ "diem_yeu": "Bị dụ quá xa bệ thì ông bỏ người mà quay về, bám theo sau lưng chém được mấy nhát. Có vật cản che là dây kéo đứt.",
+ "noi_gap": "Bệ đúc chuông giữa Sân Chuông."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_nghia_dia_lao_binh_giu_lua",
+ "ten": "Lão Binh Giữ Bếp",
+ "loai": "trung_lap",
+ "vung": "nghia_dia",
+ "he": "tro",
+ "than": "zombified_piglin",
+ "chi_so": {"mau": 36, "danh": 7, "danh_phep": false, "toc": 0.97, "co": 1.06},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 6, "hoi": 0.02}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "7A5C3A"}},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Than Bếp Quân", "Đá Mài Cũ"],
+ "y_tuong": "Ông ngồi bên bếp lửa và không rời chỗ quá xa, đừng bước vào vòng bếp. Ai ra tay trước thì ông đánh trả rất dữ rồi quay về bếp hồi máu, nên người chơi phải kéo ông ra xa bếp rồi mới đánh.",
+ "diem_yeu": "Chậm chạp, khó đuổi theo ai chạy xa bếp lửa.",
+ "noi_gap": "Bếp lửa còn cháy giữa trại hoang, ban đêm"
+}

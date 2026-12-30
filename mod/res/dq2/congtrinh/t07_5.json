@@ -1,0 +1,40 @@
+{
+ "ma": "t07_5",
+ "ten": "Sàn Đấu Bãi Triều",
+ "mat_bang": "t07",
+ "bien_the": 5,
+ "vung": "bai_trieu",
+ "kieu": "san_boss",
+ "tham_so": {
+  "so_do": "O",
+  "kho": 2,
+  "cao_san": 3,
+  "cao_thap": 21
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_bai_trieu_cam_coc",
+  "q_bai_trieu_chien_khuyen",
+  "q_bai_trieu_do_thong",
+  "q_bai_trieu_vo_dau"
+ ],
+ "viec": "Thắp đủ bốn bệ lửa trên sàn gỗ để chủ tướng bãi triều trồi lên, hạ xong thì ba ngày game sau sàn mới mở lại.",
+ "su": "Mặt sàn chằng chịt vết chém, chỗ sâu nhất còn cắm lưỡi rìu gãy. Cánh buồm rách vẫn chưa ai hạ xuống từ đêm cướp cuối cùng.",
+ "moc": {
+  "be": [
+   [17, 5, 13],
+   [33, 5, 13],
+   [33, 5, 29],
+   [17, 5, 29]
+  ],
+  "ruong": [
+   [4, 5, 20],
+   [39, 5, 4]
+  ],
+  "cua": [
+   [25, 2, 40]
+  ]
+ },
+ "kich_thuoc": [47, 27, 41],
+ "chim": 1
+}

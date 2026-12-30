@@ -1,0 +1,61 @@
+{
+ "ma": "nether_thong_linh_cau",
+ "ten": "Thống Lĩnh Cầu Cổ",
+ "danh_hieu": "Người Không Lùi Bước",
+ "hang": "B",
+ "vung": "nether",
+ "he": "huyet",
+ "than": "wither_skeleton",
+ "kieu": "BO",
+ "chi_so": {"mau": 1100, "giap": 12, "chem": 9, "chem_phep": false, "toc_do": 0.24, "co": 1.6, "so_gd": 2, "nghi": 56},
+ "nhip": "phong_thu",
+ "rgb": "D32F2F",
+ "thanh": "RED",
+ "mac": {
+  "HEAD": {"mon": "chainmail_helmet"},
+  "CHEST": {"mon": "netherite_chestplate", "vien": ["redstone", "rib"]},
+  "LEGS": {"mon": "chainmail_leggings"},
+  "MAINHAND": {"mon": "iron_sword"},
+  "OFFHAND": {"mon": "shield"}
+ },
+ "trang_suc": [{"khoi": "chiseled_polished_blackstone", "lech": 0.8, "cao": 0.2, "co": 0.34}, {"khoi": "soul_lantern", "lech": 0.8, "cao": -0.15, "co": 0.34}],
+ "chieu": [
+  {"ten": "Chém Bổ", "modun": "do_khien", "gd": 1, "di": false, "st": 11, "so": {"nhat": 3, "cua": 10}, "dau_hieu": "đại đao giơ quá đầu, vạch đỏ hiện trước lưỡi"},
+  {"ten": "Đẩy Khiên", "modun": "song", "gd": 1, "di": false, "st": 8.5, "so": {"tam": 11, "toc": 0.65}, "dau_hieu": "khiên hạ thấp, chân trước dậm xuống"},
+  {
+   "ten": "Đâm Liên Hoàn",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 8, "cach": 2, "cach_tick": 3, "hang": 3},
+   "dau_hieu": "mũi đao rụt về sát hông, mặt cầu rạn thành ba hàng"
+  },
+  {"ten": "Khiên Trấn Cầu", "modun": "khien_phan", "gd": 2, "di": false, "st": 5.5, "so": {"lau": 70}, "dau_hieu": "ông dựng khiên chắn ngang, kính đỏ phủ quanh người"},
+  {
+   "ten": "Pháo Hiệu Chặn Hậu",
+   "modun": "bom_gan",
+   "gd": 2,
+   "di": true,
+   "st": 6.5,
+   "so": {"so": 2, "ban_kinh": 5},
+   "dau_hieu": "tù và rúc, vòng đỏ đếm giây quanh người bị điểm mặt"
+  }
+ ],
+ "cach_pha": [{"ma": "do_khien_dung", "so": {"so": 4, "choang": 80}, "loi": "Đỡ khiên trúng bốn nhát liền, cả đội không ai lãnh đòn xen giữa: đao ông bật ra."}],
+ "luat_san": [{"ma": "san_thu_hep", "so": {"con": 0.65}}],
+ "loi": {
+  "ra_mat": [
+   "Cầu này ta giữ. Lệnh rút chưa bao giờ tới.",
+   "Sau lưng ta là những người không kịp chạy. Ngươi không qua được đâu.",
+   "Giơ khiên cho ngay. Lính của ta không cầm khiên lệch."
+  ],
+  "doi_pha": ["Cầu đang gãy sau gót. Tốt. Khỏi ai nghĩ đến chuyện lùi."],
+  "thua": ["Thế đứng đó... ai dạy ngươi vậy? Giữ lấy.", "Cầu giao lại cho ngươi. Ta xin được nghỉ gác."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Phù Hiệu Thống Lĩnh",
+ "y_tuong": "Viên thống lĩnh giữ cầu không lùi nửa bước, đấu khiên đọ khiên. Đỡ đúng nhịp liên tiếp thì đao ông bật ra, còn mặt cầu thì hẹp dần sau mỗi đợt nên không còn chỗ chạy vòng.",
+ "noi_gap": "Sân boss vùng Hoả Ngục trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Cầm khiên, chỉ giơ đúng lúc đao bổ xuống; kính đỏ hiện quanh ông thì buông tay. Không có khiên thì đánh ngay khi ông vừa ra chiêu."
+}

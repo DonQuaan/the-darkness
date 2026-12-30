@@ -1,0 +1,18 @@
+{
+ "ma": "q_co_may_khoan_ngam",
+ "ten": "Mũi Khoan Ngầm",
+ "loai": "thu_dich",
+ "vung": "co_may",
+ "he": "gai",
+ "than": "sniffer",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": true, "toc": 1.18, "co": 1.14},
+ "net": [{"ma": "don_tho", "so": {"nhip": 200, "tam": 8}}, {"ma": "lao_toi", "so": {"tam": 10, "luc": 1.1, "nhip": 100}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mũi Khoan Mòn", "Quặng Vụn"],
+ "y_tuong": "Nó chui xuống đất rồi trồi lên cạnh người và lao thẳng tới. Đứng ngoài tầm và nhìn đất nứt để đoán chỗ nó sẽ trồi lên, rồi đánh lúc nó vừa khựng lại.",
+ "diem_yeu": "Trước cú lao nó khựng một nhịp để lấy đà, đánh được ngay lúc đó.",
+ "noi_gap": "Bãi đào cổ nền đất mềm, mọi giờ"
+}

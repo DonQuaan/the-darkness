@@ -1,0 +1,45 @@
+{
+ "ma": "o14_1",
+ "ten": "Thuyền Mắc Bãi Nghiêng Mạn",
+ "mat_bang": "o14",
+ "bien_the": 1,
+ "vung": "bai_trieu",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "can",
+  "dai": 40,
+  "rong": 8,
+  "sau": 6,
+  "nghieng": 0.22,
+  "doc": 0.0,
+  "cot": 2,
+  "gay": 0,
+  "so_be": 4,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_bai_trieu_do_thong",
+  "q_bai_trieu_cam_coc",
+  "q_bai_trieu_giap_ha",
+  "q_bai_trieu_phong_hoa"
+ ],
+ "viec": "Thắp đủ bốn bệ lửa trên boong nghiêng để chủ tướng bãi triều lên tàu; leo thang theo cột buồm chính mà lên.",
+ "su": "Bánh lái còn buộc dây, nút thắt chưa kịp tháo. Dưới khoang có một đôi giày để ngay ngắn cạnh rương, mũi giày quay ra phía biển.",
+ "moc": {
+  "be": [
+   [8, 7, 24],
+   [16, 9, 24],
+   [8, 7, 18],
+   [16, 9, 18]
+  ],
+  "ruong": [
+   [12, 2, 8],
+   [7, 2, 32]
+  ],
+  "cua": [
+   [12, 1, 49]
+  ]
+ },
+ "kich_thuoc": [25, 32, 50]
+}

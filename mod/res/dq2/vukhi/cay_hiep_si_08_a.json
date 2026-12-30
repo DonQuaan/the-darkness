@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hiep_si_08_a",
+ "ten": "Thệ Kiếm Lửa Cổ",
+ "loai": "cay",
+ "vai": "hiep_si",
+ "bac": 8,
+ "nhanh": "a",
+ "he": "quang",
+ "nen": "netherite_sword",
+ "hinh": "new_ores_26_3_neo:platinum_sword",
+ "danh": 16.0,
+ "toc": 1.6,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "the_thu", "so": {"cua": 14, "he": 1.766, "hoi": 98}}, {"ma": "soi_sang", "so": {"he": 0.27, "lau": 140}}],
+ "mo_ta": ["Lưỡi bạch kim của người gác cổng xưa, đứng đâu cũng thấy sáng.", "Soi đúng kẻ địch để cả đội cùng dồn đòn, đừng tản ra."],
+ "nguon": {"lo_ren": "cay_hiep_si_07_a"}
+}

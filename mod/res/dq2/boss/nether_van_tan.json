@@ -1,0 +1,143 @@
+{
+ "ma": "nether_van_tan",
+ "ten": "Vạn Tán Lão Tổ",
+ "danh_hieu": "Khu Rừng Biết Đi",
+ "hang": "A",
+ "vung": "nether",
+ "he": "gai",
+ "than": "iron_golem",
+ "kieu": "BO",
+ "chi_so": {"mau": 2490, "giap": 12, "chem": 11, "chem_phep": false, "toc_do": 0.2, "co": 3.2, "so_gd": 3, "nghi": 76},
+ "nhip": "cham_nang",
+ "rgb": "B5714B",
+ "thanh": "RED",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "red_mushroom_block", "lech": 1.8, "cao": 0.1, "co": 3.0},
+  {"khoi": "shroomlight", "lech": 3.0, "cao": -0.9, "co": 0.9},
+  {"khoi": "warped_wart_block", "lech": 1.8, "cao": 0.1, "co": 3.0},
+  {"khoi": "mushroom_stem", "lech": 2.6, "cao": -8.4, "co": 1.6},
+  {"khoi": "red_mushroom_block", "lech": 1.8, "cao": 0.1, "co": 3.0},
+  {"khoi": "shroomlight", "lech": 3.0, "cao": -0.9, "co": 0.9},
+  {"khoi": "warped_wart_block", "lech": 1.8, "cao": 0.1, "co": 3.0},
+  {"khoi": "mushroom_stem", "lech": 2.6, "cao": -8.4, "co": 1.6}
+ ],
+ "chieu": [
+  {
+   "ten": "Giậm Rễ",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"tam": 24, "toc": 0.5, "so": 2, "cach": 24},
+   "bao": 32,
+   "dau_hieu": "một chân rễ nhấc thật cao, đất quanh gốc rùng lên: lần nào cũng là hai vòng sóng nối nhau"
+  },
+  {
+   "ten": "Quất Rèm",
+   "modun": "cao_thap",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"dot": 2, "cao": 1.1},
+   "dau_hieu": "rèm dây rủ vung ngược ra sau: vệt đỏ sát đất thì nhảy, vệt tím ngang ngực thì ngồi"
+  },
+  {
+   "ten": "Mưa Hạt Đèn",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": true,
+   "st": 10,
+   "so": {"ban_kinh": 2.5, "them": 4, "xa": 9},
+   "bao": 28,
+   "rgb": "FFB04A",
+   "dau_hieu": "tán rung lên, vòng tròn màu đèn hiện dưới chân người và rải quanh đó trước khi hạt rơi"
+  },
+  {
+   "ten": "Trồng Sân",
+   "modun": "hau_quan",
+   "gd": 1,
+   "di": true,
+   "st": 7,
+   "so": {"so": 3, "han": 280},
+   "bao": 60,
+   "dau_hieu": "vài hạt giống phát sáng rơi quanh gốc cụ, một ụ rêu mọc lên phía bên kia chờ người mang hạt về"
+  },
+  {
+   "ten": "Tán Khép",
+   "modun": "day_troi",
+   "gd": 2,
+   "di": false,
+   "st": 9,
+   "so": {"so": 2, "mau": 4, "lau": 100},
+   "bao": 40,
+   "dau_hieu": "dây rèm từ tán thả xuống, cuộn thành vòng xích sáng quanh cổ chân người bị chọn"
+  },
+  {
+   "ten": "Đoàn Nấm Con",
+   "modun": "mam_hoi_mau",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "mau": 9, "hoi": 0.0045, "lau": 300},
+   "bao": 30,
+   "dau_hieu": "cột bào tử dựng lên quanh gốc cụ, mấy mầm con đội chồi hoa nhú ra, mỗi mầm một sợi sáng nối về thân cụ"
+  },
+  {
+   "ten": "Ngã Rừng",
+   "modun": "hang_no",
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "so": {"so": 12, "cach": 2.5, "ban_kinh": 3, "cach_tick": 2, "hang": 1},
+   "bao": 48,
+   "dau_hieu": "tiếng gỗ rền dài, bóng thân cụ đổ thành một dải rộng thẳng tắp về phía một người"
+  },
+  {
+   "ten": "Hai Hơi Thở",
+   "ghep": ["loc_duoi", "hut"],
+   "cach_tick": 62,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 11,
+   "dau_hieu": "hơi thở ra thành hai cột gió bào tử lăn theo người, rồi hơi hít vào kéo mọi thứ quanh cụ về chân rễ"
+  },
+  {
+   "ten": "Thuỷ Triều Bào Tử",
+   "modun": "lua_nuoc",
+   "gd": 3,
+   "di": true,
+   "st": 9,
+   "so": {"dot": 3, "so": 4},
+   "bao": 54,
+   "dau_hieu": "bệ đỏ bệ xanh mọc xen nhau quanh cụ, mặt đất đổi màu: nền đỏ thì lên bệ xanh, nền băng thì lên bệ đỏ"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "can_du",
+   "so": {"so": 2, "giu": 40, "choang": 100},
+   "loi": "Hai ô sáng hiện ở hai phía quanh cụ. Đè cả hai cùng lúc cho tán kênh lên: mỗi người một ô, thiếu người thì đẩy khối đe vào thay."
+  }
+ ],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 6}}],
+ "loi": {
+  "ra_mat": [
+   "Rừng này lớn lên từ những kẻ nằm lại. Tới lượt lá tươi.",
+   "Lão tổ chợp mắt có một mùa rụng, tỉnh dậy đã thấy lá tươi giẫm lên chân.",
+   "Đừng vội. Thứ gì rồi cũng mục, lá tươi chỉ là chưa tới buổi."
+  ],
+  "doi_pha": [
+   "Đứng mãi cũng mỏi rễ. Lão tổ đi vài bước, lá tươi tránh ra.",
+   "Dưới tán này lúc nào cũng tối. Lá tươi đừng kê gì vào rìa tán của lão tổ.",
+   "Mùa nở tới rồi. Đất đổi màu mà lá tươi không đổi chỗ thì thành mùn cả thôi."
+  ],
+  "thua": ["Lão tổ mục xuống, và rừng sẽ lớn thêm. Các ngươi thì chỉ đi qua.", "Ngả đây cũng được. Mùn ấm lắm, mùa sau lại có cây."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Nhuỵ Đèn Tán Cổ",
+ "y_tuong": "Cả khu rừng nấm đứng dậy bước đi. Cụ không giận ai, cụ chỉ đợi mọi thứ rụng xuống, nên đòn nào cũng chậm và rộng, báo rất lâu mà trúng thì rất đau. Người chơi đọc chân rễ để nhảy, mượn mấy vạt tường thấp quanh sân làm chỗ nấp gió, chặt mầm con nuôi cụ, rồi kê đủ hai chỗ dưới rìa tán cho cụ kênh lên mà choáng.",
+ "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì cái cây nấm to nhất giữa sân mở mắt",
+ "meo": "Rễ giậm một lần là nhảy hai lần; gió bào tử đuổi thì nấp sau tường cho nó vỡ, còn khi cụ hít vào thì chạy ngược ra xa gốc."
+}

@@ -1,0 +1,36 @@
+{
+ "ma": "y03_3",
+ "ten": "Bốn Mâm Vườn Mây",
+ "mat_bang": "y03",
+ "bien_the": 3,
+ "vung": "bau_troi",
+ "kieu": "lang",
+ "tham_so": {
+  "so_do": "may",
+  "so_tang": 4,
+  "lech": 10,
+  "cao_tang": 5
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_bau_troi_tho_kep_may",
+  "q_bau_troi_nguoi_dan_trang",
+  "q_bau_troi_den_troi_oan"
+ ],
+ "viec": "Dừng chân trên mâm vườn cho lành vết thương, ghé quầy đổi nguyên liệu hoặc kéo chuông nghe tin đồn.",
+ "su": "Sợi dây kéo giỏ từ mâm thấp lên mâm cao đã sờn gần đứt. Trong giỏ còn bốn chiếc bát úp, mỗi chiếc khắc tên một mâm, như thể họ ăn riêng mà rửa chung.",
+ "moc": {
+  "be": [
+   [27, 6, 23],
+   [3, 16, 3]
+  ],
+  "ruong": [
+   [28, 21, 2],
+   [2, 11, 28]
+  ],
+  "cua": [
+   [25, 1, 38]
+  ]
+ },
+ "kich_thuoc": [31, 40, 40]
+}

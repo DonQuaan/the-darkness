@@ -1,0 +1,11 @@
+{
+ "ma": "chien_tich_hoi_tren_bia",
+ "cc": "CC-168",
+ "ten": "Chiến tích hội trên bia",
+ "nhom": "Đồng đội và hội nhóm",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcChienTichHoiTrenBia",
+ "so": { "thuong": 4, "tran_gio": 16, "tran_do": 60, "gan": 6 },
+ "mo_ta": "Bia chung ghi tầng raid cao nhất, thời gian nhanh nhất hạ từng boss và ai đã đỡ đòn cho ai nhiều nhất. Phá kỷ lục được thưởng Tro Canh, tối đa 16 mỗi giờ chơi. Boss đánh trong raid hay trận phụ không tính giờ.",
+ "cach_choi": "Đặt một khối đá tuff chạm khắc ở căn cứ, cúi rồi bấm tay không vào để đọc bia. Muốn ghi giờ hạ boss thì đánh từ lúc nó còn đầy máu. Đứng sát bạn đang yếu máu hơn và nhận đòn thay để tên mình lên bảng đỡ đòn."
+}

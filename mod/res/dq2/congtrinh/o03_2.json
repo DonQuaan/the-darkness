@@ -1,0 +1,39 @@
+{
+ "ma": "o03_2",
+ "ten": "Đài Ngai Giữa Mây",
+ "mat_bang": "o03",
+ "bien_the": 2,
+ "vung": "bau_troi",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "dai_troi",
+  "dai": 42,
+  "gian": 5,
+  "canh": 1
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_bau_troi_loi_tuong_tan_quan",
+  "q_bau_troi_linh_cot_thu_loi",
+  "q_bau_troi_ke_giat_gio",
+  "q_bau_troi_giap_mua"
+ ],
+ "viec": "Lên đài, đốt đủ bốn bệ lửa giữa hàng cột để gọi kẻ canh sân; hầm dưới đài là đường vòng khi bị ép ra mép.",
+ "su": "Người ta dựng ngai cao đến mức muốn tâu việc gì cũng phải trèo lên tận mây. Dưới gầm đài còn một lối chui đã mòn nhẵn, hẳn có kẻ không muốn đi cửa trước.",
+ "moc": {
+  "be": [
+   [19, 4, 19],
+   [19, 4, 33],
+   [27, 4, 19],
+   [27, 4, 33]
+  ],
+  "ruong": [
+   [23, 1, 3],
+   [4, 4, 1]
+  ],
+  "cua": [
+   [23, 1, 44]
+  ]
+ },
+ "kich_thuoc": [47, 28, 45]
+}

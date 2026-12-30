@@ -1,0 +1,71 @@
+{
+ "ma": "nether_tu_te_lo_thieng",
+ "ten": "Tư Tế Lò Thiêng",
+ "danh_hieu": "Người Nuôi Lửa Cổ",
+ "hang": "B",
+ "vung": "nether",
+ "he": "tro",
+ "than": "evoker",
+ "kieu": "BO",
+ "chi_so": {"mau": 1010, "giap": 7, "chem": 6.5, "chem_phep": true, "toc_do": 0.23, "co": 1.55, "so_gd": 2, "nghi": 58},
+ "nhip": "trieu_hoi",
+ "rgb": "FF7A2F",
+ "thanh": "RED",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "campfire", "lech": 0.0, "cao": 1.05, "co": 0.5},
+  {"khoi": "magma_block", "lech": 1.0, "cao": -0.15, "co": 0.34},
+  {"khoi": "shroomlight", "lech": 1.0, "cao": 0.35, "co": 0.28}
+ ],
+ "chieu": [
+  {"ten": "Dâng Lính", "modun": "he_khien", "gd": 1, "di": true, "st": 0.0, "so": {"so": 2, "lau": 300}, "dau_hieu": "hắn giơ hai tay, tàn lửa tụ thành vòng, rồi hộ vệ cầm khiên phát sáng bước ra quanh hắn"},
+  {
+   "ten": "Lưỡi Lửa Quét",
+   "modun": "tia_xoay",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 1, "dai": 16, "lau": 110, "do": 1.8},
+   "dau_hieu": "lửa trên đầu hắn nghiêng hẳn về một phía"
+  },
+  {
+   "ten": "Tro Nóng Trút",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"ban_kinh": 2.5, "them": 2, "xa": 6},
+   "dau_hieu": "tàn than đỏ lên thành vòng ngay dưới chân"
+  },
+  {
+   "ten": "Lời Khấn Nuôi Lửa",
+   "modun": "day_troi",
+   "gd": 2,
+   "di": false,
+   "st": 6.0,
+   "so": {"so": 2, "mau": 4, "lau": 70},
+   "dau_hieu": "hắn cúi đầu lầm rầm, tay áo phồng gió nóng"
+  },
+  {
+   "ten": "Vách Lửa Chia Điện",
+   "modun": "bom_gan",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"ban_kinh": 5, "so": 2},
+   "dau_hieu": "tàn dầu cháy bám lên vai người, kêu lách tách"
+  }
+ ],
+ "cach_pha": [{"ma": "nen_tat", "so": {"so": 4, "han": 260, "choang": 80}, "loi": "Hắn thổi tắt nến lò. Thắp lại đủ nến trước khi hết giờ để giành lửa!"}],
+ "luat_san": [{"ma": "xac_linh", "so": {"st": 0.012}}],
+ "loi": {
+  "ra_mat": ["Ngươi tới tay không à? Lò này đói đã ba trăm mùa rồi.", "Lửa không theo ai cả. Lửa chỉ theo kẻ dám cho.", "Ta cho nó lính của ta. Còn ngươi định cho nó cái gì?"],
+  "doi_pha": ["Chưa đủ sao? Vậy ta dâng cả gian điện này, dâng cả ngươi!"],
+  "thua": ["Nến... sáng theo tay ngươi rồi. Lò đã đổi chủ.", "Ta đã dâng hết, chỉ quên dâng chính mình."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Mồi Lửa Ngàn Năm",
+ "y_tuong": "Tư tế nuôi lò bằng lính của hắn và thổi tắt nến để giữ lửa cho riêng mình. Người chơi thắp lại nến để giành lửa, nhặt mảnh sáng lính bỏ lại làm củi cho đòn đánh kế tiếp.",
+ "noi_gap": "Sân boss vùng Hoả Ngục trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Nến tắt thì bấm chuột phải hoặc đánh một nhát cho đủ; lính ngã thì bước qua mảnh sáng rồi đánh hắn."
+}

@@ -1,0 +1,39 @@
+{
+ "ma": "o09_2",
+ "ten": "Đại Thụ Sét Chẻ Đôi",
+ "mat_bang": "o09",
+ "bien_the": 2,
+ "vung": "nghia_dia",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "che",
+  "cao": 30,
+  "so_canh": 6,
+  "gay": 9
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nghia_dia_phat_the",
+  "q_nghia_dia_muon_xuong",
+  "q_nghia_dia_diem_binh",
+  "q_nghia_dia_than_tien_canh_ai"
+ ],
+ "viec": "Thắp đủ bốn bệ lửa giữa hai nửa thân để gọi kẻ canh sân; bia mộ che được đòn thẳng, khe dưới chân thân đông là đường lui.",
+ "su": "Một chiếc cưa gãy lưỡi vẫn kẹt trong thớ gỗ, cán đã lên rêu. Dưới gốc, hàng bia xếp ngay ngắn, riêng tấm cuối để trống tên.",
+ "moc": {
+  "be": [
+   [24, 1, 17],
+   [16, 1, 17],
+   [16, 1, 9],
+   [24, 1, 9]
+  ],
+  "ruong": [
+   [29, 10, 17],
+   [11, 1, 8]
+  ],
+  "cua": [
+   [20, 1, 33]
+  ]
+ },
+ "kich_thuoc": [41, 34, 34]
+}

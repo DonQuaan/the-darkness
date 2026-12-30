@@ -1,0 +1,19 @@
+{
+ "ma": "q_the_end_dan_mot_nho",
+ "ten": "Đàn Mọt Vực",
+ "loai": "thu_dich",
+ "vung": "the_end",
+ "he": "tich",
+ "than": "endermite",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": false, "toc": 1.04, "co": 1.14},
+ "net": [{"ma": "theo_dan", "so": {"ban_kinh": 10, "gay": 0.06}}, {"ma": "cap_do", "so": {"so": 2, "toc": 0.35}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Phấn Mọt Vực"],
+ "y_tuong": "Con nào rình túi mà đánh trúng là cắp nguyên liệu rồi chạy, cả đàn đứng gần nhau thì đánh mạnh hơn, nên phải hạ con đang cắp trước khi nó chạy xa.",
+ "diem_yeu": "Rất yếu; hạ được con đang chạy thì nhận lại gấp đôi số bị cắp.",
+ "noi_gap": "Nơi vừa đánh xong trên đảo ngoài, khi còn đồ nằm dưới đất.",
+ "nhap": false
+}

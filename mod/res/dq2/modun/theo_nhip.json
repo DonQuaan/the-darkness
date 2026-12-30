@@ -1,0 +1,27 @@
+{
+ "ma": "theo_nhip",
+ "ten": "Theo nhịp",
+ "lop": "dqboss.MdTheoNhip",
+ "ne": "theo nhịp",
+ "vai": "khong",
+ "kieu": [
+  "BO",
+  "BOI"
+ ],
+ "bao": 30,
+ "st": 7.0,
+ "phep": true,
+ "so": {
+  "nhip": {
+   "mac": 16.0,
+   "tu": 12.0,
+   "den": 24.0
+  },
+  "so": {
+   "mac": 5.0,
+   "tu": 3.0,
+   "den": 8.0
+  }
+ },
+ "mo_ta": "Phách luân phiên: chuông cao thì phải đang bước, trống trầm thì phải đứng im."
+}

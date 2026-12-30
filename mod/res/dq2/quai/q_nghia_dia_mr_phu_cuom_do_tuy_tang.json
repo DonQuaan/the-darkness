@@ -1,0 +1,23 @@
+{
+ "ma": "q_nghia_dia_mr_phu_cuom_do_tuy_tang",
+ "ten": "Phu Cuỗm Đồ Tùy Táng",
+ "loai": "thu_dich",
+ "vung": "nghia_dia",
+ "he": "tro",
+ "than": "zombie_villager",
+ "chi_so": {"mau": 30, "danh": 5, "danh_phep": false, "toc": 1.08, "co": 0.94},
+ "net": [{"ma": "yeu_lung", "so": {"chiu": 0.2, "lung": 2.0}}, {"ma": "cap_do", "so": {"so": 3, "toc": 0.3}}],
+ "mac": {
+  "HEAD": {"mon": "leather_helmet", "nhuom": "4A3520"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "C28A1E"},
+  "MAINHAND": {"mon": "iron_shovel"},
+  "OFFHAND": {"mon": "golden_apple"}
+ },
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Xẻng Đào Trộm", "Tay Nải Vá Chằng"],
+ "y_tuong": "Đối mặt thì chém mãi chẳng ăn thua. Thấy nó hít hà rình túi thì lùi ra hoặc giơ khiên đỡ; lỡ bị cuỗm mất đồ thì đuổi ngay, vì kẻ đang chạy trốn chìa cả lưng cho bạn chém.",
+ "diem_yeu": "Đòn vào lưng đau gấp đôi. Thỉnh thoảng nó khựng lại không xoay người được, vòng ra sau đúng lúc ấy.",
+ "noi_gap": "Cạnh những hố đào dở bên ngôi mộ lớn."
+}

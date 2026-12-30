@@ -1,0 +1,47 @@
+{
+ "ma": "d07_4",
+ "ten": "Giếng Sao Đáy Chảo",
+ "mat_bang": "d07",
+ "bien_the": 4,
+ "vung": "long_dat",
+ "kieu": "bia",
+ "tham_so": {
+  "doi": "long_chao",
+  "cao_doi": 0,
+  "bk_doi": 22,
+  "bk_vom": 7,
+  "cao_tuong": 8,
+  "tang": 0,
+  "vom": "thung_dinh",
+  "goc_vo": 270,
+  "phu": "khong",
+  "ham": -7,
+  "tat": "east",
+  "so_be": 0,
+  "so_bia": 2,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_long_dat_mam_tinh_the",
+  "q_long_dat_phu_da_phien",
+  "q_long_dat_hoi_tho_ham"
+ ],
+ "viec": "Đọc đủ hai tấm bia, một tấm trong sảnh vòm thủng đỉnh và một tấm dưới đáy trục, để nghe hết chuyện.",
+ "su": "Chậu nước soi sao đặt ở đáy giếng đã khô, quanh miệng còn vạch phấn đếm từng đêm trời quang. Vạch cuối cùng dừng giữa chừng, bên cạnh là viên phấn gãy đôi chưa ai nhặt.",
+ "moc": {
+  "ruong": [
+   [23, 1, 20],
+   [21, 8, 19]
+  ],
+  "cua": [
+   [23, 8, 45]
+  ],
+  "bia": [
+   [27, 8, 25],
+   [25, 1, 24]
+  ]
+ },
+ "kich_thuoc": [46, 44, 46],
+ "chim": 7
+}

@@ -1,0 +1,13 @@
+{
+ "ma": "nuoc_dang",
+ "ten": "Nước Dâng",
+ "lop": "dqboss.LsNuocDang",
+ "so": {
+  "cao": {
+   "mac": 1.0,
+   "tu": 1.0,
+   "den": 3.0
+  }
+ },
+ "mo_ta": "Nước dâng cao dần theo giai đoạn, lội thì chậm, bốn gò đá để đứng khô."
+}

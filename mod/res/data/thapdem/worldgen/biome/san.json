@@ -1,0 +1,21 @@
+{
+ "attributes": {
+  "minecraft:gameplay/natural_mob_spawns": {
+   "argument": {
+    "spawn_costs": {},
+    "spawns_by_category": {}
+   },
+   "modifier": "overlay"
+  }
+ },
+ "carvers": [],
+ "downfall": 0.0,
+ "effects": {
+  "foliage_color": "#6a5a8a",
+  "grass_color": "#7a6a9a",
+  "water_color": "#5a5ac0"
+ },
+ "features": [],
+ "has_precipitation": false,
+ "temperature": 0.5
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_san_chuong_lua_tho_dan",
+ "ten": "La Chở Khí Giới",
+ "loai": "hien",
+ "vung": "san_chuong",
+ "he": "huyet",
+ "than": "llama",
+ "chi_so": {"mau": 16, "danh": 0, "danh_phep": false, "toc": 0.85, "co": 0.9},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 7}}, {"ma": "nem_vat", "so": {"st": 4, "tam": 9}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Da Thuộc Dày"],
+ "y_tuong": "Con la đứng canh trại hậu cần. Bị đánh thì nó nhổ cục vật trả lại theo đường cong, thấy vòng đánh dấu thì bước ra.",
+ "diem_yeu": "Chậm và không rời chỗ canh xa, chạy ra khỏi tầm nhổ là thoát.",
+ "noi_gap": "Trại hậu cần sau Sân Chuông, sau khi thắng một đợt raid"
+}

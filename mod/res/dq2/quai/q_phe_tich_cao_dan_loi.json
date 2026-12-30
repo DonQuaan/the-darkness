@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_cao_dan_loi",
+ "ten": "Cáo Dẫn Lối",
+ "loai": "hien",
+ "vung": "phe_tich",
+ "he": "quang",
+ "than": "fox",
+ "chi_so": {"mau": 13, "danh": 0, "danh_phep": false, "toc": 1.11, "co": 1.14},
+ "net": [{"ma": "so_sang", "so": {"muc": 10, "chiu": 1.4}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {},
+ "chien_loi_pham": ["Lông Đuôi Sáng"],
+ "y_tuong": "Nó lẩn trong bóng tối và không ra đòn. Rọi đuốc sát nó thì nó lùi ra xa, nên muốn ngắm lâu thì giữ đuốc cách xa.",
+ "diem_yeu": "Ánh sáng làm nó yếu đi và lùi ra, lùi đủ xa là mất dấu.",
+ "noi_gap": "Đồng cỏ cạnh phế tích, đêm có trăng"
+}

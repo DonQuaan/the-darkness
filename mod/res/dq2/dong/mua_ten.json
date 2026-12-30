@@ -1,0 +1,24 @@
+{
+ "ma": "mua_ten",
+ "ten": "Mưa Tên",
+ "loai": "vukhi",
+ "lop": "dq2vukhi.DongMuaTen",
+ "so": {
+  "so": {
+   "mac": 8.0,
+   "tu": 5.0,
+   "den": 14.0
+  },
+  "he": {
+   "mac": 0.25,
+   "tu": 0.12,
+   "den": 0.45
+  },
+  "hoi": {
+   "mac": 200.0,
+   "tu": 140.0,
+   "den": 400.0
+  }
+ },
+ "mo_ta": "Gọi mưa tên xuống chỗ nhìn."
+}

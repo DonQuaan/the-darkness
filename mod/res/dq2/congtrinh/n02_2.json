@@ -1,0 +1,45 @@
+{
+ "ma": "n02_2",
+ "ten": "Giếng Con Ngươi",
+ "mat_bang": "n02",
+ "bien_the": 2,
+ "vung": "long_dat",
+ "kieu": "hiem",
+ "tham_so": {
+  "dang": "tron",
+  "mi": "rang",
+  "ban_kinh": 11,
+  "rong": 0,
+  "lech": 0,
+  "sau": 18,
+  "vong": 1.7,
+  "cao_mi": 7,
+  "khep": 0.0,
+  "so_be": 1,
+  "hang": 4
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_long_dat_me_nhen_vuc",
+  "q_long_dat_nhen_to_quang",
+  "q_long_dat_doi_rut_mau"
+ ],
+ "viec": "Xuống đáy giữ vòng sáng cạnh trụ con ngươi đủ chín mươi giây, hoặc cầm ấn cũ chạy lên cửa trước khi hết giờ; cầu đá trên miệng giếng dẫn ra chỗ cất đồ trên đỉnh trụ.",
+ "su": "Dây thừng buộc ở đầu cầu đã mòn nhẵn một đoạn đúng tầm tay. Dưới đáy, đống vỏ đèn cạn dầu xếp quay mặt về trụ đá, như có người từng canh nó rất lâu.",
+ "moc": {
+  "be": [
+   [15, 1, 20]
+  ],
+  "ruong": [
+   [28, 1, 10],
+   [1, 1, 15],
+   [15, 19, 16]
+  ],
+  "cua": [
+   [15, 19, 30]
+  ]
+ },
+ "kich_thuoc": [31, 32, 31],
+ "chim": 18,
+ "giay_thoat": 70
+}

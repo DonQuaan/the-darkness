@@ -1,0 +1,37 @@
+{
+ "ma": "t06_5",
+ "ten": "Móng Ngựa Giữ Lửa",
+ "mat_bang": "t06",
+ "bien_the": 5,
+ "vung": "nui_bang",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "mong_ngua",
+  "so_ban": 6,
+  "so_vong": 1
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_nui_bang_phu_thu_tuyet",
+  "q_nui_bang_don_bang",
+  "q_nui_bang_gio_lan_tuyet"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa trong vòng đá để gọi chủ của núi băng ra đấu; hạ xong thì ba ngày game sau đàn mới mở lại.",
+ "su": "Mười cột đá chụm quanh tháp lửa, cột nào cũng phủ tuyết ở lưng mà khô ráo ở mặt trong. Vết cào trên nền sân bắt đầu từ giữa vòng, không phải từ ngoài vào.",
+ "moc": {
+  "be": [
+   [29, 1, 29],
+   [17, 1, 29],
+   [17, 1, 17],
+   [29, 1, 17]
+  ],
+  "ruong": [
+   [23, 1, 4],
+   [39, 1, 21]
+  ],
+  "cua": [
+   [23, 1, 46]
+  ]
+ },
+ "kich_thuoc": [47, 37, 47]
+}

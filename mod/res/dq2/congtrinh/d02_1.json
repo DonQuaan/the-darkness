@@ -1,0 +1,50 @@
+{
+ "ma": "d02_1",
+ "ten": "Thư Khố Ngói Cháy",
+ "mat_bang": "d02",
+ "bien_the": 1,
+ "vung": "nether",
+ "kieu": "di_tich",
+ "tham_so": {
+  "hinh": "thang",
+  "so_gian": 5,
+  "phia_sap": "west",
+  "o_x": 12,
+  "o_z": 8,
+  "cao": [9, 7, 5, 7, 10],
+  "mai": [2, 1, 0, 1, 2],
+  "nen": 0,
+  "ham": 0,
+  "thap": -1,
+  "be": [1, 2, 3, 4],
+  "bia": [],
+  "ruong": [
+   [4, 3],
+   [2, 1]
+  ]
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nether_thay_tro_tan",
+  "q_nether_linh_canh_tro",
+  "q_nether_tro_bay_sat"
+ ],
+ "viec": "Thắp các ngọn đèn trong các gian theo đúng thứ tự; ngọn nào sáng sẽ chỉ chỗ ngọn kế, châm sai là tắt cả và phải làm lại.",
+ "su": "Người giữ sổ cuối cùng để đèn ở từng gian, mỗi ngọn một chỗ. Trên bìa da còn dòng viết tay: châm ngọn đúng thì nó mách đường tới ngọn sau, châm lộn thì tất cả cùng tắt.",
+ "moc": {
+  "be": [
+   [10, 1, 28],
+   [10, 1, 20],
+   [10, 1, 12],
+   [10, 1, 4]
+  ],
+  "ruong": [
+   [14, 1, 1],
+   [14, 1, 17]
+  ],
+  "cua": [
+   [10, 1, 40]
+  ]
+ },
+ "kich_thuoc": [17, 18, 42]
+}

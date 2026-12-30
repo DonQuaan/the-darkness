@@ -1,0 +1,39 @@
+{
+ "ma": "o05_3",
+ "ten": "Lò Rồng Cát Đỏ",
+ "mat_bang": "o05",
+ "bien_the": 3,
+ "vung": "sa_mac",
+ "kieu": "o_quai",
+ "tham_so": {
+  "bo_tri": "rong",
+  "so_ong": 2,
+  "cao_ong": 15,
+  "ban_kinh": 5,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_sa_mac_binh_dat_nung",
+  "q_sa_mac_noi_chop",
+  "q_sa_mac_xac_cong_muoi",
+  "q_sa_mac_thay_cau_nang"
+ ],
+ "viec": "Đánh ba lượt quái dọc đường hầm leo dốc, lượt cuối có con tinh anh; cửa hông phía đông là lối rút khi bị dồn.",
+ "su": "Lửa được đốt ở miệng dưới rồi tự bò lên từng khoang. Khoang cao nhất còn một rương niêm kín, trên nắp ai đó vạch đúng ba mươi vạch cho ba mươi ngày canh lửa.",
+ "moc": {
+  "be": [
+   [12, 2, 40],
+   [16, 5, 25],
+   [12, 9, 11]
+  ],
+  "ruong": [
+   [4, 1, 25],
+   [14, 9, 5]
+  ],
+  "cua": [
+   [14, 1, 46]
+  ]
+ },
+ "kich_thuoc": [23, 24, 48]
+}

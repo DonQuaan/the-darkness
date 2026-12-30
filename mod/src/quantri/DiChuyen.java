@@ -425,12 +425,17 @@ public final class DiChuyen {
 		ghiDiem(p, veDuoc(p.level().dimension(), p.getY(), p.level().getMinY()));
 	}
 
-	/** Chiều hầm ngục dựng tạm: xong là mất. */
+	/** Chiều dựng tạm, xong là mất: hầm ngục và sân đấu raid. */
 	private static boolean chieuTam(ResourceKey<Level> chieu) {
-		return chieu.identifier().getNamespace().equals("mcendgame");
+		return chieu.identifier().getNamespace().equals("mcendgame") || laSan(chieu);
 	}
 
-	/** Chết ở đây thì sau còn đưa về được không: hầm ngục dựng tạm và dưới đáy thế giới thì chắc chắn không. */
+	/** Chiều sân đấu raid của 2.0: chỉ ở đó trong trận, xong trận thì sân được dọn cho đội khác. */
+	static boolean laSan(ResourceKey<Level> chieu) {
+		return chieu.identifier().toString().equals("thapdem:san");
+	}
+
+	/** Chết ở đây thì sau còn đưa về được không: chiều dựng tạm và dưới đáy thế giới thì chắc chắn không. */
 	static boolean veDuoc(ResourceKey<Level> chieu, double y, int day) {
 		return !chieuTam(chieu) && y >= day;
 	}
@@ -457,6 +462,7 @@ public final class DiChuyen {
 	}
 
 	private static void ghiDiem(ServerPlayer p, boolean chet) {
+		if (laSan(p.level().dimension())) return; // giữ nguyên điểm cũ: chết trong sân không được xoá chỗ chết ngoài kia còn đồ
 		QUAY_LAI.put(p.getUUID(), new Diem(p.level().dimension(), p.position(), p.getYRot(), p.getXRot(), System.currentTimeMillis(), chet));
 	}
 

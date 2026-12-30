@@ -1,0 +1,40 @@
+{
+ "ma": "d08_7",
+ "ten": "Sân Chép Triều Chữ U",
+ "mat_bang": "d08",
+ "bien_the": 7,
+ "vung": "bai_trieu",
+ "kieu": "o_quai",
+ "tham_so": {
+  "so_do": "chu_u",
+  "khuc_gay": 2,
+  "hoc": 4,
+  "thap": 9,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_bai_trieu_co_thu",
+  "q_bai_trieu_cung_cho_trieu",
+  "q_bai_trieu_giap_ha",
+  "q_bai_trieu_cam_coc"
+ ],
+ "viec": "Xuống sân giữa hai dãy hầm, đánh lui ba lượt quái bãi triều. Lượt cuối có tinh anh, hãy lui vào hốc khi bị vây.",
+ "su": "Người ở đây chép con nước lên vách, năm này nối năm kia. Vạch cuối cùng kẻ dở, cạnh đó là chiếc gàu múc nước còn úp ngược trên nền.",
+ "moc": {
+  "be": [
+   [18, 1, 16],
+   [12, 1, 27],
+   [24, 1, 27]
+  ],
+  "ruong": [
+   [1, 1, 13],
+   [11, 1, 1]
+  ],
+  "cua": [
+   [4, 4, 36]
+  ]
+ },
+ "kich_thuoc": [37, 13, 37],
+ "chim": 3
+}

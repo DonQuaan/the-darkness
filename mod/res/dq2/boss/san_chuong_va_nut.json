@@ -1,0 +1,89 @@
+{
+ "ma": "san_chuong_va_nut",
+ "ten": "Người Khâu Vết Nứt",
+ "danh_hieu": "Kẻ Đảo Chỗ Đất Trời",
+ "hang": "B",
+ "vung": "san_chuong",
+ "he": "tich",
+ "than": "enderman",
+ "kieu": "BO",
+ "chi_so": {"mau": 1160, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.28, "co": 1.5, "so_gd": 2, "nghi": 44},
+ "nhip": "du_kich",
+ "rgb": "AB47BC",
+ "thanh": "PURPLE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "end_rod", "lech": 0.95, "cao": 0.4, "co": 0.55},
+  {"khoi": "purple_wool", "lech": 0.9, "cao": -0.3, "co": 0.3},
+  {"khoi": "crying_obsidian", "lech": 1.05, "cao": 0.05, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Kim Chỉ Hư Không",
+   "modun": "tia_xoay",
+   "gd": 1,
+   "di": false,
+   "st": 5,
+   "so": {"so": 1, "dai": 18, "lau": 110, "do": 2.4},
+   "dau_hieu": "một sợi chỉ tím căng ra từ tay hắn và bắt đầu quét vòng"
+  },
+  {
+   "ten": "Tráo Chỗ Khe",
+   "modun": "doi_o",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"o": 4, "dot": 3, "sang": 0.35},
+   "dau_hieu": "nền sân chia ô, những ô lành sáng xanh còn ô sắp rách viền đỏ"
+  },
+  {
+   "ten": "Mở Cặp Khe",
+   "modun": "moc_no",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 2, "ban_kinh": 4, "han": 100},
+   "dau_hieu": "hai nút chỉ tím đếm ngược ở hai phía, vòng quanh chúng khép dần"
+  },
+  {
+   "ten": "Khâu Sau Lưng",
+   "modun": "hien_sau_lung",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"lan": 2, "tam": 3},
+   "dau_hieu": "hắn tan thành khói tím, vệt khói hiện ngay sau lưng một người"
+  },
+  {
+   "ten": "Kéo Mép Nứt",
+   "modun": "trong_luc",
+   "gd": 2,
+   "di": false,
+   "st": 5.5,
+   "so": {"ban_kinh": 4.5, "lau": 60, "nang": 1},
+   "dau_hieu": "mặt sân hằn một đường dài, đá vụn trôi ngược lên trời"
+  },
+  {
+   "ten": "Lỗ Kim Hút",
+   "modun": "chiu_chung",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"ban_kinh": 2.5, "nguoi": 2},
+   "dau_hieu": "một điểm tối xoáy lớn dần, vòng chỉ khâu chờ đủ người ghì xuống",
+   "bao": 56
+  }
+ ],
+ "cach_pha": [{"ma": "dut_xich", "so": {"so": 3, "mau": 4, "choang": 90}, "loi": "Chém đứt hết chỉ khâu nối hắn vào cột. Còn sợi nào, hắn còn vá lành!"}],
+ "luat_san": [{"ma": "lang_troi", "so": {"so": 4, "toc": 0.05}}],
+ "loi": {
+  "ra_mat": ["Sân này rách một đường. Đứng yên, ta đang vá.", "Đất ở trên, trời ở dưới, ta khâu nhầm từ lâu rồi chẳng ai nhắc.", "Ngươi đứng đúng chỗ ta định luồn kim."],
+  "doi_pha": ["Vá tạm không xong thì ta khâu chính ta vào cột. Gỡ thử xem."],
+  "thua": ["Tuột mũi cuối rồi. Vết này đành để ngỏ.", "Lạ thật, rách mà vẫn đứng được à?"]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Chỉ Hư Không",
+ "y_tuong": "Thợ vá kẽ nứt đảo chỗ đất trời: mảnh sân trôi dưới chân, ô lành ô rách đổi liên tục. Sang nửa sau hắn khâu mình vào cột để tự vá, người chơi phải cắt từng sợi chỉ.",
+ "noi_gap": "Sân boss vùng Sân Chuông trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Nửa sau trận hắn cứ hồi máu: tìm các cột nối chỉ quanh sân mà chém cho đứt hết."
+}

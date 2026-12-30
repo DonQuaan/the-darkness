@@ -1,0 +1,52 @@
+{
+ "ma": "d03_2",
+ "ten": "Cầu Nước Tháp Sương",
+ "mat_bang": "d03",
+ "bien_the": 2,
+ "vung": "nui_bang",
+ "kieu": "di_tich",
+ "tham_so": {
+  "hinh": "chu_l",
+  "co": 17,
+  "cao": 10,
+  "ha": 0,
+  "tang": 1,
+  "so_vom": 7,
+  "dut": [
+   [
+    0,
+    0.74,
+    7,
+    "khong"
+   ]
+  ],
+  "thap": [
+   [-17, 17, 4, 24]
+  ],
+  "so_be": 4
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nui_bang_giu_lua_lanh",
+  "q_nui_bang_phu_thu_tuyet",
+  "q_nui_bang_soi_dong_tuyet"
+ ],
+ "viec": "Đốt đủ bốn ngọn đèn dọc cầu và trong tháp theo đúng thứ tự, lần theo lời chỉ của từng ngọn.",
+ "su": "Trong tháp còn đôi găng cứng đá và cuốn sổ đánh dấu từng bó củi. Trang cuối ghi: đốt một ngọn, nghe nó chỉ ngọn kế, đừng đoán.",
+ "moc": {
+  "be": [
+   [3, 11, 16],
+   [3, 11, 26],
+   [7, 11, 39],
+   [6, 1, 36]
+  ],
+  "ruong": [
+   [2, 11, 40],
+   [6, 1, 40]
+  ],
+  "cua": [
+   [21, 1, 42]
+  ]
+ },
+ "kich_thuoc": [43, 31, 43]
+}

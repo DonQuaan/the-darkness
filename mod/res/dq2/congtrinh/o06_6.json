@@ -1,0 +1,45 @@
+{
+ "ma": "o06_6",
+ "ten": "Ngã Tư Cột Đổ",
+ "mat_bang": "o06",
+ "bien_the": 6,
+ "vung": "phe_tich",
+ "kieu": "o_quai",
+ "tham_so": {
+  "hinh": "chu_thap",
+  "r": 17,
+  "cao": 5,
+  "tang": 1,
+  "than": 0,
+  "bac": 4,
+  "so_cot": 7,
+  "cao_cot": 17,
+  "dinh": "do",
+  "so_be": 3,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_phe_tich_linh_khien_muc",
+  "q_phe_tich_cam_co",
+  "q_phe_tich_den_ma_troi",
+  "q_phe_tich_rut_gach"
+ ],
+ "viec": "Dọn sạch ba lượt quái trên ngã tư, lượt cuối có con đầu đàn; chui xuống hầm hay núp sau thân cột đổ để hồi sức.",
+ "su": "Bảy cây cột, chẳng cây nào còn cao bằng cây nào. Cây ngã về phía đông nam nằm y nguyên chỗ nó rơi, chẳng ai buồn khiêng đi.",
+ "moc": {
+  "be": [
+   [23, 6, 23],
+   [13, 6, 23],
+   [33, 6, 23]
+  ],
+  "ruong": [
+   [20, 1, 18],
+   [23, 6, 9]
+  ],
+  "cua": [
+   [23, 1, 46]
+  ]
+ },
+ "kich_thuoc": [47, 28, 47]
+}

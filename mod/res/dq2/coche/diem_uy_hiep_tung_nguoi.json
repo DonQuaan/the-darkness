@@ -1,0 +1,12 @@
+{
+ "ma": "diem_uy_hiep_tung_nguoi",
+ "cc": "CC-050",
+ "ten": "Điểm Uy Hiếp từng người",
+ "nhom": "Quái và sinh thái",
+ "loai": "luat_moi",
+ "trong_he": "uyhiep",
+ "tep": "mod/src/dq2uyhiep/DqUyHiep.java",
+ "so": {},
+ "mo_ta": "Quái dai và đau theo sức đánh và độ bền thật của từng người, nhưng khó lên chậm hơn bạn mạnh lên.",
+ "cach_choi": "Mở trang Uy Hiếp trong Sổ Thắp Đêm (/so uyhiep) để xem điểm của bạn và vì sao. Cứ nâng đồ: càng mạnh vẫn hạ quái càng nhanh và chịu được nhiều đòn hơn."
+}

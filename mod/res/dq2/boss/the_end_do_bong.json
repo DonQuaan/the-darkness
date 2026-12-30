@@ -1,0 +1,89 @@
+{
+ "ma": "the_end_do_bong",
+ "ten": "Cánh Đổ Bóng",
+ "danh_hieu": "Kẻ Bay Quá Tầm Với",
+ "hang": "B",
+ "vung": "the_end",
+ "he": "tich",
+ "than": "phantom",
+ "kieu": "BAY",
+ "chi_so": {"mau": 960, "giap": 4, "chem": 9, "chem_phep": false, "toc_do": 0.28, "co": 2.6, "so_gd": 2, "nghi": 44},
+ "nhip": "du_kich",
+ "rgb": "5E35B1",
+ "thanh": "PURPLE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "tinted_glass", "lech": 0.95, "cao": -0.6, "co": 0.6},
+  {"khoi": "crying_obsidian", "lech": 0.95, "cao": -0.2, "co": 0.3},
+  {"khoi": "black_stained_glass", "lech": 0.95, "cao": -0.6, "co": 0.6}
+ ],
+ "chieu": [
+  {
+   "ten": "Lông Rơi Như Dao",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": true,
+   "st": 5,
+   "so": {"so": 3, "toc": 0.3, "song": 100},
+   "dau_hieu": "những chấm đen li ti tụ quanh cánh rồi bám theo người"
+  },
+  {
+   "ten": "Bóng Nuốt Chân",
+   "modun": "bo_nhao",
+   "gd": 1,
+   "di": false,
+   "st": 13,
+   "so": {"lan": 1, "ban_kinh": 3.5, "dau_dat": 60},
+   "dau_hieu": "bóng tròn dưới chân sẫm lại, bám theo rồi đứng khựng"
+  },
+  {
+   "ten": "Giọt Bóng",
+   "modun": "tra_dan",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 2, "toc": 0.4, "mau_boss": 0.025},
+   "dau_hieu": "một giọt tối tròn rời mép cánh, trôi chậm về phía người"
+  },
+  {
+   "ten": "Bóng Con Che Cánh",
+   "modun": "he_khien",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 2, "lau": 320},
+   "dau_hieu": "nó đập cánh, hai mảng bóng rơi xuống đứng quanh nó thành hộ vệ"
+  },
+  {
+   "ten": "Bóng Quét Đảo",
+   "modun": "tia_thang",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 3, "xoe": 20, "rong": 1.5, "dai": 26},
+   "bao": 32,
+   "dau_hieu": "bóng kéo dài thành ba vệt lớn chạy ngang cả sàn"
+  },
+  {
+   "ten": "Vỗ Tắt Gió",
+   "modun": "cuong_phong",
+   "gd": 2,
+   "di": false,
+   "st": 5.5,
+   "so": {"lau": 60, "luc": 0.45},
+   "dau_hieu": "nó dựng ngược hai cánh, bụi trên sàn bắt đầu trôi một hướng"
+  }
+ ],
+ "cach_pha": [{"ma": "nen_tat", "so": {"so": 4, "han": 260, "choang": 100}, "loi": "Khi nó quạt tắt nến, bấm chuột phải hoặc đánh từng cây để thắp lại đủ trước hạn: nó choáng."}],
+ "luat_san": [{"ma": "troi_dem", "so": {"nhip": 900, "lau": 200}}],
+ "loi": {
+  "ra_mat": ["Ngươi cứ với đi. Trời còn cao lắm.", "Đừng nhìn lên. Nhìn cái bóng dưới chân ngươi ấy.", "Ta chỉ xuống khi nào ta muốn nuốt."],
+  "doi_pha": ["Đèn của các ngươi yếu quá. Để ta quạt cho tối hẳn."],
+  "thua": ["Bóng ta... nằm lại dưới kia rồi.", "Sáng quá. Hoá ra mặt đất gần đến thế."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Lông Đêm Câm",
+ "y_tuong": "Kẻ bay ngoài tầm với. Đánh được nó khi nó bổ xuống theo bóng rồi mắc lại, khi trả giọt bóng về, hoặc khi thắp lại đủ nến mà nó vừa quạt tắt. Giai đoạn sau nó gọi bóng con che đòn.",
+ "noi_gap": "Sân boss vùng Hư Vô trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Chạy khỏi cái bóng rồi đánh lúc nó mắc dưới đất; hạ bóng con để mở khiên, nến tắt thì chia nhau thắp."
+}

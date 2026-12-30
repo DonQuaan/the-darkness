@@ -1,0 +1,22 @@
+{
+ "ma": "q_phe_tich_mr_ba_tu_tat_den",
+ "ten": "Bà Từ Tắt Đèn",
+ "loai": "tinh_anh",
+ "vung": "phe_tich",
+ "he": "tich",
+ "than": "witch",
+ "chi_so": {"mau": 76, "danh": 9, "danh_phep": false, "toc": 0.96, "co": 1.22},
+ "net": [
+  {"ma": "so_sang", "so": {"muc": 9, "chiu": 1.8}},
+  {"ma": "chua_ban", "so": {"ban_kinh": 12, "hoi": 0.1, "nhip": 80}},
+  {"ma": "goi_bay", "so": {"so": 1, "nhip": 700, "mau": 0.5}}
+ ],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Chìa Khóa Từ Đường", "Đĩa Dầu Cạn"],
+ "y_tuong": "Bà ném thuốc như phù thuỷ thường, lại luôn tay chữa cho đám quái đứng quanh, máu còn một nửa thì khấn gọi thêm một bà nữa. Cắm đuốc khắp sân trước khi đánh: gặp sáng bà cuống cuồng tìm chỗ tối và ăn đòn nặng gần gấp đôi.",
+ "diem_yeu": "Chém trúng lúc bà đang căng dây chữa là phép hỏng; lùa được bà vào chỗ sáng thì bà yếu hẳn.",
+ "noi_gap": "Gian thờ mất mái, chỉ thấy bà khi trời tối."
+}

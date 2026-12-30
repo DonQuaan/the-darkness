@@ -1,0 +1,36 @@
+{
+ "ma": "b06_6",
+ "ten": "Ba Lò Chụm Đầu Đầm Lầy",
+ "mat_bang": "b06",
+ "bien_the": 6,
+ "vung": "rung_dam",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "ba",
+  "cau": 3,
+  "vanh": "ho",
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_rung_dam_nguoi_giu_rung",
+  "q_rung_dam_nau_nam",
+  "q_rung_dam_cua_gong"
+ ],
+ "viec": "Đánh lui ba lượt quái của đầm ở sàn rót giữa ba lò, lượt cuối có tinh anh; lối qua từng lòng lò giúp cắt đuôi chúng.",
+ "su": "Ba anh em thợ đúc mỗi người giữ một lò và không chịu nhường lửa. Trên sàn chung chỉ còn ba chiếc muôi úp ngược.",
+ "moc": {
+  "be": [
+   [23, 2, 24]
+  ],
+  "ruong": [
+   [23, 2, 8],
+   [8, 2, 31]
+  ],
+  "cua": [
+   [34, 2, 43]
+  ]
+ },
+ "kich_thuoc": [47, 34, 44],
+ "chim": 1
+}

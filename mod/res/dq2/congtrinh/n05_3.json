@@ -1,0 +1,39 @@
+{
+ "ma": "n05_3",
+ "ten": "Vuốt Đỏ Quanh Lò",
+ "mat_bang": "n05",
+ "bien_the": 3,
+ "vung": "nether",
+ "kieu": "hiem",
+ "tham_so": {
+  "dang": "vuong_mien",
+  "so_re": 9,
+  "noi_vom": false,
+  "ban_kinh": 22,
+  "cao": 18,
+  "so_be": 1,
+  "hang": 4
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_nether_loi_da_nong",
+  "q_nether_hon_cat_xich",
+  "q_nether_tro_bay_sat",
+  "q_nether_mam_doc_tho"
+ ],
+ "viec": "Đứng trong vòng sáng giữa vành vuốt đủ chín mươi giây, né sau ụ rễ khi bị bắn. Có ấn nằm trong vành thì cầm rồi thoát qua khe nam trong sáu mươi giây.",
+ "su": "Chín chiếc vuốt rễ cùng ngoặc vào một chỗ, như muốn giữ lại thứ từng cháy ở đó. Quanh chân vuốt còn mấy đôi ủng da quay mũi ra ngoài.",
+ "moc": {
+  "be": [
+   [20, 1, 20]
+  ],
+  "ruong": [
+   [14, 1, 11],
+   [29, 1, 26]
+  ],
+  "cua": [
+   [20, 1, 37]
+  ]
+ },
+ "kich_thuoc": [41, 19, 41]
+}

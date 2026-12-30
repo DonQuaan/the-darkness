@@ -1,0 +1,36 @@
+{
+ "ma": "b08_7",
+ "ten": "Đàn Cổng Lửa Tắt",
+ "mat_bang": "b08",
+ "bien_the": 7,
+ "vung": "nether",
+ "kieu": "bia",
+ "tham_so": {
+  "so_cong": 1,
+  "xep": "dan",
+  "nua_ho": 5,
+  "cao_cong": 38,
+  "so_be": 0,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nether_quan_thu_ma_nan",
+  "q_nether_linh_canh_tro"
+ ],
+ "viec": "Vào hầm trong ruột đàn từ cửa phía đông, đọc tấm bia giữa vòng lát. Của cất sau cổng trên đỉnh, có thang trong góc hầm dẫn thẳng lên.",
+ "su": "Người coi lửa không đem của lên bằng bậc lớn. Ông để thang trong góc hầm, leo một mạch tới đỉnh rồi đặt rương sau lưng cổng.",
+ "moc": {
+  "ruong": [
+   [28, 1, 13],
+   [21, 13, 13]
+  ],
+  "cua": [
+   [21, 1, 43]
+  ],
+  "bia": [
+   [21, 1, 16]
+  ]
+ },
+ "kich_thuoc": [43, 48, 44]
+}

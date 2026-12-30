@@ -1,0 +1,129 @@
+{
+ "ma": "bai_trieu_trieu_de",
+ "ten": "Cổ Triều Đế",
+ "danh_hieu": "Chủ Của Con Nước",
+ "hang": "S",
+ "vung": "bai_trieu",
+ "he": "trieu",
+ "than": "drowned",
+ "kieu": "BO",
+ "chi_so": {"mau": 2320, "giap": 12, "chem": 12, "chem_phep": false, "toc_do": 0.24, "co": 2.6, "so_gd": 3, "nghi": 58},
+ "nhip": "doi_pha",
+ "rgb": "29B6F6",
+ "thanh": "BLUE",
+ "mac": {
+  "HEAD": {"mon": "golden_helmet", "vien": ["diamond", "tide"]},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "0D47A1", "vien": ["gold", "tide"]},
+  "LEGS": {"mon": "golden_leggings"},
+  "FEET": {"mon": "golden_boots"},
+  "MAINHAND": {"mon": "golden_spear"}
+ },
+ "trang_suc": [
+  {"khoi": "gold_block", "lech": 0.55, "cao": 0.25, "co": 0.2},
+  {"khoi": "gold_block", "lech": 0.55, "cao": 0.25, "co": 0.2},
+  {"khoi": "gold_block", "lech": 0.55, "cao": 0.25, "co": 0.2},
+  {"khoi": "sea_lantern", "lech": 1.8, "cao": -1.9, "co": 0.55},
+  {"khoi": "gold_block", "lech": 0.55, "cao": 0.25, "co": 0.2},
+  {"khoi": "gold_block", "lech": 0.55, "cao": 0.25, "co": 0.2},
+  {"khoi": "gold_block", "lech": 0.55, "cao": 0.25, "co": 0.2},
+  {"khoi": "sea_lantern", "lech": 1.8, "cao": -1.9, "co": 0.55}
+ ],
+ "chieu": [
+  {
+   "ten": "Triều Dâng",
+   "modun": "cao_thap",
+   "gd": 1,
+   "di": false,
+   "st": 9.0,
+   "bao": 44,
+   "so": {"dot": 2, "cao": 1.2},
+   "dau_hieu": "sàn ửng đỏ sát chân thì nhảy lên cao, dải tím ngang ngực thì ngồi xuống"
+  },
+  {
+   "ten": "Sóng Quét Thành",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 10.0,
+   "so": {"so": 2, "cach": 22, "toc": 0.45, "tam": 20},
+   "dau_hieu": "một gờ nước xanh dựng quanh chân ông rồi trườn ra, hai đợt cách xa nhau"
+  },
+  {
+   "ten": "Mắt Vực Sâu",
+   "modun": "quay_mat",
+   "gd": 1,
+   "di": false,
+   "st": 9.0,
+   "bao": 44,
+   "so": {"goc": 60, "lau": 30},
+   "dau_hieu": "con mắt lớn mở dần trên đầu ông, quay mặt đi trước khi nó mở hẳn"
+  },
+  {
+   "ten": "Xoáy Đáy Cống",
+   "modun": "vong_no",
+   "gd": 2,
+   "di": false,
+   "st": 11.0,
+   "so": {"ban_kinh": 3.5, "them": 2, "xa": 8},
+   "dau_hieu": "bọt nước xoay tròn thành vòng dưới chân người chơi rồi khép lại"
+  },
+  {
+   "ten": "Thuỷ Cầu Trấn Điện",
+   "modun": "dan_duoi",
+   "gd": 2,
+   "di": false,
+   "st": 9.0,
+   "so": {"so": 4, "toc": 0.3, "song": 140},
+   "dau_hieu": "bốn khối lam tụ quanh người ông rồi lừ lừ bám theo, nấp sau gò đá hay vật chắn là tan"
+  },
+  {
+   "ten": "Gọi Lính Giữ Cống",
+   "modun": "goi_linh",
+   "gd": 2,
+   "di": true,
+   "st": 0.0,
+   "so": {"so": 3, "song": 500, "khien": 0},
+   "dau_hieu": "vòng phép mở quanh sân, quân giữ cống trồi lên từ trong đó"
+  },
+  {
+   "ten": "Ngự Giá Rẽ Sóng",
+   "ghep": ["hang_no", "lao"],
+   "cach_tick": 26,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 13,
+   "so": {},
+   "dau_hieu": "một hàng nước nổ mở đường, rồi ông cúi mũi giáo lao theo sau"
+  },
+  {
+   "ten": "Chiếu Gọi Ba Triều",
+   "modun": "ky_bai_trieu_trieu_de",
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 12.5,
+   "so": {"rong": 3.5, "nhip": 60},
+   "dau_hieu": "ba vành nước hiện quanh ông: trắng là khô, đỏ là ngập sâu, hai cống nổi lên"
+  }
+ ],
+ "cach_pha": [
+  {"ma": "can_du", "so": {"so": 2, "giu": 30, "choang": 90}, "loi": "Hai ô cân sáng lên: đứng đè cả hai cùng lúc. Đi một mình thì đi vào khối đe để đẩy nó vào ô."},
+  {"ma": "khac_he", "so": {"st": 0.045, "han": 290, "choang": 80}, "loi": "Ông khoác áo sáng: đánh bằng món hệ Lôi, hoặc cầm món không có hệ mà nhảy lên chém."}
+ ],
+ "luat_san": [{"ma": "nuoc_dang", "so": {"cao": 2}}, {"ma": "cot_sup", "so": {"so": 5, "ben": 2}}],
+ "loi": {
+  "ra_mat": [
+   "Trẫm đã ngủ qua ba đời con nước. Ai cho ngươi giẫm lên điện này?",
+   "Nước lên thì quỳ, nước rút thì lùi. Ở đây trẫm là lịch triều.",
+   "Quan giữ cống đâu? Mở sổ, ghi thêm một kẻ không chịu cúi đầu."
+  ],
+  "doi_pha": ["Triều thứ hai đã tới. Trẫm cho gọi cả quân giữ cống.", "Chuông triều điểm tiếng cuối. Chính tay trẫm chọn mực nước cho ngươi."],
+  "thua": ["Con nước cuối... không còn nghe lệnh trẫm nữa.", "Thôi, khoá cống lại. Thành này không còn ai để trẫm giữ."]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Ấn Ngọc Cổ Triều",
+ "y_tuong": "Ông vua của thành chìm cầm nhịp con nước: sàn nổ sát chân, sóng quét ngang gối, mực nước dâng qua hai giai đoạn rồi rút, để lộ những cột đá sắp sụp. Chiêu cuối cho người chơi tự quay cống để chọn vành nước nào được đứng khô.",
+ "noi_gap": "Sân boss ở Bãi Triều: thắp đủ bốn bệ lửa quanh lòng sân, mỗi lần gặp một chủ tướng khác nhau",
+ "meo": "Xả cạn đúng con triều cuối cho ông mắc cạn; lúc khác thì đè đủ hai ô cân, hoặc đánh hệ Lôi khi áo sáng hiện."
+}

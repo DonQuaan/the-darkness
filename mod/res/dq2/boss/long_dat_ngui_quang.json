@@ -1,0 +1,52 @@
+{
+ "ma": "long_dat_ngui_quang",
+ "ten": "Thú Ngửi Quặng",
+ "danh_hieu": "Mũi Không Bỏ Sót",
+ "hang": "B",
+ "vung": "long_dat",
+ "he": "huyet",
+ "than": "sniffer",
+ "kieu": "BO",
+ "chi_so": {"mau": 1230, "giap": 8, "chem": 5.5, "chem_phep": true, "toc_do": 0.25, "co": 1.7, "so_gd": 2, "nghi": 68},
+ "nhip": "cham_nang",
+ "rgb": "D32F2F",
+ "thanh": "RED",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "raw_gold_block", "lech": 0.95, "cao": -0.35, "co": 0.4},
+  {"khoi": "raw_copper_block", "lech": 0.95, "cao": -0.1, "co": 0.32},
+  {"khoi": "redstone_ore", "lech": 0.95, "cao": -0.35, "co": 0.4}
+ ],
+ "chieu": [
+  {"ten": "Hít Kéo", "modun": "hut", "gd": 1, "di": false, "st": 5.5, "so": {"ban_kinh": 11, "lau": 60, "luc": 0.1}, "dau_hieu": "mọi mẩu quặng trên sàn trôi về phía nó"},
+  {"ten": "Dậm Vỡ Mạch", "modun": "song", "gd": 1, "di": false, "st": 5.5, "so": {"tam": 16, "toc": 0.5}, "dau_hieu": "nó nhấc hai chân trước thật chậm"},
+  {"ten": "Húc Ngửi", "modun": "lao", "gd": 1, "di": false, "st": 6, "so": {"lan": 2, "dai": 12, "toc": 0.95}, "dau_hieu": "mũi nó sáng lên khi hướng về một người"},
+  {"ten": "Phì Bụi Quặng", "modun": "tia_xoay", "gd": 2, "di": false, "st": 5.5, "so": {"so": 1, "lau": 100, "do": 2.6}, "dau_hieu": "hai má phồng, bụi lấp lánh rò ra"},
+  {
+   "ten": "Nằm Đè",
+   "modun": "do_khien",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"cua": 12},
+   "dau_hieu": "nó áp sát rồi khuỵu hai chân cùng bên",
+   "hieu_ung": "slowness:40:1"
+  }
+ ],
+ "cach_pha": [{"ma": "lo_loi", "so": {"mo": 120}, "loi": "Nó cúi hít đất, khe quặng sau lưng hở sáng. Vòng ra sau mà đánh!"}],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 6}}],
+ "loi": {
+  "ra_mat": [
+   "(Hơi thở nóng phả qua vách hang, dừng lại đúng chỗ giáp của ngươi.)",
+   "(Nó hít một hơi. Túi đồ của ngươi rung lên khe khẽ.)",
+   "(Cái mũi quay chậm từng người một, rồi dừng.)"
+  ],
+  "doi_pha": ["(Nó rũ bụi. Dưới lớp đất là cả một mạch quặng đang đập.)", "(Mũi nó đỏ rực. Lần này nó không ngửi nữa, nó đòi.)"],
+  "thua": ["(Nó thở ra một hơi dài, bụi quặng bay lấp lánh rồi tắt.)", "(Tảng quặng trên lưng nứt ra. Bên trong rỗng không.)"]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Hạch Quặng Trong Mũi",
+ "y_tuong": "Con thú đánh hơi theo quặng, to và chậm, đè hút dậm húc đều từ phía đầu. Chỗ yếu là khe quặng sau lưng mỗi khi nó cúi hít, nên người chơi phải rời mũi nó mà vòng ra sau giữa các cú dậm.",
+ "noi_gap": "Sân boss vùng Lòng Đất trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Khe sau lưng nó sáng thì vòng ra sau mà đánh; nhảy qua sóng dậm, giơ khiên khi nó khuỵu chân."
+}

@@ -1,0 +1,107 @@
+{
+ "ma": "bai_trieu_nu_tuong",
+ "ten": "Bạch Kỵ Nữ Tướng",
+ "danh_hieu": "Vó Ngựa Trên Sóng",
+ "hang": "A",
+ "vung": "bai_trieu",
+ "he": "suong",
+ "than": "skeleton_horse",
+ "kieu": "BO",
+ "chi_so": {"mau": 2380, "giap": 10, "chem": 10, "chem_phep": true, "toc_do": 0.3, "co": 1.8, "so_gd": 2, "nghi": 36},
+ "nhip": "don_dap",
+ "rgb": "B3E5FC",
+ "thanh": "WHITE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "end_rod", "lech": 0.9, "cao": -0.5, "co": 1.1},
+  {"khoi": "white_wool", "lech": 0.45, "cao": -0.1, "co": 0.32},
+  {"khoi": "blue_ice", "lech": 1.2, "cao": -1.9, "co": 0.35},
+  {"khoi": "end_rod", "lech": 0.9, "cao": -0.5, "co": 1.1},
+  {"khoi": "white_wool", "lech": 0.45, "cao": -0.1, "co": 0.32},
+  {"khoi": "blue_ice", "lech": 1.2, "cao": -1.9, "co": 0.35}
+ ],
+ "chieu": [
+  {
+   "ten": "Phi Thẳng",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"lan": 2, "dai": 18, "rong": 1.4, "toc": 1.35},
+   "dau_hieu": "ngựa cào vó, một đường băng mảnh kẻ thẳng tới chân người chơi, phi hai lượt"
+  },
+  {
+   "ten": "Vó Đóng Băng",
+   "modun": "vung",
+   "gd": 1,
+   "di": true,
+   "st": 3.0,
+   "so": {"so": 3, "ban_kinh": 2, "lau": 140},
+   "hieu_ung": "slowness:40:0",
+   "dau_hieu": "ba dấu vó trắng in xuống sàn rồi đóng thành vũng băng ở lại"
+  },
+  {
+   "ten": "Lướt Giáo",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 10.0,
+   "so": {"toc": 0.75, "tam": 14},
+   "dau_hieu": "giáo hạ ngang gối, ngựa hí dài rồi một vành lạnh quét vụt ra"
+  },
+  {
+   "ten": "Vòng Vây Sương",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "so": {"trong": 4.5, "ngoai": 18},
+   "dau_hieu": "sương khép từ rìa sân vào, chỉ quanh chân ngựa còn trong"
+  },
+  {
+   "ten": "Tiễn Băng Ba Mũi",
+   "modun": "dan_duoi",
+   "gd": 2,
+   "di": true,
+   "st": 8.0,
+   "so": {"so": 3, "toc": 0.45, "song": 100},
+   "dau_hieu": "ba khối băng treo quanh ngựa rồi bám theo người, chạm tường thì tan"
+  },
+  {
+   "ten": "Giáo Ba Nhịp",
+   "modun": "do_khien",
+   "gd": 2,
+   "di": false,
+   "st": 9.0,
+   "so": {"nhat": 3, "cua": 8},
+   "dau_hieu": "mũi giáo loé ba lần liền, giơ khiên đúng nhịp hoặc lùi xa bốn khối"
+  },
+  {
+   "ten": "Giáo Sương Đánh Úp",
+   "ghep": ["tia_thang", "hien_sau_lung"],
+   "cach_tick": 20,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "so": {},
+   "dau_hieu": "vệt băng toả thẳng ra, rồi ngựa tan vào sương và hiện sau lưng một người"
+  }
+ ],
+ "cach_pha": [{"ma": "du_tuong", "so": {"choang": 90}, "loi": "Đứng trước tường hay cột, đợi ngựa phi tới rồi né ra cho nó đâm sầm vào."}],
+ "luat_san": [{"ma": "tuyet_phu", "so": {"day": 3}}],
+ "loi": {
+  "ra_mat": [
+   "Nghe tiếng vó chưa? Lời chào của ta chỉ có thế.",
+   "Đội kỵ của ta chưa từng quay đầu, kể cả khi trước mặt là biển.",
+   "Bạch mã còn phi thì bãi này còn là của ta. Đuổi cho kịp!"
+  ],
+  "doi_pha": ["Sương xuống rồi. Giờ ngươi chỉ nghe vó, không thấy ngựa đâu."],
+  "thua": ["Ghìm cương thôi... Ngoan, hôm nay mình dừng ở đây.", "Ta phi mãi để khỏi phải ngoái lại. Giờ ngoái được rồi."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Lông Bờm Sương Trắng",
+ "y_tuong": "Nữ tướng cưỡi ngựa xương phi thẳng, vó in thành vũng băng và tuyết dày dần làm chân người chơi nặng đi. Dụ nàng phi vào tường thành là lúc đánh.",
+ "noi_gap": "Sân boss ở Bãi Triều thắp đủ bốn bệ lửa, hoặc lần manh mối boss ẩn Bãi Triều rồi mang lễ vật tới chỗ hẹn",
+ "meo": "Đứng trước tường hay cột, đợi ngựa phi tới rồi né ngang cho nó đâm vào; tuyết dày thì tới gần lửa."
+}

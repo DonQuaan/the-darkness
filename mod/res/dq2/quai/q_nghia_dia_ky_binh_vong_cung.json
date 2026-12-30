@@ -1,0 +1,18 @@
+{
+ "ma": "q_nghia_dia_ky_binh_vong_cung",
+ "ten": "Du Kỵ Vòng Vây",
+ "loai": "thu_dich",
+ "vung": "nghia_dia",
+ "he": "loi",
+ "than": "zombie_horse",
+ "chi_so": {"mau": 32, "danh": 5, "danh_phep": true, "toc": 1.11, "co": 1.14},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 10}}, {"ma": "rinh_sau", "so": {"gay": 0.8, "tam": 10}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Yên Da Mục", "Bờm Ngựa Tro"],
+ "y_tuong": "Nó giữ khoảng cách và chỉ áp sát khi thấy lưng bạn. Hãy quay mặt về phía nó, đừng để nó vòng ra sau lưng.",
+ "diem_yeu": "Bạn nhìn thẳng vào nó thì nó đứng im, cứ giữ mắt mà tiến lại.",
+ "noi_gap": "Đồng cỏ quanh gò mộ tướng sĩ, lúc trăng lên"
+}

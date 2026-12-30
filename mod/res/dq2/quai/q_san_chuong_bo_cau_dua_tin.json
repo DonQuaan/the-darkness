@@ -1,0 +1,18 @@
+{
+ "ma": "q_san_chuong_bo_cau_dua_tin",
+ "ten": "Vẹt Báo Hồi",
+ "loai": "hien",
+ "vung": "san_chuong",
+ "he": "loi",
+ "than": "parrot",
+ "chi_so": {"mau": 12, "danh": 0, "danh_phep": false, "toc": 0.9, "co": 1.06},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Lông Vũ Đồng Sắc"],
+ "y_tuong": "Nó đi theo người chơi và tự giữ khoảng cách: tiến lại khi bị lạc quá xa, lùi khi có ai đuổi sát. Nó là bạn đồng hành cho vui, không đánh nhau, chỉ cần để ý đừng để nó đứng giữa trận.",
+ "diem_yeu": "Máu rất thấp và không biết đánh, chỉ vài nhát là nó bay mất, nên giữ nó ở sau lưng người chơi.",
+ "noi_gap": "Tổ trên đỉnh tháp chuông đổ ở rìa Sân Chuông, lúc không có raid"
+}

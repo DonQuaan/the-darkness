@@ -1,0 +1,18 @@
+{
+ "ma": "q_nghia_dia_tuong_dong_ho_trai",
+ "ten": "Hộ Vệ Bia Trận",
+ "loai": "hien",
+ "vung": "nghia_dia",
+ "he": "tich",
+ "than": "iron_golem",
+ "chi_so": {"mau": 17, "danh": 0, "danh_phep": false, "toc": 0.9, "co": 0.98},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.03}}, {"ma": "theo_dan", "so": {"ban_kinh": 8, "gay": 0.05}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Mảnh Bia Khắc Tên"],
+ "y_tuong": "Nó canh đúng bên bia tử sĩ và không rời xa; bị kéo đi thì nó quay về chỗ, được yên thì hồi máu.",
+ "diem_yeu": "Đánh trả rất yếu, đi xa bia là nó chỉ lo quay về.",
+ "noi_gap": "Nằm đổ cạnh bia tử sĩ giữa bãi chiến địa, mọi giờ"
+}

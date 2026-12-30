@@ -1,0 +1,40 @@
+{
+ "ma": "t05_1",
+ "ten": "Bể Nuôi Thú Biển",
+ "mat_bang": "t05",
+ "bien_the": 1,
+ "vung": "bien_sau",
+ "kieu": "o_quai",
+ "tham_so": {
+  "so_do": "ngu",
+  "so_o": 5,
+  "mai": "vom",
+  "ban_kinh": 15,
+  "cao_tuong": 4,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_bien_sau_cua_rong",
+  "q_bien_sau_phu_neo",
+  "q_bien_sau_gau_troi_bang",
+  "q_bien_sau_ho_ve_den"
+ ],
+ "viec": "Dọn ba lượt thú dữ sổng ra giữa các bể, lượt cuối có con đầu đàn; lách vào lồng vòm khi cần thở.",
+ "su": "Năm chiếc lồng vòm vẫn quay cửa về một cột đèn, song đồng xanh rì vì muối. Ở bể phía bắc, vách sau bị phá từ trong ra.",
+ "moc": {
+  "be": [
+   [21, 1, 31],
+   [13, 1, 25],
+   [29, 1, 25]
+  ],
+  "ruong": [
+   [18, 1, 5],
+   [32, 1, 37]
+  ],
+  "cua": [
+   [21, 1, 38]
+  ]
+ },
+ "kich_thuoc": [43, 27, 42]
+}

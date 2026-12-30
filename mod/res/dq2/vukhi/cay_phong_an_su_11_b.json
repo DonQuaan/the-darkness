@@ -1,0 +1,18 @@
+{
+ "ma": "cay_phong_an_su_11_b",
+ "ten": "Lưỡi Hái Rạng Đông",
+ "loai": "cay",
+ "vai": "phong_an_su",
+ "bac": 11,
+ "nhanh": "b",
+ "he": "huyet",
+ "nen": "netherite_sword",
+ "hinh": "runeforged:ruby_scythe",
+ "danh": 34.8,
+ "toc": 1.1,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dong_cung", "so": {"moi": 6, "lau": 41}}, {"ma": "vung_he", "so": {"ban_kinh": 3.409, "he": 0.311, "lau": 110, "hoi": 159}}],
+ "mo_ta": ["Lưỡi hái ruby rực lên lúc bình minh, cắt đứt đường lui của kẻ địch. Đến đây thì không ai còn chạy kịp."],
+ "nguon": {"lo_ren": "cay_phong_an_su_10_b"}
+}

@@ -1,0 +1,20 @@
+{
+ "ma": "vet_thuong_sau",
+ "cc": "CC-011",
+ "ten": "Vết thương sâu",
+ "nhom": "Chiến đấu và trạng thái",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcVetThuongSau",
+ "so": {
+  "nguong": 0.35,
+  "phan": 0.5,
+  "tran": 0.4,
+  "bang": 3,
+  "bang_dong_doi": 2,
+  "lua_moi_giay": 1,
+  "yen": 160,
+  "hoi_bang": 100
+ },
+ "mo_ta": "Một đòn của quái lấy từ hơn một phần ba máu thì cắt tạm một phần máu tối đa, chỉ liền lại khi được băng bằng giấy hoặc nghỉ bên lửa trại.",
+ "cach_choi": "Thấy máu tối đa hụt đi thì lùi ra: cúi người cầm giấy bấm chuột phải để băng, hoặc đứng cạnh lửa trại cho tới khi liền. Băng cho đồng đội đứng sát được gấp đôi, Tế Tư băng còn khéo hơn."
+}

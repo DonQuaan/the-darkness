@@ -1,0 +1,18 @@
+{
+ "ma": "q_the_end_linh_gac_cong",
+ "ten": "Người Giữ Cổng Rỗng",
+ "loai": "thu_dich",
+ "vung": "the_end",
+ "he": "tich",
+ "than": "wither_skeleton",
+ "chi_so": {"mau": 32, "danh": 5, "danh_phep": false, "toc": 0.97, "co": 1.14},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.03}}, {"ma": "hut_mau", "so": {"phan": 0.3}}],
+ "mac": {"CHEST": {"mon": "leather_chestplate", "nhuom": "2B2B2B"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Chìa Đá Cổng", "Xương Đen Cổ"],
+ "y_tuong": "Hắn luôn đứng quanh cổng dịch chuyển và hồi máu ở đó, còn đòn đánh trúng thì hút lại một phần máu. Phải dụ hắn ra xa cổng rồi mới dứt điểm.",
+ "diem_yeu": "Bị dụ ra quá xa chỗ canh thì nó chạy về trước, nên phải đánh dứt điểm lúc nó còn ở ngoài.",
+ "noi_gap": "Cạnh các cổng dịch chuyển ở đảo ngoài."
+}

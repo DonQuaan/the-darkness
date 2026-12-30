@@ -1,0 +1,41 @@
+{
+ "ma": "o12_6",
+ "ten": "Năm Giếng Cát",
+ "mat_bang": "o12",
+ "bien_the": 6,
+ "vung": "sa_mac",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "hoa_thi",
+  "nhanh": 5,
+  "tang": 1,
+  "gian": "tay_quay",
+  "cao": 13
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_sa_mac_keo_linh_xa",
+  "q_sa_mac_cho_hoang_do",
+  "q_sa_mac_nhen_bay_cat",
+  "q_sa_mac_thay_cau_nang"
+ ],
+ "viec": "Đánh tan ba lượt quái tràn về từ năm rãnh đào, lượt cuối có con đầu đàn; rãnh nào cũng là lối rút khi bị ép ở giữa.",
+ "su": "Năm giếng cùng đào mà chỉ bốn gầu được kéo lên. Cạnh tời thứ năm còn bình nước đậy kín, chưa ai quay lại uống.",
+ "moc": {
+  "be": [
+   [25, 1, 25],
+   [45, 1, 20],
+   [5, 1, 20]
+  ],
+  "ruong": [
+   [25, 1, 2],
+   [47, 1, 18],
+   [3, 1, 18]
+  ],
+  "cua": [
+   [25, 4, 48]
+  ]
+ },
+ "kich_thuoc": [51, 23, 49],
+ "chim": 3
+}

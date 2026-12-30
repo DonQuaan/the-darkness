@@ -1,0 +1,12 @@
+{
+ "ma": "tui_xao_doi_hinh_quai",
+ "cc": "CC-089",
+ "ten": "Túi xáo đội hình quái",
+ "nhom": "Raid và phòng thủ căn cứ",
+ "loai": "du_lieu",
+ "trong_he": "raid2",
+ "tep": "mod/src/dq2raid/SoanDot.java",
+ "so": {},
+ "mo_ta": "Raid rút chiến dịch, hệ, sân, chủ đề quái và trùm từ túi nhớ các trận trước, trùm không lặp trong năm trận.",
+ "cach_choi": "Đầu mỗi đợt đọc dòng báo chủ đề để biết phải nấp, xông hay đứng tụ lại, rồi đổi cách đánh theo nó. Hệ của trận chiếm hơn nửa bầy quái, nên cầm vũ khí khắc hệ ấy thì đỡ vất vả hẳn."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_bai_trieu_cung_cho_trieu",
+ "ten": "Cung Thủ Đợi Triều",
+ "loai": "thu_dich",
+ "vung": "bai_trieu",
+ "he": "trieu",
+ "than": "bogged",
+ "chi_so": {"mau": 30, "danh": 7, "danh_phep": false, "toc": 1.04, "co": 1.06},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}, {"ma": "canh_giu", "so": {"ban_kinh": 12, "hoi": 0.02}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "4F5B3A"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Dây Cung Tẩm Muối", "Mũi Tên Rỉ"],
+ "y_tuong": "Nó đứng trên mặt thành chìm và giữ khoảng cách, bắn xuống người băng qua; phải nấp sau tường đổ, chặn đường lùi của nó rồi mới tiến.",
+ "diem_yeu": "Lùi ngay khi bị áp sát nên phải chặn đường lùi trước khi tiến vào.",
+ "noi_gap": "Trên mặt thành chìm, mạnh nhất lúc triều lên."
+}

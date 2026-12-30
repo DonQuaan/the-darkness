@@ -1,0 +1,18 @@
+{
+ "ma": "cay_tien_thu_09_b",
+ "ten": "Liên Nỏ Tinh Hoả",
+ "loai": "cay",
+ "vai": "tien_thu",
+ "bac": 9,
+ "nhanh": "b",
+ "he": "suong",
+ "nen": "crossbow",
+ "hinh": "weaponsexpanded:chain_crossbow",
+ "danh": 29.1,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "phan_doi", "so": {"he": 0.607, "tam": 5.455}}, {"ma": "ket_lieu", "so": {"nguong": 0.273, "he": 0.63}}],
+ "mo_ta": ["Liên nỏ tinh hoả dây xích, mỗi phát bắn ra là một chuỗi tia sáng nhỏ."],
+ "nguon": {"lo_ren": "cay_tien_thu_08_b"}
+}

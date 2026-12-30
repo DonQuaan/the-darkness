@@ -1,0 +1,64 @@
+{
+ "ma": "bai_trieu_thuong_luong",
+ "ten": "Thú Ngà Bãi Cọc",
+ "danh_hieu": "Kẻ Gác Cửa Sông",
+ "hang": "B",
+ "vung": "bai_trieu",
+ "he": "trieu",
+ "than": "hoglin",
+ "kieu": "BO",
+ "chi_so": {"mau": 1320, "giap": 8, "chem": 9, "chem_phep": false, "toc_do": 0.3, "co": 1.8, "so_gd": 2, "nghi": 40},
+ "nhip": "don_dap",
+ "rgb": "29B6F6",
+ "thanh": "BLUE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "bone_block", "lech": 1.0, "cao": -0.1, "co": 0.34},
+  {"khoi": "stripped_mangrove_log", "lech": 0.8, "cao": 0.45, "co": 0.28},
+  {"khoi": "mud", "lech": 0.95, "cao": -0.5, "co": 0.45}
+ ],
+ "chieu": [
+  {
+   "ten": "Lao Bùn",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"lan": 2, "dai": 17, "rong": 1.6, "toc": 1.2},
+   "dau_hieu": "nó cúi đầu cào đất, bùn văng ngược thành một vệt thẳng",
+   "hieu_ung": "slowness:40:0"
+  },
+  {"ten": "Hất Ngà", "modun": "do_khien", "gd": 1, "di": false, "st": 10, "so": {"nhat": 1, "cua": 9}, "dau_hieu": "đầu hạ sát đất, gầm một tiếng ngắn"},
+  {"ten": "Quẫy Bùn", "modun": "song", "gd": 1, "di": false, "st": 9, "so": {"tam": 14, "toc": 0.55}, "dau_hieu": "thân nó xoay nửa vòng, nước cuộn thấp quanh chân"},
+  {
+   "ten": "Phun Nước Đục",
+   "modun": "vung",
+   "gd": 2,
+   "di": true,
+   "st": 3,
+   "so": {"ban_kinh": 3.5, "lau": 110, "so": 3},
+   "dau_hieu": "hai má phồng to, những vũng sẫm loang ra trên bùn"
+  },
+  {
+   "ten": "Trườn Vòng Siết",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"trong": 4.5, "ngoai": 17},
+   "dau_hieu": "nó quật đuôi, vành nước đục dựng lên ngoài xa, sát chân nó thì lặng"
+  }
+ ],
+ "cach_pha": [{"ma": "du_tuong", "so": {"choang": 100}, "loi": "Đứng trước cọc hoặc vách, chờ nó lao rồi né ngang: nó húc kẹt ngà và choáng."}],
+ "luat_san": [{"ma": "nuoc_dang", "so": {"cao": 2}}],
+ "loi": {
+  "ra_mat": ["(Móng nó cào xuống bùn. Cả bãi cọc ngầm rung theo.)", "(Cặp ngà còn vướng một mẩu mạn thuyền đã mục.)", "(Nó đứng chắn giữa cửa sông và khịt mũi: lối này đóng.)"],
+  "doi_pha": ["(Triều dâng quá khuỷu. Nó lắc đầu, nước đục tung trắng cửa sông.)"],
+  "thua": ["(Nó gục đầu bên hàng cọc, để nước triều phủ dần qua lưng.)", "(Cửa sông im. Lần đầu sau nhiều mùa, thuyền có thể đi qua.)"]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Ngà Bãi Cọc",
+ "y_tuong": "Con thú gác cửa sông chỉ biết lao thẳng. Người chơi đứng sát cọc hay vách, đợi nó cúi đầu rồi né ngang cho nó tự húc kẹt ngà, trong lúc nước triều cứ dâng.",
+ "noi_gap": "Sân boss vùng Bãi Triều trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đừng chạy giữa bãi trống. Đứng ngay trước cọc, né sang bên khi vệt bùn hiện ra."
+}

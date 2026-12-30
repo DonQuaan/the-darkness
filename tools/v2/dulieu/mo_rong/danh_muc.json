@@ -1,0 +1,1825 @@
+{
+ "boss": {
+  "the_end_tu_thu": {
+   "tep": "boss-en-hu-khong",
+   "ten": "Tứ Thủ Di Sơn",
+   "hang": "B",
+   "vung": "the_end",
+   "than": "enderman"
+  },
+  "the_end_van_mon": {
+   "tep": "boss-en-hu-khong",
+   "ten": "Vạn Môn Phu Nhân",
+   "hang": "A",
+   "vung": "the_end",
+   "than": "illusioner"
+  },
+  "the_end_thien_nghi": {
+   "tep": "boss-en-hu-khong",
+   "ten": "Thiên Nghi Lưỡng Cực",
+   "hang": "A",
+   "vung": "the_end",
+   "than": "breeze"
+  },
+  "the_end_luc_dien": {
+   "tep": "boss-en-hu-khong",
+   "ten": "Lục Diện Thiên Cơ",
+   "hang": "A",
+   "vung": "the_end",
+   "than": "iron_golem"
+  },
+  "the_end_vo_anh": {
+   "tep": "boss-en-hu-khong",
+   "ten": "Vô Ảnh Cự Nhân",
+   "hang": "A",
+   "vung": "the_end",
+   "than": "giant"
+  },
+  "the_end_thai_hu": {
+   "tep": "boss-en-hu-khong",
+   "ten": "Thái Hư Vạn Hình",
+   "hang": "A",
+   "vung": "the_end",
+   "than": "ghast"
+  },
+  "the_end_ngu_dien": {
+   "tep": "boss-en-rong",
+   "ten": "Ngũ Diện Thiên Long Mẫu",
+   "hang": "S",
+   "vung": "the_end",
+   "than": "ghast"
+  },
+  "the_end_van_duc": {
+   "tep": "boss-en-rong",
+   "ten": "Vạn Dực Triều",
+   "hang": "A",
+   "vung": "the_end",
+   "than": "phantom"
+  },
+  "long_dat_that_quang": {
+   "tep": "boss-en-rong",
+   "ten": "Thất Quang Tinh Long",
+   "hang": "A",
+   "vung": "long_dat",
+   "than": "ravager"
+  },
+  "san_chuong_van_thuong": {
+   "tep": "boss-en-rong",
+   "ten": "Vân Thương Long Kỵ",
+   "hang": "B",
+   "vung": "san_chuong",
+   "than": "phantom"
+  },
+  "the_end_song_mon": {
+   "tep": "boss-en-thanh-end",
+   "ten": "Song Môn Thần",
+   "hang": "A",
+   "vung": "the_end",
+   "than": "wither_skeleton"
+  },
+  "the_end_dai_cong_tuong": {
+   "tep": "boss-en-thanh-end",
+   "ten": "Đại Công Tượng Vô Danh",
+   "hang": "A",
+   "vung": "the_end",
+   "than": "giant"
+  },
+  "the_end_nguyet_nga": {
+   "tep": "boss-en-thanh-end",
+   "ten": "Nguyệt Ngà Hoàng Hậu",
+   "hang": "A",
+   "vung": "the_end",
+   "than": "vex"
+  },
+  "the_end_vo_ngon": {
+   "tep": "boss-en-thanh-end",
+   "ten": "Vô Ngôn Đại Thủ Thư",
+   "hang": "A",
+   "vung": "the_end",
+   "than": "illusioner"
+  },
+  "the_end_vo_cang": {
+   "tep": "boss-en-thanh-end",
+   "ten": "Vô Cảng Hạm",
+   "hang": "A",
+   "vung": "the_end",
+   "than": "ghast"
+  },
+  "the_end_huyen_nhan": {
+   "tep": "boss-en-thanh-end",
+   "ten": "Huyền Nhãn Đế",
+   "hang": "S",
+   "vung": "the_end",
+   "than": "enderman"
+  },
+  "the_end_van_thiet": {
+   "tep": "boss-en-tinh-tu",
+   "ten": "Vẫn Thiết Cự Linh",
+   "hang": "B",
+   "vung": "the_end",
+   "than": "iron_golem"
+  },
+  "the_end_nhi_thap": {
+   "tep": "boss-en-tinh-tu",
+   "ten": "Nhị Thập Bát Tú",
+   "hang": "A",
+   "vung": "the_end",
+   "than": "phantom"
+  },
+  "san_chuong_thoi_luan": {
+   "tep": "boss-en-tinh-tu",
+   "ten": "Thời Luân Cổ Chung",
+   "hang": "A",
+   "vung": "san_chuong",
+   "than": "iron_golem"
+  },
+  "sa_mac_hac_nhat": {
+   "tep": "boss-en-tinh-tu",
+   "ten": "Hắc Nhật Kim Ô",
+   "hang": "A",
+   "vung": "sa_mac",
+   "than": "ghast"
+  },
+  "the_end_vinh_da": {
+   "tep": "boss-en-tinh-tu",
+   "ten": "Vĩnh Dạ",
+   "hang": "S",
+   "vung": "the_end",
+   "than": "giant"
+  },
+  "nether_xich_cu_linh": {
+   "tep": "boss-ne-dung-nham",
+   "ten": "Xích Cự Linh",
+   "hang": "S",
+   "vung": "nether",
+   "than": "iron_golem"
+  },
+  "nether_cuu_chuyen_thiet_lo": {
+   "tep": "boss-ne-dung-nham",
+   "ten": "Cửu Chuyển Thiết Lô",
+   "hang": "A",
+   "vung": "nether",
+   "than": "iron_golem"
+  },
+  "nether_hong_lien_vu_co": {
+   "tep": "boss-ne-dung-nham",
+   "ten": "Hồng Liên Vũ Cơ",
+   "hang": "A",
+   "vung": "nether",
+   "than": "blaze"
+  },
+  "nether_chuc_long": {
+   "tep": "boss-ne-dung-nham",
+   "ten": "Chúc Long",
+   "hang": "A",
+   "vung": "nether",
+   "than": "ravager"
+  },
+  "nether_hoa_son_quy": {
+   "tep": "boss-ne-lai-tao",
+   "ten": "Hoả Sơn Quy",
+   "hang": "B",
+   "vung": "nether",
+   "than": "turtle"
+  },
+  "nether_tam_hon_thap": {
+   "tep": "boss-ne-lai-tao",
+   "ten": "Tam Hồn Tháp",
+   "hang": "B",
+   "vung": "nether",
+   "than": "strider"
+  },
+  "nether_dung_linh_thien_bien": {
+   "tep": "boss-ne-lai-tao",
+   "ten": "Dung Linh Thiên Biến",
+   "hang": "A",
+   "vung": "nether",
+   "than": "zoglin"
+  },
+  "nether_van_ly_hanh_gia": {
+   "tep": "boss-ne-lai-tao",
+   "ten": "Vạn Lý Hành Giả",
+   "hang": "A",
+   "vung": "nether",
+   "than": "ravager"
+  },
+  "nether_dang_van_mau": {
+   "tep": "boss-ne-lai-tao",
+   "ten": "Đăng Vân Mẫu",
+   "hang": "A",
+   "vung": "nether",
+   "than": "happy_ghast"
+  },
+  "nether_van_hinh_ma_ton": {
+   "tep": "boss-ne-lai-tao",
+   "ten": "Vạn Hình Ma Tôn",
+   "hang": "A",
+   "vung": "nether",
+   "than": "giant"
+  },
+  "nether_vong_xuyen": {
+   "tep": "boss-ne-linh-hon",
+   "ten": "Vong Xuyên Đế Quân",
+   "hang": "S",
+   "vung": "nether",
+   "than": "giant"
+  },
+  "nether_van_mau": {
+   "tep": "boss-ne-linh-hon",
+   "ten": "Vân Mẫu Bạch Lệ",
+   "hang": "A",
+   "vung": "nether",
+   "than": "happy_ghast"
+  },
+  "nether_van_tan": {
+   "tep": "boss-ne-linh-hon",
+   "ten": "Vạn Tán Lão Tổ",
+   "hang": "A",
+   "vung": "nether",
+   "than": "iron_golem"
+  },
+  "nether_con_cot": {
+   "tep": "boss-ne-linh-hon",
+   "ten": "Côn Cốt Cổ Hải",
+   "hang": "A",
+   "vung": "nether",
+   "than": "skeleton_horse"
+  },
+  "nether_lam_giac": {
+   "tep": "boss-ne-linh-hon",
+   "ten": "Lam Giác Tiên Lộc",
+   "hang": "B",
+   "vung": "nether",
+   "than": "horse"
+  },
+  "nether_song_giao": {
+   "tep": "boss-ne-linh-hon",
+   "ten": "Xích Lam Song Giao",
+   "hang": "B",
+   "vung": "nether",
+   "than": "axolotl"
+  },
+  "nether_co_loi": {
+   "tep": "boss-ne-quan-doan",
+   "ten": "Cổ Lôi",
+   "hang": "B",
+   "vung": "nether",
+   "than": "zombified_piglin"
+  },
+  "nether_hac_ky": {
+   "tep": "boss-ne-quan-doan",
+   "ten": "Hắc Kỳ Thiên Tướng",
+   "hang": "A",
+   "vung": "nether",
+   "than": "wither_skeleton"
+  },
+  "nether_kim_lang": {
+   "tep": "boss-ne-quan-doan",
+   "ten": "Kim Lăng Đại Soái",
+   "hang": "A",
+   "vung": "nether",
+   "than": "piglin_brute"
+  },
+  "nether_uat_luy_quan": {
+   "tep": "boss-ne-quan-doan",
+   "ten": "Uất Luỹ Quan",
+   "hang": "A",
+   "vung": "nether",
+   "than": "iron_golem"
+  },
+  "nether_van_cot": {
+   "tep": "boss-ne-quan-doan",
+   "ten": "Vạn Cốt Đế Vương",
+   "hang": "A",
+   "vung": "nether",
+   "than": "stray"
+  },
+  "nether_bat_da_thanh": {
+   "tep": "boss-ne-quan-doan",
+   "ten": "Bất Dạ Thành",
+   "hang": "S",
+   "vung": "nether",
+   "than": "ravager"
+  },
+  "rung_dam_ngac_cong": {
+   "tep": "boss-ow-bien-sau",
+   "ten": "Ngạc Công Cõng Đầm",
+   "hang": "B",
+   "vung": "rung_dam",
+   "than": "sniffer"
+  },
+  "nui_bang_cuc_quang_mau": {
+   "tep": "boss-ow-bien-sau",
+   "ten": "Cực Quang Mẫu",
+   "hang": "B",
+   "vung": "nui_bang",
+   "than": "ghast"
+  },
+  "bai_trieu_kim_quy": {
+   "tep": "boss-ow-bien-sau",
+   "ten": "Kim Quy Lão Tổ",
+   "hang": "A",
+   "vung": "bai_trieu",
+   "than": "turtle"
+  },
+  "bai_trieu_lau_thuyen": {
+   "tep": "boss-ow-bien-sau",
+   "ten": "Lâu Thuyền Ô Long",
+   "hang": "A",
+   "vung": "bai_trieu",
+   "than": "ravager"
+  },
+  "bien_sau_ngu_tinh": {
+   "tep": "boss-ow-bien-sau",
+   "ten": "Ngư Tinh",
+   "hang": "A",
+   "vung": "bien_sau",
+   "than": "dolphin"
+  },
+  "bien_sau_thuy_tinh": {
+   "tep": "boss-ow-bien-sau",
+   "ten": "Thuỷ Tinh",
+   "hang": "A",
+   "vung": "bien_sau",
+   "than": "giant"
+  },
+  "nui_bang_tuong_vuong": {
+   "tep": "boss-ow-dai-ngan",
+   "ten": "Băng Nguyên Tượng Vương",
+   "hang": "S",
+   "vung": "nui_bang",
+   "than": "ravager"
+  },
+  "nui_bang_tru_troi": {
+   "tep": "boss-ow-dai-ngan",
+   "ten": "Thần Trụ Trời",
+   "hang": "S",
+   "vung": "nui_bang",
+   "than": "giant"
+  },
+  "sa_mac_truong_xa": {
+   "tep": "boss-ow-dai-ngan",
+   "ten": "Sa Thành Trường Xà",
+   "hang": "A",
+   "vung": "sa_mac",
+   "than": "sniffer"
+  },
+  "rung_dam_loc_vuong": {
+   "tep": "boss-ow-dai-ngan",
+   "ten": "Đại Ngàn Lộc Vương",
+   "hang": "A",
+   "vung": "rung_dam",
+   "than": "goat"
+  },
+  "long_dat_ngoc_nhai": {
+   "tep": "boss-ow-dai-ngan",
+   "ten": "Ngọc Nhai Thạch Long",
+   "hang": "B",
+   "vung": "long_dat",
+   "than": "polar_bear"
+  },
+  "sa_mac_van_nham": {
+   "tep": "boss-ow-thien-tuong",
+   "ten": "Vẫn Nham",
+   "hang": "B",
+   "vung": "sa_mac",
+   "than": "ravager"
+  },
+  "san_chuong_thien_cau": {
+   "tep": "boss-ow-thien-tuong",
+   "ten": "Thiên Cẩu",
+   "hang": "A",
+   "vung": "san_chuong",
+   "than": "wolf"
+  },
+  "bai_trieu_thai_am_nguyet_hau": {
+   "tep": "boss-ow-thien-tuong",
+   "ten": "Thái Âm Nguyệt Hậu",
+   "hang": "A",
+   "vung": "bai_trieu",
+   "than": "illusioner"
+  },
+  "nui_bang_con_bang": {
+   "tep": "boss-ow-thien-tuong",
+   "ten": "Côn Bằng",
+   "hang": "A",
+   "vung": "nui_bang",
+   "than": "phantom"
+  },
+  "bien_sau_vu_de_thang_long": {
+   "tep": "boss-ow-thien-tuong",
+   "ten": "Vũ Đế Thăng Long",
+   "hang": "S",
+   "vung": "bien_sau",
+   "than": "phantom"
+  },
+  "san_chuong_than_co": {
+   "tep": "boss-ow-vuong-trieu",
+   "ten": "Thần Cơ Hoả Thú",
+   "hang": "B",
+   "vung": "san_chuong",
+   "than": "sniffer"
+  },
+  "phe_tich_dia_long": {
+   "tep": "boss-ow-vuong-trieu",
+   "ten": "Địa Long Thiết Kỵ",
+   "hang": "B",
+   "vung": "phe_tich",
+   "than": "ravager"
+  },
+  "long_dat_xich_thach": {
+   "tep": "boss-ow-vuong-trieu",
+   "ten": "Xích Thạch Công Thần",
+   "hang": "A",
+   "vung": "long_dat",
+   "than": "iron_golem"
+  },
+  "sa_mac_chien_tuong": {
+   "tep": "boss-ow-vuong-trieu",
+   "ten": "Vạn Quân Chiến Tượng",
+   "hang": "A",
+   "vung": "sa_mac",
+   "than": "ravager"
+  },
+  "rung_dam_bach_linh": {
+   "tep": "boss-ow-vuong-trieu",
+   "ten": "Bách Linh Dung Hợp",
+   "hang": "A",
+   "vung": "rung_dam",
+   "than": "polar_bear"
+  }
+ },
+ "khuon_ky": [
+  {
+   "ma": "ky_the_end_van_mon",
+   "lop": "dqboss.MdKyTheEndVanMon",
+   "boss": "the_end_van_mon",
+   "tep": "boss-en-hu-khong",
+   "ten": "Dệt Cổng",
+   "chieu": "Dệt Cổng",
+   "khuon_tam": [
+    "hien_sau_lung"
+   ],
+   "goi": "mr-ky-01"
+  },
+  {
+   "ma": "ky_the_end_thien_nghi",
+   "lop": "dqboss.MdKyTheEndThienNghi",
+   "boss": "the_end_thien_nghi",
+   "tep": "boss-en-hu-khong",
+   "ten": "Lật Trời",
+   "chieu": "Lật Trời",
+   "khuon_tam": [
+    "cao_thap"
+   ],
+   "goi": "mr-ky-01"
+  },
+  {
+   "ma": "ky_the_end_luc_dien",
+   "lop": "dqboss.MdKyTheEndLucDien",
+   "boss": "the_end_luc_dien",
+   "tep": "boss-en-hu-khong",
+   "ten": "Giải Khối",
+   "chieu": "Giải Khối",
+   "khuon_tam": [
+    "moc_no"
+   ],
+   "goi": "mr-ky-01"
+  },
+  {
+   "ma": "ky_the_end_vo_anh",
+   "lop": "dqboss.MdKyTheEndVoAnh",
+   "boss": "the_end_vo_anh",
+   "tep": "boss-en-hu-khong",
+   "ten": "Vết Đứng",
+   "chieu": "Vết Đứng",
+   "khuon_tam": [
+    "guong_nguoi"
+   ],
+   "goi": "mr-ky-02"
+  },
+  {
+   "ma": "ky_the_end_thai_hu",
+   "lop": "dqboss.MdKyTheEndThaiHu",
+   "boss": "the_end_thai_hu",
+   "tep": "boss-en-hu-khong",
+   "ten": "Khép Hình",
+   "chieu": "Khép Hình",
+   "khuon_tam": [
+    "he_khien"
+   ],
+   "goi": "mr-ky-02"
+  },
+  {
+   "ma": "ky_the_end_ngu_dien",
+   "lop": "dqboss.MdKyTheEndNguDien",
+   "boss": "the_end_ngu_dien",
+   "tep": "boss-en-rong",
+   "ten": "Đầu Bắn Đầu",
+   "chieu": "Đầu Bắn Đầu",
+   "khuon_tam": [
+    "tra_dan"
+   ],
+   "goi": "mr-ky-03"
+  },
+  {
+   "ma": "ky_the_end_ngu_dien_hop_xuong",
+   "lop": "dqboss.MdKyTheEndNguDienHopXuong",
+   "boss": "the_end_ngu_dien",
+   "tep": "boss-en-rong",
+   "ten": "Hợp Xướng Năm Giọng",
+   "chieu": "Hợp Xướng",
+   "khuon_tam": [
+    "an_toan",
+    "ban_loat"
+   ],
+   "goi": "mr-ky-03"
+  },
+  {
+   "ma": "ky_the_end_van_duc",
+   "lop": "dqboss.MdKyTheEndVanDuc",
+   "boss": "the_end_van_duc",
+   "tep": "boss-en-rong",
+   "ten": "Bay Cùng Bầy",
+   "chieu": "Nhập Bầy",
+   "khuon_tam": [
+    "guong_nguoi"
+   ],
+   "goi": "mr-ky-03"
+  },
+  {
+   "ma": "ky_long_dat_that_quang",
+   "lop": "dqboss.MdKyLongDatThatQuang",
+   "boss": "long_dat_that_quang",
+   "tep": "boss-en-rong",
+   "ten": "Bẻ Tia Thắp Trụ",
+   "chieu": "Chiết Quang",
+   "khuon_tam": [
+    "tia_thang",
+    "chiu_chung"
+   ],
+   "goi": "mr-ky-02"
+  },
+  {
+   "ma": "ky_the_end_song_mon",
+   "lop": "dqboss.MdKyTheEndSongMon",
+   "boss": "the_end_song_mon",
+   "tep": "boss-en-thanh-end",
+   "ten": "Ghim Tượng",
+   "chieu": "Hợp Môn",
+   "khuon_tam": [
+    "lao"
+   ],
+   "goi": "mr-ky-05"
+  },
+  {
+   "ma": "ky_the_end_dai_cong_tuong",
+   "lop": "dqboss.MdKyTheEndDaiCongTuong",
+   "boss": "the_end_dai_cong_tuong",
+   "tep": "boss-en-thanh-end",
+   "ten": "Đập Chân Tháp",
+   "chieu": "Kéo Sập Tháp",
+   "khuon_tam": [
+    "tia_thang",
+    "tra_dan"
+   ],
+   "goi": "mr-ky-04"
+  },
+  {
+   "ma": "ky_the_end_nguyet_nga",
+   "lop": "dqboss.MdKyTheEndNguyetNga",
+   "boss": "the_end_nguyet_nga",
+   "tep": "boss-en-thanh-end",
+   "ten": "Ba Ổ Khoá Song Sắc",
+   "chieu": "Khép Vỏ",
+   "khuon_tam": [
+    "tra_dan"
+   ],
+   "goi": "mr-ky-04"
+  },
+  {
+   "ma": "ky_the_end_vo_ngon",
+   "lop": "dqboss.MdKyTheEndVoNgon",
+   "boss": "the_end_vo_ngon",
+   "tep": "boss-en-thanh-end",
+   "ten": "Luật Trói Người Viết",
+   "chieu": "Ban Luật",
+   "khuon_tam": [
+    "theo_nhip"
+   ],
+   "goi": "mr-ky-04"
+  },
+  {
+   "ma": "ky_the_end_vo_cang",
+   "lop": "dqboss.MdKyTheEndVoCang",
+   "boss": "the_end_vo_cang",
+   "tep": "boss-en-thanh-end",
+   "ten": "Pháo Thuyền Nhà",
+   "chieu": "Đạn Lạc Mạn",
+   "khuon_tam": [
+    "tra_dan"
+   ],
+   "goi": "mr-ky-06"
+  },
+  {
+   "ma": "ky_the_end_huyen_nhan",
+   "lop": "dqboss.MdKyTheEndHuyenNhan",
+   "boss": "the_end_huyen_nhan",
+   "tep": "boss-en-thanh-end",
+   "ten": "Giữ Mắt Bắt Ngọc",
+   "chieu": "Mưa Ngọc",
+   "khuon_tam": [
+    "tra_dan"
+   ],
+   "goi": "mr-ky-05"
+  },
+  {
+   "ma": "ky_the_end_huyen_nhan_hoan_vi",
+   "lop": "dqboss.MdKyTheEndHuyenNhanHoanVi",
+   "boss": "the_end_huyen_nhan",
+   "tep": "boss-en-thanh-end",
+   "ten": "Hoán Vị",
+   "chieu": "Vỗ Tay Hoán Vị",
+   "khuon_tam": [
+    "guong_nguoi"
+   ],
+   "goi": "mr-ky-05"
+  },
+  {
+   "ma": "ky_the_end_nhi_thap",
+   "lop": "dqboss.MdKyTheEndNhiThap",
+   "boss": "the_end_nhi_thap",
+   "tep": "boss-en-tinh-tu",
+   "ten": "Nối Sao",
+   "chieu": "Nối Sao",
+   "khuon_tam": [
+    "tra_dan"
+   ],
+   "goi": "mr-ky-07"
+  },
+  {
+   "ma": "ky_san_chuong_thoi_luan",
+   "lop": "dqboss.MdKySanChuongThoiLuan",
+   "boss": "san_chuong_thoi_luan",
+   "tep": "boss-en-tinh-tu",
+   "ten": "Lùi Một Khắc",
+   "chieu": "Lùi Một Khắc",
+   "khuon_tam": [
+    "guong_nguoi"
+   ],
+   "goi": "mr-ky-06"
+  },
+  {
+   "ma": "ky_sa_mac_hac_nhat",
+   "lop": "dqboss.MdKySaMacHacNhat",
+   "boss": "sa_mac_hac_nhat",
+   "tep": "boss-en-tinh-tu",
+   "ten": "Bóng Đổ",
+   "chieu": "Bóng Đổ",
+   "khuon_tam": [
+    "guong_nguoi"
+   ],
+   "goi": "mr-ky-06"
+  },
+  {
+   "ma": "ky_the_end_vinh_da",
+   "lop": "dqboss.MdKyTheEndVinhDa",
+   "boss": "the_end_vinh_da",
+   "tep": "boss-en-tinh-tu",
+   "ten": "Bàn Cờ Đêm",
+   "chieu": "Tắt Đèn",
+   "khuon_tam": [
+    "mat_den"
+   ],
+   "goi": "mr-ky-07"
+  },
+  {
+   "ma": "ky_the_end_vinh_da_lua",
+   "lop": "dqboss.MdKyTheEndVinhDaLua",
+   "boss": "the_end_vinh_da",
+   "tep": "boss-en-tinh-tu",
+   "ten": "Lửa Truyền Tay",
+   "chieu": "Lửa Truyền Tay",
+   "khuon_tam": [
+    "hau_quan",
+    "mat_den"
+   ],
+   "goi": "mr-ky-07"
+  },
+  {
+   "ma": "ky_nether_xich_cu_linh",
+   "lop": "dqboss.MdKyNetherXichCuLinh",
+   "boss": "nether_xich_cu_linh",
+   "tep": "boss-ne-dung-nham",
+   "ten": "Leo Cánh Tay",
+   "chieu": "Leo Cánh Tay",
+   "khuon_tam": [
+    "moc_no"
+   ],
+   "goi": "mr-ky-08"
+  },
+  {
+   "ma": "ky_nether_xich_cu_linh_nam_tay",
+   "lop": "dqboss.MdKyNetherXichCuLinhNamTay",
+   "boss": "nether_xich_cu_linh",
+   "tep": "boss-ne-dung-nham",
+   "ten": "Nắm Tay",
+   "chieu": "Nắm Tay",
+   "khuon_tam": [
+    "an_toan"
+   ],
+   "goi": "mr-ky-08"
+  },
+  {
+   "ma": "ky_nether_cuu_chuyen_thiet_lo",
+   "lop": "dqboss.MdKyNetherCuuChuyenThietLo",
+   "boss": "nether_cuu_chuyen_thiet_lo",
+   "tep": "boss-ne-dung-nham",
+   "ten": "Cướp Phôi",
+   "chieu": "Rèn",
+   "khuon_tam": [
+    "hau_quan"
+   ],
+   "goi": "mr-ky-08"
+  },
+  {
+   "ma": "ky_nether_hong_lien_vu_co",
+   "lop": "dqboss.MdKyNetherHongLienVuCo",
+   "boss": "nether_hong_lien_vu_co",
+   "tep": "boss-ne-dung-nham",
+   "ten": "Sổ Nghiệp",
+   "chieu": "Sổ Nghiệp",
+   "khuon_tam": [
+    "khien_phan"
+   ],
+   "goi": "mr-ky-09"
+  },
+  {
+   "ma": "ky_nether_chuc_long",
+   "lop": "dqboss.MdKyNetherChucLong",
+   "boss": "nether_chuc_long",
+   "tep": "boss-ne-dung-nham",
+   "ten": "Ngày Đêm Trong Mắt",
+   "chieu": "Mở Mắt, Nhắm Mắt",
+   "khuon_tam": [
+    "quay_mat"
+   ],
+   "goi": "mr-ky-09"
+  },
+  {
+   "ma": "ky_nether_dung_linh_thien_bien",
+   "lop": "dqboss.MdKyNetherDungLinhThienBien",
+   "boss": "nether_dung_linh_thien_bien",
+   "tep": "boss-ne-lai-tao",
+   "ten": "Ép Vỡ Hình",
+   "chieu": "Chọn Hình",
+   "khuon_tam": [
+    "khien_phan"
+   ],
+   "goi": "mr-ky-10"
+  },
+  {
+   "ma": "ky_nether_van_ly_hanh_gia",
+   "lop": "dqboss.MdKyNetherVanLyHanhGia",
+   "boss": "nether_van_ly_hanh_gia",
+   "tep": "boss-ne-lai-tao",
+   "ten": "Trên Lưng Hành Giả",
+   "chieu": "Lắc Lưng",
+   "khuon_tam": [
+    "cuong_phong",
+    "loc_duoi"
+   ],
+   "goi": "mr-ky-10"
+  },
+  {
+   "ma": "ky_nether_dang_van_mau",
+   "lop": "dqboss.MdKyNetherDangVanMau",
+   "boss": "nether_dang_van_mau",
+   "tep": "boss-ne-lai-tao",
+   "ten": "Vào Lòng Đèn",
+   "chieu": "Hai Nơi Một Nhịp",
+   "khuon_tam": [
+    "he_khien"
+   ],
+   "goi": "mr-ky-10"
+  },
+  {
+   "ma": "ky_nether_van_hinh_ma_ton",
+   "lop": "dqboss.MdKyNetherVanHinhMaTon",
+   "boss": "nether_van_hinh_ma_ton",
+   "tep": "boss-ne-lai-tao",
+   "ten": "Tranh Phần",
+   "chieu": "Tranh Phần",
+   "khuon_tam": [
+    "hau_quan"
+   ],
+   "goi": "mr-ky-09"
+  },
+  {
+   "ma": "ky_nether_vong_xuyen",
+   "lop": "dqboss.MdKyNetherVongXuyen",
+   "boss": "nether_vong_xuyen",
+   "tep": "boss-ne-linh-hon",
+   "ten": "Nối Lửa",
+   "chieu": "Nối Lửa",
+   "khuon_tam": [
+    "hau_quan"
+   ],
+   "goi": "mr-ky-11"
+  },
+  {
+   "ma": "ky_nether_vong_xuyen_doan_nguoi",
+   "lop": "dqboss.MdKyNetherVongXuyenDoanNguoi",
+   "boss": "nether_vong_xuyen",
+   "tep": "boss-ne-linh-hon",
+   "ten": "Đoàn Người Về",
+   "chieu": "Đoàn Người Về",
+   "khuon_tam": [
+    "doi_o"
+   ],
+   "goi": "mr-ky-11"
+  },
+  {
+   "ma": "ky_nether_van_mau",
+   "lop": "dqboss.MdKyNetherVanMau",
+   "boss": "nether_van_mau",
+   "tep": "boss-ne-linh-hon",
+   "ten": "Chuyền Lệ",
+   "chieu": "Chuyền Lệ",
+   "khuon_tam": [
+    "tra_dan"
+   ],
+   "goi": "mr-ky-11"
+  },
+  {
+   "ma": "ky_nether_van_tan",
+   "lop": "dqboss.MdKyNetherVanTan",
+   "boss": "nether_van_tan",
+   "tep": "boss-ne-linh-hon",
+   "ten": "Trồng Sân",
+   "chieu": "Trồng Sân",
+   "khuon_tam": [
+    "hau_quan"
+   ],
+   "goi": "mr-ky-12"
+  },
+  {
+   "ma": "ky_nether_con_cot",
+   "lop": "dqboss.MdKyNetherConCot",
+   "boss": "nether_con_cot",
+   "tep": "boss-ne-linh-hon",
+   "ten": "Rã Ráp",
+   "chieu": "Rã Ráp",
+   "khuon_tam": [
+    "moc_no"
+   ],
+   "goi": "mr-ky-12"
+  },
+  {
+   "ma": "ky_nether_hac_ky",
+   "lop": "dqboss.MdKyNetherHacKy",
+   "boss": "nether_hac_ky",
+   "tep": "boss-ne-quan-doan",
+   "ten": "Cờ Đổi Chủ",
+   "chieu": "Cắm Cờ Đen",
+   "khuon_tam": [
+    "vung"
+   ],
+   "goi": "mr-ky-14"
+  },
+  {
+   "ma": "ky_nether_kim_lang",
+   "lop": "dqboss.MdKyNetherKimLang",
+   "boss": "nether_kim_lang",
+   "tep": "boss-ne-quan-doan",
+   "ten": "Sàn Đấu Giá",
+   "chieu": "Trả Giá",
+   "khuon_tam": [
+    "hau_quan"
+   ],
+   "goi": "mr-ky-13"
+  },
+  {
+   "ma": "ky_nether_uat_luy_quan",
+   "lop": "dqboss.MdKyNetherUatLuyQuan",
+   "boss": "nether_uat_luy_quan",
+   "tep": "boss-ne-quan-doan",
+   "ten": "Khép Cửa Hai Thần",
+   "chieu": "Khép Cửa",
+   "khuon_tam": [
+    "song_khep"
+   ],
+   "goi": "mr-ky-13"
+  },
+  {
+   "ma": "ky_nether_van_cot",
+   "lop": "dqboss.MdKyNetherVanCot",
+   "boss": "nether_van_cot",
+   "tep": "boss-ne-quan-doan",
+   "ten": "Nước Pháo Qua Ngòi",
+   "chieu": "Nước Pháo",
+   "khuon_tam": [
+    "moc_no"
+   ],
+   "goi": "mr-ky-13"
+  },
+  {
+   "ma": "ky_nether_bat_da_thanh",
+   "lop": "dqboss.MdKyNetherBatDaThanh",
+   "boss": "nether_bat_da_thanh",
+   "tep": "boss-ne-quan-doan",
+   "ten": "Giăng Xích Quỳ Thành",
+   "chieu": "Giăng Xích",
+   "khuon_tam": [
+    "xich_keo"
+   ],
+   "goi": "mr-ky-14"
+  },
+  {
+   "ma": "ky_nether_bat_da_thanh_ba_van",
+   "lop": "dqboss.MdKyNetherBatDaThanhBaVan",
+   "boss": "nether_bat_da_thanh",
+   "tep": "boss-ne-quan-doan",
+   "ten": "Ba Van Lò",
+   "chieu": "Ngồi Xuống",
+   "khuon_tam": [
+    "vanh_khuyen"
+   ],
+   "goi": "mr-ky-14"
+  },
+  {
+   "ma": "ky_bai_trieu_kim_quy",
+   "lop": "dqboss.MdKyBaiTrieuKimQuy",
+   "boss": "bai_trieu_kim_quy",
+   "tep": "boss-ow-bien-sau",
+   "ten": "Đảo Nghiêng",
+   "chieu": "Đảo Nghiêng",
+   "khuon_tam": [
+    "cuong_phong",
+    "cao_thap"
+   ],
+   "goi": "mr-ky-15"
+  },
+  {
+   "ma": "ky_bai_trieu_lau_thuyen",
+   "lop": "dqboss.MdKyBaiTrieuLauThuyen",
+   "boss": "bai_trieu_lau_thuyen",
+   "tep": "boss-ow-bien-sau",
+   "ten": "Quấn Neo Khoá Cọc",
+   "chieu": "Thả Neo",
+   "khuon_tam": [
+    "xich_keo"
+   ],
+   "goi": "mr-ky-15"
+  },
+  {
+   "ma": "ky_bien_sau_ngu_tinh",
+   "lop": "dqboss.MdKyBienSauNguTinh",
+   "boss": "bien_sau_ngu_tinh",
+   "tep": "boss-ow-bien-sau",
+   "ten": "Đại Nuốt",
+   "chieu": "Đại Nuốt",
+   "khuon_tam": [
+    "hut"
+   ],
+   "goi": "mr-ky-15"
+  },
+  {
+   "ma": "ky_bien_sau_thuy_tinh",
+   "lop": "dqboss.MdKyBienSauThuyTinh",
+   "boss": "bien_sau_thuy_tinh",
+   "tep": "boss-ow-bien-sau",
+   "ten": "Nước Dâng, Núi Cao",
+   "chieu": "Nước Dâng, Núi Cao",
+   "khuon_tam": [
+    "cao_thap"
+   ],
+   "goi": "mr-ky-12"
+  },
+  {
+   "ma": "ky_nui_bang_tuong_vuong",
+   "lop": "dqboss.MdKyNuiBangTuongVuong",
+   "boss": "nui_bang_tuong_vuong",
+   "tep": "boss-ow-dai-ngan",
+   "ten": "Áp Lửa Tan Giáp",
+   "chieu": "Lửa Truyền Tay",
+   "khuon_tam": [
+    "hau_quan"
+   ],
+   "goi": "mr-ky-16"
+  },
+  {
+   "ma": "ky_nui_bang_tuong_vuong_dan",
+   "lop": "dqboss.MdKyNuiBangTuongVuongDan",
+   "boss": "nui_bang_tuong_vuong",
+   "tep": "boss-ow-dai-ngan",
+   "ten": "Đàn Voi Sương",
+   "chieu": "Lời Gọi Đàn",
+   "khuon_tam": [
+    "tia_thang",
+    "hang_no"
+   ],
+   "goi": "mr-ky-16"
+  },
+  {
+   "ma": "ky_nui_bang_tru_troi",
+   "lop": "dqboss.MdKyNuiBangTruTroi",
+   "boss": "nui_bang_tru_troi",
+   "tep": "boss-ow-dai-ngan",
+   "ten": "Chọc Thủng Trời",
+   "chieu": "Trời Sập",
+   "khuon_tam": [
+    "an_toan"
+   ],
+   "goi": "mr-ky-17"
+  },
+  {
+   "ma": "ky_nui_bang_tru_troi_nam",
+   "lop": "dqboss.MdKyNuiBangTruTroiNam",
+   "boss": "nui_bang_tru_troi",
+   "tep": "boss-ow-dai-ngan",
+   "ten": "Lòng Bàn Tay",
+   "chieu": "Nắm Trong Tay",
+   "khuon_tam": [
+    "xich_keo"
+   ],
+   "goi": "mr-ky-17"
+  },
+  {
+   "ma": "ky_sa_mac_truong_xa",
+   "lop": "dqboss.MdKySaMacTruongXa",
+   "boss": "sa_mac_truong_xa",
+   "tep": "boss-ow-dai-ngan",
+   "ten": "Triều Cát Nhổ Rễ",
+   "chieu": "Triều Cát",
+   "khuon_tam": [
+    "cao_thap"
+   ],
+   "goi": "mr-ky-16"
+  },
+  {
+   "ma": "ky_rung_dam_loc_vuong",
+   "lop": "dqboss.MdKyRungDamLocVuong",
+   "boss": "rung_dam_loc_vuong",
+   "tep": "boss-ow-dai-ngan",
+   "ten": "Đón Vó",
+   "chieu": "Dấu Chân Trên Tuyết",
+   "khuon_tam": [
+    "lan_troi"
+   ],
+   "goi": "mr-ky-17"
+  },
+  {
+   "ma": "ky_san_chuong_thien_cau",
+   "lop": "dqboss.MdKySanChuongThienCau",
+   "boss": "san_chuong_thien_cau",
+   "tep": "boss-ow-thien-tuong",
+   "ten": "Trống Đuổi Nhật Thực",
+   "chieu": "Nuốt Nhật",
+   "khuon_tam": [
+    "moc_no"
+   ],
+   "goi": "mr-ky-18"
+  },
+  {
+   "ma": "ky_bai_trieu_thai_am_nguyet_hau",
+   "lop": "dqboss.MdKyBaiTrieuThaiAmNguyetHau",
+   "boss": "bai_trieu_thai_am_nguyet_hau",
+   "tep": "boss-ow-thien-tuong",
+   "ten": "Đọc Trăng",
+   "chieu": "Đọc Trăng",
+   "khuon_tam": [
+    "an_toan",
+    "vanh_khuyen"
+   ],
+   "goi": "mr-ky-20"
+  },
+  {
+   "ma": "ky_nui_bang_con_bang",
+   "lop": "dqboss.MdKyNuiBangConBang",
+   "boss": "nui_bang_con_bang",
+   "tep": "boss-ow-thien-tuong",
+   "ten": "Bẻ Ngược Phù Dao",
+   "chieu": "Phù Dao",
+   "khuon_tam": [
+    "cuong_phong"
+   ],
+   "goi": "mr-ky-20"
+  },
+  {
+   "ma": "ky_bien_sau_vu_de_truyen_ngoc",
+   "lop": "dqboss.MdKyBienSauVuDeTruyenNgoc",
+   "boss": "bien_sau_vu_de_thang_long",
+   "tep": "boss-ow-thien-tuong",
+   "ten": "Truyền Ngọc",
+   "chieu": "Ngọc Truyền Tay",
+   "khuon_tam": [
+    "tra_dan"
+   ],
+   "goi": "mr-ky-18"
+  },
+  {
+   "ma": "ky_bien_sau_vu_de_thang_long",
+   "lop": "dqboss.MdKyBienSauVuDeThangLong",
+   "boss": "bien_sau_vu_de_thang_long",
+   "tep": "boss-ow-thien-tuong",
+   "ten": "Mười Hai Bậc Trời",
+   "chieu": "Mười Hai Bậc Trời",
+   "khuon_tam": [
+    "tia_thang",
+    "an_toan"
+   ],
+   "goi": "mr-ky-18"
+  },
+  {
+   "ma": "ky_long_dat_xich_thach",
+   "lop": "dqboss.MdKyLongDatXichThach",
+   "boss": "long_dat_xich_thach",
+   "tep": "boss-ow-vuong-trieu",
+   "ten": "Đại Pháo Công Thành",
+   "chieu": "Đại Pháo Công Thành",
+   "khuon_tam": [
+    "hang_no",
+    "cuong_phong"
+   ],
+   "goi": "mr-ky-19"
+  },
+  {
+   "ma": "ky_sa_mac_chien_tuong",
+   "lop": "dqboss.MdKySaMacChienTuong",
+   "boss": "sa_mac_chien_tuong",
+   "tep": "boss-ow-vuong-trieu",
+   "ten": "Cướp Cờ",
+   "chieu": "Cướp Cờ",
+   "khuon_tam": [
+    "hau_quan"
+   ],
+   "goi": "mr-ky-19"
+  },
+  {
+   "ma": "ky_rung_dam_bach_linh",
+   "lop": "dqboss.MdKyRungDamBachLinh",
+   "boss": "rung_dam_bach_linh",
+   "tep": "boss-ow-vuong-trieu",
+   "ten": "Hấp Thụ",
+   "chieu": "Hấp Thụ",
+   "khuon_tam": [
+    "moc_no",
+    "hut"
+   ],
+   "goi": "mr-ky-19"
+  }
+ ],
+ "quai": [
+  "q_bai_trieu_mr_khien_van_thuyen",
+  "q_bai_trieu_mr_ganh_diem_sinh",
+  "q_bai_trieu_mr_canh_so_duoc",
+  "q_bai_trieu_mr_mot_day_hao",
+  "q_bai_trieu_mr_dap_de_lo_ca",
+  "q_bai_trieu_mr_bui_dia_hao",
+  "q_bai_trieu_mr_chuong_co_moc_sat",
+  "q_bai_trieu_mr_phao_thu_u_dat",
+  "q_bau_troi_mr_non_mua",
+  "q_bau_troi_mr_luoi_suong",
+  "q_bau_troi_mr_om_bau_set",
+  "q_bau_troi_mr_dong_va_may",
+  "q_bau_troi_mr_quat_dinh_deo",
+  "q_bau_troi_mr_trom_sao",
+  "q_bau_troi_mr_ung_ba_bong",
+  "q_bau_troi_mr_phap_chuong_gio",
+  "q_bien_sau_mr_thuy_binh_loi_hang",
+  "q_bien_sau_mr_bach_tuoc_bam_got",
+  "q_bien_sau_mr_vong_niu_chan",
+  "q_bien_sau_mr_ke_da_ngam",
+  "q_bien_sau_mr_boc_trung_sua",
+  "q_bien_sau_mr_cua_mot_ngoc",
+  "q_bien_sau_mr_thuy_tuong_gay_cheo",
+  "q_bien_sau_mr_ba_tu_ca_ong",
+  "q_co_may_mr_nhen_do_nhua",
+  "q_co_may_mr_pit_tong",
+  "q_co_may_mr_ngam_len",
+  "q_co_may_mr_kien_van_oc",
+  "q_co_may_mr_phu_lo_ca_dem",
+  "q_co_may_mr_chuot_cot_ngam_kip",
+  "q_co_may_mr_cai_can_cau",
+  "q_co_may_mr_xe_ui_dut_phanh",
+  "q_long_dat_mr_phu_nem_than_so_nen",
+  "q_long_dat_mr_phu_cong_kip_no",
+  "q_long_dat_mr_nhen_deo_gay",
+  "q_long_dat_mr_cai_chuong_doi_ca",
+  "q_long_dat_mr_bo_xuong_gui_da",
+  "q_long_dat_mr_tho_ca_lung_tran",
+  "q_long_dat_mr_ba_lang_ham_toi",
+  "q_long_dat_mr_ke_doi_den_ngoc",
+  "q_nether_mr_linh_heo_ho_trai",
+  "q_nether_mr_cot_than_hai_nhip",
+  "q_nether_mr_ke_moc_den_hoa_nguc",
+  "q_nether_mr_cot_nhoi_diem",
+  "q_nether_mr_linh_heo_khat_tiet",
+  "q_nether_mr_lon_chua_vet_lua",
+  "q_nether_mr_vong_me_troi_tro",
+  "q_nether_mr_ke_om_ruong_chay",
+  "q_nghia_dia_mr_xac_doi_mo_moi",
+  "q_nghia_dia_mr_cot_go_mo_canh_ba",
+  "q_nghia_dia_mr_nhen_chang_loi_tao_mo",
+  "q_nghia_dia_mr_vong_so_nen_nhang",
+  "q_nghia_dia_mr_phu_cuom_do_tuy_tang",
+  "q_nghia_dia_mr_nguoi_canh_huyet_khong_ten",
+  "q_nghia_dia_mr_do_thong_giap_muc",
+  "q_nghia_dia_mr_nguoi_goi_hon_thoi_nen",
+  "q_nui_bang_mr_ke_vui_minh_duoi_tuyet",
+  "q_nui_bang_mr_phu_khien_bang_nem_da",
+  "q_nui_bang_mr_nhen_dap_ken_tuyet",
+  "q_nui_bang_mr_xac_u_than_hong",
+  "q_nui_bang_mr_boc_bang_niu_chan",
+  "q_nui_bang_mr_kiem_khach_bao_trang",
+  "q_nui_bang_mr_luc_si_pha_tang_bang",
+  "q_nui_bang_mr_de_chua_sung_pha_le",
+  "q_phe_tich_mr_ke_rai_ngoi_sau_lung",
+  "q_phe_tich_mr_doi_ban_chung_bat",
+  "q_phe_tich_mr_nhen_du_gac_chuong",
+  "q_phe_tich_mr_luc_dien_cuong_ruong_hoang",
+  "q_phe_tich_mr_tho_dap_tuong_thanh_cu",
+  "q_phe_tich_mr_dai_tuong_cot_dong",
+  "q_phe_tich_mr_ba_tu_tat_den",
+  "q_phe_tich_mr_ong_do_giu_so_lang",
+  "q_rung_dam_mr_nhen_dan_gam_tan",
+  "q_rung_dam_mr_ga_dap_dap",
+  "q_rung_dam_mr_ke_nem_trai_uung",
+  "q_rung_dam_mr_cao_dom_trom_tui",
+  "q_rung_dam_mr_xac_dia_trau",
+  "q_rung_dam_mr_me_boc_bun",
+  "q_rung_dam_mr_than_go_moc_re",
+  "q_rung_dam_mr_lang_bac_goi_dan",
+  "q_sa_mac_mr_de_cong_than",
+  "q_sa_mac_mr_bo_cap_mai_muoi",
+  "q_sa_mac_mr_tho_xay_lang",
+  "q_sa_mac_mr_xac_kho_so_lua",
+  "q_sa_mac_mr_phu_gui_nuoc",
+  "q_sa_mac_mr_nhen_gieng_can",
+  "q_sa_mac_mr_lao_chum_dau",
+  "q_sa_mac_mr_cao_vang_om_hu",
+  "q_san_chuong_mr_no_thu_vong_lau",
+  "q_san_chuong_mr_toan_tuan_dem",
+  "q_san_chuong_mr_quan_y_doi_noi",
+  "q_san_chuong_mr_thich_khach_day_chuong",
+  "q_san_chuong_mr_linh_nhay_tuong",
+  "q_san_chuong_mr_ong_tu_duc_chuong",
+  "q_san_chuong_mr_quan_su_co_lenh",
+  "q_san_chuong_mr_hon_uong_den",
+  "q_the_end_mr_nhen_cau_to_vuc",
+  "q_the_end_mr_ke_ri_bong",
+  "q_the_end_mr_mot_da_no",
+  "q_the_end_mr_linh_da_tim",
+  "q_the_end_mr_bay_ve_bam_vuc",
+  "q_the_end_mr_tong_canh_den_den",
+  "q_the_end_mr_thu_da_long_hai",
+  "q_the_end_mr_loc_nhat_sao"
+ ],
+ "mat_bang": [
+  "o15",
+  "o16",
+  "o17",
+  "t11",
+  "t12",
+  "t13",
+  "d11",
+  "d12",
+  "d13",
+  "d14",
+  "n09",
+  "n10",
+  "b09",
+  "b10",
+  "l09",
+  "l10",
+  "l11",
+  "l12",
+  "y07",
+  "y08"
+ ],
+ "he": {
+  "mr_xuong_vong_than": {
+   "lop": "MrXuongVongThan",
+   "lenh": "xuongvong",
+   "cum": "hau_can",
+   "ten": "Xưởng Vong Thần",
+   "cong": "lon"
+  },
+  "mr_chu_cua_dem": {
+   "lop": "MrChuCuaDem",
+   "lenh": "chucuadem",
+   "cum": "kham_pha",
+   "ten": "Chữ Của Đêm",
+   "cong": "lon"
+  },
+  "mr_gui_cua_cho_trum": {
+   "lop": "MrGuiCuaChoTrum",
+   "lenh": "cuagui",
+   "cum": "kinh_te",
+   "ten": "Của Gửi Lòng Trùm",
+   "cong": "vua"
+  },
+  "mr_vi_sao_hung_dong": {
+   "lop": "MrViSaoHungDong",
+   "lenh": "visaohungdong",
+   "cum": "tien_trinh",
+   "ten": "Vì Sao Hừng Đông",
+   "cong": "lon"
+  },
+  "mr_chien_tuyen": {
+   "lop": "MrChienTuyen",
+   "lenh": "chientuyen",
+   "cum": "hau_can",
+   "ten": "Chiến Tuyến Mười Ba Mặt",
+   "cong": "lon"
+  },
+  "mr_cuong_tho_nanh_vuot": {
+   "lop": "MrCuongThoNanhVuot",
+   "lenh": "cuongthonanhvuot",
+   "cum": "the_gioi_song",
+   "ten": "Cương Thổ Nanh Vuốt",
+   "cong": "lon"
+  },
+  "mr_ke_ngu_duoi_dat": {
+   "lop": "MrKeNguDuoiDat",
+   "lenh": "diamach",
+   "cum": "chien_dau",
+   "ten": "Kẻ Ngủ Dưới Địa Mạch",
+   "cong": "lon"
+  },
+  "mr_bo_xuong_than_ngu": {
+   "lop": "MrBoXuongThanNgu",
+   "lenh": "boxuongthanngu",
+   "cum": "tien_trinh",
+   "ten": "Bộ Xương Thần Ngủ",
+   "cong": "lon"
+  },
+  "mr_mieng_lo_doi": {
+   "lop": "MrMiengLoDoi",
+   "lenh": "mienglodoi",
+   "cum": "hau_can",
+   "ten": "Miệng Lò Đói",
+   "cong": "vua"
+  },
+  "mr_binh_nuoi_mot_coi": {
+   "lop": "MrBinhNuoiMotCoi",
+   "lenh": "binhnuoimotcoi",
+   "cum": "tien_trinh",
+   "ten": "Bình Nuôi Một Cõi",
+   "cong": "vua"
+  },
+  "mr_xac_troi": {
+   "lop": "MrXacTroi",
+   "lenh": "xactroi",
+   "cum": "the_gioi_song",
+   "ten": "Cự Thú Rơi Từ Trời",
+   "cong": "lon"
+  },
+  "mr_di_thu_ghep_cot": {
+   "lop": "MrDiThuGhepCot",
+   "lenh": "dithughepcot",
+   "cum": "suu_tam",
+   "ten": "Phòng Ghép Cốt Dị Thú",
+   "cong": "lon"
+  },
+  "mr_mach_nuoc_am": {
+   "lop": "MrMachNuocAm",
+   "lenh": "machnuocam",
+   "cum": "kham_pha",
+   "ten": "Mạch Nước Âm",
+   "cong": "vua"
+  },
+  "mr_thap_bon_muoi_tang": {
+   "lop": "MrThapBonMuoiTang",
+   "lenh": "thapbonmuoitang",
+   "cum": "tien_trinh",
+   "ten": "Tháp Bốn Mươi Tầng",
+   "cong": "vua"
+  },
+  "mr_luat_lang": {
+   "lop": "MrLuatLang",
+   "lenh": "boluat",
+   "cum": "xa_hoi",
+   "ten": "Bộ Luật Đêm",
+   "cong": "lon"
+  },
+  "mr_huyet_pho_hoang_da": {
+   "lop": "MrHuyetPhoHoangDa",
+   "lenh": "huyetphohoangda",
+   "cum": "the_gioi_song",
+   "ten": "Huyết Phổ Hoang Dã",
+   "cong": "lon"
+  },
+  "mr_ke_giau_cua": {
+   "lop": "MrKeGiauCua",
+   "lenh": "kegiaucua",
+   "cum": "kham_pha",
+   "ten": "Lão Giấu Của",
+   "cong": "vua"
+  },
+  "mr_bay_sao_lac": {
+   "lop": "MrBaySaoLac",
+   "lenh": "baysaolac",
+   "cum": "the_gioi_song",
+   "ten": "Bảy Sao Lạc",
+   "cong": "vua"
+  },
+  "mr_nien_luan": {
+   "lop": "MrNienLuan",
+   "lenh": "nienluan",
+   "cum": "the_gioi_song",
+   "ten": "Niên Luân",
+   "cong": "lon"
+  },
+  "mr_khai_tong_lap_phai": {
+   "lop": "MrKhaiTongLapPhai",
+   "lenh": "phai",
+   "cum": "chien_dau",
+   "ten": "Khai Tông Lập Phái",
+   "cong": "lon"
+  },
+  "mr_ganh_ho": {
+   "lop": "MrGanhHo",
+   "lenh": "ganh",
+   "cum": "xa_hoi",
+   "ten": "Gánh Hộ",
+   "cong": "vua"
+  },
+  "mr_giai_chieu_pho": {
+   "lop": "MrGiaiChieuPho",
+   "lenh": "giaichieupho",
+   "cum": "chien_dau",
+   "ten": "Giải Chiêu Phổ",
+   "cong": "lon"
+  },
+  "mr_lo_duc_ac_mong": {
+   "lop": "MrLoDucAcMong",
+   "lenh": "loducacmong",
+   "cum": "chien_dau",
+   "ten": "Lò Đúc Ác Mộng",
+   "cong": "lon"
+  },
+  "mr_binh_khi_tu_soan": {
+   "lop": "MrBinhKhiTuSoan",
+   "lenh": "binhkhitusoan",
+   "cum": "suu_tam",
+   "ten": "Binh Khí Phổ Tự Soạn",
+   "cong": "lon"
+  },
+  "mr_bo_toc_nhat_lua": {
+   "lop": "MrBoTocNhatLua",
+   "lenh": "botocnhatlua",
+   "cum": "the_gioi_song",
+   "ten": "Bộ Tộc Nhặt Lửa",
+   "cong": "lon"
+  },
+  "mr_gia_bao_tram_tay": {
+   "lop": "MrGiaBaoTramTay",
+   "lenh": "giabao",
+   "cum": "xa_hoi",
+   "ten": "Gia Bảo Trăm Tay",
+   "cong": "lon"
+  },
+  "mr_thien_ban_an": {
+   "lop": "MrThienBanAn",
+   "lenh": "thienbanan",
+   "cum": "suu_tam",
+   "ten": "Thiên Bàn Hai Mươi Lăm Ô",
+   "cong": "vua"
+  },
+  "mr_lat_cat_thoi_gian": {
+   "lop": "MrLatCatThoiGian",
+   "lenh": "latcatthoigian",
+   "cum": "kham_pha",
+   "ten": "Lát Cắt Thời Gian",
+   "cong": "lon"
+  },
+  "mr_muoi_hai_cai_bong": {
+   "lop": "MrMuoiHaiCaiBong",
+   "lenh": "muoihaicaibong",
+   "cum": "chien_dau",
+   "ten": "Điện Mười Hai Cái Bóng",
+   "cong": "lon"
+  },
+  "mr_sach_chet_khon": {
+   "lop": "MrSachChetKhon",
+   "lenh": "sach",
+   "cum": "xa_hoi",
+   "ten": "Sách Chết Khôn",
+   "cong": "vua"
+  },
+  "mr_khoac_da_van_loai": {
+   "lop": "MrKhoacDaVanLoai",
+   "lenh": "khoacdavanloai",
+   "cum": "suu_tam",
+   "ten": "Khoác Da Vạn Loài",
+   "cong": "lon"
+  },
+  "mr_duong_den_nghin_dam": {
+   "lop": "MrDuongDenNghinDam",
+   "lenh": "duongdennghindam",
+   "cum": "kinh_te",
+   "ten": "Đường Đèn Nghìn Dặm",
+   "cong": "lon"
+  },
+  "mr_lo_hoa_pho": {
+   "lop": "MrLoHoaPho",
+   "lenh": "hoapho",
+   "cum": "hau_can",
+   "ten": "Lò Nghìn Hoả Phổ",
+   "cong": "lon"
+  },
+  "mr_hoc_vien_dem": {
+   "lop": "MrHocVienDem",
+   "lenh": "hocvien",
+   "cum": "xa_hoi",
+   "ten": "Học Viện Tro Tàn",
+   "cong": "lon"
+  },
+  "mr_ke_chan_troi": {
+   "lop": "MrKeChanTroi",
+   "lenh": "kechantroi",
+   "cum": "the_gioi_song",
+   "ten": "Kẻ Ở Chân Trời",
+   "cong": "lon"
+  },
+  "mr_bai_su_bai_tuong": {
+   "lop": "MrBaiSuBaiTuong",
+   "lenh": "baisubaituong",
+   "cum": "suu_tam",
+   "ten": "Bái Bại Tướng Làm Thầy",
+   "cong": "lon"
+  },
+  "mr_nguc_den": {
+   "lop": "MrNgucDen",
+   "lenh": "ngucden",
+   "cum": "chien_dau",
+   "ten": "Ngục Đèn",
+   "cong": "lon"
+  },
+  "mr_me_cung_nho_mat": {
+   "lop": "MrMeCungNhoMat",
+   "lenh": "mecungnhomat",
+   "cum": "kham_pha",
+   "ten": "Mê Cung Nhớ Mặt",
+   "cong": "lon"
+  },
+  "mr_khung_cui_van_menh": {
+   "lop": "MrKhungCuiVanMenh",
+   "lenh": "khungcuivanmenh",
+   "cum": "tien_trinh",
+   "ten": "Khung Cửi Vận Mệnh",
+   "cong": "vua"
+  },
+  "mr_luoi_lua": {
+   "lop": "MrLuoiLua",
+   "lenh": "luoilua",
+   "cum": "hau_can",
+   "ten": "Lưới Lửa Canh Trời",
+   "cong": "lon"
+  },
+  "mr_luoi_long_mach": {
+   "lop": "MrLuoiLongMach",
+   "lenh": "luoilongmach",
+   "cum": "tien_trinh",
+   "ten": "Lưới Long Mạch",
+   "cong": "lon"
+  },
+  "mr_nghi_dem": {
+   "lop": "MrNghiDem",
+   "lenh": "nghidem",
+   "cum": "the_gioi_song",
+   "ten": "Nghị Đêm",
+   "cong": "lon"
+  },
+  "mr_ban_do_noi_doi": {
+   "lop": "MrBanDoNoiDoi",
+   "lenh": "bandonoidoi",
+   "cum": "kham_pha",
+   "ten": "Bản Đồ Nói Dối",
+   "cong": "vua"
+  },
+  "mr_to_ngam": {
+   "lop": "MrToNgam",
+   "lenh": "toham",
+   "cum": "hau_can",
+   "ten": "Mạng Tơ Ngầm",
+   "cong": "lon"
+  },
+  "mr_mui_khoan_tan_day": {
+   "lop": "MrMuiKhoanTanDay",
+   "lenh": "muikhoantanday",
+   "cum": "tien_trinh",
+   "ten": "Mũi Khoan Tận Đáy",
+   "cong": "vua"
+  },
+  "mr_tram_danh_kiem": {
+   "lop": "MrTramDanhKiem",
+   "lenh": "bang",
+   "cum": "chien_dau",
+   "ten": "Bảng Trăm Danh",
+   "cong": "lon"
+  },
+  "mr_doan_tham_bao": {
+   "lop": "MrDoanThamBao",
+   "lenh": "doanthambao",
+   "cum": "kham_pha",
+   "ten": "Đoàn Thám Báo",
+   "cong": "vua"
+  },
+  "mr_dich_tro": {
+   "lop": "MrDichTro",
+   "lenh": "dichtro",
+   "cum": "the_gioi_song",
+   "ten": "Dịch Tro",
+   "cong": "vua"
+  },
+  "mr_kho_chang": {
+   "lop": "MrKhoChang",
+   "lenh": "khochang",
+   "cum": "hau_can",
+   "ten": "Kho Chặng Cực Dạ",
+   "cong": "vua"
+  },
+  "mr_vong_can": {
+   "lop": "MrVongCan",
+   "lenh": "can",
+   "cum": "kinh_te",
+   "ten": "Vòng Cặn Đêm",
+   "cong": "vua"
+  }
+ },
+ "dang": [
+  {
+   "goi": "mr-dang-01",
+   "bo": "khong_lo",
+   "boss": [
+    "bai_trieu_van_quan",
+    "long_dat_ganh_vom",
+    "nether_co_nguc_vuong",
+    "bien_sau_do_doc"
+   ]
+  },
+  {
+   "goi": "mr-dang-02",
+   "bo": "khong_lo",
+   "boss": [
+    "rung_dam_ke_giu_dau_chan",
+    "nether_van_hinh_ma_ton",
+    "the_end_vo_anh",
+    "the_end_dai_cong_tuong"
+   ]
+  },
+  {
+   "goi": "mr-dang-03",
+   "bo": "ao_choang",
+   "boss": [
+    "phe_tich_thu_chuong",
+    "bai_trieu_trieu_de",
+    "phe_tich_vua_vo_tang",
+    "nether_vong_xuyen"
+   ]
+  },
+  {
+   "goi": "mr-dang-04",
+   "bo": "ao_choang",
+   "boss": [
+    "san_chuong_chuong_cuoi",
+    "the_end_thu_thu",
+    "sa_mac_chu_suoi",
+    "the_end_vinh_da"
+   ]
+  },
+  {
+   "goi": "mr-dang-05",
+   "bo": "bon_chan",
+   "boss": [
+    "nui_bang_tuong_vuong",
+    "san_chuong_dai_soai",
+    "bai_trieu_kim_quy",
+    "nether_van_ly_hanh_gia"
+   ]
+  },
+  {
+   "goi": "mr-dang-06",
+   "bo": "goc_re",
+   "boss": [
+    "rung_dam_chua_re_ngap",
+    "nether_xich_cu_linh",
+    "long_dat_to_mach",
+    "nui_bang_tru_troi"
+   ]
+  },
+  {
+   "goi": "mr-dang-07",
+   "bo": "canh_lon",
+   "boss": [
+    "nui_bang_co_long",
+    "the_end_long_mau",
+    "the_end_ngu_dien",
+    "nui_bang_con_bang"
+   ]
+  },
+  {
+   "goi": "mr-dang-08",
+   "bo": "ran_rong",
+   "boss": [
+    "bien_sau_vu_de_thang_long",
+    "sa_mac_truong_xa",
+    "bien_sau_ngu_tinh",
+    "nether_chuc_long"
+   ]
+  },
+  {
+   "goi": "mr-dang-09",
+   "bo": "thuyen",
+   "boss": [
+    "nether_bat_da_thanh",
+    "bai_trieu_lau_thuyen",
+    "the_end_vo_cang",
+    "nether_cuu_chuyen_thiet_lo"
+   ]
+  },
+  {
+   "goi": "mr-dang-10",
+   "bo": "ve_tinh",
+   "boss": [
+    "sa_mac_nhat_quy",
+    "bien_sau_ngan_dong",
+    "nether_van_hon_chung",
+    "the_end_huyen_nhan"
+   ]
+  }
+ ],
+ "cua_chung": [
+  {
+   "ma": "luat_vung",
+   "ten": "Cửa luật vùng: hỏi \"ở chỗ này, loại tác dụng này đang có mức nào\", nhiều hệ cùng khai thì chỉ lấy nguồn mạnh nhất",
+   "he": [
+    "mr_luat_lang",
+    "mr_nghi_dem",
+    "mr_nien_luan",
+    "mr_luoi_long_mach",
+    "mr_chien_tuyen",
+    "mr_mach_nuoc_am"
+   ],
+   "can": "một lớp ở dq2nen có hai việc: hệ khai nguồn (loại, hàm nhận chỗ đứng và người, trả mức), nơi áp dụng thì hỏi mức mạnh nhất kèm tên hệ thắng để trang nói rõ."
+  },
+  {
+   "ma": "chan_nham",
+   "ten": "Cửa chặn nhắm: quái có được chọn người này làm mục tiêu không",
+   "he": [
+    "mr_cuong_tho_nanh_vuot",
+    "mr_khoac_da_van_loai"
+   ],
+   "can": "một mixin ở Mob.setTarget theo mẫu mod/src/dqboss/mixin/NhamMixin.java và một danh sách hàm hỏi ở dq2nen."
+  },
+  {
+   "ma": "tin_tran",
+   "ten": "Cửa tin trận boss: chiêu mở và đóng, dính đòn, việc làm được với chiêu, sang giai đoạn, kèm mã khuôn và người trong sân",
+   "he": [
+    "mr_giai_chieu_pho",
+    "mr_bo_xuong_than_ngu",
+    "mr_chu_cua_dem",
+    "mr_muoi_hai_cai_bong"
+   ],
+   "can": "một danh sách nghe công khai ở dq2nen được dqboss phát lại từ DlNghe (đang là lớp trong gói dqboss)."
+  },
+  {
+   "ma": "gan_net",
+   "ten": "Cửa gắn nết: gọi một con quái 2.0 với danh sách nết thay thế, hệ số máu, tốc, cỡ và tên riêng",
+   "he": [
+    "mr_di_thu_ghep_cot",
+    "mr_huyet_pho_hoang_da"
+   ],
+   "can": "một hàm công khai cạnh SoQuai.mac và SoQuai.themNet ở dq2quai, nhận nết kèm tham số, không bị trần 4 nết của loài gốc."
+  },
+  {
+   "ma": "boss_tam",
+   "ten": "Cửa boss tạm: mở một trận từ bản dữ liệu dựng lúc chạy, không ghi vào danh sách gốc",
+   "he": [
+    "mr_lo_duc_ac_mong"
+   ],
+   "can": "một hàm cạnh Noi.boss.goi nhận JsonObject đã qua bộ kiểm của DlNap, không cộng boss2, không phát bossHa, không trao Vật Chứng."
+  },
+  {
+   "ma": "can_dem",
+   "ten": "Cửa báo cặn: nơi phân giải, lên bậc, hạ boss, xong raid báo số cặn sinh ra",
+   "he": [
+    "mr_vong_can",
+    "mr_mieng_lo_doi"
+   ],
+   "can": "một hàm tĩnh ở dq2nen (người, chỗ, nguồn, số cặn) và danh sách nghe; nơi báo là lò rèn, phân giải và hệ Miệng Lò Đói."
+  },
+  {
+   "ma": "nhuong_ct",
+   "ten": "Cờ nhường công trình: một hệ xin giữ luật của một công trình, hệ khác thấy cờ thì hoãn",
+   "he": [
+    "mr_lat_cat_thoi_gian",
+    "mr_khung_cui_van_menh"
+   ],
+   "can": "một sổ tạm ở dq2nen theo khoá công trình của Noi.VAO_CONG_TRINH, và CcCongTrinhTaiChiem, CcCongTrinhMangLoiNguyen hỏi cờ trước khi áp luật."
+  }
+ ]
+}

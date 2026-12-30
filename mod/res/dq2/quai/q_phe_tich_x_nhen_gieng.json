@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_x_nhen_gieng",
+ "ten": "Nhện Giếng Cạn",
+ "loai": "thu_dich",
+ "vung": "phe_tich",
+ "he": "huyet",
+ "than": "cave_spider",
+ "chi_so": {"mau": 20, "danh": 4, "danh_phep": false, "toc": 1.05, "co": 1.3},
+ "net": [{"ma": "keo_gan", "so": {"tam": 11, "luc": 0.9, "nhip": 140}}, {"ma": "hut_mau", "so": {"phan": 0.7}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Tơ Giếng Cũ"],
+ "y_tuong": "Nó kéo người đứng xa về miệng giếng rồi cắn để hồi máu, đừng đứng xa mà bắn lắt nhắt, hãy giơ khiên chờ cú kéo rồi dồn đòn kết liễu thật nhanh.",
+ "diem_yeu": "Thân nhỏ, máu mỏng, dồn vài đòn liền là gục trước khi kịp hồi.",
+ "noi_gap": "Quanh giếng cạn và nền nhà sụt"
+}

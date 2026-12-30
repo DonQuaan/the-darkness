@@ -1,0 +1,14 @@
+{
+ "ma": "linhcu_can_cau_suoi",
+ "ten": "Cần Câu Ven Suối",
+ "loai": "congcu",
+ "bac": 1,
+ "he": "trieu",
+ "nen": "fishing_rod",
+ "hinh": "",
+ "toc_dao": 5,
+ "ben": 400,
+ "dong": [{"ma": "cau_ca", "so": {"nhanh": 0.2}}, {"ma": "hut_do", "so": {"ban_kinh": 4}}],
+ "mo_ta": ["Thả cần xuống nước, cá cắn nhanh hơn một chút và đôi khi kèm quà riêng.", "Tay cầm cần mà phá khối nào thì đồ rơi bay thẳng về túi."],
+ "nguon": {"lo_ren": ""}
+}

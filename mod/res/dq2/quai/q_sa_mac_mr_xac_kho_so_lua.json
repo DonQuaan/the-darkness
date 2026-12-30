@@ -1,0 +1,18 @@
+{
+ "ma": "q_sa_mac_mr_xac_kho_so_lua",
+ "ten": "Xác Khô Sợ Lửa",
+ "loai": "thu_dich",
+ "vung": "sa_mac",
+ "he": "tich",
+ "than": "skeleton",
+ "chi_so": {"mau": 26, "danh": 6, "danh_phep": false, "toc": 1.1, "co": 1.0},
+ "net": [{"ma": "rinh_sau", "so": {"gay": 1.0, "tam": 14}}, {"ma": "so_sang", "so": {"muc": 10, "chiu": 1.7}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "D9CFB4"}, "LEGS": {"mon": "leather_leggings", "nhuom": "8C7B62"}, "MAINHAND": {"mon": "bone"}},
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Bấc Đèn Cũ", "Đốt Xương Ám Khói"],
+ "y_tuong": "Bị nhìn thì nó đứng rình, bạn ngoảnh đi nó mới mò tới. Nghe tiếng thở sát gáy thì quay phắt lại cho nó vồ hụt rồi chém. Cắm đuốc quanh chỗ đứng: ngoài sáng nó vừa yếu vừa tìm đường chui vào tối.",
+ "diem_yeu": "Đứng chỗ sáng nó nhận đòn đau hơn hẳn. Vồ hụt thì nó khựng cả một nhịp dài.",
+ "noi_gap": "Hẻm cát tối và cửa hầm mộ về đêm."
+}

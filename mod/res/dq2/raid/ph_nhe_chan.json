@@ -1,0 +1,12 @@
+{
+ "ma": "ph_nhe_chan",
+ "ten": "Nhẹ Chân",
+ "kieu": "phuoc",
+ "loai": "doi_chac",
+ "luat": "chi_so",
+ "mo_ta": "Chạy nhanh thêm 15 %, bớt 3 điểm giáp. Đánh một nhịp rồi lùi, đừng đứng đổi đòn.",
+ "so": {
+  "toc": 1.15,
+  "giap": -3
+ }
+}

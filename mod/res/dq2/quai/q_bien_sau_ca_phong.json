@@ -1,0 +1,18 @@
+{
+ "ma": "q_bien_sau_ca_phong",
+ "ten": "Cá Phồng Chặn Khe",
+ "loai": "thu_dich",
+ "vung": "bien_sau",
+ "he": "gai",
+ "than": "pufferfish",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": true, "toc": 1.11, "co": 0.98},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 6}}, {"ma": "de_vung", "so": {"ban_kinh": 2.5}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Gai Độc Biển"],
+ "y_tuong": "Nó canh đúng khe đá và không rời xa chỗ đó. Mỗi lần nó trườn sang một bên, vũng gai để lại sẽ hại ai đứng sát; hãy đứng xa khe để nó không với tới được.",
+ "diem_yeu": "Ra khỏi khe nó không đuổi xa được, và chỉ hồi máu khi về đúng chỗ canh.",
+ "noi_gap": "Khe đá hẹp trong rạn san hô nước ấm."
+}

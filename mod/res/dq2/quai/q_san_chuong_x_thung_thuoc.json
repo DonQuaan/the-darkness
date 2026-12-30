@@ -1,0 +1,18 @@
+{
+ "ma": "q_san_chuong_x_thung_thuoc",
+ "ten": "Phu Cõng Thùng Thuốc",
+ "loai": "thu_dich",
+ "vung": "san_chuong",
+ "he": "tro",
+ "than": "husk",
+ "chi_so": {"mau": 30, "danh": 5, "danh_phep": false, "toc": 0.85, "co": 1.15},
+ "net": [{"ma": "phan_than", "so": {"so": 2, "mau": 0.3}}, {"ma": "no_khi_chet", "so": {"ban_kinh": 3, "st": 7, "cho": 30}}],
+ "mac": {"CHEST": {"mon": "leather_chestplate", "nhuom": "7A3A22"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Ngòi Cháy Dở", "Mảnh Đai Thùng"],
+ "y_tuong": "Nửa máu thì nó tách ra mấy con nhỏ, con nào ngã cũng nhấp nháy rồi nổ, nên phải kéo nó ra xa đồng đội và hạ xong thì lùi ngay.",
+ "diem_yeu": "Nổ có nhấp nháy báo trước; chạy ra quá ba khối là an toàn.",
+ "noi_gap": "Kho quân nhu đổ nát ở góc Sân Chuông."
+}

@@ -1,0 +1,120 @@
+{
+ "ma": "long_dat_ganh_vom",
+ "ten": "Lực Sĩ Gánh Vòm",
+ "danh_hieu": "Cột Chống Cuối Cùng",
+ "hang": "S",
+ "vung": "long_dat",
+ "he": "gai",
+ "than": "iron_golem",
+ "kieu": "BO",
+ "chi_so": {"mau": 2340, "giap": 12, "chem": 12, "chem_phep": false, "toc_do": 0.24, "co": 2.2, "so_gd": 3, "nghi": 72},
+ "nhip": "cham_nang",
+ "rgb": "B7A58C",
+ "thanh": "WHITE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "polished_deepslate", "lech": 0.45, "cao": 0.45, "co": 0.75},
+  {"khoi": "deepslate_bricks", "lech": 0.45, "cao": 0.45, "co": 0.75},
+  {"khoi": "polished_deepslate", "lech": 0.45, "cao": 0.45, "co": 0.75},
+  {"khoi": "deepslate_bricks", "lech": 0.45, "cao": 0.45, "co": 0.75},
+  {"khoi": "lantern", "lech": 1.5, "cao": -1.3, "co": 0.4}
+ ],
+ "chieu": [
+  {
+   "ten": "Quét Cột Gãy",
+   "modun": "vanh_khuyen",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "bao": 36,
+   "so": {"trong": 4, "ngoai": 14},
+   "dau_hieu": "Vòng trắng hiện quanh chân nó, một vành rất rộng khép dần vào: chỉ trong vòng trắng là còn yên"
+  },
+  {
+   "ten": "Đá Tảng Lăn",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 12.5,
+   "bao": 32,
+   "so": {"lan": 1, "dai": 16, "rong": 1.8, "toc": 0.9},
+   "dau_hieu": "Vệt bụi kẻ thẳng từ chân nó tới người bị nhắm, đá vụn lăn lọc cọc"
+  },
+  {
+   "ten": "Buông Vai",
+   "modun": "loc_duoi",
+   "gd": 1,
+   "di": true,
+   "st": 6,
+   "so": {"so": 2, "toc": 0.14, "lau": 140, "ban_kinh": 2.2},
+   "dau_hieu": "Nó hạ một tay, hai cột xoáy cao bốn khối dựng lên ở xa rồi bò theo người"
+  },
+  {
+   "ten": "Dậm Rung Trụ",
+   "modun": "trong_luc",
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "so": {"ban_kinh": 4.5, "lau": 60, "nang": 0},
+   "dau_hieu": "Nó nhấc chân thật cao, những ô tím in xuống sàn, mũi tên chỉ thẳng xuống",
+   "rgb": "6A1B9A"
+  },
+  {
+   "ten": "Thợ Chống Lò",
+   "modun": "he_khien",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 2, "lau": 400},
+   "dau_hieu": "Hộ vệ cầm khiên chạy ra đứng vòng quanh, ghé vai đỡ đòn thay cho nó"
+  },
+  {
+   "ten": "Ôm Siết Vòm",
+   "modun": "xich_keo",
+   "gd": 2,
+   "di": false,
+   "st": 14,
+   "so": {"so": 2, "mau": 4, "luc": 0.25, "lau": 100},
+   "dau_hieu": "Hai tay dang rộng, khớp đá kêu ken két, dây xích nối tới người đứng xa nhất"
+  },
+  {
+   "ten": "Sập Hai Nhịp",
+   "ghep": ["hang_no", "trong_luc"],
+   "cach_tick": 36,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "dau_hieu": "Nó thúc vai lên trần: đá in thành hàng trên sàn, liền đó ba vòng nặng trịch có mũi tên tím hiện ra"
+  },
+  {
+   "ten": "Ấn Gánh Trời",
+   "modun": "ky_long_dat_ganh_vom",
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 12.5,
+   "so": {"cot": 5, "dot": 4, "nhip": 50},
+   "dau_hieu": "Nó gầm một tiếng dài, mấy cột đá dựng quanh sân, cả mảng vòm trên đầu bắt đầu hạ"
+  }
+ ],
+ "cach_pha": [
+  {"ma": "du_tuong", "so": {"choang": 70}, "loi": "Đứng trước cột, đợi nó lao tới rồi né: đâm sầm vào cột là nó choáng."},
+  {"ma": "can_du", "so": {"so": 2, "giu": 40, "choang": 60}, "loi": "Cho cả hai ô sáng có người hoặc đe cùng lúc rồi giữ nguyên, sức nặng ghì chặt nó."}
+ ],
+ "luat_san": [{"ma": "cot_sup", "so": {"so": 3, "ben": 2}}, {"ma": "san_thu_hep", "so": {"con": 0.8}}],
+ "loi": {
+  "ra_mat": ["Nhẹ chân thôi. Trên vai ta là nguyên một quả núi.", "Ta đỡ cái vòm này từ hồi chưa ai biết cầm cuốc.", "Đừng xúi ta đụng cột. Cột mà gãy thì đá dồn hết lên lưng ta."],
+  "doi_pha": [
+   "Vai trái tê rồi. Ta đổi vai, các ngươi coi chừng đá.",
+   "Nặng quá thì ta quăng bớt xuống. Đứng đâu tự mà tính!",
+   "Được. Ta buông cả hai tay cho các ngươi biết vòm nặng cỡ nào."
+  ],
+  "thua": ["Đặt xuống được rồi... Lưng ta quên mất nhẹ là thế nào.", "Từ nay ai gánh? Thôi, mấy cây cột tự lo lấy vậy."]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Trụ Cốt Cổ Thạch",
+ "y_tuong": "Lực sĩ đá đỡ vòm hang trên vai. Cột trong sân vừa là chỗ núp vừa là cái bẫy: nhử nó lao vào cột cho choáng, nhưng cột sập dần và vành sân khép lại nên trận càng về sau càng trống.",
+ "noi_gap": "Sân đấu vùng lòng đất, đốt đủ bốn bệ lửa là có thể đánh thức người gánh vòm",
+ "meo": "Đứng trước cột rồi né cho nó đâm vào. Vòm sập thì nép vào cột mới dựng có vòng sáng, cột cũ không che nổi."
+}

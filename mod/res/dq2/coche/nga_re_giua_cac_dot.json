@@ -1,0 +1,12 @@
+{
+ "ma": "nga_re_giua_cac_dot",
+ "cc": "CC-087",
+ "ten": "Ngã rẽ giữa các đợt",
+ "nhom": "Raid và phòng thủ căn cứ",
+ "loai": "luat_moi",
+ "trong_he": "raid2",
+ "tep": "mod/src/dq2raid/NgaRe.java",
+ "so": {"cua_dau": 2, "cua_sau": 3, "giay": 15},
+ "mo_ta": "Nghỉ sau đợt 2 và đợt 4, cả đội bầu một trong hai hoặc ba con đường, thấy trước cái lợi và cái hại: thêm quân đổi quà, quái yếu đổi trùm mạnh, đua giờ, giao kèo không ai gục.",
+ "cach_choi": "Đọc lợi và hại của từng đường rồi bấm chọn trên bảng, hoặc đứng yên chừng hai giây trong ô sáng cùng màu giữa sân. Có 15 giây, đường nhiều phiếu nhất thắng, hoà thì bốc."
+}

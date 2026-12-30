@@ -186,7 +186,10 @@ public final class ManHinh {
 		} catch (RuntimeException e) {
 			return;
 		}
-		chan(p, () -> bam(p, ma, nut));
+		chan(p, () -> {
+			if (Guc.dangGuc(p)) p.sendSystemMessage(DqChung.hien(Guc.CHUA_DUNG, ChatFormatting.RED)); // gói này không qua LenhChoi.chay nên phải tự hỏi, như nút trong chat
+			else bam(p, ma, nut);
+		});
 	}
 
 	static void nhanMo(ServerPlayer p) {

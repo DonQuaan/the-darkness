@@ -1,0 +1,24 @@
+{
+ "ma": "the_thu",
+ "ten": "Thế Thủ",
+ "loai": "vukhi",
+ "lop": "dq2vukhi.DongTheThu",
+ "so": {
+  "cua": {
+   "mac": 12.0,
+   "tu": 8.0,
+   "den": 18.0
+  },
+  "he": {
+   "mac": 1.5,
+   "tu": 0.8,
+   "den": 2.5
+  },
+  "hoi": {
+   "mac": 80.0,
+   "tu": 50.0,
+   "den": 160.0
+  }
+ },
+ "mo_ta": "Bấm chuột phải ngay trước khi bị đánh để chặn và trả đòn."
+}

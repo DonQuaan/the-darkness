@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_nhen_treo_vach",
+ "ten": "Nhện Treo Vách",
+ "loai": "thu_dich",
+ "vung": "nui_bang",
+ "he": "suong",
+ "than": "spider",
+ "chi_so": {"mau": 30, "danh": 7, "danh_phep": false, "toc": 1.04, "co": 1.06},
+ "net": [{"ma": "keo_gan", "so": {"tam": 12, "luc": 0.9, "nhip": 150}}, {"ma": "nhay_cao", "so": {"luc": 0.9, "nhip": 120, "ban_kinh": 3}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Tơ Đông Giá"],
+ "y_tuong": "Nó kéo người đứng xa về phía mình bằng tơ, rồi bật lên giậm xuống quanh chỗ đó. Muốn tránh thì đứng gần nó, vì tơ chỉ kéo được người ở xa.",
+ "diem_yeu": "Đã bật lên thì nó không đổi được chỗ rơi, bước khỏi vòng đỏ rồi quay lại đánh.",
+ "noi_gap": "Vách đá dựng đứng trên núi cao, nhiều nhất khi trời tối."
+}

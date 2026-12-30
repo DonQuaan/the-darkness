@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hoa_khi_su_04",
+ "ten": "Hoả Mai Đuốc Canh",
+ "loai": "cay",
+ "vai": "hoa_khi_su",
+ "bac": 4,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "crossbow",
+ "hinh": "weaponmod:musket",
+ "danh": 16.0,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "no_lan", "so": {"moi": 7, "he": 0.825, "ban_kinh": 2.966}}],
+ "mo_ta": ["Súng người gác đêm hay vác trên vai. Canh lúc quái vừa lộ đầu rồi nổ một tiếng gọn."],
+ "nguon": {"lo_ren": "cay_hoa_khi_su_03"}
+}

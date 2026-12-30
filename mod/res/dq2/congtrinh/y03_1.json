@@ -1,0 +1,36 @@
+{
+ "ma": "y03_1",
+ "ten": "Ruộng Treo Đón Triều",
+ "mat_bang": "y03",
+ "bien_the": 1,
+ "vung": "bai_trieu",
+ "kieu": "lang",
+ "tham_so": {
+  "so_do": "ruong",
+  "so_tang": 3,
+  "lech": 4,
+  "cao_tang": 5
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_bai_trieu_cam_coc",
+  "q_bai_trieu_ganh_trieu",
+  "q_bai_trieu_phu_trong"
+ ],
+ "viec": "Nghỉ chân trên bậc ruộng cho lành vết thương, ghé quầy đổi nguyên liệu hoặc kéo chuông nghe tin đồn.",
+ "su": "Mấy gùi mạ còn dựng ở đầu bậc, đất trong gùi đã khô trắng. Người trồng buộc dây thừng từ tầng trên xuống tầng dưới, có lẽ để chuyền cơm mà khỏi leo thang.",
+ "moc": {
+  "be": [
+   [3, 6, 23],
+   [14, 11, 14]
+  ],
+  "ruong": [
+   [4, 16, 1],
+   [2, 1, 22]
+  ],
+  "cua": [
+   [9, 1, 39]
+  ]
+ },
+ "kich_thuoc": [19, 24, 41]
+}

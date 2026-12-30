@@ -1,0 +1,18 @@
+{
+ "ma": "q_bien_sau_mr_ke_da_ngam",
+ "ten": "Thợ Kè Đá Ngầm",
+ "loai": "thu_dich",
+ "vung": "bien_sau",
+ "he": "gai",
+ "than": "vindicator",
+ "chi_so": {"mau": 34, "danh": 7, "danh_phep": false, "toc": 0.97, "co": 1.14},
+ "net": [{"ma": "dung_tuong", "so": {"dai": 4, "lau": 120, "nhip": 200}}, {"ma": "day_lui", "so": {"luc": 1.3, "nhip": 80}}],
+ "mac": {"HEAD": {"mon": "orange_banner"}, "MAINHAND": {"mon": "stone_pickaxe"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Đá Kè Bám Rong", "Dây Dọi Chì"],
+ "y_tuong": "Hắn đứng khựng từ đằng xa là sắp dựng kè chặn đường lui: liếc ra sau, thấy vệt bụi thì chạy ngang. Khi hắn áp sát và gầm lấy đà, lùi khỏi tầm tay hoặc quay mặt giơ khiên, kẻo bị quật văng.",
+ "diem_yeu": "Đoạn kè ngắn, vài giây là sập; hạ hắn thì kè đổ ngay.",
+ "noi_gap": "Bờ đá chắn sóng của miền Biển Sâu."
+}

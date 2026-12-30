@@ -1,0 +1,18 @@
+{
+ "ma": "cay_trong_tran_07_b",
+ "ten": "Khúc Trấn Hồn Than Đỏ",
+ "loai": "cay",
+ "vai": "trong_tran",
+ "bac": 7,
+ "nhanh": "b",
+ "he": "tich",
+ "nen": "goat_horn",
+ "hinh": "xercamusic:cymbal",
+ "danh": 18.9,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dung_nhip", "so": {"nhip": 17, "cua": 5, "cong": 0.133, "toi_da": 6}}, {"ma": "soi_sang", "so": {"he": 0.257, "lau": 133}}],
+ "mo_ta": ["Chũm chọe chát một tiếng giữa trận địa. Đánh đều nhịp thì mỗi nhát một nặng hơn.", "Kẻ trúng đòn lộ viền sáng, cả đội đánh vào nó đau hơn."],
+ "nguon": {"lo_ren": "cay_trong_tran_06"}
+}

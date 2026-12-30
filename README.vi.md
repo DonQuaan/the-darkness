@@ -10,10 +10,10 @@ Gói mod Minecraft **Fabric 26.4.1** dựng quanh một mod tự viết, *The Da
 
 | | |
 |---|---|
-| Bản mới nhất | **v1.6.0** (gói, mod tự viết và mã nguồn). Xem [Releases](../../releases) |
+| Bản mới nhất | **v2.0.0** (gói, mod tự viết và mã nguồn). Xem [Releases](../../releases) |
 | Minecraft · Loader | 26.4.1 · Fabric |
 | Mod của người khác | 218 ở máy người chơi, 172 ở server (tải từ Modrinth lúc cài) |
-| Mod tự viết | `the-darkness`, một jar cho cả hai phía, khoảng 520 tệp Java |
+| Mod tự viết | `the-darkness`, một jar cho cả hai phía, khoảng 1.190 tệp Java |
 | Ngôn ngữ trong game | Tiếng Việt (sách hướng dẫn, mẹo trên vật phẩm, lời báo) |
 | Giấy phép | [PolyForm Noncommercial 1.0.0](LICENSE.md); dùng để kiếm tiền phải mua giấy phép, xem [COMMERCIAL.md](COMMERCIAL.md) |
 | Thay đổi từng bản | [CHANGELOG.md](CHANGELOG.md) |
@@ -42,11 +42,11 @@ Gói mod Minecraft **Fabric 26.4.1** dựng quanh một mod tự viết, *The Da
 
 ## Chơi
 
-1. Tải tệp `.mrpack` của bản **v1.6.0** ở [Releases](../../releases).
+1. Tải tệp `.mrpack` của bản **v2.0.0** ở [Releases](../../releases).
 2. Nhập vào launcher đọc được gói Modrinth, như Modrinth App hoặc Prism Launcher. Launcher tự tải từng mod từ Modrinth.
 3. Cấp cho gói nhiều RAM hơn mức mặc định của launcher: gói nạp khoảng 220 mod.
 
-Các bản v1.4.1 tới v1.5.0 là mốc mã nguồn của mod tự viết; v1.4.3 tới v1.4.7 và v1.5.0 chỉ kèm tệp jar của mod, v1.4.8 không có jar. Chúng có làm đổi server đang chạy: v1.4.1 đổi cân bằng và phần thưởng ngay (Cường Hoá tới +10, dòng của đá rune có tác dụng trở lại, quà boss và raid, raid thưa dần), v1.4.3 đổi lời của 12 boss. Chỉ các hệ của dòng 1.5, thêm từ v1.4.3 trở đi, mới nằm sau công tắc tắt sẵn. Đọc [CHANGELOG.md](CHANGELOG.md) trước khi thay jar. v1.5.1 mở sẵn mọi công thức khi vào server, đặt trần lệnh xây cho người có op và đổi cách raid chọn trùm, chủ đề, đều có hiệu lực ngay khi thay jar. v1.6.0 đổi ngay nhịp tự lưu, cách gỡ kết nối bị kẹt và chuyện ném đồ; các hệ mới của nó tắt sẵn cho tới khi bạn bật. Trần xây cao hơn là một datapack riêng, bạn tự bật. Vài phần chưa thử với người chơi thật, CHANGELOG có ghi rõ.
+Các bản v1.4.1 tới v1.5.0 là mốc mã nguồn của mod tự viết; v1.4.3 tới v1.4.7 và v1.5.0 chỉ kèm tệp jar của mod, v1.4.8 không có jar. Chúng có làm đổi server đang chạy: v1.4.1 đổi cân bằng và phần thưởng ngay (Cường Hoá tới +10, dòng của đá rune có tác dụng trở lại, quà boss và raid, raid thưa dần), v1.4.3 đổi lời của 12 boss. Chỉ các hệ của dòng 1.5, thêm từ v1.4.3 trở đi, mới nằm sau công tắc tắt sẵn. Đọc [CHANGELOG.md](CHANGELOG.md) trước khi thay jar. v1.5.1 mở sẵn mọi công thức khi vào server, đặt trần lệnh xây cho người có op và đổi cách raid chọn trùm, chủ đề, đều có hiệu lực ngay khi thay jar. v1.6.0 đổi ngay nhịp tự lưu, cách gỡ kết nối bị kẹt và chuyện ném đồ; các hệ mới của nó tắt sẵn cho tới khi bạn bật. Trần xây cao hơn là một datapack riêng, bạn tự bật. v2.0.0 thêm hai chiều mới ngay khi nạp jar; mọi hệ mới khác của nó tắt sẵn cho tới khi bạn bật. Vài phần chưa thử với người chơi thật, CHANGELOG có ghi rõ.
 
 Chạy được gì ở đâu:
 

@@ -1,0 +1,17 @@
+{
+ "ma": "bo_do_cong_huong_theo_vai",
+ "cc": "CC-041",
+ "ten": "Bộ đồ cộng hưởng theo vai",
+ "nhom": "Vũ khí và rèn",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcBoDoCongHuongTheoVai",
+ "so": {
+  "cap_theu": 3,
+  "moc_nho": 2,
+  "moc_lon": 4,
+  "hoi": 200,
+  "lan": 0.4
+ },
+ "mo_ta": "Thêu dấu vai lên giáp. Đủ hai hoặc bốn món cùng dấu thì chiêu của vai, hoặc đòn nhảy chém, làm thêm một việc: vai thủ được máu tạm, vai công chém lan, vai phép làm quái đi chậm.",
+ "cach_choi": "Nhập vai hoặc cầm vũ khí của vai, mở trang Bộ đồ cộng hưởng theo vai trong Sổ và thêu dấu lên từng món giáp đang mặc, rồi nhảy chém hoặc ra chiêu."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thuong_ky_02",
+ "ten": "Giáo Than Hồng",
+ "loai": "cay",
+ "vai": "thuong_ky",
+ "bac": 2,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "copper_spear",
+ "hinh": "weaponmod:spear.copper",
+ "danh": 8.7,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "lao_chem", "so": {"xa": 5.477, "he": 0.955, "hoi": 193}}],
+ "mo_ta": ["Thân giáo đồng ấm dần trong tay, lao ra là kéo theo một vệt hơi nóng."],
+ "nguon": {"lo_ren": "cay_thuong_ky_01"}
+}

@@ -144,7 +144,7 @@ final class ThoMo {
 			t.danh(p, 10, false);
 			Tran.day(p, Mau.huong(t.boss.position(), p.position()).scale(0.5).add(0, 0.45, 0));
 		});
-		return i -> {
+		return Mau.coDut(i -> {
 			if (i == 0) {
 				for (int k = 0; k < c.size(); k++) v.add(t.vat(Ve.khoi(t.w, "tnt", a, 0.8), ngoi));
 				Ve.am(t.w, a, SoundEvents.TNT_PRIMED, 1.5, dai ? 0.5 : 1);
@@ -156,7 +156,7 @@ final class ThoMo {
 				v.get(k).setPos(q.x, q.y, q.z);
 			}
 			return no.tick(i);
-		};
+		}, no::dut);
 	}
 
 	/** Đòn giả Ngòi Câm: thỏi không cháy, không tiếng xì, vòng đỏ đứt quãng. Chỉ vẽ. */
@@ -183,10 +183,10 @@ final class ThoMo {
 			if (t.danh(p, 9, false)) p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1), t.boss);
 		}, da);
 		Chieu.Dien roi = BoChieu.vatRoi(t, c, "cobbled_deepslate", 1.6, baoTruoc);
-		return i -> {
+		return Mau.coDut(i -> {
 			if (i == 0) t.nen(roi);
 			return no.tick(i);
-		};
+		}, no::dut);
 	}
 
 	/** 0 Rơi Rải (gốc), 1 Rơi Dải, 2 Rơi Hai Lớp. */
@@ -235,7 +235,7 @@ final class ThoMo {
 		int d0 = dang;
 		String doan = ne;
 		ParticleOptions bui = new BlockParticleOption(ParticleTypes.FALLING_DUST, Blocks.COBBLED_DEEPSLATE.defaultBlockState());
-		return i -> {
+		return Mau.coDut(i -> {
 			if (nn && i < bao && i % 4 == 0 && d0 == 0) for (Vec3 c : tam) Ve.hat(t.w, bui, c.add(0, 2.5, 0), 2, 0.6, 0);
 			if (i < bao && i % 4 == 0 && d0 == 1) Ve.duong(t.w, bui, tam.getFirst().add(0, 2.5, 0), tam.getLast().add(0, 2.5, 0), 0.4);
 			if (d.tick(i)) return true;
@@ -243,7 +243,7 @@ final class ThoMo {
 			if (phaBat() && !tam.isEmpty()) daKet(t, tam.get(t.rnd.nextInt(tam.size())));
 			if (d0 == 2 && t.tho(60 + t.thoThem(), null)) dauBuiPhu(t);
 			return false;
-		};
+		}, d::dut);
 	}
 
 	// ---------- Đào Ngầm ----------
@@ -285,6 +285,7 @@ final class ThoMo {
 		int ben = t.rnd.nextBoolean() ? 1 : -1;
 		double sau = lui ? 3.5 : 2; // người quen lùi thì miệng hố đón ở phía sau
 		return new Chieu.Dien() {
+			private final List<Entity> vetBao = new ArrayList<>();
 			private Vec3 a = Vec3.ZERO;
 			private Vec3 c = Vec3.ZERO;
 			private Vec3 c2 = Vec3.ZERO;
@@ -336,7 +337,7 @@ final class ThoMo {
 					Vec3 h = Mau.huong(a, c);
 					c2 = Ve.tren(t.w, c.add(new Vec3(-h.z, 0, h.x).scale(5 * ben)));
 					rieng(t).vong = dang == 2 ? List.of(c, c2) : List.of(c);
-					Ve.tranPhap(t, c, 2.5, DAT, bao);
+					vetBao.addAll(Ve.phapGiu(t, c, 2.5, DAT, bao));
 				}
 				if (k < bao) {
 					if (k % 3 == 0) Ve.vong(t.w, Ve.bui(DAT, 1.6), c, 2.5 * (1 - 0.7 * k / bao));
@@ -349,7 +350,7 @@ final class ThoMo {
 						// trồi hụt: đất tung lên mà không có ai
 						vet(c.add(0, 0.5, 0));
 						Ve.vo(t.w, c, Blocks.DEEPSLATE, 1.5, 0.6);
-						Ve.tranPhap(t, c2, 2.5, DAT, 30);
+						vetBao.addAll(Ve.phapGiu(t, c2, 2.5, DAT, 30));
 						t.ghiBao(30);
 					}
 					if (k < bao + 30) {
@@ -372,6 +373,7 @@ final class ThoMo {
 			@Override
 			public void dut() {
 				t.an(false);
+				vetBao.forEach(t::boVat);
 			}
 		};
 	}
@@ -403,7 +405,7 @@ final class ThoMo {
 			}, null);
 			if (x != null) ma.add(x);
 		});
-		return i -> {
+		return Mau.coDut(i -> {
 			// ba ngọn đèn tắt lần lượt, cách nhau nửa giây
 			if (dang == 2 && i <= 20 && i % 10 == 0) {
 				Vec3 q = t.bung().add(Mau.xoayNgang(new Vec3(1, 0, 0), i * 12));
@@ -413,7 +415,7 @@ final class ThoMo {
 			if (d.tick(i)) return true;
 			if (phaBat()) t.nenRieng(moiDen(t, ma));
 			return false;
-		};
+		}, d::dut);
 	}
 
 	/** Bóng ma cuối tan hoặc hết 7 giây tối thì boss ngồi mồi đèn (đợi xong chiêu đang ra). */

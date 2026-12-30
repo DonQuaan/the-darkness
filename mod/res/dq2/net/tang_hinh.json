@@ -1,0 +1,18 @@
+{
+ "ma": "tang_hinh",
+ "ten": "tàng hình ngắn",
+ "lop": "dq2quai.NetTangHinh",
+ "so": {
+  "lau": {
+   "mac": 60.0,
+   "tu": 30.0,
+   "den": 100.0
+  },
+  "nhip": {
+   "mac": 200.0,
+   "tu": 120.0,
+   "den": 320.0
+  }
+ },
+ "mo_ta": "Mờ đi một lúc, đánh trúng thì hiện."
+}

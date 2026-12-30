@@ -1,0 +1,37 @@
+{
+ "ma": "y01_4",
+ "ten": "Quán Sàn Cao",
+ "mat_bang": "y01",
+ "bien_the": 4,
+ "vung": "rung_dam",
+ "kieu": "lang",
+ "tham_so": {
+  "dang": "nha_san",
+  "so_do": "L",
+  "tang": 1,
+  "dai": 19,
+  "rong": 22
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_rung_dam_tay_chim_bun",
+  "q_rung_dam_dan_coc_voi",
+  "q_rung_dam_re_nga_chan"
+ ],
+ "viec": "Leo cầu thang lên sàn cho khỏi nước. Trên này đổi được nguyên liệu, rung chuông nghe mách chỗ lạ và ngồi chờ vết thương khép miệng.",
+ "su": "Vạch mực nước khắc trên cột cái cao hơn đầu người, cạnh mỗi vạch là một tên con. Dưới gầm sàn vẫn giấu một chiếc rương gói kín trong rơm khô.",
+ "moc": {
+  "be": [
+   [5, 4, 4],
+   [14, 4, 7]
+  ],
+  "ruong": [
+   [8, 4, 21],
+   [7, 1, 3]
+  ],
+  "cua": [
+   [16, 1, 26]
+  ]
+ },
+ "kich_thuoc": [21, 13, 27]
+}

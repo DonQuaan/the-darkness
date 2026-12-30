@@ -1,0 +1,18 @@
+{
+ "ma": "doc_nether_lam_anh",
+ "ten": "Thương Mặt Nạ Lam",
+ "loai": "doc",
+ "vai": "thuong_ky",
+ "bac": 7,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "netherite_spear",
+ "hinh": "",
+ "danh": 20.6,
+ "toc": 1.1,
+ "tam": 1,
+ "giap": 0,
+ "dong": [{"ma": "lao_chem", "so": {"xa": 8, "he": 1.2, "hoi": 140}}, {"ma": "dam_lung", "so": {"he": 0.7}}],
+ "mo_ta": ["Chuột phải lao xuyên qua địch để ra sau lưng nó.", "Quay lại đâm ngay khi nó chưa kịp xoay người."],
+ "nguon": {"boss": "nether_lam_anh"}
+}

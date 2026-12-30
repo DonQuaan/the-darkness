@@ -1,0 +1,1843 @@
+{
+ "boss": [
+  {
+   "ma": "nether_hoa_son_quy",
+   "nhap": true,
+   "ten": "Hoả Sơn Quy",
+   "danh_hieu": "Kẻ Bị Bắt Cõng Núi Lửa",
+   "hang": "B",
+   "vung": "nether",
+   "he": "tro",
+   "than": "turtle",
+   "kieu": "BO",
+   "chi_so": {
+    "mau": 500,
+    "giap": 12,
+    "chem": 9,
+    "chem_phep": true,
+    "toc_do": 0.2,
+    "co": 4,
+    "so_gd": 3,
+    "nghi": 72
+   },
+   "nhip": "cham_nang",
+   "rgb": "B06090",
+   "thanh": "RED",
+   "mac": {},
+   "trang_suc": [
+    {
+     "khoi": "basalt",
+     "lech": 0.9,
+     "cao": 0.9,
+     "co": 1.7
+    },
+    {
+     "khoi": "polished_basalt",
+     "lech": 0.5,
+     "cao": 2.0,
+     "co": 1.4
+    },
+    {
+     "khoi": "magma_block",
+     "lech": 0,
+     "cao": 2.9,
+     "co": 1.1
+    },
+    {
+     "khoi": "campfire",
+     "lech": 0,
+     "cao": 3.8,
+     "co": 1.0
+    },
+    {
+     "khoi": "basalt",
+     "lech": 0.9,
+     "cao": 0.9,
+     "co": 1.7
+    },
+    {
+     "khoi": "iron_chain",
+     "lech": 2.6,
+     "cao": 0.3,
+     "co": 1.2
+    }
+   ],
+   "chieu": [
+    {
+     "ten": "Giậm Núi",
+     "modun": "song",
+     "gd": 1,
+     "di": false,
+     "st": 10,
+     "so": {
+      "tam": 14,
+      "toc": 0.5,
+      "so": 1
+     },
+     "dau_hieu": "con rùa nhấc hai chân trước lên khỏi đất, bụi bazan rơi lả tả từ sườn núi"
+    },
+    {
+     "ten": "Roi Xích",
+     "modun": "vanh_khuyen",
+     "gd": 1,
+     "di": false,
+     "st": 11,
+     "so": {
+      "trong": 4,
+      "ngoai": 11
+     },
+     "bao": 30,
+     "dau_hieu": "đầu xích kéo lê sáng đỏ quanh rùa, chỉ khoảng sát dưới bụng nó là tối",
+     "ghi_chu": "Bản thiết kế là hình nón 100 độ, dài 11 khối; vành khuyên giữ đúng cách né chui dưới bụng rùa."
+    },
+    {
+     "ten": "Phun Trào",
+     "modun": "vong_no",
+     "gd": 1,
+     "di": false,
+     "st": 9,
+     "so": {
+      "ban_kinh": 2.5,
+      "them": 4,
+      "xa": 8
+     },
+     "bao": 30,
+     "dau_hieu": "miệng núi đỏ rực, đá nóng bắn vọt lên và nhiều vòng tròn hiện dưới đất"
+    },
+    {
+     "ten": "Xả Áp",
+     "modun": "tia_xoay",
+     "gd": 1,
+     "di": false,
+     "st": 5,
+     "so": {
+      "so": 4,
+      "dai": 14,
+      "lau": 100,
+      "do": 1.2
+     },
+     "bao": 40,
+     "dau_hieu": "rùa rụt hết vào mai, bốn khe mai rít lên trước khi xì hơi trắng ra bốn phía"
+    },
+    {
+     "ten": "Triệu Lửa",
+     "modun": "goi_linh",
+     "gd": 2,
+     "di": true,
+     "st": 0,
+     "so": {
+      "so": 2,
+      "song": 600,
+      "khien": 0
+     },
+     "dau_hieu": "ba cột khói xoáy dựng lên quanh Giám Hoả, trong khói có đốm mắt vàng"
+    },
+    {
+     "ten": "Bốn Miệng Phun",
+     "modun": "trong_luc",
+     "gd": 2,
+     "di": true,
+     "st": 7,
+     "so": {
+      "ban_kinh": 3,
+      "lau": 60,
+      "nang": 1
+     },
+     "dau_hieu": "mặt sân nứt thành miệng nhỏ, hạt sáng bốc ngược lên trời",
+     "ghi_chu": "Sân mọc bốn miệng phun ở giai đoạn 2: bước vào thì bị hất lên cao, đúng lúc để bổ xuống đầu Giám Hoả."
+    },
+    {
+     "ten": "Giật Cương",
+     "ghep": [
+      "day_troi",
+      "lao"
+     ],
+     "cach_tick": 50,
+     "chu_ky": true,
+     "gd": 2,
+     "di": false,
+     "st": 13,
+     "dau_hieu": "sợi cương sáng trắng quấn lấy chân một người, rồi vệt húc dài kẻ thẳng trước mũi rùa",
+     "ghi_chu": "Chém đứt cương khi nó còn căng. Bản thiết kế cho rùa hất chủ xuống khi xích đứt; khuôn ghép chưa làm được phần hất."
+    },
+    {
+     "ten": "Rùa Trả Thù",
+     "modun": "lao",
+     "gd": 3,
+     "di": false,
+     "st": 14,
+     "so": {
+      "lan": 1,
+      "dai": 16,
+      "rong": 2.3,
+      "toc": 1.1
+     },
+     "bao": 40,
+     "dau_hieu": "một vệt vàng dài hiện trước đầu rùa, mắt nó đổi từ đỏ sang vàng",
+     "ghi_chu": "Bản thiết kế để người chơi cưỡi rùa và chọn hướng húc vào Giám Hoả. Khung chưa có boss đổi phe nên tạm là cú húc cuối của con rùa vùng khỏi cương."
+    }
+   ],
+   "cach_pha": [
+    {
+     "ma": "pha_vat",
+     "so": {
+      "so": 4,
+      "mau": 12,
+      "choang": 100
+     },
+     "loi": "Bốn tấm khiên lửa còn che Giám Hoả thì đòn nào cũng nhẹ đi. Đập vỡ đủ bốn tấm là hắn ngã khỏi miệng núi!"
+    }
+   ],
+   "luat_san": [
+    {
+     "ma": "hai_tang",
+     "so": {
+      "cao": 4,
+      "be": 4
+     }
+    }
+   ],
+   "loi": {
+    "ra_mat": [
+     "Giám Hoả: Con này từng tự do. Chủ nhân dạy núi cúi đầu.",
+     "Giám Hoả: Nghe xích kêu là nó quỳ. Thú hoang các ngươi học chậm hơn một chút thôi.",
+     "(Con rùa thở ra một hơi khói dài. Sợi xích trên cổ nó kéo căng.)"
+    ],
+    "doi_pha": [
+     "Giám Hoả: Ngã ngựa thì chủ nhân đi bộ. Đầu cương vẫn nằm trong tay này.",
+     "(Núi trên lưng nổ một tiếng. Dưới sân, bốn miệng phun cùng mở.)",
+     "Giám Hoả: Hơi nóng của nó chỉ phun theo lệnh. Đừng mơ cưỡi hơi lên đây.",
+     "Giám Hoả: Quay lại! Chủ nhân chưa cho ngươi bỏ cương!"
+    ],
+    "thua": [
+     "Giám Hoả: Các ngươi thả nó ư? Rồi nó sẽ tìm một cái cương khác.",
+     "(Cương xích rơi xuống. Con rùa ngoái nhìn một lần rồi chậm rãi đi về phía biển lửa.)"
+    ]
+   },
+   "thuong": {
+    "than_hon": 3,
+    "tro_canh": 24
+   },
+   "ky_vat": "Tù Và Gọi Quy",
+   "y_tuong": "Con rùa cõng núi lửa chỉ là kẻ bị bắt, tay cầm cương trên miệng núi mới là địch. Đánh rùa thì phí sức, phải vỡ bốn khiên lửa cho Giám Hoả ngã xuống; nhờ hơi nóng và miệng phun mà bật lên cao.",
+   "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì mặt đất rung từng bước và một ngọn núi đi tới",
+   "meo": "Xích quét thì chui sát bụng rùa, mai xì hơi thì chạy vòng theo khe trống, và đập đủ bốn khiên lửa để Giám Hoả ngã.",
+   "dang": {
+    "hinh_dinh": "ngọn núi lửa biết đi, có kẻ đứng cầm cương trên miệng núi",
+    "kich_thuoc": {
+     "cao": 17,
+     "dai": 14,
+     "rong": 11
+    },
+    "khoi_chinh": [
+     "thân rùa than hồng cao 8 khối: mai bazan nứt kẽ, viền kẽ là khối magma",
+     "ngọn núi trên lưng cao 3,5 tới 4 khối, khoảng 14 khối bazan xếp bậc, miệng núi có lửa trại bốc khói",
+     "Giám Hoả cao 5,6 khối đứng trên miệng núi: thân lửa, bốn tấm khiên vàng xoay quanh",
+     "sợi cương xích nối tay Giám Hoả xuống cổ rùa"
+    ],
+    "cu_dong": [
+     "bốn chân nhấc giậm so le",
+     "đầu và chân rụt vào mai khi Xả Áp",
+     "bốn tấm khiên quay quanh Giám Hoả, vỡ tấm nào mất hình tấm ấy",
+     "sợi cương căng, chùng rồi đứt",
+     "miệng núi phập phồng sáng tối theo hơi thở"
+    ]
+   },
+   "giai_doan": [
+    {
+     "so": 1,
+     "ten": "Kỵ sĩ núi lửa",
+     "tu_mau": 1,
+     "y": "mai miễn đòn, Giám Hoả có bốn khiên"
+    },
+    {
+     "so": 2,
+     "ten": "Ngã ngựa",
+     "tu_mau": 0.6,
+     "y": "núi nổ thành pháo hoa than, sân mọc bốn miệng phun"
+    },
+    {
+     "so": 3,
+     "ten": "Được thả",
+     "tu_mau": 0.25,
+     "y": "rùa giật khỏi cương và quay lại đòi nợ"
+    }
+   ],
+   "huyen_thoai": {
+    "ten": "Tù Và Gọi Quy",
+    "viec": "nung đồ và chở đồ ở Nether",
+    "chieu": "Cõng Núi: rùa con cao ba khối đứng chắn đạn tám giây cho cả đội"
+   },
+   "ghi_chu": "Giọng nói là của Giám Hoả, con rùa không nói. Khoảng thở sau Phun Trào dài khoảng 4 giây."
+  },
+  {
+   "ma": "nether_tam_hon_thap",
+   "nhap": true,
+   "ten": "Tam Hồn Tháp",
+   "danh_hieu": "Ba Kẻ Chung Một Bóng",
+   "hang": "B",
+   "vung": "nether",
+   "he": "tich",
+   "than": "strider",
+   "kieu": "BO",
+   "chi_so": {
+    "mau": 520,
+    "giap": 8,
+    "chem": 9,
+    "chem_phep": true,
+    "toc_do": 0.28,
+    "co": 3.2,
+    "so_gd": 3,
+    "nghi": 44
+   },
+   "nhip": "don_dap",
+   "rgb": "B06BFF",
+   "thanh": "PURPLE",
+   "mac": {},
+   "trang_suc": [
+    {
+     "khoi": "green_terracotta",
+     "lech": 0,
+     "cao": 2.4,
+     "co": 2.4
+    },
+    {
+     "khoi": "moss_block",
+     "lech": 1.7,
+     "cao": 2.2,
+     "co": 0.9
+    },
+    {
+     "khoi": "moss_block",
+     "lech": 1.7,
+     "cao": 2.2,
+     "co": 0.9
+    },
+    {
+     "khoi": "bone_block",
+     "lech": 0,
+     "cao": 5.0,
+     "co": 1.8
+    },
+    {
+     "khoi": "bone_block",
+     "lech": 1.4,
+     "cao": 4.8,
+     "co": 0.7
+    },
+    {
+     "khoi": "soul_lantern",
+     "lech": 1.4,
+     "cao": 4.0,
+     "co": 0.9
+    }
+   ],
+   "chieu": [
+    {
+     "ten": "Húc Vai",
+     "modun": "lao",
+     "gd": 1,
+     "di": false,
+     "st": 13,
+     "so": {
+      "lan": 1,
+      "dai": 18,
+      "rong": 2.5,
+      "toc": 1.2
+     },
+     "dau_hieu": "kẻ ở đế hạ một bên vai, chân cào đất, dải đỏ rộng kẻ thẳng ra trước"
+    },
+    {
+     "ten": "Loạt Nỏ",
+     "modun": "tia_thang",
+     "gd": 1,
+     "di": false,
+     "st": 8,
+     "so": {
+      "so": 7,
+      "dai": 28,
+      "rong": 0.6,
+      "xoe": 60
+     },
+     "bao": 28,
+     "dau_hieu": "kẻ ở đỉnh nâng nỏ, bảy đường ngắm mảnh xoè ra rồi đứng yên"
+    },
+    {
+     "ten": "Đập Đôi",
+     "modun": "do_khien",
+     "gd": 1,
+     "di": false,
+     "st": 12,
+     "so": {
+      "nhat": 2,
+      "cua": 11
+     },
+     "dau_hieu": "kẻ ở giữa giơ hai tay quá đầu, tay nào cao hơn sẽ giáng xuống trước",
+     "ghi_chu": "Bản thiết kế là hai vòng bán kính 5, ra sau lưng là thoát; khuôn này cho đỡ khiên từng tay hoặc lùi ra."
+    },
+    {
+     "ten": "Ném Tảng",
+     "modun": "moc_no",
+     "gd": 1,
+     "di": false,
+     "st": 13,
+     "so": {
+      "so": 1,
+      "ban_kinh": 4,
+      "han": 80
+     },
+     "dau_hieu": "một tảng đá lớn lăn tới, vết nứt trên đá sáng dần cùng tiếng gõ dồn",
+     "ghi_chu": "Đánh trúng tảng đá sớm thì nó văng ngược về tháp."
+    },
+    {
+     "ten": "Đảo Tầng",
+     "modun": "lan_troi",
+     "gd": 1,
+     "di": false,
+     "st": 12,
+     "so": {
+      "lan": 3,
+      "ban_kinh": 4,
+      "dan": 40
+     },
+     "bao": 36,
+     "dau_hieu": "trống dồn, cả ba kẻ nhảy mất hút, bóng tròn viền liền trôi dưới chân người",
+     "ghi_chu": "Hình đúng là nhảy lên rồi đáp xuống ba bóng, không phải chìm xuống đất. Phần đứng chiếm bóng nằm ở cách phá Cân Đủ."
+    },
+    {
+     "ten": "Sải Bước",
+     "ghep": [
+      "hang_no",
+      "hien_sau_lung"
+     ],
+     "cach_tick": 46,
+     "chu_ky": true,
+     "gd": 1,
+     "di": false,
+     "st": 11,
+     "dau_hieu": "năm dấu than in thành hàng trên đất, rồi cả tháp vọt qua đầu người ra phía sau",
+     "ghi_chu": "Hàng dấu chân rồi bước nhảy sang phía bên kia, theo biến thể Bước nhảy."
+    },
+    {
+     "ten": "Kẹp Lồng",
+     "modun": "xich_keo",
+     "gd": 2,
+     "di": false,
+     "st": 9,
+     "so": {
+      "so": 1,
+      "mau": 3,
+      "luc": 0.35,
+      "lau": 70
+     },
+     "bao": 30,
+     "dau_hieu": "lồng sườn mở toang kêu răng rắc, sợi xích xương móc vào người đứng xa nhất"
+    },
+    {
+     "ten": "Rừng Sườn",
+     "ghep": [
+      "tia_thang",
+      "cao_thap"
+     ],
+     "cach_tick": 28,
+     "chu_ky": true,
+     "gd": 2,
+     "di": false,
+     "st": 10,
+     "dau_hieu": "ba vệt nứt xé nền sân, rồi xương trồi lên: đỏ sát đất thì nhảy, tím ngang ngực thì cúi"
+    },
+    {
+     "ten": "Mưa Nham",
+     "ghep": [
+      "dan_duoi",
+      "vung"
+     ],
+     "cach_tick": 30,
+     "chu_ky": true,
+     "gd": 2,
+     "di": false,
+     "st": 4,
+     "dau_hieu": "cả tháp rùng mình, giọt nham bắn lên trôi theo người, chỗ nào sáng đỏ là sắp thành vũng"
+    },
+    {
+     "ten": "Nghiêng Tháp",
+     "ghep": [
+      "lao",
+      "cuong_phong"
+     ],
+     "cach_tick": 34,
+     "chu_ky": true,
+     "gd": 2,
+     "di": false,
+     "st": 14,
+     "bao": 60,
+     "dau_hieu": "tháp nghiêng kẽo kẹt về một phía, dải báo dài đổ bóng trên sân, bụi cuộn sẵn ở rìa",
+     "ghi_chu": "Bản thiết kế cho đội lái hướng đổ bằng cách cùng đánh một phía và cho tháp nằm 5 giây sau khi đổ; khuôn ghép chưa làm được hai việc ấy."
+    }
+   ],
+   "cach_pha": [
+    {
+     "ma": "can_du",
+     "so": {
+      "so": 2,
+      "giu": 40,
+      "choang": 100
+     },
+     "loi": "Chúng sắp đổi chỗ: đứng vào đủ các vòng sáng cho tới lúc vòng đổi màu, ba kẻ sẽ xếp hụt và đổ. Một mình thì đẩy khối đe vào vòng còn lại."
+    }
+   ],
+   "luat_san": [
+    {
+     "ma": "goc_khuat",
+     "so": {
+      "so": 4
+     }
+    },
+    {
+     "ma": "san_thu_hep",
+     "so": {
+      "con": 0.8
+     }
+    }
+   ],
+   "loi": {
+    "ra_mat": [
+     "Xương: Ba kẻ, một bóng. Các vị muốn thua dưới tay ai?",
+     "Thây: Hôm nay ta chọn cách đánh. Hai đứa kia im.",
+     "Xương: Lượt này tôi tính. Các vị sẽ ngã theo đúng thứ tự.",
+     "Sải: Khách quý cứ từ từ. Lão đây chưa bao giờ phải vội.",
+     "Thây: Mồi của ta. Xương: Của kẻ nào bắn trúng trước."
+    ],
+    "doi_pha": [
+     "Thây: Hai đứa kia còn nợ ta trận này. Ta nằm chờ.",
+     "Xương: Tôi đã tính cả chỗ mình ngã. Cứ dẫm lên bóng tôi.",
+     "Sải: Hai cái bóng kia là của lão rồi. Chúng ta lên đường.",
+     "Chúng ta chưa ngã. Chúng ta chỉ... nặng hơn trước."
+    ],
+    "thua": [
+     "Sải: Chuyến này lỗ. Nhưng sổ của lão... vẫn còn tên khách quý.",
+     "Sải: Hai đứa kia xuống bến trước rồi. Lão cũng phải theo chúng thôi."
+    ]
+   },
+   "thuong": {
+    "than_hon": 3,
+    "tro_canh": 24
+   },
+   "ky_vat": "Côn Ba Vai",
+   "y_tuong": "Ba kẻ thù ghét nhau bị xếp chồng thành một tháp: kẻ ở đế húc và sải bước, kẻ ở giữa đập, kẻ trên đỉnh bắn. Nhìn tầng nào nhúc nhích để đoán đòn, rồi cướp chỗ đáp lúc chúng đổi tầng cho cả tháp đổ.",
+   "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì ba giọng cãi nhau vọng ra từ một cái bóng cao",
+   "meo": "Nhìn tầng nào cử động để đoán đòn; khi các vòng sáng hiện quanh tháp thì đứng cho đủ vòng, chúng nhảy hụt là đổ.",
+   "dang": {
+    "hinh_dinh": "tháp sống cao 18 khối gồm ba quái khổng lồ đứng chồng vai, tự xếp lại giữa trận",
+    "kich_thuoc": {
+     "cao": 18,
+     "dai": 6,
+     "rong": 7
+    },
+    "khoi_chinh": [
+     "đế: Sải, thân strider cỡ 3,5, cao khoảng 6 khối, hai chân dài",
+     "giữa: Thây, thân người cụt đầu to khoảng 6 khối, da xanh rêu, hai tay chạm gối",
+     "đỉnh: Xương, thân xương khoảng 6 khối, lồng sườn mở được, tay ôm nỏ lớn",
+     "dây bụi tím nối ba lõi sáng ở ngực ba kẻ"
+    ],
+    "cu_dong": [
+     "hai chân Sải sải bước",
+     "hai tay Thây giơ và đập từng bên",
+     "lồng sườn Xương mở ra khép vào, nỏ xoay ngang dọc",
+     "cả tháp nghiêng dần rồi đổ, sau đó ba tầng đổi thứ tự",
+     "tầng của kẻ đã rời trận tan thành bóng tím trên sân"
+    ]
+   },
+   "giai_doan": [
+    {
+     "so": 1,
+     "ten": "Tháp ba tầng",
+     "tu_mau": 1,
+     "y": "cả ba kẻ cùng đánh, sáu cách xếp"
+    },
+    {
+     "so": 2,
+     "ten": "Còn hai tầng",
+     "tu_mau": 0.66,
+     "y": "một kẻ rời trận, bóng của nó ở lại làm vùng cấm, tháp nhanh hơn"
+    },
+    {
+     "so": 3,
+     "ten": "Kẻ cuối nuốt bóng",
+     "tu_mau": 0.33,
+     "y": "Sải phồng lớn, trời tối tím, xưng chúng ta"
+    }
+   ],
+   "huyen_thoai": {
+    "ten": "Côn Ba Vai",
+    "viec": "đánh trúng một mục tiêu ở ba cự ly trong mười giây",
+    "chieu": "Cõng Nhau: mời bạn ngồi lên vai mười giây, người dưới không bị đẩy, người trên với xa thêm hai khối"
+   },
+   "ghi_chu": "Bản dữ liệu chỉ có một thanh máu nên chốt một kết cục: Thây và Xương ngã trước, Sải là kẻ cuối, khớp với thân strider. Bộ ba thanh máu và sáu cách xếp cần khung bộ phận về sau."
+  },
+  {
+   "ma": "nether_dung_linh_thien_bien",
+   "nhap": true,
+   "ten": "Dung Linh Thiên Biến",
+   "danh_hieu": "Khối Lửa Chưa Chọn Được Hình",
+   "hang": "A",
+   "vung": "nether",
+   "he": "tro",
+   "than": "zoglin",
+   "kieu": "BO",
+   "chi_so": {
+    "mau": 760,
+    "giap": 10,
+    "chem": 10,
+    "chem_phep": false,
+    "toc_do": 0.26,
+    "co": 3.6,
+    "so_gd": 3,
+    "nghi": 48
+   },
+   "nhip": "doi_pha",
+   "rgb": "FF9326",
+   "thanh": "RED",
+   "mac": {},
+   "trang_suc": [
+    {
+     "khoi": "magma_block",
+     "lech": 2.6,
+     "cao": 0.4,
+     "co": 1.3
+    },
+    {
+     "khoi": "blackstone",
+     "lech": 2.6,
+     "cao": -1.2,
+     "co": 1.5
+    },
+    {
+     "khoi": "shroomlight",
+     "lech": 2.6,
+     "cao": -2.8,
+     "co": 1.0
+    },
+    {
+     "khoi": "magma_block",
+     "lech": 2.6,
+     "cao": 0.4,
+     "co": 1.3
+    },
+    {
+     "khoi": "blackstone",
+     "lech": 2.6,
+     "cao": -1.2,
+     "co": 1.5
+    },
+    {
+     "khoi": "gilded_blackstone",
+     "lech": 2.6,
+     "cao": -2.8,
+     "co": 1.2
+    }
+   ],
+   "chieu": [
+    {
+     "ten": "Nảy Ba",
+     "modun": "song",
+     "gd": 1,
+     "di": false,
+     "st": 10,
+     "so": {
+      "tam": 13,
+      "toc": 0.55,
+      "so": 3,
+      "cach": 24
+     },
+     "dau_hieu": "đống khối bẹp xuống sát đất, ruột sáng loé, đất dưới nó hằn đỏ"
+    },
+    {
+     "ten": "Ba Nhịp Húc",
+     "modun": "lao",
+     "gd": 1,
+     "di": false,
+     "st": 13,
+     "so": {
+      "lan": 3,
+      "dai": 22,
+      "rong": 2.5,
+      "toc": 1.1
+     },
+     "dau_hieu": "các khối chảy thành con heo nanh dài, nanh hạ thấp, dải đỏ kẻ trước mũi"
+    },
+    {
+     "ten": "Vỗ Đất",
+     "modun": "doi_o",
+     "gd": 1,
+     "di": false,
+     "st": 14,
+     "so": {
+      "o": 3,
+      "dot": 2,
+      "sang": 0.4
+     },
+     "bao": 40,
+     "dau_hieu": "bóng một bàn tay khổng lồ trùm xuống sân, chỉ khe giữa các ngón là sáng xanh"
+    },
+    {
+     "ten": "Văng Mảnh, Thu Mảnh",
+     "ghep": [
+      "ban_loat",
+      "song_khep"
+     ],
+     "cach_tick": 54,
+     "chu_ky": true,
+     "gd": 1,
+     "di": false,
+     "st": 7,
+     "dau_hieu": "vệt tia toả ra quanh thân, mảnh nham văng đi rồi sợi nham căng lên kéo tất cả trở về",
+     "ghi_chu": "Lượt đi là quạt đạn, lượt về là vành khép vào tâm. Đập vỡ mảnh để hình sau thiếu phần thì khuôn chưa có."
+    },
+    {
+     "ten": "Chọn Hình",
+     "modun": "khien_phan",
+     "gd": 1,
+     "di": false,
+     "st": 8,
+     "so": {
+      "lau": 60,
+      "phan": 0.5
+     },
+     "bao": 40,
+     "dau_hieu": "các khối tách ra bay quanh, ruột sáng dần và gõ tích tắc như đang đếm",
+     "ghi_chu": "Chiêu linh hồn, tạm dùng khuôn Khiên phản đòn cho đúng ý ngừng tay lúc nó đang đếm đòn. Thay bằng khuôn mới Ép Vỡ Hình."
+    },
+    {
+     "ten": "Lặn Nham",
+     "modun": "lan_troi",
+     "gd": 2,
+     "di": false,
+     "st": 13,
+     "so": {
+      "lan": 2,
+      "ban_kinh": 4,
+      "dan": 44
+     },
+     "dau_hieu": "con rắn khối chúi đầu xuống nền, vệt nứt đỏ chạy đuổi theo chân người"
+    },
+    {
+     "ten": "Cuộn Sân",
+     "modun": "song_khep",
+     "gd": 2,
+     "di": false,
+     "st": 7,
+     "so": {
+      "tam": 22,
+      "toc": 0.4
+     },
+     "bao": 40,
+     "dau_hieu": "thân rắn khép thành vòng quanh rìa sân, vảy sáng chạy dọc rồi siết vào giữa",
+     "ghi_chu": "Bản thiết kế có cửa sáng để chạy ra; khuôn này né bằng nhảy qua thân rắn."
+    },
+    {
+     "ten": "Nắm Lấy",
+     "modun": "day_troi",
+     "gd": 2,
+     "di": false,
+     "st": 7,
+     "so": {
+      "so": 1,
+      "mau": 5,
+      "lau": 120
+     },
+     "bao": 40,
+     "dau_hieu": "vòng vàng khép quanh một người, năm ngón lửa mọc lên từ đất"
+    },
+    {
+     "ten": "Quá Nhiều Hình",
+     "ghep": [
+      "lan_troi",
+      "doi_o"
+     ],
+     "cach_tick": 40,
+     "chu_ky": true,
+     "gd": 3,
+     "di": false,
+     "st": 12,
+     "dau_hieu": "đầu heo, đuôi rắn và bàn tay cùng mọc ra một lúc, thân vừa lặn thì bóng tay đã phủ sân"
+    }
+   ],
+   "cach_pha": [
+    {
+     "ma": "khac_he",
+     "so": {
+      "st": 0.05,
+      "han": 240,
+      "choang": 100
+     },
+     "loi": "Nó đang chép đòn bạn hay dùng nhất. Đổi sang món hệ Triều, không có thì cầm món không hệ mà nhảy chém, đủ mức là các khối sụp xuống."
+    }
+   ],
+   "luat_san": [
+    {
+     "ma": "o_co",
+     "so": {
+      "o": 4,
+      "nhip": 300
+     }
+    },
+    {
+     "ma": "lang_troi",
+     "so": {
+      "so": 5,
+      "toc": 0.03
+     }
+    }
+   ],
+   "loi": {
+    "ra_mat": [
+     "Chúng ta chưa có hình. Hình của ngươi dùng tạm cũng được.",
+     "Sáu mươi tư khối đang nhìn các ngươi. Chưa khối nào thấy đáng giữ.",
+     "Cứ đánh đi. Chúng ta chỉ xem, rồi chép lại.",
+     "Đập được khối nào thì đập. Chúng ta đếm. Không vội."
+    ],
+    "doi_pha": [
+     "Học xong rồi. Giờ đến lượt chúng ta đoán.",
+     "Chúng ta đổi hình nhanh. Kẻ theo không kịp thì bỏ lại.",
+     "Heo, rắn, bàn tay. Chúng ta không cần chọn nữa.",
+     "Hình này do các ngươi dạy. Nhìn cho kỹ."
+    ],
+    "thua": [
+     "Hình cuối này ta tự chọn. Không mượn của ai.",
+     "Tắt thì tắt. Ngươi vẫn chỉ có một hình."
+    ]
+   },
+   "thuong": {
+    "manh_thien_dang": 2,
+    "than_hon": 4,
+    "tro_canh": 40
+   },
+   "ky_vat": "Hòn Nham Vô Hình",
+   "y_tuong": "Sáu mươi tư khối nham tự xếp thành khối nảy, heo húc, rắn lặn và bàn tay vỗ, mỗi hình một lối né. Nó chép loại đòn bị đánh nhiều nhất, nên ngừng tay lúc nó đếm và đổi món đánh thì nó không chọn được hình.",
+   "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì một đống nham bên bờ biển lửa tự xếp lại thành hình",
+   "meo": "Nghe tiếng tích tắc thì ngừng tay rồi đổi món khác; bàn tay úp xuống thì chạy vào khe ngón sáng xanh.",
+   "dang": {
+    "hinh_dinh": "bàn tay lửa cao 18 khối vươn lên từ đất rồi khép ngón",
+    "kich_thuoc": {
+     "cao": 18,
+     "dai": 34,
+     "rong": 12
+    },
+    "khoi_chinh": [
+     "64 khối nham vỏ đen ruột sáng, mọi hình đều dùng chung chừng ấy khối",
+     "hình Khối cao 12",
+     "hình Heo Nanh dài 20, hai nanh cong",
+     "hình Mãng Xà dài 34, thân uốn từng đốt",
+     "hình Bàn Tay cao 18, năm ngón, lòng tay sáng là chỗ yếu"
+    ],
+    "cu_dong": [
+     "từng khối chảy theo hàng khi đổi hình, đen chuyển sang vàng",
+     "ruột sáng phập phồng theo nhịp thở",
+     "heo cúi nanh, rắn uốn đốt, ngón tay khép và xoè",
+     "lúc bị ép vỡ thì cả đống sụp xuống, ruột phơi ra",
+     "lúc thua chỉ còn một ngọn lửa nhỏ rồi tắt"
+    ]
+   },
+   "giai_doan": [
+    {
+     "so": 1,
+     "ten": "Tìm hình",
+     "tu_mau": 1,
+     "y": "dạng Khối, rồi một hình do đội nuôi ra"
+    },
+    {
+     "so": 2,
+     "ten": "Học đòi",
+     "tu_mau": 0.65,
+     "y": "đổi hình mỗi 40 giây, sân thành bàn cờ"
+    },
+    {
+     "so": 3,
+     "ten": "Quá nhiều hình",
+     "tu_mau": 0.3,
+     "y": "thân heo, đuôi rắn, tay trên lưng cùng lúc"
+    }
+   ],
+   "huyen_thoai": {
+    "ten": "Hòn Nham Vô Hình",
+    "viec": "gây đủ ba loại sát thương trong một trận",
+    "chieu": "Chảy: tan thành vũng nham 1,5 giây, trượt tám khối qua khe rồi trồi lên hất địch"
+   },
+   "ghi_chu": "Có trong mười boss làm đầu. Lời đủ 44 câu ở giong-10-dau-a.md. Chơi một mình thì bỏ phần giảm sát thương của loại đòn dùng nhiều."
+  },
+  {
+   "ma": "nether_van_ly_hanh_gia",
+   "nhap": true,
+   "ten": "Vạn Lý Hành Giả",
+   "danh_hieu": "Kẻ Cõng Rừng Qua Biển Lửa",
+   "hang": "A",
+   "vung": "nether",
+   "he": "gai",
+   "than": "ravager",
+   "kieu": "BO",
+   "chi_so": {
+    "mau": 840,
+    "giap": 11,
+    "chem": 11,
+    "chem_phep": false,
+    "toc_do": 0.2,
+    "co": 3.4,
+    "so_gd": 3,
+    "nghi": 86
+   },
+   "nhip": "cham_nang",
+   "rgb": "7DB84A",
+   "thanh": "GREEN",
+   "mac": {},
+   "trang_suc": [
+    {
+     "khoi": "warped_nylium",
+     "lech": 0,
+     "cao": 1.6,
+     "co": 3.0
+    },
+    {
+     "khoi": "warped_stem",
+     "lech": 1.5,
+     "cao": 3.2,
+     "co": 1.4
+    },
+    {
+     "khoi": "warped_wart_block",
+     "lech": 1.5,
+     "cao": 4.8,
+     "co": 2.0
+    },
+    {
+     "khoi": "shroomlight",
+     "lech": 1.8,
+     "cao": 4.2,
+     "co": 0.9
+    },
+    {
+     "khoi": "warped_stem",
+     "lech": 1.5,
+     "cao": 3.2,
+     "co": 1.4
+    },
+    {
+     "khoi": "warped_wart_block",
+     "lech": 1.5,
+     "cao": 4.8,
+     "co": 2.0
+    },
+    {
+     "khoi": "bone_block",
+     "lech": 3.8,
+     "cao": -1.2,
+     "co": 1.0
+    }
+   ],
+   "chieu": [
+    {
+     "ten": "Bước Ngàn Dặm",
+     "modun": "vong_no",
+     "gd": 1,
+     "di": false,
+     "st": 14,
+     "so": {
+      "ban_kinh": 4.5,
+      "them": 1,
+      "xa": 8
+     },
+     "bao": 40,
+     "dau_hieu": "bóng một bàn chân lớn phủ xuống chỗ người đứng, viền đôi là còn một bước nữa"
+    },
+    {
+     "ten": "Gạt Nanh",
+     "modun": "vanh_khuyen",
+     "gd": 1,
+     "di": false,
+     "st": 12,
+     "so": {
+      "trong": 5,
+      "ngoai": 14
+     },
+     "bao": 30,
+     "dau_hieu": "đầu nghiêng một bên, cung sáng quét rộng ra xa, khoảng giữa bốn chân vẫn tối",
+     "ghi_chu": "Bản thiết kế là cung 120 độ, ngồi hoặc lùi; ở đây chui vào giữa bốn chân."
+    },
+    {
+     "ten": "Rũ Rừng",
+     "modun": "hang_no",
+     "gd": 1,
+     "di": true,
+     "st": 9,
+     "so": {
+      "so": 5,
+      "cach": 3,
+      "ban_kinh": 2,
+      "cach_tick": 5,
+      "hang": 4
+     },
+     "dau_hieu": "cây trên lưng rung bần bật, bào tử xanh rắc xuống thành từng hàng"
+    },
+    {
+     "ten": "Râu Vớt",
+     "modun": "trong_luc",
+     "gd": 1,
+     "di": true,
+     "st": 6,
+     "so": {
+      "ban_kinh": 3,
+      "lau": 70,
+      "nang": 1
+     },
+     "bao": 40,
+     "dau_hieu": "mấy sợi râu dài thả xuống sân, chỗ râu chạm đất có dòng sáng đi lên"
+    },
+    {
+     "ten": "Sóng Nham",
+     "modun": "cuong_phong",
+     "gd": 2,
+     "di": false,
+     "st": 10,
+     "so": {
+      "lau": 60,
+      "luc": 0.6
+     },
+     "bao": 50,
+     "dau_hieu": "biển lửa rút hẳn ra xa, bốn chân ghìm chặt, màn nham dựng cao ở một phía"
+    },
+    {
+     "ten": "Đảo Lạnh",
+     "modun": "lua_nuoc",
+     "gd": 2,
+     "di": false,
+     "st": 10,
+     "so": {
+      "dot": 2,
+      "so": 4
+     },
+     "bao": 40,
+     "dau_hieu": "nền đảo rực đỏ rồi phủ sương, vài phiến băng xanh trồi cạnh phiến đá nóng",
+     "ghi_chu": "Giữ hình ảnh đảo bazan và đảo băng. Việc đẩy băng vào bóng chân nằm ở cách phá Cân Đủ."
+    },
+    {
+     "ten": "Gọi Đàn",
+     "modun": "goi_linh",
+     "gd": 2,
+     "di": true,
+     "st": 0,
+     "so": {
+      "so": 4,
+      "song": 400,
+      "khien": 0
+     },
+     "dau_hieu": "nó ngẩng đầu rúc một hơi trầm như tù và, từ xa có tiếng chân chạy tới"
+    },
+    {
+     "ten": "Lắc Lưng",
+     "ghep": [
+      "cuong_phong",
+      "loc_duoi"
+     ],
+     "cach_tick": 50,
+     "chu_ky": true,
+     "gd": 3,
+     "di": false,
+     "st": 8,
+     "dau_hieu": "khu rừng nghiêng hẳn sang một bên, lá bay ngang sân rồi cuộn thành cột lốc",
+     "ghi_chu": "Chiêu linh hồn cùng Râu Vớt, tạm ghép gió và lốc: ngồi thấp thì gió không cuốn. Thay bằng khuôn mới Trên Lưng Hành Giả."
+    }
+   ],
+   "cach_pha": [
+    {
+     "ma": "can_du",
+     "so": {
+      "so": 2,
+      "giu": 40,
+      "choang": 100
+     },
+     "loi": "Đẩy tảng nặng trượt vào đúng vòng bóng chân, hoặc tự đứng vào giữ chỗ. Đủ vòng là chân nó giẫm phải băng, kẹt cứng!"
+    }
+   ],
+   "luat_san": [
+    {
+     "ma": "lang_troi",
+     "so": {
+      "so": 7,
+      "toc": 0.03
+     }
+    },
+    {
+     "ma": "cay_hoi",
+     "so": {
+      "so": 2,
+      "hoi": 0.5
+     }
+    }
+   ],
+   "loi": {
+    "ra_mat": [
+     "Hành giả không dừng vì ai. Kẻ ven đường, tránh ra.",
+     "Vạn dặm biển lửa đã ở sau lưng. Kẻ ven đường chỉ là viên sỏi trong giày.",
+     "Đứng mãi một chỗ mà không mỏi. Kẻ ven đường, lạ thật."
+    ],
+    "doi_pha": [
+     "Đường dài thì phải quỳ một lần. Kẻ ven đường cứ leo, cây trên lưng hành giả không đợi ai.",
+     "Lạnh ư? Hành giả đã giẫm qua băng ấy, chưa từng kẹt chân."
+    ],
+    "thua": [
+     "Hành giả ngã giữa đường dài. Kẻ ven đường vẫn ở ven đường.",
+     "Khu rừng này... để nó bén rễ ở đây vậy. Hành giả dừng chân một lần."
+    ]
+   },
+   "thuong": {
+    "manh_thien_dang": 2,
+    "than_hon": 4,
+    "tro_canh": 40
+   },
+   "ky_vat": "Cần Dẫn Vạn Lý",
+   "y_tuong": "Con thú cao như quả đồi cõng cả rừng nấm bước qua biển lửa, coi người chơi như sỏi trong giày. Chậm nhưng mỗi bước là một vùng chết: đọc bóng chân, chui vào giữa bốn chân, rồi đẩy tảng nặng vào bóng cho nó kẹt.",
+   "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì một khu rừng xanh đi ngang chân trời rồi rẽ về phía bạn",
+   "meo": "Rời bóng bàn chân ngay khi thấy, biển rút thì nấp sau vật cản, và đẩy tảng nặng vào đủ vòng bóng để chân nó kẹt.",
+   "dang": {
+    "hinh_dinh": "khu rừng xanh sáng đi ngang chân trời, nhìn thấy rừng trước khi thấy con vật",
+    "kich_thuoc": {
+     "cao": 32,
+     "dai": 26,
+     "rong": 18
+    },
+    "khoi_chinh": [
+     "bốn chân kiểu strider dài 16 khối, da đỏ sậm",
+     "thân dẹt rộng như một hòn đảo",
+     "đầu hoglin nặng, hai nanh cong dài khoảng 5 khối",
+     "râu xúc tu ghast rủ dưới cằm, đầu râu phát sáng",
+     "khu rừng nấm xanh trên lưng, mặt phẳng 12 x 12, gốc cây ở giữa là tim"
+    ],
+    "cu_dong": [
+     "bốn chân nhấc và đặt chậm, chân bị lạnh đổi từ đỏ sang tím",
+     "đầu gạt ngang",
+     "râu thả xuống rồi cuốn lên",
+     "cả lưng nghiêng trái phải khi Lắc Lưng",
+     "quỳ xuống ở giai đoạn 2, nằm thành hòn đảo khi thua"
+    ]
+   },
+   "giai_doan": [
+    {
+     "so": 1,
+     "ten": "Dưới chân",
+     "tu_mau": 1,
+     "y": "nhảy giữa các đảo, làm kẹt hai chân"
+    },
+    {
+     "so": 2,
+     "ten": "Trên lưng",
+     "tu_mau": 0.65,
+     "y": "nó quỳ, sóng cuốn bớt đảo, đội leo lên rừng"
+    },
+    {
+     "so": 3,
+     "ten": "Chìm",
+     "tu_mau": 0.25,
+     "y": "đảo tan dần, rừng nở hoa, sương xanh"
+    }
+   ],
+   "huyen_thoai": {
+    "ten": "Cần Dẫn Vạn Lý",
+    "viec": "đi trên dung nham và tới vùng Nether mới",
+    "chieu": "Bắc Rừng: cầu nấm 24 khối cho cả đội qua, tan sau 12 giây"
+   },
+   "ghi_chu": "Khoảng thở sau Sóng Nham: bốn chân ghìm chặt, đứng im khoảng 4 giây."
+  },
+  {
+   "ma": "nether_dang_van_mau",
+   "nhap": true,
+   "ten": "Đăng Vân Mẫu",
+   "danh_hieu": "Ngọn Đèn Trời Lạc Xuống Địa Ngục",
+   "hang": "A",
+   "vung": "nether",
+   "he": "quang",
+   "than": "happy_ghast",
+   "kieu": "BAY",
+   "chi_so": {
+    "mau": 880,
+    "giap": 9,
+    "chem": 10,
+    "chem_phep": true,
+    "toc_do": 0.24,
+    "co": 3,
+    "so_gd": 3,
+    "nghi": 62
+   },
+   "nhip": "doi_pha",
+   "rgb": "F2E27A",
+   "thanh": "YELLOW",
+   "mac": {},
+   "trang_suc": [
+    {
+     "khoi": "end_rod",
+     "lech": 3.6,
+     "cao": 4.8,
+     "co": 1.8
+    },
+    {
+     "khoi": "end_rod",
+     "lech": 3.6,
+     "cao": 4.8,
+     "co": 1.8
+    },
+    {
+     "khoi": "end_rod",
+     "lech": 3.6,
+     "cao": 4.8,
+     "co": 1.8
+    },
+    {
+     "khoi": "ochre_froglight",
+     "lech": 6.6,
+     "cao": -4.0,
+     "co": 1.3
+    },
+    {
+     "khoi": "weeping_vines",
+     "lech": 6.6,
+     "cao": -6.4,
+     "co": 1.8
+    },
+    {
+     "khoi": "lantern",
+     "lech": 6.6,
+     "cao": -7.6,
+     "co": 1.2
+    },
+    {
+     "khoi": "pearlescent_froglight",
+     "lech": 6.6,
+     "cao": -4.0,
+     "co": 1.3
+    }
+   ],
+   "chieu": [
+    {
+     "ten": "Lệ Than",
+     "modun": "vong_no",
+     "gd": 1,
+     "di": false,
+     "st": 10,
+     "so": {
+      "ban_kinh": 2.5,
+      "them": 4,
+      "xa": 9
+     },
+     "bao": 30,
+     "dau_hieu": "mắt đèn long lanh, những giọt sáng dài rơi xuống thành nhiều vòng tròn"
+    },
+    {
+     "ten": "Thang Xúc Tu",
+     "modun": "bo_nhao",
+     "gd": 1,
+     "di": false,
+     "st": 8,
+     "so": {
+      "lan": 1,
+      "ban_kinh": 3,
+      "dau_dat": 90
+     },
+     "bao": 40,
+     "dau_hieu": "thân đèn hạ dần, bóng tròn khoá dưới đất, ba xúc tu cắm phập xuống",
+     "ghi_chu": "Ba xúc tu cắm lại là lúc với tới thân. Bấm vào xúc tu để được kéo lên thì khuôn chưa có."
+    },
+    {
+     "ten": "Đèn Con",
+     "modun": "tra_dan",
+     "gd": 1,
+     "di": true,
+     "st": 9,
+     "so": {
+      "so": 3,
+      "toc": 0.32,
+      "mau_boss": 0.015
+     },
+     "dau_hieu": "mấy chiếc đèn nhỏ rời khỏi váy đèn, lững lờ trôi về phía người"
+    },
+    {
+     "ten": "Chớp Mẫu Đăng",
+     "modun": "quay_mat",
+     "gd": 1,
+     "di": false,
+     "st": 12,
+     "so": {
+      "goc": 60,
+      "lau": 20
+     },
+     "bao": 50,
+     "hieu_ung": "blindness:60:0",
+     "dau_hieu": "ba ngọn đèn tắt dần, chuông ngân một tiếng dài, thân bà tối lại như nín thở"
+    },
+    {
+     "ten": "Xúc Tu Quét",
+     "modun": "vanh_khuyen",
+     "gd": 1,
+     "di": false,
+     "st": 11,
+     "so": {
+      "trong": 5.5,
+      "ngoai": 15
+     },
+     "dau_hieu": "tám xúc tu cuộn lên rồi duỗi, vệt cong xanh quét rộng, chỉ dưới bụng đèn là yên",
+     "ghi_chu": "Bản thiết kế quét nửa vòng và né sang nửa kia; khuôn này né vào dưới bụng đèn."
+    },
+    {
+     "ten": "Hai Nơi Một Nhịp",
+     "modun": "he_khien",
+     "gd": 2,
+     "di": true,
+     "st": 0,
+     "so": {
+      "so": 2,
+      "lau": 360
+     },
+     "dau_hieu": "một ngọn đèn trong bụng và một que trên vương miện cùng đổi sang một màu",
+     "ghi_chu": "Chiêu linh hồn, tạm là hai ngọn đèn giữ khiên phải hạ. Thay bằng khuôn mới Vào Lòng Đèn."
+    },
+    {
+     "ten": "Nhịp Thở",
+     "modun": "trong_luc",
+     "gd": 2,
+     "di": true,
+     "st": 7,
+     "so": {
+      "ban_kinh": 4,
+      "lau": 60,
+      "nang": 1
+     },
+     "dau_hieu": "mặt sân phồng lên thụt xuống theo hơi thở của bà, hạt sáng bay ngược"
+    },
+    {
+     "ten": "Cửu Que",
+     "ghep": [
+      "tia_thang",
+      "dan_duoi"
+     ],
+     "cach_tick": 32,
+     "chu_ky": true,
+     "gd": 2,
+     "di": false,
+     "st": 11,
+     "dau_hieu": "chín que lửa trên vương miện chĩa xuống rồi phóng, tàn lửa từ chân que đuổi theo người"
+    },
+    {
+     "ten": "Hít Sâu",
+     "ghep": [
+      "hut",
+      "chiu_chung"
+     ],
+     "cach_tick": 64,
+     "chu_ky": true,
+     "gd": 2,
+     "di": false,
+     "st": 11,
+     "dau_hieu": "gió đổi chiều, tàn lửa cuốn hết về bụng đèn, rồi một vòng sáng mở ra chờ người bước vào"
+    },
+    {
+     "ten": "Đêm Hội Nở Đèn",
+     "ghep": [
+      "an_toan",
+      "dan_duoi"
+     ],
+     "cach_tick": 60,
+     "chu_ky": true,
+     "gd": 3,
+     "di": false,
+     "st": 14,
+     "dau_hieu": "da đèn mở ra như hoa sen, cả trần sáng lên, chỉ vài quầng dưới đất còn dịu, rồi đèn nhỏ tản ra đuổi theo người",
+     "ghi_chu": "Giai đoạn Nở của bản thiết kế: chỉ quầng đèn mẹ là an toàn."
+    }
+   ],
+   "cach_pha": [
+    {
+     "ma": "tra_dan_du",
+     "so": {
+      "so": 4,
+      "choang": 100
+     },
+     "loi": "Đánh bật những chiếc đèn con bay ngược lên trúng mẹ. Đủ bốn chiếc là ba ngọn đèn trong bụng bà nhạt màu, bà chao xuống!"
+    }
+   ],
+   "luat_san": [
+    {
+     "ma": "den_giu_sang",
+     "so": {
+      "so": 4,
+      "ban_kinh": 3.5
+     }
+    }
+   ],
+   "loi": {
+    "ra_mat": [
+     "Địa ngục không có trời, nên bổn cung làm trời. Ngước lên.",
+     "Thiêu thân tới rồi đấy ư? Lại gần đi, bổn cung thích được nhìn gần.",
+     "Vương miện chín que, đếm cho đủ chín. Đếm xong hãy đánh."
+    ],
+    "doi_pha": [
+     "Trong bụng bổn cung còn ba ngọn đèn. Thiêu thân nào dám vào mà thổi?",
+     "Quay mặt lại đây! Không ai được phép không nhìn bổn cung."
+    ],
+    "thua": [
+     "Đèn tắt rồi. Từ nay thiêu thân biết thế nào là tối.",
+     "Khoan quay đi. Nhìn bổn cung thêm một chút nữa thôi."
+    ]
+   },
+   "thuong": {
+    "manh_thien_dang": 2,
+    "than_hon": 4,
+    "tro_canh": 40
+   },
+   "ky_vat": "Đèn Vân Mẫu",
+   "y_tuong": "Bà chúa đèn sống bằng ánh mắt người khác: nhìn bà lúc chớp thì loá, bỏ mặc đèn con thì bị nổ. Người chơi học khi nào nhìn, khi nào quay lưng, và đánh đèn con ngược lên trúng mẹ cho bà hạ xuống tầm tay.",
+   "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì trần hang sáng dần như có trăng và chuông ngân từ trên cao",
+   "meo": "Chuông ngân là quay lưng ngay; đèn con trôi tới thì đánh bật lên trúng bà; xúc tu quét thì núp dưới bụng đèn.",
+   "dang": {
+    "hinh_dinh": "ngọn đèn lồng khổng lồ mà người chơi đi vào bên trong, nhìn ra ngoài qua lớp da sáng",
+    "kich_thuoc": {
+     "cao": 30,
+     "dai": 16,
+     "rong": 16
+    },
+    "khoi_chinh": [
+     "thân tròn 16 khối trong mờ như giấy đèn, sườn khung sáng",
+     "ba ngọn đèn đập nhịp bên trong",
+     "vương miện chín que lửa xoay trên đỉnh",
+     "tám xúc tu dây leo dài 14 khối, đầu xúc tu treo đèn nhỏ"
+    ],
+    "cu_dong": [
+     "thân phồng xẹp theo nhịp thở",
+     "vương miện xoay, que rời ra cắm xuống đất rồi bay về",
+     "xúc tu cuộn một bên rồi quét",
+     "ba ngọn đèn tắt dần trước khi chớp",
+     "giai đoạn 3 da mở thành tám cánh như hoa sen"
+    ]
+   },
+   "giai_doan": [
+    {
+     "so": 1,
+     "ten": "Trôi",
+     "tu_mau": 1,
+     "y": "lượn thấp, ai cũng đánh được xúc tu"
+    },
+    {
+     "so": 2,
+     "ten": "Nuốt đèn",
+     "tu_mau": 0.7,
+     "y": "neo giữa sân, đội chia trong bụng và ngoài sân"
+    },
+    {
+     "so": 3,
+     "ten": "Nở",
+     "tu_mau": 0.3,
+     "y": "da mở như hoa, chỉ dưới quầng đèn là an toàn"
+    }
+   ],
+   "huyen_thoai": {
+    "ten": "Đèn Vân Mẫu",
+    "viec": "cứu người gục và thắp Hải Đăng",
+    "chieu": "Thả Đèn: cột gió nâng cả đội tám khối rồi rơi chậm, người gục trong đó dậy nhanh gấp đôi"
+   },
+   "ghi_chu": "Cách phá riêng trong hồ sơ giọng là mọi người cùng quay lưng đúng lúc chớp. Chưa có cách phá nào nghe khuôn quay_mat, nên tạm dùng Trả Lễ với đèn con. Muốn làm đúng thì khuôn quay_mat phát viec(\"khong_nhin\") khi không ai nhìn. Boss dùng thân happy_ghast để khác Vạn Hồn Chung."
+  },
+  {
+   "ma": "nether_van_hinh_ma_ton",
+   "nhap": true,
+   "ten": "Vạn Hình Ma Tôn",
+   "danh_hieu": "Kẻ May Từ Muôn Loài",
+   "hang": "A",
+   "vung": "nether",
+   "he": "huyet",
+   "than": "giant",
+   "kieu": "BO",
+   "chi_so": {
+    "mau": 980,
+    "giap": 12,
+    "chem": 12,
+    "chem_phep": false,
+    "toc_do": 0.22,
+    "co": 1.4,
+    "so_gd": 4,
+    "nghi": 54
+   },
+   "nhip": "phong_thu",
+   "rgb": "A66BE0",
+   "thanh": "PURPLE",
+   "mac": {
+    "HEAD": {
+     "mon": "piglin_head"
+    },
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "A66BE0",
+     "vien": [
+      "gold",
+      "ward"
+     ]
+    },
+    "LEGS": {
+     "mon": "leather_leggings",
+     "nhuom": "5D3A1A",
+     "vien": [
+      "gold",
+      "rib"
+     ]
+    },
+    "FEET": {
+     "mon": "netherite_boots"
+    },
+    "MAINHAND": {
+     "mon": "mace"
+    },
+    "OFFHAND": {
+     "mon": "crossbow"
+    }
+   },
+   "trang_suc": [
+    {
+     "khoi": "blast_furnace",
+     "lech": 2.8,
+     "cao": -4.5,
+     "co": 1.6
+    },
+    {
+     "khoi": "bone_block",
+     "lech": 3.4,
+     "cao": -2.2,
+     "co": 1.4
+    },
+    {
+     "khoi": "warped_wart_block",
+     "lech": 3.4,
+     "cao": -1.0,
+     "co": 1.8
+    },
+    {
+     "khoi": "gold_block",
+     "lech": 2.8,
+     "cao": -6.0,
+     "co": 0.8
+    },
+    {
+     "khoi": "polished_basalt",
+     "lech": 3.4,
+     "cao": -11.0,
+     "co": 1.8
+    },
+    {
+     "khoi": "magma_block",
+     "lech": 3.4,
+     "cao": -2.2,
+     "co": 1.4
+    }
+   ],
+   "chieu": [
+    {
+     "ten": "Búa Trời",
+     "modun": "vong_no",
+     "gd": 1,
+     "di": false,
+     "st": 15,
+     "so": {
+      "ban_kinh": 5,
+      "them": 0
+     },
+     "bao": 40,
+     "dau_hieu": "tay phải giơ búa che cả ánh lửa, bóng tay lớn phủ dưới chân người"
+    },
+    {
+     "ten": "Mưa Nỏ",
+     "modun": "ban_loat",
+     "gd": 1,
+     "di": false,
+     "st": 9,
+     "so": {
+      "so": 9,
+      "toc": 1.0,
+      "dot": 2,
+      "xoe": 90
+     },
+     "bao": 30,
+     "dau_hieu": "tay trái xoè sườn xương thành nỏ, nhiều vệt ngắm mở quạt ra trước"
+    },
+    {
+     "ten": "Rống Tam Tuyến",
+     "modun": "tia_xoay",
+     "gd": 1,
+     "di": false,
+     "st": 7,
+     "so": {
+      "so": 3,
+      "dai": 22,
+      "lau": 110,
+      "do": 1.4
+     },
+     "bao": 36,
+     "dau_hieu": "ngực sáng dần, ba cái đầu cùng há, ba tia lửa bắt đầu xoay quanh thân"
+    },
+    {
+     "ten": "Chấn Trụ",
+     "modun": "song",
+     "gd": 1,
+     "di": false,
+     "st": 12,
+     "so": {
+      "tam": 20,
+      "toc": 0.6,
+      "so": 3,
+      "cach": 20
+     },
+     "bao": 36,
+     "dau_hieu": "hai gối khuỵu xuống rồi giẫm, cột đất rung ba nhịp"
+    },
+    {
+     "ten": "Tranh Phần",
+     "modun": "hau_quan",
+     "gd": 2,
+     "di": false,
+     "st": 12,
+     "so": {
+      "so": 2,
+      "han": 240
+     },
+     "dau_hieu": "một phần thân bung ra rơi xuống sân, sợi chỉ vàng căng dần kéo nó về",
+     "ghi_chu": "Chiêu linh hồn, tạm dùng khuôn Hậu quân: nhặt phần rơi, vác về bệ. Thay bằng khuôn mới Tranh Phần để mất hẳn chiêu của phần đã khoá."
+    },
+    {
+     "ten": "Đèn Rơi",
+     "modun": "dan_duoi",
+     "gd": 2,
+     "di": true,
+     "st": 9,
+     "so": {
+      "so": 6,
+      "toc": 0.28,
+      "song": 120
+     },
+     "bao": 30,
+     "dau_hieu": "lưng sáng lên, đèn nhỏ rụng khỏi vương miện rồi trôi theo từng người"
+    },
+    {
+     "ten": "Khâu Hai Người",
+     "modun": "chiu_chung",
+     "gd": 2,
+     "di": false,
+     "st": 16,
+     "so": {
+      "ban_kinh": 3.5,
+      "nguoi": 2
+     },
+     "bao": 60,
+     "dau_hieu": "kim vàng rơi giữa sân, vòng chỉ mở ra ghi số người cần đứng chung",
+     "ghi_chu": "Giữ ý kéo hai người lại gần nhau; phần đau chung khi đi xa quá mười khối thì khuôn chưa có."
+    },
+    {
+     "ten": "Bắt Chước",
+     "ghep": [
+      "do_khien",
+      "ban_loat"
+     ],
+     "cach_tick": 36,
+     "chu_ky": true,
+     "gd": 3,
+     "di": false,
+     "st": 11,
+     "dau_hieu": "lò ngực hiện bóng món vũ khí vừa đánh nó, bóng ấy chém một nhát rồi bắn một loạt tên",
+     "ghi_chu": "Bản thiết kế chép đúng món đánh nó đau nhất; ở đây luôn là chém rồi bắn."
+    },
+    {
+     "ten": "Hút Lò",
+     "ghep": [
+      "hut",
+      "vung"
+     ],
+     "cach_tick": 62,
+     "chu_ky": true,
+     "gd": 3,
+     "di": false,
+     "st": 13,
+     "dau_hieu": "ngực mở toang, tàn lửa cuốn về lò, than hồng rải thành vũng sau đó"
+    },
+    {
+     "ten": "Muôn Loài Đồng Thanh",
+     "ghep": [
+      "an_toan",
+      "theo_nhip"
+     ],
+     "cach_tick": 56,
+     "chu_ky": true,
+     "gd": 4,
+     "di": false,
+     "st": 15,
+     "dau_hieu": "sân tối đi, vài vòng sáng hiện ra, rồi muôn thú cất tiếng theo nhịp, chuông thì bước, trống thì đứng"
+    }
+   ],
+   "cach_pha": [
+    {
+     "ma": "pha_vat",
+     "so": {
+      "so": 5,
+      "mau": 16,
+      "choang": 100
+     },
+     "loi": "Năm mảnh thú còn khâu vào nó thì đòn của bạn bị đỡ bớt. Đập đứt cả năm mối chỉ là nó khuỵu xuống!"
+    }
+   ],
+   "luat_san": [
+    {
+     "ma": "san_thu_hep",
+     "so": {
+      "con": 0.78
+     }
+    },
+    {
+     "ma": "xac_linh",
+     "so": {
+      "st": 0.01
+     }
+    }
+   ],
+   "loi": {
+    "ra_mat": [
+     "Muôn loài đều đã lên kim. Đứng yên cho bản tôn đo.",
+     "Vải hơi thô, đường vai lệch. Thôi, bản tôn sửa được.",
+     "Ba mươi hai bộ áo, bộ nào cũng thiếu một mảnh. Hôm nay thì đủ."
+    ],
+    "doi_pha": [
+     "Sân này quá khổ. Bản tôn cắt làm ba cho vừa tay.",
+     "Thiếu tay thì lấy đất làm tay. Vải nào chẳng may được.",
+     "Đừng chém sợi chỉ ấy. Phần lên bệ là không khâu lại được."
+    ],
+    "thua": [
+     "Đường chỉ bung hết rồi. Nhưng số đo của các ngươi, bản tôn vẫn giữ.",
+     "(Năm con thú sáng bước ra khỏi lò, cúi đầu chào, rồi đi về năm hướng.)"
+    ]
+   },
+   "thuong": {
+    "manh_thien_dang": 2,
+    "than_hon": 4,
+    "tro_canh": 40
+   },
+   "ky_vat": "Ấn Vạn Hình",
+   "y_tuong": "Gã thợ may khổng lồ khâu thân mình bằng muôn loài, mỗi phần một chiêu: búa, nỏ, ba đầu lửa, đèn, chân trụ. Người chơi phải đập đứt mối chỉ, nhặt phần rơi đem về bệ, tháo dần hắn ra thay vì chỉ đánh cho cạn máu.",
+   "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì chỉ vàng kéo từng mảnh thú từ biển lửa lên khâu thành người",
+   "meo": "Đập đứt năm mối chỉ vàng để nó khuỵu; phần thân rơi xuống thì nhặt ngay, vác về bệ sáng trước khi chỉ kéo về.",
+   "dang": {
+    "hinh_dinh": "người khổng lồ khâu từ năm loài thú đứng dậy giữa biển dung nham, lò rực giữa ngực",
+    "kich_thuoc": {
+     "cao": 38,
+     "dai": 14,
+     "rong": 36
+    },
+    "khoi_chinh": [
+     "thân và ngực có Lò Ghép rực lửa ở giữa, chỉ vàng chạy khắp các mối",
+     "đầu: hoglin ba nanh hoặc ba đầu wither",
+     "tay phải: tay thây cầm búa hoặc bàn tay nham",
+     "tay trái: nỏ xương sườn hoặc mai rùa núi lửa",
+     "lưng: khu rừng nấm xanh hoặc vương miện que lửa",
+     "chân: bốn chân strider hoặc hai trụ bazan"
+    ],
+    "cu_dong": [
+     "từng phần trồi khỏi biển và được chỉ vàng khâu lại lúc ra mắt",
+     "lò đập nhịp tim, mở ra khi Hút Lò",
+     "hai tay giơ và nện riêng từng bên",
+     "phần bị phá rơi xuống, còn một sợi chỉ căng",
+     "giai đoạn 4 các phần rời ra quay quanh lò như hành tinh"
+    ]
+   },
+   "giai_doan": [
+    {
+     "so": 1,
+     "ten": "Đứng Dậy",
+     "tu_mau": 1,
+     "y": "từng phần trồi khỏi biển rồi được khâu lại"
+    },
+    {
+     "so": 2,
+     "ten": "Tranh Phần",
+     "tu_mau": 0.75,
+     "y": "sân chẻ làm ba, mỗi mảnh một bệ"
+    },
+    {
+     "so": 3,
+     "ten": "Đói Hình",
+     "tu_mau": 0.45,
+     "y": "xé một mảnh sân làm tay mới, hai phần đánh cùng lúc"
+    },
+    {
+     "so": 4,
+     "ten": "Tim Lò",
+     "tu_mau": 0.15,
+     "y": "các phần rời ra quay quanh lò"
+    }
+   ],
+   "huyen_thoai": {
+    "ten": "Ấn Vạn Hình",
+    "viec": "hạ liên tiếp quái đột biến và boss khác loài",
+    "chieu": "Mượn Hình: dùng một lần chiêu của phần vừa phá gần nhất, cỡ người chơi"
+   },
+   "ghi_chu": "Bản thiết kế gọi đây là boss chúa, danh sách 64 xếp hạng A nên giữ A với máu cao nhất nhóm. Đường ra trận về sau: dâng phôi của năm boss kia để chọn dạng, 32 hình thù."
+  }
+ ],
+ "khuon_moi": [
+  {
+   "cho_boss": "nether_dung_linh_thien_bien",
+   "ten": "Ép Vỡ Hình",
+   "ma_de_nghi": "ky_nether_dung_linh_thien_bien",
+   "thay_chieu": "Chọn Hình",
+   "ne": "chia đều hai loại đòn",
+   "vai": "khong",
+   "kieu": [
+    "BO"
+   ],
+   "hanh_vi": "1) Các khối rời ra bay quanh, boss đứng yên. Ba cột khối nhỏ dựng trên đầu nó: cột chém, cột bắn, cột phép (đòn không phải chém thường, không phải tên). 2) Trong 200 tick, sát thương cả đội dồn vào cột đúng loại, mỗi cột 10 nấc, nấc tính theo phần trăm máu nên đội đông hay ít đều như nhau. 3) 60 tick cuối tiếng tích tắc nhanh dần, cột cao nhất nhấp nháy, trên cột hiện hình sẽ ra: chém ra Bàn Tay, bắn ra Rắn, phép ra Heo. 4) Hết giờ, hai cột cao nhất lệch nhau không quá một nấc và cùng từ 4 nấc trở lên thì hai hình giành nhau khối, cả đống sụp xuống, boss choáng 120 tick và mất một phần nhỏ máu. 5) Không thì hình của cột cao nhất ra ngay một đòn vào người góp cột ấy nhiều nhất: tay vỗ một ô 9 x 9 chừa khe, rắn trồi một vòng bán kính 4, heo húc một dải 18 khối. Mỗi đòn báo đủ 30 tick. 6) Cả đội không đánh thì cột trống, nó ra Nảy Ba. Tham số: lau, nac, lech, choang, st.",
+   "bao_truoc": "Các khối tách khỏi thân, ruột sáng dần, tiếng tích tắc; ba cột màu dâng lên trên đầu boss và hình sắp ra hiện mờ trên cột cao nhất.",
+   "cach_ne": "Nhìn cột: cột cao thì ngừng loại đòn ấy, cột thấp thì đánh dồn cho hai cột bằng nhau. Một mình chỉ cần kiếm và cung. Lỡ lệch thì né hình đã được báo sẵn."
+  },
+  {
+   "cho_boss": "nether_van_ly_hanh_gia",
+   "ten": "Trên Lưng Hành Giả",
+   "ma_de_nghi": "ky_nether_van_ly_hanh_gia",
+   "thay_chieu": "Lắc Lưng",
+   "ne": "ngồi giữ dây leo",
+   "vai": "giu",
+   "kieu": [
+    "BO"
+   ],
+   "hanh_vi": "1) Boss quỳ, đứng yên cả lượt. Một mặt rừng 11 x 11 dựng bằng KhoiTam trên lưng, cách sân khoảng 8 khối, có ba gốc cây sáng (VatCham) và bốn bụi dây leo. 2) Bốn cột râu sáng cắm quanh thân, bước vào thì được hất lên vừa tới mặt rừng, kèm rơi chậm ngắn. Râu còn đó suốt lượt nên rơi xuống vẫn lên lại được. 3) Người trên lưng chém ba gốc cây, mỗi gốc 5 nhát cộng thêm theo số người. 4) Mỗi 60 tick lưng lắc một lần: cây nghiêng về hướng sẽ hất, báo 40 tick, ai không ngồi cạnh dây leo trong 2,5 khối thì bị đẩy khỏi mép, rơi chậm xuống sân và mất ít máu. 5) Người ở dưới bị bóng chân bán kính 3 giẫm theo nhịp ấy, đánh vào chân đang đặt xuống thì lần lắc kế tiếp chậm thêm 20 tick. 6) Hết 260 tick: đủ ba gốc thì boss ngã nghiêng, choáng 100 tick; thiếu thì nó đứng dậy hất tất cả xuống bằng một vành sóng. Mặt rừng tự gỡ, ai còn đứng trên được rơi chậm. Tham số: goc, mau, nhip, lau, st, mau_boss.",
+   "bao_truoc": "Nó khuỵu bốn chân, bốn sợi râu cắm xuống thành cột sáng đi lên; trước mỗi lần lắc cả rừng nghiêng về một phía và lá bay theo hướng ấy.",
+   "cach_ne": "Bước vào cột râu để lên lưng, chém gốc cây giữa hai lần lắc, thấy rừng nghiêng thì chạy tới dây leo mà ngồi. Ở dưới thì tránh bóng chân. Một mình vẫn đủ giờ chém ba gốc."
+  },
+  {
+   "cho_boss": "nether_dang_van_mau",
+   "ten": "Vào Lòng Đèn",
+   "ma_de_nghi": "ky_nether_dang_van_mau",
+   "thay_chieu": "Hai Nơi Một Nhịp",
+   "ne": "đánh đúng cặp màu",
+   "vai": "giu",
+   "kieu": [
+    "BAY"
+   ],
+   "hanh_vi": "1) Bà bay về giữa sân rồi ẩn thân (t.an), một vỏ đèn bán kính 6 dựng bằng khối trưng bày úp xuống. Ai đứng trong vòng ấy là ở trong bụng, tối đa ba người; người thứ tư bị đẩy nhẹ ra. 2) Bên trong treo ba ngọn đèn ngang tầm tay (VatCham) đỏ, lam, vàng; bên ngoài ba que lửa cùng ba màu cắm quanh vỏ, cách vỏ 4 khối. 3) Ba lượt, mỗi lượt 100 tick: một đèn trong và một que ngoài cùng sáng một màu, dây sáng nối hai cái xuyên vỏ. Đánh trúng cả hai cách nhau không quá 60 tick là đúng cặp. 4) Giữa lượt sàn trong bụng phồng một lần, báo 26 tick, nhảy là qua; ngoài sân một vòng tàn lửa rơi vào chỗ người đứng. 5) Hụt cặp nào thì cả sân ăn một đòn vừa. 6) Đúng từ hai cặp trở lên thì vỏ đèn vỡ, bà hiện ra sát đất, choáng 100 tick; không thì bà thở mạnh, đẩy mọi người ra rìa. Một người: que ngoài tự sáng sẵn và bên ngoài không có tàn lửa, chỉ cần đánh đúng đèn trong. Tham số: luot, nhip, lech, ban_kinh, st, mau_boss.",
+   "bao_truoc": "Gió hút về giữa sân, vỏ đèn hạ xuống chậm trong 50 tick, vòng sáng trên đất cho thấy chỗ nào sẽ là bên trong; mỗi lượt một màu sáng lên cả trong lẫn ngoài kèm tiếng chuông riêng của màu.",
+   "cach_ne": "Chia người vào trong và ở ngoài, gọi màu cho nhau rồi đánh đúng cặp trong ba giây. Sàn phồng thì nhảy, ngoài sân thấy vòng tàn thì bước ra."
+  },
+  {
+   "cho_boss": "nether_van_hinh_ma_ton",
+   "ten": "Tranh Phần",
+   "ma_de_nghi": "ky_nether_van_hinh_ma_ton",
+   "thay_chieu": "Tranh Phần",
+   "ne": "vác phần về bệ",
+   "vai": "khong",
+   "kieu": [
+    "BO"
+   ],
+   "hanh_vi": "1) Boss khuỵu gối, một phần thân còn lại (đầu, tay phải, tay trái, lưng, chân) sáng viền vàng; đánh đủ một ngưỡng sát thương vào boss trong 120 tick thì phần ấy bung ra. 2) Phần rơi là khối trưng bày cách boss 7 tới 9 khối, nối với boss bằng sợi chỉ vàng có VatCham ở giữa. Ba bệ sáng ở ba góc sân. 3) Trong 240 tick (một mình 400) chỉ kéo phần về dần. Chém 4 nhát thì chỉ đứt, phần nằm yên. 4) Bước tới phần đã đứt chỉ là vác lên, đi chậm hơn; người vác gục hoặc rời sân thì phần rơi lại tại chỗ. 5) Đặt lên bệ: phần bị khoá, chiêu của phần ấy bị gạch khỏi danh sách tới hết trận và boss choáng 100 tick. Đầu là Rống Tam Tuyến, tay phải là Búa Trời, tay trái là Mưa Nỏ, lưng là Đèn Rơi, chân là Chấn Trụ. 6) Chỉ kéo được phần về tới thân thì boss hồi ít máu và ra ngay chiêu của phần ấy, có báo đủ. Khoá tối đa ba phần để trận không cạn chiêu. Cần thêm một chỗ trong Tran.raChieu để lọc chiêu đã khoá. Tham số: han, nhat, nguong, khoa_toi_da, st, hoi.",
+   "bao_truoc": "Một phần thân sáng viền vàng và rung, tiếng chỉ căng như dây đàn; khi rơi xuống có vòng sáng dưới phần ấy và cột sáng ở ba bệ.",
+   "cach_ne": "Dồn đòn lúc phần thân sáng viền, một người chém sợi chỉ, một người vác tới bệ gần nhất. Chọn khoá phần nào là chọn chiêu nào biến mất."
+  }
+ ]
+}

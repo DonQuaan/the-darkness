@@ -1,0 +1,10 @@
+{
+ "ma": "qn_gia_giap",
+ "ten": "Giá trưng giáp",
+ "kieu": "quan_nhu",
+ "nhom": "trang_tri",
+ "bieu_tuong": "minecraft:armor_stand",
+ "mo_ta": "2 giá đỡ giáp. Mặc sẵn lên đó bộ đồ đi raid đặt cạnh cửa, nghe lời gọi trận là bấm từng món mà thay, khỏi lục rương.",
+ "so": {"gia": 35, "tran_ngay": 2},
+ "nhan": {"minecraft:armor_stand": 2}
+}

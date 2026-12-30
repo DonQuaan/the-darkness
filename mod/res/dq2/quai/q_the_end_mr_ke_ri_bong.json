@@ -1,0 +1,18 @@
+{
+ "ma": "q_the_end_mr_ke_ri_bong",
+ "ten": "Kẻ Rỉ Bóng Đen",
+ "loai": "thu_dich",
+ "vung": "the_end",
+ "he": "tich",
+ "than": "husk",
+ "chi_so": {"mau": 32, "danh": 6, "danh_phep": false, "toc": 1.05, "co": 1.0},
+ "net": [{"ma": "rinh_sau", "so": {"gay": 1.1, "tam": 13}}, {"ma": "de_vung", "so": {"ban_kinh": 2.4, "st": 2, "lau": 110}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "2A1F3D"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "2A1F3D"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vệt Bóng Đặc", "Mảnh Áo Ám Tím"],
+ "y_tuong": "Bị bạn nhìn thì nó đứng im như tượng, quay đi là nó lẻn tới vồ một cú đau gấp đôi, đi đến đâu để lại vũng bóng độc tới đó. Giữ mắt vào nó mà lùi trên nền sạch, hoặc tựa lưng vào vách để phía sau không còn chỗ cho nó đứng.",
+ "diem_yeu": "Nghe tiếng thở sau lưng thì quay lại liền: nó vồ hụt và đứng ngẩn một giây rưỡi.",
+ "noi_gap": "Hành lang dài trong thành tím."
+}

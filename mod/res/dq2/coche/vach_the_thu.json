@@ -1,0 +1,21 @@
+{
+ "ma": "vach_the_thu",
+ "cc": "CC-004",
+ "ten": "Vạch Thế Thủ",
+ "nhom": "Chiến đấu và trạng thái",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcVachTheThu",
+ "so": {
+  "mau_tu": 60,
+  "giu": 80,
+  "mo": 100,
+  "nhe": 0.2,
+  "he": 3,
+  "phan_mat": 0.15,
+  "tran_gio": 40,
+  "moi_qua": 10,
+  "qua": 2
+ },
+ "mo_ta": "Boss, quái tinh nhuệ và con nào từ 60 máu trở lên có thêm vạch thế. Đòn nặng bào trọn một nấc, đòn thường chỉ bào một phần năm. Vỡ thế thì nó sáng viền 5 giây, và đòn nặng đầu tiên trong lúc đó là đòn kết liễu mạnh gấp ba. Mỗi lần vỡ nó giữ thế dai hơn.",
+ "cach_choi": "Nhảy chém, bắn tên kéo căng, hoặc vung rìu, chuỳ đủ lực để bào thế. Đừng ngừng quá 4 giây kẻo nó hồi thế. Thấy nó sáng viền thì giữ lại một cú nhảy chém để kết liễu."
+}

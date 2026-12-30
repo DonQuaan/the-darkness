@@ -1,6 +1,8 @@
 package dqboss;
 
 import com.google.gson.JsonElement;
+import dq2nen.Noi;
+import dq2vai.VaiThietVe;
 import dqchung.CongTac;
 import dqchung.Guc;
 import dqchung.ThoiQuen;
@@ -22,10 +24,12 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -44,8 +48,10 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.monster.Ravager;
 import net.minecraft.world.entity.monster.piglin.AbstractPiglin;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.item.component.SwingAnimation;
@@ -83,6 +89,26 @@ final class Tran {
 	private static final double TRAN_NHU = 0.3;
 	/** Trần xác suất đoán của một boss, dù bảng khai cao hơn. */
 	private static final double TRAN_DOAN = 0.7;
+	/** Chiêu bị ngắt thì boss nghỉ ít nhất chừng này tick, và chừng này tick sau mới ngắt được lần nữa. */
+	private static final int NGHI_NGAT = 40;
+	static final int CACH_NGAT = 160;
+	/** Vai ngắt được chiêu. */
+	private static final String VAI_NGAT = "thuong_ky";
+	/** Trên thân boss đúng trong lúc nhát chém thường gây sát thương: hệ khác nhìn thẻ này để phân biệt với đòn của chiêu. */
+	static final String THE_CHEM = "dq2.chem";
+	/**
+	 * Thân, lính, hộ vệ và bóng của trận boss dữ liệu: Runeforged không được gắn cấp quái. mixin/RuneforgedCapMixin viết lại đúng chuỗi này
+	 * (nó ở gói khác nên không đọc được hằng ở đây); không mở đầu bằng «dqboss» vì nhiều chỗ coi thẻ dạng ấy là thân boss.
+	 */
+	static final String THE_KHONG_CAP = "dq2.khongcap";
+	/** Gói dữ liệu redstone-golem thấy thú phá thiếu thẻ này thì gọi một golem đứng cạnh, tức là thêm một con quái lạ giữa sân boss. */
+	private static final String THE_KHONG_GOLEM = "SRG.Spawn";
+	/** Phần cộng Runeforged gắn theo cấp quái. Gỡ đúng tên, phần cộng của mod này và mod khác giữ nguyên. */
+	private static final Map<Holder<Attribute>, List<Identifier>> CAP_QUAI = Map.of(
+		Attributes.MAX_HEALTH, List.of(rune("monster_level_health"), rune("monster_level_health_step")),
+		Attributes.ATTACK_DAMAGE, List.of(rune("monster_level_attack_damage"), rune("monster_level_attack_damage_step")),
+		Attributes.ARMOR, List.of(rune("monster_level_armor")),
+		Attributes.ARMOR_TOUGHNESS, List.of(rune("monster_level_armor_toughness")));
 	/** Trận thua gần nhất theo mã boss; mất khi tắt server. */
 	static final Map<String, XepLoi.Thua> THUA = new HashMap<>();
 
@@ -92,6 +118,10 @@ final class Tran {
 	/** Giữa sân: boss không đi quá xa chỗ này. */
 	final Vec3 nha;
 	final RandomSource rnd = RandomSource.create();
+	/** Nhát chém thường đi đường phép. Boss gốc luôn là không, hai số này cũng vậy. */
+	private final boolean chemPhep;
+	/** Thân không có sát thương đánh gần: mọi đòn phải đi đường phép, đòn thường không đặt được số. */
+	private final boolean thanKhongDon;
 	final Map<UUID, Float> gop = new HashMap<>();
 	private final ServerBossEvent thanh;
 	@Nullable Mob boss;
@@ -109,6 +139,8 @@ final class Tran {
 	boolean sucRaid;
 	/** Trận không quà: hạ boss không phát đồ, không ghi sổ hạ, sổ tim hay chiến tích. */
 	boolean khongQua;
+	/** Trận gọi qua Noi.boss với mã trận riêng (raid, thử lửa, cơ chế): bên gọi lo hết quà, phá bộ phận không rơi nguyên liệu. khongQua không phân biệt được vì mọi boss dữ liệu đều mang nó. */
+	boolean khongRoi;
 	/** Thẻ trên thân boss không quà: sổ tim của mod quản trị nhận ra qua đúng chuỗi này. */
 	private static final String THE_KHONG_QUA = "dqboss.khongqua";
 	@Nullable Runnable khiHa;
@@ -144,6 +176,10 @@ final class Tran {
 	private final Map<Entity, Integer> vat = new HashMap<>();
 	private final Map<Entity, Integer> vet = new HashMap<>();
 	private final List<Entity> trangSuc = new ArrayList<>();
+	/** Vòng báo mà chiêu đang ra vẽ rồi không giữ lại: cắt chiêu thì trận gỡ hộ. Chỉ boss dữ liệu. */
+	private final List<Entity> vongBao = new ArrayList<>();
+	/** Đang ở trong một nhịp của chiêu đang ra; luật sân, cách phá và việc nền chạy ngoài lúc này. */
+	private boolean trongChieu;
 	final Map<UUID, Linh> linh = new HashMap<>();
 
 	int tuoi;
@@ -180,6 +216,10 @@ final class Tran {
 	private boolean choangKhung;
 	private int phan;
 	private boolean phanTruoc;
+	/** Số lần có người đánh vào boss lúc nó đang phản đòn, tính cả khi đòn dội lại không ăn. */
+	int soDonPhan;
+	/** Tuổi trận ở lần chiêu bị ngắt gần nhất. */
+	private int lucNgat = -CACH_NGAT;
 	/** Số nửa giây mỗi người còn sống, không treo máy, ở trong 48 khối quanh boss. */
 	final Map<UUID, Integer> coMat = new HashMap<>();
 	/** Lễ vật ai góp gì, để trả lại nếu boss tan mà không bị hạ. */
@@ -195,6 +235,7 @@ final class Tran {
 	private Vec3 da = Vec3.ZERO;
 	private float mauTruoc;
 	private boolean raMat;
+	private final GiuThan giuThan = new GiuThan();
 	/** Phần máu lúc ra mặt: raid nối lại sau khi server tắt thì boss giữ vết thương cũ. */
 	float tyLeMau = 1;
 	boolean xong;
@@ -206,6 +247,8 @@ final class Tran {
 	int baoNgan = -1;
 	boolean thu;
 	boolean khongChem;
+	/** Cách phá Im Lặng đang nghe: boss phải đứng yên một chỗ. Tách khỏi khongChem vì bộ tự kiểm bật cờ ấy cả trận mà vẫn cần luật chống mẹo chạy. */
+	boolean dangNghe;
 	/** Chỉ cho bộ tự kiểm: chạy ngay trong bước chém. */
 	@Nullable Runnable mocChem;
 	/** Đòn giả: chiêu thật đang chờ sau dấu hiệu giả; null là không giả. */
@@ -254,6 +297,8 @@ final class Tran {
 		this.id = id;
 		this.w = w;
 		this.nha = nha;
+		chemPhep = DlNap.chemPhep(loai);
+		thanKhongDon = loai.laDuLieu() && !DlNap.coDon(loai.than);
 		thanh = new ServerBossEvent(UUID.randomUUID(), tenThanh(), loai.mauThanh, BossBarOverlay.NOTCHED_10);
 		thanh.setPlayBossMusic(true);
 		thanh.setDarkenScreen(loai.toi);
@@ -321,6 +366,7 @@ final class Tran {
 		m.setHealth(m.getMaxHealth());
 		t.raMat = true;
 		t.batTu = 60;
+		if (m instanceof Ravager) m.addTag(THE_KHONG_GOLEM);
 		if (!w.addFreshEntity(m)) {
 			VienSang.tat(m);
 			SoTran.bo(t);
@@ -329,10 +375,17 @@ final class Tran {
 		return t;
 	}
 
+	/** Đổi thẻ suất sang loại tính riêng: trận gọi qua RaidApi lúc có raid nhưng không phải trùm của raid ấy. */
+	void suatRieng() {
+		dqchung.SuatTai.tra(suat);
+		suat = dqchung.SuatTai.demBoss(id.toString(), false, () -> SoTran.cua(id) == this);
+	}
+
 	/** Boss vừa vào thế giới (mới gọi hoặc chunk nạp lại). */
 	void nhan(Mob m) {
 		boss = m;
 		if (khongQua) m.addTag(THE_KHONG_QUA);
+		if (loai.laDuLieu()) m.addTag(THE_KHONG_CAP); // Tran.moi gọi hàm này trước khi thả boss ra
 		int du = vang - Math.max(vangLucRoi, CauHinh.hoiMauSauGiay * 20);
 		if (du > 0 && !(luatVang() && daVao())) bu = du / 10 * HOI_MOI_NHIP; // vang chỉ về 0 khi có người trong sân (nuaGiay)
 		m.removeFreeWill();
@@ -349,6 +402,10 @@ final class Tran {
 		dat(m, Attributes.FOLLOW_RANGE, 64);
 		dat(m, Attributes.STEP_HEIGHT, 1.6);
 		dat(m, Attributes.SPAWN_REINFORCEMENTS_CHANCE, 0);
+		if (loai.laDuLieu()) {
+			giuThan.nhan(m);
+			if (loai.kieu == LoaiBoss.Kieu.BO) DuongRong.lap(m, LsCotSup.rongDi(this));
+		}
 		datMau(true); // hệ số đội có thể đã đổi lúc boss vắng mặt: giữ tỷ lệ máu
 		mauTruoc = m.getHealth();
 		vienSang();
@@ -399,6 +456,7 @@ final class Tran {
 		SoTran.dangGo = true;
 		try {
 			cat();
+			if (loai.laDuLieu()) DlTran.roi(this);
 			donPhu();
 		} finally {
 			SoTran.dangGo = false;
@@ -428,6 +486,7 @@ final class Tran {
 		if (!biHa) ghiThua();
 		xong = true;
 		cat();
+		if (loai.laDuLieu()) DlTran.xong(this);
 		tqKetTran();
 		xoaChoang();
 		if (thanSang != null) VienSang.tat(thanSang); // sau cat(): hiện hình lại thì viền sáng bật lại
@@ -456,6 +515,7 @@ final class Tran {
 	void tick() {
 		if (xong) return;
 		nhip();
+		if (!xong && boss != null && loai.laDuLieu()) giuThan.cuoi(boss);
 		if (!xong && !tqCuu.isEmpty()) tqChamCuu();
 		if (!xong) noiCho();
 	}
@@ -467,6 +527,8 @@ final class Tran {
 			else roi();
 			return;
 		}
+		// trước mọi lối ra sớm: cuoi() ở tick() luôn chạy, thiếu dau() thì nó nhớ nhầm số mà con thú vừa tự đổi
+		if (boss != null && loai.laDuLieu()) giuThan.dau(boss);
 		if (boss == null || !w.areEntitiesLoaded(boss.chunkPosition().pack())) {
 			if (luatVang() && daVao()) demVang(1);
 			else if (++vang > CauHinh.bienMatSauGiay * 20 && !raid) ketThuc();
@@ -483,6 +545,10 @@ final class Tran {
 		if (trangSuc.isEmpty() && !loai.trangSuc.isEmpty() && !dangAn) deoTrangSuc();
 		if (tuoi % 10 == 1) nuaGiay();
 		if (xong || boss == null) return;
+		if (loai.laDuLieu()) {
+			DlTran.nhip(this);
+			if (xong || boss == null) return;
+		}
 		donHetHan();
 		if (!nen.isEmpty()) for (Nen n : List.copyOf(nen)) { // chép ra vì chiêu có thể thêm việc mới, hoặc boss chết vì gai giáp ngay giữa chừng
 			chieuGay = n.c;
@@ -534,9 +600,7 @@ final class Tran {
 		chonMuc();
 		if (dang != null) {
 			Chieu.Dien d = dang;
-			chieuGay = chieuDang;
-			boolean con = d.tick(tDang++);
-			chieuGay = null;
+			boolean con = nhipChieu(d);
 			if (xong || boss == null) return;
 			if (!con && dang == d) {
 				dang = null;
@@ -568,6 +632,38 @@ final class Tran {
 			else boss.getLookControl().setLookAt(muc, 30, 30);
 		}
 		if (loai.nen != null) loai.nen.accept(this);
+	}
+
+	/** Một nhịp của chiêu đang ra. Trả false khi chiêu tự hết. */
+	boolean nhipChieu(Chieu.Dien d) {
+		chieuGay = chieuDang;
+		boolean con;
+		trongChieu = true;
+		try {
+			con = d.tick(tDang++);
+		} finally {
+			trongChieu = false;
+		}
+		chieuGay = null;
+		if (dang != d) goVongBao(); // chiêu bị cắt ngay trong nhịp của nó mà sau đó còn vẽ thêm
+		else if (!con) vongBao.clear(); // chiêu tự hết thì vòng cũng vừa hết giờ, không phải gỡ
+		return con;
+	}
+
+	/** Ve.tranPhap vừa vẽ các vật này. Vẽ trong nhịp chiêu của boss dữ liệu thì nhớ lại để gỡ khi chiêu bị cắt. */
+	void nhoVongBao(List<Entity> ds) {
+		if (!trongChieu || xong || !loai.laDuLieu()) return;
+		vongBao.removeIf(Entity::isRemoved);
+		vongBao.addAll(ds);
+	}
+
+	private void goVongBao() {
+		vongBao.forEach(this::boVat);
+		vongBao.clear();
+	}
+
+	int soVongBao() {
+		return vongBao.size();
 	}
 
 	/** p còn trong trận: sống, không gục, cùng thế giới, trong sân, không đang được che. Chiêu giữ sẵn người chơi qua nhiều tick phải hỏi lại chỗ này. */
@@ -670,6 +766,7 @@ final class Tran {
 		daRoi = daGapLai = false;
 		soLanRoi = 0;
 		cat();
+		if (loai.laDuLieu()) DlTran.xong(this);
 		donPhu();
 		gop.clear();
 		coMat.clear();
@@ -771,6 +868,13 @@ final class Tran {
 			boss.setHealth(boss.getMaxHealth() * tyLe);
 			mauTruoc = boss.getHealth();
 		}
+		if (loai.laDuLieu()) {
+			goCapQuai(boss);
+			for (Linh l : linh.values()) if (!l.m.isRemoved()) {
+				l.m.addTag(THE_KHONG_CAP); // loài quái 2.0 làm lính thì vào sổ sau khi đã thả
+				goCapQuai(l.m);
+			}
+		}
 		if (boss instanceof Zombie z) z.setInWaterTime(0); // ngâm nước lâu không hoá Drowned
 
 		for (Iterator<Linh> i = linh.values().iterator(); i.hasNext();) {
@@ -817,6 +921,22 @@ final class Tran {
 		if (!lac && tuoi % 20 == 1 && choang == 0 && choangTho == 0 && dang == null && batTu == 0) kiemKet();
 	}
 
+	private static Identifier rune(String ten) {
+		return Identifier.fromNamespaceAndPath("runeforged", ten);
+	}
+
+	/** Lưới an toàn khi mixin chặn cấp quái không ăn, và cho lính được thả trước lúc có thẻ. Máu tối đa đổi thì giữ tỷ lệ máu. */
+	static void goCapQuai(Mob m) {
+		float tyLe = m.getHealth() / m.getMaxHealth();
+		boolean doiMau = false;
+		for (var e : CAP_QUAI.entrySet()) {
+			var a = m.getAttribute(e.getKey());
+			if (a == null) continue;
+			for (Identifier ten : e.getValue()) doiMau |= a.removeModifier(ten) && e.getKey() == Attributes.MAX_HEALTH;
+		}
+		if (doiMau) m.setHealth(m.getMaxHealth() * tyLe);
+	}
+
 	private void hoiMau(float phan) {
 		if (boss.getHealth() >= boss.getMaxHealth()) return;
 		boss.setHealth(Math.min(boss.getMaxHealth(), boss.getHealth() + boss.getMaxHealth() * phan));
@@ -833,6 +953,7 @@ final class Tran {
 
 	/** Đầy máu trở lại khi không còn ai: coi như trận mới. */
 	private void lamLai() {
+		if (loai.laDuLieu()) DlTran.xong(this);
 		xoaChoang();
 		xoaNgauNhien();
 		gop.clear();
@@ -964,8 +1085,14 @@ final class Tran {
 		tTrung = -1;
 		soTrung = 0;
 		baoDau = baoNgan = -1;
-		for (ServerPlayer p : gan) p.sendOverlayMessage(Component.literal("⚠ " + c.ten()).withStyle(ChatFormatting.BOLD).withColor(loai.rgb));
+		boolean ngat = c.ngat() > 0 && tuoi - lucNgat >= CACH_NGAT;
+		for (ServerPlayer p : gan) p.sendOverlayMessage(Component.literal("⚠ " + tenBao(c.ten(), ngat, ngat ? Noi.vai.vai(p) : "")).withStyle(ChatFormatting.BOLD).withColor(loai.rgb));
 		vungTay();
+	}
+
+	/** Tên chiêu trên màn hình của một người: ai mang vai ngắt được thì biết chiêu nào đáng xông vào. */
+	static String tenBao(String ten, boolean ngat, String vai) {
+		return ngat && VAI_NGAT.equals(vai) ? ten + " (ngắt được)" : ten;
 	}
 
 	private void chayChieu(Chieu c) {
@@ -1191,9 +1318,24 @@ final class Tran {
 		tqChot(false);
 		if (dang != null) dang.dut();
 		dang = null;
+		goVongBao();
 		giaThat = null;
 		huyVung();
 		an(false);
+	}
+
+	/** Có người ngắt chiêu đang ra: chỉ được trong lúc còn báo trước, với chiêu cho phép, và không dồn dập. Trả true khi đã cắt. */
+	boolean ngatChieu() {
+		if (xong || dang == null || chieuDang == null || !ngatDuoc(chieuDang.ngat(), tDang, tuoi - lucNgat)) return false;
+		lucNgat = tuoi;
+		cat();
+		nghi = Math.max(nghi, NGHI_NGAT);
+		return true;
+	}
+
+	/** han: số tick đầu của chiêu còn cắt được, 0 là không bao giờ; daQua: số tick từ lần ngắt trước. */
+	static boolean ngatDuoc(int han, int tick, int daQua) {
+		return tick < han && daQua >= CACH_NGAT;
 	}
 
 	void nen(Chieu.Dien d) {
@@ -1242,8 +1384,9 @@ final class Tran {
 	}
 
 	// ---------- Khoảng thở và cách phá riêng (công tắc boss15.pha) ----------
+	/** Boss dữ liệu con nào cũng có cách phá, nên luật này luôn bật với chúng; công tắc chỉ dành cho boss gốc. */
 	private boolean luatPha() {
-		return CongTac.bat("boss15.pha");
+		return loai.laDuLieu() || CongTac.bat("boss15.pha");
 	}
 
 	/** Cửa chung của mọi khoảng thở. */
@@ -1359,6 +1502,12 @@ final class Tran {
 
 	// ---------- Đi lại ----------
 	private void chonMuc() {
+		ServerPlayer giu = mucEp(VaiThietVe.nguoiGiuMat(boss), muc, dang != null, gan);
+		if (giu != null) {
+			if (muc != giu || dang == null) doiMuc = 20; // hết bị giữ thì một giây sau boss chọn lại
+			muc = giu;
+			return;
+		}
 		if (muc != null && hopLe(muc) && muc.level() == w && --doiMuc > 0) return;
 		doiMuc = 160;
 		if (gan.isEmpty()) {
@@ -1375,8 +1524,26 @@ final class Tran {
 		else muc = gan.stream().min(java.util.Comparator.comparingDouble(p -> p.distanceToSqr(boss))).orElse(null);
 	}
 
+	/**
+	 * Người đang giữ mặt boss (vai Thiết Vệ), nếu boss phải nghe theo. Chiêu đã báo nhắm người khác thì đánh xong người ấy rồi mới quay sang;
+	 * chiêu đang nhắm chính người giữ, hoặc không còn nhắm ai, thì vẫn nghe theo để boss không bỏ đi giữa chiêu.
+	 */
+	static <T> @Nullable T mucEp(@Nullable T giu, @Nullable T muc, boolean dangRaChieu, List<T> gan) {
+		if (giu == null || !gan.contains(giu)) return null;
+		return !dangRaChieu || muc == null || muc == giu ? giu : null;
+	}
+
 	double tamDanh() {
-		return boss.getBbWidth() / 2 + 2.4;
+		return tamDanh(boss.getBbWidth());
+	}
+
+	static double tamDanh(float rong) {
+		return rong / 2 + 2.4;
+	}
+
+	/** Dịch tới cách mục tiêu bao xa (tính từ giữa thân), boc trong [0, 1). Boss dữ liệu luôn đứng trong tầm đánh của nó; boss gốc giữ khoảng cũ. */
+	static double xaDich(float rong, double boc, boolean duLieu) {
+		return rong / 2 + 1 + boc * (duLieu ? 1.2 : 2.5);
 	}
 
 	private double xaNgang(Entity e) {
@@ -1394,6 +1561,10 @@ final class Tran {
 	}
 
 	private void diLai() {
+		if (phaiDungYen()) { // đi bộ, bay hay bơi đều dời từ hàm này
+			dung();
+			return;
+		}
 		switch (loai.kieu) {
 			case BO -> {
 				boss.getLookControl().setLookAt(muc, 30, 30);
@@ -1418,12 +1589,16 @@ final class Tran {
 		}
 	}
 
-	/** Bay hoặc bơi về phía d; quái NoAI nên tự dời lấy, vẫn va chạm khối. */
+	/** Bay hoặc bơi về phía d; quái NoAI nên tự dời lấy, vẫn va chạm khối. Vài chiêu cũng dùng để kéo boss đi bộ áp sát người: tới mép vực thì đứng lại. */
 	void luot(Vec3 d, double toc) {
 		Vec3 v = d.subtract(boss.position());
 		v = v.length() < 1 ? v.scale(toc) : v.normalize().scale(toc);
 		da = da.lerp(v, 0.2);
 		if (loai.kieu == LoaiBoss.Kieu.BOI && !Ve.nuoc(w, boss.position().add(da.x * 2, da.y * 2 + boss.getBbHeight() * 0.7, da.z * 2))) da = new Vec3(da.x * 0.3, Math.min(da.y, -0.05), da.z * 0.3);
+		if (Mau.toiMep(this, da.horizontal().normalize(), da.horizontalDistance())) {
+			da = Vec3.ZERO;
+			return;
+		}
 		boss.move(MoverType.SELF, da);
 	}
 
@@ -1474,10 +1649,17 @@ final class Tran {
 	}
 
 	/** p null là chém hụt. */
-	private void chemTrung(@Nullable ServerPlayer p) {
+	void chemTrung(@Nullable ServerPlayer p) {
 		vungTay();
 		Ve.am(w, boss.position(), SoundEvents.PLAYER_ATTACK_SWEEP, 1, 0.6);
-		if (p != null) danh(p, loai.chem, false);
+		if (p == null) return;
+		Mob than = boss; // đòn có thể dội lại và kết thúc trận ngay trong lúc đánh
+		than.addTag(THE_CHEM);
+		try {
+			danh(p, loai.chem, chemPhep);
+		} finally {
+			than.removeTag(THE_CHEM);
+		}
 	}
 
 	/** Vệt ở phía sẽ chém. */
@@ -1502,8 +1684,18 @@ final class Tran {
 	}
 
 	// ---------- Chống mẹo ----------
+	/** Cách phá đang bắt boss đứng yên cho người chơi làm việc của họ: Im Lặng đang nghe, hoặc Lộ Lõi đang mở. */
+	private boolean phaiDungYen() {
+		return dangNghe || CpLoLoi.dangMo(this);
+	}
+
 	private void kiemKet() {
 		if (muc == null) return;
+		if (phaiDungYen()) { // đứng yên là luật của cách phá, không phải bị kẹt
+			ket = 0;
+			choCu = boss.position();
+			return;
+		}
 		boolean bo = loai.kieu == LoaiBoss.Kieu.BO;
 		boolean thay = boss.hasLineOfSight(muc);
 		boolean yen = boss.position().distanceTo(choCu) <= 1.2;
@@ -1524,7 +1716,7 @@ final class Tran {
 	private @Nullable Vec3 choGan(ServerPlayer p, boolean thay) {
 		for (int i = 0; i < 24; i++) {
 			double g = rnd.nextDouble() * Math.PI * 2;
-			double r = boss.getBbWidth() / 2 + 1 + rnd.nextDouble() * 2.5;
+			double r = xaDich(boss.getBbWidth(), rnd.nextDouble(), loai.laDuLieu());
 			Vec3 c = p.position().add(Math.cos(g) * r, 0.5, Math.sin(g) * r);
 			switch (loai.kieu) {
 				case BO -> {
@@ -1549,6 +1741,7 @@ final class Tran {
 		nghi = Math.max(nghi, 24); // đừng tung chiêu mới trước khi thoát ra
 		if (toi != null) {
 			nen(t -> {
+				if (phaiDungYen()) return false; // cách phá vừa mở trong lúc đang báo: thôi dịch
 				if (t < 18) {
 					if (t % 3 == 0) {
 						Ve.hat(w, ParticleTypes.LARGE_SMOKE, toi.add(0, 0.3, 0), 6, 0.5, 0.02);
@@ -1594,8 +1787,32 @@ final class Tran {
 	void veNha() {
 		cat();
 		if (!Ve.nap(w, nha.x, nha.z)) return;
-		dich(nha);
+		dich(loai.laDuLieu() ? GiuThan.choVe(nha, this::choDung, this::veDuoc) : nha);
 		boss.fallDistance = 0;
+		if (!loai.laDuLieu()) return;
+		boss.setDeltaMovement(Vec3.ZERO); // còn đà rơi hay đà bị đẩy thì về tới nơi lại trượt đi tiếp
+		da = Vec3.ZERO;
+	}
+
+	/** c đón được boss về: đủ chỗ cho thân, còn sàn dưới chân (bể thì còn nước). Giữa sân bị đào thủng mà vẫn thả vào đó thì boss rơi rồi về mãi. */
+	private boolean veDuoc(Vec3 c) {
+		return trong(c) && switch (loai.kieu) {
+			case BO -> Ve.dungDuoc(w, c);
+			case BAY -> true;
+			case BOI -> Ve.nuoc(w, c);
+		};
+	}
+
+	/** Điểm mà thân này đứng, bay hay bơi được, ngay trên hoặc dưới c; null là không có. */
+	private @Nullable Vec3 choDung(Vec3 c) {
+		return switch (loai.kieu) {
+			case BO -> {
+				Vec3 x = Ve.tren(w, c);
+				yield Ve.dungDuoc(w, x) ? x : null;
+			}
+			case BAY -> c.add(0, 3, 0);
+			case BOI -> Ve.nuoc(w, c) ? c : null;
+		};
 	}
 
 	// ---------- Đánh người ----------
@@ -1623,19 +1840,36 @@ final class Tran {
 
 	boolean danh(ServerPlayer p, double st, boolean phep) {
 		if (dangVeGia || !trongTran(p)) return false;
-		float luc = (float) (st * heSt * CauHinh.heSoSatThuong * CauHinh.cua(loai).satThuong());
-		if (phep && st >= CauHinh.donManhTu && CongTac.bat("boss15.khung")) phep = false; // đòn mạnh thì giáp phải có tác dụng
+		float luc = luc(st);
+		if (thanKhongDon) phep = true;
+		else if (phep && st >= CauHinh.donManhTu && CongTac.bat("boss15.khung")) phep = false; // đòn mạnh thì giáp phải có tác dụng
 		if (!phep) dat(boss, Attributes.ATTACK_DAMAGE, luc); // MCEndgame tính đòn đánh thường theo chỉ số của quái, bỏ qua con số truyền vào
 		DamageSource s = phep ? w.damageSources().indirectMagic(boss, boss) : w.damageSources().mobAttack(boss);
 		if (tTrung < 0) tTrung = tDang;
 		soTrung++;
 		tqCham(p);
+		if (loai.laDuLieu()) DlTran.sapDanh();
 		boolean trung = p.hurtServer(w, s, luc);
+		if (loai.laDuLieu()) DlTran.dinh(this, p, trung);
 		if (trung) {
 			tqTrung();
 			dinhDon(p, false);
 		}
 		return trung;
+	}
+
+	/**
+	 * Sân làm người đứng sai chỗ mất đúng st máu (trước phù phép và thuốc đỡ). Không phải một đòn của boss: không tính là trúng chiêu, không báo
+	 * cho cách phá, boss không có lời. Nguồn không có kẻ đánh nên độ Khó, hệ số trận, luật đánh một mình và chỉ số của boss đều không nhân vào.
+	 */
+	boolean danhNen(ServerPlayer p, double st) {
+		if (dangVeGia || !trongTran(p)) return false;
+		return p.hurtServer(w, w.damageSources().magic(), (float) st);
+	}
+
+	/** Sát thương thật của một đòn có số gốc st trong trận này. */
+	private float luc(double st) {
+		return (float) (st * heSt * CauHinh.heSoSatThuong * CauHinh.cua(loai).satThuong());
 	}
 
 	/** Đẩy người chơi; vận tốc của họ do máy họ giữ nên phải gửi gói riêng. */
@@ -1668,6 +1902,7 @@ final class Tran {
 			return false;
 		}
 		if (phan > 0 && !(phanTruoc && sauLung(p))) {
+			soDonPhan++;
 			Ve.am(w, boss.position(), SoundEvents.AMETHYST_BLOCK_CHIME, 2, 0.6);
 			Ve.duong(w, ParticleTypes.END_ROD, bung(), p.position().add(0, 1, 0), 0.7);
 			if (p.hurtServer(w, w.damageSources().thorns(boss), (float) Math.min(st * 0.5, 14))) dinhDon(p, true);
@@ -1698,6 +1933,7 @@ final class Tran {
 		boss.setHealth(qua ? toiDa * loai.nguong(gd) : Math.min(toiDa, mau));
 		themNguoi();
 		if (qua) doiGiaiDoan();
+		if (loai.laDuLieu() && !baoDanh(s, hieu)) return;
 		mauTruoc = boss.getHealth();
 		sapThua();
 	}
@@ -1707,6 +1943,7 @@ final class Tran {
 		if (s.is(DamageTypes.GENERIC_KILL) || boss == null || xong) return true;
 		float toiDa = boss.getMaxHealth();
 		float tran = (float) (toiDa * CauHinh.tranMoiDon);
+		float an = Math.min(tran, mauTruoc); // themNguoi() có thể đổi mauTruoc
 		if (gd < loai.soGd && mauTruoc - tran <= toiDa * loai.nguong(gd)) {
 			ghi(s, Math.min(tran, mauTruoc));
 			boss.setHealth(toiDa * loai.nguong(gd));
@@ -1720,9 +1957,16 @@ final class Tran {
 			ghi(s, mauTruoc);
 			return true;
 		}
+		if (loai.laDuLieu() && !baoDanh(s, an)) return false;
 		mauTruoc = boss.getHealth();
 		sapThua();
 		return false;
+	}
+
+	/** Boss dữ liệu: cho cách phá biết boss vừa mất st máu. Gọi sau khi máu đã chốt; false là trận hết ngay trong lúc báo. */
+	private boolean baoDanh(DamageSource s, float st) {
+		DlTran.danh(this, s, st);
+		return !xong && boss != null;
 	}
 
 	private void ghi(DamageSource s, float st) {
@@ -1762,6 +2006,7 @@ final class Tran {
 			Vec3 v = p.position().subtract(boss.position()).horizontal();
 			day(p, (v.lengthSqr() < 0.01 ? new Vec3(1, 0, 0) : v.normalize()).scale(0.9).add(0, 0.35, 0));
 		}
+		if (loai.laDuLieu()) DlTran.sangGd(this, gd);
 		SoTran.luu();
 	}
 
@@ -2018,6 +2263,8 @@ final class Tran {
 	@Nullable Mob goi(EntityType<? extends Mob> loaiLinh, String ten, Vec3 c, double mau, double st, int song, boolean khien, Consumer<Mob> mac, @Nullable Consumer<Vec3> khiChet) {
 		if (linh.size() >= 8) return null;
 		Mob m = (Mob) Ve.tao(w, loaiLinh, "{DeathLootTable:\"minecraft:empty\",PersistenceRequired:1b,CanPickUpLoot:0b,IsImmuneToZombification:1b,Tags:[\"" + DqBoss.LINH + "\"]}", c, rnd.nextFloat() * 360);
+		if (loai.laDuLieu()) m.addTag(THE_KHONG_CAP); // phải có trước lúc thả: Runeforged gắn cấp ngay khi con quái vào thế giới
+		if (m instanceof Ravager) m.addTag(THE_KHONG_GOLEM);
 		dat(m, Attributes.MAX_HEALTH, mau);
 		dat(m, Attributes.ATTACK_DAMAGE, st * heSt * CauHinh.heSoSatThuong * CauHinh.cua(loai).satThuong());
 		dat(m, Attributes.FOLLOW_RANGE, 48);

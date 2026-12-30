@@ -1,0 +1,12 @@
+{
+ "ma": "so_san_loai",
+ "cc": "CC-065",
+ "ten": "Sổ săn loài",
+ "nhom": "Quái và sinh thái",
+ "loai": "luat_moi",
+ "trong_he": "nd.quai",
+ "tep": "mod/src/dq2quai/SoSan.java",
+ "so": { "moc1": 1, "moc2": 10, "moc3": 50, "gay": 1.05, "qua1": "nl:trang_su", "so1": 3, "qua2": "nl:dong_an", "so2": 8, "qua3": "nl:manh_thien_dang", "so3": 2 },
+ "mo_ta": "Sổ ghi số đã hạ của từng loài. Hạ 1 con thấy tên và hình, 10 con hiểu cách nó đánh và điểm yếu, 50 con biết nó mang gì, sợ hệ nào và đánh nó đau hơn 5 %.",
+ "cach_choi": "Mở Sổ Thắp Đêm, vào Sổ săn loài rồi chọn vùng để xem còn thiếu loài nào. Cả vùng cùng đạt một mốc thì nhận quà. Loài hiền không cần hạ."
+}

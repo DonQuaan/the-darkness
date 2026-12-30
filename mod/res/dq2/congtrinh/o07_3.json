@@ -1,0 +1,42 @@
+{
+ "ma": "o07_3",
+ "ten": "Máng Rửa Hài Cốt",
+ "mat_bang": "o07",
+ "bien_the": 3,
+ "vung": "nghia_dia",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "mang_dai",
+  "ban_kinh": 22,
+  "so_ngan": 3,
+  "dao": 0,
+  "sau": 2,
+  "cao_vanh": 20,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_nghia_dia_linh_chet_tro_day",
+  "q_nghia_dia_muon_xuong",
+  "q_nghia_dia_phat_the",
+  "q_nghia_dia_muon_den"
+ ],
+ "viec": "Chặn ba lượt quái kéo lên từ các bể; lượt cuối có tinh anh. Đứng vững tới khi nước lặng thì mới nhận được đồ.",
+ "su": "Khăn vải còn vắt trên thành bể, gấp làm tư như mới chiều qua. Trong tháp, sổ ghi tên dừng ở một dòng viết dở.",
+ "moc": {
+  "be": [
+   [22, 1, 13],
+   [39, 3, 18],
+   [10, 3, 18]
+  ],
+  "ruong": [
+   [1, 3, 10],
+   [22, 1, 5]
+  ],
+  "cua": [
+   [22, 3, 20]
+  ]
+ },
+ "kich_thuoc": [45, 28, 21],
+ "chim": 2
+}

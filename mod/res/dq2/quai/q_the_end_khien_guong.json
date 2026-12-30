@@ -1,0 +1,19 @@
+{
+ "ma": "q_the_end_khien_guong",
+ "ten": "Lính Khiên Gương Tím",
+ "loai": "thu_dich",
+ "vung": "the_end",
+ "he": "quang",
+ "than": "vindicator",
+ "chi_so": {"mau": 32, "danh": 5, "danh_phep": false, "toc": 1.04, "co": 0.98},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.35, "goc": 70}}, {"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.02}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "7A4FB0"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "7A4FB0"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mảnh Khiên Tử Thạch"],
+ "y_tuong": "Đòn đánh từ phía trước chỉ còn một phần, và nó canh giữ một chỗ, về chỗ thì hồi máu; nên phải vòng sang hai bên rồi đánh, không đứng thẳng trước mặt.",
+ "diem_yeu": "Khi bị dồn ra khỏi chỗ canh thì nó không hồi máu, nên dồn nó ra xa rồi đánh trọn.",
+ "noi_gap": "Hành lang và cầu thang trong thành End.",
+ "nhap": false
+}

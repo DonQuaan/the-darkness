@@ -1,0 +1,12 @@
+{
+ "ma": "vai_phu",
+ "cc": "CC-031",
+ "ten": "Vai phụ",
+ "nhom": "Vai trò và kỹ năng",
+ "loai": "luat_moi",
+ "trong_he": "vai",
+ "tep": "mod/src/dq2vai/TinhThong.java",
+ "so": { "nac": 5, "ti_le": 0.4 },
+ "mo_ta": "Tinh thông vai chính tới nấc 5 thì ghép thêm một vai phụ. Vai phụ không cho chiêu, chỉ cho 40 % hệ số đánh và chịu đòn nền của nó, cả phần lợi lẫn phần thiệt.",
+ "cach_choi": "Lên nấc 5 ở vai chính, gõ /vai (hoặc mở Sổ, trang Vai), bấm Xem kỹ một vai khác rồi chọn làm vai phụ. Đổi được sau 30 giây không giao chiến."
+}

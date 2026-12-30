@@ -1,0 +1,19 @@
+{
+ "ma": "vu_khi_mang_loi_nguyen",
+ "cc": "CC-047",
+ "ten": "Vũ khí mang lời nguyền",
+ "nhom": "Vũ khí và rèn",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcVuKhiMangLoiNguyen",
+ "so": {
+  "manh": 1.2,
+  "sach": 1.12,
+  "mau": 6,
+  "quai": 30,
+  "dem": 10,
+  "gio": 2,
+  "tran_quai": 60
+ },
+ "mo_ta": "Nhận lời nguyền lên vũ khí để đòn mạnh thêm 20 %, đổi lại khi cầm thì không giơ được khiên hoặc máu tối đa bớt 3 tim. Gỡ xong chuỗi hạ quái thì hết điều cấm, giữ lại 12 % sức mạnh.",
+ "cach_choi": "Cầm vũ khí, mở trang Vũ khí mang lời nguyền trong Sổ Thắp Đêm và chọn điều cấm. Muốn gỡ: tự tay hạ 30 quái bằng món đó, rồi hạ thêm 10 quái lúc trời tối."
+}

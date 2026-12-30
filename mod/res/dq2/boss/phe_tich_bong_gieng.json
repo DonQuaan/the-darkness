@@ -1,0 +1,85 @@
+{
+ "ma": "phe_tich_bong_gieng",
+ "ten": "Vong Giếng Làng",
+ "danh_hieu": "Kẻ Nằm Dưới Đáy Sâu",
+ "hang": "B",
+ "vung": "phe_tich",
+ "he": "trieu",
+ "than": "drowned",
+ "kieu": "BO",
+ "chi_so": {"mau": 1230, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.26, "co": 1.6, "so_gd": 2, "nghi": 68},
+ "nhip": "phong_thu",
+ "rgb": "29B6F6",
+ "thanh": "BLUE",
+ "mac": {
+  "HEAD": {"mon": "chainmail_helmet"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "29B6F6"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "29B6F6"},
+  "MAINHAND": {"mon": "golden_spear"}
+ },
+ "trang_suc": [
+  {"khoi": "barrel", "lech": 1.0, "cao": 0.55, "co": 0.42},
+  {"khoi": "mossy_cobblestone", "lech": 0.95, "cao": -0.45, "co": 0.38},
+  {"khoi": "prismarine", "lech": 0.9, "cao": 0.0, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Gàu Quăng",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 2, "toc": 0.27, "song": 100},
+   "dau_hieu": "dây gàu kẽo kẹt quay, gàu đầy nước bay theo người: nấp sau vật cho nó đập vỡ"
+  },
+  {
+   "ten": "Nước Tràn Thành",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"tam": 15, "toc": 0.45, "so": 2, "cach": 18},
+   "dau_hieu": "mặt giếng sủi bọt rồi một gợn nước dâng thành vành, tiếp một gợn nữa"
+  },
+  {
+   "ten": "Kéo Xuống Đáy",
+   "modun": "xich_keo",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"mau": 3, "luc": 0.3, "lau": 80},
+   "dau_hieu": "cánh tay nước vươn tới người đứng xa nhất, chém đứt trước khi bị lôi về",
+   "hieu_ung": "slowness:40:0"
+  },
+  {
+   "ten": "Vòi Giếng",
+   "modun": "vong_no",
+   "gd": 2,
+   "di": true,
+   "st": 6.5,
+   "so": {"ban_kinh": 2.5, "them": 3, "xa": 8},
+   "dau_hieu": "đá lát rung, nước rỉ thành vòng dưới chân rồi phụt lên"
+  },
+  {
+   "ten": "Gọi Kẻ Đáy Giếng",
+   "modun": "goi_linh",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 2, "song": 600, "khien": 0},
+   "dau_hieu": "nó gõ mạn giếng ba tiếng, mấy bóng ướt sũng trèo lên bờ"
+  }
+ ],
+ "cach_pha": [{"ma": "dut_xich", "so": {"so": 3, "mau": 4, "choang": 80}, "loi": "Dây gàu nối nó với các cọc quanh sân. Chém đứt hết dây, để sót dây nào nó còn hồi máu!"}],
+ "luat_san": [{"ma": "nuoc_dang", "so": {"cao": 2}}],
+ "loi": {
+  "ra_mat": ["Cúi xuống đi. Dưới này mát lắm.", "Ai thả gàu đấy? Lâu lắm rồi không còn ai múc nước.", "Cả làng đi hết, chỉ còn cái giếng nhớ tên ta."],
+  "doi_pha": ["Nước lên rồi. Ta buộc dây gàu lại, để xem ai kéo ai."],
+  "thua": ["Giếng cạn rồi...", "Đậy nắp lại giúp ta. Ta muốn ngủ."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Gàu Đồng Rêu",
+ "y_tuong": "Vong sống nhờ nước giếng cũ. Sân ngập dần theo giai đoạn, muốn khỏi lội phải lên gò cao. Nửa sau nó buộc dây gàu vào các cọc quanh sân để hút nước hồi sức, chém đứt hết dây thì nó kiệt và choáng.",
+ "noi_gap": "Sân boss vùng Phế Tích trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Nửa sau đừng đuổi theo nó, chia nhau chém đứt ba sợi dây gàu đã."
+}

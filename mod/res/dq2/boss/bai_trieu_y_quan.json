@@ -1,0 +1,84 @@
+{
+ "ma": "bai_trieu_y_quan",
+ "ten": "Lão Quân Y",
+ "danh_hieu": "Vẫn Đi Tìm Người Sống",
+ "hang": "B",
+ "vung": "bai_trieu",
+ "he": "quang",
+ "than": "zombie_villager",
+ "kieu": "BO",
+ "chi_so": {"mau": 950, "giap": 8, "chem": 7, "chem_phep": false, "toc_do": 0.27, "co": 1.6, "so_gd": 2, "nghi": 64},
+ "nhip": "trieu_hoi",
+ "rgb": "FFF59D",
+ "thanh": "YELLOW",
+ "mac": {
+  "HEAD": {"mon": "chainmail_helmet"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "F5F5F5", "vien": ["redstone", "sentry"]},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "8D6E63"},
+  "MAINHAND": {"mon": "lantern"}
+ },
+ "trang_suc": [
+  {"khoi": "lantern", "lech": 0.95, "cao": 0.4, "co": 0.45},
+  {"khoi": "white_wool", "lech": 0.6, "cao": -0.15, "co": 0.35},
+  {"khoi": "red_wool", "lech": 0.75, "cao": -0.15, "co": 0.18}
+ ],
+ "chieu": [
+  {
+   "ten": "Dựng Cáng",
+   "modun": "hau_quan",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 2, "han": 200},
+   "dau_hieu": "túi thuốc rơi quanh sân và một bệ cáng hiện ra: mang túi về bệ"
+  },
+  {
+   "ten": "Rượu Thuốc Đổ",
+   "modun": "vung",
+   "gd": 1,
+   "di": true,
+   "st": 3,
+   "so": {"ban_kinh": 2.5, "lau": 100, "so": 3},
+   "dau_hieu": "vũng sáng màu hổ phách loang dần trên đất"
+  },
+  {
+   "ten": "Vải Băng Quấn",
+   "modun": "xich_keo",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"so": 1, "mau": 3, "luc": 0.3, "lau": 80},
+   "dau_hieu": "dải băng trắng bay tới người đứng xa nhất, chém cho đứt"
+  },
+  {
+   "ten": "Đỡ Đồng Đội",
+   "modun": "mam_hoi_mau",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 2, "mau": 10, "hoi": 0.008, "lau": 240},
+   "dau_hieu": "lão quỳ xuống gọi đồng đội, mầm đội hoa nhú lên rồi nối tia hồi máu sang lão"
+  },
+  {
+   "ten": "Soi Đèn Tìm Người",
+   "modun": "quay_mat",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"goc": 55, "lau": 20},
+   "dau_hieu": "đèn của lão bừng dần trên đầu, sắp loá trắng"
+  }
+ ],
+ "cach_pha": [{"ma": "nen_tat", "so": {"so": 4, "han": 320, "choang": 100}, "loi": "Lão thổi tắt đèn cứu thương: bấm hoặc đánh từng ngọn cho sáng đủ, lão choáng."}],
+ "luat_san": [{"ma": "troi_dem", "so": {"nhip": 800, "lau": 260}}],
+ "loi": {
+  "ra_mat": ["Còn thở không? Nằm yên, để lão xem.", "Đêm này đèn còn dầu, lão còn đi tìm.", "Ai bị thương thì gọi. Ai cầm gươm thì tránh khỏi cáng."],
+  "doi_pha": ["Dậy đi con, chưa được ngủ. Lão đỡ con dậy."],
+  "thua": ["Lão mệt rồi... để họ ngủ.", "Sổ thương binh còn trang trống. Ghi giúp lão: đã tìm hết."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Đèn Cứu Thương Cũ",
+ "y_tuong": "Lão quân y chỉ lo đỡ lính dậy. Người chơi tải túi thuốc về cáng, chém đứt dải băng kéo người, phá những người lính đang tiếp sức cho lão và thắp lại đèn lão thổi tắt.",
+ "noi_gap": "Sân boss vùng Bãi Triều trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đèn tắt thì chia nhau thắp lại. Thấy mầm nối tia vào lão thì đánh gãy mầm trước."
+}

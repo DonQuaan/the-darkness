@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_x_tuong_cut",
+ "ten": "Tượng Cụt Đầu",
+ "loai": "thu_dich",
+ "vung": "phe_tich",
+ "he": "gai",
+ "than": "iron_golem",
+ "chi_so": {"mau": 46, "danh": 7, "danh_phep": false, "toc": 0.85, "co": 0.8},
+ "net": [{"ma": "yeu_lung", "so": {"chiu": 0.15, "lung": 1.8}}, {"ma": "nhay_cao", "so": {"luc": 0.7, "nhip": 120, "ban_kinh": 3}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mảnh Cổ Tượng", "Rêu Đá Xanh"],
+ "y_tuong": "Mặt trước của nó đánh gần như không xước, lâu lâu nó nhún mình bật lên rồi giậm xuống, người chơi phải lùi khỏi chỗ rơi rồi vòng ngay ra sau lưng mà chém.",
+ "diem_yeu": "Lưng nứt toác, đòn từ phía sau ăn rất sâu.",
+ "noi_gap": "Sân đền đổ, giữa hàng tượng đứng"
+}

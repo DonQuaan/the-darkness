@@ -1,0 +1,22 @@
+{
+ "ma": "doc_rung_dam_chua_re_ngap",
+ "ten": "Cọc Đước Giữ Đất",
+ "loai": "doc",
+ "vai": "thiet_ve",
+ "bac": 10,
+ "nhanh": "",
+ "he": "trieu",
+ "nen": "mace",
+ "hinh": "",
+ "danh": 37,
+ "toc": 0.9,
+ "tam": 0.5,
+ "giap": 2,
+ "dong": [
+  {"ma": "vung_he", "so": {"ban_kinh": 3.5, "he": 0.15, "lau": 120, "hoi": 220}},
+  {"ma": "dong_cung", "so": {"moi": 7, "lau": 35}},
+  {"ma": "hut_mau", "so": {"phan": 0.04, "tran": 2}}
+ ],
+ "mo_ta": ["Cắm xuống một khoảnh đất của riêng bạn rồi dụ chúng bước vào đó mà đánh.", "Đủ bảy nhát thì rễ quấn cứng chân, còn bạn được hồi chút máu."],
+ "nguon": {"boss": "rung_dam_chua_re_ngap"}
+}

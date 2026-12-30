@@ -1,0 +1,140 @@
+{
+ "ma": "nether_con_cot",
+ "ten": "Côn Cốt Cổ Hải",
+ "danh_hieu": "Cá Voi Nằm Lại",
+ "hang": "A",
+ "vung": "nether",
+ "he": "trieu",
+ "than": "skeleton_horse",
+ "kieu": "BO",
+ "chi_so": {"mau": 2470, "giap": 12, "chem": 11, "chem_phep": true, "toc_do": 0.27, "co": 3.6, "so_gd": 3, "nghi": 58},
+ "nhip": "du_kich",
+ "rgb": "5C86E0",
+ "thanh": "BLUE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "bone_block", "lech": 2.9, "cao": -1.2, "co": 1.6},
+  {"khoi": "dead_brain_coral_block", "lech": 3.1, "cao": -0.4, "co": 1.2},
+  {"khoi": "bone_block", "lech": 2.9, "cao": -2.8, "co": 1.6},
+  {"khoi": "bone_block", "lech": 2.9, "cao": -1.2, "co": 1.6},
+  {"khoi": "soul_lantern", "lech": 0, "cao": -2.6, "co": 2.8},
+  {"khoi": "bone_block", "lech": 2.9, "cao": -2.8, "co": 1.6}
+ ],
+ "chieu": [
+  {
+   "ten": "Vượt Cát",
+   "modun": "lan_troi",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"lan": 1, "ban_kinh": 4.5, "dan": 50},
+   "bao": 40,
+   "dau_hieu": "nó lặn mất, một ụ cát chạy ngoằn ngoèo theo người; ụ khựng lại và vòng sáng hiện ra là nó sắp vọt lên"
+  },
+  {
+   "ten": "Sóng Cát",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"tam": 24, "toc": 0.55, "so": 1},
+   "dau_hieu": "cát quanh thân dồn lên thành gờ rồi tràn ra bốn phía"
+  },
+  {
+   "ten": "Vây Chém",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"nhat": 2, "cua": 10},
+   "dau_hieu": "nó áp sát, vây xương nghiêng lên, vạch sáng hiện ngang trước mặt trước mỗi nhát"
+  },
+  {
+   "ten": "Mưa Sườn",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"ban_kinh": 2.2, "them": 4, "xa": 9},
+   "bao": 30,
+   "rgb": "E8E2CF",
+   "dau_hieu": "xương sườn bay vút lên trời, vòng tròn nhỏ rải quanh chân người báo chỗ chúng rơi"
+  },
+  {
+   "ten": "Khúc Ca",
+   "modun": "cuong_phong",
+   "gd": 2,
+   "di": false,
+   "st": 9,
+   "so": {"lau": 60, "luc": 0.5},
+   "bao": 40,
+   "dau_hieu": "tiếng hát trầm dâng lên, dải mây trôi ngang ngực chỉ hướng âm sắp dội tới"
+  },
+  {
+   "ten": "Rã Ráp",
+   "modun": "moc_no",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"so": 3, "ban_kinh": 4, "han": 140},
+   "bao": 40,
+   "dau_hieu": "từng mảng xương rời thân rơi gần người thành khối mồi, vòng sáng quanh mỗi khối khép dần theo tiếng tích tắc"
+  },
+  {
+   "ten": "Nuốt",
+   "ghep": ["hut", "vanh_khuyen"],
+   "cach_tick": 80,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 13,
+   "dau_hieu": "hàm mở ra kéo tất cả về phía nó rồi đớp xuống giữa vòng; hàm vừa khép thì âm dội ra ngoài, chỉ vòng trắng sát sườn là lặng"
+  },
+  {
+   "ten": "Đuôi Đập",
+   "modun": "song_khep",
+   "gd": 3,
+   "di": false,
+   "st": 11,
+   "so": {"tam": 20, "toc": 0.6},
+   "bao": 30,
+   "dau_hieu": "đuôi xương dựng thẳng lên trời, rìa sân nứt cát thành một vành cao rồi dội ngược vào giữa"
+  },
+  {
+   "ten": "Biển Trở Về",
+   "modun": "hut",
+   "gd": 3,
+   "di": false,
+   "st": 11.5,
+   "so": {"ban_kinh": 16, "lau": 80, "luc": 0.08, "tam_no": 5},
+   "bao": 56,
+   "dau_hieu": "vòng sáng rộng gần kín sân mở ra quanh nó, cát dưới chân trôi như dòng nước về giữa"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "lo_loi",
+   "so": {"mo": 120, "st": 0.02, "choang": 100},
+   "loi": "Cứ nửa phút lồng sườn lại giãn, lõi sáng hở ra sau lưng nó. Vòng ra sau, đánh dồn trước khi lõi khép."
+  }
+ ],
+ "luat_san": [{"ma": "nuoc_dang", "so": {"cao": 2}}],
+ "loi": {
+  "ra_mat": [
+   "Bao nhiêu hạm đội đã xuống đáy này. Chưa chiếc nào nổi lên.",
+   "Thuỷ thủ đi lạc à? Biển cũ cạn từ lâu, thuyền nào còn tới được đây.",
+   "Nghe cát chảy dưới mạn không? Ngày trước đó là nước."
+  ],
+  "doi_pha": [
+   "Xương rời ra cũng chẳng sao. Tàu vỡ rồi vẫn trôi thêm một quãng.",
+   "Nước lên rồi kìa. Thuỷ thủ leo gò đi, biển cũ hay giữ người lội chậm.",
+   "Triều lên. Thuỷ thủ cứ tìm chỗ cao mà bám, lần này biển về thật."
+  ],
+  "thua": ["Thuỷ thủ nổi được lần này. Đáy biển cũ để dành chỗ.", "Tim tắt rồi, mà lạ thật, biển cũ lại nghe thấy sóng."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Đốt Sống Côn Ca",
+ "y_tuong": "Bộ xương cá voi bơi trong cát linh hồn như trong biển, tim lửa xanh vẫn đập giữa lồng sườn. Mỗi giai đoạn mặt nước ma lại dâng thêm: lội thì chậm, leo gò thì khô chân nhưng xa nó. Người chơi đọc ụ cát để biết nó trồi ở đâu, đánh văng những mảng xương sắp nổ trả lại nó, và chờ lồng sườn giãn mà vòng ra sau.",
+ "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì cát phồng thành luống và một tiếng hát trầm vọng lên",
+ "meo": "Ụ cát đuổi thì chạy vòng, ụ khựng lại thì bước ra; nó hát thì nấp sau gò đá hoặc ngồi thấp, lõi sau lưng sáng lên thì vòng ra sau mà đánh."
+}

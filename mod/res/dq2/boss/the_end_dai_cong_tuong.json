@@ -1,0 +1,120 @@
+{
+ "ma": "the_end_dai_cong_tuong",
+ "ten": "Đại Công Tượng Vô Danh",
+ "danh_hieu": "Người Xây Ngàn Tháp",
+ "hang": "A",
+ "vung": "the_end",
+ "he": "tro",
+ "than": "giant",
+ "kieu": "BO",
+ "chi_so": {"mau": 2390, "giap": 14, "chem": 13, "chem_phep": false, "toc_do": 0.21, "co": 1.3, "so_gd": 3, "nghi": 76},
+ "nhip": "cham_nang",
+ "rgb": "D9775B",
+ "thanh": "RED",
+ "mac": {
+  "HEAD": {"mon": "copper_helmet"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "8A4B32", "vien": ["copper", "raiser"]},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "5B3A2A"},
+  "FEET": {"mon": "iron_boots"},
+  "MAINHAND": {"mon": "mace"}
+ },
+ "trang_suc": [
+  {"khoi": "end_stone_bricks", "lech": 3.2, "cao": -2.0, "co": 1.6},
+  {"khoi": "scaffolding", "lech": 3.2, "cao": -4.0, "co": 1.4},
+  {"khoi": "purpur_block", "lech": 3.2, "cao": -2.0, "co": 1.6},
+  {"khoi": "lantern", "lech": 2.8, "cao": -0.4, "co": 1.0},
+  {"khoi": "end_stone_bricks", "lech": 3.2, "cao": -4.0, "co": 1.6},
+  {"khoi": "iron_chain", "lech": 2.8, "cao": -5.6, "co": 1.4}
+ ],
+ "chieu": [
+  {
+   "ten": "Nện Nền",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"ban_kinh": 5, "them": 0},
+   "bao": 36,
+   "dau_hieu": "búa giơ qua đầu, dưới chân mỗi người có một vòng rộng khép dần lại"
+  },
+  {
+   "ten": "Bản Vẽ",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"hang": 3, "so": 7, "cach": 2.5, "ban_kinh": 1.8, "cach_tick": 3},
+   "bao": 50,
+   "rgb": "6FD3FF",
+   "dau_hieu": "ba nét xanh kẻ trên sàn từ chân hắn xoè về phía người, sàn sắp nổ dọc theo từng nét"
+  },
+  {
+   "ten": "Búa Xích",
+   "modun": "tia_xoay",
+   "gd": 1,
+   "di": false,
+   "st": 8.5,
+   "so": {"so": 1, "dai": 16, "lau": 90, "do": 3.0},
+   "bao": 32,
+   "dau_hieu": "một tia sáng dài như sợi xích duỗi ra từ chân hắn, chấm trắng chạy trước chỉ chiều sắp quét"
+  },
+  {
+   "ten": "Vữa Ướt",
+   "modun": "trong_luc",
+   "gd": 2,
+   "di": false,
+   "st": 8,
+   "so": {"ban_kinh": 3.5, "lau": 80, "nang": 0},
+   "bao": 30,
+   "rgb": "9E9E9E",
+   "hieu_ung": "slowness:60:1",
+   "dau_hieu": "ba vũng vữa mở trên sàn, mũi tên bên trong chỉ xuống: vũng nào cũng ghì chân, lát sau thì sập"
+  },
+  {
+   "ten": "Buộc Giàn Giáo",
+   "modun": "day_troi",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"so": 1, "mau": 5, "lau": 120},
+   "bao": 40,
+   "dau_hieu": "vòng xích khép dần quanh chân một người, rồi một mắt xích chắn ngang trước ngực: chém đứt mới bước đi được"
+  },
+  {
+   "ten": "Kéo Sập Tháp",
+   "ghep": ["tia_thang", "tra_dan"],
+   "cach_tick": 34,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 14,
+   "dau_hieu": "ba dải sáng dài chỉ hướng tháp đổ, đổ xong thì một tảng đỉnh tháp trôi chậm tới: đánh cho nó bay ngược về phía hắn"
+  },
+  {
+   "ten": "Khánh Thành",
+   "modun": "moc_no",
+   "gd": 3,
+   "di": false,
+   "st": 11.5,
+   "so": {"so": 4, "ban_kinh": 6, "han": 150},
+   "bao": 50,
+   "dau_hieu": "mấy khối thuốc nổ mừng tháp mới hiện gần người, vòng quanh khối khép dần theo tiếng đếm: đánh cho nó văng về phía hắn"
+  }
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 3, "mau": 14, "choang": 100}, "loi": "Ba bệ đá quanh sân đang đỡ bớt đòn cho hắn. Đập vỡ cả ba là thợ cả mất chỗ dựa, choáng váng!"}],
+ "luat_san": [{"ma": "hai_tang", "so": {"cao": 3, "be": 4}}],
+ "loi": {
+  "ra_mat": [
+   "Thợ cả này xây ngàn tháp. Chưa tháp nào cần các ngươi.",
+   "Viên này méo, viên kia sứt. Gạch gì mà cũng đòi lên tường.",
+   "Đứng trên nét xanh làm gì? Chỗ ấy thợ cả này sắp cho nổ móng."
+  ],
+  "doi_pha": ["Móng xong rồi. Trộn vữa, kéo xích lên!", "Tháp cuối đấy. Đốt pháo khánh thành cho thợ cả này xem."],
+  "thua": ["Các ngươi phá trong một buổi. Thử dựng lại một tầng xem.", "Tháp đổ vì đất lún. Thợ cả này xây không sai chỗ nào."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Thước Thợ Cả",
+ "y_tuong": "Người thợ khổng lồ coi sân đấu là công trường, việc gì cũng kẻ nét trước rồi mới nện búa. Đọc được bản vẽ thì không đòn nào bất ngờ: rời nét xanh, trèo sàn cao tránh xích, và trả lại hắn chính tảng đá vừa rơi khỏi tháp.",
+ "noi_gap": "Sân boss vùng Hư Vô trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì người thợ khổng lồ vác búa bước vào",
+ "meo": "Nét xanh hiện thì bước vào khe giữa hai nét. Búa xích quay thì giẫm bệ sáng nhảy lên sàn cao, còn ở dưới đất thì áp sát chân hắn mà chạy theo chiều quét. Rảnh tay thì đập ba bệ đá."
+}

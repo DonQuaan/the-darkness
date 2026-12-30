@@ -1,0 +1,111 @@
+{
+ "ma": "sa_mac_doan_buon",
+ "ten": "Trưởng Đoàn Lạc Lối",
+ "danh_hieu": "Kẻ Đi Mãi Không Tới",
+ "hang": "A",
+ "vung": "sa_mac",
+ "he": "tich",
+ "than": "husk",
+ "kieu": "BO",
+ "chi_so": {"mau": 2430, "giap": 10, "chem": 10, "chem_phep": false, "toc_do": 0.3, "co": 1.8, "so_gd": 2, "nghi": 44},
+ "nhip": "du_kich",
+ "rgb": "80DEEA",
+ "thanh": "PURPLE",
+ "mac": {
+  "HEAD": {"mon": "leather_helmet", "nhuom": "C8A165"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "00838F", "vien": ["copper", "wayfinder"]},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "6D4C41"},
+  "MAINHAND": {"mon": "lead"},
+  "OFFHAND": {"mon": "lantern"}
+ },
+ "trang_suc": [
+  {"khoi": "barrel", "lech": 1.2, "cao": -0.8, "co": 0.55},
+  {"khoi": "soul_lantern", "lech": 1.2, "cao": 0.2, "co": 0.6},
+  {"khoi": "hay_block", "lech": 1.2, "cao": -0.8, "co": 0.5},
+  {"khoi": "soul_lantern", "lech": 1.2, "cao": 0.2, "co": 0.6}
+ ],
+ "chieu": [
+  {
+   "ten": "Đoàn Đi Qua",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"lan": 2, "dai": 16, "rong": 1.6, "toc": 1.2},
+   "dau_hieu": "vệt chân lạc đà hiện mờ trên cát rồi hắn lao theo đúng đường ấy"
+  },
+  {
+   "ten": "Quàng Dây",
+   "modun": "xich_keo",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"so": 1, "mau": 2, "luc": 0.3, "lau": 70},
+   "dau_hieu": "hắn lắc chuông cổ rồi quăng thòng lọng buộc hàng vào người đứng xa nhất"
+  },
+  {
+   "ten": "Kiện Nổ",
+   "modun": "bom_gan",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"so": 2, "ban_kinh": 5},
+   "dau_hieu": "một kiện thuốc nổ lơ lửng trên đầu người bị chọn, số giây đếm lùi dần"
+  },
+  {
+   "ten": "Roi Đường Xa",
+   "modun": "song",
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "so": {"tam": 18, "toc": 0.6, "so": 2, "cach": 18},
+   "dau_hieu": "hắn vung roi quét sát đất, cát tung thành vành lăn ra"
+  },
+  {
+   "ten": "Đèn Lạc",
+   "modun": "hien_sau_lung",
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "so": {"lan": 3, "tam": 3},
+   "dau_hieu": "hắn tan thành khói, rồi làn khói hiện ngay sau lưng kèm tiếng thở"
+  },
+  {
+   "ten": "Bão Chân Đoàn",
+   "modun": "cuong_phong",
+   "gd": 2,
+   "di": false,
+   "st": 8,
+   "so": {"lau": 70, "luc": 0.45},
+   "bao": 44,
+   "dau_hieu": "lục lạc dồn dập, bụi dựng thành tường phía đầu gió"
+  },
+  {
+   "ten": "Tuyệt Chiêu Lạc Đường",
+   "ghep": ["loc_duoi", "hien_sau_lung"],
+   "cach_tick": 40,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {},
+   "dau_hieu": "tiếng lục lạc im bặt, cột cát bốc lên đuổi người và bóng dẫn đoàn tan vào bụi"
+  }
+ ],
+ "cach_pha": [{"ma": "dut_xich", "so": {"so": 3, "mau": 4, "choang": 80}, "loi": "Hắn neo mình vào các cọc quanh sân. Chém đứt mắt xích giữa mỗi dây thì hắn ngã khuỵu."}],
+ "luat_san": [{"ma": "den_giu_sang", "so": {"so": 4, "ban_kinh": 3}}],
+ "loi": {
+  "ra_mat": [
+   "Đi cùng ta. Chỉ còn một chặng nữa, ta nói thế đã trăm năm.",
+   "Đèn lồng còn sáng không? Đàn lạc đà của ta sợ đi trong tối.",
+   "Đừng hỏi ta phương hướng. Cát đổi chỗ rồi, cả đoàn chẳng ai biết."
+  ],
+  "doi_pha": ["Lại lạc nữa rồi. Thôi, buộc hàng cho chặt, đi vòng thêm lượt này."],
+  "thua": ["Tới rồi sao. Hoá ra bến là ở đây.", "Cởi kiện hàng cho đàn lạc đà giúp ta. Chúng thồ đủ lâu rồi."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Lục Lạc Lạc Đường",
+ "y_tuong": "Người dẫn đoàn đi mãi không tới: lao theo vết chân, quàng thòng lọng, gài kiện hàng nổ rồi hiện sau lưng. Sân treo đèn lồng che chở, mỗi giai đoạn tắt một ngọn; nửa sau hắn nối dây vào cọc để hồi sức, phải cắt cho hết.",
+ "noi_gap": "Đốt đủ bốn bệ lửa ở sân boss vùng Sa Mạc, đoàn buôn lạc lối hay tìm tới ánh lửa",
+ "meo": "Đứng gần đèn lồng cho đỡ đau; khi hắn neo dây vào cọc thì chém đứt hết các mắt xích, hắn sẽ ngã."
+}

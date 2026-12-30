@@ -1,0 +1,16 @@
+{
+ "ma": "tram_sua_do",
+ "cc": "CC-149",
+ "ten": "Trạm sửa đồ",
+ "nhom": "Xây dựng và tự động hoá",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcTramSuaDo",
+ "so": {
+  "o_moi_nguoi": 2,
+  "do_ben_moi_phut": 80,
+  "tran_gio": 4,
+  "xp_moi_do_ben": 0.5
+ },
+ "mo_ta": "Gửi món đã mòn ở đá mài, trả trước bằng điểm kinh nghiệm hoặc vật liệu sửa. Trạm sửa 80 độ bền mỗi phút bạn đang chơi, món giữ nguyên tên và phù phép.",
+ "cach_choi": "Cúi bấm vào đá mài khi cầm món mòn hoặc tay không, chọn trả bằng kinh nghiệm hay vật liệu trong túi. Đi chơi tiếp rồi quay lại đá mài lấy; lấy sớm được trả lại phần công chưa làm."
+}

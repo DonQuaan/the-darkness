@@ -1,0 +1,24 @@
+{
+ "ma": "lich_trang_la",
+ "cc": "CC-102",
+ "ten": "Lịch trăng lạ",
+ "nhom": "Thế giới và thời tiết",
+ "loai": "du_lieu",
+ "lop": "dq2coche.CcLichTrangLa",
+ "so": {
+  "chu_ky": 8,
+  "ngay_bac": 3,
+  "ngay_xanh": 7,
+  "gay_xac_song": 1.2,
+  "sua": 0.25,
+  "tran_ren": 3,
+  "tran_luyen": 16,
+  "tran_ca": 16,
+  "xp": 4,
+  "tran_xp": 120,
+  "ti_le_oc": 0.12,
+  "chac_oc": 8
+ },
+ "mo_ta": "Cứ tám ngày có một đêm trăng bạc và một đêm trăng xanh: trăng bạc làm quái lộ bóng, xác sống chịu đòn nặng hơn, câu thêm cá, đe hàn đồ mẻ; trăng xanh làm quái chạy nhanh mà cho thêm kinh nghiệm, câu có vỏ ốc, đe luyện quặng thô gấp đôi.",
+ "cach_choi": "Mở Sổ xem còn mấy ngày tới trăng lạ. Đêm trăng bạc đi săn xác sống, đêm trăng xanh đi câu; ngồi xuống bấm đe để hàn đồ mẻ hoặc luyện quặng thô."
+}

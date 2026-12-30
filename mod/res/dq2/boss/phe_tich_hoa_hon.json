@@ -1,0 +1,81 @@
+{
+ "ma": "phe_tich_hoa_hon",
+ "ten": "Hoả Hồn Đốt Đồng",
+ "danh_hieu": "Ngọn Lửa Của Mùa Bỏ Gặt",
+ "hang": "B",
+ "vung": "phe_tich",
+ "he": "tro",
+ "than": "blaze",
+ "kieu": "BAY",
+ "chi_so": {"mau": 920, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.24, "co": 1.8, "so_gd": 2, "nghi": 56},
+ "nhip": "trieu_hoi",
+ "rgb": "FF7A2F",
+ "thanh": "RED",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "magma_block", "lech": 1.0, "cao": -0.1, "co": 0.42},
+  {"khoi": "hay_block", "lech": 1.0, "cao": -0.5, "co": 0.38},
+  {"khoi": "shroomlight", "lech": 0.9, "cao": 0.5, "co": 0.3},
+  {"khoi": "hay_block", "lech": 1.15, "cao": 0.1, "co": 0.28}
+ ],
+ "chieu": [
+  {
+   "ten": "Than Bắn",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 2, "toc": 0.3, "song": 100},
+   "dau_hieu": "thanh lửa quanh nó quay nhanh dần rồi văng than đỏ bám theo người"
+  },
+  {
+   "ten": "Sà Đốt Rạ",
+   "modun": "bo_nhao",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"lan": 1, "ban_kinh": 3.5, "dau_dat": 40},
+   "dau_hieu": "nó vọt lên, bóng lửa in dưới đất bám một người rồi đứng khựng"
+  },
+  {
+   "ten": "Vệt Cháy Lan",
+   "modun": "vung",
+   "gd": 1,
+   "di": false,
+   "st": 3,
+   "so": {"ban_kinh": 2.5, "lau": 140, "nhip": 10, "so": 2},
+   "dau_hieu": "rạ dưới chân bốc khói, tàn đỏ loang thành đám cháy"
+  },
+  {
+   "ten": "Đốm Lửa Mót Rạ",
+   "modun": "he_khien",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "lau": 300},
+   "dau_hieu": "nó rũ mình, mấy đốm lửa tách ra, rồi hộ vệ cầm khiên phát sáng hiện quanh che cho nó"
+  },
+  {
+   "ten": "Hít Gió",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"trong": 4.5, "ngoai": 17},
+   "dau_hieu": "khói bị hút ngược về phía nó thành một vành rộng",
+   "bao": 36
+  }
+ ],
+ "cach_pha": [{"ma": "khac_he", "so": {"st": 0.05, "han": 220}, "loi": "Khi nó bừng áo sáng, dập bằng đòn hệ Triều, hoặc chém chí mạng lúc rơi, đến khi nó lụi."}],
+ "luat_san": [{"ma": "xac_linh", "so": {"st": 0.012}}],
+ "loi": {
+  "ra_mat": ["Đồng chín rồi mà không ai ra gặt.", "Người bỏ lại cả mùa lúa, ta thì không bỏ cọng nào.", "Đứng yên giữa rạ khô, ngươi gan hơn bó đuốc đấy."],
+  "doi_pha": ["Còn sót rạ trong góc kia. Đốm con, đi mót cho ta!"],
+  "thua": ["Còn lại tro thôi... tro tốt cho đất.", "Vụ sau nhớ ra gặt sớm, đừng để ta phải làm hộ."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Hạt Than Mùa Cũ",
+ "y_tuong": "Ngọn lửa đi gặt thay người: than bám, đám cháy nằm lại trên rạ. Dập áo sáng bằng nước, nhặt hạt than còn đỏ để quật lại nó.",
+ "noi_gap": "Sân boss vùng Phế Tích trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Núp sau vật cho than tan, nhặt mảnh sáng rơi ra khi hộ vệ gục, và khi nó bừng sáng thì đánh đòn hệ Triều."
+}

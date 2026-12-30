@@ -1,0 +1,43 @@
+{
+ "ma": "ky_sa_mac_chu_suoi",
+ "ten": "Ngụm Nước Sau Cùng",
+ "lop": "dqboss.MdKySaMacChuSuoi",
+ "rieng": "sa_mac_chu_suoi",
+ "ne": "uống cạn suối",
+ "vai": "khong",
+ "kieu": [
+  "BOI",
+  "BO"
+ ],
+ "bao": 40,
+ "st": 13.0,
+ "phep": true,
+ "so": {
+  "nhip": {
+   "mac": 46,
+   "tu": 44,
+   "den": 48
+  },
+  "nong": {
+   "mac": 1.0,
+   "tu": 0.9,
+   "den": 1.2
+  },
+  "nuoc": {
+   "mac": 180,
+   "tu": 150,
+   "den": 200
+  },
+  "rong": {
+   "mac": 4.0,
+   "tu": 3.5,
+   "den": 4.2
+  },
+  "trao": {
+   "mac": 8.0,
+   "tu": 7.0,
+   "den": 8.4
+  }
+ },
+ "mo_ta": "Người nóng dần, chỉ mạch suối mới hạ được, mà uống bao nhiêu thì suối cạn và boss tóp lại bấy nhiêu. Cuối mỗi đợt suối phun hơi, phải bước ra. Đợi người đỏ rực mới uống thì rút nước gấp đôi. Cạn suối thì boss gục; còn nước thì boss nuốt nốt rồi trào ra."
+}

@@ -1,0 +1,27 @@
+{
+ "ma": "quay_mat",
+ "ten": "Quay mặt",
+ "lop": "dqboss.MdQuayMat",
+ "ne": "nhìn đi chỗ khác",
+ "vai": "khong",
+ "kieu": [
+  "BO",
+  "BAY"
+ ],
+ "bao": 34,
+ "st": 10.0,
+ "phep": true,
+ "so": {
+  "goc": {
+   "mac": 60.0,
+   "tu": 45.0,
+   "den": 80.0
+  },
+  "lau": {
+   "mac": 20.0,
+   "tu": 10.0,
+   "den": 40.0
+  }
+ },
+ "mo_ta": "Ai còn nhìn boss lúc mắt nó mở thì choáng."
+}

@@ -77,6 +77,11 @@ public final class RaidApi {
 		return SoTran.dang.values().stream().anyMatch(t -> t.w == w && t.nha.distanceTo(cho) < 96);
 	}
 
+	/** Mã các boss từ dữ liệu (dq2/boss) đang bật. Tách khỏi ma() vì raid cũ và Bảng Dự Án đọc vị trí trong ma() làm độ khó. */
+	public static List<String> maDuLieu() {
+		return LoaiBoss.duLieu().stream().filter(l -> CauHinh.cua(l).bat()).map(l -> l.ma).toList();
+	}
+
 	/** Mã các boss đang bật, xếp từ dễ tới khó. */
 	public static List<String> ma() {
 		return java.util.Arrays.stream(LoaiBoss.values()).filter(l -> CauHinh.cua(l).bat()).map(l -> l.ma).toList();

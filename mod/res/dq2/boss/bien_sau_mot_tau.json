@@ -1,0 +1,71 @@
+{
+ "ma": "bien_sau_mot_tau",
+ "ten": "Kẻ Mót Tàu",
+ "danh_hieu": "Tay Vơ Đáy Biển",
+ "hang": "B",
+ "vung": "bien_sau",
+ "he": "tich",
+ "than": "pillager",
+ "kieu": "BO",
+ "chi_so": {"mau": 970, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.31, "co": 1.4, "so_gd": 2, "nghi": 42},
+ "nhip": "don_dap",
+ "rgb": "AB47BC",
+ "thanh": "PURPLE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "barrel", "lech": -0.55, "cao": 0.15, "co": 0.6},
+  {"khoi": "chest", "lech": 0.75, "cao": -0.25, "co": 0.4},
+  {"khoi": "lantern", "lech": 0.6, "cao": 0.35, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Móc Câu Đuổi",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": false,
+   "st": 5,
+   "so": {"so": 2, "toc": 0.3, "song": 100},
+   "dau_hieu": "hắn xoay dây móc trên đầu, lưỡi câu lấp lánh"
+  },
+  {
+   "ten": "Ném Đồ Vớt",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"ban_kinh": 2.5, "them": 2, "xa": 6},
+   "dau_hieu": "bóng mỏ neo với thùng mục hiện dưới chân rồi khép dần"
+  },
+  {
+   "ten": "Vơ Rương",
+   "modun": "hau_quan",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 3, "han": 240},
+   "dau_hieu": "hắn hất tung mẻ đồ vớt, vật sáng rơi quanh sân và một cái bệ hiện lên"
+  },
+  {
+   "ten": "Túi Không Đáy",
+   "modun": "hut",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"ban_kinh": 10, "lau": 45, "luc": 0.1, "tam_no": 3.5},
+   "dau_hieu": "miệng bao tải há ra một khoảng đen, mọi thứ bị hút về"
+  },
+  {"ten": "Gọi Bạn Mót", "modun": "goi_linh", "gd": 2, "di": true, "st": 0, "so": {"so": 3, "song": 500}, "dau_hieu": "hắn thổi còi xương cá, vài vòng sáng hiện quanh hắn rồi quái biển trồi lên từ đó"}
+ ],
+ "cach_pha": [{"ma": "lo_loi", "so": {"mo": 90, "st": 0.035}, "loi": "Bao tải sau lưng hắn bung miệng. Vòng ra sau mà chém!"}],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 5}}],
+ "loi": {
+  "ra_mat": ["Chìm rồi là của ta. Ngươi cũng sắp chìm.", "Giày đẹp đấy. Lát nữa nhặt cũng được.", "Đừng nhìn cái bao, ta đếm hết cả rồi."],
+  "doi_pha": ["Ơ, động vào đồ của ta à? Anh em đâu, ra chia phần!"],
+  "thua": ["Lấy đi, lấy hết đi. Cũng có phải của ta đâu.", "Rách bao rồi... công vớt cả con nước."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Móc Vớt Cổ",
+ "y_tuong": "Hắn hất tung đồ vớt ra sân: người chơi phải gom hết mang về bệ trước khi hết giờ, và chờ cái bao sau lưng bung miệng để chém vào đó.",
+ "noi_gap": "Sân boss vùng Biển Sâu trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Vật sáng rơi ra thì nhặt mang về bệ ngay; khi bao sau lưng hắn mở, vòng ra sau mà đánh."
+}

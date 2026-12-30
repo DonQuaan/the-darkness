@@ -1,0 +1,18 @@
+{
+ "ma": "q_co_may_mr_ngam_len",
+ "ten": "Khôi Lỗi Ngắm Lén",
+ "loai": "thu_dich",
+ "vung": "co_may",
+ "he": "tich",
+ "than": "pillager",
+ "chi_so": {"mau": 26, "danh": 7, "danh_phep": false, "toc": 1.02, "co": 1.02},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 7, "den": 13}}, {"ma": "tang_hinh", "so": {"lau": 70, "nhip": 190}}],
+ "mac": {"OFFHAND": {"mon": "spyglass"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Kính Ngắm Nứt", "Lẫy Nỏ"],
+ "y_tuong": "Thỉnh thoảng nó khựng lại giữa đám đốm tím rồi mờ đi, chỉ còn cây nỏ với ống nhòm lơ lửng và vệt khói sát đất. Đừng nấp chờ, hãy dò theo hai món ấy mà áp tới.",
+ "diem_yeu": "Đánh trúng khi nó còn đang khựng thì lần ấy nó không mờ được; đã mờ mà trúng đòn cũng hiện ra ngay.",
+ "noi_gap": "Gác lửng nhìn xuống xưởng."
+}

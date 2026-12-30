@@ -1,0 +1,38 @@
+{
+ "ma": "tia_xoay",
+ "ten": "Tia xoay",
+ "lop": "dqboss.MdTiaXoay",
+ "ne": "chạy vòng",
+ "vai": "giu",
+ "kieu": [
+  "BO",
+  "BOI"
+ ],
+ "bao": 28,
+ "ngat": true,
+ "st": 7.0,
+ "phep": true,
+ "so": {
+  "so": {
+   "mac": 2.0,
+   "tu": 1.0,
+   "den": 4.0
+  },
+  "dai": {
+   "mac": 18.0,
+   "tu": 10.0,
+   "den": 24.0
+  },
+  "lau": {
+   "mac": 120.0,
+   "tu": 80.0,
+   "den": 200.0
+  },
+  "do": {
+   "mac": 2.2,
+   "tu": 1.2,
+   "den": 3.5
+  }
+ },
+ "mo_ta": "Chùm tia quét quanh boss như kim đồng hồ."
+}

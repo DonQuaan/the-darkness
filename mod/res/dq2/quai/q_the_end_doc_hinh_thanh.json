@@ -1,0 +1,19 @@
+{
+ "ma": "q_the_end_doc_hinh_thanh",
+ "ten": "Đốc Binh Thành Tím",
+ "loai": "tinh_anh",
+ "vung": "the_end",
+ "he": "huyet",
+ "than": "piglin_brute",
+ "chi_so": {"mau": 84, "danh": 11, "danh_phep": false, "toc": 1.11, "co": 1.41},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 12, "hoi": 0.02}}, {"ma": "goi_bay", "so": {"so": 2, "nhip": 400, "mau": 0.5}}, {"ma": "day_lui", "so": {"luc": 0.9, "nhip": 80}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "5C2F8A"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "5C2F8A"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Huy Hiệu Đốc Binh", "Thép Tử Thạch"],
+ "y_tuong": "Hắn canh giữ một chỗ và về chỗ thì hồi máu; khi yếu máu thì gọi thêm lính, nên phải kéo hắn ra khỏi chỗ canh rồi đánh nhanh trước khi lính kịp tới.",
+ "diem_yeu": "Ra khỏi chỗ canh là hắn không hồi máu, nên dồn hắn ra xa rồi đánh gọn.",
+ "noi_gap": "Phòng kho báu cao nhất của một số thành End, chỉ một con mỗi thành.",
+ "nhap": false
+}

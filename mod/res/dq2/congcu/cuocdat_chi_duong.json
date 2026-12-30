@@ -1,0 +1,14 @@
+{
+ "ma": "cuocdat_chi_duong",
+ "ten": "Cuốc Chỉ Đường",
+ "loai": "congcu",
+ "bac": 9,
+ "he": "tro",
+ "nen": "diamond_hoe",
+ "hinh": "",
+ "toc_dao": 11,
+ "ben": 3000,
+ "dong": [{"ma": "la_ban", "so": {}}],
+ "mo_ta": ["Chuột phải vào khoảng trống ở Miền Thắp Đêm: cuốc chỉ công trình gần nhất chưa tìm ra.", "Dùng khi lạc giữa biển đá hoặc rừng sâu."],
+ "nguon": {"lo_ren": ""}
+}

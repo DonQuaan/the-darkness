@@ -1,0 +1,19 @@
+{
+ "ma": "dong_cung",
+ "ten": "Đóng Cứng",
+ "loai": "vukhi",
+ "lop": "dq2vukhi.DongDongCung",
+ "so": {
+  "moi": {
+   "mac": 6.0,
+   "tu": 4.0,
+   "den": 10.0
+  },
+  "lau": {
+   "mac": 30.0,
+   "tu": 20.0,
+   "den": 50.0
+  }
+ },
+ "mo_ta": "Đủ nhát thì mục tiêu cứng lại một lúc; boss chỉ chậm."
+}

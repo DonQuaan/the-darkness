@@ -1,0 +1,36 @@
+{
+ "ma": "y03_2",
+ "ten": "Tháp Vườn Nghiêng Bóng",
+ "mat_bang": "y03",
+ "bien_the": 2,
+ "vung": "phe_tich",
+ "kieu": "lang",
+ "tham_so": {
+  "so_do": "thap_lech",
+  "so_tang": 4,
+  "lech": 6,
+  "cao_tang": 6
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_phe_tich_ganh_nuoc",
+  "q_phe_tich_rut_gach",
+  "q_phe_tich_cam_co"
+ ],
+ "viec": "Nghỉ lại dưới tầng tháp cho lành vết thương, ghé quầy đổi nguyên liệu hoặc kéo chuông nghe tin đồn.",
+ "su": "Gàu múc nước vẫn treo ở mỗi góc tầng, cái thấp nhất đã thủng đáy. Ai đó xếp chậu cây thành hàng dài hướng về đông bắc, đúng phía tháp đang lấn dần.",
+ "moc": {
+  "be": [
+   [3, 7, 31],
+   [11, 13, 22]
+  ],
+  "ruong": [
+   [29, 25, 4],
+   [3, 1, 16]
+  ],
+  "cua": [
+   [9, 1, 44]
+  ]
+ },
+ "kich_thuoc": [37, 34, 45]
+}

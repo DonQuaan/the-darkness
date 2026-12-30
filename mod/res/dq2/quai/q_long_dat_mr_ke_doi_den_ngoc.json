@@ -1,0 +1,18 @@
+{
+ "ma": "q_long_dat_mr_ke_doi_den_ngoc",
+ "ten": "Kẻ Đội Đèn Ngọc",
+ "loai": "thu_dich",
+ "vung": "long_dat",
+ "he": "quang",
+ "than": "zombie",
+ "chi_so": {"mau": 36, "danh": 5, "danh_phep": false, "toc": 1.05, "co": 0.95},
+ "net": [{"ma": "cap_do", "so": {"so": 4, "toc": 0.45}}, {"ma": "no_khi_chet", "so": {"ban_kinh": 4, "st": 10, "cho": 30}}],
+ "mac": {"HEAD": {"mon": "lantern"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "2FBF71"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 2, "dong_an": 1},
+ "chien_loi_pham": ["Tim Đèn Ngọc Lục", "Quai Đèn Đồng"],
+ "y_tuong": "Thấy kẻ áo xanh ngọc đứng khựng hít hơi là túi bạn đang bị nhắm. Vài giây sau đó mà để nó chạm trúng thì nguyên liệu chạy theo chiếc đèn trên đầu nó. Đuổi hạ kịp sẽ lấy lại gấp đôi, nhưng xác nó nổ, nên nhát cuối hãy bắn cung hoặc chém xong lùi ngay.",
+ "diem_yeu": "Giơ khiên chặn cú chạm thì chẳng mất gì. Ôm đồ rồi nó chỉ lo chạy, không đánh trả.",
+ "noi_gap": "Đường hầm tối trong lòng đất, chỗ chưa ai cắm đuốc."
+}

@@ -1,0 +1,40 @@
+{
+ "ma": "d08_5",
+ "ten": "Hầm Bia Sân Lửa Nguội",
+ "mat_bang": "d08",
+ "bien_the": 5,
+ "vung": "nether",
+ "kieu": "bia",
+ "tham_so": {
+  "so_do": "vong",
+  "khuc_gay": 8,
+  "hoc": 4,
+  "thap": 10,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_nether_thay_tro_tan",
+  "q_nether_linh_canh_tro",
+  "q_nether_cung_xuong_lam"
+ ],
+ "viec": "Đọc đủ bốn tấm bia: một tấm dưới chân bia lớn giữa sân, ba tấm trong hành lang vòng quanh.",
+ "su": "Sử của một đời lửa được khắc lên tấm đá cao nhất để tro khỏi phủ. Những người khắc ngồi vòng quanh sân mà làm. Đục của họ còn nằm trong hốc, cái nào cũng mòn một bên. Tấm đá cuối chỉ có một dòng tên, người khắc xong đã đặt đục xuống ngay bên cạnh.",
+ "moc": {
+  "ruong": [
+   [37, 1, 15],
+   [19, 1, 1]
+  ],
+  "cua": [
+   [19, 4, 38]
+  ],
+  "bia": [
+   [19, 1, 19],
+   [19, 1, 3],
+   [3, 1, 18],
+   [35, 1, 18]
+  ]
+ },
+ "kich_thuoc": [39, 14, 39],
+ "chim": 3
+}

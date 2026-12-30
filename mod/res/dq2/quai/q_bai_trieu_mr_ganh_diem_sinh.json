@@ -1,0 +1,23 @@
+{
+ "ma": "q_bai_trieu_mr_ganh_diem_sinh",
+ "ten": "Phu Gánh Diêm Sinh",
+ "loai": "thu_dich",
+ "vung": "bai_trieu",
+ "he": "tro",
+ "than": "husk",
+ "chi_so": {"mau": 24, "danh": 5, "danh_phep": false, "toc": 0.94, "co": 1.0},
+ "net": [{"ma": "theo_dan", "so": {"ban_kinh": 9, "gay": 0.1}}, {"ma": "no_khi_chet", "so": {"ban_kinh": 3, "st": 7, "cho": 30}}],
+ "mac": {
+  "HEAD": {"mon": "leather_helmet", "nhuom": "E8C21A"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "D4A017"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "5A4A2A"},
+  "MAINHAND": {"mon": "bamboo"}
+ },
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Gói Diêm Sinh Vón", "Đòn Tre Cháy Sém"],
+ "y_tuong": "Cả tốp áo vàng hay túm lại, càng đông càng nặng tay, và đứa nào gục thì gánh diêm của đứa ấy nổ. Tỉa từng đứa ở rìa, đừng ham nhặt đồ giữa đám xác đang chớp.",
+ "diem_yeu": "Tách được đứa nào ra đứng lẻ thì đứa đó đánh nhẹ hơn. Xác chớp một giây rưỡi mới nổ, lùi bốn bước hoặc nấp sau tường là thoát.",
+ "noi_gap": "Quanh kho thuốc súng sập bên mép nước."
+}

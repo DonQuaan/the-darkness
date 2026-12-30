@@ -1,0 +1,18 @@
+{
+ "ma": "q_bai_trieu_x_ma_da",
+ "ten": "Ma Da Sợ Đèn",
+ "loai": "thu_dich",
+ "vung": "bai_trieu",
+ "he": "huyet",
+ "than": "drowned",
+ "chi_so": {"mau": 30, "danh": 6, "danh_phep": false, "toc": 1.05, "co": 1.0},
+ "net": [{"ma": "so_sang", "so": {"muc": 9, "chiu": 1.6}}, {"ma": "hut_mau", "so": {"phan": 0.8}}],
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vạt Áo Sũng Bùn", "Đồng Xu Xanh Rêu"],
+ "y_tuong": "Trong tối nó cứ đánh trúng là lại lành vết thương, đấu lâu sẽ thua, nên phải cắm đuốc hay đèn quanh chỗ đánh hoặc dụ nó lên bờ có ánh sáng rồi mới ra tay.",
+ "diem_yeu": "Đứng chỗ sáng thì nó yếu đi và lùi ra.",
+ "noi_gap": "Vũng nước tối cạnh thành đổ, sau khi trời tắt nắng.",
+ "mac": {"CHEST": {"mon": "leather_chestplate", "nhuom": "2F4F4A"}}
+}

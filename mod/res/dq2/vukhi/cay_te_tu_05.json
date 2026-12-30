@@ -1,0 +1,18 @@
+{
+ "ma": "cay_te_tu_05",
+ "ten": "Đèn Thề Lửa Rèn",
+ "loai": "cay",
+ "vai": "te_tu",
+ "bac": 5,
+ "nhanh": "",
+ "he": "quang",
+ "nen": "echo_shard",
+ "hinh": "arcananovum:light_charm",
+ "danh": 15.0,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "soi_sang", "so": {"he": 0.23, "lau": 120}}],
+ "mo_ta": ["Bùa ánh sáng khắc trên đồng, toả ánh vàng nhẹ. Kẻ trúng đòn lộ viền sáng cho cả đội."],
+ "nguon": {"lo_ren": "cay_te_tu_04"}
+}

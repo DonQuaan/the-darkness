@@ -1,0 +1,22 @@
+{
+ "ma": "q_the_end_phu_keo_mep",
+ "ten": "Phu Kéo Vực",
+ "loai": "thu_dich",
+ "vung": "the_end",
+ "he": "tich",
+ "than": "drowned",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 1.18, "co": 1.06},
+ "net": [
+  {"ma": "keo_gan", "so": {"tam": 10, "luc": 0.9, "nhip": 140}},
+  {"ma": "day_lui", "so": {"luc": 1.1, "nhip": 120}},
+  {"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.02}}
+ ],
+ "mac": {"CHEST": {"mon": "leather_chestplate", "nhuom": "4E8C86"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Dây Neo Hư Không"],
+ "y_tuong": "Nó đứng phía trong đảo, giật người chơi về phía nó rồi hất tiếp ra mép, nên phải giữ cột đá hay bức tường giữa mình và nó trước khi áp sát.",
+ "diem_yeu": "Khối đặc chắn ngang giữa hai bên thì cú kéo không tới, và sau cú kéo hụt nó phải chờ hết nhịp mới kéo lại.",
+ "noi_gap": "Rìa các đảo ngoài nhỏ, nơi người chơi đứng gần mép."
+}

@@ -1,0 +1,119 @@
+{
+ "ma": "the_end_long_mau",
+ "ten": "Long Mẫu Vỏ Rỗng",
+ "danh_hieu": "Kẻ Kéo Trời Sập",
+ "hang": "S",
+ "vung": "the_end",
+ "he": "tich",
+ "than": "phantom",
+ "kieu": "BAY",
+ "chi_so": {"mau": 2280, "giap": 12, "chem": 12, "chem_phep": false, "toc_do": 0.27, "co": 2.5, "so_gd": 3, "nghi": 56},
+ "nhip": "doi_pha",
+ "rgb": "AB47BC",
+ "thanh": "PURPLE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "iron_chain", "lech": 1.5, "cao": -1.1, "co": 0.85},
+  {"khoi": "crying_obsidian", "lech": 1.2, "cao": -0.5, "co": 0.5},
+  {"khoi": "iron_chain", "lech": 1.5, "cao": -1.1, "co": 0.85},
+  {"khoi": "purpur_pillar", "lech": 1.2, "cao": -0.5, "co": 0.5},
+  {"khoi": "iron_chain", "lech": 1.5, "cao": -1.1, "co": 0.85},
+  {"khoi": "crying_obsidian", "lech": 1.2, "cao": -0.5, "co": 0.5}
+ ],
+ "chieu": [
+  {
+   "ten": "Hơi Rỗng Quét Đảo",
+   "modun": "cuong_phong",
+   "gd": 1,
+   "di": false,
+   "st": 8.0,
+   "so": {"lau": 70, "luc": 0.45},
+   "bao": 48,
+   "dau_hieu": "mây bay ngang khắp đảo, mũi tên dưới chân chỉ hướng gió sắp thổi"
+  },
+  {
+   "ten": "Sà Bụng",
+   "modun": "bo_nhao",
+   "gd": 1,
+   "di": false,
+   "st": 13.5,
+   "so": {"lan": 2, "ban_kinh": 4, "dau_dat": 45},
+   "dau_hieu": "rồng vút lên cao, bóng đen bám chân một người rồi hoá đỏ và đứng yên"
+  },
+  {
+   "ten": "Đuôi Cào Mặt Đất",
+   "modun": "ban_loat",
+   "gd": 1,
+   "di": false,
+   "st": 9.0,
+   "so": {"so": 7, "toc": 0.8, "dot": 2, "xoe": 80},
+   "dau_hieu": "các đường đạn hiện trước, toả hình quạt từ người rồng"
+  },
+  {
+   "ten": "Giật Neo",
+   "modun": "day_troi",
+   "gd": 2,
+   "di": true,
+   "st": 7.0,
+   "so": {"so": 2, "mau": 3, "lau": 70},
+   "dau_hieu": "một vòng xích khép dần quanh chân người bị nhắm"
+  },
+  {
+   "ten": "Vảy Rụng Thành Trứng",
+   "modun": "goi_linh",
+   "gd": 2,
+   "di": true,
+   "st": 0.0,
+   "so": {"so": 3, "song": 500},
+   "dau_hieu": "vòng trận tím hiện quanh rồng, rồi lính chui ra từ đó"
+  },
+  {
+   "ten": "Cánh Quạt Vực",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 12.5,
+   "so": {"trong": 4.5, "ngoai": 18},
+   "dau_hieu": "một vòng trắng hiện dưới bụng rồng, vành tím từ ngoài khép vào"
+  },
+  {
+   "ten": "Sao Rỗng Sụp",
+   "ghep": ["bo_nhao", "hut"],
+   "cach_tick": 60,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 14.0,
+   "dau_hieu": "bóng bám chân rồi rồng lao xuống, chỗ nó đáp mở ra một vòng hút"
+  },
+  {
+   "ten": "Bốn Sợi Neo",
+   "modun": "ky_the_end_long_mau",
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 12.5,
+   "so": {"nhip": 62, "sap": 60, "mau": 3},
+   "dau_hieu": "bốn hòn đảo có cột xích hiện quanh một người"
+  }
+ ],
+ "cach_pha": [
+  {"ma": "dut_xich", "so": {"so": 3, "mau": 5, "choang": 80}, "loi": "Xích neo đang nuôi máu nó. Chém đứt mắt xích sáng giữa mỗi dây cho hết là rồng khuỵu!"},
+  {"ma": "nen_tat", "so": {"so": 4, "han": 320, "choang": 70}, "loi": "Nó thổi tắt nến quanh đảo. Bấm hoặc đánh từng cây, thắp đủ trước giờ là nó choáng!"}
+ ],
+ "luat_san": [{"ma": "cot_sup", "so": {"so": 5, "ben": 2}}, {"ma": "san_thu_hep", "so": {"con": 0.75}}],
+ "loi": {
+  "ra_mat": [
+   "Con ta bay đi cả rồi. Ta còn mỗi cái vỏ này, và một bầu trời để kéo xuống.",
+   "Nghe tiếng xích không? Đảo dưới chân ngươi treo bằng mấy sợi mỏng lắm.",
+   "Ta rỗng tới mức gió lùa qua xương thì hát. Đứng yên mà nghe."
+  ],
+  "doi_pha": ["Đảo nghiêng rồi đấy. Ngươi còn định đứng ở mảnh nào?", "Thôi khỏi giữ gì nữa. Trời kia, sập xuống đây với ta!"],
+  "thua": ["Vỏ nứt rồi... bên trong chẳng có gì, đừng tìm.", "Buộc lại mấy sợi neo đi. Kẻo đảo trôi mất, như con ta."]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Vảy Rỗng Của Long Mẫu",
+ "y_tuong": "Rồng mẹ rỗng ruột giật từng sợi neo: đất cứ hẹp dần, cột che gió thì mục đi, và người chơi phải chọn đảo nào đáng giữ trước khi cả trời sập xuống.",
+ "noi_gap": "Sân boss vùng Hư Vô: đốt đủ bốn bệ lửa, tới lượt thì rồng mẹ giáng xuống",
+ "meo": "Gió nổi thì nấp sau cột hay vách, chém đứt hết mắt xích đang nuôi máu rồng và thắp lại đủ nến mỗi lần nó thổi tắt."
+}

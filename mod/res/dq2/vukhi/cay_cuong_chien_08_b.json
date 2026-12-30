@@ -1,0 +1,18 @@
+{
+ "ma": "cay_cuong_chien_08_b",
+ "ten": "Đại Kiếm Lửa Cổ",
+ "loai": "cay",
+ "vai": "cuong_chien",
+ "bac": 8,
+ "nhanh": "b",
+ "he": "loi",
+ "nen": "netherite_sword",
+ "hinh": "runeforged:diamond_greatsword",
+ "danh": 23.3,
+ "toc": 1.1,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "cuong_mau", "so": {"he": 0.619}}, {"ma": "no_lan", "so": {"moi": 6, "he": 1.025, "ban_kinh": 3.42}}],
+ "mo_ta": ["Đại kiếm lửa cổ rộng bản, nhấc lên là cả người nghiêng theo.", "Đủ nhát thì quầng nổ bung ra quanh địch, gần quá thì chính bạn cũng dính."],
+ "nguon": {"lo_ren": "cay_cuong_chien_07_b"}
+}

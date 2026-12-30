@@ -1,0 +1,39 @@
+{
+ "ma": "b06_4",
+ "ten": "Vương Miện Tám Cọc Lò",
+ "mat_bang": "b06",
+ "bien_the": 4,
+ "vung": "the_end",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "coc",
+  "cau": 3,
+  "vanh": "ho",
+  "hang": 4
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_the_end_linh_gac_cong",
+  "q_the_end_tu_nhan_tru_sang",
+  "q_the_end_khien_guong"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa quanh lò vòm để chủ tướng vùng hư không xuất hiện; chạy quanh mâm tròn để né đòn và tránh mép hồ.",
+ "su": "Tám cọc này từng đỡ một chiếc vương miện đang đúc dở. Khuôn sáp còn lại một nửa, nửa kia đã rơi vào lửa.",
+ "moc": {
+  "be": [
+   [15, 2, 15],
+   [29, 2, 15],
+   [15, 2, 29],
+   [29, 2, 29]
+  ],
+  "ruong": [
+   [22, 2, 17],
+   [19, 2, 19]
+  ],
+  "cua": [
+   [22, 2, 43]
+  ]
+ },
+ "kich_thuoc": [45, 30, 45],
+ "chim": 1
+}

@@ -1,0 +1,115 @@
+{
+ "ma": "nether_chuc_long",
+ "ten": "Chúc Long",
+ "danh_hieu": "Kẻ Mở Mắt Thành Ngày",
+ "hang": "A",
+ "vung": "nether",
+ "he": "quang",
+ "than": "ravager",
+ "kieu": "BO",
+ "chi_so": {"mau": 2450, "giap": 14, "chem": 12, "chem_phep": false, "toc_do": 0.28, "co": 3.2, "so_gd": 3, "nghi": 64},
+ "nhip": "du_kich",
+ "rgb": "E23B3B",
+ "thanh": "RED",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "ochre_froglight", "lech": 3.4, "cao": -1.7, "co": 1.4},
+  {"khoi": "black_concrete", "lech": 4.0, "cao": -5.4, "co": 1.9},
+  {"khoi": "magma_block", "lech": 4.0, "cao": -4.6, "co": 1.1},
+  {"khoi": "black_concrete", "lech": 4.0, "cao": -5.4, "co": 1.9},
+  {"khoi": "pearlescent_froglight", "lech": 3.4, "cao": -1.7, "co": 1.1},
+  {"khoi": "black_concrete", "lech": 4.0, "cao": -5.4, "co": 1.9},
+  {"khoi": "magma_block", "lech": 4.0, "cao": -4.6, "co": 1.1},
+  {"khoi": "black_concrete", "lech": 4.0, "cao": -5.4, "co": 1.9}
+ ],
+ "chieu": [
+  {
+   "ten": "Mở Mắt, Nhắm Mắt",
+   "modun": "quay_mat",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"goc": 60, "lau": 30},
+   "bao": 60,
+   "dau_hieu": "một con mắt lớn hiện trên đầu rồng, mí hé dần trong ba giây; mở hẳn thì ai còn nhìn về phía nó là trúng"
+  },
+  {
+   "ten": "Đớp",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"ban_kinh": 4, "them": 0},
+   "bao": 28,
+   "dau_hieu": "vảy cổ rung khô khốc, cổ co lại, dưới chân mỗi người có một vòng tròn lớn khép dần"
+  },
+  {
+   "ten": "Phóng Mình",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 13,
+   "so": {"lan": 1, "dai": 22, "rong": 2.5, "toc": 1.4},
+   "bao": 36,
+   "dau_hieu": "nó rùn mình, một vệt sáng rộng kẻ thẳng qua sân rồi cả thân rồng phóng dọc theo vệt"
+  },
+  {
+   "ten": "Hơi Lửa Quét",
+   "modun": "cuong_phong",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"lau": 70, "luc": 0.45},
+   "bao": 42,
+   "dau_hieu": "họng rồng sáng trắng, các dải sáng kẻ dọc sân theo một hướng rồi luồng hơi thổi suốt cả sân"
+  },
+  {
+   "ten": "Cuộn Vòng",
+   "modun": "song_khep",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"tam": 22, "toc": 0.4},
+   "bao": 56,
+   "dau_hieu": "thân rồng vây ngoài rìa thành một vành lửa thấp, rồi vành ấy siết dần vào giữa"
+  },
+  {
+   "ten": "Đảo Biển",
+   "ghep": ["hut", "song"],
+   "cach_tick": 56,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "dau_hieu": "biển lửa lõm xuống kéo mọi người về chân rồng, chỗ ấy vừa nổ thì mặt lửa bật thành vành sóng lan ngược ra"
+  },
+  {
+   "ten": "Nhật Nguyệt",
+   "modun": "doi_o",
+   "gd": 3,
+   "di": false,
+   "st": 11,
+   "so": {"o": 5, "dot": 4, "sang": 0.4},
+   "bao": 46,
+   "dau_hieu": "một mắt mở một mắt khép, nền chia ô sáng xanh và ô viền đỏ, nổ xong thì sáng tối đổi chỗ"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "im_lang",
+   "so": {"lau": 100, "choang": 110},
+   "loi": "Lúc mắt khép, nó chỉ còn tai. Thấy nó khum tai nghe thì cả sân dừng tay, giữ cả thú nuôi lại; im đủ lâu là nó nằm bẹp."
+  }
+ ],
+ "luat_san": [{"ma": "troi_dem", "so": {"nhip": 700, "lau": 260}}],
+ "loi": {
+  "ra_mat": ["Mắt mở. Kẻ kia lộ rồi.", "Nghe rồi. Từ lúc còn trên bờ.", "Hai bàn chân. Một nhịp thở gấp."],
+  "doi_pha": ["Thân cuộn lại. Không còn bờ.", "Nửa sáng. Nửa tối. Chọn chỗ đứng."],
+  "thua": ["Mắt khép. Từ nay tự soi đường.", "Biển im rồi. Cứ đi khẽ."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Vảy Ngược Chúc Long",
+ "y_tuong": "Rồng rắn mang theo hai ngọn đèn ngày và đêm trong biển lửa, mở mắt là ngày, khép mắt là đêm. Mắt mở thì quay mặt đi, mắt khép thì nó chỉ còn nghe: cả sân dừng tay đủ lâu là nó nằm bẹp. Thân nó vòng ngoài rìa rồi siết vào, phải nhảy qua mà thoát.",
+ "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì nó mở mắt",
+ "meo": "Mắt lớn sắp mở thì quay mặt đi; nó khum tai nghe thì cả sân dừng tay tới khi nó nằm bẹp; vành lửa siết tới thì nhảy qua."
+}

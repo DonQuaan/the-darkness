@@ -1,0 +1,11 @@
+{
+ "ma": "dem_lua_trai",
+ "cc": "CC-185",
+ "ten": "Đêm lửa trại",
+ "nhom": "Nghỉ ngơi và đời sống",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcDemLuaTrai",
+ "so": { "can_ha": 8, "ngoi_giay": 10, "phut": 10, "them_phut": 2, "toi_da_ban": 3, "tran_gio": 2 },
+ "mo_ta": "Hạ đủ 8 quái trong chuyến đi rồi cúi người ngồi bên lửa trại thì được thêm 2 tim đệm trong 10 phút, có người ngồi cùng thì lâu hơn. Đứng quanh lửa còn chia đều được món đang cầm cho nhau.",
+ "cach_choi": "Đi săn về, nhóm lửa trại, cúi người ngồi cạnh 10 giây. Muốn chia chiến lợi phẩm thì cầm món đó, mở trang này trong Sổ Thắp Đêm và bấm nút chia."
+}

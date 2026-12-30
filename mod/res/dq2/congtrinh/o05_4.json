@@ -1,0 +1,41 @@
+{
+ "ma": "o05_4",
+ "ten": "Ba Lò Gốm Đưa Tang",
+ "mat_bang": "o05",
+ "bien_the": 4,
+ "vung": "nghia_dia",
+ "kieu": "di_tich",
+ "tham_so": {
+  "bo_tri": "to_ong",
+  "so_ong": 3,
+  "cao_ong": 22,
+  "ban_kinh": 8,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_nghia_dia_muon_den",
+  "q_nghia_dia_linh_chet_tro_day",
+  "q_nghia_dia_phat_the",
+  "q_nghia_dia_trap_khoi"
+ ],
+ "viec": "Thắp năm ngọn đèn đúng thứ tự, bắt đầu từ ngọn được nhắc tên; mỗi ngọn sáng lên sẽ chỉ chỗ ngọn kế, sai thì tắt hết.",
+ "su": "Ở đây người ta nung bình cho người đã khuất, và không bao giờ đốt ba lò theo một vòng. Thợ già dặn: đừng đoán, ngọn nào sáng thì hỏi ngọn đó đường sang ngọn sau.",
+ "moc": {
+  "be": [
+   [8, 2, 23],
+   [23, 2, 8],
+   [38, 2, 23],
+   [17, 2, 32],
+   [29, 2, 32]
+  ],
+  "ruong": [
+   [23, 1, 5],
+   [5, 1, 25]
+  ],
+  "cua": [
+   [23, 1, 42]
+  ]
+ },
+ "kich_thuoc": [47, 28, 43]
+}

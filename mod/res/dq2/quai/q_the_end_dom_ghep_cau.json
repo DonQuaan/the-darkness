@@ -1,0 +1,19 @@
+{
+ "ma": "q_the_end_dom_ghep_cau",
+ "ten": "Đốm Ghép Cầu",
+ "loai": "hien",
+ "vung": "the_end",
+ "he": "quang",
+ "than": "allay",
+ "chi_so": {"mau": 17, "danh": 0, "danh_phep": false, "toc": 1.11, "co": 1.14},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 10}}, {"ma": "nhay_cao", "so": {"luc": 0.5, "nhip": 120, "ban_kinh": 2}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Tàn Sáng Dẫn Đường"],
+ "y_tuong": "Nó đi theo bạn và giữ một khoảng cách vừa phải: lại gần thì nó lùi ra, đi xa thì nó bay theo.",
+ "diem_yeu": "Rất mỏng manh, chỉ cần một đòn trúng là đủ hạ.",
+ "noi_gap": "Lơ lửng cạnh cổng dịch chuyển ở đảo ngoài.",
+ "nhap": false
+}

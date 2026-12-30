@@ -1,0 +1,77 @@
+{
+ "ma": "long_dat_phu_xe",
+ "ten": "Phu Xe Vô Định",
+ "danh_hieu": "Chuyến Goòng Không Bến",
+ "hang": "B",
+ "vung": "long_dat",
+ "he": "tro",
+ "than": "skeleton",
+ "kieu": "BO",
+ "chi_so": {"mau": 1160, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.25, "co": 1.7, "so_gd": 2, "nghi": 36},
+ "nhip": "don_dap",
+ "rgb": "FF7A2F",
+ "thanh": "RED",
+ "mac": {
+  "HEAD": {"mon": "copper_helmet"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "FF7A2F"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "4A3B30"},
+  "MAINHAND": {"mon": "bow"}
+ },
+ "trang_suc": [
+  {"khoi": "rail", "lech": 0.95, "cao": -0.55, "co": 0.6},
+  {"khoi": "coal_block", "lech": 0.85, "cao": -0.3, "co": 0.4},
+  {"khoi": "rail", "lech": 0.95, "cao": -0.55, "co": 0.6},
+  {"khoi": "lantern", "lech": 0.8, "cao": 0.35, "co": 0.55}
+ ],
+ "chieu": [
+  {
+   "ten": "Goòng Lao",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"lan": 2, "dai": 19, "rong": 1.6, "toc": 1.35},
+   "dau_hieu": "ray sáng lên thành một vệt thẳng, đèn xe loé"
+  },
+  {
+   "ten": "Đổ Than Đỏ",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 8.5,
+   "so": {"tam": 15, "toc": 0.55, "so": 2, "cach": 20},
+   "dau_hieu": "thùng xe nghiêng, than lách tách"
+  },
+  {
+   "ten": "Bắn Trên Đà",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": true,
+   "st": 6,
+   "so": {"so": 2, "toc": 0.45, "song": 80},
+   "dau_hieu": "hắn đứng thẳng trên xe, đầu tên đỏ rực"
+  },
+  {"ten": "Móc Ray", "modun": "do_khien", "gd": 2, "di": false, "st": 11.5, "so": {"nhat": 2, "cua": 10}, "dau_hieu": "cây móc dài thò ra ngoài thành xe khi tới gần"},
+  {
+   "ten": "Toa Hàng Đứt",
+   "modun": "moc_no",
+   "gd": 2,
+   "di": true,
+   "st": 6.5,
+   "so": {"so": 2, "ban_kinh": 4, "han": 90},
+   "dau_hieu": "hai toa hàng tuột móc, đỏ dần và kêu tích tắc"
+  }
+ ],
+ "cach_pha": [{"ma": "du_tuong", "so": {"choang": 100}, "loi": "Đứng trước cột đá mà nhử hắn lao tới, né ra phút cuối là xe đâm sầm!"}],
+ "luat_san": [{"ma": "cot_sup", "so": {"so": 5, "ben": 3}}],
+ "loi": {
+  "ra_mat": ["Lên xe đi. Chuyến này không có bến.", "Vé à? Trả bằng chỗ ngươi đang đứng.", "Phanh hỏng từ mùa mưa năm ấy. Ta cũng không định sửa."],
+  "doi_pha": ["Đứt một toa thì nhẹ một toa. Chạy nhanh hơn nữa nào!"],
+  "thua": ["Cuối cùng cũng tới nơi.", "Ga này... có đèn. Ta tưởng ga nào cũng tối."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Bánh Goòng Mòn",
+ "y_tuong": "Boss phóng goòng quanh đường ray và chỉ đánh được khi người chơi bẻ ghi cho xe chạy vào đường cụt.",
+ "noi_gap": "Sân boss vùng Lòng Đất trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Mượn cột đá làm ụ chặn: đứng sát trước cột, thấy vệt ray sáng thì đợi một nhịp rồi bước ngang."
+}

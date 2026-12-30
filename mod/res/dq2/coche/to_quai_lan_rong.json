@@ -1,0 +1,26 @@
+{
+ "ma": "to_quai_lan_rong",
+ "cc": "CC-055",
+ "ten": "Tổ quái lan rộng",
+ "nhom": "Quái và sinh thái",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcToQuaiLanRong",
+ "so": {
+  "o": 128,
+  "bo_lau": 20,
+  "len_cap": 20,
+  "cap_toi": 3,
+  "tong_to": 6,
+  "de_moi": 30,
+  "con_toi": 4,
+  "lua_toi": 24,
+  "mau_to": 30,
+  "tran_gio": 3,
+  "tro": 4,
+  "vat": 2,
+  "tuoi_to": 60,
+  "toi_da_o": 4000
+ },
+ "mo_ta": "Vùng rộng 128 khối không ai ghé từ 20 phút chơi thì lúc quay lại có thể gặp một tổ quái mọc gần đó, cấp I đến III, cả thế giới cùng lúc tối đa 6 tổ. Có người đứng gần là tổ đẻ quái mạnh dần. Chỗ có đèn đuốc thì không mọc tổ. Phá tổ được Tro Canh và vật liệu của vùng, tối đa 3 lần thưởng mỗi giờ chơi.",
+ "cach_choi": "Thấy báo có tổ thì đi theo hướng được chỉ, gạt bớt quái con rồi đánh thẳng vào tổ. Cấp càng cao tổ càng trâu và thưởng càng nhiều."
+}

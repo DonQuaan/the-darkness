@@ -19,7 +19,7 @@ abstract class EndermanMixin extends Monster {
 		super(t, l);
 	}
 
-	@Inject(method = "hurtServer", at = @At("HEAD"), cancellable = true)
+	@Inject(method = "hurtServer", at = @At("HEAD"), cancellable = true, require = 0)
 	private void dqboss$trungTen(ServerLevel w, DamageSource nguon, float st, CallbackInfoReturnable<Boolean> c) {
 		if (entityTags().contains(DqBoss.THE) || entityTags().contains(DqBoss.LINH)) c.setReturnValue(super.hurtServer(w, nguon, st));
 	}

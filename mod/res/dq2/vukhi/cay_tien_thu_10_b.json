@@ -1,0 +1,18 @@
+{
+ "ma": "cay_tien_thu_10_b",
+ "ten": "Liên Nỏ Nhật Thực",
+ "loai": "cay",
+ "vai": "tien_thu",
+ "bac": 10,
+ "nhanh": "b",
+ "he": "suong",
+ "nen": "crossbow",
+ "hinh": "weaponsexpanded:chain_crossbow",
+ "danh": 33.3,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "phan_doi", "so": {"he": 0.63, "tam": 5.636}}, {"ma": "ket_lieu", "so": {"nguong": 0.282, "he": 0.661}}],
+ "mo_ta": ["Liên nỏ nhật thực nặng tay, để dành mũi tên cho kẻ sắp gục thì đau hơn hẳn."],
+ "nguon": {"lo_ren": "cay_tien_thu_09_b"}
+}

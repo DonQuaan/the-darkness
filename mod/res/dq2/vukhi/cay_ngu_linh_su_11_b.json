@@ -1,0 +1,18 @@
+{
+ "ma": "cay_ngu_linh_su_11_b",
+ "ten": "Bùa Ước Rạng Đông",
+ "loai": "cay",
+ "vai": "ngu_linh_su",
+ "bac": 11,
+ "nhanh": "b",
+ "he": "trieu",
+ "nen": "nether_star",
+ "hinh": "arcananovum:containment_circlet",
+ "danh": 31.8,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "goi_bong", "so": {"lau": 261, "he": 0.397, "hoi": 477}}, {"ma": "day_set", "so": {"so": 5, "he": 0.623, "tam": 7.523, "nhip": 38}}],
+ "mo_ta": ["Vòng kim loại ôm lấy hồn thú, giữ cho chúng không tan vào bóng đêm. Lời ước bền thì bầy không tan."],
+ "nguon": {"lo_ren": "cay_ngu_linh_su_10_b"}
+}

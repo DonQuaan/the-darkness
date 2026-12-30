@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_rut_gach",
+ "ten": "Thợ Rút Gạch",
+ "loai": "thu_dich",
+ "vung": "phe_tich",
+ "he": "gai",
+ "than": "piglin",
+ "chi_so": {"mau": 34, "danh": 6, "danh_phep": false, "toc": 1.18, "co": 1.06},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 5, "den": 10}}, {"ma": "nem_vat", "so": {"tam": 10, "st": 4, "nhip": 100}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "B8862F"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Gạch Luỹ Vỡ", "Vữa Vôi Cũ"],
+ "y_tuong": "Nó nhặt gạch từ tường đổ ném theo đường cong về phía bạn. Thấy vòng đánh dấu thì bước ra, rồi áp sát mà đánh.",
+ "diem_yeu": "Đứng sát chân nó thì nó không ném được.",
+ "noi_gap": "Tường thành đổ quanh tiền đồn"
+}

@@ -1,0 +1,13 @@
+{
+ "ma": "khe_nguoi_tay",
+ "ten": "Nguội Tay",
+ "kieu": "khe",
+ "mo_ta": "Sáu giây không đánh trúng gì thì tay yếu, chân chậm. Luôn bám lấy một mục tiêu, lùi cũng phải bắn với. Lợi: thắng trận được thêm 1 Mảnh Thiên Đăng.",
+ "so": {
+  "cho": 6
+ },
+ "loi": {
+  "qua": "manh_thien_dang",
+  "so": 1
+ }
+}

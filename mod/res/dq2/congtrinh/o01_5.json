@@ -1,0 +1,45 @@
+{
+ "ma": "o01_5",
+ "ten": "Đường Đua Cát Nuốt",
+ "mat_bang": "o01",
+ "bien_the": 5,
+ "vung": "sa_mac",
+ "kieu": "hiem",
+ "tham_so": {
+  "ban_kinh": 13,
+  "long_san": 6,
+  "bac_khan_dai": 2,
+  "cao_bac": 2,
+  "tuong": 3,
+  "cung_sap": 70,
+  "huong_sap": [215],
+  "hinh": "tron",
+  "dai": 9,
+  "hoc": 4,
+  "thap": 0,
+  "cao_thap": 0,
+  "so_be": 1,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_sa_mac_nguoi_nam_cat",
+  "q_sa_mac_bong_gio_xoay",
+  "q_sa_mac_keo_linh_xa"
+ ],
+ "viec": "Có vòng sáng giữa đường đua thì đứng giữ đủ chín mươi giây, bước ra thì đồng hồ dừng chờ bạn. Có ấn cũ trong góc sâu thì cầm lấy rồi chạy ra cửa trong sáu mươi giây.",
+ "su": "Vết bánh xe ăn sâu vào đá thành hai rãnh, chỗ khúc cua thì sâu gấp đôi. Chiếc xe cuối cùng vẫn chưa về đích, cát đã lấp ngang trục.",
+ "moc": {
+  "be": [
+   [22, 1, 13]
+  ],
+  "ruong": [
+   [35, 1, 4],
+   [21, 5, 3]
+  ],
+  "cua": [
+   [22, 1, 26]
+  ]
+ },
+ "kich_thuoc": [45, 12, 27]
+}

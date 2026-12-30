@@ -1,0 +1,13 @@
+{
+ "ma": "ph_giap_nang",
+ "ten": "Giáp Nặng",
+ "kieu": "phuoc",
+ "loai": "doi_chac",
+ "luat": "chi_so",
+ "mo_ta": "Thêm 4 điểm giáp nhưng chạy chậm đi 10 %. Chọn chỗ đứng sớm vì khó rút.",
+ "so": {
+  "giap": 4,
+  "toc": 0.9
+ },
+ "chong": true
+}

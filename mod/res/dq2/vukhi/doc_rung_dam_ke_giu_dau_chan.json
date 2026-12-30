@@ -1,0 +1,18 @@
+{
+ "ma": "doc_rung_dam_ke_giu_dau_chan",
+ "ten": "Dao Lõi Gỗ Nhớ Đường",
+ "loai": "doc",
+ "vai": "anh_sat",
+ "bac": 10,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "netherite_sword",
+ "hinh": "",
+ "danh": 17.5,
+ "toc": 1.9,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "goi_bong", "so": {"lau": 160, "he": 0.35, "hoi": 420}}, {"ma": "dam_lung", "so": {"he": 0.7}}, {"ma": "ghi_no", "so": {"phan": 0.25, "lau": 80, "hoi": 240}}],
+ "mo_ta": ["Chuột phải để gọi bóng đánh theo từng nhát của bạn, còn bạn vòng ra sau lưng địch.", "Ngồi rồi chuột phải để ghi nợ: đánh một kẻ, hết giờ nó lãnh thêm một phần."],
+ "nguon": {"boss": "rung_dam_ke_giu_dau_chan"}
+}

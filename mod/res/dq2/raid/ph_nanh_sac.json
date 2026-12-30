@@ -1,0 +1,14 @@
+{
+ "ma": "ph_nanh_sac",
+ "ten": "Nanh Sắc",
+ "kieu": "phuoc",
+ "loai": "doi_chac",
+ "luat": "chi_so",
+ "mo_ta": "Đòn đánh mạnh thêm 15 %, đòn trúng mình cũng đau thêm 12 %. Né cho kỹ. Chồng tối đa 2 lần.",
+ "so": {
+  "gay": 1.15,
+  "chiu": 1.12,
+  "toi_da_chong": 2
+ },
+ "chong": true
+}

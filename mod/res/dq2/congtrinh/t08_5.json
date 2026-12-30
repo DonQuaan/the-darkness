@@ -1,0 +1,61 @@
+{
+ "ma": "t08_5",
+ "ten": "Luỹ Tím Ngoài Rìa Hư Không",
+ "mat_bang": "t08",
+ "bien_the": 5,
+ "vung": "the_end",
+ "kieu": "san_boss",
+ "tham_so": {
+  "canh": 5,
+  "xoay": 270,
+  "ban_kinh": 23,
+  "lom": 0.74,
+  "vong": [
+   [
+    0.64,
+    "luy",
+    12,
+    2
+   ],
+   [
+    0.0,
+    "san",
+    0
+   ]
+  ],
+  "loi": "san",
+  "cao_loi": 0,
+  "rong_loi": 0,
+  "thap_mui": 14,
+  "cat": [0, 0],
+  "sap": [198],
+  "so_be": 4,
+  "hang": 4
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_the_end_linh_gac_cong",
+  "q_the_end_cung_thu_thap_tim",
+  "q_the_end_khien_guong",
+  "q_the_end_phu_keo_mep"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa trong sân để gọi chủ tướng ra đấu; hạ được nó thì ba ngày game sau sân mới mở lại.",
+ "su": "Trên bậc cổng nằm một chiếc khiên chưa hề có vết chém. Người canh đã dựng nó ở đó, quay mặt vào trong sân chứ không phải ra ngoài.",
+ "moc": {
+  "be": [
+   [27, 1, 29],
+   [15, 1, 29],
+   [15, 1, 17],
+   [27, 1, 17]
+  ],
+  "ruong": [
+   [21, 1, 16],
+   [10, 1, 15],
+   [21, 1, 3]
+  ],
+  "cua": [
+   [21, 1, 41]
+  ]
+ },
+ "kich_thuoc": [43, 17, 42]
+}

@@ -1,0 +1,43 @@
+{
+ "ma": "o10_1",
+ "ten": "Cầu Lò Đen",
+ "mat_bang": "o10",
+ "bien_the": 1,
+ "vung": "nether",
+ "kieu": "san_boss",
+ "tham_so": {
+  "so_do": "cau_don",
+  "so_nhip": 4,
+  "nhip_dut": [0],
+  "sau": 10,
+  "so_be": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nether_giap_si_nung",
+  "q_nether_cung_xuong_lam",
+  "q_nether_linh_canh_tro",
+  "q_nether_loi_da_nong"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa trên sân tròn giữa vực thì boss của vùng ra; sân nghỉ ba ngày game mới mở lại.",
+ "su": "Chiếc kẹp than to bằng cánh tay còn gác trên lan can, đầu kẹp cháy đen. Dưới chân trụ giữa, ai đó xếp sẵn bốn chiếc xô rỗng và không quay lại lấy.",
+ "moc": {
+  "be": [
+   [21, 12, 27],
+   [13, 12, 27],
+   [13, 12, 19],
+   [21, 12, 19]
+  ],
+  "ruong": [
+   [21, 12, 4],
+   [17, 2, 29],
+   [28, 2, 8]
+  ],
+  "cua": [
+   [17, 12, 45]
+  ]
+ },
+ "kich_thuoc": [35, 28, 47],
+ "chim": 11
+}

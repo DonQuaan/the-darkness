@@ -1,0 +1,154 @@
+{
+ "ma": "nether_van_hinh_ma_ton",
+ "ten": "Vạn Hình Ma Tôn",
+ "danh_hieu": "Kẻ May Từ Muôn Loài",
+ "hang": "A",
+ "vung": "nether",
+ "he": "huyet",
+ "than": "giant",
+ "kieu": "BO",
+ "chi_so": {"mau": 2420, "giap": 13, "chem": 12, "chem_phep": false, "toc_do": 0.22, "co": 1.4, "so_gd": 4, "nghi": 56},
+ "nhip": "phong_thu",
+ "rgb": "A66BE0",
+ "thanh": "PURPLE",
+ "mac": {
+  "HEAD": {"mon": "piglin_head"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "A66BE0", "vien": ["gold", "ward"]},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "5D3A1A", "vien": ["gold", "rib"]},
+  "FEET": {"mon": "netherite_boots"},
+  "MAINHAND": {"mon": "mace"},
+  "OFFHAND": {"mon": "crossbow"}
+ },
+ "trang_suc": [
+  {"khoi": "blast_furnace", "lech": 2.8, "cao": -4.5, "co": 1.6},
+  {"khoi": "bone_block", "lech": 3.4, "cao": -2.2, "co": 1.4},
+  {"khoi": "warped_wart_block", "lech": 3.4, "cao": -1.0, "co": 1.8},
+  {"khoi": "gold_block", "lech": 2.8, "cao": -6.0, "co": 0.8},
+  {"khoi": "polished_basalt", "lech": 3.4, "cao": -11.0, "co": 1.8},
+  {"khoi": "magma_block", "lech": 3.4, "cao": -2.2, "co": 1.4}
+ ],
+ "chieu": [
+  {
+   "ten": "Búa Trời",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"ban_kinh": 5, "them": 0},
+   "bao": 40,
+   "dau_hieu": "tay phải giơ chùy che cả ánh lửa, bóng tay thật lớn phủ dưới chân từng người"
+  },
+  {
+   "ten": "Mưa Nỏ",
+   "modun": "ban_loat",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"so": 9, "toc": 1.0, "dot": 2, "xoe": 90},
+   "bao": 30,
+   "dau_hieu": "tay trái giơ nỏ, nhiều vệt ngắm mở quạt ra trước, hai loạt tên nối nhau"
+  },
+  {
+   "ten": "Rống Tam Tuyến",
+   "modun": "tia_xoay",
+   "gd": 1,
+   "di": false,
+   "st": 7,
+   "so": {"so": 3, "dai": 22, "lau": 110, "do": 1.4},
+   "bao": 36,
+   "dau_hieu": "ngực sáng dần, ba tiếng rống chồng lên nhau, ba tia lửa bắt đầu quay quanh thân"
+  },
+  {
+   "ten": "Chấn Trụ",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"tam": 20, "toc": 0.6, "so": 3, "cach": 20},
+   "bao": 36,
+   "dau_hieu": "hai gối khuỵu xuống rồi giẫm, đất rung ba nhịp, ba vành sóng chạy ra"
+  },
+  {
+   "ten": "Tranh Phần",
+   "modun": "hau_quan",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"so": 2, "han": 220},
+   "dau_hieu": "mảnh sáng bung khỏi người nó rơi xuống sân, một bệ dựng lên phía khác để nhặt mang về"
+  },
+  {
+   "ten": "Đèn Rơi",
+   "modun": "dan_duoi",
+   "gd": 2,
+   "di": true,
+   "st": 9,
+   "so": {"so": 6, "toc": 0.28, "song": 120},
+   "bao": 30,
+   "dau_hieu": "lưng nó sáng lên, những đốm đèn đỏ rụng xuống rồi bám theo từng người"
+  },
+  {
+   "ten": "Khâu Hai Người",
+   "modun": "chiu_chung",
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "so": {"ban_kinh": 3.5, "nguoi": 2},
+   "bao": 60,
+   "dau_hieu": "vòng trắng như đường chỉ mở ra, phải đủ người đứng vào mới chia được mũi kim, một mình thì cột đá thế chỗ"
+  },
+  {
+   "ten": "Bắt Chước",
+   "ghep": ["do_khien", "ban_loat"],
+   "cach_tick": 36,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 13,
+   "dau_hieu": "nó bắt chước kẻ đi săn: giơ chùy có vạch sáng chém một nhát rồi nhả ngay một quạt tên"
+  },
+  {
+   "ten": "Hút Lò",
+   "ghep": ["hut", "vung"],
+   "cach_tick": 62,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 13,
+   "dau_hieu": "ngực mở toang hút mọi người về lò, nổ xong thì than hồng ở lại thành vũng"
+  },
+  {
+   "ten": "Muôn Loài Đồng Thanh",
+   "ghep": ["an_toan", "theo_nhip"],
+   "cach_tick": 56,
+   "chu_ky": true,
+   "gd": 4,
+   "di": false,
+   "st": 11,
+   "dau_hieu": "vài vòng sáng hiện ra để chạy vào, rồi muôn thú cất tiếng theo nhịp: chuông thì bước, trống thì đứng"
+  }
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 5, "mau": 16, "choang": 100}, "loi": "Năm tế đàn quanh sân giữ đường chỉ, còn cái nào thì nó đỡ bớt đòn. Đập vỡ hết là nó khuỵu!"}],
+ "luat_san": [{"ma": "san_thu_hep", "so": {"con": 0.78}}],
+ "loi": {
+  "ra_mat": [
+   "Muôn loài đều đã lên kim. Đứng yên cho bản tôn đo.",
+   "Vải hơi thô, đường vai lệch. Thôi, bản tôn sửa được.",
+   "Ba mươi hai bộ áo, bộ nào cũng thiếu một mảnh. Hôm nay thì đủ."
+  ],
+  "doi_pha": [
+   "Sân này rộng quá khổ. Bản tôn bóp lại cho vừa tay.",
+   "Mảnh nào rơi ra thì trả lại đây. Bản tôn không bỏ phí một mũi kim.",
+   "Chùy chém được, nỏ bắn được. Cắt may thì phải dùng cả hai tay.",
+   "Lò còn thiếu củi. Lại gần đây, bản tôn hút cho ấm.",
+   "Đủ bộ rồi. Muôn loài, cùng lên tiếng cho các vị khách nghe.",
+   "Mũi cuối cùng. Ai lỗi nhịp thì bản tôn khâu luôn vào áo."
+  ],
+  "thua": ["Đường chỉ bung hết rồi. Nhưng số đo của các ngươi, bản tôn vẫn giữ.", "(Chỉ vàng đứt từng sợi. Cái thân khổng lồ đổ xuống như một đống vải vụn.)"]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Ấn Vạn Hình",
+ "y_tuong": "Gã thợ may khổng lồ khâu thân mình bằng muôn loài, mỗi phần một chiêu: chùy, nỏ, tiếng rống lửa, đèn, chân trụ. Năm tế đàn giữ đường chỉ cho hắn, mảnh rơi phải mang về bệ, và sân bị hắn bóp hẹp dần qua bốn giai đoạn.",
+ "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì chỉ vàng kéo từng mảnh thú từ biển lửa lên khâu thành người",
+ "meo": "Đập vỡ đủ năm tế đàn cho nó khuỵu, còn khi mảnh sáng bung ra thì nhặt ngay và mang về bệ trước khi hết giờ."
+}

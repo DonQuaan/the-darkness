@@ -1,0 +1,29 @@
+{
+ "ma": "an_toan",
+ "ten": "Chỗ an toàn",
+ "lop": "dqboss.MdAnToan",
+ "ne": "chạy vào vòng sáng",
+ "vai": "khong",
+ "kieu": [
+  "BO",
+  "BAY",
+  "BOI"
+ ],
+ "bao": 50,
+ "ngat": true,
+ "st": 14.0,
+ "phep": true,
+ "so": {
+  "so": {
+   "mac": 2.0,
+   "tu": 1.0,
+   "den": 4.0
+  },
+  "ban_kinh": {
+   "mac": 2.5,
+   "tu": 2.0,
+   "den": 4.0
+  }
+ },
+ "mo_ta": "Cả sân nổ trừ vài vòng sáng."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_co_may_no_thu_go",
+ "ten": "Khôi Lỗi Bắn Nỏ",
+ "loai": "thu_dich",
+ "vung": "co_may",
+ "he": "loi",
+ "than": "pillager",
+ "chi_so": {"mau": 32, "danh": 5, "danh_phep": false, "toc": 0.97, "co": 0.98},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}, {"ma": "canh_giu", "so": {"ban_kinh": 10, "hoi": 0.02}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Dây Cót Gân", "Gỗ Sẫm"],
+ "y_tuong": "Nó bắn tên từ xa và lùi khi bạn áp sát, nhưng không rời chòi canh quá xa. Đánh nó nhanh cho kịp trước khi nó lùi ra, hoặc dồn nó về phía chòi.",
+ "diem_yeu": "Nó không rời chỗ canh xa, bị dồn vào tường là hết đường lùi.",
+ "noi_gap": "Chòi canh trên tường thành cổ, mọi giờ"
+}

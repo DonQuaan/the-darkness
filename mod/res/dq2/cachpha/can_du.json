@@ -1,0 +1,23 @@
+{
+ "ma": "can_du",
+ "ten": "Cân Đủ",
+ "lop": "dqboss.CpCanDu",
+ "so": {
+  "so": {
+   "mac": 2.0,
+   "tu": 2.0,
+   "den": 3.0
+  },
+  "giu": {
+   "mac": 40.0,
+   "tu": 20.0,
+   "den": 80.0
+  },
+  "choang": {
+   "mac": 80.0,
+   "tu": 60.0,
+   "den": 100.0
+  }
+ },
+ "mo_ta": "Đè đủ các ô cân cùng lúc; một mình thì dùng vật nặng có sẵn trên sân."
+}

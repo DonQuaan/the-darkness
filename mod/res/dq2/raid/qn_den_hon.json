@@ -1,0 +1,10 @@
+{
+ "ma": "qn_den_hon",
+ "ten": "Đèn hồn giữ trại",
+ "kieu": "quan_nhu",
+ "nhom": "trang_tri",
+ "bieu_tuong": "minecraft:soul_lantern",
+ "mo_ta": "4 đèn lồng linh hồn lửa xanh. Piglin né thứ ánh sáng này, treo quanh trại dưới Nether là đỡ bị quấy lúc dỡ đồ.",
+ "so": {"gia": 40, "tran_ngay": 2},
+ "nhan": {"minecraft:soul_lantern": 4}
+}

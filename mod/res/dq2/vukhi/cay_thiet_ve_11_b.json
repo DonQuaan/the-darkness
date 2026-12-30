@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thiet_ve_11_b",
+ "ten": "Chuỳ Gai Rạng Đông",
+ "loai": "cay",
+ "vai": "thiet_ve",
+ "bac": 11,
+ "nhanh": "b",
+ "he": "gai",
+ "nen": "mace",
+ "hinh": "weaponsexpanded:netherite_hammer",
+ "danh": 54.6,
+ "toc": 0.7,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "hat_tung", "so": {"luc": 1.034, "moi": 4}}, {"ma": "no_lan", "so": {"moi": 5, "he": 1.175, "ban_kinh": 3.761}}],
+ "mo_ta": ["Chuỳ gai rực sáng ở đầu, mỗi nhát nổ là một quầng sáng lan ra.", "Quầng nổ mở rộng theo bậc, đứng đâu cũng nên giữ khoảng cách."],
+ "nguon": {"lo_ren": "cay_thiet_ve_10_b"}
+}

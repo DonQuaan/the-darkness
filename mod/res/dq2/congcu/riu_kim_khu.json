@@ -1,0 +1,14 @@
+{
+ "ma": "riu_kim_khu",
+ "ten": "Rìu Kim Cương Tìm Khố",
+ "loai": "congcu",
+ "bac": 8,
+ "he": "quang",
+ "nen": "diamond_axe",
+ "hinh": "",
+ "toc_dao": 10,
+ "ben": 2400,
+ "dong": [{"ma": "doc_ke", "so": {"hoi": 40}}, {"ma": "la_ban", "so": {"hoi": 600}}],
+ "mo_ta": ["Chuột phải khi nhìn một con quái để đọc hệ, nết và điểm yếu của nó.", "Ngồi, chuột phải vào khoảng trống ở Miền Thắp Đêm để dò công trình chưa tìm ra."],
+ "nguon": {"congtrinh": "d02"}
+}

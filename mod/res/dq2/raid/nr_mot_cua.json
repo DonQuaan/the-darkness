@@ -1,0 +1,9 @@
+{
+ "ma": "nr_mot_cua",
+ "ten": "Dồn Một Cửa",
+ "kieu": "nga_re",
+ "mo_ta": "Chạy tới cửa được báo, chặn ngay miệng cửa và đánh lan.",
+ "loi": "Quái đợt kế ít máu hơn 25%, dọn xong mỗi người nhận 8 Tro Canh.",
+ "hai": "Thêm 10 quái đổ ra từ đúng một cửa, được báo trước.",
+ "so": {"them": 10, "cua": 1, "mau": 0.75, "tro_canh": 8}
+}

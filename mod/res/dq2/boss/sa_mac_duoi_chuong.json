@@ -1,0 +1,73 @@
+{
+ "ma": "sa_mac_duoi_chuong",
+ "ten": "Bọ Cạp Đuôi Chuông",
+ "danh_hieu": "Kẻ Ngân Trước Khi Đâm",
+ "hang": "B",
+ "vung": "sa_mac",
+ "he": "gai",
+ "than": "spider",
+ "kieu": "BO",
+ "chi_so": {"mau": 970, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.3, "co": 1.8, "so_gd": 2, "nghi": 36},
+ "nhip": "don_dap",
+ "rgb": "9CCC65",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "bell", "lech": 0.9, "cao": 0.9, "co": 0.55},
+  {"khoi": "gold_block", "lech": 0.9, "cao": 0.5, "co": 0.25},
+  {"khoi": "moss_block", "lech": 0.9, "cao": 0.2, "co": 0.35}
+ ],
+ "chieu": [
+  {
+   "ten": "Chích Ba Nhịp",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 7,
+   "so": {"nhat": 3, "cua": 9},
+   "dau_hieu": "đuôi rung quả chuông, rồi ba vạch sáng nối nhau, mỗi vạch một mũi chích",
+   "hieu_ung": "poison:60:0"
+  },
+  {"ten": "Kẹp Càng", "modun": "song", "gd": 1, "di": false, "st": 8.5, "so": {"tam": 12, "toc": 0.7, "so": 2, "cach": 12}, "dau_hieu": "hai càng hạ sát đất và mở rộng"},
+  {
+   "ten": "Vẩy Nọc",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 3, "dai": 14, "xoe": 30},
+   "dau_hieu": "giọt xanh rơi từ đuôi, loang thành vệt thẳng trên cát",
+   "hieu_ung": "poison:80:0"
+  },
+  {
+   "ten": "Vùi Mình",
+   "modun": "lan_troi",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"lan": 2, "ban_kinh": 3, "dan": 26},
+   "dau_hieu": "nó lắc thân chui xuống cát, một vệt vụn đất đuổi theo người"
+  },
+  {
+   "ten": "Bọc Trứng",
+   "modun": "mam_hoi_mau",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "mau": 8, "hoi": 0.008, "lau": 220},
+   "dau_hieu": "các bọc tơ rơi khỏi lưng nó, nở thành mầm đội hoa trên cát rồi nối tia hồi máu về mẹ"
+  }
+ ],
+ "cach_pha": [{"ma": "lo_loi", "so": {"mo": 100, "st": 0.04, "choang": 70}, "loi": "Chuông sau đuôi nứt sáng. Vòng ra sau lưng nó mà đánh!"}],
+ "luat_san": [{"ma": "troi_dem", "so": {"nhip": 700, "lau": 240}}],
+ "loi": {
+  "ra_mat": ["Leng. Nghe rõ chưa? Đó là tiếng thứ nhất.", "Leng keng. Tiếng thứ hai rồi, ngươi còn đứng đó à.", "Ta không đánh lén bao giờ. Ta báo trước, chỉ là ngươi đếm chậm."],
+  "doi_pha": ["Keng keng keng! Ta đổi điệu nhanh, xem tai ngươi theo kịp không."],
+  "thua": ["Chuông câm rồi. Ngươi đếm giỏi hơn ta tưởng.", "Leng... ta hết tiếng. Cát im thật là lạ."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Đốt Chuông Độc",
+ "y_tuong": "Đuôi nó là quả chuông, rung lên là chích liền ba mũi, rồi nó chui cát và đẻ bọc nuôi mình. Phải đỡ đủ ba nhịp và vòng ra sau lưng khi chuông nứt sáng.",
+ "noi_gap": "Sân boss vùng Sa Mạc trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Mỗi vạch sáng giơ khiên lại một lần; chuông đuôi nứt sáng thì vòng ra sau lưng mà đánh."
+}

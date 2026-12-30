@@ -1,0 +1,18 @@
+{
+ "ma": "cay_anh_sat_08_b",
+ "ten": "Đao Lửa Cổ",
+ "loai": "cay",
+ "vai": "anh_sat",
+ "bac": 8,
+ "nhanh": "b",
+ "he": "huyet",
+ "nen": "netherite_sword",
+ "hinh": "svm_ep:katana_frosted",
+ "danh": 18.3,
+ "toc": 1.4,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dam_lung", "so": {"he": 0.698}}, {"ma": "ket_lieu", "so": {"nguong": 0.264, "he": 0.598}}],
+ "mo_ta": ["Đao lửa cổ phủ sương lạnh, chém vào kẻ thù yếu liền thấy nó run lên."],
+ "nguon": {"lo_ren": "cay_anh_sat_07_b"}
+}

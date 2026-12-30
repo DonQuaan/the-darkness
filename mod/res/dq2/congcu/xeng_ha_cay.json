@@ -1,0 +1,14 @@
+{
+ "ma": "xeng_ha_cay",
+ "ten": "Xẻng Hạ Cây",
+ "loai": "congcu",
+ "bac": 8,
+ "he": "quang",
+ "nen": "diamond_shovel",
+ "hinh": "",
+ "toc_dao": 11,
+ "ben": 2400,
+ "dong": [{"ma": "chat_cay", "so": {}}, {"ma": "gat_trong", "so": {}}],
+ "mo_ta": ["Đào khúc gốc một cây còn tán lá thì cả thân đổ xuống một lần.", "Chuột phải vào cây trồng đã chín để gặt rồi trồng lại ngay tại chỗ."],
+ "nguon": {"congtrinh": "n01"}
+}

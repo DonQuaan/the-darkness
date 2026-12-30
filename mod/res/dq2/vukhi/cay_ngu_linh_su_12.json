@@ -1,0 +1,22 @@
+{
+ "ma": "cay_ngu_linh_su_12",
+ "ten": "Sợi Ước Muôn Loài",
+ "loai": "cay",
+ "vai": "ngu_linh_su",
+ "bac": 12,
+ "nhanh": "hop",
+ "he": "gai",
+ "nen": "nether_star",
+ "hinh": "arcananovum:totem_of_vengeance",
+ "danh": 36.8,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [
+  {"ma": "goi_bong", "so": {"lau": 270, "he": 0.412, "hoi": 450}},
+  {"ma": "dau_an", "so": {"chong": 4, "he": 1.8}},
+  {"ma": "day_set", "so": {"so": 5, "he": 0.65, "tam": 7.75, "nhip": 35}}
+ ],
+ "mo_ta": ["Bóng totem báo thù hiện lên, hồn của muôn loài đồng thanh gọi nhau. Đến lúc này chủ không còn đi một mình."],
+ "nguon": {"lo_ren": "cay_ngu_linh_su_11_a"}
+}

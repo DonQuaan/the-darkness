@@ -1,0 +1,21 @@
+{
+ "ma": "phan_ung_nguyen_to",
+ "cc": "CC-002",
+ "ten": "Phản ứng nguyên tố",
+ "nhom": "Chiến đấu và trạng thái",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcPhanUngNguyenTo",
+ "so": {
+  "giu": 100,
+  "nghi": 60,
+  "hoi": 20,
+  "ban_kinh": 4,
+  "toi_da": 6,
+  "qua_dau": 5,
+  "tran_gio": 40,
+  "moi_qua": 10,
+  "qua": 2
+ },
+ "mo_ta": "Con quái đang ướt, buốt hay cháy mà trúng đúng nguyên tố thứ hai thì nổ phản ứng và lan ra tối đa 6 con đứng trong 4 khối. Có bốn phản ứng: Dẫn điện, Vỡ băng, Bốc hơi, Nổ than. Lần đầu nổ được mỗi loại có quà.",
+ "cach_choi": "Dụ bầy quái đứng gần nhau, đánh dấu một con bằng món thứ nhất rồi trong 5 giây đổi sang món thứ hai. Trời mưa hay dưới nước thì cầm vũ khí đồng; quái đang cháy hoặc bị làm chậm thì cầm rìu, chuỳ."
+}

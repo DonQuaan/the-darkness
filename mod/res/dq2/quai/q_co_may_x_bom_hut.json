@@ -1,0 +1,17 @@
+{
+ "ma": "q_co_may_x_bom_hut",
+ "ten": "Máy Bơm Chân Nhện",
+ "loai": "thu_dich",
+ "vung": "co_may",
+ "he": "huyet",
+ "than": "spider",
+ "chi_so": {"mau": 34, "danh": 6, "danh_phep": false, "toc": 1.05, "co": 1.0},
+ "net": [{"ma": "hut_mau", "so": {"phan": 0.8}}, {"ma": "lao_toi", "so": {"tam": 8, "luc": 0.9, "nhip": 90}}],
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Ống Bơm Đứt", "Van Một Chiều"],
+ "y_tuong": "Cứ cắn trúng là nó bơm máu về mình, người chơi không thể đứng đổi đòn mà phải đỡ khiên hoặc né cú lao rồi đánh bù.",
+ "diem_yeu": "Không cắn trúng thì không hồi được giọt nào; trước khi lao nó khựng lấy đà.",
+ "noi_gap": "Giếng bơm cạn dưới phế tích, ban đêm"
+}

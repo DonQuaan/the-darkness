@@ -22,6 +22,7 @@ public final class SoDo {
 	/** Ghi một sự kiện; ai và duLieu được để null. Khoá có sẵn trong mọi dòng: t (mili giây thật), ngay (ngày game), su, ai. */
 	public static void ghi(String su, UUID ai, Map<String, ?> duLieu) {
 		if (!CongTac.bat("sodo")) return;
+		if (tep == null) return; // chơi đơn không mở sổ đo: đừng dồn dòng vào hàng chờ không ai xả
 		JsonObject o = new JsonObject();
 		o.addProperty("t", System.currentTimeMillis());
 		o.addProperty("ngay", ngay);

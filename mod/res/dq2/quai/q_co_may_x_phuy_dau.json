@@ -1,0 +1,17 @@
+{
+ "ma": "q_co_may_x_phuy_dau",
+ "ten": "Phuy Dầu Thủng",
+ "loai": "thu_dich",
+ "vung": "co_may",
+ "he": "tro",
+ "than": "armadillo",
+ "chi_so": {"mau": 30, "danh": 4, "danh_phep": true, "toc": 0.85, "co": 1.6},
+ "net": [{"ma": "de_vung", "so": {"ban_kinh": 2.5, "st": 2, "lau": 100}}, {"ma": "no_khi_chet", "so": {"ban_kinh": 3.5, "st": 9, "cho": 30}}],
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Nút Phuy", "Cặn Dầu Đen"],
+ "y_tuong": "Nó lết tới đâu để lại vũng hại tới đó và chết thì nổ, người chơi phải đánh vòng ngoài vệt dầu và lùi xa ngay khi thấy xác nhấp nháy.",
+ "diem_yeu": "Chết xong nhấp nháy một lúc mới nổ, đủ thời gian chạy ra.",
+ "noi_gap": "Bãi thùng rỉ sau xưởng ngầm"
+}

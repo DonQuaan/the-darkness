@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_den_ma_troi",
+ "ten": "Đèn Ma Trơi",
+ "loai": "thu_dich",
+ "vung": "phe_tich",
+ "he": "tro",
+ "than": "blaze",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": false, "toc": 1.11, "co": 1.14},
+ "net": [{"ma": "de_vung", "so": {"ban_kinh": 2, "st": 2, "lau": 80}}, {"ma": "lao_toi", "so": {"tam": 10, "luc": 1.1, "nhip": 100}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Tàn Lửa Xanh", "Khung Đèn Đồng"],
+ "y_tuong": "Nó lượn vòng và rớt lửa xanh xuống lối đi, rồi lao xuống người chơi; phải chọn đường đứng trước khi bị vây và hạ nó bằng cung hoặc chiêu tầm xa.",
+ "diem_yeu": "Sau mỗi cú lao xuống nó đứng khựng một nhịp, lúc đó đánh được.",
+ "noi_gap": "Nghĩa địa trũng và đồng lầy, sau nửa đêm"
+}

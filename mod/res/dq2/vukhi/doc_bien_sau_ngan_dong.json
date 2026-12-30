@@ -1,0 +1,22 @@
+{
+ "ma": "doc_bien_sau_ngan_dong",
+ "ten": "Vây Đá Hải Lưu",
+ "loai": "doc",
+ "vai": "ngu_linh_su",
+ "bac": 9,
+ "nhanh": "",
+ "he": "trieu",
+ "nen": "trident",
+ "hinh": "",
+ "danh": 26.5,
+ "toc": 1.1,
+ "tam": 0.5,
+ "giap": 1,
+ "dong": [
+  {"ma": "nap_song", "so": {"can": 6, "he": 1.6, "dai": 11, "hoi": 40}},
+  {"ma": "phan_doi", "so": {"he": 0.45, "tam": 5}},
+  {"ma": "day_set", "so": {"so": 3, "he": 0.3, "tam": 6, "nhip": 40}}
+ ],
+ "mo_ta": ["Đánh cho dòng nước dồn đủ rồi chuột phải để phóng một đợt sóng dài.", "Đâm gần thì đòn mới rẽ sang con bên cạnh, ném đinh ba đi thì không chiêu nào ăn theo."],
+ "nguon": {"boss": "bien_sau_ngan_dong"}
+}

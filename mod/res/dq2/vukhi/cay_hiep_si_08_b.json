@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hiep_si_08_b",
+ "ten": "Đại Đao Lửa Cổ",
+ "loai": "cay",
+ "vai": "hiep_si",
+ "bac": 8,
+ "nhanh": "b",
+ "he": "loi",
+ "nen": "netherite_sword",
+ "hinh": "new_ores_26_3_neo:silver_sword",
+ "danh": 23.2,
+ "toc": 1.1,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "the_thu", "so": {"cua": 14, "he": 1.766, "hoi": 98}}, {"ma": "dau_an", "so": {"chong": 5, "he": 1.509}}],
+ "mo_ta": ["Thanh đại đao bạc hun khói, mỗi nhát đều để lại vết cháy.", "Gom dấu cho đủ rồi mới chém, nhát đó dứt khoát hơn hẳn."],
+ "nguon": {"lo_ren": "cay_hiep_si_07_b"}
+}

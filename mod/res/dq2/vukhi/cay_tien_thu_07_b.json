@@ -1,0 +1,18 @@
+{
+ "ma": "cay_tien_thu_07_b",
+ "ten": "Liên Nỏ Hồn Hoả",
+ "loai": "cay",
+ "vai": "tien_thu",
+ "bac": 7,
+ "nhanh": "b",
+ "he": "suong",
+ "nen": "crossbow",
+ "hinh": "",
+ "danh": 22.8,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "phan_doi", "so": {"he": 0.561, "tam": 5.091}}, {"ma": "ket_lieu", "so": {"nguong": 0.255, "he": 0.566}}],
+ "mo_ta": ["Liên nỏ hồn hoả lên dây bằng máy, mũi tên trúng một con còn xé sang con đứng cạnh."],
+ "nguon": {"lo_ren": "cay_tien_thu_06"}
+}

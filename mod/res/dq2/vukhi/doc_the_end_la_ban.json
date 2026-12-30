@@ -1,0 +1,18 @@
+{
+ "ma": "doc_the_end_la_ban",
+ "ten": "Cung La Bàn Trời Gãy",
+ "loai": "doc",
+ "vai": "tien_thu",
+ "bac": 8,
+ "nhanh": "",
+ "he": "loi",
+ "nen": "bow",
+ "hinh": "",
+ "danh": 25.6,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "day_set", "so": {"so": 3, "he": 0.35, "tam": 7, "nhip": 40}}, {"ma": "hat_tung", "so": {"luc": 0.7, "moi": 5}}],
+ "mo_ta": ["Đòn trúng theo gió nhảy sang những con đứng gần.", "Cứ năm lần trúng thì gió bốc mục tiêu lên không, canh mà bắn tiếp."],
+ "nguon": {"boss": "the_end_do_doc"}
+}

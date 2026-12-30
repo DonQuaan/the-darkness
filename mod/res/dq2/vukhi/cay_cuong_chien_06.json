@@ -1,0 +1,18 @@
+{
+ "ma": "cay_cuong_chien_06",
+ "ten": "Rìu Chặt Hoả Ấn",
+ "loai": "cay",
+ "vai": "cuong_chien",
+ "bac": 6,
+ "nhanh": "",
+ "he": "huyet",
+ "nen": "diamond_axe",
+ "hinh": "weaponsexpanded:diamond_battleaxe",
+ "danh": 20.1,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "cuong_mau", "so": {"he": 0.56}}],
+ "mo_ta": ["Rìu kim cương khắc ấn lửa, lưỡi sáng lấp lánh dưới ánh đuốc.", "Kẻ càng bị thương càng bị đánh đau, bạn cũng vậy nếu đứng lì."],
+ "nguon": {"lo_ren": "cay_cuong_chien_05"}
+}

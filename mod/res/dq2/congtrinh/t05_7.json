@@ -1,0 +1,42 @@
+{
+ "ma": "t05_7",
+ "ten": "Đôi Chuồng Đổ Nát",
+ "mat_bang": "t05",
+ "bien_the": 7,
+ "vung": "phe_tich",
+ "kieu": "di_tich",
+ "tham_so": {
+  "so_do": "doi",
+  "so_o": 10,
+  "mai": "ho",
+  "ban_kinh": 11,
+  "cao_tuong": 5,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_phe_tich_cai_nghia_trang",
+  "q_phe_tich_chon_cua",
+  "q_phe_tich_linh_khien_muc"
+ ],
+ "viec": "Bấm sáng đủ năm cây đèn giữa hai vòng chuồng theo đúng thứ tự; ngọn đã sáng sẽ chỉ ngọn kế, sai thì đèn tắt và thú thức giấc.",
+ "su": "Người cho ăn không đi theo vòng: thẻ chia phần buộc ở mỗi đèn chỉ ghi nơi phải đến tiếp theo. Muốn khỏi lạc thì hỏi từng ngọn một, bước sai là cả bầy gầm lên.",
+ "moc": {
+  "be": [
+   [7, 1, 14],
+   [13, 1, 7],
+   [22, 1, 11],
+   [31, 1, 15],
+   [37, 1, 12]
+  ],
+  "ruong": [
+   [11, 1, 10],
+   [38, 1, 4],
+   [30, 1, 20]
+  ],
+  "cua": [
+   [22, 1, 22]
+  ]
+ },
+ "kich_thuoc": [45, 15, 23]
+}

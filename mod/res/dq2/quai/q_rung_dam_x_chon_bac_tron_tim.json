@@ -1,0 +1,17 @@
+{
+ "ma": "q_rung_dam_x_chon_bac_tron_tim",
+ "ten": "Chồn Bạc Trốn Tìm",
+ "loai": "hien",
+ "vung": "rung_dam",
+ "he": "quang",
+ "than": "fox",
+ "chi_so": {"mau": 12, "danh": 0, "danh_phep": false, "toc": 1.2, "co": 0.9},
+ "net": [{"ma": "tang_hinh", "so": {"lau": 60, "nhip": 200}}],
+ "do_hiem": "it",
+ "gio": "ngay",
+ "thuong": {},
+ "chien_loi_pham": ["Lông Chồn Bạc"],
+ "y_tuong": "Thỉnh thoảng nó mờ đi như đang chơi trốn tìm, người chơi chỉ việc đứng yên nhìn quanh và đoán xem nó sẽ hiện ra ở đâu, không cần đánh.",
+ "diem_yeu": "Mờ một lát rồi lại hiện.",
+ "noi_gap": "Bờ sậy khô, chỗ nắng lọt xuống."
+}

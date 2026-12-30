@@ -1,0 +1,22 @@
+{
+ "ma": "cay_hoa_khi_su_12",
+ "ten": "Sấm Lò Rèn",
+ "loai": "cay",
+ "vai": "hoa_khi_su",
+ "bac": 12,
+ "nhanh": "hop",
+ "he": "loi",
+ "nen": "crossbow",
+ "hinh": "weaponmod:cannon",
+ "danh": 40.1,
+ "toc": 1.1,
+ "tam": 0,
+ "giap": 0,
+ "dong": [
+  {"ma": "no_lan", "so": {"moi": 5, "he": 1.225, "ban_kinh": 3.875}},
+  {"ma": "vung_he", "so": {"ban_kinh": 3.5, "he": 0.325, "lau": 115, "hoi": 150}},
+  {"ma": "phan_doi", "so": {"he": 0.675, "tam": 6.0}}
+ ],
+ "mo_ta": ["Khẩu đại pháo đúc từ ngọn lửa cuối cùng. Đứng ngoài vùng báo đòn mà nạp, đợi tiếng sấm rồi mới tiến."],
+ "nguon": {"lo_ren": "cay_hoa_khi_su_11_a"}
+}

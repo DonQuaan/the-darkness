@@ -1,0 +1,21 @@
+{
+ "ma": "ho_tong_xe_hang_cua_phe",
+ "cc": "CC-139",
+ "ten": "Hộ tống xe hàng của phe",
+ "nhom": "Kinh tế và giao thương",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcHoTongXeHangCuaPhe",
+ "so": {
+  "dai": 40,
+  "sang": 8,
+  "phuc": 2,
+  "moi_dot": 2,
+  "toi_da": 6,
+  "hoi": 1200,
+  "tran_gio": 3,
+  "bac": 5,
+  "tro": 6
+ },
+ "mo_ta": "Phe Thợ Săn, Thợ Rèn hoặc Học Giả nhờ bạn hộ tống con la chở hàng một đoạn ngắn. La chỉ đi ở chỗ sáng và khi bạn ở gần, giữa đường có cướp. Tới đích thì nhận hàng của phe, tối đa 3 lần thưởng mỗi giờ chơi.",
+ "cach_choi": "Ra ngoài trời chỗ sáng, mở trang trong Sổ và nhận chuyến của một phe. Đi cạnh con la, ban đêm cắm đuốc phía trước, chặn cướp khi thấy khói báo. Đủ năm chuyến thì hàng phe đó lên bậc."
+}

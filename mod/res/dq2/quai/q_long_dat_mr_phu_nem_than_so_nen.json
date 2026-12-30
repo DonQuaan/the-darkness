@@ -1,0 +1,18 @@
+{
+ "ma": "q_long_dat_mr_phu_nem_than_so_nen",
+ "ten": "Phu Ném Than Sợ Nến",
+ "loai": "thu_dich",
+ "vung": "long_dat",
+ "he": "tro",
+ "than": "zombie",
+ "chi_so": {"mau": 28, "danh": 5, "danh_phep": false, "toc": 0.95, "co": 1.0},
+ "net": [{"ma": "nem_vat", "so": {"tam": 13, "st": 5, "nhip": 80}}, {"ma": "so_sang", "so": {"muc": 9, "chiu": 1.6}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "2B2B2B"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "D8D0BC"}, "MAINHAND": {"mon": "coal"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Cục Than Còn Ấm", "Khăn Bịt Mắt Bồ Hóng"],
+ "y_tuong": "Từ trong tối nó lia than bổng qua đầu, chỗ sắp rơi hiện một vòng đốm. Bước khỏi vòng rồi cắm đuốc lấn dần vào: bị ánh sáng chụp lên là nó bỏ chạy tìm chỗ tối và chịu đòn nặng hơn hẳn.",
+ "diem_yeu": "Áp sát chân thì nó hết ném; cắm được đuốc cạnh nó rồi hãy dồn đòn.",
+ "noi_gap": "Ngách than cụt, nơi đuốc cũ đã tắt từ lâu."
+}

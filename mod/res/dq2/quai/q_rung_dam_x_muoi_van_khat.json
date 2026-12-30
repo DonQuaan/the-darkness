@@ -1,0 +1,17 @@
+{
+ "ma": "q_rung_dam_x_muoi_van_khat",
+ "ten": "Muỗi Vằn Khát Máu",
+ "loai": "thu_dich",
+ "vung": "rung_dam",
+ "he": "huyet",
+ "than": "bee",
+ "chi_so": {"mau": 24, "danh": 5, "danh_phep": false, "toc": 1.2, "co": 1.5},
+ "net": [{"ma": "hut_mau", "so": {"phan": 0.7}}, {"ma": "tang_hinh", "so": {"lau": 50, "nhip": 160}}],
+ "do_hiem": "thuong",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vòi Muỗi"],
+ "y_tuong": "Nó mờ đi rồi áp tới chích, mỗi cú trúng làm nó đầy máu lại, người chơi phải giơ khiên đỡ cú đầu rồi phản đòn ngay lúc nó hiện hình.",
+ "diem_yeu": "Không chích trúng thì không hồi máu; người nó mỏng, vài nhát là rụng.",
+ "noi_gap": "Lùm cây ẩm và tối, nhiều về đêm."
+}

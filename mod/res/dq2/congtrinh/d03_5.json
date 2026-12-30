@@ -1,0 +1,49 @@
+{
+ "ma": "d03_5",
+ "ten": "Cầu Gấp Khúc Rêu Đen",
+ "mat_bang": "d03",
+ "bien_the": 5,
+ "vung": "rung_dam",
+ "kieu": "bia",
+ "tham_so": {
+  "hinh": "ziczac",
+  "co": 21,
+  "cao": 12,
+  "ha": 1,
+  "tang": 1,
+  "so_vom": 11,
+  "dut": [
+   [
+    0,
+    0.64,
+    6,
+    "khong"
+   ]
+  ],
+  "thap": [],
+  "so_be": 3
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_rung_dam_chang_chuong",
+  "q_rung_dam_dom_ma_troi",
+  "q_rung_dam_re_nga_chan"
+ ],
+ "viec": "Đi trên mặt cầu theo ba khúc ngoặt, đọc đủ ba tấm bia dọc đường.",
+ "su": "Cứ mỗi khúc ngoặt người thợ lại hạ máng xuống một chút và để lại cái dây dọi. Đến khúc thứ ba rễ đã ôm kín chân trụ. Đôi dép cỏ cuối cùng nằm quay về phía thượng nguồn.",
+ "moc": {
+  "ruong": [
+   [32, 12, 33],
+   [36, 11, 5]
+  ],
+  "cua": [
+   [25, 1, 36]
+  ],
+  "bia": [
+   [17, 13, 10],
+   [23, 12, 33],
+   [33, 12, 8]
+  ]
+ },
+ "kich_thuoc": [51, 17, 37]
+}

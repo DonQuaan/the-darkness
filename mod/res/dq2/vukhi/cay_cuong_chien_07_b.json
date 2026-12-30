@@ -1,0 +1,18 @@
+{
+ "ma": "cay_cuong_chien_07_b",
+ "ten": "Đại Kiếm Hồn Hoả",
+ "loai": "cay",
+ "vai": "cuong_chien",
+ "bac": 7,
+ "nhanh": "b",
+ "he": "loi",
+ "nen": "netherite_sword",
+ "hinh": "weaponsexpanded:netherite_greatsword",
+ "danh": 20.7,
+ "toc": 1.1,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "cuong_mau", "so": {"he": 0.59}}, {"ma": "no_lan", "so": {"moi": 6, "he": 0.975, "ban_kinh": 3.307}}],
+ "mo_ta": ["Đại kiếm hai tay nặng như cột đá, quét qua là gió rít.", "Đủ số nhát là nổ quanh mục tiêu, nên giữ khoảng cách khi đứng gần."],
+ "nguon": {"lo_ren": "cay_cuong_chien_06"}
+}

@@ -1,0 +1,21 @@
+{
+ "ma": "q_bien_sau_x_ba_san_ho",
+ "ten": "Bà Vun San Hô",
+ "loai": "tinh_anh",
+ "vung": "bien_sau",
+ "he": "gai",
+ "than": "witch",
+ "chi_so": {"mau": 72, "danh": 7, "danh_phep": false, "toc": 1.0, "co": 1.2},
+ "net": [
+  {"ma": "chua_ban", "so": {"ban_kinh": 10, "hoi": 0.08, "nhip": 60}},
+  {"ma": "dung_tuong", "so": {"dai": 5, "lau": 120, "nhip": 200}},
+  {"ma": "giu_khoang_cach", "so": {"tu": 8, "den": 14}}
+ ],
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Cành San Hô Đỏ", "Kéo Tỉa Rạn"],
+ "y_tuong": "Bà chữa cho quái quanh mình rồi dựng rạn chắn lối tới, nên phải vòng qua tường hạ bà trước, nếu không đánh lũ kia mãi chẳng ngã.",
+ "diem_yeu": "Bà chỉ chữa được con đứng gần; kéo đám quái đi xa bà hoặc áp sát khi tường vừa tan.",
+ "noi_gap": "Vườn san hô rậm dưới vực."
+}

@@ -1,0 +1,22 @@
+{
+ "ma": "q_nether_quan_thu_ma_nan",
+ "ten": "Cai Ngục Lò Đỏ",
+ "loai": "tinh_anh",
+ "vung": "nether",
+ "he": "tro",
+ "than": "ravager",
+ "chi_so": {"mau": 70, "danh": 9, "danh_phep": false, "toc": 0.97, "co": 1.41},
+ "net": [
+  {"ma": "lao_toi", "so": {"tam": 10, "luc": 1.3, "nhip": 120}},
+  {"ma": "keo_gan", "so": {"tam": 12, "luc": 0.8, "nhip": 140}},
+  {"ma": "giap_truoc", "so": {"chiu": 0.3, "goc": 80}}
+ ],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Xích Ngục Nung", "Chìa Khoá Lò Đỏ"],
+ "y_tuong": "Nó kéo người ở xa về phía mình rồi húc. Đòn từ phía trước chỉ còn một phần, nên muốn nó đau phải đánh từ hai bên hông hoặc phía sau.",
+ "diem_yeu": "Khi nó lao hụt, nó phải lấy đà lại; trong lúc đó bạn có thể vòng sang hông nó và đánh.",
+ "noi_gap": "Pháo đài, sân trong có lồng sắt, chỉ xuất hiện sau khi phá một lồng."
+}

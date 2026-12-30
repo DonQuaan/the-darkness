@@ -1,0 +1,17 @@
+{
+ "ma": "thoi_tiet_co_luat",
+ "cc": "CC-098",
+ "ten": "Thời tiết có luật",
+ "nhom": "Thế giới và thời tiết",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcThoiTietCoLuat",
+ "so": {
+  "bao_truoc_tick": 600,
+  "tran_gio": 12,
+  "he_bao_set": 1.15,
+  "he_suong": 0.7,
+  "tam_nhin": 8
+ },
+ "mo_ta": "Bão sét làm mọi thứ ngoài trời ướt nên đòn hai bên mạnh hơn, sương độc làm đòn từ xa quá 8 khối yếu đi và gây đói, tuyết dày làm chậm. Mỗi kiểu được báo trước 30 giây.",
+ "cach_choi": "Nghe chuông báo thì chuẩn bị: mặc áo da khi bão sét, đội mũ khi sương độc, mang giày da khi tuyết dày, hoặc vào dưới mái. Hạ quái ngoài trời lúc đó được thêm Tro Canh."
+}

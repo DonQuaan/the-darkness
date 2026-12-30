@@ -1,0 +1,18 @@
+{
+ "ma": "q_the_end_tu_nhan_tru_sang",
+ "ten": "Tù Binh Cột Sáng",
+ "loai": "thu_dich",
+ "vung": "the_end",
+ "he": "quang",
+ "than": "skeleton",
+ "chi_so": {"mau": 36, "danh": 7, "danh_phep": false, "toc": 1.18, "co": 0.98},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.2, "goc": 90}}, {"ma": "manh_dem", "so": {"gay": 0.35, "toc": 0.15}}],
+ "mac": {"CHEST": {"mon": "leather_chestplate", "nhuom": "8C6B3F"}},
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lõi Đèn Trắng"],
+ "y_tuong": "Đòn từ phía trước chỉ còn một phần, ở chỗ tối thì hắn đánh mạnh hơn, nên hãy thắp đuốc rồi vòng ra sau lưng hắn mà đánh.",
+ "diem_yeu": "Đòn từ sau lưng không bị giảm, nên chỉ cần vòng ra sau là đánh được.",
+ "noi_gap": "Sân thượng và cầu nối của thành End, rõ nhất khi thế giới chính đang là đêm."
+}

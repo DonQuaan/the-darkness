@@ -1,0 +1,17 @@
+{
+ "ma": "q_long_dat_x_u_moc",
+ "ten": "Bà Ủ Mốc",
+ "loai": "thu_dich",
+ "vung": "long_dat",
+ "he": "suong",
+ "than": "witch",
+ "chi_so": {"mau": 28, "danh": 5, "danh_phep": false, "toc": 1.0, "co": 1.0},
+ "net": [{"ma": "chua_ban", "so": {"ban_kinh": 9, "hoi": 0.06, "nhip": 70}}, {"ma": "giu_khoang_cach", "so": {"tu": 7, "den": 13}}],
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mốc Xanh Trong Hũ", "Muôi Gỗ Đen"],
+ "y_tuong": "Đứng sau bầy mà vá vết thương cho đồng bọn, đánh con đứng trước mãi không chết thì phải vòng qua tìm và hạ bà ta trước.",
+ "diem_yeu": "Bà ta lùi khi bị áp sát, hãy dồn vào góc hầm cho hết chỗ lui hoặc dùng cung bắn thẳng.",
+ "noi_gap": "Hang nấm ẩm, nơi quái tụ lại thành nhóm."
+}

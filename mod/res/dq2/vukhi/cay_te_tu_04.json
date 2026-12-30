@@ -1,0 +1,18 @@
+{
+ "ma": "cay_te_tu_04",
+ "ten": "Đèn Thề Đuốc Canh",
+ "loai": "cay",
+ "vai": "te_tu",
+ "bac": 4,
+ "nhanh": "",
+ "he": "quang",
+ "nen": "echo_shard",
+ "hinh": "blockus:amethyst_lantern",
+ "danh": 13.3,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "soi_sang", "so": {"he": 0.216, "lau": 114}}],
+ "mo_ta": ["Đèn tím như đuốc người canh đêm. Đứng gần đồng đội thì ánh sáng ấm lên."],
+ "nguon": {"lo_ren": "cay_te_tu_03"}
+}

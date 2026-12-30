@@ -1,0 +1,18 @@
+{
+ "ma": "q_rung_dam_mr_cao_dom_trom_tui",
+ "ten": "Cáo Đốm Trộm Túi",
+ "loai": "thu_dich",
+ "vung": "rung_dam",
+ "he": "suong",
+ "than": "fox",
+ "chi_so": {"mau": 26, "danh": 4, "danh_phep": true, "toc": 1.2, "co": 1.1},
+ "net": [{"ma": "cap_do", "so": {"so": 2, "toc": 0.35}}, {"ma": "tang_hinh", "so": {"lau": 50, "nhip": 180}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Chiếc Khuy Đánh Rơi", "Lông Cáo Đốm"],
+ "y_tuong": "Nó mờ đi để áp tới, rồi khựng lại hít hà túi bạn; sau đó mà để nó chạm trúng là mất ít tro canh hay đồng ấn cũ, còn nó cắm đầu chạy, người sáng rực giữa rừng. Thấy chữ báo thì giơ khiên hoặc lùi xa; lỡ mất rồi thì đuổi ngay, hạ kịp trong nửa phút được trả gấp đôi.",
+ "diem_yeu": "Đỡ được bằng khiên thì nó chẳng lấy nổi gì; đang mờ mà trúng một nhát là nó hiện ra ngay.",
+ "noi_gap": "Trảng cỏ thưa ven rừng, nơi người đi hái lượm hay dừng chân."
+}

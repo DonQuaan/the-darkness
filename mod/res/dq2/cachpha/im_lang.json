@@ -1,0 +1,18 @@
+{
+ "ma": "im_lang",
+ "ten": "Im Lặng",
+ "lop": "dqboss.CpImLang",
+ "so": {
+  "lau": {
+   "mac": 100.0,
+   "tu": 60.0,
+   "den": 140.0
+  },
+  "choang": {
+   "mac": 90.0,
+   "tu": 60.0,
+   "den": 110.0
+  }
+ },
+ "mo_ta": "Không ai đánh trong lúc boss lắng nghe."
+}

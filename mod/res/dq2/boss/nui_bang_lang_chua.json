@@ -1,0 +1,68 @@
+{
+ "ma": "nui_bang_lang_chua",
+ "ten": "Lang Chúa Trăng Lạnh",
+ "danh_hieu": "Tiếng Hú Trên Đồi Trọc",
+ "hang": "B",
+ "vung": "nui_bang",
+ "he": "tich",
+ "than": "wolf",
+ "kieu": "BO",
+ "chi_so": {"mau": 980, "giap": 6, "chem": 9, "chem_phep": false, "toc_do": 0.34, "co": 2.2, "so_gd": 2, "nghi": 44},
+ "nhip": "trieu_hoi",
+ "rgb": "80DEEA",
+ "thanh": "PURPLE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "sea_lantern", "lech": 0.2, "cao": 0.95, "co": 0.5},
+  {"khoi": "packed_ice", "lech": 0.85, "cao": 0.05, "co": 0.28},
+  {"khoi": "packed_ice", "lech": 0.85, "cao": -0.25, "co": 0.28}
+ ],
+ "chieu": [
+  {
+   "ten": "Trường Hú",
+   "modun": "day_troi",
+   "gd": 1,
+   "di": false,
+   "st": 5.0,
+   "bao": 34,
+   "so": {"so": 2, "mau": 2, "lau": 60},
+   "dau_hieu": "nó ngửa cổ về phía trăng, sương đóng quanh chân người"
+  },
+  {"ten": "Vồ Lẻ", "modun": "do_khien", "gd": 1, "di": false, "st": 11.0, "so": {"nhat": 3, "cua": 10}, "dau_hieu": "nó rạp mình, tai ép sát, nhìn thẳng một người"},
+  {
+   "ten": "Vây Đàn",
+   "modun": "chiu_chung",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"ban_kinh": 2.5, "nguoi": 3},
+   "dau_hieu": "những đôi mắt sáng khép dần thành một vòng"
+  },
+  {"ten": "Cắn Gót", "modun": "song_khep", "gd": 2, "di": false, "st": 9.0, "so": {"tam": 14, "toc": 0.6}, "dau_hieu": "vệt tuyết lao thấp từ rìa sân ùa vào chân"},
+  {
+   "ten": "Đá Hồn Sói",
+   "modun": "mam_hoi_mau",
+   "gd": 2,
+   "di": true,
+   "st": 0.0,
+   "so": {"so": 3, "mau": 8, "lau": 240},
+   "dau_hieu": "mấy phiến đá khắc sáng nhạt, mầm đội hoa nhú lên cạnh đó rồi nối tia hồi máu vào nó"
+  }
+ ],
+ "cach_pha": [{"ma": "do_khien_dung", "so": {"so": 3, "choang": 80}, "loi": "Đỡ liền ba đòn không ai dính; thiếu khiên thì chém lúc nó mới lấy đà. Nó sẽ cụp đuôi."}],
+ "luat_san": [{"ma": "xac_linh", "so": {"st": 0.01}}],
+ "loi": {
+  "ra_mat": [
+   "(Một tiếng hú dài, rồi cả sườn núi đáp lại.)",
+   "(Trên đồi trọc, đôi mắt xanh lạnh nhìn ngươi, không chớp.)",
+   "(Nó đi một vòng quanh ngươi, như đếm xem ngươi có ai đi cùng.)"
+  ],
+  "doi_pha": ["(Trăng lạnh hơn. Nó hú, và đá trên bãi sáng lên đáp lời.)"],
+  "thua": ["(Con đầu đàn cúi đầu, rồi lặng lẽ bỏ đi.)", "(Tiếng hú tắt dần sau đồi. Không còn ai đáp lại.)"]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Nanh Trăng Lạnh",
+ "y_tuong": "Sói chúa vồ liên tiếp và dồn người chơi lẻ loi. Cả đội tụm lại chịu vòng vây, đỡ liền các cú vồ hoặc chém đúng lúc nó lấy đà để nó cụp đuôi. Đá hồn sói hồi máu cho nó nên phải đập trước.",
+ "noi_gap": "Sân boss vùng Núi Băng trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đỡ liền ba đòn mà không ai dính thì nó choáng; vòng sáng khép thì đứng chung; đánh gãy mầm hồi máu rồi nhặt mảnh sáng rơi ra."
+}

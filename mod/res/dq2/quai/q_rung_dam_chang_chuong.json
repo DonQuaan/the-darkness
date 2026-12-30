@@ -1,0 +1,18 @@
+{
+ "ma": "q_rung_dam_chang_chuong",
+ "ten": "Nhện Chăng Chuông Cỏ",
+ "loai": "thu_dich",
+ "vung": "rung_dam",
+ "he": "gai",
+ "than": "spider",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": false, "toc": 0.9, "co": 1.14},
+ "net": [{"ma": "lao_toi", "so": {"tam": 10, "luc": 1.1, "nhip": 100}}, {"ma": "rinh_sau", "so": {"gay": 0.8, "tam": 12}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Chuông Cỏ", "Nọc Đầm"],
+ "y_tuong": "Nó khựng lại lấy đà rồi lao thẳng, còn lúc bạn quay lưng thì lẻn tới. Né ngang cú lao và đừng quay lưng về phía nó.",
+ "diem_yeu": "Lao xong nó đứng trơ một nhịp, đánh vào lúc đó.",
+ "noi_gap": "Tán cây thấp trong rừng tối, ban đêm."
+}

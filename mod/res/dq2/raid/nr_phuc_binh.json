@@ -1,0 +1,9 @@
+{
+ "ma": "nr_phuc_binh",
+ "ten": "Phục Binh",
+ "kieu": "nga_re",
+ "mo_ta": "Đừng đuổi địch tới tận cửa. Gom đội lại trước khi quân phục xông ra.",
+ "loi": "Quái đợt kế ít máu hơn 30% và đánh nhẹ hơn 15%, dọn xong mỗi người nhận 12 Tro Canh.",
+ "hai": "Sau 30 giây, hoặc khi sân sạch sớm, 14 quái mai phục xông ra từ một cửa không báo trước.",
+ "so": {"them": 14, "cua": 1, "giau": 1, "tre": 30, "mau": 0.7, "dau": 0.85, "tro_canh": 12}
+}

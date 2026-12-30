@@ -1,0 +1,152 @@
+{
+ "ma": "nether_tam_hon_thap",
+ "ten": "Tam Hồn Tháp",
+ "danh_hieu": "Ba Kẻ Chung Một Bóng",
+ "hang": "B",
+ "vung": "nether",
+ "he": "tich",
+ "than": "strider",
+ "kieu": "BO",
+ "chi_so": {"mau": 1320, "giap": 8, "chem": 5, "chem_phep": true, "toc_do": 0.28, "co": 3.2, "so_gd": 3, "nghi": 40},
+ "nhip": "don_dap",
+ "rgb": "5AC8D8",
+ "thanh": "BLUE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "green_terracotta", "lech": 0, "cao": 2.4, "co": 2.4},
+  {"khoi": "moss_block", "lech": 1.7, "cao": 2.2, "co": 0.9},
+  {"khoi": "moss_block", "lech": 1.7, "cao": 2.2, "co": 0.9},
+  {"khoi": "bone_block", "lech": 0, "cao": 5.0, "co": 1.8},
+  {"khoi": "bone_block", "lech": 1.4, "cao": 4.8, "co": 0.7},
+  {"khoi": "soul_lantern", "lech": 1.4, "cao": 4.0, "co": 0.9}
+ ],
+ "chieu": [
+  {
+   "ten": "Húc Vai",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"lan": 1, "dai": 18, "rong": 2.5, "toc": 1.25},
+   "dau_hieu": "Sải ở đế hạ thấp thân, chân cào đất, một dải rộng kẻ thẳng ra trước"
+  },
+  {
+   "ten": "Loạt Nỏ",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 3.5,
+   "so": {"so": 7, "dai": 28, "rong": 0.6, "xoe": 60},
+   "bao": 28,
+   "dau_hieu": "Xương ở đỉnh nâng nỏ, bảy đường ngắm mảnh xoè ra rồi đứng yên"
+  },
+  {
+   "ten": "Đập Đôi",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"nhat": 2, "cua": 10},
+   "dau_hieu": "Thây ở giữa giơ tay quá đầu, vạch sáng hiện trước mặt nó trước từng cú giáng, hai cú liền"
+  },
+  {
+   "ten": "Ném Tảng Nổ",
+   "modun": "moc_no",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 1, "ban_kinh": 4, "han": 80},
+   "dau_hieu": "một khối thuốc nổ rơi cạnh người, vòng khép dần: đánh một nhát đầy lực cho nó văng về tháp"
+  },
+  {
+   "ten": "Chui Nền",
+   "modun": "lan_troi",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"lan": 2, "ban_kinh": 3.5, "dan": 36},
+   "bao": 36,
+   "dau_hieu": "cả tháp lún mất xuống sàn, vệt đất vụn đuổi theo chân người rồi khoá thành vòng"
+  },
+  {
+   "ten": "Sải Bước",
+   "ghep": ["hang_no", "hien_sau_lung"],
+   "cach_tick": 46,
+   "chu_ky": true,
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "dau_hieu": "một hàng nổ chạy từ chân tháp tới chỗ người, rồi tháp tan thành khói và vệt khói hiện sau lưng ai đó"
+  },
+  {
+   "ten": "Kẹp Lồng",
+   "modun": "xich_keo",
+   "gd": 2,
+   "di": false,
+   "st": 5.5,
+   "so": {"so": 1, "mau": 3, "luc": 0.4, "lau": 70},
+   "bao": 30,
+   "dau_hieu": "lồng sườn mở toang kêu răng rắc, sợi xích xương móc vào người đứng xa nhất"
+  },
+  {
+   "ten": "Rừng Sườn",
+   "ghep": ["tia_thang", "cao_thap"],
+   "cach_tick": 28,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 5.5,
+   "dau_hieu": "ba vệt nứt xé nền sân rồi xương trồi lên: báo đỏ sát đất thì nhảy, báo tím ngang ngực thì ngồi thấp"
+  },
+  {
+   "ten": "Mưa Hồn",
+   "ghep": ["dan_duoi", "vung"],
+   "cach_tick": 30,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 5,
+   "dau_hieu": "cả tháp rùng mình, những cục hồn tối bắn lên trôi theo người, rồi vũng tối mở ra dưới chân"
+  },
+  {
+   "ten": "Nghiêng Tháp",
+   "ghep": ["lao", "cuong_phong"],
+   "cach_tick": 34,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 8,
+   "bao": 54,
+   "dau_hieu": "tháp nghiêng kẽo kẹt, một dải dài báo chỗ nó đổ nhào tới, rồi gió bụi tốc ngang sân theo sau"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "can_du",
+   "so": {"so": 2, "giu": 40, "choang": 100},
+   "loi": "Giữ hai ô cân cùng lúc cho tháp bị ghì lại. Thiếu người thì đi vào khối đe, đẩy nó vào ô còn trống."
+  }
+ ],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 4}}],
+ "loi": {
+  "ra_mat": [
+   "Xương: Ba kẻ, một bóng. Các vị muốn thua dưới tay ai?",
+   "Thây: Hôm nay ta chọn cách đánh. Hai đứa kia im.",
+   "Xương: Lượt này tôi tính. Các vị sẽ ngã theo đúng thứ tự.",
+   "Sải: Khách quý cứ từ từ. Lão đây chưa bao giờ phải vội.",
+   "Thây: Mồi của ta. Xương: Của kẻ nào bắn trúng trước."
+  ],
+  "doi_pha": [
+   "Thây: Hai đứa kia tránh ra. Tới lượt ta cầm trịch.",
+   "Xương: Tôi tính lại rồi. Lần này xích trước, sườn sau.",
+   "Sải: Vốn liếng hết cả rồi. Lão đành đem cả tháp ra đặt một ván.",
+   "Chúng ta chưa ngã. Chúng ta chỉ nghiêng một chút thôi."
+  ],
+  "thua": ["Sải: Chuyến này lỗ. Nhưng sổ của lão vẫn còn tên khách quý.", "Sải: Hai đứa kia xuống bến trước rồi. Lão cũng phải theo chúng thôi."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Côn Ba Vai",
+ "y_tuong": "Ba kẻ thù ghét nhau bị xếp chồng thành một tháp: Sải ở đế húc và sải bước, Thây ở giữa đập, Xương trên đỉnh bắn. Tường thấp để nấp tia và đạn, và giữ được hai ô cân cùng lúc thì cả tháp bị ghì tại chỗ cho người ta đánh.",
+ "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì ba giọng cãi nhau vọng ra từ một cái bóng cao",
+ "meo": "Nấp sau tường thấp tránh được tia bắn, bị xích móc thì chém vào giữa dây, thấy hai ô cân thì giữ đủ cả hai cùng lúc cho tháp kẹt lại."
+}

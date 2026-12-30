@@ -1,0 +1,37 @@
+{
+ "ma": "y01_3",
+ "ten": "Quán Ngọn Hải Đăng",
+ "mat_bang": "y01",
+ "bien_the": 3,
+ "vung": "bien_sau",
+ "kieu": "lang",
+ "tham_so": {
+  "dang": "thap_den",
+  "so_do": "I",
+  "tang": 1,
+  "dai": 19,
+  "rong": 11
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_bien_sau_den_du",
+  "q_bien_sau_cua_rong",
+  "q_bien_sau_ho_ve_den"
+ ],
+ "viec": "Lên bờ thì ghé sảnh dưới chân tháp: quầy đổi nguyên liệu, chuông gọi người kể chuyện phương xa, còn chỗ ngồi là để hồi sức.",
+ "su": "Dầu trong đèn tháp được châm vừa đủ một đêm, đêm nào cũng vậy. Dưới cầu tàu còn sợi dây buộc thuyền thắt nút kép, đầu kia chẳng còn thuyền nào.",
+ "moc": {
+  "be": [
+   [25, 1, 6],
+   [18, 1, 9]
+  ],
+  "ruong": [
+   [4, 15, 4],
+   [12, 1, 2]
+  ],
+  "cua": [
+   [20, 1, 18]
+  ]
+ },
+ "kich_thuoc": [30, 35, 19]
+}

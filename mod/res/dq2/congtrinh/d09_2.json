@@ -1,0 +1,45 @@
+{
+ "ma": "d09_2",
+ "ten": "Nguyện Đường Hai Chuông",
+ "mat_bang": "d09",
+ "bien_the": 2,
+ "vung": "bau_troi",
+ "kieu": "di_tich",
+ "tham_so": {
+  "so_do": "chu_thap",
+  "do_chim": 3,
+  "so_gian": 6,
+  "thap": 2,
+  "cao_thap": 19,
+  "rong": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_bau_troi_ke_giat_gio",
+  "q_bau_troi_den_troi_oan",
+  "q_bau_troi_nguoi_dan_trang",
+  "q_bau_troi_vong_dieu_dut_day"
+ ],
+ "viec": "Thắp đúng thứ tự năm ngọn đèn rải ở gian dọc và hai cánh thập tự; sai một ngọn là tắt hết, làm lại từ đầu.",
+ "su": "Hai quả chuông có hai sợi thừng, sợi nào cũng mòn đúng chỗ tay nắm. Trên vách còn vệt muội đèn nối từ ngọn này sang ngọn khác, theo chân người thắp đi từng bước.",
+ "moc": {
+  "be": [
+   [5, 1, 13],
+   [27, 1, 13],
+   [16, 1, 8],
+   [14, 1, 13],
+   [18, 1, 20]
+  ],
+  "ruong": [
+   [4, 1, 10],
+   [28, 1, 16],
+   [7, 19, 31]
+  ],
+  "cua": [
+   [16, 4, 34]
+  ]
+ },
+ "kich_thuoc": [33, 35, 35],
+ "chim": 3
+}

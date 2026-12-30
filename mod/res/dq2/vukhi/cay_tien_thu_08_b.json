@@ -1,0 +1,18 @@
+{
+ "ma": "cay_tien_thu_08_b",
+ "ten": "Liên Nỏ Lửa Cổ",
+ "loai": "cay",
+ "vai": "tien_thu",
+ "bac": 8,
+ "nhanh": "b",
+ "he": "suong",
+ "nen": "crossbow",
+ "hinh": "weaponmod:crossbow",
+ "danh": 25.6,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "phan_doi", "so": {"he": 0.584, "tam": 5.273}}, {"ma": "ket_lieu", "so": {"nguong": 0.264, "he": 0.598}}],
+ "mo_ta": ["Liên nỏ lửa cổ gọn và chắc tay, bắn đi là có tiếng cạch vang rất rõ."],
+ "nguon": {"lo_ren": "cay_tien_thu_07_b"}
+}

@@ -1,0 +1,19 @@
+{
+ "ma": "ke_giet_thanh_ke_thu_co",
+ "cc": "CC-058",
+ "ten": "Kẻ giết thành kẻ thù có tên",
+ "nhom": "Quái và sinh thái",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcKeGietThanhKeThuCo",
+ "so": {
+  "cap_toi": 3,
+  "toi_da": 3,
+  "quanh": 24,
+  "tran_gio": 2,
+  "tro": 8,
+  "dong": 1,
+  "mau_cap": 0.5
+ },
+ "mo_ta": "Quái thường hạ bạn sẽ có tên riêng, thêm máu theo cấp I đến III và lảng vảng quanh chỗ đó. Chính bạn hạ nó thì được Tro Canh và Đồng Ấn theo cấp, tối đa 2 lần mỗi giờ chơi.",
+ "cach_choi": "Quay lại chỗ đã ngã, tìm con mang tên riêng và tự tay hạ nó. Mở trang trong Sổ để xem hướng đi, hoặc bấm Thôi thù nếu không muốn đuổi nữa."
+}

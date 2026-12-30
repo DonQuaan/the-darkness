@@ -1,0 +1,52 @@
+{
+ "ma": "ky_nui_bang_co_long",
+ "ten": "Giấc Ngủ Đông",
+ "lop": "dqboss.MdKyNuiBangCoLong",
+ "rieng": "nui_bang_co_long",
+ "ne": "sưởi đúng lò, đúng lúc",
+ "vai": "giu",
+ "kieu": [
+  "BAY"
+ ],
+ "bao": 50,
+ "st": 13.0,
+ "phep": true,
+ "so": {
+  "lau": {
+   "mac": 160.0,
+   "tu": 140.0,
+   "den": 180.0
+  },
+  "day": {
+   "mac": 90.0,
+   "tu": 75.0,
+   "den": 110.0
+  },
+  "bang": {
+   "mac": 120.0,
+   "tu": 90.0,
+   "den": 150.0
+  },
+  "lo": {
+   "mac": 4.0,
+   "tu": 4.0,
+   "den": 5.0
+  },
+  "xa": {
+   "mac": 5.0,
+   "tu": 4.5,
+   "den": 6.0
+  },
+  "am": {
+   "mac": 3.0,
+   "tu": 2.5,
+   "den": 3.5
+  },
+  "mau_boss": {
+   "mac": 0.03,
+   "tu": 0.01,
+   "den": 0.04
+  }
+ },
+ "mo_ta": "Ai cũng lạnh dần, đầy thì cóng. Đánh vào lò để thắp hoặc dập; lò cháy thì ấm nhưng làm tan băng giam rồng, lò sát nó tan gấp đôi, mỗi lò chỉ đủ củi hơn ba giây. Giữ được băng tới cuối thì băng siết rồng choáng, băng tan hết thì nó bung cánh, chỉ sát lò mới yên."
+}

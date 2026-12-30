@@ -1,0 +1,39 @@
+{
+ "ma": "n01_3",
+ "ten": "Sống Lưng Đồng Gỉ",
+ "mat_bang": "n01",
+ "bien_the": 3,
+ "vung": "co_may",
+ "kieu": "hiem",
+ "tham_so": {
+  "dang": "song",
+  "so_gai": 7,
+  "xa": 22,
+  "cao": 30,
+  "loi": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_co_may_dinh_oc",
+  "q_co_may_khoan_ngam",
+  "q_co_may_moc_xich",
+  "q_co_may_tho_han"
+ ],
+ "viec": "Tuỳ nơi gặp: giữ vòng sáng đủ chín mươi giây, hoặc lấy ấn cũ ở chỗ sâu nhất rồi mang ra cửa trong sáu mươi giây. Hầm có năm lối, chọn chỗ tựa lưng.",
+ "su": "Trên bàn thợ trong hầm còn một bản vẽ bánh răng và ly trà đóng cặn. Hàng gai phía trên được đánh số, con số thứ tám bị cạo đi.",
+ "moc": {
+  "be": [
+   [21, 2, 17]
+  ],
+  "ruong": [
+   [6, 1, 15],
+   [36, 1, 19],
+   [30, 1, 14]
+  ],
+  "cua": [
+   [22, 1, 31]
+  ]
+ },
+ "kich_thuoc": [48, 30, 32]
+}

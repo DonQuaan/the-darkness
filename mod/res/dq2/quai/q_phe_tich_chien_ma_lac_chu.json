@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_chien_ma_lac_chu",
+ "ten": "Ngựa Cờ Lạc Chủ",
+ "loai": "trung_lap",
+ "vung": "phe_tich",
+ "he": "loi",
+ "than": "skeleton_horse",
+ "chi_so": {"mau": 30, "danh": 5, "danh_phep": true, "toc": 0.9, "co": 1.06},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 7, "den": 13}}, {"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.0}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Móng Sắt Cổ"],
+ "y_tuong": "Nó quanh quẩn một chỗ và lùi ra khi bạn lại gần. Nó không đi xa chỗ đó được, cứ dồn quanh đấy tới khi nó hết chỗ lùi thì đánh.",
+ "diem_yeu": "Không rời xa chỗ canh, dồn quanh đó là bắt được.",
+ "noi_gap": "Bãi tập và chuồng ngựa đổ ở tiền đồn"
+}

@@ -1,0 +1,14 @@
+{
+ "ma": "pha_giap",
+ "ten": "Phá Giáp",
+ "loai": "vukhi",
+ "lop": "dq2vukhi.DongPhaGiap",
+ "so": {
+  "he": {
+   "mac": 0.3,
+   "tu": 0.1,
+   "den": 0.5
+  }
+ },
+ "mo_ta": "Mạnh hơn với kẻ nhiều giáp."
+}

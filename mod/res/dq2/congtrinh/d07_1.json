@@ -1,0 +1,49 @@
+{
+ "ma": "d07_1",
+ "ten": "Đài Trăng Canh Con Nước",
+ "mat_bang": "d07",
+ "bien_the": 1,
+ "vung": "bai_trieu",
+ "kieu": "di_tich",
+ "tham_so": {
+  "doi": "dai",
+  "cao_doi": 5,
+  "bk_doi": 11,
+  "bk_vom": 8,
+  "cao_tuong": 7,
+  "tang": 6,
+  "vom": "vo_dong",
+  "goc_vo": 200,
+  "phu": "nha_dai",
+  "ham": 0,
+  "tat": "west",
+  "so_be": 4,
+  "so_bia": 0,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_bai_trieu_co_thu",
+  "q_bai_trieu_diem_danh",
+  "q_bai_trieu_trung_hao"
+ ],
+ "viec": "Bốn ngọn đèn đặt quanh trục kính phải thắp đúng thứ tự; ngọn nào sáng sẽ chỉ chỗ ngọn kế, thắp nhầm thì tắt hết.",
+ "su": "Cuốn sổ con nước còn kẹp ở nhà sách, trang cuối vẽ bốn ngọn đèn nối nhau bằng mũi tên. Người ghi dặn bên lề: thắp ngọn nào thì ngoảnh theo ngọn ấy mà tìm ngọn sau.",
+ "moc": {
+  "be": [
+   [15, 6, 15],
+   [7, 6, 15],
+   [7, 6, 7],
+   [15, 6, 7]
+  ],
+  "ruong": [
+   [11, 1, 8],
+   [11, 12, 5],
+   [39, 6, 9]
+  ],
+  "cua": [
+   [11, 1, 22]
+  ]
+ },
+ "kich_thuoc": [44, 25, 23]
+}

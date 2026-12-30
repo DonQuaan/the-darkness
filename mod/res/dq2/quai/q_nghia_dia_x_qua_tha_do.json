@@ -1,0 +1,17 @@
+{
+ "ma": "q_nghia_dia_x_qua_tha_do",
+ "ten": "Quạ Tha Đồ Cúng",
+ "loai": "thu_dich",
+ "vung": "nghia_dia",
+ "he": "tich",
+ "than": "parrot",
+ "chi_so": {"mau": 20, "danh": 4, "danh_phep": true, "toc": 1.2, "co": 1.2},
+ "net": [{"ma": "cap_do", "so": {"so": 2, "toc": 0.3}}, {"ma": "theo_dan", "so": {"ban_kinh": 8, "gay": 0.08}}],
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lông Quạ Ám Khói", "Đồng Xu Cúng"],
+ "y_tuong": "Nó rình túi mà mổ trúng là tha mất nguyên liệu trong người rồi bay đi, người chơi phải bỏ việc đang làm mà đuổi hạ ngay để lấy lại gấp đôi.",
+ "diem_yeu": "Thân mỏng, vài nhát là rơi; tách khỏi bầy thì mổ rất nhẹ.",
+ "noi_gap": "Trên các nấm mộ còn đồ cúng, mọi giờ"
+}

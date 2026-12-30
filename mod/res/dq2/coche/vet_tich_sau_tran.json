@@ -1,0 +1,11 @@
+{
+ "ma": "vet_tich_sau_tran",
+ "cc": "CC-109",
+ "ten": "Vết tích sau trận",
+ "nhom": "Thế giới và thời tiết",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcVetTichSauTran",
+ "so": { "song_ngay": 3, "so_quai": 8, "moi_dot": 3, "tro": 6, "tran_gio": 2 },
+ "mo_ta": "Nơi hạ boss ngoài sân mọc một đài đá tạm và còn 8 quái tàn dư trong ba ngày có người chơi. Ai dọn hết thì những người đã góp tay nhận 6 Tro canh, tối đa 2 lần mỗi giờ chơi.",
+ "cach_choi": "Xem toạ độ trong Sổ Thắp Đêm, tới chỗ đài đá và hạ hết tàn dư trước khi vết tích tan. Người không đánh boss cũng dọn được."
+}

@@ -1,0 +1,120 @@
+{
+ "ma": "long_dat_to_mach",
+ "ten": "Địa Tâm Cổ Mẫu",
+ "danh_hieu": "Tim Của Mọi Mạch Quặng",
+ "hang": "S",
+ "vung": "long_dat",
+ "he": "gai",
+ "than": "iron_golem",
+ "kieu": "BO",
+ "chi_so": {"mau": 2230, "giap": 12, "chem": 12, "chem_phep": false, "toc_do": 0.26, "co": 2.4, "so_gd": 3, "nghi": 56},
+ "nhip": "doi_pha",
+ "rgb": "FFC83D",
+ "thanh": "YELLOW",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "raw_gold_block", "lech": 1.5, "cao": -1.4, "co": 0.45},
+  {"khoi": "raw_copper_block", "lech": 1.5, "cao": -1.4, "co": 0.45},
+  {"khoi": "raw_iron_block", "lech": 1.5, "cao": -1.4, "co": 0.45},
+  {"khoi": "redstone_block", "lech": 1.5, "cao": -1.4, "co": 0.45},
+  {"khoi": "lapis_block", "lech": 1.5, "cao": -1.4, "co": 0.45},
+  {"khoi": "emerald_block", "lech": 1.5, "cao": -1.4, "co": 0.45},
+  {"khoi": "amethyst_cluster", "lech": 0.5, "cao": 0.3, "co": 0.6}
+ ],
+ "chieu": [
+  {
+   "ten": "Mạch Đập",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"tam": 18, "toc": 0.5, "so": 3, "cach": 16},
+   "dau_hieu": "Đất quanh chân bà sáng lên theo ba nhịp, mỗi nhịp đẩy một vành quặng sát sàn lan ra xa"
+  },
+  {
+   "ten": "Nanh Phiến",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"so": 5, "dai": 18, "rong": 0.9, "xoe": 30},
+   "dau_hieu": "Sàn rạn thành hình nan quạt chĩa về phía người, bụi đá bốc dọc từng vệt"
+  },
+  {
+   "ten": "Hơi Thở Lòng Đất",
+   "modun": "cuong_phong",
+   "gd": 1,
+   "di": false,
+   "st": 8,
+   "so": {"lau": 60, "luc": 0.4},
+   "dau_hieu": "Bà hít đầy ngực, bụi quặng bắt đầu trôi ngang cả sảnh về một phía"
+  },
+  {
+   "ten": "Mầm Quặng Nuôi Thân",
+   "modun": "mam_hoi_mau",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "mau": 10, "hoi": 0.006, "lau": 300},
+   "dau_hieu": "Mầm quặng trồi quanh sảnh, nối tia vào ngực bà rồi bơm máu về"
+  },
+  {
+   "ten": "Sụt Tầng",
+   "modun": "cao_thap",
+   "gd": 2,
+   "di": false,
+   "st": 12.5,
+   "so": {"dot": 3, "cao": 1.1},
+   "dau_hieu": "Nền rung: hạt đỏ sát đất thì nhảy lên, hạt tím ngang ngực thì ngồi thấp xuống"
+  },
+  {
+   "ten": "Tiếng Ru Đá",
+   "modun": "dung_yen",
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "bao": 40,
+   "so": {"kiem": 40},
+   "dau_hieu": "Tiếng ngân trầm lớn dần, một con mắt mở ra trên đầu bà tìm kẻ còn cựa quậy"
+  },
+  {
+   "ten": "Mạch Toả Vành Đá",
+   "ghep": ["tia_thang", "vanh_khuyen"],
+   "cach_tick": 30,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "dau_hieu": "Mạch chạy thành tia quanh bà, chưa tắt thì một vòng đá rộng đã khép quanh chân"
+  },
+  {
+   "ten": "Ấn Tim Mạch",
+   "modun": "ky_long_dat_to_mach",
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 12.5,
+   "so": {"mach": 7, "dap": 5, "nhip": 36},
+   "dau_hieu": "Tim đập dồn như trống, mạch vàng toả khắp sảnh còn bà bọc mình trong quặng"
+  }
+ ],
+ "cach_pha": [
+  {"ma": "dut_xich", "so": {"so": 3, "mau": 4, "choang": 80}, "loi": "Chém đứt mắt xích sáng giữa mỗi dây mạch. Đứt hết thì bà quỵ, còn dây thì bà còn hồi máu."},
+  {"ma": "lo_loi", "so": {"mo": 110, "st": 0.025, "choang": 70}, "loi": "Tim hở sáng sau lưng thì vòng ra sau mà đánh, đủ đau là bà đổ gục."}
+ ],
+ "luat_san": [{"ma": "cay_hoi", "so": {"so": 3, "hoi": 0.5}}, {"ma": "o_co", "so": {"o": 4, "nhip": 300}}],
+ "loi": {
+  "ra_mat": [
+   "Con đào sâu tới đây rồi à. Nhát cuốc nào của con mẹ cũng nghe.",
+   "Sắt trong tay con, vàng trong túi con, đều từng chảy trong người mẹ.",
+   "Lại đây, nằm cạnh tim mẹ mà ngủ một giấc dài như đá."
+  ],
+  "doi_pha": ["Đau đấy con. Nhát nào bổ vào mẹ cũng là bổ vào cả ngọn núi.", "Mẹ cho con đã quá nhiều. Giờ mẹ đòi lại.", "Nghe đi, tim mẹ đập gấp rồi. Đá không còn kiên nhẫn nữa."],
+  "thua": ["Tim chậm lại rồi. Cầm lấy đi, nhưng đừng lấy hết của núi.", "Mẹ ngủ đây. Lần sau đào, nhớ chừa cho đá một đường thở."]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Tâm Mạch Nguyên Thuỷ",
+ "y_tuong": "Mẹ quặng sống nhờ mạch. Từ giai đoạn hai, các dây mạch nối vào bà hút máu về nên phải chém đứt; tim sau lưng thỉnh thoảng hở ra, và ở đoạn cuối mỗi mạch bị đập đứt lại làm sụt một múi sàn.",
+ "noi_gap": "Sân đấu vùng lòng đất, đốt đủ bốn bệ lửa rồi chờ mạch dưới sâu đáp lời",
+ "meo": "Thấy dây mạch thì chém đứt mắt xích, thấy tim sáng thì vòng ra sau lưng, nghe tiếng ru thì đứng im."
+}

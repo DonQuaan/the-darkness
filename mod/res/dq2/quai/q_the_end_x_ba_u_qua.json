@@ -1,0 +1,18 @@
+{
+ "ma": "q_the_end_x_ba_u_qua",
+ "ten": "Bà Ủ Tử Quả",
+ "loai": "thu_dich",
+ "vung": "the_end",
+ "he": "huyet",
+ "than": "zombie_villager",
+ "chi_so": {"mau": 30, "danh": 4, "danh_phep": false, "toc": 0.95, "co": 1.0},
+ "net": [{"ma": "chua_ban", "so": {"ban_kinh": 10, "hoi": 0.06, "nhip": 60}}, {"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 11}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "7A4E8C"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Hũ Mứt Tím", "Khăn Ủ Cũ"],
+ "y_tuong": "Bà ta đứng sau và vá máu cho con đang bị thương, đánh mãi con đi đầu sẽ vô ích, phải vòng ra hạ bà ta trước.",
+ "diem_yeu": "Đòn đánh yếu; dụ đồng bọn ra cách bà ta hơn mười khối là bà ta hết giúp được.",
+ "noi_gap": "Cạnh rừng tử quả, thường đi cùng quái khác."
+}

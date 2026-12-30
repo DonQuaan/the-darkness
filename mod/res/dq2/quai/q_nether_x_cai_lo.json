@@ -1,0 +1,21 @@
+{
+ "ma": "q_nether_x_cai_lo",
+ "ten": "Cai Lò Đúc Vàng",
+ "loai": "tinh_anh",
+ "vung": "nether",
+ "he": "huyet",
+ "than": "piglin_brute",
+ "chi_so": {"mau": 90, "danh": 10, "danh_phep": false, "toc": 0.95, "co": 1.3},
+ "net": [
+  {"ma": "canh_giu", "so": {"ban_kinh": 12, "hoi": 0.02}},
+  {"ma": "goi_bay", "so": {"so": 2, "nhip": 400, "mau": 0.5}},
+  {"ma": "dung_tuong", "so": {"dai": 3, "lau": 90, "nhip": 220}}
+ ],
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Khuôn Đúc Vàng", "Chìa Lò Nung"],
+ "y_tuong": "Nó giữ khư khư cái lò, dựng tường cắt đường và yếu máu thì gọi thợ tới tiếp, người chơi phải đánh ngay tại chỗ nó canh, dồn sức lúc nó còn nửa máu rồi dọn đám thợ sau.",
+ "diem_yeu": "Kéo đi quá xa thì nó bỏ về và hồi máu, nên đừng vừa đánh vừa chạy.",
+ "noi_gap": "Lò đúc trong tàn tích pháo đài, chỗ nhiều vàng."
+}

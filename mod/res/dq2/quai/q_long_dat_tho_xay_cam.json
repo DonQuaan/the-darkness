@@ -1,0 +1,18 @@
+{
+ "ma": "q_long_dat_tho_xay_cam",
+ "ten": "Phu Xây Bịt Lối",
+ "loai": "thu_dich",
+ "vung": "long_dat",
+ "he": "gai",
+ "than": "zombie_villager",
+ "chi_so": {"mau": 32, "danh": 5, "danh_phep": false, "toc": 1.04, "co": 0.98},
+ "net": [{"ma": "dung_tuong", "so": {"dai": 3, "lau": 100, "nhip": 200}}, {"ma": "rinh_sau", "so": {"gay": 0.8, "tam": 12}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "8E8A7E"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "6E6A60"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vữa Cổ", "Gạch Phiến"],
+ "y_tuong": "Nó xây đá bịt đường và ngăn bạn với đồng đội, nên mang cúp và phá tường trước khi bị chia tách.",
+ "diem_yeu": "Lúc đang dựng tường nó đứng yên một nhịp, đánh vào lúc đó.",
+ "noi_gap": "Ngã ba hang rộng, nơi có vết xây dở."
+}

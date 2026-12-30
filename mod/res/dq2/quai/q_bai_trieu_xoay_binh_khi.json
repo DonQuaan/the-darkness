@@ -1,0 +1,22 @@
+{
+ "ma": "q_bai_trieu_xoay_binh_khi",
+ "ten": "Gió Cuốn Tàn Binh",
+ "loai": "tinh_anh",
+ "vung": "bai_trieu",
+ "he": "loi",
+ "than": "breeze",
+ "chi_so": {"mau": 84, "danh": 11, "danh_phep": true, "toc": 0.9, "co": 1.25},
+ "net": [
+  {"ma": "nem_vat", "so": {"tam": 10, "st": 4, "nhip": 80}},
+  {"ma": "day_lui", "so": {"luc": 0.9, "nhip": 80}},
+  {"ma": "nhay_cao", "so": {"luc": 0.8, "nhip": 100, "ban_kinh": 2.5}}
+ ],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Lõi Gió Sa Trường", "Lưỡi Gươm Gãy"],
+ "y_tuong": "Nó ném binh khí theo đường cong, có lúc bật cao rồi giậm xuống đẩy lùi ai đứng gần. Lách khỏi vòng đánh dấu rồi áp sát đánh.",
+ "diem_yeu": "Đứng sát chân nó thì nó không ném được.",
+ "noi_gap": "Giữa nơi chôn quân tập thể, khi trời nổi gió đêm."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_long_dat_mr_phu_cong_kip_no",
+ "ten": "Phu Cõng Kíp Nổ",
+ "loai": "thu_dich",
+ "vung": "long_dat",
+ "he": "loi",
+ "than": "zombie",
+ "chi_so": {"mau": 30, "danh": 5, "danh_phep": false, "toc": 1.0, "co": 1.08},
+ "net": [{"ma": "keo_gan", "so": {"tam": 11, "luc": 0.9, "nhip": 140}}, {"ma": "no_khi_chet", "so": {"ban_kinh": 3.5, "st": 9, "cho": 28}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "E0A020"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "9C2F1C"}, "OFFHAND": {"mon": "tnt"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Ngòi Kíp Ám Khói", "Gùi Kíp Rỗng"],
+ "y_tuong": "Sợi dây giăng ra nghĩa là hắn sắp lôi bạn vào lòng, mà trên người hắn còn nguyên mớ kíp. Nép sau cột đá cho đứt dây, và nhát chém cuối xong thì chạy khỏi vòng đỏ.",
+ "diem_yeu": "Hạ từ xa bằng cung thì kíp nổ vô hại; xác nhấp nháy một lúc mới nổ, đủ để tìm chỗ nấp.",
+ "noi_gap": "Đoạn lò có đường ray gãy và thùng gỗ vỡ."
+}

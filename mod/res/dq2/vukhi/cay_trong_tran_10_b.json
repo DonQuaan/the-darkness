@@ -1,0 +1,18 @@
+{
+ "ma": "cay_trong_tran_10_b",
+ "ten": "Khúc Trấn Hồn Nhật Thực",
+ "loai": "cay",
+ "vai": "trong_tran",
+ "bac": 10,
+ "nhanh": "b",
+ "he": "tich",
+ "nen": "goat_horn",
+ "hinh": "xercamusic:tubular_bell",
+ "danh": 27.7,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dung_nhip", "so": {"nhip": 17, "cua": 5, "cong": 0.152, "toi_da": 6}}, {"ma": "soi_sang", "so": {"he": 0.298, "lau": 152}}],
+ "mo_ta": ["Chuông đồng vang lên lúc nhật thực, từng hồi một nặng dần nếu đánh đúng nhịp.", "Tiếng trấn hồn soi rõ kẻ địch trong bóng tối cho cả đội."],
+ "nguon": {"lo_ren": "cay_trong_tran_09_b"}
+}

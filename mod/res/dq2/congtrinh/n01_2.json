@@ -1,0 +1,38 @@
+{
+ "ma": "n01_2",
+ "ten": "Lồng Móng Rễ",
+ "mat_bang": "n01",
+ "bien_the": 2,
+ "vung": "rung_dam",
+ "kieu": "hiem",
+ "tham_so": {
+  "dang": "chum",
+  "so_gai": 5,
+  "xa": 15,
+  "cao": 40,
+  "loi": 0,
+  "hang": 4
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_rung_dam_re_nga_chan",
+  "q_rung_dam_nguoi_giu_rung",
+  "q_rung_dam_dom_ma_troi",
+  "q_rung_dam_cua_gong"
+ ],
+ "viec": "Tuỳ nơi gặp: giữ vòng sáng đủ chín mươi giây, hoặc lấy ấn cũ ở chỗ sâu nhất rồi mang ra cửa trong sáu mươi giây. Quái tới thì tựa vào mảng đá đổ.",
+ "su": "Dưới đỉnh lồng có một chiếc nôi đan bằng rễ và ba cái bát còn úp. Ai đó đã đếm ngày lên chân gai, vạch cuối cùng khắc dở.",
+ "moc": {
+  "be": [
+   [18, 2, 18]
+  ],
+  "ruong": [
+   [18, 1, 7],
+   [8, 1, 15]
+  ],
+  "cua": [
+   [18, 1, 36]
+  ]
+ },
+ "kich_thuoc": [37, 41, 37]
+}

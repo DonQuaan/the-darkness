@@ -1,0 +1,75 @@
+{
+ "ma": "sa_mac_giap_cuon",
+ "ten": "Giáp Cuộn Ngàn Năm",
+ "danh_hieu": "Tảng Đá Biết Lăn",
+ "hang": "B",
+ "vung": "sa_mac",
+ "he": "huyet",
+ "than": "armadillo",
+ "kieu": "BO",
+ "chi_so": {"mau": 1050, "giap": 12, "chem": 6.5, "chem_phep": true, "toc_do": 0.26, "co": 1.9, "so_gd": 2, "nghi": 34},
+ "nhip": "don_dap",
+ "rgb": "C1592A",
+ "thanh": "RED",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "cut_red_sandstone", "lech": 0.95, "cao": 0.15, "co": 0.55},
+  {"khoi": "brown_terracotta", "lech": 0.95, "cao": -0.15, "co": 0.45},
+  {"khoi": "red_sandstone", "lech": 0.95, "cao": -0.4, "co": 0.35}
+ ],
+ "chieu": [
+  {
+   "ten": "Lăn Qua Đáy",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"lan": 2, "dai": 16, "rong": 2.0, "toc": 1.0},
+   "dau_hieu": "nó co tròn, cát ở đáy chảo rung thành một vệt thẳng"
+  },
+  {
+   "ten": "Sụt Mép Chảo",
+   "modun": "song_khep",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"tam": 14, "toc": 0.45},
+   "dau_hieu": "cát ở mép chảo chảy thành vòng rồi dồn về đáy"
+  },
+  {
+   "ten": "Vảy Văng",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 3, "toc": 0.34, "song": 90},
+   "dau_hieu": "các mép vảy hé ra cùng lúc rồi bật khỏi lưng"
+  },
+  {
+   "ten": "Đổi Hướng Lăn",
+   "modun": "lan_troi",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"lan": 3, "ban_kinh": 2.8, "dan": 28},
+   "dau_hieu": "nó vùi mình, một vệt cát cong bám theo gót người"
+  },
+  {"ten": "Duỗi Mình Quật", "modun": "do_khien", "gd": 2, "di": false, "st": 6.5, "so": {"nhat": 2, "cua": 9}, "dau_hieu": "nó dừng hết đà, duỗi mình, đuôi cong lên"}
+ ],
+ "cach_pha": [{"ma": "du_tuong", "so": {"choang": 90}, "loi": "Đứng chắn sau cột hay tường cho nó lăn tới: đâm vào đá là nó ngã ngửa, xông vào đánh!"}],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 5}}],
+ "loi": {
+  "ra_mat": [
+   "Lâu rồi không có gì đủ cứng để ta lăn qua.",
+   "(Tảng đá tròn dưới đáy chảo khẽ cựa. Cát quanh nó chảy ra thành vòng.)",
+   "Ngàn năm ta chỉ biết một đường: xuống đáy, lên mép, rồi lại xuống."
+  ],
+  "doi_pha": ["Vỏ ta đã nóng. Đà này thì không mép chảo nào giữ nổi."],
+  "thua": ["Giáp nứt. Ta mềm hơn ta nhớ.", "(Nó duỗi ra lần cuối, phơi bụng lên nắng, không cuộn lại nữa.)"]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Vảy Giáp Cổ",
+ "y_tuong": "Con tê tê đá lăn qua lăn lại trong lòng chảo, vỏ dày không ai cản nổi đà. Người chơi phải đứng sao cho giữa mình và nó có cột đá, để chính đà lăn quật nó ngã ngửa.",
+ "noi_gap": "Sân boss vùng Sa Mạc trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đừng đuổi theo nó: nấp sau tường hay cột, đợi nó lăn đâm vào đá rồi mới ra đánh."
+}

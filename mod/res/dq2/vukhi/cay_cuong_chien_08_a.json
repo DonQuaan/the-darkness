@@ -1,0 +1,18 @@
+{
+ "ma": "cay_cuong_chien_08_a",
+ "ten": "Rìu Chiến Lửa Cổ",
+ "loai": "cay",
+ "vai": "cuong_chien",
+ "bac": 8,
+ "nhanh": "a",
+ "he": "huyet",
+ "nen": "netherite_axe",
+ "hinh": "weaponmod:battleaxe.netherite",
+ "danh": 25.6,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "cuong_mau", "so": {"he": 0.619}}, {"ma": "hut_mau", "so": {"phan": 0.077, "tran": 2.705}}],
+ "mo_ta": ["Rìu chiến đen cổ, lưỡi ánh đỏ như than chưa tắt.", "Hút được máu từ mỗi nhát, có trần, nên đừng hy vọng hồi vô hạn."],
+ "nguon": {"lo_ren": "cay_cuong_chien_07_a"}
+}

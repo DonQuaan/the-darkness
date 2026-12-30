@@ -1,0 +1,19 @@
+{
+ "ma": "hut_mau",
+ "ten": "Hút Máu",
+ "loai": "vukhi",
+ "lop": "dq2vukhi.DongHutMau",
+ "so": {
+  "phan": {
+   "mac": 0.06,
+   "tu": 0.02,
+   "den": 0.12
+  },
+  "tran": {
+   "mac": 2.0,
+   "tu": 1.0,
+   "den": 4.0
+  }
+ },
+ "mo_ta": "Đánh quái thì hồi máu theo sát thương, mỗi giây chỉ hồi được có hạn."
+}

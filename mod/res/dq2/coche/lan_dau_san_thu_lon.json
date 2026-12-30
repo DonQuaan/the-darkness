@@ -1,0 +1,22 @@
+{
+ "ma": "lan_dau_san_thu_lon",
+ "cc": "CC-057",
+ "ten": "Lần dấu săn thú lớn",
+ "nhom": "Quái và sinh thái",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcLanDauSanThuLon",
+ "so": {
+  "xa_tu": 20,
+  "xa_den": 32,
+  "ti_le": 0.04,
+  "chac": 40,
+  "tran_gio": 2,
+  "mau": 80,
+  "manh_don": 1.4,
+  "tro": 8,
+  "dong": 2,
+  "hiem": 5
+ },
+ "mo_ta": "Lần theo ba dấu (vết cào, xác con mồi, tiếng gọi) để tới một con thú đầu đàn. Hạ nó được Tro Canh và Đồng Ấn, con thứ 5, 10, 15 được thêm kim cương. Tối đa 2 lần thưởng mỗi giờ chơi.",
+ "cach_choi": "Bấm Tìm dấu trong Sổ hoặc săn quái cho tới khi bắt gặp vết cào, rồi đi theo hướng và số khối hiện trên thanh đồ. Thoát game không mất dấu đang theo."
+}

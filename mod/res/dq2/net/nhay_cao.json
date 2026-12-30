@@ -1,0 +1,23 @@
+{
+ "ma": "nhay_cao",
+ "ten": "nhảy cao",
+ "lop": "dq2quai.NetNhayCao",
+ "so": {
+  "luc": {
+   "mac": 0.8,
+   "tu": 0.5,
+   "den": 1.2
+  },
+  "nhip": {
+   "mac": 100.0,
+   "tu": 60.0,
+   "den": 180.0
+  },
+  "ban_kinh": {
+   "mac": 2.5,
+   "tu": 2.0,
+   "den": 4.0
+  }
+ },
+ "mo_ta": "Bật cao rồi giậm xuống."
+}

@@ -1,0 +1,22 @@
+{
+ "ma": "mach_quang_song",
+ "cc": "CC-105",
+ "ten": "Mạch quặng sống",
+ "nhom": "Thế giới và thời tiết",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcMachQuangSong",
+ "so": {
+  "chac": 300,
+  "nghi": 12000,
+  "song": 2400,
+  "cuoc_moi_dot": 8,
+  "so_dot": 3,
+  "quai_moi_dot": 3,
+  "tran": 24,
+  "ti_le": 0.004,
+  "ti_le_quang": 0.35,
+  "ban_kinh": 8
+ },
+ "mo_ta": "Đang đào đá sâu hoặc ở Hoả Ngục, thỉnh thoảng lộ một mạch giàu trong hai phút. Đào quanh đó được thêm quặng, nhưng cứ tám nhát cuốc lại có một đợt quái kéo tới, tối đa ba đợt.",
+ "cach_choi": "Đi đào dưới sâu, thấy tia sáng báo mạch thì đào đá quanh đó thật nhanh. Nghe chuông, thấy lửa xanh là chỗ quái sắp chui ra, rút gươm chờ sẵn."
+}

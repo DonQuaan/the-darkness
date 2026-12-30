@@ -1,0 +1,21 @@
+{
+ "ma": "q_co_may_x_doc_cong",
+ "ten": "Đốc Công Lò Đúc",
+ "loai": "tinh_anh",
+ "vung": "co_may",
+ "he": "tro",
+ "than": "piglin_brute",
+ "chi_so": {"mau": 100, "danh": 11, "danh_phep": false, "toc": 0.95, "co": 1.3},
+ "net": [
+  {"ma": "giap_truoc", "so": {"chiu": 0.3, "goc": 75}},
+  {"ma": "dung_tuong", "so": {"dai": 5, "lau": 120, "nhip": 220}},
+  {"ma": "goi_bay", "so": {"so": 2, "nhip": 500, "mau": 0.5}}
+ ],
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Búa Đốc Công", "Thẻ Ca Đồng"],
+ "y_tuong": "Hắn che ngực bằng tấm sắt, dựng tường chặn đường rút và yếu máu thì gọi thêm tay chân, người chơi phải vòng ra sau và dọn sẵn chỗ lùi.",
+ "diem_yeu": "Giáp chỉ che phía trước; hắn chỉ gọi người một lần mỗi đợt.",
+ "noi_gap": "Đại xưởng đúc, chỗ bục đốc công"
+}

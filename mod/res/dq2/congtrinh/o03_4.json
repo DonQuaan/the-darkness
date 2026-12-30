@@ -1,0 +1,39 @@
+{
+ "ma": "o03_4",
+ "ten": "Cửa Tháp Ngai Cát",
+ "mat_bang": "o03",
+ "bien_the": 4,
+ "vung": "sa_mac",
+ "kieu": "di_tich",
+ "tham_so": {
+  "dang": "cua_thap",
+  "dai": 39,
+  "gian": 3,
+  "canh": 0
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_sa_mac_doc_bia",
+  "q_sa_mac_thay_cau_nang",
+  "q_sa_mac_xac_cong_muoi"
+ ],
+ "viec": "Bấm sáng năm cây đèn trong sân theo đúng thứ tự; mỗi cây bấm vào sẽ chỉ chỗ cây kế tiếp, sai thì đèn tắt hết và quái kéo tới.",
+ "su": "Quan giữ đèn không tin vào trí nhớ của ai, kể cả của mình. Ông buộc mỗi ngọn đèn nhớ đường tới đúng một ngọn sau nó, nên cứ hỏi từng ngọn rồi hãy đi tiếp.",
+ "moc": {
+  "be": [
+   [11, 1, 29],
+   [23, 1, 29],
+   [11, 1, 20],
+   [23, 1, 20],
+   [17, 1, 25]
+  ],
+  "ruong": [
+   [21, 1, 5],
+   [5, 1, 35]
+  ],
+  "cua": [
+   [17, 1, 38]
+  ]
+ },
+ "kich_thuoc": [35, 23, 39]
+}

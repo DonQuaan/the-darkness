@@ -1,0 +1,18 @@
+{
+ "ma": "doc_bien_sau_nguoi_lan",
+ "ten": "Mắt Xích Neo Cổ",
+ "loai": "doc",
+ "vai": "phong_an_su",
+ "bac": 7,
+ "nhanh": "",
+ "he": "huyet",
+ "nen": "mace",
+ "hinh": "",
+ "danh": 22.7,
+ "toc": 1.0,
+ "tam": 1.0,
+ "giap": 2,
+ "dong": [{"ma": "nhay_dap", "so": {"cao": 0.9, "ban_kinh": 4, "he": 1.2, "hoi": 160}}, {"ma": "gai_chong", "so": {"chong": 8, "he": 0.07, "lau": 140}}],
+ "mo_ta": ["Chuột phải để bật lên rồi thả neo nện xuống cả một khoảng.", "Mỗi nhát quấn thêm một vòng xích, vòng càng dày máu địch rút càng nhanh."],
+ "nguon": {"boss": "bien_sau_nguoi_lan"}
+}

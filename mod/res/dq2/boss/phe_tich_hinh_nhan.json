@@ -1,0 +1,108 @@
+{
+ "ma": "phe_tich_hinh_nhan",
+ "ten": "Hình Nhân Canh Mùa",
+ "danh_hieu": "Kẻ Đứng Giữa Đồng Không",
+ "hang": "A",
+ "vung": "phe_tich",
+ "he": "gai",
+ "than": "bogged",
+ "kieu": "BO",
+ "chi_so": {"mau": 2490, "giap": 10, "chem": 10, "chem_phep": false, "toc_do": 0.28, "co": 1.85, "so_gd": 2, "nghi": 44},
+ "nhip": "du_kich",
+ "rgb": "E0B84C",
+ "thanh": "YELLOW",
+ "mac": {
+  "HEAD": {"mon": "carved_pumpkin"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "A1887F"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "6D4C41"},
+  "FEET": {"mon": "leather_boots", "nhuom": "6D4C41"},
+  "MAINHAND": {"mon": "golden_hoe"}
+ },
+ "trang_suc": [
+  {"khoi": "hay_block", "lech": 0.8, "cao": 0.15, "co": 0.34},
+  {"khoi": "hay_block", "lech": 0.8, "cao": -0.35, "co": 0.3},
+  {"khoi": "hay_block", "lech": 0.8, "cao": 0.15, "co": 0.34}
+ ],
+ "chieu": [
+  {
+   "ten": "Áp Sát Sau Lưng",
+   "modun": "hien_sau_lung",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"lan": 1, "tam": 3},
+   "dau_hieu": "nó biến vào bụi rạ, rồi khói nổi lên ngay sau lưng bạn"
+  },
+  {
+   "ten": "Liềm Quét Ngang",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"so": 1, "toc": 0.75, "tam": 12},
+   "dau_hieu": "một vệt sáng thấp cắt ngang ngọn lúa quanh chân nó"
+  },
+  {
+   "ten": "Mắt Rỗng",
+   "modun": "quay_mat",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"goc": 55, "lau": 34},
+   "dau_hieu": "đầu bí ngẩng lên, một con mắt lớn mở dần ngay phía trên nó"
+  },
+  {
+   "ten": "Cọc Gỗ Trồi",
+   "modun": "hang_no",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"so": 9, "cach": 2, "ban_kinh": 1.5, "cach_tick": 3, "hang": 3},
+   "dau_hieu": "luống đất phồng lên thành ba hàng toả từ chân nó"
+  },
+  {
+   "ten": "Bầy Dơi Rạ",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "so": {"trong": 4, "ngoai": 15},
+   "dau_hieu": "đàn dơi bốc lên thành vành rộng quanh nó, sát chân nó thì trống"
+  },
+  {
+   "ten": "Đổi Chỗ Rơm",
+   "modun": "phan_than",
+   "gd": 2,
+   "di": false,
+   "st": 9,
+   "so": {"so": 4, "lau": 220},
+   "dau_hieu": "hình nhân giống hệt mọc thành vòng rồi cùng quay, chỉ con thật còn bó rơm lượn quanh"
+  },
+  {
+   "ten": "Chong Chóng Đuổi Quạ",
+   "ghep": ["tia_xoay", "tia_thang"],
+   "cach_tick": 40,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "dau_hieu": "hai tay rơm dang ngang quay tít, rồi những vệt cọc nắng toả thẳng"
+  }
+ ],
+ "cach_pha": [{"ma": "khac_he", "so": {"st": 0.035, "han": 270, "choang": 90}, "loi": "Rơm nó bốc sáng thì đánh bằng món hệ Tro, hoặc cầm món không có hệ mà nhảy lên chém."}],
+ "luat_san": [{"ma": "o_co", "so": {"o": 4, "nhip": 260}}],
+ "loi": {
+  "ra_mat": [
+   "Đứng im nào. Ta cũng đang đứng im mà.",
+   "Quạ không dám xuống ruộng này. Ngươi dám, vậy ngươi không phải quạ.",
+   "Nhìn ta đi, nhìn cho kỹ, đừng chớp. Ơ, chớp mất rồi kìa."
+  ],
+  "doi_pha": ["Ruộng này bao nhiêu đứa đầu bí giống ta, ngươi đếm nổi không?"],
+  "thua": ["Gió thổi rồi. Ta đổ thôi.", "Mùa này gặt muộn quá, rơm trong bụng ta mục cả rồi."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Rơm Bện Canh Mùa",
+ "y_tuong": "Hình nhân sống dậy canh ruộng: lẻn ra sau lưng, trừng mắt bắt người ta quay đi, rồi trà trộn giữa những đứa giống hệt. Đã là rơm thì sợ lửa.",
+ "noi_gap": "Sân boss vùng Phế Tích trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Rơm bốc sáng thì đánh bằng món hệ Tro, hoặc nhảy chém bằng món không có hệ; giữa đám hình nhân, đánh con còn bó rơm lượn quanh."
+}

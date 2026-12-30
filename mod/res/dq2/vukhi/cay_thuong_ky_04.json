@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thuong_ky_04",
+ "ten": "Giáo Đuốc Canh",
+ "loai": "cay",
+ "vai": "thuong_ky",
+ "bac": 4,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "iron_spear",
+ "hinh": "weaponsexpanded:iron_halberd",
+ "danh": 13.4,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "lao_chem", "so": {"xa": 5.932, "he": 1.064, "hoi": 178}}],
+ "mo_ta": ["Đầu kích có nhánh ngang, vừa đâm vừa móc, người canh đêm dùng để giữ đường."],
+ "nguon": {"lo_ren": "cay_thuong_ky_03"}
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_cuong_chien_07_a",
+ "ten": "Rìu Chiến Hồn Hoả",
+ "loai": "cay",
+ "vai": "cuong_chien",
+ "bac": 7,
+ "nhanh": "a",
+ "he": "huyet",
+ "nen": "netherite_axe",
+ "hinh": "weaponsexpanded:netherite_battleaxe",
+ "danh": 22.7,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "cuong_mau", "so": {"he": 0.59}}, {"ma": "hut_mau", "so": {"phan": 0.072, "tran": 2.568}}],
+ "mo_ta": ["Rìu netherite cháy âm ỉ, mỗi nhát chém hút một chút máu về.", "Đánh trúng thì hồi lại máu, nhưng hồi có trần nên đừng dựa vào nó."],
+ "nguon": {"lo_ren": "cay_cuong_chien_06"}
+}

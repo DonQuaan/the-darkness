@@ -1,0 +1,49 @@
+{
+ "ma": "o01_2",
+ "ten": "Đấu Trường Bốn Mùa Cỏ",
+ "mat_bang": "o01",
+ "bien_the": 2,
+ "vung": "phe_tich",
+ "kieu": "san_boss",
+ "tham_so": {
+  "ban_kinh": 22,
+  "long_san": 11,
+  "bac_khan_dai": 5,
+  "cao_bac": 2,
+  "tuong": 6,
+  "cung_sap": 80,
+  "huong_sap": [330],
+  "hinh": "tron",
+  "dai": 0,
+  "hoc": 6,
+  "thap": 0,
+  "cao_thap": 0,
+  "so_be": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_phe_tich_linh_khien_muc",
+  "q_phe_tich_rut_gach",
+  "q_phe_tich_ke_canh_suong",
+  "q_phe_tich_thiet_ky"
+ ],
+ "viec": "Đốt cả bốn bệ lửa thì kẻ giữ phế tích bước ra giữa sân; tường và hốc dưới khán đài là chỗ nấp khi nó ra đòn nặng.",
+ "su": "Vé vào cửa vẫn còn từng xấp trong hốc tường, đóng dấu cho một ngày không ai nhớ. Rêu đã ngồi kín những hàng ghế rẻ tiền nhất.",
+ "moc": {
+  "be": [
+   [27, 2, 27],
+   [17, 2, 27],
+   [17, 2, 17],
+   [27, 2, 17]
+  ],
+  "ruong": [
+   [13, 1, 10],
+   [21, 9, 3]
+  ],
+  "cua": [
+   [22, 1, 44]
+  ]
+ },
+ "kich_thuoc": [45, 20, 45]
+}

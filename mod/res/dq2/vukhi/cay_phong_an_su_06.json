@@ -1,0 +1,18 @@
+{
+ "ma": "cay_phong_an_su_06",
+ "ten": "Liềm Hoả Ấn",
+ "loai": "cay",
+ "vai": "phong_an_su",
+ "bac": 6,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "diamond_sword",
+ "hinh": "weaponsexpanded:diamond_sickle",
+ "danh": 12.6,
+ "toc": 1.6,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dong_cung", "so": {"moi": 7, "lau": 34}}],
+ "mo_ta": ["Liềm kim cương ghim ấn lửa xuống đất. Kẻ địch dừng lại như bị đóng đinh tại chỗ."],
+ "nguon": {"lo_ren": "cay_phong_an_su_05"}
+}

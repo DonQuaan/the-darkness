@@ -1,0 +1,90 @@
+{
+ "ma": "bai_trieu_gac_mat_hieu",
+ "ten": "Người Gác Vọng Lâu",
+ "danh_hieu": "Kẻ Hỏi Mật Hiệu",
+ "hang": "B",
+ "vung": "bai_trieu",
+ "he": "tich",
+ "than": "zombie",
+ "kieu": "BO",
+ "chi_so": {"mau": 1050, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.26, "co": 1.5, "so_gd": 2, "nghi": 60},
+ "nhip": "trieu_hoi",
+ "rgb": "5E35B1",
+ "thanh": "PURPLE",
+ "mac": {
+  "HEAD": {"mon": "copper_helmet"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "5E35B1"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "2E1A66"},
+  "FEET": {"mon": "leather_boots", "nhuom": "2E1A66"},
+  "MAINHAND": {"mon": "copper_spear"},
+  "OFFHAND": {"mon": "lantern"}
+ },
+ "trang_suc": [
+  {"khoi": "lantern", "lech": 0.9, "cao": 0.35, "co": 0.45},
+  {"khoi": "bell", "lech": 0.95, "cao": -0.15, "co": 0.35},
+  {"khoi": "soul_lantern", "lech": 1.0, "cao": -0.4, "co": 0.35}
+ ],
+ "chieu": [
+  {
+   "ten": "Giáo Hỏi Đường",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"nhat": 1, "cua": 12},
+   "dau_hieu": "mũi giáo hạ ngang ngực, một vạch sáng kẻ trước mặt hắn"
+  },
+  {
+   "ten": "Báo Động",
+   "modun": "goi_linh",
+   "gd": 1,
+   "di": true,
+   "st": 0,
+   "so": {"so": 2, "song": 600, "khien": 0},
+   "dau_hieu": "hắn vung đèn thành vòng, mõ treo trên lầu rung liên hồi"
+  },
+  {
+   "ten": "Tắt Mọi Đèn",
+   "modun": "mat_den",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 3, "ban_kinh": 3.5, "lau": 120},
+   "dau_hieu": "hắn úp tay lên chụp đèn, cả mặt thành tối dần"
+  },
+  {
+   "ten": "Lưới Thả Thành",
+   "modun": "vong_no",
+   "gd": 2,
+   "di": true,
+   "st": 6,
+   "so": {"ban_kinh": 2.5, "them": 2, "xa": 6},
+   "dau_hieu": "những vòng dây thừng rơi xuống quanh chân từng người rồi siết lại"
+  },
+  {
+   "ten": "Đá Lăn Mặt Thành",
+   "modun": "hang_no",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 9, "cach": 2, "ban_kinh": 2, "cach_tick": 3, "hang": 3},
+   "dau_hieu": "tiếng đá nghiến trên đầu dốc, ba vệt bụi chạy từ chân hắn ra"
+  }
+ ],
+ "cach_pha": [{"ma": "nen_tat", "so": {"so": 4, "han": 260, "choang": 80}, "loi": "Hắn thổi tắt đèn hiệu. Thắp lại đủ cả bốn trước khi hết giờ, hắn tưởng đổi gác mà đứng ngẩn!"}],
+ "luat_san": [{"ma": "troi_dem", "so": {"nhip": 800, "lau": 240}}],
+ "loi": {
+  "ra_mat": [
+   "Đứng lại! Trăng lên, triều xuống. Câu tiếp theo là gì?",
+   "Ba mươi năm rồi chưa ai đáp trúng. Ta vẫn đợi người đến đổi gác.",
+   "Không mật hiệu thì không qua thành. Luật ấy chưa ai bãi."
+  ],
+  "doi_pha": ["Đáp sai rồi! Cả vọng lâu, thả lưới, lăn đá!"],
+  "thua": ["Đèn sáng đủ bốn góc... hoá ra đến giờ đổi gác thật.", "Mật hiệu à? Ta cũng quên mất từ lâu rồi."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Thẻ Bài Canh Đêm",
+ "y_tuong": "Người gác cuối cùng của vọng lâu vẫn đợi mật hiệu đổi ca. Hắn làm tối mặt thành rồi thổi tắt đèn hiệu; ai thắp lại đủ đèn kịp giờ thì hắn tưởng người nhà đến thay gác.",
+ "noi_gap": "Sân boss vùng Bãi Triều trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đèn hiệu bị thổi tắt thì chạy đi bấm hoặc đánh cho sáng lại đủ bốn chiếc; lúc tối trời nhớ đứng cạnh đèn còn cháy."
+}

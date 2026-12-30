@@ -1,0 +1,47 @@
+{
+ "ma": "ky_the_end_long_mau",
+ "ten": "Bốn Sợi Neo",
+ "lop": "dqboss.MdKyTheEndLongMau",
+ "rieng": "the_end_long_mau",
+ "ne": "giữ đảo còn neo",
+ "vai": "giu",
+ "kieu": [
+  "BAY"
+ ],
+ "bao": 40,
+ "st": 13.0,
+ "phep": true,
+ "so": {
+  "nhip": {
+   "mac": 66.0,
+   "tu": 58.0,
+   "den": 74.0
+  },
+  "sap": {
+   "mac": 64.0,
+   "tu": 56.0,
+   "den": 70.0
+  },
+  "xa": {
+   "mac": 7.0,
+   "tu": 6.0,
+   "den": 7.2
+  },
+  "ban_kinh": {
+   "mac": 3.0,
+   "tu": 2.6,
+   "den": 3.4
+  },
+  "mau": {
+   "mac": 3.0,
+   "tu": 2.0,
+   "den": 4.0
+  },
+  "mau_boss": {
+   "mac": 0.006,
+   "tu": 0.004,
+   "den": 0.01
+  }
+ },
+ "mo_ta": "Bốn đảo neo bằng xích, rồng giật hai neo một lúc. Chém đứt mắt xích đỏ thì giữ được đảo ấy, đảo kia sập. Mỗi đảo cho một lợi thế: vách chắn gió, cột nhảy, suối hồi máu, nỏ bắn rồng. Rồi cả trời sập, chỉ đảo còn neo mới yên. Giữ được đảo ở cả hai đợt thì xích quật rồng ngã xuống."
+}

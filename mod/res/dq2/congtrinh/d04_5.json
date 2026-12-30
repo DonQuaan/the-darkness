@@ -1,0 +1,50 @@
+{
+ "ma": "d04_5",
+ "ten": "Gò Đôi Thợ Mỏ",
+ "mat_bang": "d04",
+ "bien_the": 5,
+ "vung": "long_dat",
+ "kieu": "bia",
+ "tham_so": {
+  "hinh": "kep",
+  "me": "roi",
+  "co": 22,
+  "cao": 15,
+  "phong": [-4, -3],
+  "phong_co": 2,
+  "sap": [
+   "east",
+   2
+  ],
+  "so_be": 0,
+  "so_bia": 4,
+  "ruong": 3,
+  "hang": 3,
+  "phu": "mai"
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_long_dat_tho_xay_cam",
+  "q_long_dat_chong_lo",
+  "q_long_dat_bong_khi_mo"
+ ],
+ "viec": "Tìm bốn tấm bia trong hai nấm mộ thông nhau và đọc đủ để nối lại ca làm cuối của hai người thợ.",
+ "su": "Chiếc đèn mỏ bên nấm cao đã cạn dầu, chiếc bên nấm thấp còn đầy và chưa ai châm. Hai cây cuốc gác chéo lên nhau, cán mòn đúng một chỗ. Sổ chấm công dừng ở một ngày có hai tên. Phía dưới tên thứ hai, ai đó viết thêm: tôi quay lại tìm anh.",
+ "moc": {
+  "ruong": [
+   [9, 1, 7],
+   [40, 1, 19],
+   [15, 1, 11]
+  ],
+  "cua": [
+   [21, 1, 32]
+  ],
+  "bia": [
+   [36, 1, 28],
+   [3, 1, 10],
+   [24, 1, 13],
+   [9, 1, 22]
+  ]
+ },
+ "kich_thuoc": [44, 25, 33]
+}

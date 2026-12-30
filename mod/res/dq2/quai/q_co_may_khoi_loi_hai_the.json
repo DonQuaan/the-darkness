@@ -1,0 +1,18 @@
+{
+ "ma": "q_co_may_khoi_loi_hai_the",
+ "ten": "Khôi Lỗi Hai Thế",
+ "loai": "thu_dich",
+ "vung": "co_may",
+ "he": "huyet",
+ "than": "vindicator",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": false, "toc": 0.97, "co": 1.14},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.35, "goc": 70}}, {"ma": "day_lui", "so": {"luc": 0.9, "nhip": 80}}],
+ "mac": {"CHEST": {"mon": "leather_chestplate", "nhuom": "3E6B4F"}, "HEAD": {"mon": "leather_helmet", "nhuom": "3E6B4F"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lá Sắt Cổ", "Đinh Tán Gỉ"],
+ "y_tuong": "Nó giơ khiên đứng chắn trước mặt, đòn từ phía trước bị giảm mạnh, và mỗi cú đánh trúng đều hất người lùi xa. Phải vòng ra hai bên hoặc sau lưng mà đánh.",
+ "diem_yeu": "Khiên chỉ chặn đòn từ phía trước, một đòn từ sau lưng sẽ trúng đủ.",
+ "noi_gap": "Hành lang hẹp của pháo đài đổ"
+}

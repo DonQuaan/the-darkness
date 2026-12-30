@@ -1,0 +1,43 @@
+{
+ "ma": "d01_2",
+ "ten": "Vòng Đá Gọi Tên",
+ "mat_bang": "d01",
+ "bien_the": 2,
+ "vung": "nghia_dia",
+ "kieu": "di_tich",
+ "tham_so": {
+  "so_do": "xoan",
+  "vong": 2,
+  "tru": 30,
+  "do": [7, 19],
+  "ban_kinh": 21,
+  "cao": 15,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_nghia_dia_muon_den",
+  "q_nghia_dia_trap_khoi",
+  "q_nghia_dia_diem_binh",
+  "q_nghia_dia_cong_binh_dao_ham"
+ ],
+ "viec": "Đi theo dải đá xoắn, thắp năm ngọn đèn đúng thứ tự. Mỗi ngọn sáng cho biết ngọn kế nằm đâu, sai một ngọn là tắt hết.",
+ "su": "Dọc dải đá có năm cái đế đèn, mỗi đế kèm một đôi dép cỏ quay mũi về một hướng khác. Ai thắp lại phải đi đúng lối người trước đã đi: nhìn ngọn vừa sáng rồi mới bước tiếp.",
+ "moc": {
+  "be": [
+   [8, 1, 27],
+   [19, 1, 11],
+   [32, 1, 25],
+   [18, 1, 26],
+   [25, 1, 20]
+  ],
+  "ruong": [
+   [23, 1, 21],
+   [9, 1, 18]
+  ],
+  "cua": [
+   [23, 1, 46]
+  ]
+ },
+ "kich_thuoc": [47, 22, 47]
+}

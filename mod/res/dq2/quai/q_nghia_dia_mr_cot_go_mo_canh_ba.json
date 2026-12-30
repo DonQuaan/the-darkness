@@ -1,0 +1,23 @@
+{
+ "ma": "q_nghia_dia_mr_cot_go_mo_canh_ba",
+ "ten": "Cốt Gõ Mõ Canh Ba",
+ "loai": "thu_dich",
+ "vung": "nghia_dia",
+ "he": "loi",
+ "than": "skeleton",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 1.0, "co": 1.0},
+ "net": [{"ma": "manh_dem", "so": {"gay": 0.45, "toc": 0.2}}, {"ma": "goi_bay", "so": {"so": 2, "nhip": 480, "mau": 0.55}}],
+ "mac": {
+  "MAINHAND": {"mon": "stick"},
+  "OFFHAND": {"mon": "bamboo"},
+  "HEAD": {"mon": "leather_helmet", "nhuom": "C0392B"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "D9A441"}
+ },
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mõ Tre Nứt", "Dùi Gõ Mòn"],
+ "y_tuong": "Đêm xuống, nó vung dùi đánh mạnh và nhanh hơn hẳn; máu vơi gần nửa thì đứng lại gõ mõ réo hai bộ xương nữa tới. Đã đánh thì đánh cho dứt, chưa đủ sức thì lánh đi đợi sáng.",
+ "diem_yeu": "Hồi mõ dài hơn một giây, hạ nó trong lúc đó thì không ai đến. Ban ngày nó mất phần sức mạnh thêm.",
+ "noi_gap": "Lối đi giữa hai hàng bia, chỗ cây cối um tùm."
+}

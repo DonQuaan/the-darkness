@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hoi",
+ "ten": "Cây Hồi",
+ "lop": "dqboss.LsCayHoi",
+ "so": {
+  "so": {
+   "mac": 2.0,
+   "tu": 1.0,
+   "den": 4.0
+  },
+  "hoi": {
+   "mac": 0.5,
+   "tu": 0.25,
+   "den": 1.0
+  }
+ },
+ "mo_ta": "Cây hồi máu cho ai đứng gần, kể cả boss. Chém 4 nhát thì cây héo 30 giây."
+}

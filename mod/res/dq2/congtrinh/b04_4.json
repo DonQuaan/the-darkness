@@ -1,0 +1,55 @@
+{
+ "ma": "b04_4",
+ "ten": "Kho Sáu Nhánh Chờ Triều",
+ "mat_bang": "b04",
+ "bien_the": 4,
+ "vung": "bai_trieu",
+ "kieu": "san_boss",
+ "tham_so": {
+  "loi": "tron",
+  "nua": 11,
+  "cao": 6,
+  "dinh": "lom",
+  "do_vui": 4,
+  "so_canh": 6,
+  "san": 0,
+  "so_be": 4,
+  "hang": 3,
+  "canh": [
+   [0, 22, 2, 3, 0, 0, 0],
+   [60, 22, 2, 9, 0, 0, 0],
+   [120, 22, 2, 3, 0, 0, 0],
+   [180, 22, 2, 9, 0, 0, 0],
+   [240, 22, 2, 3, 0, 0, 0],
+   [300, 22, 2, 9, 0, 0, 0]
+  ]
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_bai_trieu_cam_coc",
+  "q_bai_trieu_phong_hoa",
+  "q_bai_trieu_ganh_trieu",
+  "q_bai_trieu_rong_quan"
+ ],
+ "viec": "Đốt bốn bệ lửa trong lòng kho để gọi chủ tướng bãi triều; sáu nhánh kho là chỗ lùi khi cần thở.",
+ "su": "Vỏ hà bám đến lưng tường rồi dừng thành một vạch thẳng. Phía trên vạch, có người đã khắc ba mươi nét đếm ngày chờ nước xuống.",
+ "moc": {
+  "be": [
+   [26, 1, 24],
+   [18, 1, 24],
+   [18, 1, 16],
+   [26, 1, 16]
+  ],
+  "ruong": [
+   [12, 1, 3],
+   [42, 1, 20],
+   [32, 1, 37],
+   [32, 1, 3]
+  ],
+  "cua": [
+   [22, 5, 39]
+  ]
+ },
+ "kich_thuoc": [45, 16, 42],
+ "chim": 4
+}

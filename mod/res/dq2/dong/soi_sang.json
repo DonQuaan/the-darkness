@@ -1,0 +1,19 @@
+{
+ "ma": "soi_sang",
+ "ten": "Soi Sáng",
+ "loai": "vukhi",
+ "lop": "dq2vukhi.DongSoiSang",
+ "so": {
+  "he": {
+   "mac": 0.2,
+   "tu": 0.1,
+   "den": 0.4
+  },
+  "lau": {
+   "mac": 100.0,
+   "tu": 60.0,
+   "den": 200.0
+  }
+ },
+ "mo_ta": "Mục tiêu bị soi thì cả đội đánh đau hơn, và lộ hình."
+}

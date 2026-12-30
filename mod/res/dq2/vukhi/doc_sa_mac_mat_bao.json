@@ -1,0 +1,18 @@
+{
+ "ma": "doc_sa_mac_mat_bao",
+ "ten": "Thương Lõi Gió Đỏ",
+ "loai": "doc",
+ "vai": "thuong_ky",
+ "bac": 8,
+ "nhanh": "",
+ "he": "loi",
+ "nen": "netherite_spear",
+ "hinh": "",
+ "danh": 23.3,
+ "toc": 1.1,
+ "tam": 0.5,
+ "giap": 0,
+ "dong": [{"ma": "lao_chem", "so": {"xa": 8, "he": 0.8, "hoi": 90}}, {"ma": "day_set", "so": {"so": 3, "he": 0.25, "tam": 4, "nhip": 25}}],
+ "mo_ta": ["Lách vào tâm đàn bằng một cú lướt, rồi để sét đỏ nhảy quanh.", "Lướt ra ngay trước khi vòng vây khép lại."],
+ "nguon": {"boss": "sa_mac_mat_bao"}
+}

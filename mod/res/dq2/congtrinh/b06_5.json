@@ -1,0 +1,38 @@
+{
+ "ma": "b06_5",
+ "ten": "Xưởng Đúc Chìm Máng Cạn",
+ "mat_bang": "b06",
+ "bien_the": 5,
+ "vung": "bien_sau",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "xuong",
+  "cau": 2,
+  "vanh": "ho",
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_bien_sau_cua_rong",
+  "q_bien_sau_phu_neo",
+  "q_bien_sau_rac_rong",
+  "q_bien_sau_ho_ve_den"
+ ],
+ "viec": "Dọn sạch ba lượt quái biển trong xưởng, lượt cuối có tinh anh; kéo chúng dọc máng đúc và dùng khuôn cũ che lưng.",
+ "su": "Nước tràn vào giữa mẻ đồng và nuốt tắt cả xưởng. Mỏ neo đúc dở còn nằm trong máng, chỉ có một ngạnh.",
+ "moc": {
+  "be": [
+   [31, 2, 9],
+   [31, 2, 17]
+  ],
+  "ruong": [
+   [5, 2, 13],
+   [39, 2, 8]
+  ],
+  "cua": [
+   [29, 2, 26]
+  ]
+ },
+ "kich_thuoc": [47, 29, 27],
+ "chim": 1
+}

@@ -1,0 +1,16 @@
+{
+ "ma": "thu_phong_chep_chien_tich",
+ "cc": "CC-193",
+ "ten": "Thư phòng chép chiến tích",
+ "nhom": "Nghỉ ngơi và đời sống",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcThuPhongChepChienTich",
+ "so": {
+  "gan_buc": 4,
+  "giay": 30,
+  "moc": 5,
+  "tro": 10
+ },
+ "mo_ta": "Chép sách về boss đã hạ ở cạnh bục đọc sách, đọc trước trận thì lời chỉ cách phá hiện lại khi đứng gần boss ấy.",
+ "cach_choi": "Đặt bục đọc sách, mang giấy và túi mực, mở trang Thư phòng trong Sổ Thắp Đêm để chép. Trước khi đánh lại, bấm Đọc ở cuốn của boss đó."
+}

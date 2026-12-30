@@ -1,0 +1,18 @@
+{
+ "ma": "q_rung_dam_cua_gong",
+ "ten": "Rùa Kìm Sắt",
+ "loai": "thu_dich",
+ "vung": "rung_dam",
+ "he": "huyet",
+ "than": "turtle",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": true, "toc": 1.18, "co": 1.14},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.02}}, {"ma": "day_lui", "so": {"luc": 0.9, "nhip": 80}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mai Rỉ Sét"],
+ "y_tuong": "Nó giữ lối rễ đước, mỗi cú đánh hất người lùi xuống nước. Hãy đợi nó vừa đánh xong rồi mới tiến vào, lúc ấy nó còn đang chờ nhịp.",
+ "diem_yeu": "Cú quật nào cũng phải lấy đà trước, lùi ra hoặc giơ khiên là thoát.",
+ "noi_gap": "Lối đi giữa rễ đước ở rừng ngập mặn."
+}

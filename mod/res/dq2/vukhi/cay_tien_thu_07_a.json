@@ -1,0 +1,18 @@
+{
+ "ma": "cay_tien_thu_07_a",
+ "ten": "Trường Cung Hồn Hoả",
+ "loai": "cay",
+ "vai": "tien_thu",
+ "bac": 7,
+ "nhanh": "a",
+ "he": "quang",
+ "nen": "bow",
+ "hinh": "xercatools:ender_bow",
+ "danh": 22.8,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "phan_doi", "so": {"he": 0.561, "tam": 5.091}}, {"ma": "mua_ten", "so": {"so": 10, "he": 0.292, "hoi": 264}}],
+ "mo_ta": ["Trường cung hồn hoả, dây cháy âm ỉ, tên bắn ra vẽ một đường cong nóng hổi."],
+ "nguon": {"lo_ren": "cay_tien_thu_06"}
+}

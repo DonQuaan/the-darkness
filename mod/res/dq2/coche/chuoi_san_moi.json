@@ -1,0 +1,16 @@
+{
+ "ma": "chuoi_san_moi",
+ "cc": "CC-061",
+ "ten": "Chuỗi săn mồi",
+ "nhom": "Quái và sinh thái",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcChuoiSanMoi",
+ "so": {
+  "gan": 10,
+  "toi_da": 3,
+  "thuong": 1,
+  "tran": 20
+ },
+ "mo_ta": "Bốn bầy săn nhau theo vòng: xác sống săn nhện và bọ, nhện và bọ săn bộ xương, bộ xương săn thú hoang, thú hoang săn xác sống. Con đang đuổi bạn tới gần con mồi hay kẻ săn nó thì hai con quay sang cắn nhau.",
+ "cach_choi": "Để quái đuổi theo rồi dẫn nó tới gần bầy trong cùng chuỗi săn. Khi chúng lao vào nhau, tự tay hạ một con trong cuộc để lấy Tro Canh. Xem vòng săn trong Sổ Thắp Đêm."
+}

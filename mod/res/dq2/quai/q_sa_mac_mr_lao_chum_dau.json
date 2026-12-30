@@ -1,0 +1,22 @@
+{
+ "ma": "q_sa_mac_mr_lao_chum_dau",
+ "ten": "Lão Ôm Chum Dầu",
+ "loai": "tinh_anh",
+ "vung": "sa_mac",
+ "he": "tro",
+ "than": "husk",
+ "chi_so": {"mau": 90, "danh": 10, "danh_phep": false, "toc": 0.8, "co": 1.5},
+ "net": [
+  {"ma": "no_khi_chet", "so": {"ban_kinh": 5, "st": 12, "cho": 34}},
+  {"ma": "nhay_cao", "so": {"luc": 0.7, "nhip": 140, "ban_kinh": 3.5}},
+  {"ma": "day_lui", "so": {"luc": 1.1, "nhip": 120}}
+ ],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "D2601A"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "3A2416"}, "MAINHAND": {"mon": "decorated_pot"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Nút Chum Bịt Sáp", "Đáy Chum Ám Khói"],
+ "y_tuong": "Còn sống thì lão giậm và quật chum hất người: bước khỏi vòng đỏ, lùi hoặc giơ khiên khi lão lấy đà. Gục xuống thì chum dầu nổ rất rộng, nên chém nhát chót xong phải chạy ngay, hoặc kết liễu bằng cung.",
+ "diem_yeu": "Vòng đỏ nhấp nháy gần hai giây rồi chum mới nổ, đủ để chạy ra ngoài hoặc nấp sau tường cao quá đầu.",
+ "noi_gap": "Kho dầu vùi nửa trong cát cạnh phế đài."
+}

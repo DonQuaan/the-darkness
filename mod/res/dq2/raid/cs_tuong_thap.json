@@ -1,0 +1,15 @@
+{
+ "ma": "cs_tuong_thap",
+ "ten": "Tường Thấp",
+ "kieu": "cong_su",
+ "mo_ta": "Dải 5 ô chắn ngang, quái không nhảy qua được. Dựng chắn trước cửa quái ra, chừa vài bước, để dồn chúng vào một lối rồi bắn qua đầu tường.",
+ "mon": "minecraft:cobblestone_wall",
+ "khoi": [
+  "cobblestone_wall"
+ ],
+ "so": {
+  "gia": 6,
+  "mau": 120,
+  "dai": 5
+ }
+}

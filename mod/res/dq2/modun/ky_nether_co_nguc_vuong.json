@@ -1,0 +1,32 @@
+{
+ "ma": "ky_nether_co_nguc_vuong",
+ "ten": "Bảy Khoá",
+ "lop": "dqboss.MdKyNetherCoNgucVuong",
+ "rieng": "nether_co_nguc_vuong",
+ "ne": "dụ đòn vỡ khoá",
+ "vai": "khong",
+ "kieu": [
+  "BO"
+ ],
+ "bao": 40,
+ "st": 13.0,
+ "phep": false,
+ "so": {
+  "nhat": {
+   "mac": 7.0,
+   "tu": 7.0,
+   "den": 8.0
+  },
+  "nhip": {
+   "mac": 28.0,
+   "tu": 27.0,
+   "den": 32.0
+  },
+  "rong": {
+   "mac": 0.9,
+   "tu": 0.7,
+   "den": 1.3
+  }
+ },
+ "mo_ta": "Bảy ổ khoá sáng giữ cho boss bất hoại. Dụ xích của nó quất trúng khoá rồi bước ngang; vỡ đủ bảy thì nó khuỵu."
+}

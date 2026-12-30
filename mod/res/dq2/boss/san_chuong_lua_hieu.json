@@ -1,0 +1,171 @@
+{
+ "ma": "san_chuong_lua_hieu",
+ "ten": "Kẻ Giữ Lửa Hiệu",
+ "danh_hieu": "Người Thắp Đài Báo Giặc",
+ "hang": "B",
+ "vung": "san_chuong",
+ "he": "tro",
+ "than": "blaze",
+ "kieu": "BAY",
+ "chi_so": {
+  "mau": 1000,
+  "giap": 8,
+  "chem": 8,
+  "chem_phep": false,
+  "toc_do": 0.27,
+  "co": 1.65,
+  "so_gd": 2,
+  "nghi": 60
+ },
+ "nhip": "trieu_hoi",
+ "rgb": "FF7A2F",
+ "thanh": "RED",
+ "mac": {},
+ "trang_suc": [
+  {
+   "khoi": "campfire",
+   "lech": 1.05,
+   "cao": 0.55,
+   "co": 0.5
+  },
+  {
+   "khoi": "magma_block",
+   "lech": 0.95,
+   "cao": -0.15,
+   "co": 0.3
+  },
+  {
+   "khoi": "magma_block",
+   "lech": 0.95,
+   "cao": -0.15,
+   "co": 0.3
+  },
+  {
+   "khoi": "lantern",
+   "lech": 1.0,
+   "cao": -0.4,
+   "co": 0.35
+  }
+ ],
+ "chieu": [
+  {
+   "ten": "Tàn Lửa Quấn Chân",
+   "modun": "day_troi",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {
+    "so": 1,
+    "mau": 3,
+    "lau": 90
+   },
+   "dau_hieu": "nó hạ thấp, tàn lửa rơi thành vòng xích dưới chân một người"
+  },
+  {
+   "ten": "Đài Phụt Cháy",
+   "modun": "bo_nhao",
+   "gd": 1,
+   "di": false,
+   "st": 11.0,
+   "so": {
+    "lan": 1,
+    "ban_kinh": 3.5,
+    "dau_dat": 50
+   },
+   "dau_hieu": "nó vút lên, bóng lửa in dưới chân một người rồi đứng yên"
+  },
+  {
+   "ten": "Ba Que Than",
+   "modun": "ban_loat",
+   "gd": 1,
+   "di": false,
+   "st": 7.5,
+   "so": {
+    "so": 3,
+    "toc": 0.8,
+    "dot": 3,
+    "xoe": 30
+   },
+   "dau_hieu": "ba que lửa quanh người nó quay nhanh dần"
+  },
+  {
+   "ten": "Than Rơi Kín Sân",
+   "modun": "an_toan",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {
+    "so": 2,
+    "ban_kinh": 2.5
+   },
+   "dau_hieu": "cả sân ửng đỏ, chỉ vài vòng sáng còn mát"
+  },
+  {
+   "ten": "Vành Lửa Canh",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {
+    "trong": 4,
+    "ngoai": 14
+   },
+   "dau_hieu": "vòng tàn đỏ vẽ cách nó một quãng"
+  },
+  {
+   "ten": "Hiệu Lửa Gọi Quân",
+   "modun": "goi_linh",
+   "gd": 2,
+   "di": true,
+   "st": 0.0,
+   "so": {
+    "so": 3,
+    "song": 600,
+    "khien": 0
+   },
+   "dau_hieu": "nó rú dài, khói hiệu dựng thành cột và quân ở xa đổ tới"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "pha_vat",
+   "so": {
+    "so": 3,
+    "mau": 10,
+    "choang": 100
+   },
+   "loi": "Mấy đài hiệu đang đỡ bớt đòn cho nó. Đập vỡ hết là nó choáng!"
+  }
+ ],
+ "luat_san": [
+  {
+   "ma": "troi_dem",
+   "so": {
+    "nhip": 800,
+    "lau": 240
+   }
+  }
+ ],
+ "loi": {
+  "ra_mat": [
+   "Giặc tới! Đài một, đài hai, đài ba, cháy lên!",
+   "Ta canh đêm này lâu đến quên tên chủ tướng, chỉ nhớ phải châm lửa.",
+   "Ai dập đài là giặc. Luật gác chỉ có thế."
+  ],
+  "doi_pha": [
+   "Một đài tắt thì ta thắp mười. Gọi viện binh!"
+  ],
+  "thua": [
+   "Hết lửa rồi... canh ba đêm nay ai báo cho thành.",
+   "Thôi, đốt hộ ta một ngọn nhỏ, cho quân về còn thấy đường."
+  ]
+ },
+ "thuong": {
+  "than_hon": 3,
+  "tro_canh": 22
+ },
+ "ky_vat": "Than Hiệu Đỏ",
+ "y_tuong": "Ba đài hiệu quanh sân nuôi lửa cho trùm, nó hồi bớt đòn đánh; người chơi chia sức giữa dập đài, né bổ nhào và dọn viện binh trong đêm.",
+ "noi_gap": "Sân boss vùng Sân Chuông trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Còn đài hiệu nào đứng thì nó còn được đỡ bớt đòn, đập đủ cả ba cái thì nó choáng."
+}

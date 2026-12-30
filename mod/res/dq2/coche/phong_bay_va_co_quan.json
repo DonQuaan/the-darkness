@@ -1,0 +1,16 @@
+{
+ "ma": "phong_bay_va_co_quan",
+ "cc": "CC-113",
+ "ten": "Phòng bẫy và cơ quan",
+ "nhom": "Khám phá và công trình",
+ "loai": "du_lieu",
+ "lop": "dq2coche.CcPhongBayVaCoQuan",
+ "so": {
+  "thuong": 8,
+  "ngoc": 3,
+  "tran": 4,
+  "song": 3600
+ },
+ "mo_ta": "Mỗi công trình giấu một cơ quan tạm: đèn theo thứ tự, bàn cân đúng số món hoặc ba bia rơm. Giải xong được Tro Canh và ngọc lục bảo riêng, mỗi người một lần ở mỗi công trình.",
+ "cach_choi": "Vào một công trình, mở Sổ Thắp Đêm, trang Phòng bẫy và cơ quan, bấm Dựng cơ quan rồi làm theo gợi ý: bấm đèn đúng thứ tự (sai thì đèn nháy lại), cân đúng số món hoặc bắn trúng ba bia."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_long_dat_mr_cai_chuong_doi_ca",
+ "ten": "Cai Chuông Đổi Ca",
+ "loai": "thu_dich",
+ "vung": "long_dat",
+ "he": "gai",
+ "than": "zombie_villager",
+ "chi_so": {"mau": 32, "danh": 5, "danh_phep": false, "toc": 0.92, "co": 1.05},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 9, "hoi": 0.03}}, {"ma": "goi_bay", "so": {"so": 3, "nhip": 600, "mau": 0.65}}],
+ "mac": {"HEAD": {"mon": "golden_helmet"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "2F5D8C"}, "MAINHAND": {"mon": "bell"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Dùi Chuông Đổi Ca", "Sổ Chấm Công Mốc"],
+ "y_tuong": "Mất chừng một phần ba máu là ông ta đứng lại hô cả ca dậy, còn ai dụ ông ra xa thì ông quay về chỗ cũ mà liền da. Để dành đòn mạnh cho lúc ông hô, đã đánh thì đánh một mạch.",
+ "diem_yeu": "Đang hô thì ông đứng chôn chân chừng một giây; hạ được ngay nhịp ấy là không ai tới.",
+ "noi_gap": "Lán nghỉ dưới hầm, cạnh chiếc chuông treo đã xanh rỉ."
+}

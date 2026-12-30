@@ -1,0 +1,124 @@
+{
+ "ma": "phe_tich_vua_vo_tang",
+ "ten": "Đế Vương Vô Táng",
+ "danh_hieu": "Kẻ Chưa Được Nằm Yên",
+ "hang": "S",
+ "vung": "phe_tich",
+ "he": "tich",
+ "than": "wither_skeleton",
+ "kieu": "BO",
+ "chi_so": {"mau": 2380, "giap": 13, "chem": 12, "chem_phep": false, "toc_do": 0.24, "co": 2.5, "so_gd": 3, "nghi": 74},
+ "nhip": "cham_nang",
+ "rgb": "9575CD",
+ "thanh": "PURPLE",
+ "mac": {
+  "HEAD": {"mon": "golden_helmet"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "4A148C", "vien": ["gold", "silence"]},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "311B92", "vien": ["gold", "silence"]},
+  "FEET": {"mon": "golden_boots"},
+  "MAINHAND": {"mon": "golden_sword"}
+ },
+ "trang_suc": [
+  {"khoi": "gold_block", "lech": 0.85, "cao": 0.55, "co": 0.24},
+  {"khoi": "crying_obsidian", "lech": 1.1, "cao": -0.3, "co": 0.38},
+  {"khoi": "gold_block", "lech": 0.85, "cao": 0.55, "co": 0.24},
+  {"khoi": "chiseled_stone_bricks", "lech": 1.1, "cao": -0.3, "co": 0.38}
+ ],
+ "chieu": [
+  {
+   "ten": "Kiếm Triều Cũ",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 14,
+   "bao": 36,
+   "so": {"nhat": 2, "cua": 9},
+   "dau_hieu": "lưỡi kiếm kéo lê trên đá toé lửa rồi nhấc ngang vai, chuông reo là lúc nó chém"
+  },
+  {
+   "ten": "Bia Mộ Trồi",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "bao": 30,
+   "so": {"so": 8, "cach": 2.2, "ban_kinh": 1.8, "cach_tick": 5, "hang": 3},
+   "dau_hieu": "đất nứt thành ba hàng vòng chạy từ chân nó về phía bạn, bia đá sắp đội lên"
+  },
+  {
+   "ten": "Lệnh Bồi Táng",
+   "modun": "bom_gan",
+   "gd": 1,
+   "di": false,
+   "st": 12.5,
+   "so": {"so": 2, "ban_kinh": 5},
+   "dau_hieu": "vòng khói khoá quanh người bị chỉ mặt, thanh đồ đếm từng giây"
+  },
+  {
+   "ten": "Quét Long Bào",
+   "modun": "song_khep",
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "so": {"tam": 18, "toc": 0.42},
+   "dau_hieu": "vạt long bào trải ra tận rìa sân rồi quật ngược vào giữa, cao ngang đầu gối"
+  },
+  {
+   "ten": "Ánh Mắt Đế Vương",
+   "modun": "quay_mat",
+   "gd": 2,
+   "di": false,
+   "st": 12.5,
+   "so": {"goc": 65, "lau": 26},
+   "dau_hieu": "con mắt lớn mở dần trên vương miện, hai hốc mắt cháy trắng"
+  },
+  {
+   "ten": "Cấm Vệ Hồi Sinh",
+   "modun": "he_khien",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 2, "lau": 360},
+   "dau_hieu": "giáo gỉ quanh sân rung bần bật, cấm vệ đội đất đứng dậy vây quanh ngài"
+  },
+  {
+   "ten": "Huyệt Gọi Tên Trẫm",
+   "modun": "ky_phe_tich_vua_vo_tang",
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 14,
+   "so": {"so": 4, "nhip": 52, "tam_no": 3.6, "toc": 0.19, "nhat": 3, "mau_boss": 0.028},
+   "dau_hieu": "bốn huyệt và hai mảnh bia trồi lên quanh ngài, mỗi huyệt một màu lửa một màu đá"
+  },
+  {
+   "ten": "Thiết Triều Nửa Đêm",
+   "ghep": ["vong_no", "song_khep"],
+   "cach_tick": 24,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 14,
+   "dau_hieu": "dưới chân bạn hiện vòng tròn, cùng lúc đó long bào trải ra tận rìa sân"
+  }
+ ],
+ "cach_pha": [
+  {"ma": "pha_vat", "so": {"so": 3, "mau": 12, "choang": 80}, "loi": "Ba tế đàn thờ hờ đang đỡ đòn cho ngài. Đập vỡ hết là ngài choáng."},
+  {"ma": "do_khien_dung", "so": {"so": 3, "choang": 100}, "loi": "Đỡ khiên liền ba đòn thì kiếm gãy. Không có khiên thì đánh trúng ngài ngay lúc ngài vừa ra chiêu."}
+ ],
+ "luat_san": [{"ma": "xac_linh", "so": {"st": 0.012}}, {"ma": "goc_khuat", "so": {"so": 5}}],
+ "loi": {
+  "ra_mat": [
+   "Trẫm băng hà đã ba đời, vậy mà chưa ai đắp cho nắm đất.",
+   "Kẻ kia, thấy vua mà lưng còn thẳng thế à?",
+   "Sử quan chép trẫm đang yên nghỉ trong lăng. Sử quan chép bậy."
+  ],
+  "doi_pha": ["Cấm vệ đâu! Dậy cả đi, buổi chầu chưa tan.", "Ngai đã mục, ấn đã sứt, nhưng khẩu dụ của trẫm vẫn còn nguyên."],
+  "thua": ["Đúng chỗ này rồi. Lấp đất cho nhẹ tay.", "Bãi triều. Lần này là bãi thật."]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Ngọc Ấn Vô Táng",
+ "y_tuong": "Vị vua chưa được an táng vẫn giữ thói thiết triều: cấm vệ che chắn, long bào quật, mắt vua không cho ai nhìn. Đòn quyết định là đọc bia tìm đúng huyệt rồi dụ ngài bước vào.",
+ "noi_gap": "Sân boss vùng Phế Tích trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đọc hai mảnh bia để biết màu lửa và màu đá, mở đúng huyệt rồi đứng sau huyệt cho ngài bước vào."
+}

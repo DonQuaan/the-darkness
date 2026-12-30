@@ -1,0 +1,38 @@
+{
+ "ma": "y03_6",
+ "ten": "Vườn Xoắn Ghi Tên",
+ "mat_bang": "y03",
+ "bien_the": 6,
+ "vung": "nghia_dia",
+ "kieu": "bia",
+ "tham_so": {
+  "so_do": "xoan",
+  "so_tang": 8,
+  "lech": 11,
+  "cao_tang": 3
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_nghia_dia_muon_xuong",
+  "q_nghia_dia_linh_chet_tro_day",
+  "q_nghia_dia_co_thuc_quan"
+ ],
+ "viec": "Theo vườn xoắn đi lên, đọc đủ bốn tấm bia để biết chuyện người làm vườn đã trồng hoa cho ai.",
+ "su": "Tấm thấp nhất ghi: tám bậc vườn, mỗi bậc một người đi lính không về. Người trồng leo lên tưới từng bậc theo thứ tự tên, không bỏ sót ai. Đến bậc thứ tám thì cuốc bị bỏ lại, lưỡi còn dính đất ướt. Hạt giống gói trong khăn vẫn đề một cái tên chưa khắc vào đá.",
+ "moc": {
+  "ruong": [
+   [30, 25, 24],
+   [3, 1, 3]
+  ],
+  "cua": [
+   [18, 1, 37]
+  ],
+  "bia": [
+   [3, 7, 29],
+   [3, 13, 3],
+   [29, 19, 3],
+   [29, 25, 29]
+  ]
+ },
+ "kich_thuoc": [33, 39, 38]
+}

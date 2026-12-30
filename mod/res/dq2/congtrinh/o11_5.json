@@ -1,0 +1,37 @@
+{
+ "ma": "o11_5",
+ "ten": "Vỏ Kén Rừng Già",
+ "mat_bang": "o11",
+ "bien_the": 5,
+ "vung": "rung_dam",
+ "kieu": "hiem",
+ "tham_so": {
+  "dang": "trung",
+  "ban_kinh": 10,
+  "cao": 29,
+  "so_cua": 2,
+  "manh_vo": 5,
+  "hang": 4
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_rung_dam_nguoi_giu_rung",
+  "q_rung_dam_re_nga_chan",
+  "q_rung_dam_dom_ma_troi"
+ ],
+ "viec": "Giữ vòng sáng giữa lòng vỏ đủ chín mươi giây, rễ đổ quanh vòng là chỗ nấp; nếu thấy ấn cũ thì cầm lấy rồi chạy ra cửa trong sáu mươi giây.",
+ "su": "Sáu chân đá chống lấy cái vỏ cao như sợ nó ngã. Trong lòng còn một vòng lát đã mòn, chỗ ai đó từng đứng rất lâu mà không dám bước ra.",
+ "moc": {
+  "be": [
+   [21, 1, 19]
+  ],
+  "ruong": [
+   [14, 1, 19],
+   [23, 1, 12]
+  ],
+  "cua": [
+   [21, 1, 38]
+  ]
+ },
+ "kich_thuoc": [43, 30, 39]
+}

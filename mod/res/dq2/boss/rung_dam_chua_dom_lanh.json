@@ -1,0 +1,73 @@
+{
+ "ma": "rung_dam_chua_dom_lanh",
+ "ten": "Chúa Đóm Lạnh",
+ "danh_hieu": "Ánh Sáng Không Ấm",
+ "hang": "B",
+ "vung": "rung_dam",
+ "he": "suong",
+ "than": "bee",
+ "kieu": "BAY",
+ "chi_so": {"mau": 1050, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.3, "co": 1.8, "so_gd": 2, "nghi": 36},
+ "nhip": "don_dap",
+ "rgb": "B3E5FC",
+ "thanh": "WHITE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "sea_lantern", "lech": 1.0, "cao": 0.4, "co": 0.3},
+  {"khoi": "blue_ice", "lech": 0.9, "cao": -0.3, "co": 0.45},
+  {"khoi": "sea_lantern", "lech": 1.2, "cao": -0.1, "co": 0.22},
+  {"khoi": "pearlescent_froglight", "lech": 0.8, "cao": 0.7, "co": 0.25}
+ ],
+ "chieu": [
+  {
+   "ten": "Cầu Đóm Lạnh",
+   "modun": "tra_dan",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"so": 1, "toc": 0.4, "mau_boss": 0.02},
+   "dau_hieu": "đàn đóm vo lại thành quả cầu trắng bay chậm, đánh trúng là nó dội về",
+   "bao": 32
+  },
+  {
+   "ten": "Sà Rắc Sương",
+   "modun": "bo_nhao",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"lan": 1, "ban_kinh": 3, "dau_dat": 40},
+   "dau_hieu": "nó vút lên, một bóng tròn trắng sương bám dưới chân ngươi rồi đứng lại"
+  },
+  {
+   "ten": "Vành Đóm Xoáy",
+   "modun": "vanh_khuyen",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"trong": 4, "ngoai": 14},
+   "dau_hieu": "đốm xanh quay thành vành rộng dần, chừa một khoảng tối sát dưới bụng nó"
+  },
+  {
+   "ten": "Ngọn Sáng Lạnh",
+   "modun": "quay_mat",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"goc": 55, "lau": 40},
+   "dau_hieu": "thân nó trắng loá dần kèm tiếng ngân cao, một con mắt sáng mở trên đầu"
+  },
+  {"ten": "Tổ Kén Băng", "modun": "goi_linh", "gd": 2, "di": true, "st": 0, "so": {"so": 3, "song": 500}, "dau_hieu": "mấy cụm kén băng kết lại rồi nứt ra, quái đầm chui khỏi đó"}
+ ],
+ "cach_pha": [{"ma": "nen_tat", "so": {"so": 4, "han": 280}, "loi": "Nó thổi tắt nến rồi! Bấm chuột phải hoặc đánh từng cây, thắp đủ hết cho nó chói."}],
+ "luat_san": [{"ma": "den_giu_sang", "so": {"so": 4, "ban_kinh": 3}}],
+ "loi": {
+  "ra_mat": ["Đẹp không? Lại gần nữa mà ngắm.", "Lửa của các ngươi ồn quá. Ánh của ta im lặng.", "Đêm nay ta thiếu một đốm. Ngươi vừa vặn."],
+  "doi_pha": ["Sáng mà không ấm. Để ta cho ngươi biết lạnh tới đâu."],
+  "thua": ["Sáng... tắt dần...", "Thì ra ngọn nến nhỏ ấy ấm đến thế."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Đuốc Đóm Lạnh",
+ "y_tuong": "Ánh của nó lạnh, ánh nến mới ấm. Nó thổi tắt nến quanh sân, người chơi phải chạy đi thắp lại đủ số để nó chói loà mà choáng.",
+ "noi_gap": "Sân boss vùng Rừng Đầm trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Khi nến tắt thì chia nhau thắp lại cho đủ trước hạn; lúc nó mở mắt sáng thì nhìn đi chỗ khác."
+}

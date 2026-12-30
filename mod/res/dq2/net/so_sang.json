@@ -1,0 +1,18 @@
+{
+ "ma": "so_sang",
+ "ten": "sợ ánh sáng",
+ "lop": "dq2quai.NetSoSang",
+ "so": {
+  "muc": {
+   "mac": 10.0,
+   "tu": 7.0,
+   "den": 14.0
+  },
+  "chiu": {
+   "mac": 1.4,
+   "tu": 1.1,
+   "den": 1.8
+  }
+ },
+ "mo_ta": "Đứng chỗ sáng thì yếu và lùi ra."
+}

@@ -1,0 +1,16 @@
+{
+ "ma": "mai_luoi_truoc_tran",
+ "cc": "CC-045",
+ "ten": "Mài lưỡi trước trận",
+ "nhom": "Vũ khí và rèn",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcMaiLuoiTruocTran",
+ "so": {
+  "don": 12,
+  "gio": 6,
+  "giay": 3,
+  "nghi": 100
+ },
+ "mo_ta": "Cúi người bấm vũ khí vào đá mài để 12 đòn tay kế tiếp mang một hiệu ứng nhẹ: làm chậm, làm yếu hoặc làm phát sáng. Không mài được giữa trận, mỗi giờ chơi mài tối đa 6 lần.",
+ "cach_choi": "Trước trận, cầm vũ khí đánh gần, cúi người và bấm chuột phải vào đá mài. Muốn mở Trạm sửa đồ thì cúi bấm bằng tay không, hoặc bấm lần nữa sau khi mài. Chọn kiểu mài ở trang Mài lưỡi trong Sổ Thắp Đêm, hợp với con quái sắp gặp."
+}

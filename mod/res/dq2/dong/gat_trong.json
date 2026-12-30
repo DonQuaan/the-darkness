@@ -1,0 +1,19 @@
+{
+ "ma": "gat_trong",
+ "ten": "Gặt Trồng",
+ "loai": "congcu",
+ "lop": "dq2vukhi.DongGatTrong",
+ "so": {
+  "ban_kinh": {
+   "mac": 2.0,
+   "tu": 1.0,
+   "den": 4.0
+  },
+  "hoi": {
+   "mac": 10.0,
+   "tu": 5.0,
+   "den": 40.0
+  }
+ },
+ "mo_ta": "Gặt cây chín rồi trồng lại ngay."
+}

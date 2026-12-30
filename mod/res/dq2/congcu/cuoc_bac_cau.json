@@ -1,0 +1,14 @@
+{
+ "ma": "cuoc_bac_cau",
+ "ten": "Cuốc Bắc Cầu",
+ "loai": "congcu",
+ "bac": 7,
+ "he": "huyet",
+ "nen": "diamond_pickaxe",
+ "hinh": "",
+ "toc_dao": 10,
+ "ben": 2800,
+ "dong": [{"ma": "cau_tam", "so": {}}, {"ma": "dem_roi", "so": {}}],
+ "mo_ta": ["Chuột phải để trải cầu sáng ngang chân về phía trước, cầu sắp tan thì nhả hạt và kêu.", "Cầm cuốc trên tay còn đỡ được một cú ngã đau, rồi chờ hồi."],
+ "nguon": {"lo_ren": ""}
+}

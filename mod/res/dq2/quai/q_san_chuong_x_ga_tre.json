@@ -1,0 +1,18 @@
+{
+ "ma": "q_san_chuong_x_ga_tre",
+ "ten": "Gà Tre Theo Bước",
+ "loai": "hien",
+ "vung": "san_chuong",
+ "he": "quang",
+ "than": "chicken",
+ "chi_so": {"mau": 8, "danh": 0, "danh_phep": false, "toc": 1.15, "co": 0.85},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 4, "den": 8}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "ngay",
+ "thuong": {},
+ "chien_loi_pham": ["Lông Đuôi Óng"],
+ "y_tuong": "Con gà nhỏ cứ lẽo đẽo đi sau người qua sân, tiến lại thì nó lùi, đi xa thì nó theo, muốn ngắm gần phải đừng rượt nó.",
+ "diem_yeu": "Yếu ớt, người chơi đừng vung kiếm quét khi nó ở gần.",
+ "noi_gap": "Bậc thềm và luống rau sau Sân Chuông."
+}

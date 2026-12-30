@@ -1,0 +1,28 @@
+{
+ "ma": "bom_gan",
+ "ten": "Bom gắn người",
+ "lop": "dqboss.MdBomGan",
+ "ne": "tản ra",
+ "vai": "khong",
+ "kieu": [
+  "BO",
+  "BAY",
+  "BOI"
+ ],
+ "bao": 60,
+ "st": 13.0,
+ "phep": true,
+ "so": {
+  "ban_kinh": {
+   "mac": 5.0,
+   "tu": 4.0,
+   "den": 7.0
+  },
+  "so": {
+   "mac": 2.0,
+   "tu": 1.0,
+   "den": 4.0
+  }
+ },
+ "mo_ta": "Người bị gắn phải tách khỏi bạn trước khi nổ."
+}

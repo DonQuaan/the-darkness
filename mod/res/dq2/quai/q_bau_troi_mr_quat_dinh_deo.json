@@ -1,0 +1,18 @@
+{
+ "ma": "q_bau_troi_mr_quat_dinh_deo",
+ "ten": "Phu Quạt Đỉnh Đèo",
+ "loai": "thu_dich",
+ "vung": "bau_troi",
+ "he": "loi",
+ "than": "zombie_villager",
+ "chi_so": {"mau": 34, "danh": 7, "danh_phep": false, "toc": 1.02, "co": 1.12},
+ "net": [{"ma": "day_lui", "so": {"luc": 1.4, "nhip": 90}}, {"ma": "lao_toi", "so": {"tam": 12, "luc": 1.1, "nhip": 130}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "F0E6C8"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "2E86C1"}, "MAINHAND": {"mon": "feather"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Nan Quạt Gãy", "Khăn Đèo Bạc Phếch"],
+ "y_tuong": "Cú húc lẫn cú quạt đều đủ hất bạn khỏi mép đèo, nên giữ vách đá sau lưng. Vạch hạt kéo dài trên đất là sắp húc, né sang bên; nó đứng gầm sát mặt là sắp quạt, lùi ra.",
+ "diem_yeu": "Giơ khiên quay mặt về phía nó thì không bị hất. Nhử cho nó lao hụt rồi đánh lúc nó còn đứng thở, đâm vào vách thì được lâu gấp đôi.",
+ "noi_gap": "Đường mòn hẹp men theo vực."
+}

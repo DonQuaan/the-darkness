@@ -1,0 +1,22 @@
+{
+ "ma": "den_linh_khoi_phuc",
+ "cc": "CC-103",
+ "ten": "Đền linh khôi phục",
+ "nhom": "Thế giới và thời tiết",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcDenLinhKhoiPhuc",
+ "so": {
+  "banh": 16,
+  "vang": 8,
+  "tinh_the": 6,
+  "cach": 96,
+  "toi_da": 32,
+  "ban_kinh": 48,
+  "ti_le_canh": 0.3,
+  "mau_them": 0.5,
+  "thuong": 2,
+  "tran": 40
+ },
+ "mo_ta": "Góp bánh mì, thỏi vàng và thạch anh tím lên đá chạm khắc để dựng lại đền. Quanh đền sáng, người chơi được phúc theo vùng đất, một số quái thành lính canh đền trâu hơn và rơi Tro Canh.",
+ "cach_choi": "Đặt hoặc tìm một khối gạch đá, đá phiến sâu hay sa thạch chạm khắc, cầm tế phẩm, ngồi xuống rồi bấm vào. Cả bàn góp chung, đủ thì đền sáng mãi."
+}

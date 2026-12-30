@@ -1,0 +1,22 @@
+{
+ "ma": "doc_the_end_vay_rong",
+ "ten": "Vảy Rỗng Long Mẫu",
+ "loai": "doc",
+ "vai": "hiep_si",
+ "bac": 10,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "netherite_sword",
+ "hinh": "",
+ "danh": 27.8,
+ "toc": 1.2,
+ "tam": 0.5,
+ "giap": 4,
+ "dong": [
+  {"ma": "the_thu", "so": {"cua": 10, "he": 1.8, "hoi": 60}},
+  {"ma": "nhay_dap", "so": {"cao": 1.1, "ban_kinh": 4, "he": 1.3, "hoi": 200}},
+  {"ma": "hut_mau", "so": {"phan": 0.05, "tran": 2}}
+ ],
+ "mo_ta": ["Đứng bấm chuột phải đúng lúc bị đánh để đỡ và trả đòn.", "Ngồi bấm để bật lên rồi nện xuống. Mỗi nhát trúng trả lại cho bạn một ít máu."],
+ "nguon": {"boss": "the_end_long_mau"}
+}

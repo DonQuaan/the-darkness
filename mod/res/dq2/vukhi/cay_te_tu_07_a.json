@@ -1,0 +1,18 @@
+{
+ "ma": "cay_te_tu_07_a",
+ "ten": "Bùa Ấm Hồn Hoả",
+ "loai": "cay",
+ "vai": "te_tu",
+ "bac": 7,
+ "nhanh": "a",
+ "he": "tro",
+ "nen": "nether_star",
+ "hinh": "mcendgame:totem_of_renewal",
+ "danh": 19.0,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "soi_sang", "so": {"he": 0.257, "lau": 133}}, {"ma": "nap_song", "so": {"can": 9, "he": 1.636, "dai": 10.182, "hoi": 53}}],
+ "mo_ta": ["Bùa vàng hình tròn, mang hơi ấm của sự sống. Đánh đủ đòn thì phóng được một làn sóng."],
+ "nguon": {"lo_ren": "cay_te_tu_06"}
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_te_tu_03",
+ "ten": "Đèn Thề Đốm Lửa",
+ "loai": "cay",
+ "vai": "te_tu",
+ "bac": 3,
+ "nhanh": "",
+ "he": "quang",
+ "nen": "echo_shard",
+ "hinh": "blockus:blaze_lantern",
+ "danh": 10.8,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "soi_sang", "so": {"he": 0.202, "lau": 108}}],
+ "mo_ta": ["Đèn lóe tia lửa nhỏ như đốm sáng ban đêm. Ánh đèn chiếu tới đâu, kẻ địch lộ ra tới đó."],
+ "nguon": {"lo_ren": "cay_te_tu_02"}
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_bai_trieu_thu_pha_cong",
+ "ten": "Thú Húc Cổng Luỹ",
+ "loai": "thu_dich",
+ "vung": "bai_trieu",
+ "he": "huyet",
+ "than": "ravager",
+ "chi_so": {"mau": 30, "danh": 7, "danh_phep": false, "toc": 0.9, "co": 0.9},
+ "net": [{"ma": "lao_toi", "so": {"tam": 10, "luc": 1.1, "nhip": 100}}, {"ma": "day_lui", "so": {"luc": 0.9, "nhip": 80}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Sừng Phá Thành", "Da Thú Đóng Đinh"],
+ "y_tuong": "Nó khựng lại lấy đà rồi lao thẳng, ai đứng trên đường lao đều bị hất lùi. Hãy đứng ngang đường, né sang bên, rồi đánh khi nó vừa dừng lại.",
+ "diem_yeu": "Sau mỗi cú lao nó phải khựng lại lấy đà, lúc đó mới đánh được vào thân.",
+ "noi_gap": "Trước cổng thành lớn, khi nhận hợp đồng công thành."
+}

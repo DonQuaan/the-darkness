@@ -1,0 +1,18 @@
+{
+ "ma": "cay_te_tu_10_a",
+ "ten": "Bùa Ấm Nhật Thực",
+ "loai": "cay",
+ "vai": "te_tu",
+ "bac": 10,
+ "nhanh": "a",
+ "he": "tro",
+ "nen": "nether_star",
+ "hinh": "mcendgame:totem_of_grace",
+ "danh": 27.8,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "soi_sang", "so": {"he": 0.298, "lau": 152}}, {"ma": "nap_song", "so": {"can": 8, "he": 1.855, "dai": 11.273, "hoi": 41}}],
+ "mo_ta": ["Bùa đen viền vàng, ấm như mặt trời bị che nửa. Dồn đủ đòn thì sóng bung ra."],
+ "nguon": {"lo_ren": "cay_te_tu_09_a"}
+}

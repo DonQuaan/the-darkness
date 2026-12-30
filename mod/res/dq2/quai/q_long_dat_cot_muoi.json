@@ -1,0 +1,18 @@
+{
+ "ma": "q_long_dat_cot_muoi",
+ "ten": "Cột Muối Lặng",
+ "loai": "thu_dich",
+ "vung": "long_dat",
+ "he": "trieu",
+ "than": "creaking",
+ "chi_so": {"mau": 36, "danh": 7, "danh_phep": false, "toc": 1.18, "co": 1.14},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 6, "hoi": 0}}, {"ma": "lao_toi", "so": {"tam": 10, "luc": 1.1, "nhip": 100}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Muối Lạnh", "Lõi Muối Mờ"],
+ "y_tuong": "Nó đứng bất động như cột muối chắn lối. Khi có người vào tầm, nó khựng lấy đà rồi lao thẳng tới, nên phải đứng ngoài tầm lao mà chờ.",
+ "diem_yeu": "Sau cú lao nó đứng khựng vài nhịp, lúc đó đánh vào được.",
+ "noi_gap": "Hang muối ẩm lạnh, chỗ có nhũ đá dày."
+}

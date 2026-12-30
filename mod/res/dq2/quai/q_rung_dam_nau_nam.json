@@ -1,0 +1,18 @@
+{
+ "ma": "q_rung_dam_nau_nam",
+ "ten": "Vu Bà Nấu Nấm",
+ "loai": "thu_dich",
+ "vung": "rung_dam",
+ "he": "gai",
+ "than": "witch",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": true, "toc": 1.11, "co": 1.14},
+ "net": [{"ma": "chua_ban", "so": {"ban_kinh": 8, "hoi": 0.05, "nhip": 80}}, {"ma": "canh_giu", "so": {"ban_kinh": 9, "hoi": 0.03}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "3B2A4A"}},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lá Thuốc Đắng", "Bình Đất Cổ"],
+ "y_tuong": "Bà đứng bên nồi, hồi máu cho con bạn bị thương gần nhất; ai kéo bà rời nồi thì bà chạy về, về tới nơi là được hồi máu.",
+ "diem_yeu": "Đánh trúng lúc bà đang khựng lại chữa là ngắt được phép.",
+ "noi_gap": "Lều hoang giữa rừng ngập mặn, ban đêm."
+}

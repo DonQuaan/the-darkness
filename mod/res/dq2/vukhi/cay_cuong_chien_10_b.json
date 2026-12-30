@@ -1,0 +1,18 @@
+{
+ "ma": "cay_cuong_chien_10_b",
+ "ten": "Đại Kiếm Nhật Thực",
+ "loai": "cay",
+ "vai": "cuong_chien",
+ "bac": 10,
+ "nhanh": "b",
+ "he": "loi",
+ "nen": "netherite_sword",
+ "hinh": "runeforged:ruby_greatsword",
+ "danh": 30.3,
+ "toc": 1.1,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "cuong_mau", "so": {"he": 0.678}}, {"ma": "no_lan", "so": {"moi": 5, "he": 1.125, "ban_kinh": 3.648}}],
+ "mo_ta": ["Đại kiếm ruby đỏ thẫm, vung một đường là cả vòng cung đỏ theo.", "Đủ số nhát thì nổ bung, quái đứng gần cũng dính theo."],
+ "nguon": {"lo_ren": "cay_cuong_chien_09_b"}
+}

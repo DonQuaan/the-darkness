@@ -1,0 +1,42 @@
+{
+ "ma": "o07_1",
+ "ten": "Bể Lắng Lò Sâu",
+ "mat_bang": "o07",
+ "bien_the": 1,
+ "vung": "long_dat",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "vuong_mien",
+  "ban_kinh": 20,
+  "so_ngan": 6,
+  "dao": 10,
+  "sau": 3,
+  "cao_vanh": 12,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_long_dat_xac_nuot_duoc",
+  "q_long_dat_trung_giu_mach",
+  "q_long_dat_phu_da_phien"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa trên đảo giữa để gọi boss của lòng đất ra; hạ được nó thì ba ngày game sau bể mới mở lại.",
+ "su": "Sáu cột đá vẫn giữ mực bùn đánh dấu từng mùa lắng quặng. Trên đảo còn một cái cuốc chim cắm thẳng, cán đã mòn đúng chỗ hai bàn tay.",
+ "moc": {
+  "be": [
+   [27, 4, 25],
+   [17, 4, 25],
+   [17, 4, 15],
+   [27, 4, 15]
+  ],
+  "ruong": [
+   [12, 4, 37],
+   [12, 4, 3]
+  ],
+  "cua": [
+   [22, 4, 40]
+  ]
+ },
+ "kich_thuoc": [45, 22, 41],
+ "chim": 3
+}

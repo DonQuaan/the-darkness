@@ -1,0 +1,8 @@
+{
+ "ma": "cd_hai_cua",
+ "ten": "Hai Cửa Một Nhịp",
+ "kieu": "chien_dich",
+ "mo_ta": "Bầy đỏ và bầy xanh ra từ hai cửa đối nhau. Dọn sạch một bên quá sớm thì cửa ấy nhả thêm quái, nên hãy đánh mòn cả hai, chừa lại vài con yếu rồi kết thúc một lượt.",
+ "luat": "Hạ con cuối của hai bầy gần như cùng lúc, lệch quá lâu thì quái ra thêm.",
+ "so": {"giay": 20, "giay_bot": 2, "giay_it": 10, "goi": 3, "lech": 2, "hoi": 6, "hong": 3, "phat": 1.12}
+}

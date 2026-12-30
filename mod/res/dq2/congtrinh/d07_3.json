@@ -1,0 +1,50 @@
+{
+ "ma": "d07_3",
+ "ten": "Hai Vòm Đo Mây",
+ "mat_bang": "d07",
+ "bien_the": 3,
+ "vung": "bau_troi",
+ "kieu": "di_tich",
+ "tham_so": {
+  "doi": "hai_dinh",
+  "cao_doi": 8,
+  "bk_doi": 10,
+  "bk_vom": 7,
+  "cao_tuong": 6,
+  "tang": 5,
+  "vom": "nguyen_khe",
+  "goc_vo": 270,
+  "phu": "vom_nho",
+  "ham": 0,
+  "tat": "west",
+  "so_be": 5,
+  "so_bia": 0,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_bau_troi_kien_loi",
+  "q_bau_troi_ke_giat_gio",
+  "q_bau_troi_den_troi_oan"
+ ],
+ "viec": "Năm ngọn đèn trong vòm lớn phải thắp theo đúng thứ tự; đèn sáng báo hướng và số bước tới ngọn kế, sai là tắt cả dãy.",
+ "su": "Dây đo mây vẫn căng giữa hai vòm, trên đó buộc năm thẻ đồng đánh số đã xỉn. Tấm thẻ đầu có chữ khắc vội: đừng đoán, ngọn đang cháy sẽ chỉ ngọn phải thắp.",
+ "moc": {
+  "be": [
+   [6, 9, 12],
+   [6, 9, 8],
+   [10, 9, 6],
+   [14, 9, 8],
+   [14, 9, 12]
+  ],
+  "ruong": [
+   [10, 1, 7],
+   [10, 14, 5],
+   [35, 9, 7]
+  ],
+  "cua": [
+   [10, 1, 20]
+  ]
+ },
+ "kich_thuoc": [46, 26, 21]
+}

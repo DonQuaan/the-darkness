@@ -1,0 +1,18 @@
+{
+ "ma": "cay_te_tu_11_a",
+ "ten": "Bùa Ấm Rạng Đông",
+ "loai": "cay",
+ "vai": "te_tu",
+ "bac": 11,
+ "nhanh": "a",
+ "he": "tro",
+ "nen": "nether_star",
+ "hinh": "mcendgame:totem_of_fortress",
+ "danh": 31.8,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "soi_sang", "so": {"he": 0.311, "lau": 159}}, {"ma": "nap_song", "so": {"can": 8, "he": 1.927, "dai": 11.636, "hoi": 37}}],
+ "mo_ta": ["Bùa vàng ban mai, mang hơi ấm của bình minh. Sóng đầy thì giữ lại, phóng đúng lúc đội cần."],
+ "nguon": {"lo_ren": "cay_te_tu_10_a"}
+}

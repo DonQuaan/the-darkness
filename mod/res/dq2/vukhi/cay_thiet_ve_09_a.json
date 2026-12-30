@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thiet_ve_09_a",
+ "ten": "Chiến Chuỳ Tinh Hoả",
+ "loai": "cay",
+ "vai": "thiet_ve",
+ "bac": 9,
+ "nhanh": "a",
+ "he": "loi",
+ "nen": "mace",
+ "hinh": "weaponsexpanded:netherite_warhammer",
+ "danh": 41.5,
+ "toc": 0.7,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "hat_tung", "so": {"luc": 0.952, "moi": 5}}, {"ma": "the_thu", "so": {"cua": 14, "he": 1.843, "hoi": 93}}],
+ "mo_ta": ["Đầu chuỳ sáng như ngôi sao đập xuống, cả hang rung theo.", "Hất kẻ địch lên không, và giữ được đòn chặn cho nhịp sau."],
+ "nguon": {"lo_ren": "cay_thiet_ve_08_a"}
+}

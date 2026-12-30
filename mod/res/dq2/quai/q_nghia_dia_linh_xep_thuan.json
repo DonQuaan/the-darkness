@@ -1,0 +1,18 @@
+{
+ "ma": "q_nghia_dia_linh_xep_thuan",
+ "ten": "Lính Thuẫn Liền Hàng",
+ "loai": "thu_dich",
+ "vung": "nghia_dia",
+ "he": "gai",
+ "than": "zombie",
+ "chi_so": {"mau": 36, "danh": 7, "danh_phep": false, "toc": 1.11, "co": 1.14},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.35, "goc": 70}}, {"ma": "theo_dan", "so": {"ban_kinh": 10, "gay": 0.06}}],
+ "mac": {"HEAD": {"mon": "iron_helmet"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "5A6670"}},
+ "do_hiem": "thuong",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Nẹp Khiên Cũ", "Đinh Sắt Gỉ"],
+ "y_tuong": "Chúng kề khiên thành một hàng, đòn từ phía trước chỉ còn một phần. Người chơi phải vòng ra hai bên hoặc ra sau lưng, đừng đánh thẳng vào hàng khiên vì đứng gần nhau thì mỗi con đánh mạnh hơn.",
+ "diem_yeu": "Đánh từ sau lưng là khiên không chặn được, nên vòng ra sau gây sát thương đủ.",
+ "noi_gap": "Bãi chiến địa cũ quanh nghĩa trang, ban đêm, đi từng tốp ba tới năm"
+}

@@ -153,7 +153,7 @@ final class DiemVuong {
 		}
 		int nghi = 3 * t.gan.size() * cach;
 		boolean[] het = new boolean[ds.size()];
-		return i -> {
+		return Mau.coDut(i -> {
 			if (d == 2 && i == nghi) r.tatLua = t.tuoi + 20;
 			if (d == 2 && i == nghi + 20) {
 				Ve.hat(t.w, ParticleTypes.FLAME, t.bung(), 60, t.boss.getBbWidth() * 0.5, 0.1);
@@ -170,7 +170,7 @@ final class DiemVuong {
 				if (doi.length() >= 1.5 && !Tran.huongDoi(doi, x.truoc).equals(x.ne)) t.noiPhu(Tran.LoiPhu.DOAN_SAI);
 			}
 			return con;
-		};
+		}, () -> ds.forEach(Chieu.Dien::dut));
 	}
 
 	private static Chieu.Dien cot(Tran t, ServerPlayer p, int dot, int dang, @Nullable String ne) {
@@ -205,6 +205,11 @@ final class DiemVuong {
 				if (vien && i < bao && i % 4 == 0) Ve.vong(t.w, Ve.bui(0xFFD600, 1.4), c, 2.2);
 				return d.tick(i);
 			}
+
+			@Override
+			public void dut() {
+				if (d != null) d.dut(); // chưa tới lượt thì chưa có gì để gỡ
+			}
 		};
 	}
 
@@ -226,7 +231,8 @@ final class DiemVuong {
 		int bao = Mau.bao(t, 18);
 		ServerPlayer[] ai = {xa};
 		double[] d0 = new double[1];
-		return i -> {
+		List<Entity> vet = new ArrayList<>();
+		return Mau.coVet(t, vet, i -> {
 			if (ai[0] == null || !t.trongTran(ai[0])) return false;
 			if (i == 0) trien(t);
 			if (dang == 1 && i == 12 && t.trongTran(nhi)) {
@@ -262,7 +268,7 @@ final class DiemVuong {
 				return true;
 			}
 			if (i < chemTu + bao) {
-				if (i == chemTu) Ve.tranPhap(t, t.boss.position(), 4.5, 0x00B0FF, bao);
+				if (i == chemTu) vet.addAll(Ve.phapGiu(t, t.boss.position(), 4.5, 0x00B0FF, bao));
 				if (i % 4 == 0) Ve.vong(t.w, Ve.bui(0x00B0FF, 2), t.boss.position(), 4.5);
 				return true;
 			}
@@ -277,7 +283,7 @@ final class DiemVuong {
 				Ve.am(t.w, t.boss.position(), SoundEvents.ARMOR_EQUIP_CHAIN.value(), 3, 0.5);
 			}
 			return false;
-		};
+		});
 	}
 
 	// ---------- Phán Xét ----------
@@ -336,19 +342,20 @@ final class DiemVuong {
 		t.ghiBao(bao);
 		List<Vec3> cu = new ArrayList<>();
 		List<Vec3> moi = new ArrayList<>();
-		return i -> {
+		List<Entity> vet = new ArrayList<>();
+		return Mau.coVet(t, vet, i -> {
 			if (i == 0) {
 				cu.addAll(chonVong(t));
 				for (Vec3 v : cu) moi.add(dang == 1 ? doi(t, v) : v);
 				r.vongCu = cu;
 				r.vong = moi;
 				r.banKinh = dang == 2 ? Math.max(1.6, 2.4 * 2 / 3) : 2.4;
-				for (Vec3 v : cu) Ve.tranPhap(t, v, 2.4, XANH, nua);
+				for (Vec3 v : cu) vet.addAll(Ve.phapGiu(t, v, 2.4, XANH, nua));
 				loiXet(t);
 			}
 			List<Vec3> vong = i < nua ? cu : moi;
 			double rr = i < nua ? 2.4 : r.banKinh;
-			if (i == nua) for (Vec3 v : vong) Ve.tranPhap(t, v, rr, XANH, bao - nua + 1);
+			if (i == nua) for (Vec3 v : vong) vet.addAll(Ve.phapGiu(t, v, rr, XANH, bao - nua + 1));
 			if (i % 4 == 0) {
 				for (int k = 0; k < vong.size(); k++) {
 					Vec3 v = vong.get(k);
@@ -370,7 +377,7 @@ final class DiemVuong {
 				return true;
 			}
 			return false;
-		};
+		});
 	}
 
 	/** Phán Xét giả: chuông, vòng xanh, rồi vòng tắt trước khi Thiên Thạch hiện hình. Chỉ vẽ. */
@@ -425,17 +432,17 @@ final class DiemVuong {
 		}
 		Vec3 tam = Mau.nen(t, giua);
 		Chieu.Dien vanh = kem(t, Mau.vongNo(t, c, 3.4, 32, 0xFF6F00, no, trung, da), BoChieu.vatRoi(t, c, "magma_block", 2.6, 32));
-		return i -> {
+		return Mau.coDut(i -> {
 			if (i < 32 && i % 4 == 0) Ve.hat(t.w, ParticleTypes.SOUL_FIRE_FLAME, tam.add(0, 0.3, 0), 8, 0.4, 0.01);
 			return vanh.tick(i);
-		};
+		}, vanh::dut);
 	}
 
 	private static Chieu.Dien kem(Tran t, Chieu.Dien chinh, Chieu.Dien phu) {
-		return i -> {
+		return Mau.coDut(i -> {
 			if (i == 0) t.nen(phu);
 			return chinh.tick(i);
-		};
+		}, chinh::dut);
 	}
 
 	// ---------- Phán Quan ----------
@@ -495,23 +502,24 @@ final class DiemVuong {
 				cho.addAll(haiDau(t));
 				return cho;
 			}, (i, c) -> goiQuan(t, i, c, chet));
-			return i -> {
+			return Mau.coDut(i -> {
 				if (i == 0 || i == 10) Ve.am(t.w, t.boss.position(), SoundEvents.BELL_BLOCK, 4, 0.7);
 				boolean con = goi.tick(i);
 				if (con && i % 4 == 0) for (Vec3 c : cho) for (int y = 0; y < 8; y++) Ve.hat(t.w, Ve.bui(VANG, 2), c.add(0, y * 0.7, 0), 3, 0.2, 0);
 				return con;
-			};
+			}, goi::dut);
 		}
 		int bao = Mau.bao(t, 26);
 		List<Vec3> c = new ArrayList<>();
-		return i -> {
+		List<Entity> vet = new ArrayList<>();
+		return Mau.coVet(t, vet, i -> {
 			if (i == 0) {
 				c.add(choGoi(t));
 				c.add(choGoi(t));
-				Ve.tranPhap(t, c.get(0), 1, VANG, bao);
+				vet.addAll(Ve.phapGiu(t, c.get(0), 1, VANG, bao));
 				Ve.am(t.w, t.boss.position(), SoundEvents.EVOKER_PREPARE_SUMMON, 2, 0.8);
 			}
-			if (i == 60) Ve.tranPhap(t, c.get(1), 1, VANG, bao);
+			if (i == 60) vet.addAll(Ve.phapGiu(t, c.get(1), 1, VANG, bao));
 			if (i % 4 == 0) {
 				if (i < bao) Ve.hat(t.w, ParticleTypes.PORTAL, c.get(0).add(0, 0.8, 0), 10, 0.3, 0.4);
 				if (i < 60) Ve.vong(t.w, Ve.bui(0x6D5F2A, 0.6), c.get(1), 1); // vòng kia mờ
@@ -520,7 +528,7 @@ final class DiemVuong {
 			if (i == bao) goiQuan(t, 0, c.get(0), chet);
 			if (i == bao + 60) goiQuan(t, 1, c.get(1), chet);
 			return i < bao + 60;
-		};
+		});
 	}
 
 	// ---------- Việc đếm trong trận ----------

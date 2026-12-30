@@ -1,0 +1,10 @@
+{
+ "ma": "qn_chuong_quan",
+ "ten": "Chuông gọi quân",
+ "kieu": "quan_nhu",
+ "nhom": "tran",
+ "tran": "chuong",
+ "bieu_tuong": "minecraft:bell",
+ "mo_ta": "Rung lên là quái còn sống sáng viền, chậm lại và dồn về phía bạn trong 10 giây, riêng trùm không nghe. Kéo chúng khỏi người đang yếu, hoặc lùa cả bầy vào tầm tháp.",
+ "so": {"gia": 35, "tran_ngay": 2, "giay": 10}
+}

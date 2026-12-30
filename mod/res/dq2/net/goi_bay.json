@@ -1,0 +1,23 @@
+{
+ "ma": "goi_bay",
+ "ten": "gọi bầy",
+ "lop": "dq2quai.NetGoiBay",
+ "so": {
+  "so": {
+   "mac": 2.0,
+   "tu": 1.0,
+   "den": 4.0
+  },
+  "nhip": {
+   "mac": 400.0,
+   "tu": 240.0,
+   "den": 900.0
+  },
+  "mau": {
+   "mac": 0.5,
+   "tu": 0.2,
+   "den": 0.9
+  }
+ },
+ "mo_ta": "Yếu máu thì gọi thêm đồng loại, một lần mỗi đợt."
+}

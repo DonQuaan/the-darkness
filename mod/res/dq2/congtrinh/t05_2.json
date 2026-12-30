@@ -1,0 +1,41 @@
+{
+ "ma": "t05_2",
+ "ten": "Chuồng Móng Ngựa Dưới Tán",
+ "mat_bang": "t05",
+ "bien_the": 2,
+ "vung": "rung_dam",
+ "kieu": "o_quai",
+ "tham_so": {
+  "so_do": "mong",
+  "so_o": 6,
+  "mai": "ho",
+  "ban_kinh": 21,
+  "cao_tuong": 7,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_rung_dam_soi_tru_suong",
+  "q_rung_dam_cua_gong",
+  "q_rung_dam_dan_coc_voi",
+  "q_rung_dam_chua_dam_lay"
+ ],
+ "viec": "Dọn ba lượt quái đầm trong vòng chuồng, lượt cuối có con tinh anh; yên rồi hãy leo thang lên chòi lấy rương.",
+ "su": "Chòi canh giữa sân còn nguyên chiếc thang, còn then các ô chuồng đều bị kéo từ phía ngoài. Ô cuối cùng vẫn lõm rơm hình một thân thú rất lớn.",
+ "moc": {
+  "be": [
+   [21, 1, 29],
+   [13, 1, 20],
+   [29, 1, 20]
+  ],
+  "ruong": [
+   [21, 10, 19],
+   [5, 1, 14],
+   [37, 1, 14]
+  ],
+  "cua": [
+   [21, 1, 41]
+  ]
+ },
+ "kich_thuoc": [43, 21, 43]
+}

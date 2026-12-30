@@ -1,0 +1,40 @@
+{
+ "ma": "n01_5",
+ "ten": "Mũi Chuông Thủng Trời",
+ "mat_bang": "n01",
+ "bien_the": 5,
+ "vung": "san_chuong",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "tru",
+  "so_gai": 6,
+  "xa": 19,
+  "cao": 45,
+  "loi": 9,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_san_chuong_cam_co_tu",
+  "q_san_chuong_trong_quan_giuc_tran",
+  "q_san_chuong_vac_chuong",
+  "q_san_chuong_niem_dao"
+ ],
+ "viec": "Vào lòng gai lớn để đánh ba lượt quái, lượt cuối có tinh anh; hai cửa nam và đông là đường lui khi bị dồn.",
+ "su": "Trong lòng gai treo bốn chiếc đèn và không có chuông nào. Bốn cột quanh phòng in vết dây thừng, sàn còn mảnh đồng cong.",
+ "moc": {
+  "be": [
+   [21, 1, 20],
+   [17, 2, 21],
+   [24, 2, 17]
+  ],
+  "ruong": [
+   [21, 1, 14],
+   [15, 1, 19]
+  ],
+  "cua": [
+   [21, 1, 40]
+  ]
+ },
+ "kich_thuoc": [43, 46, 41]
+}

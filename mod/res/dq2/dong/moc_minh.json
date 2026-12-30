@@ -1,0 +1,19 @@
+{
+ "ma": "moc_minh",
+ "ten": "Móc Mình",
+ "loai": "congcu",
+ "lop": "dq2vukhi.DongMocMinh",
+ "so": {
+  "tam": {
+   "mac": 20.0,
+   "tu": 12.0,
+   "den": 30.0
+  },
+  "hoi": {
+   "mac": 60.0,
+   "tu": 40.0,
+   "den": 160.0
+  }
+ },
+ "mo_ta": "Chuột phải vào khối ở xa để móc và kéo mình tới. Ngồi xuống để buông giữa đường."
+}

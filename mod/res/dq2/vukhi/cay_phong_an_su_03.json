@@ -1,0 +1,18 @@
+{
+ "ma": "cay_phong_an_su_03",
+ "ten": "Liềm Đốm Lửa",
+ "loai": "cay",
+ "vai": "phong_an_su",
+ "bac": 3,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "iron_sword",
+ "hinh": "weaponsexpanded:iron_sickle",
+ "danh": 8.2,
+ "toc": 1.6,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dong_cung", "so": {"moi": 8, "lau": 30}}],
+ "mo_ta": ["Liềm sắt cong như vầng trăng mới, móc được kẻ địch rồi giữ chặt. Càng đánh càng khó thoát."],
+ "nguon": {"lo_ren": "cay_phong_an_su_02"}
+}

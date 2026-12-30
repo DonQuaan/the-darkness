@@ -590,7 +590,7 @@ export class McServer extends DurableObject<Env> {
 				if (request.method === "GET") return json({ ...(await this.bridge<Record<string, unknown>>("/congtac")), webhook: !!this.env.DISCORD_WEBHOOK });
 				if (request.method !== "POST") return json({ error: "chỉ GET hoặc POST" }, 405);
 				const { khoa, bat } = body ?? {};
-				if (typeof khoa !== "string" || !/^[a-z0-9.]{1,40}$/.test(khoa) || typeof bat !== "boolean") return json({ error: "công tắc không hợp lệ" }, 400);
+				if (typeof khoa !== "string" || !/^[a-z0-9_.]{1,40}$/.test(khoa) || typeof bat !== "boolean") return json({ error: "công tắc không hợp lệ" }, 400);
 				const tra = await this.viecGhiSo(`${bat ? "bật" : "tắt"} công tắc ${khoa}`, "/congtac", { khoa, bat });
 				this.nho.clear(); // đổi luật bản đồ công khai thì không trả ô đã nhớ theo luật cũ
 				if (khoa === "bandomo" || khoa === "napthem") {

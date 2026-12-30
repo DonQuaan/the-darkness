@@ -1,0 +1,24 @@
+{
+ "ma": "gai_chong",
+ "ten": "Gai Chồng",
+ "loai": "vukhi",
+ "lop": "dq2vukhi.DongGaiChong",
+ "so": {
+  "chong": {
+   "mac": 6.0,
+   "tu": 4.0,
+   "den": 10.0
+  },
+  "he": {
+   "mac": 0.08,
+   "tu": 0.04,
+   "den": 0.15
+  },
+  "lau": {
+   "mac": 100.0,
+   "tu": 60.0,
+   "den": 160.0
+  }
+ },
+ "mo_ta": "Đánh dồn một kẻ để chồng gai, gai rút máu mỗi giây. Đổi sang kẻ khác thì chồng lại."
+}

@@ -1,0 +1,19 @@
+{
+ "ma": "q_the_end_de_suc_nang",
+ "ten": "Kẻ Đè Sức Nặng",
+ "loai": "thu_dich",
+ "vung": "the_end",
+ "he": "tich",
+ "than": "evoker",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": true, "toc": 0.97, "co": 0.98},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}, {"ma": "canh_giu", "so": {"ban_kinh": 10, "hoi": 0.02}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "3B2A55"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "3B2A55"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Đá Tím Trĩu", "Trang Chú Vá"],
+ "y_tuong": "Nó lùi ra khi bị áp sát và chỉ hồi máu khi về đúng chỗ canh, nên phải dồn nó ra khỏi chỗ canh rồi mới đánh.",
+ "diem_yeu": "Khi bị đẩy ra khỏi chỗ canh thì nó không hồi máu, đánh dồn lúc ấy là thắng.",
+ "noi_gap": "Các phòng lớn của thành End, luôn đi cùng lính canh.",
+ "nhap": false
+}

@@ -1,0 +1,12 @@
+{
+ "ma": "so_lo_cua_mon",
+ "cc": "CC-048",
+ "ten": "Sổ lò của món",
+ "nhom": "Vũ khí và rèn",
+ "loai": "luat_moi",
+ "trong_he": "bac",
+ "tep": "mod/src/dq2vukhi/LoPhu.java",
+ "so": {},
+ "mo_ta": "Món nhớ người rèn, ngày rèn và chiến tích của nó; trao cho ai thì người ấy vẫn đọc được.",
+ "cach_choi": "Cứ cầm món mà đánh quái và boss. Mở trang Sổ lò của món để đọc số đã hạ và đòn nặng nhất. Qua mốc 100, 1.000 và 10.000 quái, trên món hiện thêm một dòng chiến tích."
+}

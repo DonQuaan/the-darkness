@@ -1,0 +1,102 @@
+{
+ "ma": "rung_dam_tho_san_ngui_gio",
+ "ten": "Thợ Săn Ngửi Gió",
+ "danh_hieu": "Kẻ Đi Dưới Chiều Khói",
+ "hang": "A",
+ "vung": "rung_dam",
+ "he": "loi",
+ "than": "stray",
+ "kieu": "BO",
+ "chi_so": {"mau": 2490, "giap": 11, "chem": 10, "chem_phep": false, "toc_do": 0.26, "co": 2.1, "so_gd": 2, "nghi": 44},
+ "nhip": "du_kich",
+ "rgb": "C5E1A5",
+ "thanh": "YELLOW",
+ "mac": {
+  "HEAD": {"mon": "leather_helmet", "nhuom": "5D4037"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "6B7F3A", "vien": ["copper", "wild"]},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "4E342E"},
+  "FEET": {"mon": "leather_boots", "nhuom": "4E342E"},
+  "MAINHAND": {"mon": "bow"},
+  "OFFHAND": {"mon": "goat_horn"}
+ },
+ "trang_suc": [
+  {"khoi": "white_wool", "lech": 1.0, "cao": -1.4, "co": 0.35},
+  {"khoi": "dead_bush", "lech": 1.0, "cao": -0.7, "co": 0.55},
+  {"khoi": "white_wool", "lech": 1.0, "cao": -2.2, "co": 0.3},
+  {"khoi": "dead_bush", "lech": 1.0, "cao": -0.7, "co": 0.55}
+ ],
+ "chieu": [
+  {
+   "ten": "Tên Theo Mùi",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": true,
+   "st": 9,
+   "so": {"so": 2, "toc": 0.45, "song": 90},
+   "hieu_ung": "glowing:100:0",
+   "dau_hieu": "mấy khối đốm vàng hiện quanh người hắn, vòng khép dần dưới chân người bị ngửi thấy"
+  },
+  {
+   "ten": "Ba Tiếng Huýt",
+   "modun": "he_khien",
+   "gd": 1,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "lau": 300},
+   "dau_hieu": "tiếng gọi bầy rít lên, vòng trận hiện quanh hắn rồi hộ vệ đứng dậy"
+  },
+  {
+   "ten": "Khói Hun Bụi",
+   "modun": "cao_thap",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"dot": 2, "cao": 1.2},
+   "dau_hieu": "vòng đỏ sát đất là tầng dưới sắp nổ, vòng tím ngang ngực là tầng trên"
+  },
+  {
+   "ten": "Loạt Tên Quạt",
+   "modun": "ban_loat",
+   "gd": 2,
+   "di": true,
+   "st": 8,
+   "so": {"so": 5, "toc": 1.2, "dot": 3, "xoe": 50},
+   "dau_hieu": "hắn kẻ ra một quạt đường đạn rồi tiếng nỏ bật dây"
+  },
+  {
+   "ten": "Dao Thợ Rừng",
+   "modun": "do_khien",
+   "gd": 2,
+   "di": false,
+   "st": 13,
+   "so": {"nhat": 2, "cua": 8},
+   "dau_hieu": "hắn áp sát, vạch sáng loé trước mặt, chuông reo là lúc giơ khiên"
+  },
+  {
+   "ten": "Đón Đầu Cuối Gió",
+   "ghep": ["hien_sau_lung", "ban_loat"],
+   "cach_tick": 80,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "dau_hieu": "hắn tan vào khói, khói hiện sau lưng người bị ngửi kèm tiếng hít mũi"
+  }
+ ],
+ "cach_pha": [{"ma": "lo_loi", "so": {"mo": 110, "st": 0.02}, "loi": "Hắn mải hít gió thì túi mùi sau lưng sáng lên: vòng ra sau mà đánh."}],
+ "luat_san": [{"ma": "gio_thoi", "so": {"nhip": 300, "luc": 0.035}}],
+ "loi": {
+  "ra_mat": [
+   "Gió vừa đổi chiều. Nó kể cho ta nghe về ngươi.",
+   "Cơm nắm lúc trưa, nhựa thông trên tay áo. Ngươi đứng đâu ta cũng biết.",
+   "Nín thở cũng vô ích. Mồ hôi thì có nín được đâu."
+  ],
+  "doi_pha": ["Thôi rình. Từ giờ ta săn."],
+  "thua": ["Mùi khói... hoá ra là bếp nhà ta.", "Lâu lắm mới gặp con mồi biết chọn chiều gió. Khá đấy."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Dây Cung Tẩm Khói",
+ "y_tuong": "Hắn tìm người bằng mùi theo chiều gió, không cần thấy. Gió đổi liên tục đẩy lệch bước chân, người chơi đọc hạt gió mà né, núp cho tên đuổi tan, hạ phường săn hắn huýt tới và đánh lén vào túi mùi sau lưng.",
+ "noi_gap": "Sân boss vùng Rừng Đầm trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Núp sau vật cản cho tên đuổi tan, hạ hết hộ vệ, rồi vòng ra sau đánh khi túi mùi hắn sáng."
+}

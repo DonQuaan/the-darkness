@@ -1,0 +1,83 @@
+{
+ "ma": "bai_trieu_phao_dai",
+ "ten": "Lão Nỏ Thần",
+ "danh_hieu": "Cỗ Nỏ Trên Lầu",
+ "hang": "B",
+ "vung": "bai_trieu",
+ "he": "loi",
+ "than": "pillager",
+ "kieu": "BO",
+ "chi_so": {"mau": 1100, "giap": 8, "chem": 7, "chem_phep": false, "toc_do": 0.2, "co": 1.6, "so_gd": 2, "nghi": 64},
+ "nhip": "phong_thu",
+ "rgb": "C5E1A5",
+ "thanh": "YELLOW",
+ "mac": {"HEAD": {"mon": "chainmail_helmet"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "C5E1A5"}, "MAINHAND": {"mon": "crossbow"}},
+ "trang_suc": [
+  {"khoi": "lightning_rod", "lech": 0.8, "cao": 0.4, "co": 0.6},
+  {"khoi": "grindstone", "lech": 1.0, "cao": -0.2, "co": 0.45},
+  {"khoi": "tripwire_hook", "lech": 0.95, "cao": 0.1, "co": 0.45}
+ ],
+ "chieu": [
+  {
+   "ten": "Nỏ Xuyên Lầu",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 1, "toc": 0.5, "song": 80},
+   "dau_hieu": "một đường ngắm mảnh kẻ thẳng vào người rồi mũi tên lớn bám theo"
+  },
+  {
+   "ten": "Mưa Tên Tản",
+   "modun": "bom_gan",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 2, "ban_kinh": 5},
+   "dau_hieu": "chấm sáng đậu lên người bị ngắm, vòng rơi tên hiện quanh chân"
+  },
+  {
+   "ten": "Đạp Ván",
+   "modun": "song_khep",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"tam": 18, "toc": 0.45},
+   "dau_hieu": "lão đạp bàn đạp, ván bật đinh từ mép sân dồn vào chân lầu"
+  },
+  {
+   "ten": "Gió Đầu Lầu",
+   "modun": "tra_dan",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 2, "toc": 0.4, "mau_boss": 0.025},
+   "dau_hieu": "lão phất quạt, hai cuộn gió chậm cuốn lá bay tới"
+  },
+  {
+   "ten": "Trục Kéo Dây",
+   "modun": "he_khien",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 2, "lau": 300},
+   "dau_hieu": "bánh trục quay cót két, lính lên dây cầm khiên phát sáng đứng quanh che cho lão"
+  }
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 3, "mau": 12, "choang": 80}, "loi": "Ba chốt trục đang giữ dây nỏ. Phá hết cả ba, dây bật ngược quật lão choáng!"}],
+ "luat_san": [{"ma": "hai_tang", "so": {"cao": 3, "be": 4}}],
+ "loi": {
+  "ra_mat": [
+   "Đứng xa thế, thằng nhỏ? Mắt già này còn xa hơn.",
+   "Cỗ nỏ này ta vót từng thớ gỗ. Ngươi là tấm bia thứ một ngàn.",
+   "Thành mất lâu rồi, nhưng lầu của ta thì chưa ai trèo lên được."
+  ],
+  "doi_pha": ["Lên dây lần nữa! Mấy đứa, ra quay trục cho lão!"],
+  "thua": ["Dây chùng cả rồi... tay già kéo không nổi nữa.", "Bia thứ một ngàn... lại là chính cái lầu của ta."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Lẫy Nỏ Đồng Xanh",
+ "y_tuong": "Lão nỏ già cố thủ cỗ nỏ trên lầu. Ba chốt trục quanh sân giữ dây giúp lão đỡ đòn; leo sàn cao, nấp tên, phá chốt thì dây bật ngược quật chính lão.",
+ "noi_gap": "Sân boss vùng Bãi Triều trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Còn chốt trục thì lão đỡ được một phần đòn: phá đủ ba chốt đã. Bị mũi tên bám thì nhảy bệ lên sàn cao cho mép sàn chắn."
+}

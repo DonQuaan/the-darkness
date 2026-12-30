@@ -17,7 +17,7 @@ abstract class ZombieMixin extends Monster {
 		super(t, l);
 	}
 
-	@Inject(method = "convertsWhenFreezing", at = @At("HEAD"), cancellable = true)
+	@Inject(method = "convertsWhenFreezing", at = @At("HEAD"), cancellable = true, require = 0)
 	private void dqboss$khongDoiLoai(CallbackInfoReturnable<Boolean> c) {
 		if (entityTags().contains(DqBoss.THE) || entityTags().contains(DqBoss.LINH)) c.setReturnValue(false);
 	}

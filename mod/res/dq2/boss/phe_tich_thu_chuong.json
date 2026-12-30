@@ -1,0 +1,116 @@
+{
+ "ma": "phe_tich_thu_chuong",
+ "ten": "Thủ Chuông Tàn Canh",
+ "danh_hieu": "Người Giữ Giờ Của Làng Chết",
+ "hang": "S",
+ "vung": "phe_tich",
+ "he": "quang",
+ "than": "evoker",
+ "kieu": "BO",
+ "chi_so": {"mau": 2280, "giap": 12, "chem": 12, "chem_phep": true, "toc_do": 0.28, "co": 2.4, "so_gd": 3, "nghi": 54},
+ "nhip": "doi_pha",
+ "rgb": "FFF59D",
+ "thanh": "YELLOW",
+ "mac": {"HEAD": {"mon": "gold_block"}},
+ "trang_suc": [
+  {"khoi": "lantern", "lech": 0.95, "cao": 0.2, "co": 0.45},
+  {"khoi": "gold_block", "lech": 1.05, "cao": -0.3, "co": 0.36},
+  {"khoi": "lantern", "lech": 0.95, "cao": 0.2, "co": 0.45},
+  {"khoi": "stripped_oak_log", "lech": 1.05, "cao": -0.3, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Hồi Chuông Nặng",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"so": 2, "cach": 24, "toc": 0.45, "tam": 18},
+   "dau_hieu": "nó ngả hẳn người ra sau như đang kéo chuông, bụi quanh chân rung lên từng đợt"
+  },
+  {
+   "ten": "Dùi Chuông Giáng",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 12.5,
+   "so": {"nhat": 1, "cua": 9},
+   "dau_hieu": "nó nâng dùi quá đầu, một tiếng ngân ngắn vang lên ngay trước khi dùi hạ"
+  },
+  {
+   "ten": "Nắng Xế Gắt",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": true,
+   "st": 7,
+   "so": {"so": 3, "toc": 0.26, "song": 130},
+   "dau_hieu": "ánh vàng tụ thành từng đốm quanh vai nó rồi bám theo người, chạm tường là tắt"
+  },
+  {
+   "ten": "Canh Nửa Đêm",
+   "modun": "mat_den",
+   "gd": 2,
+   "di": false,
+   "st": 7,
+   "so": {"so": 4, "ban_kinh": 3.2, "lau": 150},
+   "dau_hieu": "cả sân sầm tối, chỉ còn mấy quầng đèn canh, rồi đèn tắt dần từng ngọn"
+  },
+  {
+   "ten": "Đổi Canh",
+   "modun": "day_troi",
+   "gd": 2,
+   "di": false,
+   "st": 9,
+   "so": {"so": 2, "mau": 3, "lau": 70},
+   "dau_hieu": "vòng xích hiện quanh chân bạn rồi khép dần, như dây kéo chuông sắp quấn lấy"
+  },
+  {
+   "ten": "Gọi Dân Về Làng",
+   "modun": "goi_linh",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "song": 440, "khien": 0},
+   "dau_hieu": "nó gọi tên từng nhà, vòng sáng hiện dưới đất nơi dân làng cũ sắp đứng dậy"
+  },
+  {
+   "ten": "Ngày Kẹt Giữa Chuông",
+   "modun": "ky_phe_tich_thu_chuong",
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 13,
+   "so": {"so": 4, "nhip": 52, "den": 2.8, "mau_boss": 0.007},
+   "dau_hieu": "ba chuông phụ vàng, cam, tím và ba cột đèn mọc lên quanh nó"
+  },
+  {
+   "ten": "Kim Giờ Đổ Hồi",
+   "ghep": ["tia_xoay", "song"],
+   "cach_tick": 34,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 12,
+   "dau_hieu": "hai kim sáng mọc từ chân nó, chấm trắng chỉ chiều quay, rồi chuông đổ thêm một vành sóng"
+  }
+ ],
+ "cach_pha": [
+  {"ma": "nen_tat", "so": {"so": 4, "han": 300, "choang": 90}, "loi": "Nó thổi tắt nến canh. Bấm hoặc đánh từng cây, thắp lại đủ bốn cây trước khi hết giờ."},
+  {"ma": "tra_dan_du", "so": {"so": 3, "choang": 80}, "loi": "Thỉnh thoảng nó thả quả chuông sáng bay chậm. Đánh cho bay ngược về, đủ ba quả là nó choáng."}
+ ],
+ "luat_san": [{"ma": "den_giu_sang", "so": {"so": 4, "ban_kinh": 3}}, {"ma": "troi_dem", "so": {"nhip": 900, "lau": 200}}],
+ "loi": {
+  "ra_mat": [
+   "Mặt trời dừng đúng lúc ta buông dây chuông. Từ đó nó chưa nhích thêm.",
+   "Suỵt. Cả làng đang đợi hồi chuông tan chợ.",
+   "Bốn mươi năm kéo chuông, ta chỉ trễ đúng một hồi. Hồi cuối cùng."
+  ],
+  "doi_pha": ["Đèn đầu ngõ, ta đi vặn nhỏ từng ngọn. Đêm này dài lắm đấy.", "Nghe không? Bà con đang xỏ dép ra đường theo tiếng chuông của ta."],
+  "thua": ["Chuông đổ đủ một ngày rồi... trời làng ta sáng thật kìa.", "Ai đánh hộ ta hồi tan chợ với. Tay ta mỏi quá."]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Lõi Chuông Tàn Canh",
+ "y_tuong": "Người giữ giờ giam cả làng trong một buổi chiều: mỗi hồi chuông lớn ép sân vào một canh với một lối né riêng, người chơi gõ chuông phụ để chọn canh và ghép cho trọn một ngày.",
+ "noi_gap": "Sân boss vùng Phế Tích trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Gõ chuông phụ theo thứ tự vàng, cam, tím cho trọn một ngày; nến tắt thì thắp lại, cầu sáng bay tới thì đánh trả."
+}

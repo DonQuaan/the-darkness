@@ -1,0 +1,18 @@
+{
+ "ma": "doc_sa_mac_doan_buon",
+ "ten": "Gậy Lục Lạc Lạc Đường",
+ "loai": "doc",
+ "vai": "trong_tran",
+ "bac": 7,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "mace",
+ "hinh": "",
+ "danh": 22.7,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dung_nhip", "so": {"nhip": 24, "cua": 5, "cong": 0.1, "toi_da": 5}}, {"ma": "phan_doi", "so": {"he": 0.4, "tam": 6}}],
+ "mo_ta": ["Gõ chậm và đều như bước lạc đà, tiếng lục lạc sẽ mạnh dần.", "Mỗi nhát vọng thêm sang một con đang lảng vảng gần đó."],
+ "nguon": {"boss": "sa_mac_doan_buon"}
+}

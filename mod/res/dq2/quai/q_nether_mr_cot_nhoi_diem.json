@@ -1,0 +1,18 @@
+{
+ "ma": "q_nether_mr_cot_nhoi_diem",
+ "ten": "Cốt Nhồi Diêm",
+ "loai": "thu_dich",
+ "vung": "nether",
+ "he": "loi",
+ "than": "skeleton",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 1.05, "co": 1.0},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}, {"ma": "no_khi_chet", "so": {"ban_kinh": 3.5, "st": 9, "cho": 26}}],
+ "mac": {"CHEST": {"mon": "leather_chestplate", "nhuom": "C9A227"}, "HEAD": {"mon": "leather_helmet", "nhuom": "C9A227"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Bột Diêm Vàng"],
+ "y_tuong": "Áo vàng khè, bụng nhồi toàn diêm: nó lùi ra giữ tầm mà bắn, ngã xuống thì nổ. Đuổi theo chém là tự đứng vào giữa vụ nổ, đấu tên từ sau vách đá thì nhàn hơn nhiều.",
+ "diem_yeu": "Bị ép vào vách hay mép vực là nó hết đường lùi. Lỡ hạ ở cự ly gần thì còn hơn một giây để chạy khỏi vòng chớp hoặc nấp sau khối đá.",
+ "noi_gap": "Đồng hoang đá đỏ, chỗ đường đi trống trải."
+}

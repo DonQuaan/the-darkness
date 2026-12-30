@@ -1,0 +1,19 @@
+{
+ "ma": "dong_ho_cuong_no_mem",
+ "cc": "CC-075",
+ "ten": "Đồng hồ cuồng nộ mềm",
+ "nhom": "Boss",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcDongHoCuongNoMem",
+ "so": {
+  "moc1": 240,
+  "moc2": 420,
+  "moc3": 600,
+  "nhip": 8,
+  "bao": 40,
+  "tro": 8,
+  "tran_tro": 24
+ },
+ "mo_ta": "Sau 4 phút boss thả vòng khí dưới chân từng người, sau 7 phút thêm vòng lửa quanh mình, sau 10 phút các vòng đến dồn dập gấp đôi. Vòng chỉ hất và làm chậm, không gây sát thương.",
+ "cach_choi": "Thấy vòng hiện ra và nghe tiếng chuông thì bước ra khỏi vòng trong 2 giây. Hạ boss trước 4 phút để lấy Tro Canh và ghi kỷ lục của mình."
+}

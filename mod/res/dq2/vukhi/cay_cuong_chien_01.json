@@ -1,0 +1,18 @@
+{
+ "ma": "cay_cuong_chien_01",
+ "ten": "Rìu Chặt Tro Nguội",
+ "loai": "cay",
+ "vai": "cuong_chien",
+ "bac": 1,
+ "nhanh": "",
+ "he": "huyet",
+ "nen": "stone_axe",
+ "hinh": "weaponsexpanded:stone_battleaxe",
+ "danh": 8.0,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "cuong_mau", "so": {"he": 0.412}}],
+ "mo_ta": ["Cán rìu đá sần, càng ít máu càng chém đau tay.", "Máu vơi dần thì nhát chém nặng thêm, nhưng cũng là lúc phải biết dừng."],
+ "nguon": {"lo_ren": ""}
+}

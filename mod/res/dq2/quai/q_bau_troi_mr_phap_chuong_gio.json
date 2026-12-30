@@ -1,0 +1,22 @@
+{
+ "ma": "q_bau_troi_mr_phap_chuong_gio",
+ "ten": "Hộ Pháp Chuông Gió",
+ "loai": "tinh_anh",
+ "vung": "bau_troi",
+ "he": "quang",
+ "than": "wither_skeleton",
+ "chi_so": {"mau": 104, "danh": 10, "danh_phep": false, "toc": 0.93, "co": 1.4},
+ "net": [
+  {"ma": "canh_giu", "so": {"ban_kinh": 10, "hoi": 0.03}},
+  {"ma": "keo_gan", "so": {"tam": 10, "luc": 0.8, "nhip": 150}},
+  {"ma": "yeu_lung", "so": {"chiu": 0.2, "lung": 1.8}}
+ ],
+ "mac": {"HEAD": {"mon": "golden_helmet"}, "CHEST": {"mon": "golden_chestplate"}, "MAINHAND": {"mon": "golden_axe"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Quả Lắc Đồng", "Dải Phướn Phai"],
+ "y_tuong": "Nó canh riêng một chỗ, giật người đứng xa vào sát mình và đỡ gần hết đòn trước mặt. Áp sát, đợi nó khựng rồi vòng ra sau lưng. Đừng dụ nó đi quá xa: nó sẽ quay về, được yên là hồi máu.",
+ "diem_yeu": "Lúc khựng nó không xoay mình được, đòn vào lưng đau gần gấp đôi.",
+ "noi_gap": "Những chỗ cao lộng gió của miền Bầu Trời."
+}

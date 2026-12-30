@@ -1,0 +1,81 @@
+{
+ "ma": "nui_bang_phu_duc",
+ "ten": "Phu Đục Băng",
+ "danh_hieu": "Kẻ Mỏi Mòn Dưới Hang",
+ "hang": "B",
+ "vung": "nui_bang",
+ "he": "huyet",
+ "than": "husk",
+ "kieu": "BO",
+ "chi_so": {"mau": 1000, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.29, "co": 1.45, "so_gd": 2, "nghi": 34},
+ "nhip": "don_dap",
+ "rgb": "B5523B",
+ "thanh": "RED",
+ "mac": {
+  "HEAD": {"mon": "leather_helmet", "nhuom": "C9A227"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "5D4037"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "3E2723"},
+  "FEET": {"mon": "leather_boots", "nhuom": "3E2723"},
+  "MAINHAND": {"mon": "iron_pickaxe"}
+ },
+ "trang_suc": [
+  {"khoi": "lantern", "lech": 0.7, "cao": 0.45, "co": 0.35},
+  {"khoi": "packed_ice", "lech": 0.85, "cao": -0.25, "co": 0.3},
+  {"khoi": "stripped_spruce_log", "lech": 0.8, "cao": -0.05, "co": 0.28}
+ ],
+ "chieu": [
+  {
+   "ten": "Cuốc Liên Hồi",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 8,
+   "so": {"nhat": 3, "cua": 9},
+   "dau_hieu": "Cuốc giơ qua vai ba lần liền, lưỡi sắt loé vạch sáng"
+  },
+  {
+   "ten": "Ném Đục",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 1, "toc": 0.45, "song": 100},
+   "dau_hieu": "Tay trái rút cây đục dài, kéo ra sau đầu"
+  },
+  {
+   "ten": "Đục Trần",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"ban_kinh": 2.5, "them": 1},
+   "dau_hieu": "Hắn gõ cán vào vách, vụn băng rơi thành vòng dưới chân"
+  },
+  {
+   "ten": "Khoét Sàn",
+   "modun": "song",
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "so": {"so": 2, "toc": 0.7, "cach": 14},
+   "dau_hieu": "Hắn quỳ gối bổ xuống, vết nứt loang thành vòng"
+  },
+  {"ten": "Gõ Cuốc Gọi Bầy", "modun": "goi_linh", "gd": 2, "di": true, "st": 0, "so": {"so": 3, "song": 500}, "dau_hieu": "Hắn gõ cuốc xuống nền băng, vài vòng sáng hiện quanh hắn, quái núi sắp chui ra từ đó"}
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 3, "mau": 12, "choang": 80}, "loi": "Tế đàn quặng còn thì đòn bạn đánh bị hao. Đập vỡ hết tế đàn!"}],
+ "luat_san": [{"ma": "cot_sup", "so": {"so": 5, "ben": 2}}],
+ "loi": {
+  "ra_mat": [
+   "Còn một nhát nữa là tới đáy. Ta nói thế đã ba mươi mùa đông rồi.",
+   "Đừng tựa vào cột chống. Gỗ mục cả, chỉ còn nó giữ cái trần này.",
+   "Ca của ta chưa hết. Quặng này chưa ra khỏi băng thì chưa ai được về."
+  ],
+  "doi_pha": ["Băng cứng hơn thì ta bổ mạnh hơn. Tỉnh cả đi, lũ bọ!"],
+  "thua": ["Đáy... không có đáy. Đục mãi cũng chỉ thấy thêm băng.", "Hết ca rồi à... Treo giúp ta cái đèn lên cột."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Cuốc Phu Băng",
+ "y_tuong": "Trận trong hầm mỏ có cột chống. Cột che được cây đục ném tới, nhưng hắn đánh xong một đòn mà còn ai nép sát thì cột mẻ thêm một bậc rồi sập. Muốn hắn hết dai phải đập vỡ các tế đàn quặng tiếp sức.",
+ "noi_gap": "Sân boss vùng Núi Băng trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Nấp sau cột để tránh đục ném rồi rời ra ngay: nép mãi thì cột sập. Đập hết tế đàn cho hắn choáng."
+}

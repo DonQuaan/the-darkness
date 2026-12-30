@@ -1,0 +1,129 @@
+{
+ "ma": "nui_bang_co_long",
+ "ten": "Cổ Long Vạn Niên",
+ "danh_hieu": "Kẻ Ngủ Dưới Sông Băng",
+ "hang": "S",
+ "vung": "nui_bang",
+ "he": "suong",
+ "than": "phantom",
+ "kieu": "BAY",
+ "chi_so": {"mau": 2220, "giap": 12, "chem": 12, "chem_phep": false, "toc_do": 0.27, "co": 2.8, "so_gd": 3, "nghi": 58},
+ "nhip": "doi_pha",
+ "rgb": "B3E5FC",
+ "thanh": "WHITE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "blue_ice", "lech": 1.2, "cao": 0.1, "co": 0.6},
+  {"khoi": "packed_ice", "lech": 0.9, "cao": -0.3, "co": 0.45},
+  {"khoi": "ice", "lech": 1.5, "cao": -0.1, "co": 0.35}
+ ],
+ "chieu": [
+  {
+   "ten": "Hơi Thở Vạn Niên",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"so": 2, "toc": 0.22, "song": 140},
+   "dau_hieu": "những khối băng xanh quay quanh thân rồng, vòng sáng khép dưới chân rồi chúng đuổi theo"
+  },
+  {
+   "ten": "Mưa Vảy Sắc",
+   "modun": "bo_nhao",
+   "gd": 1,
+   "di": false,
+   "st": 13,
+   "so": {"lan": 2, "ban_kinh": 4, "dau_dat": 70},
+   "dau_hieu": "rồng vút lên, một bóng đen bám dưới chân rồi hoá đỏ khi đã khoá chỗ"
+  },
+  {
+   "ten": "Quất Đuôi Gãy Băng",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "bao": 36,
+   "so": {"so": 5, "dai": 22, "rong": 1.0, "xoe": 30},
+   "dau_hieu": "nhiều vệt băng kẻ dài toả ra từ dưới bụng rồng, một vệt chỉ thẳng vào người"
+  },
+  {
+   "ten": "Cánh Quạt Bão",
+   "modun": "cuong_phong",
+   "gd": 2,
+   "di": false,
+   "st": 9,
+   "so": {"lau": 80, "luc": 0.55},
+   "dau_hieu": "mây trắng cuốn ngang hang, mũi tên dưới chân chỉ chiều gió sắp quật"
+  },
+  {
+   "ten": "Kết Băng Vệ Giấc",
+   "modun": "he_khien",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 2, "lau": 400},
+   "dau_hieu": "vài vòng sáng hiện quanh rồng, hộ vệ cầm khiên sắp bước ra từ đó"
+  },
+  {
+   "ten": "Sông Băng Chuyển Mình",
+   "modun": "tra_dan",
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "so": {"so": 2, "toc": 0.35, "mau_boss": 0.02},
+   "dau_hieu": "một quả cầu sáng tụ trước ngực rồng rồi trôi tới, đánh trúng thì nó bay ngược về"
+  },
+  {
+   "ten": "Tuyệt Chiêu Băng Hà",
+   "ghep": ["dan_duoi", "bo_nhao"],
+   "cach_tick": 40,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "dau_hieu": "khối băng đuổi theo sát gót, ngay sau đó bóng đen trùm xuống dưới chân"
+  },
+  {
+   "ten": "Mắt Ngàn Đông",
+   "modun": "quay_mat",
+   "gd": 3,
+   "di": false,
+   "st": 12.5,
+   "so": {"goc": 60, "lau": 30},
+   "dau_hieu": "một con mắt lớn hé dần trên đầu rồng, mắt mở hẳn thì phải quay đi"
+  },
+  {
+   "ten": "Ấn Giấc Ngủ Đông",
+   "modun": "ky_nui_bang_co_long",
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 12.5,
+   "so": {"lau": 170, "lo": 4, "bang": 120},
+   "dau_hieu": "rồng hạ xuống giữa sân, băng khép quanh thân, lò sưởi cổ trồi lên"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "khac_he",
+   "so": {"st": 0.04, "han": 300, "choang": 90},
+   "loi": "Rồng khoác áo sáng thì chém bằng món hệ Huyết. Không có thì cầm món không mang hệ mà nhảy lên chém."
+  },
+  {"ma": "nen_tat", "so": {"so": 4, "han": 320, "choang": 90}, "loi": "Nó quạt tắt nến quanh hang. Bấm hoặc đánh từng cây, thắp đủ trước khi hết giờ là nó choáng."}
+ ],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 4}}, {"ma": "lang_troi", "so": {"so": 5, "toc": 0.03}}],
+ "loi": {
+  "ra_mat": [
+   "(Sông băng kêu răng rắc. Dưới lớp băng dày, một con mắt vừa hé.)",
+   "Ta ngủ qua mười nghìn mùa đông. Ngươi là cái gai đầu tiên chọc vào giấc ta.",
+   "Đừng nhóm lửa ở đây, nhóc con. Lửa làm tấm chăn băng của ta chảy mất."
+  ],
+  "doi_pha": ["Băng trên vai ta rụng rồi. Giờ thì ta tỉnh được một nửa.", "Đủ rồi. Cả mùa đông đầu tiên sẽ thở cùng ta."],
+  "thua": ["Băng lại đầy quanh ta rồi... để ta ngủ tiếp...", "Dập hết lửa trước khi về nhé. Sông băng còn phải ngủ."]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Vảy Rồng Vạn Niên",
+ "y_tuong": "Rồng già ngủ trong sông băng, thở sương đuổi người, sà cánh và quật đuôi từ trên không. Khi rồng cuộn vào băng, ai cũng lạnh dần: lò cổ sưởi được người nhưng làm tan băng giam rồng, nên phải tính thắp lò nào, dập lò nào.",
+ "noi_gap": "Sân boss vùng Núi Băng trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Áo sáng khoác lên thì chém bằng hệ Huyết hoặc cầm món không hệ mà nhảy chém, nến tắt thì thắp lại, băng khép quanh rồng thì đốt lò vừa đủ ấm."
+}

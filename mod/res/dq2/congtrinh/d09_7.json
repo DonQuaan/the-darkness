@@ -1,0 +1,43 @@
+{
+ "ma": "d09_7",
+ "ten": "Nhà Nguyện Nứt Đôi",
+ "mat_bang": "d09",
+ "bien_the": 7,
+ "vung": "the_end",
+ "kieu": "o_quai",
+ "tham_so": {
+  "so_do": "nut_doi",
+  "do_chim": 6,
+  "so_gian": 4,
+  "thap": 1,
+  "cao_thap": 33,
+  "rong": 5,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_the_end_linh_gac_cong",
+  "q_the_end_khien_guong",
+  "q_the_end_dan_mot_nho",
+  "q_the_end_bong_sau_lung"
+ ],
+ "viec": "Vào nửa nhà phía nam, qua chân tháp sang nửa bắc và dọn sạch ba lượt quái; lượt cuối có con đầu đàn.",
+ "su": "Hàng ghế bên này khớp đúng vết gãy với hàng ghế bên kia. Cuốn thánh ca bị xé làm đôi, mỗi nửa nằm ở một phía khe nứt.",
+ "moc": {
+  "be": [
+   [20, 1, 11],
+   [8, 1, 31],
+   [20, 1, 7]
+  ],
+  "ruong": [
+   [16, 1, 3],
+   [4, 1, 25],
+   [16, 36, 23]
+  ],
+  "cua": [
+   [8, 7, 47]
+  ]
+ },
+ "kich_thuoc": [29, 52, 48],
+ "chim": 6
+}

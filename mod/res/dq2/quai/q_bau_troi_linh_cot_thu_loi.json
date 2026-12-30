@@ -1,0 +1,18 @@
+{
+ "ma": "q_bau_troi_linh_cot_thu_loi",
+ "ten": "Lính Cọc Sắt",
+ "loai": "thu_dich",
+ "vung": "bau_troi",
+ "he": "loi",
+ "than": "skeleton",
+ "chi_so": {"mau": 36, "danh": 7, "danh_phep": false, "toc": 0.97, "co": 1.14},
+ "net": [{"ma": "nem_vat", "so": {"tam": 12, "st": 5, "nhip": 80}}, {"ma": "canh_giu", "so": {"ban_kinh": 10, "hoi": 0.02}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Cọc Sắt Cháy", "Xương Nhiễm Điện"],
+ "y_tuong": "Hắn đứng giữ một chỗ và ném vật theo đường cong có thể lách. Hãy vòng sang hông để tránh đường ném, hoặc nấp sau cột đá rồi lao tới khi hắn vừa ném xong.",
+ "diem_yeu": "Hắn đứng yên một chỗ nên rất dễ bị vòng ra đánh từ sau.",
+ "noi_gap": "Sườn đồi cao trong đêm dông"
+}

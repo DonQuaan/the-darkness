@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_mr_ke_rai_ngoi_sau_lung",
+ "ten": "Kẻ Rải Ngói Sau Lưng",
+ "loai": "thu_dich",
+ "vung": "phe_tich",
+ "he": "gai",
+ "than": "zombie",
+ "chi_so": {"mau": 28, "danh": 5, "danh_phep": false, "toc": 1.1, "co": 0.95},
+ "net": [{"ma": "rinh_sau", "so": {"gay": 1.1, "tam": 16}}, {"ma": "nem_vat", "so": {"tam": 14, "st": 5, "nhip": 80}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "9A4B2F"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "B8603A"}, "MAINHAND": {"mon": "brick"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mảnh Ngói Âm Dương"],
+ "y_tuong": "Bạn nhìn thì nó đứng một chỗ liệng ngói, bạn ngoảnh đi thì nó rón rén theo sau mà nện. Cứ giữ mắt vào nó, bước ngang khỏi vòng đánh dấu và nhích dần lên, đừng quay lưng bỏ chạy.",
+ "diem_yeu": "Trong vòng mười sáu khối, bạn còn nhìn thì nó không nhích nổi bước nào. Áp vào sát là nó hết ném được.",
+ "noi_gap": "Nền đình sụp còn ngói vụn khắp nơi."
+}

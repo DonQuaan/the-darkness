@@ -1,0 +1,34 @@
+{
+ "ma": "l02_3",
+ "ten": "Xóm Tháp Gãy",
+ "mat_bang": "l02",
+ "bien_the": 3,
+ "vung": "phe_tich",
+ "kieu": "lang",
+ "tham_so": {
+  "so_do": "do_nat",
+  "nha_phu": 3,
+  "xoay": 200,
+  "cao": 12,
+  "ban_kinh": 7,
+  "vat": 6,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_phe_tich_chon_cua",
+  "q_phe_tich_thiet_ky",
+  "q_phe_tich_ganh_nuoc"
+ ],
+ "viec": "Dừng lại ở xóm để nghỉ, đổi nguyên liệu và nghe tin đồn chỉ chỗ từ những người còn bám lại quanh tháp.",
+ "su": "Ngọn tháp đổ nằm vắt qua sân, người ta không dọn mà đục lối đi xuyên lòng nó. Cạnh đó, ba gian nhà mất mái vẫn xếp sách trên kệ thấp nhất.",
+ "moc": {
+  "ruong": [
+   [4, 1, 34]
+  ],
+  "cua": [
+   [14, 1, 39]
+  ]
+ },
+ "kich_thuoc": [45, 20, 41]
+}

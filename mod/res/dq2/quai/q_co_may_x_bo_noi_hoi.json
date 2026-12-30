@@ -1,0 +1,17 @@
+{
+ "ma": "q_co_may_x_bo_noi_hoi",
+ "ten": "Bò Nồi Hơi",
+ "loai": "thu_dich",
+ "vung": "co_may",
+ "he": "tro",
+ "than": "hoglin",
+ "chi_so": {"mau": 40, "danh": 7, "danh_phep": false, "toc": 0.9, "co": 1.1},
+ "net": [{"ma": "yeu_lung", "so": {"chiu": 0.15, "lung": 1.8}}, {"ma": "lao_toi", "so": {"tam": 11, "luc": 1.3, "nhip": 120}}],
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Nắp Nồi Hơi", "Đinh Tán Đỏ"],
+ "y_tuong": "Vỏ nồi phía trước gần như không xước; người chơi phải nhử nó lao tới, bước ngang rồi chém vào lưng khi nó còn đang quay đầu.",
+ "diem_yeu": "Cái lưng hở: đánh từ phía sau đau hơn hẳn, nó lại khựng lấy đà trước khi lao.",
+ "noi_gap": "Sân lò đúc nguội, nơi nền đá còn vệt cháy"
+}

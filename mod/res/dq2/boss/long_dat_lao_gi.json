@@ -1,0 +1,81 @@
+{
+ "ma": "long_dat_lao_gi",
+ "ten": "Lão Gỉ Đồng",
+ "danh_hieu": "Kẻ Ăn Mòn Kim Khí",
+ "hang": "B",
+ "vung": "long_dat",
+ "he": "huyet",
+ "than": "zombie_villager",
+ "kieu": "BO",
+ "chi_so": {"mau": 1180, "giap": 10, "chem": 10, "chem_phep": false, "toc_do": 0.22, "co": 1.6, "so_gd": 2, "nghi": 78},
+ "nhip": "cham_nang",
+ "rgb": "B7622E",
+ "thanh": "RED",
+ "mac": {"HEAD": {"mon": "copper_helmet"}, "CHEST": {"mon": "copper_chestplate"}, "LEGS": {"mon": "leather_leggings", "nhuom": "5E8C7A"}, "MAINHAND": {"mon": "copper_shovel"}},
+ "trang_suc": [
+  {"khoi": "oxidized_copper", "lech": 0.9, "cao": 0.2, "co": 0.4},
+  {"khoi": "weathered_copper", "lech": 0.95, "cao": -0.15, "co": 0.38},
+  {"khoi": "raw_iron_block", "lech": 0.8, "cao": -0.5, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Phun Mạt Gỉ",
+   "modun": "cuong_phong",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"lau": 60, "luc": 0.45},
+   "dau_hieu": "Lão rũ áo, bụi nâu đỏ cuộn một chiều: nấp sau cột hoặc ngồi thấp",
+   "hieu_ung": "weakness:80:0"
+  },
+  {
+   "ten": "Gậy Quặng",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"nhat": 1, "cua": 14},
+   "dau_hieu": "Gậy kéo lê trên đá rít dài rồi nhấc bổng: giơ khiên đúng lúc"
+  },
+  {
+   "ten": "Vũng Ăn Mòn",
+   "modun": "vung",
+   "gd": 1,
+   "di": true,
+   "st": 3,
+   "so": {"ban_kinh": 3, "lau": 160, "nhip": 10, "so": 2},
+   "dau_hieu": "Sàn dưới chân ngả màu nâu, sủi bọt nhỏ rồi đọng lại",
+   "hieu_ung": "slowness:40:0"
+  },
+  {
+   "ten": "Hút Sắt",
+   "modun": "hut",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"ban_kinh": 12, "lau": 70, "luc": 0.08, "tam_no": 4},
+   "dau_hieu": "Đinh và mảnh vụn trượt về phía lão, chân người cũng bị lôi theo"
+  },
+  {
+   "ten": "Nặn Khối Gỉ",
+   "modun": "goi_linh",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 2, "song": 500, "khien": 0},
+   "dau_hieu": "Đống sắt vụn rung lên, vòng sáng hiện quanh lão rồi quái hang chui ra từ đó"
+  }
+ ],
+ "cach_pha": [{"ma": "nen_tat", "so": {"so": 4, "han": 300, "choang": 80}, "loi": "Lão thổi tắt hết nến sấy! Thắp lại đủ bốn ngọn trước khi hết giờ, lớp gỉ bong ra."}],
+ "luat_san": [{"ma": "cot_sup", "so": {"so": 4, "ben": 2}}],
+ "loi": {
+  "ra_mat": ["Đồ tốt đấy. Rồi cũng gỉ cả thôi.", "Kẽo kẹt... lâu lắm mới có món mới để gặm.", "Đừng lau. Gỉ là thứ duy nhất ở lại với ta."],
+  "doi_pha": ["Khớp ta kêu rồi. Lại đây, cả đinh, cả búa, cả ngươi!"],
+  "thua": ["Trăm năm mới có kẻ giữ được lưỡi sáng.", "Bong hết rồi... dưới lớp gỉ vẫn còn một người thợ."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Vảy Đồng Xanh",
+ "y_tuong": "Lão sống nhờ hơi ẩm và bóng tối trong kho mỏ, đòn để lại vũng ăn mòn làm chậm chân. Lão thổi tắt nến sấy, người chơi phải chạy đi thắp lại giữa những cột đang mục; mỗi lần đứng nép sau cột lâu là cột càng yếu.",
+ "noi_gap": "Sân boss vùng Lòng Đất trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Nến tắt là lúc đánh cược: bỏ lão đó, chạy đi bấm cho đủ bốn ngọn sáng lại."
+}

@@ -1,0 +1,14 @@
+{
+ "ma": "phuoc_giua_dot",
+ "cc": "CC-088",
+ "ten": "Phước giữa đợt",
+ "nhom": "Raid và phòng thủ căn cứ",
+ "loai": "du_lieu",
+ "trong_he": "raid2",
+ "tep": "mod/src/dq2raid/Phuoc.java",
+ "so": {
+  "cho_giay": 20
+ },
+ "mo_ta": "Giữa hai đợt mỗi người rút ba phước tạm và chọn một, cộng dồn hết trận rồi mất.",
+ "cach_choi": "Xong một đợt, bảng chọn hiện ra ba phước. Bấm Lấy trong 20 giây (gõ /phuoc để mở lại), rồi đổi cách đánh theo phước vừa nhận."
+}

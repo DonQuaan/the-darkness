@@ -1,0 +1,18 @@
+{
+ "ma": "q_co_may_tran_mon_tuong",
+ "ten": "Trấn Môn Tướng",
+ "loai": "tinh_anh",
+ "vung": "co_may",
+ "he": "huyet",
+ "than": "ravager",
+ "chi_so": {"mau": 98, "danh": 10, "danh_phep": false, "toc": 1.18, "co": 1.25},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 10, "hoi": 0.01}}, {"ma": "day_lui", "so": {"luc": 1.0, "nhip": 100}}, {"ma": "giap_truoc", "so": {"chiu": 0.3, "goc": 70}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Lõi Trấn Môn", "Sừng Thép Cổ"],
+ "y_tuong": "Đòn từ phía trước chỉ còn một phần, mỗi cú trúng hất bạn lùi xa, và nó giữ cổng không rời đi. Muốn hạ nó phải vòng ra hai bên hoặc phía sau, nơi giáp không đỡ.",
+ "diem_yeu": "Nặng nên khó quay người, đánh từ hai bên thì đòn vào thẳng.",
+ "noi_gap": "Cổng chính đại phế tích, ban đêm"
+}

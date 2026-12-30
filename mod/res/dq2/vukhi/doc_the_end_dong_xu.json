@@ -1,0 +1,18 @@
+{
+ "ma": "doc_the_end_dong_xu",
+ "ten": "Sào Đò Qua Vực",
+ "loai": "doc",
+ "vai": "te_tu",
+ "bac": 7,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "breeze_rod",
+ "hinh": "",
+ "danh": 19,
+ "toc": 1.2,
+ "tam": 1.0,
+ "giap": 1,
+ "dong": [{"ma": "nem_ve", "so": {"he": 0.8, "tam": 12, "hoi": 80}}, {"ma": "hut_mau", "so": {"phan": 0.08, "tran": 3}}],
+ "mo_ta": ["Chuột phải ném sào đi thu phí rồi đón nó quay về.", "Kẻ nào trúng đòn đều phải trả bằng máu, khoản thu ấy chảy về bạn."],
+ "nguon": {"boss": "the_end_lai_do"}
+}

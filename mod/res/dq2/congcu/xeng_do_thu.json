@@ -1,0 +1,14 @@
+{
+ "ma": "xeng_do_thu",
+ "ten": "Xẻng Dỗ Thú",
+ "loai": "congcu",
+ "bac": 9,
+ "he": "tro",
+ "nen": "diamond_shovel",
+ "hinh": "",
+ "toc_dao": 11.5,
+ "ben": 2900,
+ "dong": [{"ma": "thuan_thu", "so": {}}],
+ "mo_ta": ["Chuột phải vào khoảng trống để dỗ thú hoang đi theo và gọi thú của mình về."],
+ "nguon": {"boss": "bien_sau_cua_khoang"}
+}

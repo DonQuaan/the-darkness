@@ -1,0 +1,18 @@
+{
+ "ma": "q_bau_troi_mr_non_mua",
+ "ten": "Xạ Thủ Đội Nón Mưa",
+ "loai": "thu_dich",
+ "vung": "bau_troi",
+ "he": "trieu",
+ "than": "skeleton",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": false, "toc": 1.05, "co": 1.02},
+ "net": [{"ma": "manh_mua", "so": {"gay": 0.6, "hoi": 0.02}}, {"ma": "giu_khoang_cach", "so": {"tu": 7, "den": 13}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "E5C158"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "3E7B4F"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vành Nón Sũng Nước", "Ống Tên Bọc Lá"],
+ "y_tuong": "Mưa xuống thì tên nó đau hơn nhiều và vết thương tự khép. Đừng đứng ngoài trời đấu cung: rút sâu vào hang hay dưới mái, nó sẽ phải bước vào chỗ khô tìm bạn.",
+ "diem_yeu": "Khô ráo là nó mất cả sức đánh thêm lẫn khả năng liền máu. Dồn tới khi lưng nó chạm vách thì hết đường lùi.",
+ "noi_gap": "Sườn núi lộng gió của miền Bầu Trời, khó chơi nhất lúc trời mưa."
+}

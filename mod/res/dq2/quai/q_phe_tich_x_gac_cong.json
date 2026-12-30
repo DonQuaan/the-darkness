@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_x_gac_cong",
+ "ten": "Lính Gác Cổng Đổ",
+ "loai": "thu_dich",
+ "vung": "phe_tich",
+ "he": "loi",
+ "than": "wither_skeleton",
+ "chi_so": {"mau": 36, "danh": 6, "danh_phep": false, "toc": 1.0, "co": 1.0},
+ "net": [{"ma": "dung_tuong", "so": {"dai": 3, "lau": 100, "nhip": 220}}, {"ma": "lao_toi", "so": {"tam": 10, "luc": 1.2, "nhip": 130}}],
+ "mac": {"MAINHAND": {"mon": "stone_sword"}, "HEAD": {"mon": "chainmail_helmet"}},
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Phù Hiệu Gác Cổng"],
+ "y_tuong": "Nó dựng tường chặn sau lưng rồi khựng lại lấy đà lao tới, đừng lùi thẳng vào tường, thấy nó khựng là bước ngang hẳn sang một bên rồi đánh lúc nó lỡ đà.",
+ "diem_yeu": "Đoạn khựng lấy đà đủ lâu để bước ngang tránh trọn cú lao.",
+ "noi_gap": "Cổng thành sập, ban đêm"
+}

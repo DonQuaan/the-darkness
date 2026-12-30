@@ -1,0 +1,18 @@
+{
+ "ma": "theo_dan",
+ "ten": "đi theo đàn",
+ "lop": "dq2quai.NetTheoDan",
+ "so": {
+  "ban_kinh": {
+   "mac": 10.0,
+   "tu": 6.0,
+   "den": 14.0
+  },
+  "gay": {
+   "mac": 0.06,
+   "tu": 0.03,
+   "den": 0.1
+  }
+ },
+ "mo_ta": "Mỗi đồng loại gần đó tăng sức đánh, tối đa năm con."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "doc_the_end_vo_mau",
+ "ten": "Ấn Vỏ Nguyên Khối",
+ "loai": "doc",
+ "vai": "phong_an_su",
+ "bac": 8,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "shulker_shell",
+ "hinh": "",
+ "danh": 21.3,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 2,
+ "dong": [{"ma": "dau_an", "so": {"chong": 3, "he": 1.0}}, {"ma": "dong_cung", "so": {"moi": 6, "lau": 45}}],
+ "mo_ta": ["Đánh dấu cùng một kẻ ba lần thì ấn bùng ra.", "Đến nhát thứ sáu vỏ khép lại, kẻ trong đó không nhúc nhích được."],
+ "nguon": {"boss": "the_end_nu_chu_hop"}
+}

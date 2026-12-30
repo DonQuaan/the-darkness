@@ -1,0 +1,18 @@
+{
+ "ma": "q_bai_trieu_co_thu",
+ "ten": "Cờ Thủ Chìm",
+ "loai": "thu_dich",
+ "vung": "bai_trieu",
+ "he": "tich",
+ "than": "zombie",
+ "chi_so": {"mau": 36, "danh": 7, "danh_phep": false, "toc": 0.92, "co": 0.98},
+ "net": [{"ma": "chua_ban", "so": {"ban_kinh": 10, "hoi": 0.05, "nhip": 80}}, {"ma": "theo_dan", "so": {"ban_kinh": 10, "gay": 0.06}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "6B7A4B"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vải Cờ Mục", "Cán Cờ Bọc Đồng"],
+ "y_tuong": "Lá cờ rách của nó hồi máu cho người lính bị thương gần nhất, lính đứng gần nhau lại đánh nặng hơn, nên phải hạ cờ trước, đánh lẻ từng tên sẽ không bao giờ hết.",
+ "diem_yeu": "Cờ chỉ hồi cho một người một lúc, nên dồn đánh nhiều tên cùng lúc thì nó không kịp.",
+ "noi_gap": "Giữa các toán lính trên bãi cạn, mọi giờ."
+}

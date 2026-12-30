@@ -1,0 +1,153 @@
+{
+ "ma": "nether_bat_da_thanh",
+ "ten": "Bất Dạ Thành",
+ "danh_hieu": "Pháo Đài Biết Đi",
+ "hang": "S",
+ "vung": "nether",
+ "he": "tro",
+ "than": "ravager",
+ "kieu": "BO",
+ "chi_so": {"mau": 2440, "giap": 13, "chem": 13, "chem_phep": false, "toc_do": 0.23, "co": 4, "so_gd": 4, "nghi": 60},
+ "nhip": "doi_pha",
+ "rgb": "A8895A",
+ "thanh": "RED",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "polished_blackstone_bricks", "lech": 0, "cao": 0, "co": 4.2},
+  {"khoi": "lantern", "lech": 3.6, "cao": 0.4, "co": 1.3},
+  {"khoi": "chiseled_polished_blackstone", "lech": 0, "cao": 4.2, "co": 2.4},
+  {"khoi": "lantern", "lech": 3.6, "cao": 0.4, "co": 1.3},
+  {"khoi": "sea_lantern", "lech": 0, "cao": 6.6, "co": 1.6},
+  {"khoi": "lantern", "lech": 3.6, "cao": 0.4, "co": 1.3},
+  {"khoi": "blast_furnace", "lech": 4.6, "cao": -4.4, "co": 1.8},
+  {"khoi": "lantern", "lech": 3.6, "cao": 0.4, "co": 1.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Bước Thành",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 13,
+   "so": {"tam": 16, "toc": 0.5, "so": 2, "cach": 24},
+   "bao": 40,
+   "dau_hieu": "một chân đá nhấc lên, đèn trên thành lắc lư rồi chân nện xuống, hai vành sóng chạy nối nhau"
+  },
+  {
+   "ten": "Đại Bác Liên Hoàn",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"so": 10, "cach": 3, "ban_kinh": 3, "cach_tick": 5, "hang": 1},
+   "bao": 30,
+   "dau_hieu": "pháo trên tường chúc xuống, một chuỗi vòng tròn lớn nổ lần lượt chạy thẳng qua chỗ bạn"
+  },
+  {
+   "ten": "Đổ Quân",
+   "modun": "goi_linh",
+   "gd": 1,
+   "di": true,
+   "st": 0,
+   "so": {"so": 4, "song": 600, "khien": 0},
+   "bao": 40,
+   "dau_hieu": "cửa sườn mở, tù và rúc, mấy vòng sáng hiện quanh chân thành rồi lính bước ra"
+  },
+  {
+   "ten": "Giăng Xích",
+   "modun": "xich_keo",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"so": 2, "mau": 4, "luc": 0.3, "lau": 100},
+   "dau_hieu": "xích neo văng khỏi chân thành, móc vào người đứng xa nhất rồi rút dần về"
+  },
+  {
+   "ten": "Đoạt Pháo",
+   "modun": "tra_dan",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"so": 2, "toc": 0.36, "mau_boss": 0.02},
+   "dau_hieu": "hai quả đạn sáng lăn khỏi nòng pháo, treo một nhịp rồi bay chậm, đủ chậm để đánh bật trở lại"
+  },
+  {
+   "ten": "Đèn Hải Đăng",
+   "modun": "tia_xoay",
+   "gd": 2,
+   "di": false,
+   "st": 7,
+   "so": {"so": 1, "dai": 24, "lau": 160, "do": 1.6},
+   "bao": 36,
+   "dau_hieu": "hải đăng bật sáng, chấm trắng chạy trước chỉ chiều rồi luồng đèn quét dài quanh thành",
+   "rgb": "FFF3B0"
+  },
+  {
+   "ten": "Ngồi Xuống",
+   "modun": "vanh_khuyen",
+   "gd": 3,
+   "di": false,
+   "st": 12.5,
+   "so": {"trong": 6.5, "ngoai": 21},
+   "bao": 60,
+   "dau_hieu": "cả toà thành hạ dần, vành bụi khép từ xa vào, chỉ vòng trắng sát chân thành là yên"
+  },
+  {
+   "ten": "Thở Lò",
+   "modun": "cuong_phong",
+   "gd": 3,
+   "di": false,
+   "st": 12,
+   "so": {"lau": 60, "luc": 0.45},
+   "bao": 50,
+   "dau_hieu": "miệng lò sáng từ đỏ sang trắng, hơi nóng dồn về một phía và mũi tên dưới chân chỉ chiều thổi"
+  },
+  {
+   "ten": "Bát Môn Trận",
+   "ghep": ["song_khep", "an_toan"],
+   "cach_tick": 40,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 13,
+   "dau_hieu": "một vành khiên dựng quanh sân rồi khép vào giữa, vành vừa lướt qua thì vài cửa sáng mở ra làm chỗ trú"
+  },
+  {
+   "ten": "Thành Quyền",
+   "ghep": ["tia_thang", "moc_no"],
+   "cach_tick": 24,
+   "chu_ky": true,
+   "gd": 4,
+   "di": false,
+   "st": 15,
+   "dau_hieu": "toà thành vung nắm đấm gạch, ba dải dài sáng lên, một mảng gạch cháy rơi cạnh bạn rồi đếm ngược, đánh trúng thì nó văng về phía thành"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "can_du",
+   "so": {"so": 2, "giu": 50, "choang": 100},
+   "loi": "Hai ô sáng gần chân thành là hai chỗ giữ neo. Đè đủ cả hai cùng lúc, thiếu người thì đẩy khối đe vào một ô, thành phải quỳ!"
+  },
+  {"ma": "tra_dan_du", "so": {"so": 4, "choang": 100}, "loi": "Đạn sáng bay chậm thì đánh cho nó bay ngược lại. Trả đủ bốn quả là tường rung, cả thành choáng váng!"}
+ ],
+ "luat_san": [{"ma": "den_giu_sang", "so": {"so": 5, "ban_kinh": 3}}, {"ma": "xac_linh", "so": {"st": 0.008}}],
+ "loi": {
+  "ra_mat": [
+   "Thông cáo: đường bổn thành đi không tránh ai. Đóng cổng.",
+   "Ghi nhận: có kẻ ngoài tường đứng giữa lối đi. Bổn thành không đổi lối.",
+   "Thông cáo: giờ giới nghiêm bắt đầu. Đèn trong thành thắp, đèn ngoài tường tắt dần."
+  ],
+  "doi_pha": [
+   "Ghi nhận: kẻ ngoài tường không có giấy ra vào. Bật hải đăng, soi từng người.",
+   "Thông cáo: lò mở cửa. Kẻ ngoài tường được phép lại gần, không có quy định về việc ra.",
+   "Tường đổ. Quy định vẫn còn. Bổn thành đứng dậy mà đi tiếp."
+  ],
+  "thua": ["Thông cáo cuối: tắt đèn. Thành đổ, gạch vẫn nằm trên đường các ngươi về.", "Ghi nhận: cổng mở từ bên ngoài. Mục này trong sổ bổn thành... chưa từng có."]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Mai Dựng Thành",
+ "y_tuong": "Toà thành biết đi, đi qua bốn chặng: vây dưới chân, trả đạn pháo, áp sát miệng lò, rồi đấu với phần còn lại đứng dậy. Mỗi chặng một ngọn đèn ngoài sân tắt, tới chặng cuối thì đèn tắt sạch, đổi lại lính ngã xuống để lại mảnh sáng nhặt được. Cả trận là bắt một thứ quá lớn phải quỳ, bằng chính đạn của nó và bằng gan dám đứng sát chân thành.",
+ "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì vạn ngọn đèn sáng lên phía sau sương",
+ "meo": "Thành ngồi xuống thì chạy vào sát chân nó, đừng chạy ra. Đạn sáng thì đánh trả cho đủ bốn quả, đèn quét thì vào gần thành mà chạy cùng chiều với luồng sáng."
+}

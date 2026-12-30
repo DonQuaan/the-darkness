@@ -1,0 +1,21 @@
+{
+ "ma": "q_long_dat_x_doc_cong",
+ "ten": "Đốc Công Khoá Hầm",
+ "loai": "tinh_anh",
+ "vung": "long_dat",
+ "he": "huyet",
+ "than": "wither_skeleton",
+ "chi_so": {"mau": 78, "danh": 10, "danh_phep": false, "toc": 1.05, "co": 1.2},
+ "net": [
+  {"ma": "dung_tuong", "so": {"dai": 5, "lau": 100, "nhip": 200}},
+  {"ma": "lao_toi", "so": {"tam": 11, "luc": 1.2, "nhip": 110}},
+  {"ma": "goi_bay", "so": {"so": 2, "nhip": 500, "mau": 0.4}}
+ ],
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Chùm Khoá Hầm", "Thẻ Đốc Công"],
+ "y_tuong": "Nó xây tường nhốt người chơi vào đoạn hầm hẹp rồi lao thẳng tới, phải tìm chỗ rộng mà đánh và giữ sức cho lúc nó gọi thợ.",
+ "diem_yeu": "Né ngang lúc nó khựng lấy đà; tường tự tan sau ít giây, gần cạn máu thì dọn bọn được gọi trước rồi quay lại.",
+ "noi_gap": "Kho thuốc nổ và ngã ba sâu nhất của khu mỏ."
+}

@@ -1,0 +1,46 @@
+{
+ "ma": "d07_5",
+ "ten": "Đài Bóng Nắng Bậc Cát",
+ "mat_bang": "d07",
+ "bien_the": 5,
+ "vung": "sa_mac",
+ "kieu": "bia",
+ "tham_so": {
+  "doi": "bac_vuong",
+  "cao_doi": 6,
+  "bk_doi": 20,
+  "bk_vom": 7,
+  "cao_tuong": 3,
+  "tang": 0,
+  "vom": "suon",
+  "goc_vo": 0,
+  "phu": "cot_kim",
+  "ham": 0,
+  "tat": "west",
+  "so_be": 0,
+  "so_bia": 2,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_sa_mac_doc_bia",
+  "q_sa_mac_gai_bay",
+  "q_sa_mac_thay_cau_nang"
+ ],
+ "viec": "Leo hết các bậc đài, đọc tấm bia giữa vòm sườn rồi xuống đáy trục đọc tấm bia còn lại.",
+ "su": "Cột kim vẫn đổ bóng đúng lên vạch đá, dù chẳng còn ai bước ra xem giờ. Trong hầm, một đôi dép cũ quay mũi về phía cầu thang như người đi còn định trở lại.",
+ "moc": {
+  "ruong": [
+   [20, 1, 19],
+   [18, 7, 18]
+  ],
+  "cua": [
+   [20, 1, 42]
+  ],
+  "bia": [
+   [24, 7, 24],
+   [22, 1, 23]
+  ]
+ },
+ "kich_thuoc": [41, 47, 43]
+}

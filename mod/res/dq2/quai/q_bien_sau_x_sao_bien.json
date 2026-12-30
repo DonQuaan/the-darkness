@@ -1,0 +1,17 @@
+{
+ "ma": "q_bien_sau_x_sao_bien",
+ "ten": "Sao Biển Chín Tay",
+ "loai": "thu_dich",
+ "vung": "bien_sau",
+ "he": "tich",
+ "than": "cave_spider",
+ "chi_so": {"mau": 30, "danh": 4, "danh_phep": false, "toc": 0.9, "co": 1.45},
+ "net": [{"ma": "phan_than", "so": {"so": 3, "mau": 0.4}}, {"ma": "hut_mau", "so": {"phan": 0.6}}],
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 2},
+ "chien_loi_pham": ["Tay Sao Đứt", "Đá Vôi Tím"],
+ "y_tuong": "Chém tới nửa chừng thì nó rụng tay thành mấy con nhỏ cùng hút máu, nên hãy dọn chỗ rộng và để dành đòn quét cho lúc nó tách.",
+ "diem_yeu": "Các mảnh con rất yếu; đòn quét gom lại hạ cả đám trước khi chúng kịp hút máu.",
+ "noi_gap": "Bám trên đá tảng ở đáy sâu."
+}

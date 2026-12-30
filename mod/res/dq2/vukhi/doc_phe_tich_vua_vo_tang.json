@@ -1,0 +1,22 @@
+{
+ "ma": "doc_phe_tich_vua_vo_tang",
+ "ten": "Kiếm Ngọc Ấn Vô Táng",
+ "loai": "doc",
+ "vai": "phong_an_su",
+ "bac": 10,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "netherite_sword",
+ "hinh": "",
+ "danh": 20.8,
+ "toc": 1.6,
+ "tam": 0.0,
+ "giap": 2,
+ "dong": [{"ma": "ghi_no", "so": {"phan": 0.35, "lau": 120, "hoi": 340}}, {"ma": "dau_an", "so": {"chong": 6, "he": 1.8}}, {"ma": "dong_cung", "so": {"moi": 9, "lau": 50}}],
+ "mo_ta": [
+  "Đóng ấn ghi lại đòn gây ra trong sáu giây rồi giáng thêm một phần lên kẻ mang ấn.",
+  "Sáu dấu thì ấn vỡ, nhát thứ chín ghim mục tiêu tại chỗ.",
+  "Muốn lời nhiều thì dồn đòn khi ấn còn đang ghi."
+ ],
+ "nguon": {"boss": "phe_tich_vua_vo_tang"}
+}

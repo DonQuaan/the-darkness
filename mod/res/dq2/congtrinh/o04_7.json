@@ -1,0 +1,48 @@
+{
+ "ma": "o04_7",
+ "ten": "Điện Giếng Mái Toác",
+ "mat_bang": "o04",
+ "bien_the": 7,
+ "vung": "phe_tich",
+ "kieu": "san_boss",
+ "tham_so": {
+  "ban_kinh": 18,
+  "ngang": 18,
+  "dinh": 0,
+  "day": -7,
+  "so_vong": 1.0,
+  "so_cau": 2,
+  "dao": 8,
+  "cao_dao": -5,
+  "mieng": "vom_vo",
+  "so_be": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_phe_tich_doi_goi_chuong",
+  "q_phe_tich_mot_tuong",
+  "q_phe_tich_linh_khien_muc",
+  "q_phe_tich_thiet_ky"
+ ],
+ "viec": "Đốt bốn bệ lửa trên bệ tròn dưới mái vòm để gọi boss; gạch đổ phía đông nam là chỗ nấp khi bị ép.",
+ "su": "Mái vòm toác một góc, gạch của nó còn nằm nguyên nơi rơi xuống. Bốn bệ lửa thì được lau sạch, như có người vẫn chờ ai đến thắp.",
+ "moc": {
+  "be": [
+   [23, 3, 23],
+   [15, 3, 23],
+   [15, 3, 15],
+   [23, 3, 15]
+  ],
+  "ruong": [
+   [19, 1, 2],
+   [31, 4, 7],
+   [6, 1, 30]
+  ],
+  "cua": [
+   [19, 8, 40]
+  ]
+ },
+ "kich_thuoc": [39, 24, 41],
+ "chim": 7
+}

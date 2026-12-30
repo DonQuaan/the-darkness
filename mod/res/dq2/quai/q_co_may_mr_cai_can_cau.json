@@ -1,0 +1,22 @@
+{
+ "ma": "q_co_may_mr_cai_can_cau",
+ "ten": "Cai Cần Cẩu",
+ "loai": "tinh_anh",
+ "vung": "co_may",
+ "he": "loi",
+ "than": "piglin_brute",
+ "chi_so": {"mau": 108, "danh": 11, "danh_phep": false, "toc": 0.92, "co": 1.35},
+ "net": [
+  {"ma": "keo_gan", "so": {"tam": 14, "luc": 1.2, "nhip": 130}},
+  {"ma": "nhay_cao", "so": {"luc": 1.0, "nhip": 140, "ban_kinh": 3.5}},
+  {"ma": "yeu_lung", "so": {"chiu": 0.3, "lung": 1.7}}
+ ],
+ "mac": {"HEAD": {"mon": "golden_helmet"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "F28C0F"}, "MAINHAND": {"mon": "iron_axe"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Móc Cẩu Mạ Vàng", "Còi Đổi Ca"],
+ "y_tuong": "Đứng xa thì hắn giăng dây cẩu bạn về, đứng vừa tầm thì hắn bật lên nện xuống vòng đỏ, còn chém chính diện gần như phí. Lấy cột máy cắt dây, chạy khỏi vòng rồi tìm đường ra sau lưng hắn.",
+ "diem_yeu": "Dấu giận bốc trên đầu là lúc hắn cứng người không xoay được, đòn vào lưng khi ấy ăn rất sâu.",
+ "noi_gap": "Bãi bốc hàng dưới giàn cẩu."
+}

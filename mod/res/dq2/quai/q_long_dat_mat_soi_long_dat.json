@@ -1,0 +1,18 @@
+{
+ "ma": "q_long_dat_mat_soi_long_dat",
+ "ten": "Mắt Soi Hố Thẳm",
+ "loai": "thu_dich",
+ "vung": "long_dat",
+ "he": "tich",
+ "than": "ghast",
+ "chi_so": {"mau": 34, "danh": 6, "danh_phep": true, "toc": 1.11, "co": 0.9},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 5, "den": 11}}, {"ma": "so_sang", "so": {"muc": 9, "chiu": 1.5}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Thuỷ Tinh Mắt", "Lệ Đục"],
+ "y_tuong": "Đặt đuốc thành vòng quanh nó thì nó yếu đi và lùi vào chỗ tối; nó giữ khoảng cách nên đừng đuổi theo, đợi nó tiến lại mép vòng sáng rồi đánh.",
+ "diem_yeu": "Chỗ sáng làm nó chịu đòn nặng hơn và dạt về chỗ tối.",
+ "noi_gap": "Vực ngầm thật rộng, sâu dưới đá phiến."
+}

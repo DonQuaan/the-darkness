@@ -12,6 +12,7 @@ public final class DqClient implements ClientModInitializer {
 		Goi.khoiDong();
 		Phim.khoiDong();
 		MeoDo.khoiDong();
+		dq2nen.Khoi2.client();
 		ClientPlayConnectionEvents.DISCONNECT.register((h, mc) -> CleanChat.reset());
 	}
 }

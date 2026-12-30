@@ -1,0 +1,18 @@
+{
+ "ma": "q_sa_mac_de_nui_do",
+ "ten": "Dê Vách Đỏ",
+ "loai": "trung_lap",
+ "vung": "sa_mac",
+ "he": "gai",
+ "than": "goat",
+ "chi_so": {"mau": 45, "danh": 7, "danh_phep": true, "toc": 1.18, "co": 0.98},
+ "net": [{"ma": "lao_toi", "so": {"tam": 10, "luc": 1.1, "nhip": 100}}, {"ma": "day_lui", "so": {"luc": 0.9, "nhip": 80}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Sừng Đỏ", "Sữa Vách Núi"],
+ "y_tuong": "Chọc vào thì nó khựng lại lấy đà rồi húc thẳng. Né ngang thì cú húc trượt, còn đứng sát mép vực thì dễ bị hất xuống.",
+ "diem_yeu": "Trước khi húc nó cúi đầu lấy đà, thấy vậy thì né ngang.",
+ "noi_gap": "Vách và cao nguyên đất đỏ."
+}

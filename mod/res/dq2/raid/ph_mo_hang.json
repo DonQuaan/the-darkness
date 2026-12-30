@@ -1,0 +1,12 @@
+{
+ "ma": "ph_mo_hang",
+ "ten": "Mở Hàng",
+ "kieu": "phuoc",
+ "loai": "muc_tieu",
+ "luat": "mo_hang",
+ "mo_ta": "Đòn vào con còn đầy máu mạnh thêm 35 %, vào con đã sứt máu thì yếu 5 %. Chia đòn ra cả đám.",
+ "so": {
+  "gay": 1.35,
+  "sau": 0.95
+ }
+}

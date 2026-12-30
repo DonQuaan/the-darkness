@@ -1,0 +1,80 @@
+{
+ "ma": "the_end_tu_nhan",
+ "ten": "Tù Nhân Tháp Cụt",
+ "danh_hieu": "Kẻ Kéo Xích",
+ "hang": "B",
+ "vung": "the_end",
+ "he": "huyet",
+ "than": "husk",
+ "kieu": "BO",
+ "chi_so": {"mau": 1320, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.24, "co": 1.9, "so_gd": 2, "nghi": 36},
+ "nhip": "don_dap",
+ "rgb": "D32F2F",
+ "thanh": "RED",
+ "mac": {"CHEST": {"mon": "chainmail_chestplate"}, "LEGS": {"mon": "leather_leggings", "nhuom": "8E1B1B"}, "FEET": {"mon": "iron_boots"}, "MAINHAND": {"mon": "iron_axe"}},
+ "trang_suc": [
+  {"khoi": "iron_chain", "lech": 1.0, "cao": -0.55, "co": 0.45},
+  {"khoi": "iron_chain", "lech": 1.0, "cao": -0.55, "co": 0.45},
+  {"khoi": "iron_chain", "lech": 1.0, "cao": -0.55, "co": 0.45},
+  {"khoi": "heavy_core", "lech": 1.0, "cao": -0.55, "co": 0.45}
+ ],
+ "chieu": [
+  {
+   "ten": "Quăng Xích",
+   "modun": "loc_duoi",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 2, "toc": 0.2, "lau": 120, "ban_kinh": 1.6},
+   "dau_hieu": "Vòng xích quay trên đầu, tiếng sắt rít, rồi thành lốc sắt đuổi người: núp sau trụ cho lốc tan"
+  },
+  {
+   "ten": "Xích Quét Gốc",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 8.5,
+   "so": {"tam": 14, "toc": 0.65, "so": 2, "cach": 14},
+   "dau_hieu": "Nó hạ thấp người, xích kéo lê toé lửa rồi quét hai vành sát đất"
+  },
+  {
+   "ten": "Lao Hết Tầm",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 11.0,
+   "so": {"lan": 2, "dai": 16, "rong": 1.6, "toc": 1.2},
+   "dau_hieu": "Nó lùi lại lấy đà, xích chùng hẳn, một vệt kẻ sẵn chỉ đường lao"
+  },
+  {
+   "ten": "Rìu Liên Hồi",
+   "modun": "do_khien",
+   "gd": 2,
+   "di": false,
+   "st": 11.0,
+   "so": {"nhat": 3, "cua": 9},
+   "dau_hieu": "Hai tay siết cán rìu, vai giật ba nhịp, mỗi nhịp một vạch sáng"
+  },
+  {
+   "ten": "Giật Xích Kéo Về",
+   "modun": "xich_keo",
+   "gd": 2,
+   "di": false,
+   "st": 10.0,
+   "so": {"so": 2, "mau": 4, "luc": 0.4, "lau": 80},
+   "dau_hieu": "Xích phóng vào người đứng xa nhất rồi căng như dây đàn: chém đứt trước khi bị lôi tới chân nó"
+  }
+ ],
+ "cach_pha": [{"ma": "du_tuong", "so": {"choang": 100}, "loi": "Đứng nép trụ đá rồi né ra: cho nó lao đầu vào trụ, xích giật ngược, nó ngã ngửa!"}],
+ "luat_san": [{"ma": "san_thu_hep", "so": {"con": 0.7}}],
+ "loi": {
+  "ra_mat": ["Xích này dài tới đâu, đất của ta tới đó.", "Nghìn đêm ta đi quanh một cái cột. Giờ có thêm ngươi để đi cùng.", "Đừng tìm chìa khoá. Ta đã nuốt từ lâu rồi."],
+  "doi_pha": ["Vòng ngục đang co lại đấy. Xích ngắn thì ta gần, gần thì ngươi khổ."],
+  "thua": ["Đứt rồi... mà ta biết đi đâu.", "Nhẹ quá. Ta quên mất cổ tay mình nhẹ thế này."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Mắt Xích Tù Đày",
+ "y_tuong": "Gã tù kéo xích trong vòng ngục cứ co dần theo giai đoạn: dụ hắn lao đầu vào trụ đá thì xích giật ngược, hắn ngã ngửa.",
+ "noi_gap": "Sân boss vùng Hư Vô trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đứng sát một trụ cho nó lao rồi né ra, ở trong vành đỏ đang co, và chém đứt sợi xích đang lôi bạn đi."
+}

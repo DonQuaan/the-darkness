@@ -1,0 +1,18 @@
+{
+ "ma": "q_sa_mac_than_lan_giap",
+ "ten": "Thú Giáp Nắng",
+ "loai": "trung_lap",
+ "vung": "sa_mac",
+ "he": "tro",
+ "than": "armadillo",
+ "chi_so": {"mau": 45, "danh": 7, "danh_phep": true, "toc": 1.04, "co": 0.98},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.35, "goc": 70}}, {"ma": "day_lui", "so": {"luc": 0.9, "nhip": 80}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "ngay",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vảy Chịu Nhiệt"],
+ "y_tuong": "Để yên thì nó hiền và nằm im. Đánh từ phía trước thì nó co giáp lại chịu gần hết đòn rồi hất người đánh lùi ra; đánh từ bên hông hoặc sau lưng mới ăn đủ sát thương.",
+ "diem_yeu": "Đánh từ phía sau hoặc hai bên là hở, đòn đó ăn đủ sát thương.",
+ "noi_gap": "Hoang mạc đỏ, quanh bụi khô ban ngày."
+}

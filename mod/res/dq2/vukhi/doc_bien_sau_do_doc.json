@@ -1,0 +1,18 @@
+{
+ "ma": "doc_bien_sau_do_doc",
+ "ten": "Bánh Lái Vong Hạm",
+ "loai": "doc",
+ "vai": "cuong_chien",
+ "bac": 10,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "netherite_axe",
+ "hinh": "",
+ "danh": 37,
+ "toc": 0.9,
+ "tam": 0.0,
+ "giap": 0,
+ "dong": [{"ma": "nem_ve", "so": {"he": 1.0, "tam": 14, "hoi": 110}}, {"ma": "cuong_mau", "so": {"he": 0.6}}, {"ma": "ket_lieu", "so": {"nguong": 0.3, "he": 0.5}}],
+ "mo_ta": ["Chuột phải để quăng bánh lái đi một vòng, nó tự quay về tay bạn.", "Máu bạn càng cạn đòn càng gắt, kẻ sắp gục thì bị nện thêm cho dứt."],
+ "nguon": {"boss": "bien_sau_do_doc"}
+}

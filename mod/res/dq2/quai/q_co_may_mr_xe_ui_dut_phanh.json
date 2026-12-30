@@ -1,0 +1,22 @@
+{
+ "ma": "q_co_may_mr_xe_ui_dut_phanh",
+ "ten": "Xe Ủi Đứt Phanh",
+ "loai": "tinh_anh",
+ "vung": "co_may",
+ "he": "tro",
+ "than": "zoglin",
+ "chi_so": {"mau": 112, "danh": 11, "danh_phep": false, "toc": 0.96, "co": 1.3},
+ "net": [
+  {"ma": "lao_toi", "so": {"tam": 14, "luc": 1.4, "nhip": 90}},
+  {"ma": "giap_truoc", "so": {"chiu": 0.2, "goc": 65}},
+  {"ma": "de_vung", "so": {"ban_kinh": 2, "st": 3, "lau": 80}}
+ ],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Lưỡi Gạt Mẻ", "Má Phanh Cháy"],
+ "y_tuong": "Nó vạch sẵn đường rồi lao thẳng, lưỡi gạt đỡ gần hết đòn trước mặt, chạy qua đâu rơi tro nóng tới đó. Đứng gần vách, thấy vạch thì bước ngang cho nó tông tường rồi mới vào chém hông.",
+ "diem_yeu": "Tông tường thì nó đứng trơ lâu gấp đôi; hai hông và phía đuôi không có thép.",
+ "noi_gap": "Đường ray chở quặng cụt đầu."
+}

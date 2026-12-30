@@ -1,0 +1,18 @@
+{
+ "ma": "q_the_end_x_cuu_moc",
+ "ten": "Cừu Tím Giữ Mốc",
+ "loai": "hien",
+ "vung": "the_end",
+ "he": "tich",
+ "than": "sheep",
+ "chi_so": {"mau": 14, "danh": 0, "danh_phep": false, "toc": 0.85, "co": 1.0},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 7, "hoi": 0.02}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Búi Lông Vực"],
+ "y_tuong": "Nó chỉ quanh quẩn một chỗ và luôn quay về đó, hãy dựng trại cạnh nó rồi nhìn nó làm mốc mà tìm đường về.",
+ "diem_yeu": "Hiền và chậm, không tự rời chỗ canh xa nên khó lùa đi nơi khác.",
+ "noi_gap": "Bãi đá phẳng gần cổng sang đảo ngoài."
+}

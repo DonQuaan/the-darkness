@@ -1,0 +1,28 @@
+{
+ "ma": "chua_ban",
+ "ten": "chữa đồng đội",
+ "lop": "dq2quai.NetChuaBan",
+ "so": {
+  "ban_kinh": {
+   "mac": 8.0,
+   "tu": 5.0,
+   "den": 12.0
+  },
+  "hoi": {
+   "mac": 0.05,
+   "tu": 0.02,
+   "den": 0.1
+  },
+  "nhip": {
+   "mac": 80.0,
+   "tu": 40.0,
+   "den": 140.0
+  },
+  "nguoi": {
+   "mac": 0.0,
+   "tu": 0.0,
+   "den": 1.0
+  }
+ },
+ "mo_ta": "Hồi máu cho con gần nhất đang bị thương; nguoi bằng 1 thì chỉ chữa người chơi, mỗi lần 1 tim."
+}

@@ -1,0 +1,41 @@
+{
+ "ma": "o12_2",
+ "ten": "Mỏ Đê Triều",
+ "mat_bang": "o12",
+ "bien_the": 2,
+ "vung": "bai_trieu",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "mong_ngua",
+  "nhanh": 3,
+  "tang": 1,
+  "gian": "can_truc",
+  "cao": 19
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_bai_trieu_ganh_trieu",
+  "q_bai_trieu_cam_coc",
+  "q_bai_trieu_phu_trong",
+  "q_bai_trieu_co_thu"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa trong lòng đê thì chủ tướng bãi triều kéo tới; thắng rồi phải chờ ba ngày game đê mới lặng lại.",
+ "su": "Đá moi lên đắp thành đê, và đê giữ biển lại được đúng một mùa. Chiếc gầu vẫn treo trên cần, đầy vỏ sò chứ không phải quặng.",
+ "moc": {
+  "be": [
+   [14, 2, 16],
+   [26, 2, 16],
+   [26, 2, 26],
+   [14, 2, 26]
+  ],
+  "ruong": [
+   [20, 1, 2],
+   [5, 1, 17],
+   [35, 1, 19]
+  ],
+  "cua": [
+   [20, 1, 33]
+  ]
+ },
+ "kich_thuoc": [41, 22, 35]
+}

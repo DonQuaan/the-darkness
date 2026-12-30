@@ -1,0 +1,18 @@
+{
+ "ma": "q_long_dat_mr_tho_ca_lung_tran",
+ "ten": "Thợ Cả Lưng Trần",
+ "loai": "tinh_anh",
+ "vung": "long_dat",
+ "he": "gai",
+ "than": "zombie",
+ "chi_so": {"mau": 80, "danh": 9, "danh_phep": false, "toc": 0.92, "co": 1.38},
+ "net": [{"ma": "yeu_lung", "so": {"chiu": 0.12, "lung": 1.8}}, {"ma": "day_lui", "so": {"luc": 1.2, "nhip": 110}}, {"ma": "de_vung", "so": {"ban_kinh": 2, "st": 3, "lau": 90}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "E8C547"}, "LEGS": {"mon": "leather_leggings", "nhuom": "8B3A2F"}, "MAINHAND": {"mon": "iron_pickaxe"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Búa Ký Của Thợ Cả", "Đai Lưng Da Sờn"],
+ "y_tuong": "Ngực hắn chai như đá, hắn quật một cú là người văng xa, chân đi còn rắc mạt đá làm đau. Giơ khiên đỡ cú quật để khỏi bị hất, rồi đợi dấu giận bốc trên đầu hắn mà vòng ra bổ vào tấm lưng trần.",
+ "diem_yeu": "Dấu giận bốc lên là hắn hết xoay được, vòng ra lưng ngay; đi hai người thì một người đứng trước cho hắn nhìn.",
+ "noi_gap": "Gian hầm chính, nơi còn cột chống to nhất."
+}

@@ -1,0 +1,17 @@
+{
+ "ma": "q_long_dat_x_nung_voi",
+ "ten": "Thợ Nung Vôi",
+ "loai": "thu_dich",
+ "vung": "long_dat",
+ "he": "suong",
+ "than": "husk",
+ "chi_so": {"mau": 30, "danh": 5, "danh_phep": false, "toc": 0.95, "co": 1.0},
+ "net": [{"ma": "nem_vat", "so": {"tam": 13, "st": 4, "nhip": 70}}, {"ma": "de_vung", "so": {"ban_kinh": 2, "st": 2, "lau": 70}}],
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Cục Vôi Sống", "Gầu Sứt"],
+ "y_tuong": "Nó quăng từng cục vôi theo đường cong và để lại vệt hại sau lưng, phải lách ngang rồi áp sát bằng lối khác với lối nó vừa đi.",
+ "diem_yeu": "Vôi bay chậm, lách ngang là trượt; khoảng nghỉ giữa hai lần ném đủ để chạy tới sát người nó.",
+ "noi_gap": "Lò vôi bỏ hoang và các khoang đá trắng."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thiet_ve_11_a",
+ "ten": "Chiến Chuỳ Rạng Đông",
+ "loai": "cay",
+ "vai": "thiet_ve",
+ "bac": 11,
+ "nhanh": "a",
+ "he": "loi",
+ "nen": "mace",
+ "hinh": "xercatools:netherite_warhammer",
+ "danh": 54.6,
+ "toc": 0.7,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "hat_tung", "so": {"luc": 1.034, "moi": 4}}, {"ma": "the_thu", "so": {"cua": 15, "he": 1.998, "hoi": 83}}],
+ "mo_ta": ["Chuỳ netherite của người gác biển, đánh xuống như bình minh bổ ra.", "Ai cố đứng sát sẽ bị hất lên trước khi kịp ra đòn."],
+ "nguon": {"lo_ren": "cay_thiet_ve_10_a"}
+}

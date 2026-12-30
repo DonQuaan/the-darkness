@@ -1,0 +1,18 @@
+{
+ "ma": "giap_truoc",
+ "ten": "giáp cứng phía trước",
+ "lop": "dq2quai.NetGiapTruoc",
+ "so": {
+  "chiu": {
+   "mac": 0.35,
+   "tu": 0.2,
+   "den": 0.6
+  },
+  "goc": {
+   "mac": 70.0,
+   "tu": 45.0,
+   "den": 90.0
+  }
+ },
+ "mo_ta": "Đòn từ phía trước chỉ còn một phần."
+}

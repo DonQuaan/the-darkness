@@ -1,0 +1,18 @@
+{
+ "ma": "q_co_may_dinh_oc",
+ "ten": "Đinh Ốc Hồi Máy",
+ "loai": "thu_dich",
+ "vung": "co_may",
+ "he": "loi",
+ "than": "endermite",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 1.18, "co": 0.9},
+ "net": [{"ma": "don_tho", "so": {"nhip": 200, "tam": 6}}, {"ma": "chua_ban", "so": {"ban_kinh": 6, "hoi": 0.05, "nhip": 80}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lò Xo Tí Hon", "Đồng Vụn"],
+ "y_tuong": "Nó chui xuống đất rồi trồi lên cạnh người, đồng thời hàn lại vết thương cho đồng loại đang bị thương gần đó. Hạ con hồi máu trước, đừng để nó đứng cạnh con khác.",
+ "diem_yeu": "Máu của nó rất mỏng, một đòn là bẹp, nên đánh ngay khi nó vừa trồi lên khỏi đất.",
+ "noi_gap": "Kho chứa và hầm phế liệu cổ"
+}

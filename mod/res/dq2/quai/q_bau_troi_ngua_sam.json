@@ -1,0 +1,18 @@
+{
+ "ma": "q_bau_troi_ngua_sam",
+ "ten": "Ngựa Vó Sấm",
+ "loai": "trung_lap",
+ "vung": "bau_troi",
+ "he": "loi",
+ "than": "horse",
+ "chi_so": {"mau": 39, "danh": 5, "danh_phep": true, "toc": 1.11, "co": 1.14},
+ "net": [{"ma": "lao_toi", "so": {"tam": 10, "luc": 1.1, "nhip": 100}}, {"ma": "manh_mua", "so": {"gay": 0.4, "hoi": 0.01}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Bờm Tích Điện"],
+ "y_tuong": "Lỡ đánh nó thì nó khựng lại lấy đà rồi lao thẳng vào bạn, trong mưa còn đánh mạnh hơn. Hãy đứng lệch khỏi đường lao, đánh lúc nó vừa khựng lại.",
+ "diem_yeu": "Ngoài mưa nó đánh yếu hơn, nên dễ bị vây bắt khi trời tạnh.",
+ "noi_gap": "Đồng bằng rộng giữa cơn dông"
+}

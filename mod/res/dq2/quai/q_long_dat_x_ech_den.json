@@ -1,0 +1,17 @@
+{
+ "ma": "q_long_dat_x_ech_den",
+ "ten": "Ếch Ngậm Đèn",
+ "loai": "hien",
+ "vung": "long_dat",
+ "he": "tro",
+ "than": "frog",
+ "chi_so": {"mau": 14, "danh": 0, "danh_phep": false, "toc": 1.0, "co": 1.1},
+ "net": [{"ma": "theo_dan", "so": {"ban_kinh": 8, "gay": 0.03}}],
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Da Ếch Ấm"],
+ "y_tuong": "Cầm cục chất nhờn dắt nó tới chỗ khối dung nham con, nó đớp một miếng rồi nhả ra một cục đèn ấm để người chơi thắp hầm.",
+ "diem_yeu": "Nó chỉ ăn được con dung nham cỡ nhỏ nhất, hãy chém cho con lớn tách ra trước và canh đừng để nó nhảy xuống hồ lửa.",
+ "noi_gap": "Bờ hồ dung nham ngầm và hang ấm."
+}

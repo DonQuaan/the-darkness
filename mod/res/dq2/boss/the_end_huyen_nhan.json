@@ -1,0 +1,167 @@
+{
+ "ma": "the_end_huyen_nhan",
+ "ten": "Huyền Nhãn Đế",
+ "danh_hieu": "Vị Vua Không Ai Được Nhìn",
+ "hang": "S",
+ "vung": "the_end",
+ "he": "tich",
+ "than": "enderman",
+ "kieu": "BO",
+ "chi_so": {"mau": 2470, "giap": 14, "chem": 14, "chem_phep": false, "toc_do": 0.24, "co": 4, "so_gd": 4, "nghi": 58},
+ "nhip": "doi_pha",
+ "rgb": "B66BE8",
+ "thanh": "PURPLE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "end_stone_bricks", "lech": 1.7, "cao": 0.7, "co": 1.1},
+  {"khoi": "purpur_pillar", "lech": 1.8, "cao": 1.4, "co": 1.0},
+  {"khoi": "ochre_froglight", "lech": 1.5, "cao": 0.6, "co": 0.7},
+  {"khoi": "crying_obsidian", "lech": 1.7, "cao": -3.4, "co": 1.0},
+  {"khoi": "end_stone_bricks", "lech": 1.7, "cao": 0.7, "co": 1.1},
+  {"khoi": "purpur_pillar", "lech": 1.8, "cao": 1.4, "co": 1.0},
+  {"khoi": "ochre_froglight", "lech": 1.5, "cao": 0.6, "co": 0.7},
+  {"khoi": "amethyst_block", "lech": 1.7, "cao": -3.4, "co": 0.9}
+ ],
+ "chieu": [
+  {
+   "ten": "Bốc Tháp",
+   "ghep": ["tia_thang", "ban_loat"],
+   "cach_tick": 34,
+   "chu_ky": true,
+   "gd": 1,
+   "di": false,
+   "st": 15,
+   "dau_hieu": "ba dải sáng dài kẻ trên sàn chỉ hướng ngọn tháp quật xuống, quật xong thì gạch vỡ bay toả ra theo những đường kẻ sẵn"
+  },
+  {
+   "ten": "Đặt Xuống",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"ban_kinh": 5, "them": 1, "xa": 9},
+   "bao": 40,
+   "dau_hieu": "vòng tròn rộng khép dưới chân từng người và một chỗ gần đó, ngọn tháp sắp úp xuống đúng các vòng ấy"
+  },
+  {
+   "ten": "Long Nhãn",
+   "modun": "hien_sau_lung",
+   "gd": 1,
+   "di": false,
+   "st": 13,
+   "so": {"lan": 2, "tam": 5},
+   "bao": 32,
+   "dau_hieu": "vua tan vào khói, khói hiện lại ngay sau lưng một người rồi một nhát quét thật rộng; hai lượt liền"
+  },
+  {
+   "ten": "Mưa Ngọc",
+   "modun": "tra_dan",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"so": 3, "toc": 0.35, "mau_boss": 0.015},
+   "bao": 40,
+   "rgb": "4DD0A1",
+   "dau_hieu": "ánh lục tụ trước ngực vua, ba viên ngọc xanh lần lượt trôi ra thật chậm: đánh trúng thì ngọc bay ngược về ngực ngài"
+  },
+  {
+   "ten": "Úp Bàn Tay",
+   "modun": "doi_o",
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "so": {"o": 3, "dot": 2, "sang": 0.35},
+   "bao": 56,
+   "dau_hieu": "sàn chia thành ô nhỏ như bóng bàn tay phủ xuống, chỉ ô xanh giữa kẽ ngón là yên; úp hai lượt"
+  },
+  {
+   "ten": "Vỗ Tay Hoán Vị",
+   "modun": "guong_nguoi",
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "so": {"lau": 90, "ban_kinh": 3, "keo": 0.35},
+   "bao": 50,
+   "rgb": "FFD447",
+   "dau_hieu": "một cái bóng hiện ở bên kia sân, có dây sáng nối với bạn và bước theo từng bước; giữ nó ngoài vòng sáng cùng màu tới lúc vua vỗ tay"
+  },
+  {
+   "ten": "Cận Vệ",
+   "modun": "he_khien",
+   "gd": 2,
+   "di": false,
+   "st": 0,
+   "so": {"so": 2, "lau": 360},
+   "bao": 40,
+   "dau_hieu": "vòng sáng mở quanh vua, cận vệ cầm khiên hiện ra đứng chắn: họ còn thì đòn nào vào vua cũng vô ích"
+  },
+  {
+   "ten": "Vạn Nhãn",
+   "modun": "tia_xoay",
+   "gd": 3,
+   "di": false,
+   "st": 7.5,
+   "so": {"so": 4, "dai": 22, "lau": 120, "do": 1.6},
+   "bao": 40,
+   "rgb": "FFD447",
+   "dau_hieu": "bốn tia vàng duỗi ra từ chân vua, chấm trắng chạy trước chỉ chiều sắp quét"
+  },
+  {
+   "ten": "Thành Rơi",
+   "ghep": ["cao_thap", "vong_no"],
+   "cach_tick": 92,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 14,
+   "dau_hieu": "hai đợt tháp rơi: hạt đỏ sát đất thì nhảy, hạt tím ngang ngực thì ngồi thấp; xong thì rời ngay vòng khép dưới chân"
+  },
+  {
+   "ten": "Cấm Nhìn",
+   "modun": "quay_mat",
+   "gd": 3,
+   "di": false,
+   "st": 12,
+   "so": {"goc": 60, "lau": 40},
+   "bao": 60,
+   "dau_hieu": "một con mắt lớn mở dần trên vương miện: lúc nó mở hẳn, ai còn hướng mặt về phía vua là trúng"
+  },
+  {
+   "ten": "Cái Nhìn Cuối",
+   "modun": "vanh_khuyen",
+   "gd": 4,
+   "di": false,
+   "st": 12.5,
+   "so": {"trong": 5, "ngoai": 22},
+   "bao": 56,
+   "dau_hieu": "vành tím từ rìa sân khép vào, chỉ vòng trắng sát chân vua là yên"
+  }
+ ],
+ "cach_pha": [
+  {"ma": "tra_dan_du", "so": {"so": 3, "choang": 100}, "loi": "Ngọc xanh trôi chậm là của viên ngọc trên ngực vua. Đánh cho đủ ba viên bay ngược về đó là ngài khuỵu!"},
+  {
+   "ma": "can_du",
+   "so": {"so": 2, "giu": 60, "choang": 90},
+   "loi": "Hai ô sáng phải cùng có người đứng giữ thì vua mới bị ghì tại chỗ. Thiếu người thì đẩy khối đe vào ô thay!"
+  }
+ ],
+ "luat_san": [{"ma": "hai_tang", "so": {"cao": 4, "be": 5}}, {"ma": "cot_sup", "so": {"so": 6, "ben": 2}}],
+ "loi": {
+  "ra_mat": [
+   "Không ai được nhìn trẫm. Kẻ nào ngẩng lên, trẫm nhớ mặt.",
+   "Khanh vừa liếc trẫm. Cả sân này chỉ có khanh đáng để mắt.",
+   "Trẫm đội cả một thành trên đầu. Khanh định đỡ ngọn tháp nào?"
+  ],
+  "doi_pha": [
+   "Trẫm đứng dậy. Đã lâu không ai cao tới tầm mắt trẫm.",
+   "Thành của trẫm đang rơi. Khanh nhìn nó, hay nhìn trẫm?",
+   "Lại đây, sát chân trẫm. Chỗ khác không còn an toàn nữa đâu."
+  ],
+  "thua": ["Các ngươi dám nhìn tới cuối. Từ nay, trẫm nhìn lại các ngươi.", "Đèn trên thành tắt cả rồi. Vậy mà khanh vẫn chưa quay mặt đi."]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Vương Miện Không Ai Nhìn",
+ "y_tuong": "Vua của người End đội cả một thành làm vương miện, rút từng ngọn tháp ra mà đánh và cấm mọi ánh mắt. Cả trận là học khi nào phải nhìn cho kỹ để lách tháp, bắt ngọc, khi nào phải quay lưng, rồi cuối cùng dám chạy vào sát chân ngài.",
+ "noi_gap": "Sân boss vùng Hư Vô trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì vị vua đội thành bước lên ngai",
+ "meo": "Ngọc xanh thì đánh trả về ngực vua, mắt lớn mở thì quay lưng. Tia vàng quét thì giẫm bệ sáng lên sàn cao, hết sàn thì chạy theo chiều quét. Vành tím khép vào thì chạy tới sát chân ngài."
+}

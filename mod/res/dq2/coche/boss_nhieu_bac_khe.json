@@ -1,0 +1,17 @@
+{
+ "ma": "boss_nhieu_bac_khe",
+ "cc": "CC-070",
+ "ten": "Boss nhiều bậc khế",
+ "nhom": "Boss",
+ "loai": "du_lieu",
+ "lop": "dq2coche.CcBossNhieuBacKhe",
+ "so": {
+  "nhip": 160,
+  "mau_moi_khe": 0.1,
+  "linh_toi_da": 4,
+  "tran_gio": 6,
+  "tran_sap": 2
+ },
+ "mo_ta": "Gọi lại boss đã hạ kèm điều khoản thêm chiêu: tơ trói chân, sương làm yếu người đứng xa, lính canh. Thắng trận được mảnh thiên đăng, ký đủ ba thêm sáp rạng đông.",
+ "cach_choi": "Mở trang trong Sổ Thắp Đêm, ký từ một tới ba điều khoản rồi chọn boss đã từng hạ để gọi ở chỗ thoáng. Trận gọi theo khế không rơi quà thường của boss, chỉ trả vật liệu bậc cao, có trần mỗi giờ chơi."
+}

@@ -1,0 +1,19 @@
+{
+ "ma": "q_the_end_bao_tu_sang",
+ "ten": "Đèn Nứt Tử Quang",
+ "loai": "thu_dich",
+ "vung": "the_end",
+ "he": "quang",
+ "than": "creeper",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": false, "toc": 0.97, "co": 1.14},
+ "net": [{"ma": "no_khi_chet", "so": {"ban_kinh": 3, "st": 8, "cho": 24}}, {"ma": "lao_toi", "so": {"tam": 10, "luc": 1.1, "nhip": 100}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Bụi Tử Quang"],
+ "y_tuong": "Nó lao thẳng tới người chơi, và khi chết nó nhấp nháy một lúc rồi mới nổ, nên phải hạ nó từ xa hoặc lùi ra ngay sau khi nó ngã.",
+ "diem_yeu": "Hạ nó từ xa, khi nó còn cách vài bước, thì vụ nổ không chạm tới người chơi.",
+ "noi_gap": "Quanh cọc sáng ở sân và đường dẫn vào thành End.",
+ "nhap": false
+}

@@ -1,0 +1,88 @@
+{
+ "ma": "bien_sau_lao_quy",
+ "ten": "Lão Quy Cõng Đảo",
+ "danh_hieu": "Kẻ Ngủ Trăm Triều",
+ "hang": "B",
+ "vung": "bien_sau",
+ "he": "gai",
+ "than": "turtle",
+ "kieu": "BO",
+ "chi_so": {"mau": 1140, "giap": 12, "chem": 6, "chem_phep": true, "toc_do": 0.19, "co": 2.4, "so_gd": 2, "nghi": 80},
+ "nhip": "phong_thu",
+ "rgb": "A1887F",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "moss_block", "lech": 0.0, "cao": 0.7, "co": 0.9},
+  {"khoi": "flowering_azalea", "lech": 0.35, "cao": 1.05, "co": 0.55},
+  {"khoi": "mossy_cobblestone", "lech": 0.9, "cao": 0.2, "co": 0.45}
+ ],
+ "chieu": [
+  {
+   "ten": "Rụt Mai Xoay",
+   "modun": "tia_xoay",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 1, "dai": 14, "lau": 100, "do": 1.4},
+   "dau_hieu": "đầu và chân rụt vào, mai lão bắt đầu quay chậm",
+   "bao": 38
+  },
+  {
+   "ten": "Đè Bãi",
+   "modun": "vung",
+   "gd": 1,
+   "di": false,
+   "st": 3,
+   "so": {"ban_kinh": 3.5, "lau": 160, "so": 2},
+   "dau_hieu": "lão chống hai chân trước, cát lún thành từng hố rộng",
+   "bao": 32
+  },
+  {
+   "ten": "Rũ Đá Đảo",
+   "modun": "cuong_phong",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"lau": 80, "luc": 0.45},
+   "dau_hieu": "lưng lão rung, sỏi trên mai lăn xuống rồi bay ngang sân",
+   "bao": 50
+  },
+  {
+   "ten": "Nhai Sóng",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"trong": 6, "ngoai": 18},
+   "dau_hieu": "lão há miệng hút một hơi thật dài, quanh chân lão lại lặng",
+   "bao": 36
+  },
+  {
+   "ten": "Trở Mình",
+   "modun": "song",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"tam": 18, "toc": 0.45, "so": 2, "cach": 24},
+   "dau_hieu": "mai nghiêng hẳn sang một bên, bụi cát bốc lên",
+   "bao": 34
+  }
+ ],
+ "cach_pha": [{"ma": "dut_xich", "so": {"so": 4, "mau": 4, "choang": 100}, "loi": "Bốn dây neo giữ lão thăng bằng. Chặt đứt cả bốn, lão lật ngửa!"}],
+ "luat_san": [{"ma": "lang_troi", "so": {"so": 4, "toc": 0.025}}],
+ "loi": {
+  "ra_mat": [
+   "Đứa nào giẫm lên lưng ta mà không chào?",
+   "Đảo này có cỏ, có đá, có cả ta. Ngươi tưởng nó mọc không à?",
+   "Ta mới chợp mắt có trăm con nước... Thôi được, chậm thôi nhé."
+  ],
+  "doi_pha": ["Rêu trên lưng ta rụng hết rồi. Giờ thì ta trở mình thật đấy."],
+  "thua": ["Thôi, ta ngủ thêm trăm con nước nữa.", "Lật ta lại giùm... rồi đi khẽ thôi."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Mảnh Mai Đảo",
+ "y_tuong": "Lão to, chậm và neo mình bằng bốn dây quanh sân. Còn dây thì lão hồi máu; chặt đứt cả bốn là lão mất đà, lật ngửa và nằm im chịu đòn.",
+ "noi_gap": "Sân boss vùng Biển Sâu trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Lão quay mai thì chạy vòng, hút hơi thì áp sát; sang giai đoạn hai chặt đứt cả bốn dây neo để lật lão."
+}

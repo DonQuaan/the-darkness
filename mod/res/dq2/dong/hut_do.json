@@ -1,0 +1,14 @@
+{
+ "ma": "hut_do",
+ "ten": "Hút Đồ",
+ "loai": "congcu",
+ "lop": "dq2vukhi.DongHutDo",
+ "so": {
+  "ban_kinh": {
+   "mac": 6.0,
+   "tu": 4.0,
+   "den": 10.0
+  }
+ },
+ "mo_ta": "Đồ rơi do mình đào bay về túi."
+}

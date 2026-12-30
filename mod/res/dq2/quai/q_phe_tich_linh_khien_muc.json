@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_linh_khien_muc",
+ "ten": "Lính Khiên Mục",
+ "loai": "thu_dich",
+ "vung": "phe_tich",
+ "he": "huyet",
+ "than": "vindicator",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": false, "toc": 1.18, "co": 1.14},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.35, "goc": 70}}, {"ma": "theo_dan", "so": {"ban_kinh": 10, "gay": 0.06}}],
+ "mac": {"CHEST": {"mon": "leather_chestplate", "nhuom": "8C7A5E"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mảnh Khiên Gỉ", "Đinh Sắt Cổ"],
+ "y_tuong": "Nó đứng sát đồng đội và đưa khiên chắn đòn đánh từ phía trước; đánh từ bên sườn hoặc phía sau mới gây sát thương đáng kể, nên người chơi phải vòng ra sau.",
+ "diem_yeu": "Đứng cô một mình thì mất sức đánh của cả đám, dễ hạ hơn.",
+ "noi_gap": "Cổng và hành lang hẹp của tiền đồn"
+}

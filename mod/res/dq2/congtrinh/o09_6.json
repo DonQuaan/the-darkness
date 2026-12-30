@@ -1,0 +1,38 @@
+{
+ "ma": "o09_6",
+ "ten": "Ba Cội Mục Đầm Lầy",
+ "mat_bang": "o09",
+ "bien_the": 6,
+ "vung": "rung_dam",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "rung",
+  "cao": 26,
+  "so_canh": 3,
+  "gay": 5
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_rung_dam_nau_nam",
+  "q_rung_dam_cay_thuc_giac",
+  "q_rung_dam_dan_coc_voi",
+  "q_rung_dam_ke_nhai_tieng"
+ ],
+ "viec": "Chịu qua ba lượt quái giữa ba cội cây, lượt cuối có tinh anh; leo thang trong lòng cội để qua cành cầu mà bắn xuống hoặc đổi chỗ.",
+ "su": "Ba chiếc ghế con đặt trong ba hốc cây, chiếc nào cũng quay mặt về khoảng giữa. Sợi dây buộc chuông nối chúng đã mục từ lâu.",
+ "moc": {
+  "be": [
+   [21, 1, 22],
+   [15, 1, 24],
+   [27, 1, 24]
+  ],
+  "ruong": [
+   [23, 12, 9],
+   [36, 1, 32]
+  ],
+  "cua": [
+   [21, 1, 41]
+  ]
+ },
+ "kich_thuoc": [44, 26, 42]
+}

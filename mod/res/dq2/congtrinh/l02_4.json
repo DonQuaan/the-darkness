@@ -1,0 +1,42 @@
+{
+ "ma": "l02_4",
+ "ten": "Tháp Năm Đài Gió",
+ "mat_bang": "l02",
+ "bien_the": 4,
+ "vung": "bau_troi",
+ "kieu": "di_tich",
+ "tham_so": {
+  "so_do": "canh",
+  "nha_phu": 5,
+  "xoay": 720,
+  "cao": 34,
+  "ban_kinh": 4,
+  "vat": 5,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_bau_troi_ke_giat_gio",
+  "q_bau_troi_nguoi_dan_trang",
+  "q_bau_troi_doi_nguyet_thuc"
+ ],
+ "viec": "Đọc lời gợi trong tháp rồi thắp đèn trên năm đài theo thứ tự từ thấp lên cao; sai một đài thì đèn tắt và làm lại.",
+ "su": "Cậu học trò leo tháp để lại lời dặn: thắp từ đài thấp nhất, đi theo đúng chiều thang quấn, đài nào cao hơn thì thắp sau. Cây bút của cậu còn kẹt ở đài trên cùng.",
+ "moc": {
+  "be": [
+   [2, 3, 23],
+   [15, 7, 2],
+   [30, 12, 22],
+   [6, 16, 29],
+   [9, 20, 3]
+  ],
+  "ruong": [
+   [8, 20, 5],
+   [13, 7, 3]
+  ],
+  "cua": [
+   [16, 1, 39]
+  ]
+ },
+ "kich_thuoc": [33, 41, 41]
+}

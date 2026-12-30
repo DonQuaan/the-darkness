@@ -1,0 +1,22 @@
+{
+ "ma": "q_nghia_dia_x_thay_cung_chieu_hon",
+ "ten": "Thầy Cúng Chiêu Hồn",
+ "loai": "tinh_anh",
+ "vung": "nghia_dia",
+ "he": "huyet",
+ "than": "witch",
+ "chi_so": {"mau": 70, "danh": 8, "danh_phep": false, "toc": 0.95, "co": 1.2},
+ "net": [
+  {"ma": "chua_ban", "so": {"ban_kinh": 10, "hoi": 0.08, "nhip": 70}},
+  {"ma": "giu_khoang_cach", "so": {"tu": 5, "den": 11}},
+  {"ma": "phan_than", "so": {"so": 2, "mau": 0.3}}
+ ],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "7A1F1F"}},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Chuông Chiêu Hồn", "Lá Bùa Đỏ"],
+ "y_tuong": "Ông ta đứng xa chữa lành cho đám quái bị thương và tới nửa máu thì tách bóng, người chơi phải bỏ qua lính mà áp sát ông trước.",
+ "diem_yeu": "Bị áp sát chỉ biết lùi; đứng một mình thì không còn ai để chữa.",
+ "noi_gap": "Lều cúng rách bên gò mộ tập thể, ban đêm"
+}

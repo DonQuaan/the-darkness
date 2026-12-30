@@ -1,0 +1,10 @@
+{
+ "ma": "qn_bua_dung_day",
+ "ten": "Bùa đứng dậy",
+ "kieu": "quan_nhu",
+ "nhom": "tran",
+ "tran": "dung_day",
+ "bieu_tuong": "minecraft:totem_of_undying",
+ "mo_ta": "Bạn gục là bùa tự kéo dậy với 5 tim. Đứng cạnh người đang gục rồi bấm Dùng thì cứu người ấy ngay. Chỉ một lượt, chọn giữ mình hay cứu bạn.",
+ "so": {"gia": 50, "tran_ngay": 1, "mau": 10, "gan": 6}
+}

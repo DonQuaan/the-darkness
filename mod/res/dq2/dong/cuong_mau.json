@@ -1,0 +1,14 @@
+{
+ "ma": "cuong_mau",
+ "ten": "Cuồng Máu",
+ "loai": "vukhi",
+ "lop": "dq2vukhi.DongCuongMau",
+ "so": {
+  "he": {
+   "mac": 0.5,
+   "tu": 0.25,
+   "den": 0.9
+  }
+ },
+ "mo_ta": "Càng ít máu càng đánh đau."
+}

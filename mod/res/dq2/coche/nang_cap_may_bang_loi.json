@@ -1,0 +1,19 @@
+{
+ "ma": "nang_cap_may_bang_loi",
+ "cc": "CC-153",
+ "ten": "Nâng cấp máy bằng lõi",
+ "nhom": "Xây dựng và tự động hoá",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcNangCapMayBangLoi",
+ "so": {
+  "gia_so": 4,
+  "toi_da_loi": 4,
+  "le": 12,
+  "nhip_phu": 1200,
+  "tran_phu": 6,
+  "gom_ban": 1.5,
+  "phu_pham": "minecraft:flint,minecraft:clay_ball,minecraft:string,minecraft:bone_meal,minecraft:ink_sac,minecraft:gunpowder,minecraft:honeycomb,minecraft:slime_ball"
+ },
+ "mo_ta": "Gắn một lõi vào máy farm: lõi đa dạng cho người chơi cạnh máy thỉnh thoảng thêm một món đổi loại, lõi nhẹ tải gom đồ rơi giống nhau trong máy. Sản lượng máy không đổi.",
+ "cach_choi": "Cầm 4 khối đá đỏ, đứng cạnh máy farm, mở trang này trong Sổ Thắp Đêm và chọn lõi đa dạng hoặc lõi nhẹ tải. Người lắp được đổi chế độ hoặc tháo lấy lại."
+}

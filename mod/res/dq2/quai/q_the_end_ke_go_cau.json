@@ -1,0 +1,19 @@
+{
+ "ma": "q_the_end_ke_go_cau",
+ "ten": "Kẻ Gỡ Nhịp Cầu",
+ "loai": "thu_dich",
+ "vung": "the_end",
+ "he": "gai",
+ "than": "silverfish",
+ "chi_so": {"mau": 34, "danh": 6, "danh_phep": false, "toc": 0.97, "co": 0.9},
+ "net": [{"ma": "don_tho", "so": {"nhip": 200, "tam": 8}}, {"ma": "goi_bay", "so": {"so": 2, "nhip": 400, "mau": 0.5}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vảy Đá Rỗng"],
+ "y_tuong": "Nó chui xuống đất rồi trồi cạnh người chơi, và khi yếu máu thì gọi thêm đồng loại; nên phải hạ nhanh trước khi đàn kịp tới, hoặc đứng vững chờ nó trồi lên.",
+ "diem_yeu": "Máu thấp, hạ nhanh trong đợt đầu thì nó chưa kịp gọi thêm đồng loại.",
+ "noi_gap": "Trên cầu do người chơi bắc giữa hai đảo, dài từ hai mươi khối trở lên.",
+ "nhap": false
+}

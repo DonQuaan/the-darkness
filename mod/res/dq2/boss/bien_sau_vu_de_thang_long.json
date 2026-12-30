@@ -1,0 +1,149 @@
+{
+ "ma": "bien_sau_vu_de_thang_long",
+ "ten": "Vũ Đế Thăng Long",
+ "danh_hieu": "Rồng Mười Hai Khúc Giữ Mưa",
+ "hang": "S",
+ "vung": "bien_sau",
+ "he": "loi",
+ "than": "phantom",
+ "kieu": "BAY",
+ "chi_so": {"mau": 2490, "giap": 13, "chem": 13, "chem_phep": false, "toc_do": 0.28, "co": 4.0, "so_gd": 4, "nghi": 54},
+ "nhip": "doi_pha",
+ "rgb": "5F78FF",
+ "thanh": "BLUE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "sea_lantern", "lech": 0.0, "cao": 0.5, "co": 1.2},
+  {"khoi": "lapis_block", "lech": 2.3, "cao": -0.2, "co": 0.75},
+  {"khoi": "gold_block", "lech": 2.3, "cao": 0.1, "co": 0.5},
+  {"khoi": "lapis_block", "lech": 2.3, "cao": -0.2, "co": 0.75},
+  {"khoi": "gold_block", "lech": 2.3, "cao": 0.1, "co": 0.5},
+  {"khoi": "lapis_block", "lech": 2.3, "cao": -0.2, "co": 0.75},
+  {"khoi": "gold_block", "lech": 2.3, "cao": 0.1, "co": 0.5},
+  {"khoi": "lapis_block", "lech": 2.3, "cao": -0.2, "co": 0.75},
+  {"khoi": "gold_block", "lech": 2.3, "cao": 0.1, "co": 0.5},
+  {"khoi": "lapis_block", "lech": 2.3, "cao": -0.2, "co": 0.75},
+  {"khoi": "gold_block", "lech": 2.3, "cao": 0.1, "co": 0.5},
+  {"khoi": "lapis_block", "lech": 2.3, "cao": -0.2, "co": 0.75},
+  {"khoi": "gold_block", "lech": 2.3, "cao": 0.1, "co": 0.5}
+ ],
+ "chieu": [
+  {
+   "ten": "Thập Nhị Lôi Khúc",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"so": 6, "dai": 28, "rong": 1.2, "xoe": 30},
+   "bao": 44,
+   "dau_hieu": "vảy rồng sáng lần lượt từng khúc, sáu vệt sét kẻ dài trên sàn, một vệt chỉ đúng người bị nhắm"
+  },
+  {
+   "ten": "Vuốt Xé Mây",
+   "modun": "bo_nhao",
+   "gd": 1,
+   "di": false,
+   "st": 14,
+   "so": {"lan": 2, "ban_kinh": 3.5, "dau_dat": 60},
+   "bao": 28,
+   "dau_hieu": "rồng vút lên cao, bóng vuốt bám dưới chân rồi đứng khựng hoá đỏ, hai lượt liền"
+  },
+  {
+   "ten": "Ngọc Truyền Tay",
+   "modun": "tra_dan",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"so": 2, "toc": 0.35, "mau_boss": 0.03},
+   "bao": 40,
+   "dau_hieu": "viên ngọc sáng tụ trước ngực rồng, một vệt sáng nối nó với người sắp nhận, rồi hai viên nối nhau bay rất chậm"
+  },
+  {
+   "ten": "Khép Vòng Bão",
+   "modun": "vanh_khuyen",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"trong": 5.5, "ngoai": 22},
+   "bao": 60,
+   "dau_hieu": "vành mây bão cuộn ở rìa sân rồi siết dần, chỉ vòng trắng ngay dưới thân rồng là lặng gió"
+  },
+  {
+   "ten": "Đại Bạc",
+   "ghep": ["vong_no", "vanh_khuyen"],
+   "cach_tick": 36,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "dau_hieu": "bóng tròn của mưa đá hiện dưới chân, đá vỡ rồi băng văng khắp sân, chỉ vòng trắng dưới thân rồng là yên",
+   "bao": 32,
+   "hieu_ung": "slowness:40:0"
+  },
+  {
+   "ten": "Long Tức",
+   "modun": "dan_duoi",
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "so": {"so": 6, "toc": 0.34, "song": 130},
+   "bao": 50,
+   "dau_hieu": "ngực rồng sáng rực, sáu khối sét xoay quanh thân rồi bay đuổi theo người, đụng vật cản thì vỡ"
+  },
+  {
+   "ten": "Mưa Ngược",
+   "modun": "an_toan",
+   "gd": 3,
+   "di": false,
+   "st": 12.5,
+   "so": {"so": 3, "ban_kinh": 2.4},
+   "bao": 60,
+   "dau_hieu": "hạt mưa khựng lại rồi rơi ngược lên trời, chỉ vài vòng sáng trên sàn là đứng được"
+  },
+  {
+   "ten": "Chớp Câm",
+   "modun": "quay_mat",
+   "gd": 3,
+   "di": false,
+   "st": 11,
+   "so": {"goc": 60, "lau": 20},
+   "bao": 40,
+   "dau_hieu": "sấm bỗng im, vảy cùng loé trắng một lượt, con mắt lớn trên đầu rồng hé mở dần"
+  },
+  {
+   "ten": "Mười Hai Bậc Trời",
+   "ghep": ["tia_thang", "an_toan"],
+   "cach_tick": 44,
+   "chu_ky": true,
+   "gd": 4,
+   "di": false,
+   "st": 14,
+   "dau_hieu": "rồng đứng im, sét kẻ mấy vệt dài toả ra sân; chớp vừa tắt thì vài vòng sáng hiện lên, vào đó mới yên",
+   "bao": 40
+  }
+ ],
+ "cach_pha": [
+  {"ma": "tra_dan_du", "so": {"so": 3, "choang": 100}, "loi": "Đánh cho viên ngọc bay ngược về thân rồng. Trả đủ ba viên là rồng choáng!"},
+  {"ma": "pha_vat", "so": {"so": 3, "mau": 16, "choang": 80}, "loi": "Ba tế đàn cầu mưa quanh sân đang đỡ đòn cho rồng. Đập vỡ hết là rồng choáng!"}
+ ],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 6}}, {"ma": "san_thu_hep", "so": {"con": 0.85}}],
+ "loi": {
+  "ra_mat": [
+   "Các ngươi cầu mưa. Bản đế ban cho cả bầu trời.",
+   "Hôm nay bản đế không ban từng giọt. Ngẩng mặt mà nhận cả biển.",
+   "Nắng đẹp đấy chứ? Mưa của bản đế hay đến sau lời hứa nắng.",
+   "Mưa dầm chẳng vội với ai. Nó chỉ không bao giờ tạnh."
+  ],
+  "doi_pha": [
+   "Mưa chưa đủ để các ngươi cúi đầu. Vậy thì mưa đá.",
+   "Bản đế cho sấm im một lúc. Nào, ngẩng lên nhìn vào mắt bản đế.",
+   "Tạnh rồi. Vòng mây quanh các ngươi là thân bản đế, và nó đang khép lại."
+  ],
+  "thua": ["Ngọc về đúng chỗ. Vậy ra các ngươi biết trả.", "Mưa từ nay là của đất. Bản đế không ban, bản đế để lại.", "Cầu vồng kia không phải lời xin lỗi."]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Vảy Thứ Mười Hai",
+ "y_tuong": "Vòng mây bão quanh sân hoá ra chính là thân rồng. Bốn hồi mưa, đá, chớp, tạnh, mỗi hồi thêm một thứ phải đọc: vệt sét chỉ khe đứng, mưa rơi ngược chỉ vòng trú, sấm im thì đừng nhìn, còn viên ngọc luôn phải trả về cho rồng. Hồi cuối tường đá biến mất và vòng mây siết lại.",
+ "noi_gap": "Sân boss vùng Biển Sâu trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì rồng giữ mưa hạ xuống",
+ "meo": "Ngọc bay tới thì đánh cho nó ngược về rồng, đủ ba viên là rồng choáng; khối sét đuổi theo thì nấp sau tường đá, hết tường thì lách ngang lúc nó tới gần; sấm im thì quay mặt đi."
+}

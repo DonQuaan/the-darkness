@@ -1,0 +1,16 @@
+{
+ "ma": "khe_gio_xoay",
+ "ten": "Gió Xoáy",
+ "kieu": "khe",
+ "mo_ta": "Nghe tiếng hú thì cúi người bám đất, đứng thẳng là bị thổi văng ra phía rìa sân. Lợi: đầu mỗi đợt được Tốc Độ 45 giây.",
+ "so": {
+  "chu_ky": 14,
+  "bao": 2,
+  "luc": 1.3
+ },
+ "loi": {
+  "phuoc": "speed",
+  "giay": 45,
+  "cap": 0
+ }
+}

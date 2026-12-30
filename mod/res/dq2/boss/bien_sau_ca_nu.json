@@ -1,0 +1,84 @@
+{
+ "ma": "bien_sau_ca_nu",
+ "ten": "Ca Nữ Ghềnh Lạnh",
+ "danh_hieu": "Tiếng Hát Dụ Thuyền",
+ "hang": "B",
+ "vung": "bien_sau",
+ "he": "tich",
+ "than": "witch",
+ "kieu": "BO",
+ "chi_so": {"mau": 940, "giap": 8, "chem": 5.5, "chem_phep": true, "toc_do": 0.24, "co": 1.6, "so_gd": 2, "nghi": 58},
+ "nhip": "trieu_hoi",
+ "rgb": "80DEEA",
+ "thanh": "PURPLE",
+ "mac": {"MAINHAND": {"mon": "nautilus_shell"}},
+ "trang_suc": [
+  {"khoi": "sea_lantern", "lech": 0.85, "cao": 0.35, "co": 0.28},
+  {"khoi": "tube_coral_block", "lech": 0.95, "cao": -0.15, "co": 0.32},
+  {"khoi": "amethyst_block", "lech": 0.95, "cao": 0.05, "co": 0.26},
+  {"khoi": "bubble_coral_block", "lech": 0.95, "cao": -0.3, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Khúc Gọi Bến",
+   "modun": "quay_mat",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"goc": 55, "lau": 24},
+   "dau_hieu": "Nàng ngẩng đầu, một con mắt tím mở dần giữa những vòng sóng âm"
+  },
+  {
+   "ten": "Nốt Lấy Hơi",
+   "modun": "tra_dan",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 2, "toc": 0.35, "mau_boss": 0.02},
+   "dau_hieu": "Nàng đặt tay lên ngực, biển im bặt, một nốt tròn phồng trước môi"
+  },
+  {
+   "ten": "Nốt Vỡ Đá",
+   "modun": "cuong_phong",
+   "gd": 1,
+   "di": false,
+   "st": 5,
+   "so": {"lau": 60, "luc": 0.45},
+   "dau_hieu": "Giọng vút cao, đá vụn trên ghềnh rung lên rồi trôi về một phía"
+  },
+  {
+   "ten": "Điệp Khúc Lạc Lối",
+   "modun": "xich_keo",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 2, "mau": 3, "luc": 0.3, "lau": 90},
+   "dau_hieu": "Một sợi khói tím quấn từng người và căng dần về phía nàng"
+  },
+  {
+   "ten": "Gọi Bạn Thuyền",
+   "modun": "goi_linh",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "song": 600},
+   "dau_hieu": "Ván thuyền mục trôi dạt vào, vài vòng sáng hiện quanh nàng rồi quái biển trồi lên từ đó"
+  }
+ ],
+ "cach_pha": [{"ma": "tra_dan_du", "so": {"so": 3, "choang": 80}, "loi": "Đánh dội nốt nhạc tròn về phía nàng, đủ ba lần là nàng lạc giọng đứng sững."}],
+ "luat_san": [{"ma": "nuoc_dang", "so": {"cao": 2}}],
+ "loi": {
+  "ra_mat": [
+   "Thuyền nào cũng ghé đây một đêm. Đêm ấy dài lắm.",
+   "Ngươi nghe thấy tên mình trong câu hát chứ? Ta hát đúng mà.",
+   "Đá ghềnh lạnh, nhưng giọng ta ấm. Lại gần thêm chút."
+  ],
+  "doi_pha": ["Đoạn đầu ngươi chịu được. Điệp khúc thì chưa ai chịu nổi."],
+  "thua": ["Khản rồi... lần đầu ta nghe được tiếng sóng rõ đến thế.", "Lâu lắm mới có người nghe hết mà vẫn ra về."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Vỏ Ốc Ngân",
+ "y_tuong": "Tiếng hát của nàng kéo người chơi lại gần; phải quay mặt đi, chém đứt sợi khói và đánh dội chính nốt nhạc của nàng để át giọng.",
+ "noi_gap": "Sân boss vùng Biển Sâu trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Thấy nốt tròn thì đánh trả nó, đừng né. Mắt tím mở thì quay lưng lại."
+}

@@ -1,0 +1,17 @@
+{
+ "ma": "q_rung_dam_x_vong_niu_ao",
+ "ten": "Vong Níu Vạt Áo",
+ "loai": "thu_dich",
+ "vung": "rung_dam",
+ "he": "tich",
+ "than": "stray",
+ "chi_so": {"mau": 30, "danh": 6, "danh_phep": false, "toc": 0.95, "co": 1.05},
+ "net": [{"ma": "keo_gan", "so": {"tam": 10, "luc": 0.9, "nhip": 110}}, {"ma": "so_sang", "so": {"muc": 10, "chiu": 1.5}}],
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vạt Áo Sũng Nước"],
+ "y_tuong": "Nó kéo người đứng xa về phía mình trong bóng tối, người chơi phải cắm đuốc quanh chỗ nó đứng để lúc áp vào thì nó đã yếu và phải lùi.",
+ "diem_yeu": "Đứng chỗ sáng thì nó yếu, ăn đòn đau hơn.",
+ "noi_gap": "Dưới tán rậm không lọt nắng."
+}

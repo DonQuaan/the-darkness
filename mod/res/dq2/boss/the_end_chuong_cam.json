@@ -1,0 +1,83 @@
+{
+ "ma": "the_end_chuong_cam",
+ "ten": "Chuông Câm Thành Cổ",
+ "danh_hieu": "Kẻ Cất Giữ Mọi Tiếng Đòn",
+ "hang": "B",
+ "vung": "the_end",
+ "he": "loi",
+ "than": "iron_golem",
+ "kieu": "BO",
+ "chi_so": {"mau": 1150, "giap": 10, "chem": 9, "chem_phep": false, "toc_do": 0.24, "co": 1.9, "so_gd": 2, "nghi": 76},
+ "nhip": "cham_nang",
+ "rgb": "FFEB3B",
+ "thanh": "YELLOW",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "bell", "lech": 0.0, "cao": 1.0, "co": 0.8},
+  {"khoi": "waxed_oxidized_copper", "lech": 0.95, "cao": -0.2, "co": 0.45},
+  {"khoi": "lightning_rod", "lech": 0.95, "cao": 0.2, "co": 0.6}
+ ],
+ "chieu": [
+  {
+   "ten": "Trả Đủ Một Tiếng",
+   "modun": "khien_phan",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"lau": 60, "phan": 0.5},
+   "dau_hieu": "vành chuông sáng kín, vòng kính đỏ phủ quanh thân: đánh vào là đòn dội lại mình"
+  },
+  {
+   "ten": "Tay Đồng Nện",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 13,
+   "so": {"nhat": 1, "cua": 10},
+   "bao": 36,
+   "dau_hieu": "hai tay đồng giơ thật cao, một vạch sáng hiện ngay trước mặt nó"
+  },
+  {
+   "ten": "Vòng Sét Sàn",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"so": 2, "cach": 24, "toc": 0.45, "tam": 16},
+   "dau_hieu": "gạch quanh chân nó loé từ trong ra ngoài"
+  },
+  {
+   "ten": "Đổ Chuông",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"lan": 1, "dai": 16, "rong": 1.6, "toc": 0.85},
+   "bao": 34,
+   "dau_hieu": "nó nghiêng cả thân về trước, một vệt kẻ thẳng hiện trên sàn"
+  },
+  {
+   "ten": "Hút Tiếng",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"trong": 4, "ngoai": 17},
+   "bao": 36,
+   "dau_hieu": "bụi khắp sân bị kéo về phía miệng chuông"
+  },
+  {"ten": "Sét Tìm Đôi", "modun": "bom_gan", "gd": 2, "di": true, "st": 6, "so": {"so": 2, "ban_kinh": 5}, "dau_hieu": "tia sét nhỏ bò từ chuông sang dính lên người"}
+ ],
+ "cach_pha": [{"ma": "du_tuong", "so": {"choang": 90}, "loi": "Đứng trước tường hay cột đá, chờ nó lao tới rồi né: chuông đập vào đá, tiếng dội ngược làm nó choáng."}],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 4}}],
+ "loi": {
+  "ra_mat": ["Boong... Không. Ta đã quên cách kêu từ lâu.", "Mỗi nhát ngươi gõ lên ta, ta đều cất giữ.", "Cứ đánh đi. Ta giữ hộ, rồi trả đủ."],
+  "doi_pha": ["Lòng chuông đầy rồi. Ta bắt đầu hút cả tiếng thở của ngươi."],
+  "thua": ["Rỗng rồi... lần đầu tiên thật sự im.", "Tiếng cuối cùng này, ta để ngươi giữ."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Lưỡi Chuông Đồng Đen",
+ "y_tuong": "Một quả chuông biết đi. Khi vành sáng kín và mọi tiếng tắt, ai đánh sẽ bị trả đòn, nên phải biết dừng tay. Muốn đánh ngã thì dụ nó lao vào đá cho tiếng dội ngược vào lòng chuông.",
+ "noi_gap": "Sân boss vùng Hư Vô trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Vành chuông sáng kín thì ngừng đánh; còn khi nó nghiêng mình định lao, hãy đứng trước bức tường rồi tránh sang."
+}

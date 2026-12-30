@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hiep_si_11_b",
+ "ten": "Đại Đao Rạng Đông",
+ "loai": "cay",
+ "vai": "hiep_si",
+ "bac": 11,
+ "nhanh": "b",
+ "he": "loi",
+ "nen": "netherite_sword",
+ "hinh": "sharpened_swords:sharpened_netherite_sword",
+ "danh": 34.8,
+ "toc": 1.1,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "the_thu", "so": {"cua": 15, "he": 1.998, "hoi": 83}}, {"ma": "dau_an", "so": {"chong": 4, "he": 1.727}}],
+ "mo_ta": ["Đại đao đen bóng, mỗi đường chém mở ra một khoảng trống.", "Gom dấu cho đủ, cái bùng ra sẽ khiến quái đứng không vững."],
+ "nguon": {"lo_ren": "cay_hiep_si_10_b"}
+}

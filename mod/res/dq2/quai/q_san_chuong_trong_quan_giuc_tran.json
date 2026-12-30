@@ -1,0 +1,18 @@
+{
+ "ma": "q_san_chuong_trong_quan_giuc_tran",
+ "ten": "Trống Giục Trận",
+ "loai": "thu_dich",
+ "vung": "san_chuong",
+ "he": "tro",
+ "than": "piglin",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 0.9, "co": 0.9},
+ "net": [{"ma": "theo_dan", "so": {"ban_kinh": 8, "gay": 0.08}}, {"ma": "giu_khoang_cach", "so": {"tu": 5, "den": 10}}, {"ma": "nem_vat", "so": {"st": 5, "tam": 10, "nhip": 100}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "9C3A2A"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "9C3A2A"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Da Trống Căng"],
+ "y_tuong": "Nó đứng sau đám lính, khựng lại giơ dùi trống rồi ném xuống chỗ bạn đứng; bước khỏi vòng hạt là tránh được. Đồng loại càng đông thì đòn tay của nó càng nặng, tách ra rồi mới vào sát.",
+ "diem_yeu": "Đứng sát chân thì nó không ném được, đứng một mình thì đòn tay cũng nhẹ đi.",
+ "noi_gap": "Sân Chuông, đợt raid giữa và cuối"
+}

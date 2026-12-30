@@ -1,0 +1,24 @@
+{
+ "ma": "ghi_no",
+ "ten": "Ghi Nợ",
+ "loai": "vukhi",
+ "lop": "dq2vukhi.DongGhiNo",
+ "so": {
+  "phan": {
+   "mac": 0.3,
+   "tu": 0.15,
+   "den": 0.5
+  },
+  "lau": {
+   "mac": 100.0,
+   "tu": 60.0,
+   "den": 160.0
+  },
+  "hoi": {
+   "mac": 260.0,
+   "tu": 180.0,
+   "den": 500.0
+  }
+ },
+ "mo_ta": "Chuột phải rồi đánh: hết giờ, kẻ trúng đòn đầu tiên chịu thêm một phần sát thương đã ghi."
+}

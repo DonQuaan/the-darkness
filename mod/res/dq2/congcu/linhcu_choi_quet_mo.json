@@ -1,0 +1,14 @@
+{
+ "ma": "linhcu_choi_quet_mo",
+ "ten": "Chổi Quét Mộ",
+ "loai": "congcu",
+ "bac": 5,
+ "he": "tro",
+ "nen": "brush",
+ "hinh": "",
+ "toc_dao": 8,
+ "ben": 1300,
+ "dong": [{"ma": "dao_rong", "so": {"canh": 3}}],
+ "mo_ta": ["Phá một khối đất, cát hay sỏi bằng chổi thì khối cùng loại trên mặt đó vỡ theo.", "Chổi không lan sang đá. Ngồi thì chỉ phá đúng một ô."],
+ "nguon": {"congtrinh": "d04"}
+}

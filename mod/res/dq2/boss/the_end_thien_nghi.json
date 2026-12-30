@@ -1,0 +1,123 @@
+{
+ "ma": "the_end_thien_nghi",
+ "ten": "Thiên Nghi Lưỡng Cực",
+ "danh_hieu": "Kẻ Cầm Hướng Rơi",
+ "hang": "A",
+ "vung": "the_end",
+ "he": "loi",
+ "than": "breeze",
+ "kieu": "BO",
+ "chi_so": {"mau": 2450, "giap": 13, "chem": 10, "chem_phep": true, "toc_do": 0.22, "co": 3.8, "so_gd": 3, "nghi": 60},
+ "nhip": "phong_thu",
+ "rgb": "C98B4B",
+ "thanh": "YELLOW",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "waxed_copper_block", "lech": 3.8, "cao": -3.2, "co": 0.8},
+  {"khoi": "gold_block", "lech": 3.0, "cao": -1.6, "co": 0.6},
+  {"khoi": "waxed_exposed_copper", "lech": 3.8, "cao": -3.2, "co": 0.8},
+  {"khoi": "waxed_copper_bulb", "lech": 3.0, "cao": -4.8, "co": 0.6},
+  {"khoi": "waxed_copper_block", "lech": 3.8, "cao": -3.2, "co": 0.8},
+  {"khoi": "gold_block", "lech": 3.0, "cao": -1.6, "co": 0.6},
+  {"khoi": "waxed_exposed_copper", "lech": 3.8, "cao": -3.2, "co": 0.8},
+  {"khoi": "waxed_copper_bulb", "lech": 3.0, "cao": -4.8, "co": 0.6}
+ ],
+ "chieu": [
+  {
+   "ten": "Vòng Quét",
+   "modun": "tia_xoay",
+   "gd": 1,
+   "di": false,
+   "st": 7,
+   "so": {"so": 2, "dai": 20, "lau": 130, "do": 1.8},
+   "bao": 36,
+   "dau_hieu": "hai nan sáng sát sàn quay như kim đồng hồ, đứng gần thì đi cùng chiều giữ khoảng, ở xa thì lùi hẳn khỏi đầu nan"
+  },
+  {
+   "ten": "Dập Cực",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 10.5,
+   "so": {"tam": 20, "toc": 0.55, "so": 2, "cach": 24},
+   "bao": 36,
+   "dau_hieu": "tiếng gõ cao dần, vòng sáng co lại dưới nó, rồi hai vành sóng nối nhau lan ra"
+  },
+  {
+   "ten": "Sao Quỹ Đạo",
+   "modun": "ban_loat",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"so": 8, "toc": 0.6, "dot": 2, "xoe": 360},
+   "bao": 40,
+   "dau_hieu": "tám đường kẻ sáng toả đủ hướng từ nó rồi đạn bay theo, hai đợt, lách vào khe giữa"
+  },
+  {
+   "ten": "Trường Nhẹ",
+   "modun": "trong_luc",
+   "gd": 1,
+   "di": true,
+   "st": 6,
+   "so": {"ban_kinh": 5, "lau": 80, "nang": 1},
+   "bao": 30,
+   "dau_hieu": "ba quầng lam nở trên sàn, bụi trong quầng nổi ngược lên"
+  },
+  {
+   "ten": "Lật Trời",
+   "modun": "cao_thap",
+   "gd": 2,
+   "di": false,
+   "st": 10.5,
+   "so": {"dot": 3, "cao": 1.2},
+   "bao": 56,
+   "dau_hieu": "hạt đỏ dâng sát đất hoặc hạt tím treo ngang ngực, tiếng gõ cao dần, ba đợt liền"
+  },
+  {
+   "ten": "Nghiêng Trời",
+   "modun": "cuong_phong",
+   "gd": 2,
+   "di": false,
+   "st": 8,
+   "so": {"lau": 100, "luc": 0.4},
+   "bao": 40,
+   "dau_hieu": "chữ báo hướng gió, bụi trắng bay ngang cả sân về một phía, núp sau tường hay ngồi thấp"
+  },
+  {
+   "ten": "Cân Hai Đĩa",
+   "ghep": ["trong_luc", "bom_gan"],
+   "cach_tick": 70,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 14,
+   "dau_hieu": "những đĩa nặng mở ra ghì chân, rồi quả cân nổ (khối thuốc nổ) treo trên đầu người bị chọn với số giây đếm lùi"
+  },
+  {
+   "ten": "Trùng Tâm",
+   "modun": "tia_thang",
+   "gd": 3,
+   "di": false,
+   "st": 11.5,
+   "so": {"so": 1, "dai": 28, "rong": 1.5, "xoe": 12},
+   "bao": 50,
+   "dau_hieu": "một vạch sáng rộng chĩa thẳng vào một người, tiếng gõ dồn lên rồi nó chém dọc theo vạch"
+  }
+ ],
+ "cach_pha": [{"ma": "can_du", "so": {"so": 2, "giu": 50, "choang": 100}, "loi": "Khi hai đĩa cân sáng lên dưới sàn, đè cả hai cùng lúc. Đi một mình thì đẩy khối đe vào đĩa kia!"}],
+ "luat_san": [{"ma": "hai_tang", "so": {"cao": 4, "be": 6}}],
+ "loi": {
+  "ra_mat": [
+   "Bên này là các ngươi, bên kia là trời. Bản toà đã chọn bên.",
+   "Lên cũng là rơi, xuống cũng là rơi. Khác nhau ở chỗ ai cầm kim.",
+   "Đứng yên thì lệch, chạy thì cũng lệch. Bản toà chờ xem các ngươi lệch về đâu."
+  ],
+  "doi_pha": ["Dưới đã nghe đủ. Giờ tới lượt trên.", "Vòng ngoài vỡ rồi, vòng trong càng quay nhanh. Bản toà không nghỉ phiên nào."],
+  "thua": ["Các ngươi thắng, vậy các ngươi đúng? Bản toà chưa từng nói thế.", "Kim đứng rồi. Trên và dưới, từ nay các ngươi tự chọn lấy."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Mảnh Hình Rơi",
+ "y_tuong": "Quả cầu thiên văn bằng đồng cầm cây kim chỉ hướng rơi của cả thế giới. Người chơi học đọc màu để biết tầng nào sắp nổ, chịu sức nặng và gió nghiêng, rồi chia nhau đè đủ hai đĩa cân cho kim mất phương.",
+ "noi_gap": "Sân boss vùng Hư Vô: đốt đủ bốn bệ lửa, tới lượt thì kẻ cầm kim ra sân",
+ "meo": "Đỏ sát đất thì nhảy, tím ngang ngực thì ngồi, và đè đủ hai ô cân cùng lúc là kim kẹt cứng. Đừng bắn tên vào nó, tên sẽ dội ngược lại."
+}

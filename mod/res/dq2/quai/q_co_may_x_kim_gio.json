@@ -1,0 +1,17 @@
+{
+ "ma": "q_co_may_x_kim_gio",
+ "ten": "Kim Giờ Đi Đêm",
+ "loai": "thu_dich",
+ "vung": "co_may",
+ "he": "tich",
+ "than": "vex",
+ "chi_so": {"mau": 22, "danh": 6, "danh_phep": false, "toc": 1.0, "co": 1.1},
+ "net": [{"ma": "manh_dem", "so": {"gay": 0.45, "toc": 0.2}}, {"ma": "tang_hinh", "so": {"lau": 60, "nhip": 180}}],
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Kim Giờ Cong", "Mặt Số Mờ"],
+ "y_tuong": "Trời tối nó nhanh, đánh đau và mờ hẳn đi một lúc, người chơi phải đứng thủ chờ nó ra đòn lộ hình rồi mới đánh trả, hoặc đợi trời sáng.",
+ "diem_yeu": "Đánh trúng ai là nó hiện hình; ban ngày nó yếu hơn hẳn.",
+ "noi_gap": "Tháp đồng hồ đổ, chỉ ra sau khi mặt trời lặn"
+}

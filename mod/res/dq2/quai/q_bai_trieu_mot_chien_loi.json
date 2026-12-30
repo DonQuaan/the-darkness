@@ -1,0 +1,18 @@
+{
+ "ma": "q_bai_trieu_mot_chien_loi",
+ "ten": "Kẻ Vét Chiến Trường",
+ "loai": "thu_dich",
+ "vung": "bai_trieu",
+ "he": "loi",
+ "than": "piglin",
+ "chi_so": {"mau": 30, "danh": 7, "danh_phep": false, "toc": 1.04, "co": 1.06},
+ "net": [{"ma": "cap_do", "so": {"so": 2, "toc": 0.35}}, {"ma": "nhay_cao", "so": {"luc": 0.8, "nhip": 100, "ban_kinh": 2.5}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "8C5A3C"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Túi Tiền Cổ", "Khuy Đồng"],
+ "y_tuong": "Lúc nó rình túi mà đánh trúng là giật nguyên liệu rồi bỏ chạy, phải đuổi và chặn đầu nó. Lúc còn tay không nó hay bật cao giậm xuống, thấy vòng đỏ thì bước ra.",
+ "diem_yeu": "Đừng để nó chạm lúc nó đang rình túi; hạ nó thì lấy lại được đồ.",
+ "noi_gap": "Lảng vảng nơi vừa có giao tranh."
+}

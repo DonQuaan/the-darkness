@@ -1,0 +1,81 @@
+{
+ "ma": "the_end_tho_det",
+ "ten": "Thợ Dệt Lối Vực",
+ "danh_hieu": "Kẻ Giăng Cầu Tơ",
+ "hang": "B",
+ "vung": "the_end",
+ "he": "loi",
+ "than": "spider",
+ "kieu": "BO",
+ "chi_so": {"mau": 1230, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.29, "co": 1.8, "so_gd": 2, "nghi": 44},
+ "nhip": "du_kich",
+ "rgb": "C5E1A5",
+ "thanh": "YELLOW",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "cobweb", "lech": 1.1, "cao": 0.0, "co": 0.45},
+  {"khoi": "white_wool", "lech": 1.1, "cao": 0.0, "co": 0.45},
+  {"khoi": "end_rod", "lech": 1.1, "cao": 0.0, "co": 0.45},
+  {"khoi": "cobweb", "lech": 1.1, "cao": 0.0, "co": 0.45}
+ ],
+ "chieu": [
+  {
+   "ten": "Búng Dây",
+   "modun": "song_khep",
+   "gd": 1,
+   "di": false,
+   "st": 8.0,
+   "so": {"tam": 14, "toc": 0.45},
+   "dau_hieu": "Sợi tơ dưới chân rung và kêu như dây đàn, vành tơ co từ rìa vào giữa",
+   "bao": 32
+  },
+  {
+   "ten": "Phóng Kén",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": true,
+   "st": 6.5,
+   "so": {"so": 2, "toc": 0.22, "song": 140},
+   "dau_hieu": "Bụng nó chổng lên, búi trắng tròn dần rồi trôi chậm theo người, chạm vật chắn là vỡ"
+  },
+  {
+   "ten": "Đu Bổ",
+   "modun": "trong_luc",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"ban_kinh": 3.5, "lau": 50, "nang": 1},
+   "dau_hieu": "Một sợi tơ thõng xuống cạnh người chơi, ô dưới chân có mũi tên hạt chỉ lên: đứng trong là bị giật bổng"
+  },
+  {
+   "ten": "Dệt Lồng",
+   "modun": "mam_hoi_mau",
+   "gd": 2,
+   "di": true,
+   "st": 0.0,
+   "so": {"so": 3, "mau": 8, "hoi": 0.009, "lau": 220},
+   "dau_hieu": "Bọc kén mọc quanh rồi nở thành mầm đội hoa, tơ nối từ mầm vào bụng nó và nó đầy sức lại"
+  },
+  {
+   "ten": "Cắt Lối",
+   "modun": "tia_xoay",
+   "gd": 2,
+   "di": true,
+   "st": 6.5,
+   "so": {"so": 2, "dai": 16, "lau": 110, "do": 2.6},
+   "dau_hieu": "Hai càng trước mài vào nhau, hai sợi cầu căng ra quét vòng quanh nó"
+  }
+ ],
+ "cach_pha": [{"ma": "dut_xich", "so": {"so": 3, "mau": 4, "choang": 90}, "loi": "Nó đang neo vào ba sợi tơ chịu lực: chém đứt cả ba cho nó rơi ngửa, phơi bụng!"}],
+ "luat_san": [{"ma": "hai_tang", "so": {"cao": 3, "be": 4}}],
+ "loi": {
+  "ra_mat": ["Bước nhẹ. Sợi nào giữ ngươi, ta biết cả.", "Tám chân, tám sợi rung. Ngươi đi tới đâu ta nghe tới đó.", "Cầu ta dệt chỉ chịu được một chủ. Không phải ngươi."],
+  "doi_pha": ["Ta mắc thêm vài sợi nữa. Đừng vướng, vướng rồi khó gỡ lắm."],
+  "thua": ["Đứt... sợi cuối...", "Ai sẽ dệt cầu cho đảo bên kia đây..."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Cuộn Tơ Vực",
+ "y_tuong": "Con nhện dệt một mạng tơ hai tầng trên vực: nó giật người bổng lên, mọc trụ kén nuôi thân, và từ nửa sau trận phải neo mình vào sợi tơ chịu lực mà người chơi chém đứt được.",
+ "noi_gap": "Sân boss vùng Hư Vô trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đánh gãy mầm kén ngay khi mọc, nhảy qua vành tơ, rồi từ giai đoạn hai chém đứt cả ba sợi neo để hất nó xuống."
+}

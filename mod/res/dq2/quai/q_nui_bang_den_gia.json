@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_den_gia",
+ "ten": "Đèn Giả Hang Sâu",
+ "loai": "thu_dich",
+ "vung": "nui_bang",
+ "he": "tich",
+ "than": "vex",
+ "chi_so": {"mau": 32, "danh": 5, "danh_phep": false, "toc": 1.11, "co": 0.98},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.01}}, {"ma": "tang_hinh", "so": {"lau": 50, "nhip": 240}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Tàn Hồn Lạnh"],
+ "y_tuong": "Nó đứng canh một chỗ trong hang, lúc mờ lúc rõ. Đánh trúng là nó hiện ra ngay, nên cứ đánh thử vào chỗ đáng ngờ để lộ nó.",
+ "diem_yeu": "Vừa lộ hình nó chưa mờ lại ngay được, đánh dồn lúc đó.",
+ "noi_gap": "Sâu trong hang băng, nơi ánh trời không lọt tới."
+}

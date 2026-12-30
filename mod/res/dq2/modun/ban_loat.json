@@ -1,0 +1,38 @@
+{
+ "ma": "ban_loat",
+ "ten": "Bắn loạt",
+ "lop": "dqboss.MdBanLoat",
+ "ne": "bước ra khỏi vùng",
+ "vai": "st",
+ "kieu": [
+  "BO",
+  "BAY",
+  "BOI"
+ ],
+ "bao": 24,
+ "st": 7.0,
+ "phep": false,
+ "so": {
+  "so": {
+   "mac": 5.0,
+   "tu": 3.0,
+   "den": 9.0
+  },
+  "toc": {
+   "mac": 0.9,
+   "tu": 0.6,
+   "den": 1.4
+  },
+  "dot": {
+   "mac": 2.0,
+   "tu": 1.0,
+   "den": 4.0
+  },
+  "xoe": {
+   "mac": 50.0,
+   "tu": 20.0,
+   "den": 360.0
+  }
+ },
+ "mo_ta": "Quạt đạn bay thẳng, lách giữa hai viên."
+}

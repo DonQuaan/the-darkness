@@ -1,0 +1,20 @@
+{
+ "ma": "su_co_may_can_nguoi_sua",
+ "cc": "CC-154",
+ "ten": "Sự cố máy cần người sửa",
+ "nhom": "Xây dựng và tự động hoá",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcSuCoMayCanNguoiSua",
+ "so": {
+  "lau": 12000,
+  "le": 12,
+  "chuot": 3,
+  "sua": 3,
+  "tran_gio": 3,
+  "chac_quy": 5,
+  "ti_le_quy": 0.15,
+  "so_thuong": 2
+ },
+ "mo_ta": "Chơi cạnh máy farm đủ lâu thì máy gặp sự cố: kẹt trục phải bấm sửa, hoặc chuột quái chui vào phải diệt. Xử lý xong được ngọc lục bảo, hiếm thì kim cương; máy vẫn chạy trong lúc chờ.",
+ "cach_choi": "Thấy chỗ bốc khói trên máy thì bấm chuột phải ba lần để sửa; thấy chuột quái thì đánh hết. Chỗ đang có sự cố ghi trong trang của Sổ Thắp Đêm."
+}

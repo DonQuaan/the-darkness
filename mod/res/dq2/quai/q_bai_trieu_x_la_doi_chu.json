@@ -1,0 +1,17 @@
+{
+ "ma": "q_bai_trieu_x_la_doi_chu",
+ "ten": "La Già Đợi Chủ",
+ "loai": "hien",
+ "vung": "bai_trieu",
+ "he": "tich",
+ "than": "llama",
+ "chi_so": {"mau": 16, "danh": 0, "danh_phep": false, "toc": 0.9, "co": 1.0},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 6, "hoi": 0.02}}],
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Lục Lạc Câm", "Mảnh Yên Thồ"],
+ "y_tuong": "Con la già quanh quẩn đúng một chỗ chờ người chủ cũ, không đi đâu xa nên người chơi có thể lấy nó làm mốc để tìm đường quay lại bãi.",
+ "diem_yeu": "Hiền lành, xin đừng làm nó đau.",
+ "noi_gap": "Đầu con đường đá cũ dẫn xuống bãi."
+}

@@ -1,0 +1,42 @@
+{
+ "ma": "o12_7",
+ "ten": "Cổng Mỏ Hai Cột",
+ "mat_bang": "o12",
+ "bien_the": 7,
+ "vung": "nghia_dia",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "song_thap",
+  "nhanh": 3,
+  "tang": 2,
+  "gian": "song",
+  "cao": 30
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nghia_dia_cong_binh_dao_ham",
+  "q_nghia_dia_quan_luong_cap_kho",
+  "q_nghia_dia_linh_xep_thuan",
+  "q_nghia_dia_muon_den"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa giữa sân trước hai cột giàn để gọi kẻ canh sân; hạ xong thì ba ngày game sau mới gọi lại được.",
+ "su": "Hai giàn tời dựng cách nhau đúng một nhịp cầu để gọi nhau bằng tiếng gõ. Người ta đã đào thêm một đường ray dưới đất, để lúc cầu trên cao gãy vẫn còn lối sang với nhau.",
+ "moc": {
+  "be": [
+   [15, 8, 14],
+   [27, 8, 14],
+   [27, 8, 26],
+   [15, 8, 26]
+  ],
+  "ruong": [
+   [7, 1, 20],
+   [21, 1, 1],
+   [35, 1, 3]
+  ],
+  "cua": [
+   [21, 7, 37]
+  ]
+ },
+ "kich_thuoc": [43, 45, 38],
+ "chim": 6
+}

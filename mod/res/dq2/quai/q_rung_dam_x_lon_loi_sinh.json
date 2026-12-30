@@ -1,0 +1,17 @@
+{
+ "ma": "q_rung_dam_x_lon_loi_sinh",
+ "ten": "Lợn Lòi Sình",
+ "loai": "thu_dich",
+ "vung": "rung_dam",
+ "he": "suong",
+ "than": "zoglin",
+ "chi_so": {"mau": 36, "danh": 7, "danh_phep": false, "toc": 1.0, "co": 0.9},
+ "net": [{"ma": "lao_toi", "so": {"tam": 11, "luc": 1.2, "nhip": 110}}, {"ma": "manh_mua", "so": {"gay": 0.5, "hoi": 0.02}}],
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Nanh Lợn Lòi", "Bùn Khô"],
+ "y_tuong": "Được đầm mình trong mưa hay nước là nó liền da và húc đau hẳn, người chơi phải lách khỏi đường lao rồi nhử nó lên cạn hoặc đợi tạnh mưa mới đánh.",
+ "diem_yeu": "Lúc khựng lấy đà là lúc bước ngang; trên cạn khi trời tạnh thì nó không hồi máu.",
+ "noi_gap": "Bãi sình rộng, ít cây che."
+}

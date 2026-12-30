@@ -1,0 +1,42 @@
+{
+ "ma": "d01_5",
+ "ten": "Hai Vòng Con Nước",
+ "mat_bang": "d01",
+ "bien_the": 5,
+ "vung": "bien_sau",
+ "kieu": "bia",
+ "tham_so": {
+  "so_do": "doi",
+  "vong": 2,
+  "tru": 10,
+  "do": [3, 16],
+  "ban_kinh": 12,
+  "cao": 14,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_bien_sau_phu_neo",
+  "q_bien_sau_tha_den",
+  "q_bien_sau_den_du",
+  "q_bien_sau_ngam_hoi"
+ ],
+ "viec": "Đọc đủ bốn tấm bia: một tấm trong lòng vòng trụ cao, một tấm trong lòng vòng trụ thấp, hai tấm ở phía bắc và phía nam thềm giữa.",
+ "su": "Vòng trụ cao khắc số con thuyền đã rời bến, vòng trụ thấp khắc số con thuyền đã về. Một sợi neo đứt được treo làm dấu ở khoảng hai vòng gặp nhau. Người canh bến đếm cả hai phía mỗi tối rồi mới tắt đèn. Đêm cuối cùng hai con số không khớp.",
+ "moc": {
+  "ruong": [
+   [11, 1, 8],
+   [35, 1, 20]
+  ],
+  "cua": [
+   [23, 1, 29]
+  ],
+  "bia": [
+   [10, 1, 14],
+   [36, 1, 14],
+   [23, 1, 8],
+   [23, 1, 20]
+  ]
+ },
+ "kich_thuoc": [47, 23, 32]
+}

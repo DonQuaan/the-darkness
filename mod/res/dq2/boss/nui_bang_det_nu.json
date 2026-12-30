@@ -1,0 +1,118 @@
+{
+ "ma": "nui_bang_det_nu",
+ "ten": "Dệt Nữ Treo Kén",
+ "danh_hieu": "Chủ Kho Mùa Đông",
+ "hang": "A",
+ "vung": "nui_bang",
+ "he": "suong",
+ "than": "spider",
+ "kieu": "BO",
+ "chi_so": {"mau": 2490, "giap": 11, "chem": 10, "chem_phep": false, "toc_do": 0.27, "co": 2.4, "so_gd": 2, "nghi": 56},
+ "nhip": "trieu_hoi",
+ "rgb": "80DEEA",
+ "thanh": "WHITE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "white_wool", "lech": 1.2, "cao": 0.35, "co": 0.7},
+  {"khoi": "cobweb", "lech": 0.9, "cao": 0.0, "co": 0.55},
+  {"khoi": "packed_ice", "lech": 1.5, "cao": -0.25, "co": 0.35}
+ ],
+ "chieu": [
+  {
+   "ten": "Kén Rơi Loạt",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": true,
+   "st": 9,
+   "so": {"ban_kinh": 2.2, "them": 4, "xa": 10},
+   "dau_hieu": "vòng trắng khép dưới chân từng người và rải quanh đó, chỗ kén sắp rơi"
+  },
+  {
+   "ten": "Kén Nở",
+   "modun": "moc_no",
+   "gd": 1,
+   "di": true,
+   "st": 11.5,
+   "so": {"so": 4, "ban_kinh": 3, "han": 110},
+   "dau_hieu": "những kén thuốc nổ hiện quanh người, vòng khép dần và tiếng tích tắc nhanh dần"
+  },
+  {
+   "ten": "Tơ Bọc Người",
+   "modun": "day_troi",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 2, "mau": 3, "lau": 100},
+   "dau_hieu": "những mắt xích tơ xếp thành vòng rồi khép vào cổ chân"
+  },
+  {
+   "ten": "Mạng Tơ Đóng Băng",
+   "modun": "vung",
+   "gd": 1,
+   "di": true,
+   "st": 3,
+   "so": {"ban_kinh": 2.5, "lau": 180, "nhip": 10, "so": 3},
+   "dau_hieu": "vòng sương hiện dưới chân từng người rồi đông lại thành đám không tan"
+  },
+  {
+   "ten": "Nhả Hơi Đông",
+   "modun": "cuong_phong",
+   "gd": 2,
+   "di": false,
+   "st": 8,
+   "so": {"lau": 50, "luc": 0.35},
+   "hieu_ung": "slowness:40:0",
+   "dau_hieu": "hơi trắng lùa ngang vách, mũi tên dưới chân chỉ chiều hơi sẽ thổi"
+  },
+  {
+   "ten": "Buông Mình Vồ",
+   "modun": "cao_thap",
+   "gd": 2,
+   "di": true,
+   "st": 11,
+   "so": {"dot": 3, "cao": 1.2},
+   "dau_hieu": "vòng đỏ sát đất báo phải nhảy, vòng tím ngang ngực báo phải ngồi thấp"
+  },
+  {
+   "ten": "Rút Tơ Đổi Chỗ",
+   "modun": "hien_sau_lung",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"lan": 3, "tam": 3},
+   "dau_hieu": "nàng tan trong khói rồi khói nổi lên sau lưng người bị nhắm"
+  },
+  {
+   "ten": "Tuyệt Chiêu Cuốn Kén",
+   "ghep": ["hut", "tia_xoay"],
+   "cach_tick": 30,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "dau_hieu": "vòng sáng lớn kéo người vào nàng, rồi hai vệt tơ bắt đầu quay"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "dut_xich",
+   "so": {"so": 3, "mau": 5, "choang": 90},
+   "loi": "Sang giai đoạn hai, xích tơ nối nàng vào cột và nuôi máu nàng. Chém đứt mắt xích giữa mỗi sợi là nàng ngã."
+  }
+ ],
+ "luat_san": [{"ma": "den_giu_sang", "so": {"so": 5, "ban_kinh": 3}}],
+ "loi": {
+  "ra_mat": [
+   "Một, hai, ba... à, vẫn còn một chỗ trống cho ngươi.",
+   "Kho ta đầy than, đầy thịt, đầy khách lỡ đường. Ngươi nằm ngăn nào?",
+   "Đứng yên nào, để ta đo người mà dệt kén cho vừa."
+  ],
+  "doi_pha": ["Ngươi làm rối sổ kho của ta rồi! Lần này ta buộc chặt tay."],
+  "thua": ["Tơ đứt hết rồi... mùa đông này ta lấy gì mà ăn...", "Thôi được, trả khách về. Kho ta đóng cửa tới sang xuân."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Tơ Băng Bền",
+ "y_tuong": "Nàng nhện trữ cả mùa đông trong kén: thả kén xuống đầu, ném kén nứt sáng đếm ngược, buộc chân khách và đổi chỗ bằng sợi tơ. Khi đã nối mình vào cột bằng xích tơ, nàng chỉ ngã lúc các mắt xích đứt hết.",
+ "noi_gap": "Sân boss vùng Núi Băng trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Kén đếm ngược thì đánh một nhát cho nó văng về phía nàng, sang giai đoạn hai thì chém đứt mắt xích giữa mỗi sợi tơ."
+}

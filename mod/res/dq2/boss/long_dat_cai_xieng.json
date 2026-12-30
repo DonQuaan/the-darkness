@@ -1,0 +1,80 @@
+{
+ "ma": "long_dat_cai_xieng",
+ "ten": "Cai Ngục Mạch Sâu",
+ "danh_hieu": "Chủ Xiềng Dưới Mỏ",
+ "hang": "B",
+ "vung": "long_dat",
+ "he": "tich",
+ "than": "vindicator",
+ "kieu": "BO",
+ "chi_so": {"mau": 1230, "giap": 8, "chem": 9, "chem_phep": false, "toc_do": 0.29, "co": 1.5, "so_gd": 2, "nghi": 56},
+ "nhip": "trieu_hoi",
+ "rgb": "80DEEA",
+ "thanh": "PURPLE",
+ "mac": {"MAINHAND": {"mon": "iron_axe"}},
+ "trang_suc": [
+  {"khoi": "bell", "lech": 0.85, "cao": 0.35, "co": 0.45},
+  {"khoi": "iron_chain", "lech": 0.8, "cao": -0.2, "co": 0.55},
+  {"khoi": "iron_chain", "lech": 0.8, "cao": -0.5, "co": 0.55},
+  {"khoi": "soul_lantern", "lech": 1.0, "cao": 0.05, "co": 0.4}
+ ],
+ "chieu": [
+  {
+   "ten": "Roi Xích",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 8.5,
+   "so": {"tam": 14, "toc": 0.55, "so": 1},
+   "dau_hieu": "Xích kéo lê thành nửa vòng sát đất, sắp quét ra khắp sân: nhảy qua"
+  },
+  {
+   "ten": "Lệnh Đổi Ca",
+   "modun": "bom_gan",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"ban_kinh": 5, "so": 2},
+   "dau_hieu": "Hắn gõ kẻng, vòng sáng hiện quanh người bị gọi tên đổi ca: tách ra"
+  },
+  {
+   "ten": "Cùm Chân",
+   "modun": "day_troi",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 1, "mau": 3, "lau": 80},
+   "dau_hieu": "Một còng sáng mở ra rồi khép quanh cổ chân: chém cho đứt"
+  },
+  {
+   "ten": "Rìu Phạt",
+   "modun": "do_khien",
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "so": {"nhat": 2, "cua": 9},
+   "dau_hieu": "Rìu kéo ra sau lưng, vai hạ thấp, hai vạch sáng nối nhau"
+  },
+  {
+   "ten": "Cọc Xiềng",
+   "modun": "he_khien",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 2, "lau": 300},
+   "dau_hieu": "Cọc sắt cắm xuống, đám phu cầm khiên phát sáng đứng chắn cho hắn, dây hồn nối từ họ vào hắn"
+  }
+ ],
+ "cach_pha": [{"ma": "dut_xich", "so": {"so": 3, "mau": 4, "choang": 80}, "loi": "Xích neo nuôi sức hắn! Chém đứt cả ba sợi nối hắn với cột, hắn đổ gục."}],
+ "luat_san": [{"ma": "den_giu_sang", "so": {"so": 3, "ban_kinh": 3}}],
+ "loi": {
+  "ra_mat": ["Chưa hết ca thì chưa ai được lên.", "Tên mới à? Sổ điểm danh còn thừa một dòng.", "Cúi đầu, cầm cuốc, đừng hỏi giờ."],
+  "doi_pha": ["Muốn đổi ca? Được. Ca này không có giờ nghỉ!"],
+  "thua": ["Kẻng đã câm. Chúng nó... về cả rồi.", "Sổ điểm danh, gạch hết đi. Không còn ai phải trực."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Chìa Khoá Cùm Cũ",
+ "y_tuong": "Hắn trói mình vào cả khu mỏ: sang nửa sau, ba sợi xích neo giữ hắn đứng vững và hồi máu, phu bị xiềng đứng chắn đòn cho hắn. Muốn hạ cai thì chém xích trước.",
+ "noi_gap": "Sân boss vùng Lòng Đất trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Nửa sau trận, xích neo hiện quanh sân và hắn tự hồi máu: chém đứt hết cả ba sợi."
+}

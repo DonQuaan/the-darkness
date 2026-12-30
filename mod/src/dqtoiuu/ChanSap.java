@@ -121,7 +121,7 @@ public final class ChanSap {
 	}
 
 	private static boolean boDuoc(Entity e) {
-		for (String t : e.entityTags()) if (t.startsWith("dqraid") || t.startsWith("dqboss")) return true;
+		for (String t : e.entityTags()) if (t.startsWith("dqraid") || t.startsWith("dq2raid") || t.startsWith("dqboss") || t.startsWith("dq2.giu")) return true;
 		if (e instanceof OwnableEntity o && o.getOwnerReference() != null) return false; // đã có chủ
 		return e instanceof Mob m && m.getType().getCategory() == MobCategory.MONSTER && !m.isPersistenceRequired() && !m.hasCustomName();
 	}

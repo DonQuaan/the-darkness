@@ -1,0 +1,18 @@
+{
+ "ma": "cay_te_tu_08_b",
+ "ten": "Bùa Tẩy Lửa Cổ",
+ "loai": "cay",
+ "vai": "te_tu",
+ "bac": 8,
+ "nhanh": "b",
+ "he": "suong",
+ "nen": "nether_star",
+ "hinh": "mcendgame:totem_of_dispelling",
+ "danh": 21.2,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "soi_sang", "so": {"he": 0.27, "lau": 140}}, {"ma": "hut_mau", "so": {"phan": 0.077, "tran": 2.705}}],
+ "mo_ta": ["Bùa vuông khắc phù chú. Đánh trúng thì một phần sức của địch chảy về bạn."],
+ "nguon": {"lo_ren": "cay_te_tu_07_b"}
+}

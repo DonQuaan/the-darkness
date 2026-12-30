@@ -1,0 +1,38 @@
+{
+ "ma": "y01_5",
+ "ten": "Quán Bốn Tầng Bồn Đồng",
+ "mat_bang": "y01",
+ "bien_the": 5,
+ "vung": "co_may",
+ "kieu": "lang",
+ "tham_so": {
+  "dang": "thap_tro",
+  "so_do": "L",
+  "tang": 4,
+  "dai": 11,
+  "rong": 11
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_co_may_tho_han",
+  "q_co_may_lo_hoi_nut",
+  "q_co_may_moc_xich"
+ ],
+ "viec": "Dừng chân ở tầng trệt: cân nguyên liệu lên quầy mà đổi, giật chuông hỏi tin, đứng yên tránh đánh nhau thì máu hồi dần.",
+ "su": "Mỗi tầng treo một chiếc khoá khác cỡ, chìa thì móc chung một vòng ngay cửa. Bồn đồng trên mái còn đầy nước, ai đó vẫn lau vòi cho khỏi xanh.",
+ "moc": {
+  "be": [
+   [3, 1, 6],
+   [8, 1, 9]
+  ],
+  "ruong": [
+   [2, 13, 6],
+   [20, 1, 7],
+   [3, 17, 9]
+  ],
+  "cua": [
+   [6, 1, 16]
+  ]
+ },
+ "kich_thuoc": [24, 27, 17]
+}

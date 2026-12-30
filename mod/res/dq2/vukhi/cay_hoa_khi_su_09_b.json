@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hoa_khi_su_09_b",
+ "ten": "Trường Hoả Thương Tinh Hoả",
+ "loai": "cay",
+ "vai": "hoa_khi_su",
+ "bac": 9,
+ "nhanh": "b",
+ "he": "loi",
+ "nen": "crossbow",
+ "hinh": "weaponmod:musketbayonet.diamond",
+ "danh": 29.1,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "no_lan", "so": {"moi": 6, "he": 1.075, "ban_kinh": 3.534}}, {"ma": "phan_doi", "so": {"he": 0.607, "tam": 5.455}}],
+ "mo_ta": ["Lưỡi thương ánh xanh như kim cương. Mũi nhọn chạm đích thì tia lửa văng khắp xung quanh."],
+ "nguon": {"lo_ren": "cay_hoa_khi_su_08_b"}
+}

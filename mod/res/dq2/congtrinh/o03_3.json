@@ -1,0 +1,38 @@
+{
+ "ma": "o03_3",
+ "ten": "Hầm Ngai Chìm",
+ "mat_bang": "o03",
+ "bien_the": 3,
+ "vung": "long_dat",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "ham_vom",
+  "dai": 39,
+  "gian": 4,
+  "canh": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_long_dat_me_nhen_vuc",
+  "q_long_dat_phu_da_phien",
+  "q_long_dat_cai_nguc_sat",
+  "q_long_dat_chong_lo"
+ ],
+ "viec": "Chặn đủ ba lượt quái tràn ra từ các ngách hông, lượt cuối có con đầu đàn; khe hẹp sau ngách cho bạn vòng ra sau lưng chúng.",
+ "su": "Vua dời ngai xuống hầm khi trên mặt đất không còn ai nghe lệnh. Trong ngách vẫn xếp bát đũa cho cả một triều đình, sạch bóng, chưa dùng lần nào.",
+ "moc": {
+  "be": [
+   [16, 1, 12],
+   [16, 1, 20],
+   [16, 1, 29]
+  ],
+  "ruong": [
+   [1, 1, 7],
+   [31, 1, 19]
+  ],
+  "cua": [
+   [16, 1, 38]
+  ]
+ },
+ "kich_thuoc": [33, 36, 39]
+}

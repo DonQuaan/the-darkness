@@ -1,0 +1,27 @@
+{
+ "ma": "q_bai_trieu_mr_chuong_co_moc_sat",
+ "ten": "Chưởng Cơ Móc Sắt",
+ "loai": "tinh_anh",
+ "vung": "bai_trieu",
+ "he": "loi",
+ "than": "drowned",
+ "chi_so": {"mau": 96, "danh": 10, "danh_phep": false, "toc": 1.0, "co": 1.35},
+ "net": [
+  {"ma": "keo_gan", "so": {"tam": 12, "luc": 1.0, "nhip": 140}},
+  {"ma": "goi_bay", "so": {"so": 2, "nhip": 600, "mau": 0.45}},
+  {"ma": "yeu_lung", "so": {"chiu": 0.3, "lung": 1.7}}
+ ],
+ "mac": {
+  "HEAD": {"mon": "iron_helmet"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "A61B1B"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "2C2C54"},
+  "MAINHAND": {"mon": "iron_hoe"}
+ },
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Ấn Chưởng Cơ Gỉ", "Móc Sắt Chín Ngạnh"],
+ "y_tuong": "Viên chỉ huy áo đỏ quăng dây lôi người đứng xa về, mặt trước gần như chém không vào, còn chưa tới nửa máu thì hô thêm hai tay móc. Thấy dây căng thì nấp sau tường đổ.",
+ "diem_yeu": "Đứng cạnh hắn vài giây, hoặc để hắn chém trúng, sẽ thấy hắn khựng không xoay được: vòng ra lưng ngay mà đánh, chỗ đó đau hơn hẳn.",
+ "noi_gap": "Cầu tàu của thuỷ trại bỏ hoang."
+}

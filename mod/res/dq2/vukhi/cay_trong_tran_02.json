@@ -1,0 +1,18 @@
+{
+ "ma": "cay_trong_tran_02",
+ "ten": "Nhạc Khí Than Hồng",
+ "loai": "cay",
+ "vai": "trong_tran",
+ "bac": 2,
+ "nhanh": "",
+ "he": "loi",
+ "nen": "goat_horn",
+ "hinh": "xercamusic:tin_whistle",
+ "danh": 8.6,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dung_nhip", "so": {"nhip": 17, "cua": 4, "cong": 0.101, "toi_da": 4}}],
+ "mo_ta": ["Tiếng còi mảnh như than hồng vừa thổi bùng. Giữ nhịp đều, cả đội nghe ra có người đang dẫn."],
+ "nguon": {"lo_ren": "cay_trong_tran_01"}
+}

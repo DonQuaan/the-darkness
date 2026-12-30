@@ -1,0 +1,18 @@
+{
+ "ma": "la_ban_linh_cam",
+ "cc": "CC-122",
+ "ten": "La bàn linh cảm",
+ "nhom": "Khám phá và công trình",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcLaBanLinhCam",
+ "so": {
+  "ban_kinh": 16,
+  "nhip_nhanh": 10,
+  "nhip_cham": 50,
+  "thach_anh": 4,
+  "to_quai": 3,
+  "tran_gio": 6
+ },
+ "mo_ta": "La bàn chế từ la bàn thường và 4 mảnh thạch anh tím; cầm trên tay thì nghe nhịp dồn dần khi trong 16 khối có rương chưa mở, lồng sinh quái hay bầy quái lạ. Mở rương lúc đang cầm được thêm Đồng Ấn Cũ, tối đa 6 lần mỗi giờ chơi.",
+ "cach_choi": "Cầm la bàn thường ở tay chính, 4 mảnh thạch anh tím ở tay phụ, cúi rồi bấm chuột phải để chế. Sau đó cầm La bàn linh cảm và đi theo nhịp: càng dồn là càng gần."
+}

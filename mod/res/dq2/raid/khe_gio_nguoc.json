@@ -1,0 +1,14 @@
+{
+ "ma": "khe_gio_nguoc",
+ "ten": "Gió Ngược",
+ "kieu": "khe",
+ "mo_ta": "Bắn từ xa hơn 8 khối thì tên và đạn chỉ còn chừng một phần ba sức. Cung thủ phải áp sát rồi mới bắn. Lợi: thắng trận được thêm 2 Trang Sử Rách.",
+ "so": {
+  "xa": 8,
+  "he": 0.35
+ },
+ "loi": {
+  "qua": "trang_su",
+  "so": 2
+ }
+}

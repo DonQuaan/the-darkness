@@ -1,0 +1,34 @@
+{
+ "ma": "t10_6",
+ "ten": "Chòi Cờ Trên Đảo Mây",
+ "mat_bang": "t10",
+ "bien_the": 6,
+ "vung": "bau_troi",
+ "kieu": "hiem",
+ "tham_so": {
+  "so_do": "xoan",
+  "so_san": 8,
+  "chenh_cao": 28
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_bau_troi_ke_giat_gio",
+  "q_bau_troi_giap_mua",
+  "q_bau_troi_vong_dieu_dut_day"
+ ],
+ "viec": "Leo lên đảo cao nhất, đứng giữ vòng sáng đủ chín mươi giây; nếu thấy ấn cũ thì cầm lấy rồi chạy xuống cửa trong sáu mươi giây.",
+ "su": "Dây diều buộc vào lan can của từng đảo, càng lên cao càng nhiều sợi. Ở chòi trên cùng chỉ còn cuộn dây rỗng và một chiếc ghế nhỏ.",
+ "moc": {
+  "be": [
+   [10, 32, 16]
+  ],
+  "ruong": [
+   [12, 32, 18],
+   [21, 16, 3]
+  ],
+  "cua": [
+   [19, 1, 44]
+  ]
+ },
+ "kich_thuoc": [36, 44, 46]
+}

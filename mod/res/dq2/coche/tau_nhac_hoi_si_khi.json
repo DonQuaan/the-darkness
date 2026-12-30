@@ -1,0 +1,19 @@
+{
+ "ma": "tau_nhac_hoi_si_khi",
+ "cc": "CC-194",
+ "ten": "Tấu nhạc hồi sĩ khí",
+ "nhom": "Nghỉ ngơi và đời sống",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcTauNhacHoiSiKhi",
+ "so": {
+  "gan": 32,
+  "nghe": 12,
+  "not": 6,
+  "cua_so": 600,
+  "cach": 4,
+  "giay": 120,
+  "bai_gio": 4
+ },
+ "mo_ta": "Tấu một khúc nhạc ở nhà cho người đang nghỉ quanh đó lên sĩ khí: trận sau không bị tối mắt, mù hay chóng mặt trong một lúc.",
+ "cach_choi": "Về gần giường của mình, bấm chuột phải sáu lần liền vào khối nốt nhạc hoặc chuông. Ai đang không đánh nhau ở gần, kể cả bạn, được sĩ khí cho trận kế tiếp."
+}

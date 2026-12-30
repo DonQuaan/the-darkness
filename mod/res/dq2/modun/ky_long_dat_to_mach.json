@@ -1,0 +1,57 @@
+{
+ "ma": "ky_long_dat_to_mach",
+ "ten": "Mạch Nuôi Tim",
+ "lop": "dqboss.MdKyLongDatToMach",
+ "rieng": "long_dat_to_mach",
+ "ne": "chừa lối đứng",
+ "vai": "giu",
+ "kieu": [
+  "BO"
+ ],
+ "bao": 40,
+ "st": 13.0,
+ "phep": true,
+ "so": {
+  "mach": {
+   "mac": 6.0,
+   "tu": 5.0,
+   "den": 8.0
+  },
+  "dap": {
+   "mac": 5.0,
+   "tu": 4.0,
+   "den": 6.0
+  },
+  "nhip": {
+   "mac": 38.0,
+   "tu": 32.0,
+   "den": 40.0
+  },
+  "rong": {
+   "mac": 1.2,
+   "tu": 0.9,
+   "den": 1.6
+  },
+  "dai": {
+   "mac": 13.0,
+   "tu": 11.0,
+   "den": 16.0
+  },
+  "ben": {
+   "mac": 3.0,
+   "tu": 2.0,
+   "den": 4.0
+  },
+  "mau_boss": {
+   "mac": 0.01,
+   "tu": 0.005,
+   "den": 0.015
+  },
+  "hoi": {
+   "mac": 0.003,
+   "tu": 0.0,
+   "den": 0.006
+  }
+ },
+ "mo_ta": "Boss bọc kín quặng, chỉ mất máu khi mạch sáng bị đập đứt. Mạch hoá đỏ sắp phun dọc vệt, đứt đúng lúc đỏ thì đau gấp đôi. Mạch nào đứt thì múi sàn ấy sụt. Đứt từ nửa số mạch thì boss quỵ, không đủ thì mọi mạch còn lại cùng phun."
+}

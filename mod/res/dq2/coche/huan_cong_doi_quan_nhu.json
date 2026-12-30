@@ -1,0 +1,12 @@
+{
+ "ma": "huan_cong_doi_quan_nhu",
+ "cc": "CC-094",
+ "ten": "Huân công đổi quân nhu",
+ "nhom": "Raid và phòng thủ căn cứ",
+ "loai": "luat_moi",
+ "trong_he": "raid2",
+ "tep": "mod/src/dq2raid/HuanCong.java",
+ "so": {},
+ "mo_ta": "Đánh raid được huân công, đem đổi đồ dùng trong trận, nguyên liệu và đồ trang trí ở trang Quân Nhu.",
+ "cach_choi": "Mỗi đợt đã qua được 10 huân công, tầng càng cao mỗi đợt càng nhiều, thua vẫn giữ một nửa. Mở Sổ, trang Quân Nhu hoặc gõ /quannhu để đổi. Trước khi vào sân, chọn một món đồ trận mang theo. Tới lúc cần thì bấm Dùng hay gõ /quannhu dung, mỗi trận chỉ một lần."
+}

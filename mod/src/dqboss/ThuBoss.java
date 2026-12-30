@@ -383,7 +383,7 @@ final class ThuBoss {
 			}
 			Nguoi n = new Nguoi(w, "ThuDay");
 			n.setPos(san());
-			for (String the : new String[] {"", "dqboss", "dqboss.moc_tinh", "dqraid", "dqraid.boss", "dqquai.hang.tinhnhue", "dqquai.hang.hungthan", "dqquai.hang.khoe", "dqmay.sach"}) {
+			for (String the : new String[] {"", "dqboss", "dqboss.moc_tinh", "dqraid", "dqraid.boss", "dq2raid", "dqquai.hang.tinhnhue", "dqquai.hang.hungthan", "dqquai.hang.khoe", "dqmay.sach"}) {
 				boolean cam = !the.isEmpty() && !the.equals("dqquai.hang.khoe");
 				Mob m = EntityTypes.ZOMBIE.create(w, EntitySpawnReason.COMMAND);
 				m.setPos(san().add(2, 0, 0));
@@ -398,8 +398,57 @@ final class ThuBoss {
 		cho(3);
 	}
 
+	/** Cắt chiêu giữa lúc báo thì trận pháp, dải báo của khuôn dùng chung phải đi theo ngay. */
+	private void catVet() {
+		var hat = net.minecraft.core.particles.ParticleTypes.CLOUD;
+		Map<String, java.util.function.Function<Tran, Chieu.Dien>> khuon = new java.util.LinkedHashMap<>();
+		khuon.put("hut", x -> Mau.hut(x, () -> x.boss.position(), 8, 24, 40, 0.1, 3, 0xFFFFFF, hat, c -> {}, p -> {}));
+		khuon.put("tia thang", x -> Mau.tiaThang(x, () -> List.<Vec3[]>of(new Vec3[] {x.boss.position(), new Vec3(1, 0, 0)}), 10, 1, 24, 0xFFFFFF, hat, () -> {}, p -> {}));
+		khuon.put("an toan", x -> Mau.anToan(x, 2, 2.4, 40, 20, 10, 0xFFFFFF, "Thử", hat, null, p -> {}, p -> {}));
+		khuon.put("vong no", x -> Mau.vongNo(x, List.of(x.boss.position()), 2, 24, 0xFFFFFF, c -> {}, p -> {}));
+		khuon.forEach((ten, f) -> {
+			lam(() -> {
+				t.cat();
+				t.muc = a;
+				t.raChieu(Chieu.dung("Thử cắt", 1, f));
+			});
+			cho(3);
+			lam(() -> {
+				int truoc = t.soBao();
+				t.cat();
+				kiem("khung: cat chieu " + ten + " thi vet bao di theo", truoc > 0 && t.soBao() == 0, truoc + " -> " + t.soBao());
+			});
+		});
+	}
+
+	/** Bắn, ném vào vật đánh được của trận: tên mất và tính một nhát, đinh ba tính một nhát mà vẫn còn, ngọc ender bay qua như không. */
+	private void vatCham() {
+		record Loai(String ten, net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.projectile.Projectile> loai, int nhat, boolean con) {}
+		for (Loai l : List.of(new Loai("ten", EntityTypes.ARROW, 1, false), new Loai("dinh ba", EntityTypes.TRIDENT, 1, true), new Loai("ngoc ender", EntityTypes.ENDER_PEARL, 0, true))) {
+			int[] nhat = {0};
+			Entity[] vat = new Entity[2];
+			lam(() -> {
+				Vec3 o = san().add(0, 8, 6);
+				vat[0] = VatCham.dat(t, o, 3, 3, 60, (p, luc, bam) -> nhat[0]++);
+				var x = l.loai.create(w, EntitySpawnReason.COMMAND);
+				x.setOwner(a);
+				x.setNoGravity(true);
+				x.setPos(o.add(0, 1.5, 0));
+				x.setDeltaMovement(0.02, 0, 0);
+				w.addFreshEntity(x);
+				vat[1] = x;
+			});
+			cho(6);
+			lam(() -> {
+				kiem("khung: " + l.ten + " vao vat danh duoc", nhat[0] == l.nhat && vat[1].isRemoved() == !l.con, nhat[0] + " nhat, mat " + vat[1].isRemoved());
+				vat[1].discard();
+				t.boVat(vat[0]);
+			});
+		}
+	}
+
 	/** Thẻ thử cho các đường bắt, nhốt: rỗng và "khoe" là con thường (đối chứng: bắt được), còn lại phải chừa. */
-	private static final String[] THE_THU = {"", "dqboss", "dqboss.moc_tinh", "dqraid", "dqraid.boss", "dqquai.hang.tinhnhue", "dqquai.hang.hungthan", "dqquai.hang.khoe", "dqmay.sach"};
+	private static final String[] THE_THU = {"", "dqboss", "dqboss.moc_tinh", "dqraid", "dqraid.boss", "dq2raid", "dqquai.hang.tinhnhue", "dqquai.hang.hungthan", "dqquai.hang.khoe", "dqmay.sach"};
 
 	private static boolean phaiChua(String the) {
 		return !the.isEmpty() && !the.equals("dqquai.hang.khoe");
@@ -2951,6 +3000,8 @@ final class ThuBoss {
 			t.cat();
 		});
 		doi("khung: vet cu het han", 200, () -> t.soBao() == 0);
+		catVet();
+		vatCham();
 		lam(() -> {
 			a.setPos(t.boss.position().add(20, 0, 0));
 			t.muc = a;
@@ -8820,6 +8871,10 @@ final class ThuBoss {
 			Vec3 thap = LoiDieu.doiLuon(t, o.add(8, 6.5, 0));
 			kiem("dieu: Troi Xa luon rong 11, sau choang thap 2 khoi", Math.abs(d.x - o.x - 11) < 0.01 && Math.abs(thap.y - d.y + 2) < 0.01, f(d.x - o.x) + ", " + f(d.y - thap.y));
 			t.xep.gioThu = 100000;
+			double san = Mau.nen(t, san()).y;
+			Vec3 cao = san().add(0, 11, 0);
+			kiem("dieu: do sau thi tu 11 khoi van thay san", Math.abs(Mau.nenSau(w, cao).y - san) < 0.01, f(Mau.nenSau(w, cao).y) + ", san " + f(san));
+			kiem("dieu: boss goc giu tam do cu", Math.abs(Mau.nen(t, cao).y - cao.y) < 0.01, f(Mau.nen(t, cao).y));
 		});
 		Object[][] raMat = {{TinhKhi.HUNG_HANG, "Hôm nay", "[tiêu-đề]Bầu trời"}, {TinhKhi.MUU_MO, "[tiêu-đề]Cứ chạy", "Bóng ta"}, {TinhKhi.THU_THE, "Muốn chạm", "Trời còn cao"}};
 		for (Object[] x : raMat) {

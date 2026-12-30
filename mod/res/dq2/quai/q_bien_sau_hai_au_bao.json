@@ -1,0 +1,18 @@
+{
+ "ma": "q_bien_sau_hai_au_bao",
+ "ten": "Cánh Ưng Gọi Bão",
+ "loai": "thu_dich",
+ "vung": "bien_sau",
+ "he": "loi",
+ "than": "phantom",
+ "chi_so": {"mau": 30, "danh": 7, "danh_phep": false, "toc": 1.18, "co": 1.06},
+ "net": [{"ma": "manh_mua", "so": {"gay": 0.4, "hoi": 0.01}}, {"ma": "lao_toi", "so": {"tam": 10, "luc": 1.3, "nhip": 110}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lông Vũ Tích Điện"],
+ "y_tuong": "Trời mưa thì nó hồi máu và đánh nặng hơn. Nó khựng lại lấy đà rồi lao thẳng vào người, nên phải né ngang khỏi đường lao rồi chém lúc nó sà thấp, hoặc đợi tạnh mưa để nó yếu đi.",
+ "diem_yeu": "Trời tạnh thì nó mất hồi máu và lực đánh mạnh, lúc đó đánh trực diện cũng được.",
+ "noi_gap": "Bờ biển và mặt khơi khi có giông."
+}

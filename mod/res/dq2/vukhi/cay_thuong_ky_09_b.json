@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thuong_ky_09_b",
+ "ten": "Kích Tinh Hoả",
+ "loai": "cay",
+ "vai": "thuong_ky",
+ "bac": 9,
+ "nhanh": "b",
+ "he": "trieu",
+ "nen": "netherite_spear",
+ "hinh": "weaponsexpanded:netherite_glaive",
+ "danh": 24.3,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "lao_chem", "so": {"xa": 7.068, "he": 1.336, "hoi": 142}}, {"ma": "pha_giap", "so": {"he": 0.345}}],
+ "mo_ta": ["Kích tinh hoả có răng cưa, cắt qua giáp như lưỡi dao xé lụa."],
+ "nguon": {"lo_ren": "cay_thuong_ky_08_b"}
+}

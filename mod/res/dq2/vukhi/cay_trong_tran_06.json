@@ -1,0 +1,18 @@
+{
+ "ma": "cay_trong_tran_06",
+ "ten": "Nhạc Khí Hoả Ấn",
+ "loai": "cay",
+ "vai": "trong_tran",
+ "bac": 6,
+ "nhanh": "",
+ "he": "loi",
+ "nen": "goat_horn",
+ "hinh": "xercamusic:taiko",
+ "danh": 16.8,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dung_nhip", "so": {"nhip": 17, "cua": 4, "cong": 0.127, "toi_da": 5}}],
+ "mo_ta": ["Trống lớn gầm như ấn lửa đóng xuống nền đất. Đánh cho đều, cả đội đứng dậy cùng một nhịp."],
+ "nguon": {"lo_ren": "cay_trong_tran_05"}
+}

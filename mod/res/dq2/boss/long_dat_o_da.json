@@ -1,0 +1,76 @@
+{
+ "ma": "long_dat_o_da",
+ "ten": "Ổ Đá Cựa Mình",
+ "danh_hieu": "Trăm Chân Một Hồn",
+ "hang": "B",
+ "vung": "long_dat",
+ "he": "gai",
+ "than": "silverfish",
+ "kieu": "BO",
+ "chi_so": {"mau": 1100, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.28, "co": 2.2, "so_gd": 2, "nghi": 54},
+ "nhip": "trieu_hoi",
+ "rgb": "A1887F",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "cobbled_deepslate", "lech": 0.7, "cao": -0.1, "co": 0.42},
+  {"khoi": "stone", "lech": 1.0, "cao": 0.15, "co": 0.3},
+  {"khoi": "mossy_cobblestone", "lech": 0.7, "cao": -0.1, "co": 0.42},
+  {"khoi": "infested_cracked_stone_bricks", "lech": 1.0, "cao": 0.4, "co": 0.26}
+ ],
+ "chieu": [
+  {
+   "ten": "Bàn Tay Úp",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"hang": 5, "so": 6, "cach": 2.4, "ban_kinh": 1.5, "cach_tick": 3},
+   "dau_hieu": "năm vệt đá chạy tới, xoè ra như năm ngón tay"
+  },
+  {
+   "ten": "Tường Bọ Khép",
+   "modun": "song_khep",
+   "gd": 1,
+   "di": false,
+   "st": 8.5,
+   "so": {"tam": 14, "toc": 0.42},
+   "dau_hieu": "đá dựng thành bờ thấp quanh sân rồi trườn vào giữa"
+  },
+  {
+   "ten": "Cầu Đá Lăn",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"lan": 3, "dai": 11, "rong": 1.8, "toc": 0.85},
+   "dau_hieu": "cả bầy cuộn tròn, tiếng lạo xạo dồn dần"
+  },
+  {"ten": "Mảnh Vỡ Bắn", "modun": "dan_duoi", "gd": 2, "di": true, "st": 6.5, "so": {"so": 5, "toc": 0.3, "song": 90}, "dau_hieu": "các kẽ nối giữa thân cùng sáng lên"},
+  {
+   "ten": "Ghép Lại",
+   "modun": "mam_hoi_mau",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "mau": 8, "hoi": 0.008, "lau": 200},
+   "dau_hieu": "đá vụn rung lên thành đống, mầm đội hoa nhú ra rồi nối chỉ sáng vào con đầu ổ"
+  }
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 3, "mau": 10, "choang": 90}, "loi": "Ba ổ đá ấm quanh sân nuôi cả bầy. Đập vỡ hết ba ổ, nó sẽ rã ra!"}],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 7}}],
+ "loi": {
+  "ra_mat": [
+   "(Đá quanh hang cựa mình, rồi xếp lại thành những ngón tay.)",
+   "Lạo xạo. Lạo xạo. Có ai vừa ngồi lên lưng chúng ta.",
+   "Một viên thì ngươi đá văng. Một nghìn viên thì sao?"
+  ],
+  "doi_pha": ["(Bầy đá tản ra, đếm lại nhau, rồi ghép chặt hơn.) Thiếu ba viên. Ngươi phải thế chỗ."],
+  "thua": ["(Từng viên đá rơi xuống, không viên nào tìm viên nào nữa.)", "Lạo xạo... tắt dần, chỉ còn một con bọ bé bằng ngón tay chạy vào kẽ hang."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Vỏ Đá Lột",
+ "y_tuong": "Boss không có thân riêng: cả bầy bọ đá ghép lại thành bàn tay, bức tường hoặc quả cầu, mỗi hình có một chỗ nối yếu khác nhau. Người chơi đọc hình đang ghép để biết phải đứng đâu, và đánh rã đúng khớp trước khi hình hoàn tất.",
+ "noi_gap": "Sân boss vùng Lòng Đất trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Năm ngón tay chạy tới thì đứng vào kẽ giữa hai ngón. Mầm nối chỉ sáng vào nó thì đập trước, kẻo nó lành lại."
+}

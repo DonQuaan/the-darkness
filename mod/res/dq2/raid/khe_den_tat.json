@@ -1,0 +1,15 @@
+{
+ "ma": "khe_den_tat",
+ "ten": "Đèn Tắt Dần",
+ "kieu": "khe",
+ "mo_ta": "Chỉ quanh giữa sân còn sáng, mỗi đợt vòng sáng lại hẹp đi. Ra ngoài vòng là tối mắt: kéo quái vào giữa mà đánh. Lợi: thắng trận được thêm 6 Tro Canh.",
+ "so": {
+  "dau": 32,
+  "bot": 4,
+  "it_nhat": 12
+ },
+ "loi": {
+  "qua": "tro_canh",
+  "so": 6
+ }
+}

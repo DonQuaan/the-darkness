@@ -1,0 +1,14 @@
+{
+ "ma": "xeng_tim_mach",
+ "ten": "Xẻng Tìm Mạch",
+ "loai": "congcu",
+ "bac": 10,
+ "he": "suong",
+ "nen": "netherite_shovel",
+ "hinh": "",
+ "toc_dao": 12,
+ "ben": 3400,
+ "dong": [{"ma": "do_quang", "so": {}}, {"ma": "hut_do", "so": {}}],
+ "mo_ta": ["Cầm quặng mẫu ở tay phụ, chuột phải vào đá hoặc khoảng trống để dò mạch cùng loại.", "Đào ra thứ gì thì xẻng hút thẳng về túi."],
+ "nguon": {"congtrinh": "o12"}
+}

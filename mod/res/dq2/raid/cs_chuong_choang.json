@@ -1,0 +1,18 @@
+{
+ "ma": "cs_chuong_choang",
+ "ten": "Chuông Choáng",
+ "kieu": "cong_su",
+ "mo_ta": "Quái lại gần là chuông đánh, cả đám đứng sững 3 giây, mười giây sau mới đánh lại. Nghe chuông thì xông vào chém.",
+ "mon": "minecraft:bell",
+ "khoi": [
+  "stripped_oak_log",
+  "gold_block"
+ ],
+ "so": {
+  "gia": 12,
+  "mau": 45,
+  "tam": 4,
+  "choang": 60,
+  "cho": 200
+ }
+}

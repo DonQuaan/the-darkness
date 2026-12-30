@@ -1,0 +1,45 @@
+{
+ "ma": "cau_ca",
+ "ten": "Bùa Câu",
+ "loai": "congcu",
+ "lop": "dq2vukhi.DongCauCa",
+ "so": {
+  "nhanh": {
+   "mac": 0.3,
+   "tu": 0.1,
+   "den": 0.5
+  }
+ },
+ "mo_ta": "Cá cắn nhanh hơn, giật trúng có lúc kèm quà riêng.",
+ "qua": {
+  "ti_le": 0.12,
+  "chac": 10,
+  "muc": [
+   {
+    "ma": "nl:tro_canh",
+    "so": 4,
+    "nang": 5
+   },
+   {
+    "ma": "minecraft:experience_bottle",
+    "so": 3,
+    "nang": 4
+   },
+   {
+    "ma": "minecraft:nautilus_shell",
+    "so": 1,
+    "nang": 3
+   },
+   {
+    "ma": "nl:dong_an",
+    "so": 1,
+    "nang": 2
+   },
+   {
+    "ma": "minecraft:name_tag",
+    "so": 1,
+    "nang": 1
+   }
+  ]
+ }
+}

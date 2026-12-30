@@ -1,0 +1,18 @@
+{
+ "ma": "q_long_dat_xac_nuot_duoc",
+ "ten": "Xác Trộm Đuốc",
+ "loai": "thu_dich",
+ "vung": "long_dat",
+ "he": "tich",
+ "than": "zombie",
+ "chi_so": {"mau": 30, "danh": 7, "danh_phep": false, "toc": 1.11, "co": 0.9},
+ "net": [{"ma": "cap_do", "so": {"so": 2, "toc": 0.35}}, {"ma": "so_sang", "so": {"muc": 10, "chiu": 1.4}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "4A5A3A"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "6B4E2E"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Than Ẩm", "Đuốc Tàn"],
+ "y_tuong": "Nó rình túi mà đánh trúng là giật vật liệu rồi chạy vào tối, nên chặn lối thoát trước khi đuổi; hạ được nó thì vật bị giật trả lại gấp đôi.",
+ "diem_yeu": "Thắp đuốc là nó co lại và lùi, nên dùng đuốc ép nó ra khỏi chỗ tối rồi mới đánh.",
+ "noi_gap": "Đoạn hang người chơi đã cắm đuốc thưa."
+}

@@ -1,0 +1,51 @@
+{
+ "ma": "d03_6",
+ "ten": "Đôi Máng Và Tháp Bơm",
+ "mat_bang": "d03",
+ "bien_the": 6,
+ "vung": "co_may",
+ "kieu": "hiem",
+ "tham_so": {
+  "hinh": "song_song",
+  "co": 20,
+  "cao": 11,
+  "ha": 0,
+  "tang": 2,
+  "so_vom": 5,
+  "dut": [
+   [
+    0,
+    0.7,
+    7,
+    "khong"
+   ]
+  ],
+  "thap": [
+   [0, 0, 4, 28]
+  ],
+  "so_be": 1
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_co_may_no_thu_go",
+  "q_co_may_tho_han",
+  "q_co_may_den_canh_dem",
+  "q_co_may_moc_xich"
+ ],
+ "viec": "Tìm đường lên tháp bơm giữa hai máng: giữ vững chỗ ấn đủ lâu, hoặc cầm ấn rồi chạy ra khỏi cầu trước khi hết giờ.",
+ "su": "Hai máng chạy song song vào một tháp bơm, cờ lê vẫn cắm trong ổ trục. Bảng chia ca còn treo, ca cuối không ai ký tên.",
+ "moc": {
+  "be": [
+   [26, 12, 15]
+  ],
+  "ruong": [
+   [26, 1, 11],
+   [15, 12, 23],
+   [26, 12, 5]
+  ],
+  "cua": [
+   [24, 1, 26]
+  ]
+ },
+ "kich_thuoc": [49, 35, 27]
+}

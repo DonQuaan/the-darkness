@@ -1,0 +1,18 @@
+{
+ "ma": "cay_tien_thu_11_a",
+ "ten": "Trường Cung Rạng Đông",
+ "loai": "cay",
+ "vai": "tien_thu",
+ "bac": 11,
+ "nhanh": "a",
+ "he": "quang",
+ "nen": "bow",
+ "hinh": "new_ores_26_3_neo:star_bow",
+ "danh": 38.3,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "phan_doi", "so": {"he": 0.652, "tam": 5.818}}, {"ma": "mua_ten", "so": {"so": 11, "he": 0.353, "hoi": 217}}],
+ "mo_ta": ["Trường cung rạng đông mang ánh ban mai, chạm mục tiêu thì sáng bừng lên."],
+ "nguon": {"lo_ren": "cay_tien_thu_10_a"}
+}

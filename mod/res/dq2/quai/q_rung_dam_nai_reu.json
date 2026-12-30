@@ -1,0 +1,18 @@
+{
+ "ma": "q_rung_dam_nai_reu",
+ "ten": "Lạc Đà Rêu",
+ "loai": "hien",
+ "vung": "rung_dam",
+ "he": "gai",
+ "than": "camel",
+ "chi_so": {"mau": 13, "danh": 0, "danh_phep": false, "toc": 1.04, "co": 0.98},
+ "net": [{"ma": "nhay_cao", "so": {"luc": 0.8, "nhip": 100, "ban_kinh": 2.5}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "ngay",
+ "thuong": {},
+ "chien_loi_pham": ["Rêu Lưng Già"],
+ "y_tuong": "Lạc đà rêu hiền lành gặm cỏ ngoài trảng. Lỡ đánh trúng thì nó bật cao rồi giậm xuống, đứng sát là bị hất lên.",
+ "diem_yeu": "Lúc đang bật lên nó không đổi hướng được; né sang ngang trước khi nó chạm đất là an toàn.",
+ "noi_gap": "Trảng trống trong rừng già, ban ngày."
+}

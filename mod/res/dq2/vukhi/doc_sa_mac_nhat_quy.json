@@ -1,0 +1,22 @@
+{
+ "ma": "doc_sa_mac_nhat_quy",
+ "ten": "Kiếm Kim Đồng Chính Ngọ",
+ "loai": "doc",
+ "vai": "hiep_si",
+ "bac": 9,
+ "nhanh": "",
+ "he": "quang",
+ "nen": "netherite_sword",
+ "hinh": "",
+ "danh": 18.2,
+ "toc": 1.6,
+ "tam": 0,
+ "giap": 1,
+ "dong": [
+  {"ma": "the_thu", "so": {"cua": 9, "he": 2.0, "hoi": 100}},
+  {"ma": "soi_sang", "so": {"he": 0.15, "lau": 120}},
+  {"ma": "dung_nhip", "so": {"nhip": 20, "cua": 5, "cong": 0.08, "toi_da": 4}}
+ ],
+ "mo_ta": ["Vung đúng nhịp đồng hồ, mỗi giây một nhát, thì lưỡi kiếm nóng dần.", "Chặn đúng lúc là trả đòn, còn kẻ bị chém thì lộ hình giữa nắng."],
+ "nguon": {"boss": "sa_mac_nhat_quy"}
+}

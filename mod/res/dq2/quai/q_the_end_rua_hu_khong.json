@@ -1,0 +1,18 @@
+{
+ "ma": "q_the_end_rua_hu_khong",
+ "ten": "Rùa Neo Đảo",
+ "loai": "hien",
+ "vung": "the_end",
+ "he": "trieu",
+ "than": "turtle",
+ "chi_so": {"mau": 13, "danh": 0, "danh_phep": false, "toc": 0.9, "co": 0.98},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.25, "goc": 70}}, {"ma": "canh_giu", "so": {"ban_kinh": 6, "hoi": 0.03}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Vảy Neo"],
+ "y_tuong": "Con rùa nằm yên trong hốc đá và chỉ bò quanh hốc đó. Mai nó cứng nên đánh từ phía trước chỉ còn một phần sát thương, còn bị dồn ra xa thì nó tự bò về hốc để hồi máu.",
+ "diem_yeu": "Từ phía sau đánh vào thì mai không cản được, và nó đi chậm nên dễ đuổi kịp.",
+ "noi_gap": "Hốc đá kín dưới đáy các đảo ngoài."
+}

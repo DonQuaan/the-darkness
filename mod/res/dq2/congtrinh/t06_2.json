@@ -1,0 +1,37 @@
+{
+ "ma": "t06_2",
+ "ten": "Lò Vòm Than Sâu",
+ "mat_bang": "t06",
+ "bien_the": 2,
+ "vung": "long_dat",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "lo_vom",
+  "so_ban": 8,
+  "so_vong": 1
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_long_dat_chong_lo",
+  "q_long_dat_tho_xay_cam",
+  "q_long_dat_hoi_tho_ham",
+  "q_long_dat_me_nhen_vuc"
+ ],
+ "viec": "Vào dưới vòm và dựng đủ ba lượt quái quanh ống lò, lượt cuối có nhện chúa. Vách vòng trong che được tên đạn, ba cửa của nó đặt lệch nhau.",
+ "su": "Muội đen bám dày đúng ngang tầm vai quanh ống lò. Chiếc xẻng tựa vào vách vẫn còn than ở lưỡi, còn mái vòm thì thủng một mảng từ phía bên trong.",
+ "moc": {
+  "be": [
+   [21, 1, 27],
+   [16, 1, 17],
+   [26, 1, 17]
+  ],
+  "ruong": [
+   [21, 1, 19],
+   [7, 1, 16]
+  ],
+  "cua": [
+   [21, 1, 42]
+  ]
+ },
+ "kich_thuoc": [43, 27, 43]
+}

@@ -1,0 +1,13 @@
+{
+ "ma": "ph_tay_nhanh",
+ "ten": "Tay Nhanh",
+ "kieu": "phuoc",
+ "loai": "doi_chac",
+ "luat": "chi_so",
+ "mo_ta": "Vung đòn nhanh thêm 18 %, mất hai tim tối đa. Đánh dồn được nhưng đừng để bị vây.",
+ "so": {
+  "toc_danh": 1.18,
+  "mau_them": -4
+ },
+ "chong": true
+}

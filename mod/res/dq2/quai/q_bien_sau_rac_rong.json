@@ -1,0 +1,18 @@
+{
+ "ma": "q_bien_sau_rac_rong",
+ "ten": "Phù Thuỷ Rắc Rong",
+ "loai": "thu_dich",
+ "vung": "bien_sau",
+ "he": "trieu",
+ "than": "bogged",
+ "chi_so": {"mau": 30, "danh": 7, "danh_phep": false, "toc": 1.04, "co": 1.06},
+ "net": [{"ma": "tang_hinh", "so": {"lau": 60, "nhip": 200}}, {"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "5C6B3A"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "4A5A2E"}},
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Bào Tử Rong Đen", "Ngọc Triều Đục"],
+ "y_tuong": "Nó rắc bào tử rong kín đáy rồi mờ đi trong đám rong, đánh trúng là nó hiện ra. Nó lùi khi có người áp sát, nên phải dồn nó ra khỏi đám rong mới đánh được.",
+ "diem_yeu": "Mờ đi được một lúc; đánh trúng thì nó hiện hình và lộ chỗ.",
+ "noi_gap": "Bãi lầy ven biển lúc triều đêm."
+}

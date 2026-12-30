@@ -1,0 +1,36 @@
+{
+ "ma": "song",
+ "ten": "Sóng",
+ "lop": "dqboss.MdSong",
+ "ne": "nhảy",
+ "vai": "st",
+ "kieu": [
+  "BO"
+ ],
+ "bao": 26,
+ "st": 10.0,
+ "phep": false,
+ "so": {
+  "tam": {
+   "mac": 18.0,
+   "tu": 10.0,
+   "den": 24.0
+  },
+  "toc": {
+   "mac": 0.6,
+   "tu": 0.4,
+   "den": 0.9
+  },
+  "so": {
+   "mac": 1.0,
+   "tu": 1.0,
+   "den": 3.0
+  },
+  "cach": {
+   "mac": 16.0,
+   "tu": 12.0,
+   "den": 30.0
+  }
+ },
+ "mo_ta": "Vành sóng sát đất lan ra từ boss, nhảy là qua."
+}

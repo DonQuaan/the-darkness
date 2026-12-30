@@ -10,20 +10,24 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
 import org.jspecify.annotations.Nullable;
 
 /** Khuôn chiêu dùng chung. Mọi khuôn đều báo trước ít nhất Tran.baoItNhat() tick rồi mới gây sát thương. */
@@ -61,7 +65,23 @@ final class Mau {
 
 	/** Mặt sàn; dưới nước thì giữ nguyên độ cao. */
 	static Vec3 nen(Tran t, Vec3 c) {
-		return t.loai.kieu == LoaiBoss.Kieu.BOI ? c : Ve.tren(t.w, c);
+		if (t.loai.kieu == LoaiBoss.Kieu.BOI) return c;
+		return t.loai.kieu == LoaiBoss.Kieu.BAY && t.loai.laDuLieu() ? nenSau(t.w, c) : Ve.tren(t.w, c);
+	}
+
+	/**
+	 * Boss dữ liệu bay lượn cao hơn người tới 7,5 khối, quá một tầm dò: dò tiếp tầm dưới cho trận pháp nằm trên đất, không treo giữa trời.
+	 * Lôi Điểu là boss gốc, giữ tầm dò cũ: chỗ vòng nổ của nó không được đổi khi mọi công tắc 2.0 tắt.
+	 */
+	static Vec3 nenSau(ServerLevel w, Vec3 c) {
+		Vec3 o = Ve.tren(w, c);
+		if (coSan(w, o)) return o;
+		Vec3 duoi = Ve.tren(w, c.add(0, -8, 0));
+		return coSan(w, duoi) ? duoi : o;
+	}
+
+	private static boolean coSan(ServerLevel w, Vec3 c) {
+		return Ve.ran(w, c.x, c.y - 0.2, c.z);
 	}
 
 	static Vec3 huong(Vec3 a, Vec3 b) {
@@ -74,6 +94,29 @@ final class Mau {
 	}
 
 	// ---------- Ghép ----------
+	/** Diễn như tick, bị cắt thì chạy dut. */
+	static Chieu.Dien coDut(Chieu.Dien tick, Runnable dut) {
+		return new Chieu.Dien() {
+			@Override
+			public boolean tick(int t) {
+				return tick.tick(t);
+			}
+
+			@Override
+			public void dut() {
+				dut.run();
+			}
+		};
+	}
+
+	/** Vệt báo ghi trong v đi cùng chiêu: chiêu bị cắt thì gỡ ngay, không để lại vòng báo của đòn sẽ không nổ. */
+	static Chieu.Dien coVet(Tran tr, List<Entity> v, Chieu.Dien tick) {
+		return coDut(tick, () -> {
+			v.forEach(tr::boVat);
+			v.clear();
+		});
+	}
+
 	/** Các phần nối nhau, phần thứ i bắt đầu ở tick i x cach. */
 	static Chieu.Dien noi(List<Chieu.Dien> ds, int cach) {
 		boolean[] het = new boolean[ds.size()];
@@ -112,10 +155,11 @@ final class Mau {
 	/** da: danh sách "đã trúng" dùng chung cho nhiều đợt của một lượt chiêu. */
 	static Chieu.Dien vongNo(Tran tr, List<Vec3> tam, double r, int baoTruoc, int rgb, Consumer<Vec3> no, Consumer<ServerPlayer> trung, Set<UUID> da) {
 		int bao = bao(tr, baoTruoc);
-		return t -> {
+		List<Entity> vet = new ArrayList<>();
+		return coVet(tr, vet, t -> {
 			if (t < bao) {
 				for (Vec3 c : tam) {
-					if (t == 0) Ve.tranPhap(tr, c, r, rgb, bao + 1);
+					if (t == 0) vet.addAll(Ve.phapGiu(tr, c, r, rgb, bao + 1));
 					if (t % 5 == 0) Ve.vong(tr.w, Ve.bui(rgb, 1.3), c, r * (1 - 0.75 * t / bao));
 				}
 				if (!tam.isEmpty()) tieng(tr, tam.getFirst(), t, bao);
@@ -126,7 +170,7 @@ final class Mau {
 				for (ServerPlayer p : tr.trong(c, r)) if (da.add(p.getUUID())) trung.accept(p);
 			}
 			return false;
-		};
+		});
 	}
 
 	/** Hàng vòng nổ chạy dọc theo một hướng từ a. */
@@ -140,9 +184,10 @@ final class Mau {
 	/** Vùng độc, lửa...: báo trước, rồi cứ nhip tick lại cham người đứng trong. Nên chạy bằng nenRoi. */
 	static Chieu.Dien vung(Tran tr, List<Vec3> tam, double r, int baoTruoc, int lau, int nhip, int rgb, ParticleOptions hat, Consumer<ServerPlayer> cham) {
 		int bao = bao(tr, baoTruoc);
-		return t -> {
+		List<Entity> vet = new ArrayList<>();
+		return coVet(tr, vet, t -> {
 			for (Vec3 c : tam) {
-				if (t == 0) Ve.tranPhap(tr, c, r, rgb, bao + lau);
+				if (t == 0) vet.addAll(Ve.phapGiu(tr, c, r, rgb, bao + lau));
 				if (t < bao) {
 					if (t % 5 == 0) Ve.vong(tr.w, Ve.bui(rgb, 1.2), c, r);
 					continue;
@@ -152,7 +197,7 @@ final class Mau {
 			}
 			if (t < bao && !tam.isEmpty()) tieng(tr, tam.getFirst(), t, bao);
 			return t < bao + lau;
-		};
+		});
 	}
 
 	// ---------- Sóng lan ----------
@@ -165,10 +210,11 @@ final class Mau {
 	static Chieu.Dien song(Tran tr, Supplier<Vec3> goc, double rMax, int baoTruoc, double toc, int rgb, ParticleOptions hat, Consumer<ServerPlayer> trung, Set<UUID> da) {
 		int bao = bao(tr, baoTruoc);
 		Vec3[] c = new Vec3[1];
-		return t -> {
+		List<Entity> vet = new ArrayList<>();
+		return coVet(tr, vet, t -> {
 			if (t == 0) {
 				c[0] = goc.get();
-				Ve.tranPhap(tr, c[0], 2.2, rgb, bao);
+				vet.addAll(Ve.phapGiu(tr, c[0], 2.2, rgb, bao));
 			}
 			if (t < bao) {
 				if (t % 4 == 0) Ve.vong(tr.w, Ve.bui(rgb, 1.8), c[0], 2.4 - 1.6 * t / bao);
@@ -188,11 +234,49 @@ final class Mau {
 				if (xa > r - 0.9 && cao < 0.45 && da.add(p.getUUID())) trung.accept(p);
 			}
 			return r < rMax;
-		};
+		});
 	}
 
 	// ---------- Lao ----------
-	/** Lao theo đường kẻ sẵn, lặp soLan. tuong chạy khi đâm vào tường (true = dừng chuỗi). */
+	/** Boss chạy di bước rồi còn quét quanh thân: kẻ vệt đúng tới chỗ xa nhất còn trúng, rộng đúng tầm trúng hai bên. */
+	static double daiLao(int di, double toc, double rong) {
+		return di * toc + rong + 0.5;
+	}
+
+	static Entity vetLao(Tran tr, Vec3 a, Vec3 h, int di, double toc, double rong, int rgb, int song) {
+		return tr.vatBao(Ve.dai(tr.w, a, Ve.yaw(h), daiLao(di, toc, rong), (rong + 0.5) * 2, rgb), song);
+	}
+
+	/** Đâm vào khối: mất hơn hai phần ba bước đi. Boss bơi, bay lao dốc thì tính cả chiều cao, không thì cú bổ thẳng xuống bị coi là đâm tường. */
+	static boolean dam(Vec3 a, Vec3 b, double toc, boolean ngang) {
+		Vec3 d = b.subtract(a);
+		return (ngang ? d.horizontal() : d).length() < toc * 0.35;
+	}
+
+	/** Boss đi bộ, và cả 12 boss gốc (đường lao của Lôi Điểu, Hải Vương không được đổi), chỉ so độ dời ngang. */
+	static boolean soNgang(LoaiBoss l) {
+		return l.kieu == LoaiBoss.Kieu.BO || !l.laDuLieu();
+	}
+
+	/** Sàn phía trước thấp hơn chân boss quá chừng này khối thì là vực, không phải bậc hay dốc. */
+	static final int VUC = 4;
+
+	/**
+	 * Bước tới toi là hết sàn: cả tâm thân lẫn mép trước đều không có khối đỡ. Xét cả mép trước để boss vẫn lướt qua được khe hẹp hơn nửa thân.
+	 * toi: chỗ chân sau bước kế; h: hướng lao đã chuẩn hoá; nua: nửa bề ngang thân; ran: ô ở điểm ấy có va chạm không.
+	 */
+	static boolean hetSan(Vec3 toi, Vec3 h, double nua, Predicate<Vec3> ran) {
+		for (Vec3 c : List.of(toi, toi.add(h.scale(nua)))) for (int i = -1; i <= VUC + 1; i++) if (ran.test(c.add(0, -i, 0))) return false;
+		return true;
+	}
+
+	/** Boss dữ liệu đi bộ sắp lao ra khỏi mép vực. Boss bay, bơi và 12 boss gốc không xét: đường lao của boss gốc không được đổi khi công tắc 2.0 tắt. */
+	static boolean toiMep(Tran t, Vec3 h, double toc) {
+		if (t.loai.kieu != LoaiBoss.Kieu.BO || !t.loai.laDuLieu()) return false;
+		return hetSan(t.boss.position().add(h.scale(toc)), h, t.boss.getBbWidth() / 2, c -> Ve.ran(t.w, c.x, c.y, c.z));
+	}
+
+	/** Lao theo đường kẻ sẵn, lặp soLan; boss dữ liệu đi bộ tới mép vực thì dừng như đâm tường. tuong chạy khi lượt lao bị chặn (true = dừng chuỗi). */
 	static Chieu.Dien lao(Tran tr, int soLan, double dai, double rong, int baoTruoc, double toc, int rgb, @Nullable ParticleOptions vet, Consumer<ServerPlayer> trung, @Nullable Runnable tuong) {
 		return lao(tr, soLan, dai, rong, baoTruoc, toc, rgb, vet, trung, tuong, h -> h, rgb);
 	}
@@ -205,6 +289,7 @@ final class Mau {
 		return new Chieu.Dien() {
 			private Vec3 h = Vec3.ZERO;
 			private final Set<UUID> da = new HashSet<>();
+			private @Nullable Entity vetBao;
 			private boolean dung;
 
 			@Override
@@ -217,13 +302,13 @@ final class Mau {
 					Vec3 a = tr.boss.position();
 					h = tr.loai.kieu == LoaiBoss.Kieu.BO ? huong(a, tr.muc.position()) : tr.muc.position().add(0, tr.loai.kieu == LoaiBoss.Kieu.BOI ? 0 : 0.2, 0).subtract(a).normalize();
 					h = doiHuong.apply(h);
-					if (tr.loai.kieu == LoaiBoss.Kieu.BO) tr.vatBao(Ve.dai(tr.w, a, Ve.yaw(h), dai, rong * 2, rgb), bao + di);
+					if (tr.loai.kieu == LoaiBoss.Kieu.BO) vetBao = vetLao(tr, a, h, di, toc, rong, rgb, bao + di);
 					Ve.am(tr.w, a, SoundEvents.WARDEN_ANGRY, 1.2, 1.4);
 				}
 				Vec3 a = tr.boss.position();
 				tr.nhinVe(a.add(h));
 				if (k < bao) {
-					if (k % 4 == 0) Ve.duong(tr.w, Ve.bui(k / 4 % 2 == 0 ? rgb : rgbNhay, 1.5), a.add(0, 0.6, 0), a.add(h.scale(dai)).add(0, 0.6, 0), 1);
+					if (k % 4 == 0) Ve.duong(tr.w, Ve.bui(k / 4 % 2 == 0 ? rgb : rgbNhay, 1.5), a.add(0, 0.6, 0), a.add(h.scale(daiLao(di, toc, rong))).add(0, 0.6, 0), 1);
 					tieng(tr, a, k, bao);
 					return true;
 				}
@@ -232,7 +317,8 @@ final class Mau {
 					tr.vungTay();
 					Ve.am(tr.w, a, SoundEvents.RAVAGER_ROAR, 1.3, 1.2);
 				}
-				tr.boss.move(MoverType.SELF, h.scale(toc).add(0, tr.loai.kieu == LoaiBoss.Kieu.BO ? -0.08 : 0, 0));
+				boolean mep = toiMep(tr, h, toc);
+				if (!mep) tr.boss.move(MoverType.SELF, h.scale(toc).add(0, tr.loai.kieu == LoaiBoss.Kieu.BO ? -0.08 : 0, 0));
 				Vec3 b = tr.boss.position();
 				if (vet != null) Ve.hat(tr.w, vet, b.add(0, 0.5, 0), 8, rong * 0.5, 0.4, rong * 0.5, 0.03);
 				tr.tqVung();
@@ -243,7 +329,7 @@ final class Mau {
 						Tran.day(p, h.horizontal().scale(0.9).add(0, 0.45, 0));
 					}
 				}
-				if (b.subtract(a).horizontal().length() < toc * 0.35 && k > bao + 1) {
+				if (mep || k > bao + 1 && dam(a, b, toc, soNgang(tr.loai))) {
 					dung = true;
 					if (tuong != null) {
 						tuong.run();
@@ -252,7 +338,35 @@ final class Mau {
 				}
 				return true;
 			}
+
+			@Override
+			public void dut() {
+				if (vetBao != null) tr.boVat(vetBao);
+			}
 		};
+	}
+
+	// ---------- Khối che tia ----------
+	/** Dò che chắn ở ngang ngực người: tường cao hai khối che được, bậc thềm hay khối thấp một ô thì không. */
+	static final double CAO_CHE = 1.1;
+
+	/** Chỗ đầu tiên đường từ a tới b chạm khối; null là đường thoáng. a nằm sẵn trong khối (boss ép sát vách) thì khối ấy không tính là che. */
+	static @Nullable Vec3 chamKhoi(BlockGetter w, Vec3 a, Vec3 b) {
+		BlockHitResult h = w.clip(new ClipContext(a, b, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.empty()));
+		return h.getType() == HitResult.Type.MISS || h.isInside() ? null : h.getLocation();
+	}
+
+	/** Có khối chắn giữa gốc tia (tính ở chân) và người không. Chỉ hỏi khi DlTran.cheChan. */
+	private static boolean biChe(Tran tr, Vec3 goc, ServerPlayer p) {
+		Vec3 b = p.position().add(0, CAO_CHE, 0);
+		return Ve.nap(tr.w, b.x, b.z) && chamKhoi(tr.w, goc.add(0, CAO_CHE, 0), b) != null;
+	}
+
+	/** Tia từ goc theo hướng ngang h đi được bao xa trước khi chạm khối, không quá dai: để vẽ tia dừng ở đúng chỗ bị chắn. */
+	private static double tamTia(Tran tr, Vec3 goc, Vec3 h, double dai) {
+		Vec3 a = goc.add(0, CAO_CHE, 0), b = a.add(h.scale(dai));
+		Vec3 o = Ve.nap(tr.w, b.x, b.z) ? chamKhoi(tr.w, a, b) : null;
+		return o == null ? dai : a.distanceTo(o);
 	}
 
 	// ---------- Tia thẳng ----------
@@ -265,10 +379,11 @@ final class Mau {
 	static Chieu.Dien tiaThang(Tran tr, Supplier<List<Vec3[]>> vet, double dai, double rong, int baoTruoc, int rgb, ParticleOptions hat, Runnable tieng, Consumer<ServerPlayer> trung, Set<UUID> da) {
 		int bao = bao(tr, baoTruoc);
 		List<Vec3[]> v = new ArrayList<>();
-		return t -> {
+		List<Entity> dien = new ArrayList<>();
+		return coVet(tr, dien, t -> {
 			if (t == 0) {
 				v.addAll(vet.get());
-				for (Vec3[] x : v) tr.vatBao(Ve.dai(tr.w, x[0], Ve.yaw(x[1]), dai, rong * 2, rgb), bao + 3);
+				for (Vec3[] x : v) dien.add(tr.vatBao(Ve.dai(tr.w, x[0], Ve.yaw(x[1]), dai, rong * 2, rgb), bao + 3));
 			}
 			if (t < bao) {
 				if (t % 5 == 0) for (Vec3[] x : v) Ve.duong(tr.w, Ve.bui(rgb, 1.2), x[0].add(0, 0.5, 0), x[0].add(x[1].scale(dai)).add(0, 0.5, 0), 1.6);
@@ -278,17 +393,19 @@ final class Mau {
 			tieng.run();
 			tr.vungTay();
 			tr.tqVung();
+			boolean che = DlTran.cheChan(tr);
 			for (Vec3[] x : v) {
-				Ve.duong(tr.w, hat, x[0].add(0, 1.1, 0), x[0].add(x[1].scale(dai)).add(0, 1.1, 0), 1);
+				double xa = che ? tamTia(tr, x[0], x[1], dai) : dai;
+				Ve.duong(tr.w, hat, x[0].add(0, 1.1, 0), x[0].add(x[1].scale(xa)).add(0, 1.1, 0), 1);
 				for (ServerPlayer p : tr.gan) {
 					Vec3 q = p.position().subtract(x[0]);
 					double doc = q.x * x[1].x + q.z * x[1].z;
 					double ngang = Math.abs(q.x * x[1].z - q.z * x[1].x);
-					if (doc > -0.5 && doc < dai && ngang < rong + 0.3 && Math.abs(q.y) < 5 && da.add(p.getUUID())) trung.accept(p);
+					if (doc > -0.5 && doc < dai && ngang < rong + 0.3 && Math.abs(q.y) < 5 && !(che && biChe(tr, x[0], p)) && da.add(p.getUUID())) trung.accept(p);
 				}
 			}
 			return false;
-		};
+		});
 	}
 
 	// ---------- Tia xoay ----------
@@ -321,6 +438,7 @@ final class Mau {
 				double q0 = t >= bao ? quay.applyAsDouble(t - bao) : 1;
 				if (t >= bao) g[0] += doMoiTick * chieu * q0 * Math.min(1, (t - bao + 1) / 15.0);
 				else tieng(tr, c, t, bao);
+				boolean che = t >= bao && DlTran.cheChan(tr);
 				for (int i = 0; i < soTia; i++) {
 					double y = g[0] + i * lech;
 					Vec3 h = Vec3.directionFromRotation(0, (float) y);
@@ -329,13 +447,14 @@ final class Mau {
 					e.setYRot((float) Mth.wrapDegrees(y + 180));
 					if (t < bao) continue;
 					tr.tqVung();
-					if (t % 2 == 0) for (double d = 1.5; d < dai; d += 1.3) Ve.hat(tr.w, q0 == 0 ? Ve.bui(0xFFFFFF, 1.4) : hat, c.add(h.scale(d)).add(0, 0.7, 0), 1, 0.08, 0);
+					double xa = che && t % 2 == 0 ? tamTia(tr, c, h, dai) : dai;
+					if (t % 2 == 0) for (double d = 1.5; d < xa; d += 1.3) Ve.hat(tr.w, q0 == 0 ? Ve.bui(0xFFFFFF, 1.4) : hat, c.add(h.scale(d)).add(0, 0.7, 0), 1, 0.08, 0);
 					if (q0 == 0) continue;
 					for (ServerPlayer p : tr.gan) {
 						Vec3 q = p.position().subtract(c);
 						double doc = q.x * h.x + q.z * h.z;
 						double ngang = Math.abs(q.x * h.z - q.z * h.x);
-						if (doc > 0.5 && doc < dai && ngang < 0.75 && q.y > -2 && q.y < 2.2 && t - da.getOrDefault(p.getUUID(), -99) >= 15) {
+						if (doc > 0.5 && doc < dai && ngang < 0.75 && q.y > -2 && q.y < 2.2 && t - da.getOrDefault(p.getUUID(), -99) >= 15 && !(che && biChe(tr, c, p))) {
 							da.put(p.getUUID(), t);
 							trung.accept(p);
 						}
@@ -358,10 +477,11 @@ final class Mau {
 	static Chieu.Dien hut(Tran tr, Supplier<Vec3> tam, double r, int baoTruoc, int lau, double luc, double rNo, int rgb, ParticleOptions hat, Consumer<Vec3> no, Consumer<ServerPlayer> trung) {
 		int bao = bao(tr, baoTruoc);
 		Vec3[] c = new Vec3[1];
-		return t -> {
+		List<Entity> vet = new ArrayList<>();
+		return coVet(tr, vet, t -> {
 			if (t == 0) {
 				c[0] = tam.get();
-				Ve.tranPhap(tr, c[0], rNo, rgb, bao + lau);
+				vet.addAll(Ve.phapGiu(tr, c[0], rNo, rgb, bao + lau));
 			}
 			if (t < bao) {
 				if (t % 4 == 0) Ve.vong(tr.w, Ve.bui(rgb, 1.6), c[0], r);
@@ -387,7 +507,7 @@ final class Mau {
 			no.accept(c[0]);
 			for (ServerPlayer p : tr.trong(c[0], rNo)) trung.accept(p);
 			return false;
-		};
+		});
 	}
 
 	// ---------- Vòng an toàn ----------
@@ -414,7 +534,8 @@ final class Mau {
 		tr.ghiBao(bao);
 		List<Vec3> c = new ArrayList<>();
 		List<Vec3> h = new ArrayList<>(); // hướng trôi riêng của từng vòng
-		return t -> {
+		List<Entity> vet = new ArrayList<>();
+		return coVet(tr, vet, t -> {
 			if (t == 0) {
 				for (int i = 0; i < soVong; i++) {
 					ServerPlayer p = tr.gan.get(i % tr.gan.size());
@@ -430,7 +551,7 @@ final class Mau {
 					c.add(v);
 					if (troi != null) h.add(xoayNgang(troi, i * 120));
 				}
-				for (Vec3 v : c) Ve.tranPhap(tr, v, r, rgbVong, troi == null ? bao + lau : bao);
+				for (Vec3 v : c) vet.addAll(Ve.phapGiu(tr, v, r, rgbVong, troi == null ? bao + lau : bao));
 				for (ServerPlayer p : tr.gan) p.sendOverlayMessage(Component.literal(loi).withStyle(ChatFormatting.BOLD, ChatFormatting.RED));
 				Ve.am(tr.w, tr.boss.position(), SoundEvents.BELL_RESONATE, 3, 0.6);
 			}
@@ -445,7 +566,10 @@ final class Mau {
 					if (Ve.dungDuoc(tr.w, x) && Ve.dungDuoc(tr.w, truoc) && Math.abs(truoc.y - a.y) < 3) c.set(i, x);
 					else h.set(i, xoayNgang(h.get(i), 120 + tr.rnd.nextInt(120)));
 				}
-				if ((t - bao) % 10 == 0) for (Vec3 v : c) Ve.tranPhap(tr, v, r, rgbVong, 11);
+				if ((t - bao) % 10 == 0) {
+					vet.removeIf(Entity::isRemoved);
+					for (Vec3 v : c) vet.addAll(Ve.phapGiu(tr, v, r, rgbVong, 11));
+				}
 			}
 			if (t % 4 == 0) {
 				for (Vec3 v : c) {
@@ -461,7 +585,7 @@ final class Mau {
 			}
 			if ((t - bao) % nhip == 0) for (ServerPlayer p : List.copyOf(tr.gan)) if (!o(tr, c, r, p)) trung.accept(p);
 			return t < bao + lau;
-		};
+		});
 	}
 
 	private static boolean o(Tran tr, List<Vec3> c, double r, ServerPlayer p) {
@@ -590,11 +714,12 @@ final class Mau {
 	static Chieu.Dien goi(Tran tr, int so, int baoTruoc, int rgb, @Nullable Supplier<List<Vec3>> cho, BiConsumer<Integer, Vec3> sinh) {
 		int bao = bao(tr, baoTruoc);
 		List<Vec3> c = new ArrayList<>();
-		return t -> {
+		List<Entity> vet = new ArrayList<>();
+		return coVet(tr, vet, t -> {
 			if (t == 0) {
 				if (cho != null) for (Vec3 v : cho.get()) {
 					c.add(v);
-					Ve.tranPhap(tr, v, 1, rgb, bao);
+					vet.addAll(Ve.phapGiu(tr, v, 1, rgb, bao));
 				}
 				for (int i = 0; cho == null && i < so; i++) {
 					Vec3 v = tr.boss.position();
@@ -606,7 +731,7 @@ final class Mau {
 						}
 					}
 					c.add(v);
-					Ve.tranPhap(tr, v, 1, rgb, bao);
+					vet.addAll(Ve.phapGiu(tr, v, 1, rgb, bao));
 				}
 				Ve.am(tr.w, tr.boss.position(), SoundEvents.EVOKER_PREPARE_SUMMON, 2, 0.8);
 			}
@@ -616,6 +741,6 @@ final class Mau {
 			}
 			for (int i = 0; i < c.size(); i++) sinh.accept(i, c.get(i));
 			return false;
-		};
+		});
 	}
 }

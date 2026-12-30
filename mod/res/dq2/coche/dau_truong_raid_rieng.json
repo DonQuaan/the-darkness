@@ -1,0 +1,12 @@
+{
+ "ma": "dau_truong_raid_rieng",
+ "cc": "CC-082",
+ "ten": "Đấu trường raid riêng",
+ "nhom": "Raid và phòng thủ căn cứ",
+ "loai": "luat_moi",
+ "trong_he": "raid2",
+ "tep": "mod/src/dq2raid/TranRaid.java",
+ "so": {},
+ "mo_ta": "Mỗi trận raid mượn một sân riêng ở chiều khác, đánh xong thì dọn sạch. Nhà cửa của mọi người không bị đụng tới.",
+ "cach_choi": "Vào sân có 20 giây để xem bốn cửa quái ra và chọn chỗ đứng. Địch ra từng tốp bốn con một cửa, cách nhau ba giây: nghe tiếng cửa sắt thì quay về phía có khói. Giữa hai đợt có 15 giây uống thuốc, sửa đội hình. Cả đội rời sân quá một phút là thua."
+}

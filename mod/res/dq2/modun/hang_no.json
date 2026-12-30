@@ -1,0 +1,42 @@
+{
+ "ma": "hang_no",
+ "ten": "Hàng nổ",
+ "lop": "dqboss.MdHangNo",
+ "ne": "bước ra khỏi vùng",
+ "vai": "st",
+ "kieu": [
+  "BO",
+  "BOI"
+ ],
+ "bao": 24,
+ "st": 9.0,
+ "phep": true,
+ "so": {
+  "so": {
+   "mac": 7.0,
+   "tu": 4.0,
+   "den": 12.0
+  },
+  "cach": {
+   "mac": 2.5,
+   "tu": 2.0,
+   "den": 4.0
+  },
+  "ban_kinh": {
+   "mac": 2.0,
+   "tu": 1.5,
+   "den": 3.0
+  },
+  "cach_tick": {
+   "mac": 4.0,
+   "tu": 2.0,
+   "den": 8.0
+  },
+  "hang": {
+   "mac": 1.0,
+   "tu": 1.0,
+   "den": 5.0
+  }
+ },
+ "mo_ta": "Một hay nhiều hàng nổ chạy từ boss về phía người."
+}

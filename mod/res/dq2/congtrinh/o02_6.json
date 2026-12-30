@@ -1,0 +1,42 @@
+{
+ "ma": "o02_6",
+ "ten": "Cung Kén Sân Chuông",
+ "mat_bang": "o02",
+ "bien_the": 6,
+ "vung": "san_chuong",
+ "kieu": "o_quai",
+ "tham_so": {
+  "bo_cuc": "cung",
+  "so_tru": 5,
+  "so_ken": 6,
+  "cao_tru": 13,
+  "ban_kinh": 18,
+  "so_be": 3,
+  "hang": 1
+ },
+ "hang_ruong": 1,
+ "quai": [
+  "q_san_chuong_vach_cua",
+  "q_san_chuong_vac_chuong",
+  "q_san_chuong_niem_dao",
+  "q_san_chuong_huong_me"
+ ],
+ "viec": "Chặn ba lượt quái tràn vào sân giữa vòng cung, lượt cuối có con đầu đàn đánh chuông; hết quái thì nhận thưởng.",
+ "su": "Chú tiểu gõ chuông mỗi tối để gọi người trong kén dậy. Sợi dây chuông đứt ở đoạn gần tay cầm, còn đoạn trên vẫn mòn nhẵn.",
+ "moc": {
+  "be": [
+   [23, 2, 14],
+   [16, 2, 24],
+   [30, 2, 24]
+  ],
+  "ruong": [
+   [16, 14, 5],
+   [29, 2, 19]
+  ],
+  "cua": [
+   [23, 2, 42]
+  ]
+ },
+ "kich_thuoc": [44, 35, 43],
+ "chim": 1
+}

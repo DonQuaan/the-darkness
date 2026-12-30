@@ -1,0 +1,40 @@
+{
+ "ma": "o02_5",
+ "ten": "Lò Kén Ba Tầng",
+ "mat_bang": "o02",
+ "bien_the": 5,
+ "vung": "nether",
+ "kieu": "hiem",
+ "tham_so": {
+  "bo_cuc": "thap",
+  "so_tru": 3,
+  "so_ken": 7,
+  "cao_tru": 42,
+  "ban_kinh": 11,
+  "so_be": 1,
+  "hang": 4
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_nether_mam_doc_tho",
+  "q_nether_trung_hut_dem",
+  "q_nether_tro_bay_sat",
+  "q_nether_hon_cat_xich"
+ ],
+ "viec": "Leo trụ lên kén đỉnh: giữ vòng sáng đủ chín mươi giây trong khi lũ quái trèo dây tới, hoặc cầm ấn cũ chạy xuống cửa trong sáu mươi giây; rời vòng thì đồng hồ dừng, không mất phần đã giữ.",
+ "su": "Sợi tơ ở đây không cháy, ai đó đã thử nhiều lần mới biết. Trên đỉnh còn một gói cơm khô gói kỹ, chưa kịp mở.",
+ "moc": {
+  "be": [
+   [15, 35, 15]
+  ],
+  "ruong": [
+   [15, 35, 17],
+   [18, 2, 18]
+  ],
+  "cua": [
+   [15, 2, 31]
+  ]
+ },
+ "kich_thuoc": [31, 47, 32],
+ "chim": 1
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "doc_long_dat_ganh_vom",
+ "ten": "Trụ Cốt Cổ Thạch",
+ "loai": "doc",
+ "vai": "thiet_ve",
+ "bac": 10,
+ "nhanh": "",
+ "he": "gai",
+ "nen": "mace",
+ "hinh": "",
+ "danh": 37,
+ "toc": 0.9,
+ "tam": 0.5,
+ "giap": 2,
+ "dong": [{"ma": "nhay_dap", "so": {"cao": 0.7, "ban_kinh": 5, "he": 1.4, "hoi": 220}}, {"ma": "pha_giap", "so": {"he": 0.4}}, {"ma": "dong_cung", "so": {"moi": 5, "lau": 40}}],
+ "mo_ta": ["Chuột phải bật lên rồi nện cả cột đá xuống đám đông.", "Đánh càng đau với kẻ giáp dày, đủ năm nhát thì ghì nó đứng lại."],
+ "nguon": {"boss": "long_dat_ganh_vom"}
+}

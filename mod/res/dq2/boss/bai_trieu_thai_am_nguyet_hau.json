@@ -1,0 +1,114 @@
+{
+ "ma": "bai_trieu_thai_am_nguyet_hau",
+ "ten": "Thái Âm Nguyệt Hậu",
+ "danh_hieu": "Người Dệt Thuỷ Triều",
+ "hang": "A",
+ "vung": "bai_trieu",
+ "he": "trieu",
+ "than": "illusioner",
+ "kieu": "BO",
+ "chi_so": {"mau": 2390, "giap": 14, "chem": 10, "chem_phep": true, "toc_do": 0.24, "co": 3.2, "so_gd": 3, "nghi": 62},
+ "nhip": "doi_pha",
+ "rgb": "B9C4FF",
+ "thanh": "WHITE",
+ "mac": {"HEAD": {"mon": "white_stained_glass"}, "MAINHAND": {"mon": "nautilus_shell"}},
+ "trang_suc": [
+  {"khoi": "pearlescent_froglight", "lech": 0.0, "cao": 1.0, "co": 1.7},
+  {"khoi": "white_wool", "lech": 1.6, "cao": -1.6, "co": 0.6},
+  {"khoi": "light_blue_stained_glass", "lech": 1.7, "cao": -2.5, "co": 0.7},
+  {"khoi": "white_wool", "lech": 1.6, "cao": -1.6, "co": 0.6},
+  {"khoi": "light_blue_stained_glass", "lech": 1.7, "cao": -2.5, "co": 0.7},
+  {"khoi": "white_wool", "lech": 1.6, "cao": -1.6, "co": 0.6},
+  {"khoi": "light_blue_stained_glass", "lech": 1.7, "cao": -2.5, "co": 0.7},
+  {"khoi": "white_wool", "lech": 1.6, "cao": -1.6, "co": 0.6},
+  {"khoi": "light_blue_stained_glass", "lech": 1.7, "cao": -2.5, "co": 0.7}
+ ],
+ "chieu": [
+  {
+   "ten": "Đọc Trăng",
+   "ghep": ["an_toan", "vanh_khuyen"],
+   "cach_tick": 54,
+   "chu_ky": true,
+   "gd": 1,
+   "di": false,
+   "st": 14,
+   "dau_hieu": "trăng trên đầu bà loé sáng: thoạt đầu vài vòng sáng trên sân là yên, nổ xong thì chỉ vòng trắng sát chân bà mới yên",
+   "bao": 40
+  },
+  {
+   "ten": "Trảm Nguyệt",
+   "modun": "cao_thap",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"dot": 3, "cao": 1.1},
+   "bao": 36,
+   "dau_hieu": "vệt bạc kẻ ngang: hạt đỏ sát đất thì nhảy lên, hạt tím ngang ngực thì ngồi thấp xuống"
+  },
+  {
+   "ten": "Mưa Sương",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": true,
+   "st": 9,
+   "so": {"ban_kinh": 2, "them": 4, "xa": 8},
+   "bao": 26,
+   "dau_hieu": "sương đọng thành nhiều vòng nhỏ dưới chân và quanh người, khép lại là vỡ"
+  },
+  {
+   "ten": "Lụa Dệt",
+   "modun": "doi_o",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"o": 3, "dot": 2, "sang": 0.4},
+   "bao": 36,
+   "dau_hieu": "sàn hiện ra như khung cửi chia ô, chỉ những ô xanh là sợi lụa chưa căng tới"
+  },
+  {
+   "ten": "Triều Lên Triều Xuống",
+   "modun": "trong_luc",
+   "gd": 2,
+   "di": false,
+   "st": 8,
+   "so": {"nang": 1, "ban_kinh": 4, "lau": 80},
+   "bao": 50,
+   "dau_hieu": "ba vòng tròn hiện trên sân, một vòng ngay dưới chân, mũi tên hạt chạy ngược lên trời"
+  },
+  {
+   "ten": "Gương Nguyệt",
+   "modun": "tra_dan",
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "so": {"so": 2, "toc": 0.4, "mau_boss": 0.025},
+   "bao": 40,
+   "dau_hieu": "một vầng sáng tròn như mặt gương tụ trước ngực bà, rồi hai vầng nối nhau trôi chậm về phía một người"
+  },
+  {
+   "ten": "Vườn Thuốc Cung Trăng",
+   "modun": "mam_hoi_mau",
+   "gd": 3,
+   "di": true,
+   "st": 0,
+   "so": {"so": 2, "mau": 10, "hoi": 0.0045, "lau": 260},
+   "dau_hieu": "cột hạt lục dựng lên quanh bà, mầm hoa nhú ra ở đó và nối tia vào người bà"
+  }
+ ],
+ "cach_pha": [{"ma": "lo_loi", "so": {"mo": 120, "st": 0.02, "choang": 100}, "loi": "Chờ lõi sáng mở ra sau lưng bà rồi vòng ra phía sau mà đánh. Lõi vỡ là bà đổ gục!"}],
+ "luat_san": [{"ma": "nuoc_dang", "so": {"cao": 2}}],
+ "loi": {
+  "ra_mat": [
+   "Nước lên, lòng ai cũng đầy. Nước rút mới biết lòng ai.",
+   "Khanh tới đúng giờ con nước. Bản cung thích người đúng giờ.",
+   "Ngẩng lên đọc trăng đi. Bản cung không nhắc lần thứ hai."
+  ],
+  "doi_pha": ["Trăng xuống gần rồi. Khanh thử xem mình nổi được bao lâu.", "Vườn thuốc cung trăng nở rồi. Khanh nhổ chậm một nhịp là bản cung lại đầy."],
+  "thua": ["Nước rút hết rồi. Khanh nhìn kỹ bãi cát đi, trước khi triều lên lại.", "Vầng trăng ấy cứ để trên trời. Bản cung chỉ xuống dạo một đêm."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Dải Lụa Đo Triều",
+ "y_tuong": "Nữ thần áo lụa bạc dệt nên con nước, mỗi giai đoạn nước lại dâng thêm. Người chơi giữ gò đá cho khô chân, nhìn trăng để biết lúc nào vào vòng sáng, lúc nào áp sát bà, rồi rình lúc lõi sáng mở mà vòng ra sau lưng.",
+ "noi_gap": "Sân boss vùng Bãi Triều trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì bà chúa trăng xuống dạo",
+ "meo": "Trăng loé thì chạy vào vòng sáng, nổ xong lập tức áp sát chân bà; nước dâng thì lên gò đá, còn lõi sáng mở sau lưng bà thì vòng ra đó mà đánh."
+}

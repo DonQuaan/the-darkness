@@ -1,0 +1,11 @@
+{
+ "ma": "tuoc_hieu_nghe_tu_san",
+ "cc": "CC-181",
+ "ten": "Tước hiệu nghề từ sản lượng",
+ "nhom": "Tiến trình và danh hiệu",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcTuocHieuNgheTuSan",
+ "so": { "moc_ren": 30, "moc_nau": 128, "moc_dao": 1500, "tran_sua": 4, "tran_nuong": 4, "tran_nghe": 12, "me_nuong": 8 },
+ "mo_ta": "Rèn đủ đồ sắt, đồng, vàng, kim cương hay netherite, nấu đủ phần ăn hay đào đủ đá và quặng thì được phong tước hiệu Thợ Rèn, Đầu Bếp, Thợ Mỏ. Mỗi tước hiệu mở một thao tác: sửa nhanh cạnh đe, nướng cả mẻ cạnh lửa, gõ đá nghe dung nham quanh mình. Không cộng chỉ số nào.",
+ "cach_choi": "Cứ rèn, nấu và đào như thường (game tính cả món mua từ dân làng). Mở trang này trong Sổ Thắp Đêm để xem còn thiếu bao nhiêu; có tước hiệu rồi thì bấm nút ở đó khi đứng đúng chỗ."
+}

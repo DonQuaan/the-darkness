@@ -1,0 +1,152 @@
+{
+ "ma": "nui_bang_tru_troi",
+ "ten": "Thần Trụ Trời",
+ "danh_hieu": "Kẻ Đội Cả Bầu Xanh",
+ "hang": "S",
+ "vung": "nui_bang",
+ "he": "quang",
+ "than": "giant",
+ "kieu": "BO",
+ "chi_so": {"mau": 2450, "giap": 13, "chem": 14, "chem_phep": false, "toc_do": 0.18, "co": 1.0, "so_gd": 4, "nghi": 78},
+ "nhip": "cham_nang",
+ "rgb": "9070A0",
+ "thanh": "PURPLE",
+ "mac": {
+  "HEAD": {"mon": "leather_helmet", "nhuom": "8A8494"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "6B5876", "vien": ["quartz", "silence"]},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "55505A", "vien": ["emerald", "coast"]},
+  "FEET": {"mon": "leather_boots", "nhuom": "3F3B44"}
+ },
+ "trang_suc": [
+  {"khoi": "white_wool", "lech": 2.4, "cao": 0.5, "co": 2.2},
+  {"khoi": "tuff", "lech": 3.5, "cao": -3.6, "co": 1.5},
+  {"khoi": "light_gray_wool", "lech": 2.6, "cao": 0.9, "co": 1.8},
+  {"khoi": "spruce_leaves", "lech": 1.0, "cao": -0.2, "co": 1.5},
+  {"khoi": "white_wool", "lech": 2.4, "cao": 0.5, "co": 2.2},
+  {"khoi": "mossy_cobblestone", "lech": 3.5, "cao": -3.6, "co": 1.5},
+  {"khoi": "light_gray_wool", "lech": 2.6, "cao": 0.9, "co": 1.8},
+  {"khoi": "spruce_leaves", "lech": 1.0, "cao": -0.2, "co": 1.5}
+ ],
+ "chieu": [
+  {
+   "ten": "Núi Vỗ",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 12.5,
+   "so": {"so": 5, "dai": 26, "rong": 1.3, "xoe": 24},
+   "bao": 42,
+   "dau_hieu": "bàn tay phải giơ che khuất mặt trời, năm vệt bóng ngón tay xoè dài trên đất, ngón giữa chỉ vào một người; kẽ ngón là chỗ yên"
+  },
+  {
+   "ten": "Nghiêng Núi",
+   "modun": "cuong_phong",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"lau": 90, "luc": 0.55},
+   "bao": 48,
+   "dau_hieu": "ba dải sáng kẻ ngang sân, hạt mây và mũi tên dưới chân trôi hết về một phía như cả sườn núi vừa ngả; nép sau vách hoặc ngồi thấp bám đất"
+  },
+  {
+   "ten": "Trời Sập",
+   "modun": "an_toan",
+   "gd": 2,
+   "di": false,
+   "st": 12.5,
+   "so": {"so": 2, "ban_kinh": 3.2},
+   "bao": 70,
+   "rgb": "DDD0E4",
+   "dau_hieu": "tiếng rền trên cao, mấy vòng sáng như chân cột chống trời hiện gần từng người; ngoài các vòng ấy là chỗ trời rơi"
+  },
+  {
+   "ten": "Nắm Trong Tay",
+   "modun": "xich_keo",
+   "gd": 2,
+   "di": false,
+   "st": 13,
+   "so": {"so": 1, "mau": 4, "luc": 0.3, "lau": 100},
+   "bao": 50,
+   "dau_hieu": "cánh tay đá duỗi thành sợi xích tới người đứng xa nhất rồi lôi về lòng bàn tay; đốm sáng giữa xích là chỗ chém cho đứt"
+  },
+  {
+   "ten": "Thác Trút",
+   "modun": "tia_xoay",
+   "gd": 1,
+   "di": false,
+   "st": 8,
+   "so": {"so": 1, "dai": 20, "lau": 150, "do": 1.3},
+   "bao": 36,
+   "rgb": "8FD3F4",
+   "dau_hieu": "một dải nước xanh kẻ từ chân ngài ra xa, chấm trắng chạy quanh báo chiều, rồi dòng thác quét vòng theo đúng chiều ấy"
+  },
+  {
+   "ten": "Hơi Thở Mây",
+   "ghep": ["cuong_phong", "ban_loat"],
+   "cach_tick": 84,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 12,
+   "dau_hieu": "ngài thở dài, gió quét cả sân về một phía; gió vừa dứt thì các đường sáng xoè ra từ ngực ngài, những tảng sáng bay theo đúng các đường ấy, lách vào khe là yên"
+  },
+  {
+   "ten": "Mưa Núi",
+   "modun": "vong_no",
+   "gd": 3,
+   "di": true,
+   "st": 12,
+   "so": {"ban_kinh": 3, "them": 4, "xa": 11},
+   "bao": 34,
+   "dau_hieu": "đá vụn rơi lộp độp, vòng tròn mở dưới chân từng người và rải thêm quanh họ, khép lại là đá xuống"
+  },
+  {
+   "ten": "Trống Đất",
+   "modun": "doi_o",
+   "gd": 4,
+   "di": false,
+   "st": 12,
+   "so": {"o": 4, "dot": 5, "sang": 0.32},
+   "dau_hieu": "đất dội như mặt trống, nền chia ô viền đỏ; mỗi nhịp chỉ vài ô xanh yên và nhịp sau là bộ ô khác",
+   "bao": 36
+  },
+  {
+   "ten": "Buông Tay",
+   "ghep": ["chiu_chung", "an_toan"],
+   "cach_tick": 120,
+   "chu_ky": true,
+   "gd": 4,
+   "di": false,
+   "st": 15,
+   "dau_hieu": "hai tay ngài rời bầu trời: trước hết một vòng trắng đếm đủ người vào đỡ chung, đỡ xong thì các vòng sáng mở ra để chạy vào trú",
+   "bao": 60
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "pha_vat",
+   "so": {"so": 4, "mau": 8, "choang": 100},
+   "loi": "Bốn tế đàn níu trời xuống vai ngài và đỡ bớt đòn của bạn. Đập vỡ hết, trời nhẹ bẫng, ngài đẩy hụt rồi khuỵu."
+  },
+  {"ma": "lo_loi", "so": {"mo": 120, "st": 0.025, "choang": 100}, "loi": "Khối Rễ Đêm sau lưng ngài phát sáng. Vòng ra sau mà chém, vỡ Rễ là ngài gục."}
+ ],
+ "luat_san": [{"ma": "hai_tang", "so": {"cao": 3, "be": 5}}, {"ma": "cot_sup", "so": {"so": 5, "ben": 3}}],
+ "loi": {
+  "ra_mat": [
+   "Ta đỡ trời cho các ngươi thở. Hôm nay ta thu lại hơi thở ấy.",
+   "Hạt bụi kia, ngươi nợ ta cả bầu xanh trên đầu.",
+   "Ta đứng đây từ khi núi còn mềm. Ngươi định đứng được bao lâu?"
+  ],
+  "doi_pha": [
+   "Vai ta mỏi rồi. Trời thấp xuống một nấc, ngươi tự lo lấy đầu mình.",
+   "Để ta thở dài một tiếng. Xem ngươi bám được vào đâu.",
+   "Ta buông tay đây. Thử xem các ngươi đỡ được mấy nhịp thở."
+  ],
+  "thua": ["Ta đỡ trời trở lại, vì các ngươi không đủ sức. Hãy nhớ món nợ ấy.", "Nhẹ quá... Hoá ra bấy lâu nay ta đội cả cái Rễ ấy, đâu phải trời."]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Búa Trụ Trời",
+ "y_tuong": "Vị thần chống trời đã kiệt sức và quay ra đòi nợ. Mọi đòn đều chậm, đều rộng, đọc được từ xa: đứng vào kẽ ngón tay, nép đá khi núi nghiêng, tìm chân cột khi trời sập. Đập các tế đàn níu trời và cái Rễ bám sau lưng thì ngài nhẹ gánh; thắng rồi ngài lại đẩy trời lên.",
+ "noi_gap": "Sân boss vùng Núi Băng: đốt đủ bốn bệ lửa, tới lượt thì một ngọn núi mở mắt nhìn xuống",
+ "meo": "Bóng tay in xuống thì đứng ở kẽ ngón, trời rền thì chạy vào vòng sáng; đập hết tế đàn, rồi canh lúc Rễ sau lưng ngài phát sáng mà vòng ra sau chém."
+}

@@ -1,0 +1,38 @@
+{
+ "ma": "d05_7",
+ "ten": "Đầu Đội Nón Giữa Sân",
+ "mat_bang": "d05",
+ "bien_the": 7,
+ "vung": "san_chuong",
+ "kieu": "o_quai",
+ "tham_so": {
+  "huong": "dung",
+  "con": "rung_non",
+  "mu": "non",
+  "chim": 7,
+  "a": 9,
+  "b": 12,
+  "c": 9
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_san_chuong_linh_mo_neo",
+  "q_san_chuong_vong_chuyen_than",
+  "q_san_chuong_cam_co_tu"
+ ],
+ "viec": "Đánh lui ba lượt quái kéo tới quanh tượng, lượt cuối có con đầu đàn. Dọn sạch cả ba thì được thưởng.",
+ "su": "Dưới vành nón rộng treo một chiếc chuông không còn quả lắc. Vũ khí cùn chất quanh cổ tượng, chiếc nào cũng quay lưỡi vào trong.",
+ "moc": {
+  "be": [
+   [39, 1, 12]
+  ],
+  "ruong": [
+   [10, 1, 12],
+   [25, 1, 20]
+  ],
+  "cua": [
+   [10, 1, 33]
+  ]
+ },
+ "kich_thuoc": [52, 24, 34]
+}

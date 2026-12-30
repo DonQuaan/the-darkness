@@ -1,0 +1,18 @@
+{
+ "ma": "cay_cuong_chien_02",
+ "ten": "Rìu Chặt Than Hồng",
+ "loai": "cay",
+ "vai": "cuong_chien",
+ "bac": 2,
+ "nhanh": "",
+ "he": "huyet",
+ "nen": "copper_axe",
+ "hinh": "weaponsexpanded:copper_battleaxe",
+ "danh": 10.4,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "cuong_mau", "so": {"he": 0.442}}],
+ "mo_ta": ["Lưỡi đồng đỏ rực, vung lên là có gió nóng quét qua.", "Hạ máu càng sâu thì sát thương càng cao, nhưng đừng để về không."],
+ "nguon": {"lo_ren": "cay_cuong_chien_01"}
+}

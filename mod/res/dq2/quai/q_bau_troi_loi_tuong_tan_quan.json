@@ -1,0 +1,18 @@
+{
+ "ma": "q_bau_troi_loi_tuong_tan_quan",
+ "ten": "Trống Thủ Gọi Lôi",
+ "loai": "tinh_anh",
+ "vung": "bau_troi",
+ "he": "loi",
+ "than": "wither_skeleton",
+ "chi_so": {"mau": 105, "danh": 11, "danh_phep": false, "toc": 0.97, "co": 1.49},
+ "net": [{"ma": "goi_bay", "so": {"so": 2, "nhip": 400, "mau": 0.5}}, {"ma": "canh_giu", "so": {"ban_kinh": 12, "hoi": 0.02}}, {"ma": "day_lui", "so": {"luc": 0.9, "nhip": 80}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Da Trống Sấm", "Dùi Đồng Cổ"],
+ "y_tuong": "Khi máu hắn xuống còn nửa, hắn gọi thêm đồng loại. Hắn giữ chỗ trong vòng quanh đài, và mỗi cú đánh có thể hất bạn ra khỏi chỗ đứng. Hãy giữ đội hình, đừng đứng một mình ở mép đài khi bầy vừa được gọi thêm.",
+ "diem_yeu": "Mỗi đợt hắn chỉ gọi một lần, dọn hết bầy được gọi thì chỉ còn mình hắn.",
+ "noi_gap": "Tháp canh đổ trên đỉnh cao, đêm dông"
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_san_chuong_linh_mo_neo",
+ "ten": "Lính Cắm Mốc",
+ "loai": "thu_dich",
+ "vung": "san_chuong",
+ "he": "tich",
+ "than": "wither_skeleton",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": false, "toc": 0.9, "co": 1.14},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 7}}, {"ma": "day_lui", "so": {"luc": 1.2, "nhip": 120}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "2E2E2E"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "3A3A3A"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Đinh Hư Không"],
+ "y_tuong": "Nó canh một chỗ và không đuổi quá tầm canh. Đánh trúng ai đứng gần thì hất người đó văng ra, nên hãy dụ nó ra thật xa rồi đánh vào lưng khi nó chạy về.",
+ "diem_yeu": "Bị kéo quá tầm canh thì nó chạy về chỗ cũ và hồi máu, chỉ có vài nhịp để đánh trước khi nó tới.",
+ "noi_gap": "Vết Nứt, đứng ngay miệng khe"
+}

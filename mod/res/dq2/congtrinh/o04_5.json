@@ -1,0 +1,46 @@
+{
+ "ma": "o04_5",
+ "ten": "Giếng Chuông Câm",
+ "mat_bang": "o04",
+ "bien_the": 5,
+ "vung": "san_chuong",
+ "kieu": "hiem",
+ "tham_so": {
+  "ban_kinh": 10,
+  "ngang": 10,
+  "dinh": 0,
+  "day": -28,
+  "so_vong": 4.0,
+  "so_cau": 2,
+  "dao": 3,
+  "cao_dao": -27,
+  "mieng": "gia_chuong",
+  "so_be": 1,
+  "hang": 4
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_san_chuong_vac_chuong",
+  "q_san_chuong_chuong_dong_song",
+  "q_san_chuong_den_hon_tu_tran",
+  "q_san_chuong_vong_chuyen_than"
+ ],
+ "viec": "Xuống tận đáy giếng: hoặc giữ vòng sáng cho đủ giờ, hoặc lấy ấn rồi chạy ngược vòng xoắn ra cửa trước khi hết giờ.",
+ "su": "Quả chuông treo trên miệng giếng đã mất quả lắc, dây kéo đứt cụt ngay dưới vành chuông. Dưới đáy, một vòng đá nhẵn bóng cho thấy có người từng đứng rất lâu mà không dám rời chỗ.",
+ "moc": {
+  "be": [
+   [15, 2, 11]
+  ],
+  "ruong": [
+   [15, 1, 2],
+   [8, 1, 17],
+   [22, 18, 4]
+  ],
+  "cua": [
+   [15, 29, 24]
+  ]
+ },
+ "kich_thuoc": [31, 47, 25],
+ "chim": 28,
+ "giay_thoat": 105
+}

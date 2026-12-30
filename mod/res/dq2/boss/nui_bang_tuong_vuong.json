@@ -1,0 +1,133 @@
+{
+ "ma": "nui_bang_tuong_vuong",
+ "ten": "Băng Nguyên Tượng Vương",
+ "danh_hieu": "Người Dẫn Mùa Đông",
+ "hang": "S",
+ "vung": "nui_bang",
+ "he": "suong",
+ "than": "ravager",
+ "kieu": "BO",
+ "chi_so": {"mau": 2320, "giap": 12, "chem": 13, "chem_phep": false, "toc_do": 0.22, "co": 2.4, "so_gd": 3, "nghi": 68},
+ "nhip": "cham_nang",
+ "rgb": "8FB8DE",
+ "thanh": "BLUE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "blue_ice", "lech": 0.9, "cao": -0.5, "co": 1.7},
+  {"khoi": "bone_block", "lech": 2.8, "cao": -2.6, "co": 0.7},
+  {"khoi": "snow_block", "lech": 0.7, "cao": 0.9, "co": 1.1},
+  {"khoi": "packed_ice", "lech": 0.9, "cao": -0.5, "co": 1.6},
+  {"khoi": "bone_block", "lech": 2.8, "cao": -2.6, "co": 0.7},
+  {"khoi": "blue_ice", "lech": 0.8, "cao": 0.8, "co": 0.9}
+ ],
+ "chieu": [
+  {
+   "ten": "Dẫm Tháp",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"tam": 16, "toc": 0.5, "so": 2, "cach": 26},
+   "bao": 30,
+   "rgb": "D5E4F2",
+   "dau_hieu": "một chân voi nhấc thật cao, hai vành tuyết nối nhau lan ra từ chỗ dẫm; mỗi vành nhảy qua một lần"
+  },
+  {
+   "ten": "Ngà Cày",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"so": 2, "dai": 26, "rong": 1.5, "xoe": 14},
+   "bao": 30,
+   "dau_hieu": "đầu voi hạ sát đất, hai rãnh sáng kẻ ra từ đôi ngà, một rãnh chỉ thẳng vào người; khe giữa hai rãnh là chỗ yên"
+  },
+  {
+   "ten": "Vòi Hút Gió",
+   "ghep": ["hut", "cuong_phong"],
+   "cach_tick": 70,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "dau_hieu": "vòi vươn ra, tuyết trong vòng trận pháp trôi ngược về chân voi rồi nổ tung; ngay sau đó gió thổi trả một phía khắp sân"
+  },
+  {
+   "ten": "Thân Nhiệt Bầy",
+   "modun": "chiu_chung",
+   "gd": 1,
+   "di": false,
+   "st": 12.5,
+   "so": {"ban_kinh": 3.5, "nguoi": 2},
+   "bao": 60,
+   "rgb": "FFB347",
+   "hieu_ung": "slowness:60:0",
+   "dau_hieu": "một vòng trắng có cột sáng hiện cách voi vài bước, trên vòng đếm số người đã vào đứng chung"
+  },
+  {
+   "ten": "Lửa Truyền Tay",
+   "modun": "hau_quan",
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "so": {"so": 2, "han": 220},
+   "rgb": "FFB347",
+   "dau_hieu": "đốm sáng có viền rực rơi xuống tuyết (đi một mình thì một đốm, đông thì hai), bệ băng xanh dựng ở phía khác; chạm vào đốm là ôm được, bước vào bệ là đặt xuống"
+  },
+  {
+   "ten": "Băng Trôi",
+   "modun": "cao_thap",
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "so": {"dot": 2, "cao": 1.1},
+   "bao": 40,
+   "dau_hieu": "băng trên sườn voi nứt ra: trống trầm và viền đỏ sát đất thì nhảy, chuông ngân và viền tím ngang ngực thì ngồi thấp"
+  },
+  {
+   "ten": "Lời Gọi Đàn",
+   "ghep": ["tia_thang", "hang_no"],
+   "cach_tick": 36,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 14,
+   "dau_hieu": "ba làn băng sáng xoè ra từ chân voi như lối đàn sắp chạy, dứt ba làn là một hàng vòng dẫm nổ dồn về phía người",
+   "bao": 30
+  },
+  {
+   "ten": "Mặt Hồ Vỡ",
+   "modun": "doi_o",
+   "gd": 3,
+   "di": false,
+   "st": 12,
+   "so": {"o": 4, "dot": 4, "sang": 0.3},
+   "bao": 36,
+   "dau_hieu": "mặt hồ băng quanh chân chia ô, viền đỏ lan khắp, chỉ vài ô xanh còn đứng được; vỡ xong là đổi bộ ô khác"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "nen_tat",
+   "so": {"so": 4, "han": 340, "choang": 100},
+   "loi": "Ông thở một hơi, bốn cây nến quanh sân tắt hết. Bấm hoặc đánh từng cây, thắp lại đủ là ông choáng váng."
+  },
+  {"ma": "pha_vat", "so": {"so": 3, "mau": 12, "choang": 90}, "loi": "Ba tế đàn Rễ Đêm đang đỡ bớt đòn cho ông. Đập vỡ hết cả ba là ông khuỵu gối."}
+ ],
+ "luat_san": [{"ma": "tuyet_phu", "so": {"day": 4}}, {"ma": "den_giu_sang", "so": {"so": 5, "ban_kinh": 3}}],
+ "loi": {
+  "ra_mat": [
+   "Quỳ xuống. Mùa đông đến điểm danh.",
+   "Hôm nay ta không đi vòng. Kẻ nào đứng trước thì nằm xuống.",
+   "Ta không vội. Ta chỉ cần tìm kẻ đi cuối.",
+   "Ta có cả một mùa đông. Kẻ đứng đây có mấy hơi thở?"
+  ],
+  "doi_pha": ["Lửa à? Cứ mang lại đây. Giáp này chưa từng biết tan.", "Bão lặng rồi. Nép vào ánh đèn mà nghe đàn của ta tới."],
+  "thua": ["Ta không ngã. Ta ngủ. Hãy học lấy chỗ khác nhau ấy.", "Im tiếng. Vua đang ngủ."]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Tù Và Tượng Vương",
+ "y_tuong": "Voi già cõng một dòng sông băng trên lưng, coi mùa đông là phép tuyển chọn: ai đứng lẻ, ai đi cuối thì bị bỏ lại. Người chơi phải đứng chung cho ấm, ôm lửa về bệ, thắp lại nến ông vừa thổi tắt thì ông mới khuỵu. Thắng là ru ông ngủ lại, không phải giết.",
+ "noi_gap": "Sân boss vùng Núi Băng: đốt đủ bốn bệ lửa, tới lượt thì tiếng chân nặng đáp lại từ màn tuyết",
+ "meo": "Vòng trắng hiện thì vào đứng chung, nến tắt thì thắp lại cho đủ, tế đàn mọc thì đập hết; tuyết bám chân thì đứng sát lửa hoặc đánh ông bằng vũ khí hệ Tro."
+}

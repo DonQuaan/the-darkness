@@ -1,0 +1,14 @@
+{
+ "ma": "xeng_do_quang",
+ "ten": "Xẻng Dò Quặng",
+ "loai": "congcu",
+ "bac": 7,
+ "he": "huyet",
+ "nen": "diamond_shovel",
+ "hinh": "",
+ "toc_dao": 10.5,
+ "ben": 2000,
+ "dong": [{"ma": "do_quang", "so": {}}],
+ "mo_ta": ["Cầm quặng cần tìm ở tay phụ, chuột phải vào đá hoặc khoảng trống để dò mạch."],
+ "nguon": {"lo_ren": ""}
+}

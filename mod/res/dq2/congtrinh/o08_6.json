@@ -1,0 +1,42 @@
+{
+ "ma": "o08_6",
+ "ten": "Cánh Xương Đỡ Mây",
+ "mat_bang": "o08",
+ "bien_the": 6,
+ "vung": "bau_troi",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "dang_canh",
+  "do_cong": 3,
+  "so_suon": 6,
+  "huong_dau": "south",
+  "cao": 13,
+  "rong": 5,
+  "so_be": 3,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_bau_troi_giap_mua",
+  "q_bau_troi_ke_giat_gio",
+  "q_bau_troi_kien_loi",
+  "q_bau_troi_doi_nguyet_thuc"
+ ],
+ "viec": "Đánh lui ba lượt quái của trời cao dưới hai cánh xương; lượt cuối có tinh anh, núp sau đốt đổ khi cần thở.",
+ "su": "Màng cánh rách còn phất phơ như buồm phơi dở. Dưới mỗi đầu ngón, người nuôi diều để lại một cọc buộc dây đã mòn nhẵn.",
+ "moc": {
+  "be": [
+   [23, 1, 27],
+   [12, 1, 25],
+   [34, 1, 25]
+  ],
+  "ruong": [
+   [8, 1, 17],
+   [38, 1, 17]
+  ],
+  "cua": [
+   [23, 1, 44]
+  ]
+ },
+ "kich_thuoc": [47, 28, 45]
+}

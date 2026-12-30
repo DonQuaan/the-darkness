@@ -1,0 +1,9 @@
+{
+ "ma": "nr_no_mau",
+ "ten": "Nợ Máu",
+ "kieu": "nga_re",
+ "mo_ta": "Cược lớn cả trận. Chỉ nhận khi đội còn đủ sức đi tới cùng.",
+ "loi": "Thắng trận, mỗi người nhận 3 Than Hồn và 4 Đồng Ấn Cũ.",
+ "hai": "Từ đợt kế tới hết trận, quái và trùm thêm 20% máu, đánh đau hơn 10%.",
+ "so": {"mau_het": 1.2, "dau_het": 1.1, "thang": 1, "than_hon": 3, "dong_an": 4}
+}

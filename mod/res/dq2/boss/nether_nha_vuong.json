@@ -1,0 +1,88 @@
+{
+ "ma": "nether_nha_vuong",
+ "ten": "Nha Vương Rừng Đỏ",
+ "danh_hieu": "Chúa Đàn Ngà Cổ",
+ "hang": "A",
+ "vung": "nether",
+ "he": "gai",
+ "than": "hoglin",
+ "kieu": "BO",
+ "chi_so": {"mau": 2380, "giap": 10, "chem": 10, "chem_phep": false, "toc_do": 0.29, "co": 2.0, "so_gd": 2, "nghi": 48},
+ "nhip": "du_kich",
+ "rgb": "A1887F",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "bone_block", "lech": 1.8, "cao": -0.9, "co": 0.45},
+  {"khoi": "crimson_fungus", "lech": 0.6, "cao": 0.0, "co": 0.8},
+  {"khoi": "bone_block", "lech": 1.8, "cao": -0.9, "co": 0.45},
+  {"khoi": "crimson_stem", "lech": 0.9, "cao": -0.4, "co": 0.45}
+ ],
+ "chieu": [
+  {
+   "ten": "Húc Gãy Thân",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"lan": 2, "dai": 16, "rong": 1.8, "toc": 1.1},
+   "bao": 30,
+   "dau_hieu": "nó cào chân ba lần, mũi phả khói đỏ, vệt húc kẻ sẵn trên đất"
+  },
+  {"ten": "Hất Nanh", "modun": "do_khien", "gd": 1, "di": false, "st": 12, "so": {"nhat": 1, "cua": 12}, "dau_hieu": "đầu cúi thấp, cặp nanh ngà ánh lên"},
+  {"ten": "Giẫm Rung Rừng", "modun": "song", "gd": 1, "di": false, "st": 9, "so": {"tam": 14, "toc": 0.55, "so": 1}, "dau_hieu": "hai chân trước nhấc cao khỏi mặt đất"},
+  {
+   "ten": "Đàn Đỏ Tràn",
+   "modun": "cao_thap",
+   "gd": 2,
+   "di": true,
+   "st": 11,
+   "so": {"dot": 3, "cao": 1.2},
+   "dau_hieu": "tiếng ủn ỉn dồn từ xa: bụi đỏ sát đất thì nhảy lên, ngang ngực thì cúi xuống"
+  },
+  {
+   "ten": "Đuôi Quật Tung Đất",
+   "modun": "hang_no",
+   "gd": 2,
+   "di": false,
+   "st": 9,
+   "so": {"so": 6, "ban_kinh": 1.8, "cach_tick": 3, "hang": 3},
+   "dau_hieu": "đuôi dựng thẳng, đất nổi thành ba rãnh toé về phía người"
+  },
+  {
+   "ten": "Gầm Gọi Đàn",
+   "modun": "goi_linh",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "song": 500, "khien": 0},
+   "dau_hieu": "nó ngửa cổ lấy hơi, ngực phồng to rồi rống vang khắp rừng đỏ"
+  },
+  {
+   "ten": "Đất Rừng Nứt Ô",
+   "ghep": ["tia_thang", "doi_o"],
+   "cach_tick": 30,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "dau_hieu": "nanh cày đất toả vệt nứt, rồi cả nền chia ô, chỉ ô sáng xanh là chắc"
+  }
+ ],
+ "cach_pha": [{"ma": "du_tuong", "so": {"choang": 100}, "loi": "Đứng trước cột đá hay vách, đợi nó húc thì lách ngang: cặp nanh cắm vào đó là nó choáng."}],
+ "luat_san": [{"ma": "cay_hoi", "so": {"so": 3, "hoi": 0.5}}],
+ "loi": {
+  "ra_mat": [
+   "(Chúa đàn phả một luồng khói đỏ, cào đất ba cái thật sâu.)",
+   "Nấm này đàn ta gặm, đất này đàn ta ủi. Ngươi đòi phần nào?",
+   "Nanh ta mẻ vì bao đứa vác rìu vào rừng. Thêm một đứa nữa cũng vậy."
+  ],
+  "doi_pha": ["(Nó rống một hơi dài, khắp rừng đỏ có tiếng đàn con đáp lại.)"],
+  "thua": ["(Chúa đàn khuỵu gối, đặt cặp nanh xuống đất như nhường lối.)", "Đàn ơi, rừng còn rộng. Đi đi, đừng quay lại tìm ta."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Nanh Đỏ Cổ Thú",
+ "y_tuong": "Chúa đàn lợn rừng đỏ húc, hất, giẫm và gọi đàn. Da quá dày để đối đầu lâu, nên người chơi đứng trước cột đá dụ nó húc vào cho choáng, và liệu chừng cây hồi kẻo nó cũng được chữa lành.",
+ "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì đàn lợn rừng kéo tới",
+ "meo": "Đứng trước cột đá hay vách cho nó húc rồi lách ngang để nó choáng, và đừng để nó đứng cạnh cây hồi."
+}

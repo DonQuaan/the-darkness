@@ -1,0 +1,43 @@
+{
+ "ma": "n02_1",
+ "ten": "Mí Trời Hé Mở",
+ "mat_bang": "n02",
+ "bien_the": 1,
+ "vung": "bau_troi",
+ "kieu": "hiem",
+ "tham_so": {
+  "dang": "tron",
+  "mi": "mot",
+  "ban_kinh": 13,
+  "rong": 0,
+  "lech": 0,
+  "sau": 8,
+  "vong": 0.83,
+  "cao_mi": 22,
+  "khep": 0.55,
+  "so_be": 1,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_bau_troi_vong_dieu_dut_day",
+  "q_bau_troi_nhen_to_suong",
+  "q_bau_troi_den_troi_oan"
+ ],
+ "viec": "Xuống lòng mắt: đứng giữ vòng sáng giữa con ngươi đủ chín mươi giây, hoặc cầm ấn cũ chạy ra cửa trong sáu mươi giây; mắc kẹt thì leo thang tắt ở vách đông nam.",
+ "su": "Cuối lối xoắn còn một chiếc ghế xếp mở sẵn, ngửa về phía bầu trời. Sổ ghi giờ mây bay dừng giữa trang, bút vẫn gác ngang dòng.",
+ "moc": {
+  "be": [
+   [17, 1, 17]
+  ],
+  "ruong": [
+   [4, 1, 8],
+   [2, 1, 23]
+  ],
+  "cua": [
+   [17, 9, 34]
+  ]
+ },
+ "kich_thuoc": [35, 36, 35],
+ "chim": 8
+}

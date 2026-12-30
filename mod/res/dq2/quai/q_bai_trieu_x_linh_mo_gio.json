@@ -1,0 +1,18 @@
+{
+ "ma": "q_bai_trieu_x_linh_mo_gio",
+ "ten": "Lính Già Giữ Mộ Gió",
+ "loai": "trung_lap",
+ "vung": "bai_trieu",
+ "he": "tich",
+ "than": "skeleton",
+ "chi_so": {"mau": 40, "danh": 6, "danh_phep": false, "toc": 0.9, "co": 1.0},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.03}}, {"ma": "nem_vat", "so": {"tam": 12, "st": 5, "nhip": 70}}],
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Nắm Hương Ướt", "Thẻ Bài Mờ Chữ"],
+ "y_tuong": "Ông đứng giữ mấy nấm mộ không có người nằm và để yên cho ai đi vòng, còn đã lỡ tay đánh thì phải chạy hẳn khỏi khu mộ hoặc nấp tường vì đá ông ném bay theo đường cong.",
+ "diem_yeu": "Ông không rời khu mộ đi xa, lùi đủ xa là thoát.",
+ "noi_gap": "Gò cát có những nấm đất nhỏ quay mặt ra biển.",
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "55504A"}}
+}

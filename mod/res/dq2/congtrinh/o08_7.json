@@ -1,0 +1,43 @@
+{
+ "ma": "o08_7",
+ "ten": "Đầu Lâu Nuốt Đuốc",
+ "mat_bang": "o08",
+ "bien_the": 7,
+ "vung": "long_dat",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "dau_lau",
+  "do_cong": 0,
+  "so_suon": 3,
+  "huong_dau": "south",
+  "cao": 26,
+  "rong": 12,
+  "so_be": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_long_dat_phu_da_phien",
+  "q_long_dat_tho_xay_cam",
+  "q_long_dat_cai_nguc_sat",
+  "q_long_dat_trung_giu_mach"
+ ],
+ "viec": "Bước vào miệng đầu lâu, đốt đủ bốn bệ lửa để boss của lòng đất tỉnh giấc; hạ xong ba ngày game sau mới gọi lại.",
+ "su": "Thợ mỏ đào trúng cái đầu này rồi dựng lều ngay trong miệng. Cuốc chim còn cắm giữa hai chiếc nanh, bên bốn đế đuốc cháy dở.",
+ "moc": {
+  "be": [
+   [17, 1, 19],
+   [25, 1, 19],
+   [17, 1, 33],
+   [25, 1, 33]
+  ],
+  "ruong": [
+   [2, 1, 31],
+   [40, 1, 18]
+  ],
+  "cua": [
+   [21, 1, 46]
+  ]
+ },
+ "kich_thuoc": [43, 37, 47]
+}

@@ -1,0 +1,10 @@
+{
+ "ma": "qn_manh_thien_dang",
+ "ten": "Mảnh Thiên Đăng",
+ "kieu": "quan_nhu",
+ "nhom": "nguyen_lieu",
+ "bieu_tuong": "minecraft:amethyst_shard",
+ "mo_ta": "1 Mảnh Thiên Đăng, mỗi ngày chỉ một mảnh. Đắt, nên phải cân giữa gom công cho nó và mua đồ trận để leo tầng cao hơn.",
+ "so": {"gia": 130, "tran_ngay": 1},
+ "nhan": {"nl:manh_thien_dang": 1}
+}

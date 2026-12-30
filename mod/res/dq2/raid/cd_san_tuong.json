@@ -1,0 +1,8 @@
+{
+ "ma": "cd_san_tuong",
+ "ten": "Săn Tướng Ẩn",
+ "kieu": "chien_dich",
+ "mo_ta": "Ba tướng trà trộn trong bầy, vài giây mới lộ dấu một lần và mỗi đợt một kiểu dấu. Nhìn cho ra rồi hãy đánh: mỗi tên lính ngã oan lại hồi máu cho cả ba.",
+ "luat": "Tìm và hạ đủ ba tướng ẩn là qua đợt, hạ nhầm lính thì tướng hồi máu.",
+ "so": {"tuong": 3, "cho": 5, "nhip_lo": 4, "mau": 1.8, "mau_them": 0.3, "hoi": 0.06, "hong": 3, "phat": 1.12}
+}

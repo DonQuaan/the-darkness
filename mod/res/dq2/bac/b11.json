@@ -1,0 +1,20 @@
+{
+ "ma": "b11",
+ "so": 11,
+ "ten": "Rạng Đông",
+ "gay": 2.39,
+ "thu": 1.83,
+ "mo": "đánh mạnh hơn, chịu đòn tốt hơn",
+ "gia": {
+  "tro_canh": 2150,
+  "than_hon": 52,
+  "trang_su": 105,
+  "manh_thien_dang": 52,
+  "sap_rang_dong": 26
+ },
+ "dieu_kien": {
+  "vat_chung": 13,
+  "boss_hang": "S"
+ },
+ "mo_ta": "Đem tro, sử cũ và sáp về lò, mỗi boss hạng S hạ được là một bước gần bình minh."
+}

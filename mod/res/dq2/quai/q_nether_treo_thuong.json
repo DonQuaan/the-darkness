@@ -1,0 +1,18 @@
+{
+ "ma": "q_nether_treo_thuong",
+ "ten": "Kẻ Treo Thưởng",
+ "loai": "thu_dich",
+ "vung": "nether",
+ "he": "huyet",
+ "than": "piglin",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 0.97, "co": 1.06},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 5, "den": 11}}, {"ma": "nem_vat", "so": {"st": 5, "tam": 12, "nhip": 100}}, {"ma": "goi_bay", "so": {"so": 2, "nhip": 500, "mau": 0.5}}],
+ "mac": {"HEAD": {"mon": "golden_helmet"}, "CHEST": {"mon": "golden_chestplate"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Dấu Vàng Truy Nã", "Thịt Muối Đỏ"],
+ "y_tuong": "Nó đứng xa, khựng lại giơ đồ rồi ném xuống chỗ bạn đứng; bước khỏi vòng hạt là tránh được. Máu còn một nửa thì nó đứng hô gọi thêm đồng loại tới giúp.",
+ "diem_yeu": "Đứng sát chân thì nó không ném được, và hạ nó lúc đang hô thì không con nào tới.",
+ "noi_gap": "Rừng đỏ thẫm, đi cùng các toán đi săn, hay gặp ở rìa rừng."
+}

@@ -1,0 +1,40 @@
+{
+ "ma": "b08_6",
+ "ten": "Cổng Bánh Răng Ngủ",
+ "mat_bang": "b08",
+ "bien_the": 6,
+ "vung": "co_may",
+ "kieu": "o_quai",
+ "tham_so": {
+  "so_cong": 1,
+  "xep": "banh",
+  "nua_ho": 10,
+  "cao_cong": 23,
+  "so_be": 3,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_co_may_tran_mon_tuong",
+  "q_co_may_dinh_oc",
+  "q_co_may_tho_han",
+  "q_co_may_moc_xich"
+ ],
+ "viec": "Trụ qua ba lượt cỗ máy thức giấc quanh ba bệ, lượt cuối có một con tinh anh. Nhà máy phía tây có gác xép để tránh đòn và nhìn cả sân.",
+ "su": "Vành răng khổng lồ đã ngừng quay giữa chừng, một chiếc mỏ lết còn nằm dưới gác xép. Người thợ cất phần tốt nhất trên cao, xa tầm dầu văng.",
+ "moc": {
+  "be": [
+   [17, 2, 20],
+   [29, 2, 20],
+   [23, 2, 4]
+  ],
+  "ruong": [
+   [2, 6, 5],
+   [42, 1, 10]
+  ],
+  "cua": [
+   [23, 1, 28]
+  ]
+ },
+ "kich_thuoc": [45, 28, 29]
+}

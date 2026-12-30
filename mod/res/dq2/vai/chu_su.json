@@ -1,0 +1,31 @@
+{
+ "ma": "chu_su",
+ "ten": "Chú Sư",
+ "nhom": "công phép",
+ "lop": "dq2vai.VaiChuSu",
+ "y": "Sát thương nằm trong câu chú chứ không trong tay đánh: mỗi chiêu là một lần chọn chỗ đứng, lửa chặn đường quái, sương mua thêm vài giây cho cả đội.",
+ "gay": 1.32,
+ "chiu": 1.06,
+ "ban_cong": 0.035,
+ "ban_song": 0.03,
+ "mot_minh": { "gay": 1.03, "chiu": 0.9 },
+ "tay_phu": "sách chú",
+ "nhanh": { "a": "Lửa Cấm", "b": "Sương Cấm" },
+ "noi_tai": { "ten": "Dư Âm", "mo_ta": "Dùng liền hai chiêu cùng hệ thì chiêu sau mạnh thêm 8 %, dồn tới 24 %, giữ được 20 giây. Đổi từ lửa sang sương hay ngược lại thì dư âm nổ quanh con quái trúng đầu tiên, bằng 40 % đòn." },
+ "chieu": [
+  { "ma": "lua_cam", "ten": "Lửa Cấm", "nhanh": "a", "hoi": 180, "mo_ta": "Vạch một vệt lửa dài 9 khối trước mặt, cháy 4 giây. Quái đứng trong đó suốt thì ăn tổng 180 % đòn. Bạn bước vào vệt thì chính bạn cũng cháy." },
+  { "ma": "suong_cam", "ten": "Sương Cấm", "nhanh": "b", "hoi": 200, "mo_ta": "Bung sương 5 khối quanh mình: 110 % đòn, quái chậm một nửa trong 3 giây, quái thường đóng băng 1 giây. Boss không bị đóng băng và chỉ chậm chừng ba phần tư giây. Sương dập luôn lửa trên bạn và đồng đội đứng trong đó." }
+ ],
+ "tuyet_ky": { "ten": "Khai Thiên", "mo_ta": "Đứng niệm 3 giây rồi gọi thiên thạch rộng 6 khối xuống chỗ đang nhìn, 420 % đòn. Bước đi, cất trượng hoặc mất quá 8 % máu là đứt niệm và mất luôn vạch. Trước bậc VIII thiên thạch rộng 4 khối, 300 % đòn." },
+ "vach": { "danh": 2, "bi_danh": 3 },
+ "loi_dung": [
+  { "ten": "Kẻ Phóng Hoả", "nhanh": "a", "do": "Giáp nhẹ, phép Khiên Hồn", "khi": "Quái kéo tới từng đợt đông, vạch lửa ngang đường chúng chạy" },
+  { "ten": "Sương Giá", "nhanh": "b", "do": "Phép Toạ Thiền", "khi": "Trận kéo dài hoặc đội không có ai giữ chân đám lính của boss" },
+  { "ten": "Song Chú", "nhanh": "hop", "do": "Phép Toạ Thiền và Bước Hoa", "khi": "Đã quen tay, đi một mình: xen lửa với sương để dư âm nổ liên tục" }
+ ],
+ "meo": [
+  "Đánh boss gọi lính thì để dành Sương Cấm: cả đám lính đứng hình một lúc, đội rảnh tay dồn vào boss.",
+  "Trong ba giây niệm Khai Thiên, chân đứng yên nhưng mắt cứ xoay theo boss. Vòng sáng dưới đất cho biết thiên thạch sẽ rơi ở đâu.",
+  "Đi một mình thì Sương Cấm trước, niệm Khai Thiên ngay sau đó, và đừng niệm khi còn quái đang giương cung."
+ ]
+}

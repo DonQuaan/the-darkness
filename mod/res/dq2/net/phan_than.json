@@ -1,0 +1,18 @@
+{
+ "ma": "phan_than",
+ "ten": "phân thân",
+ "lop": "dq2quai.NetPhanThan",
+ "so": {
+  "so": {
+   "mac": 2.0,
+   "tu": 1.0,
+   "den": 3.0
+  },
+  "mau": {
+   "mac": 0.35,
+   "tu": 0.2,
+   "den": 0.6
+  }
+ },
+ "mo_ta": "Nửa máu thì tách thành các con nhỏ."
+}

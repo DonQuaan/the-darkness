@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "the-darkness",
-  "version": "1.6.0",
+  "version": "2.0.0",
   "name": "The Darkness",
   "description": "Core mod of The Darkness mod pack: bosses, raids, shared projects, ready-made farms, large chests, gear balance and server optimisation. One jar for both the server and the client; each side only runs its own part.",
   "authors": ["Nguyễn Vũ Đông Quân"],
@@ -9,13 +9,13 @@
   "license": "PolyForm-Noncommercial-1.0.0",
   "icon": "assets/the-darkness/icon.png",
   "environment": "*",
-  "provides": ["dqchung", "dqboss", "dqraid", "dqmay", "dqduan", "dqquai", "dqruong", "dqcanbang", "dqtoiuu", "quantri", "duongham", "dqkhu", "dqlinh", "dqmaiam", "dqcosu", "dqcuudao"],
+  "provides": ["dqchung", "dqboss", "dqraid", "dqmay", "dqduan", "dqquai", "dqruong", "dqcanbang", "dqtoiuu", "quantri", "duongham", "dqkhu", "dqlinh", "dqmaiam", "dqcosu", "dqcuudao", "dq2"],
   "entrypoints": {
     "main": ["dqchung.NenChung", "dqcanbang.DqCanBang", "dqruong.DqRuong"],
     "server": ["dqchung.DqChung", "dqboss.DqBoss", "dqraid.DqRaid", "dqmay.DqMay", "dqduan.DqDuan", "dqquai.DqQuai", "dqtoiuu.DqToiUu", "quantri.Bridge", "quantri.LuatChoi"],
     "client": ["duongham.DqClient", "dqruong.RuongClient"]
   },
-  "mixins": ["dqchung.mixins.json", "dqboss.mixins.json", "dqraid.mixins.json", "dqmay.mixins.json", "dqquai.mixins.json", "dqcanbang.mixins.json", "dqtoiuu.mixins.json", "quantri.mixins.json", "duongham.mixins.json"],
+  "mixins": ["dqchung.mixins.json", "dqboss.mixins.json", "dqraid.mixins.json", "dqmay.mixins.json", "dqquai.mixins.json", "dqcanbang.mixins.json", "dqtoiuu.mixins.json", "quantri.mixins.json", "duongham.mixins.json", "dq2.mixins.json"],
   "depends": { "minecraft": "26.4.1", "fabricloader": ">=0.19", "fabric-api": "*", "mcendgame": "*" },
   "recommends": { "hardcorerevival": "*", "waystones": "*", "lootr": "*", "zombifiedplayer": "*" }
 }

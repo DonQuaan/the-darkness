@@ -1,0 +1,14 @@
+{
+ "ma": "cuoc_moc_minh",
+ "ten": "Cuốc Móc Mình",
+ "loai": "congcu",
+ "bac": 3,
+ "he": "trieu",
+ "nen": "stone_pickaxe",
+ "hinh": "",
+ "toc_dao": 6,
+ "ben": 800,
+ "dong": [{"ma": "moc_minh", "so": {}}],
+ "mo_ta": ["Chuột phải vào khối ở xa để móc và kéo mình tới; ngồi xuống giữa đường thì buông.", "Hạ Người Gác Vọng Lâu mới nhận được cuốc này, dùng để vượt đoạn đá dốc."],
+ "nguon": {"boss": "bai_trieu_gac_mat_hieu"}
+}

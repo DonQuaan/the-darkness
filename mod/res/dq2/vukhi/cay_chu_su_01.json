@@ -1,0 +1,18 @@
+{
+ "ma": "cay_chu_su_01",
+ "ten": "Quyền Trượng Tro Nguội",
+ "loai": "cay",
+ "vai": "chu_su",
+ "bac": 1,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "echo_shard",
+ "hinh": "magicalscepter:scepter",
+ "danh": 6.7,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "vung_he", "so": {"ban_kinh": 2.5, "he": 0.175, "lau": 65, "hoi": 250}}],
+ "mo_ta": ["Cây gậy gỗ khắc chữ đã phai. Niệm chậm, để ý vùng đất sáng lên trước khi phép nổ."],
+ "nguon": {"lo_ren": ""}
+}

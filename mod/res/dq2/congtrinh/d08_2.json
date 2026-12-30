@@ -1,0 +1,40 @@
+{
+ "ma": "d08_2",
+ "ten": "Kho Chép Ba Vòm Đáy Sâu",
+ "mat_bang": "d08",
+ "bien_the": 2,
+ "vung": "bien_sau",
+ "kieu": "di_tich",
+ "tham_so": {
+  "so_do": "chum",
+  "khuc_gay": 2,
+  "hoc": 4,
+  "thap": 0,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_bien_sau_ho_ve_den",
+  "q_bien_sau_lua_lan_tinh",
+  "q_bien_sau_ca_phong"
+ ],
+ "viec": "Thắp đủ bốn ngọn đèn ở ba đầu nhánh và dưới vòm lớn theo đúng thứ tự. Ngọn đang sáng sẽ chỉ đường tới ngọn kế.",
+ "su": "Ba cái nghiên mực đã khô nằm ở ba đầu hầm, quay miệng về vòm giữa. Thủ thư xưa thắp đèn đầu, nhìn khói nghiêng về đâu thì đếm bước đi về đó.",
+ "moc": {
+  "be": [
+   [21, 1, 2],
+   [2, 1, 21],
+   [40, 1, 21],
+   [24, 1, 24]
+  ],
+  "ruong": [
+   [11, 1, 18],
+   [29, 1, 24]
+  ],
+  "cua": [
+   [21, 4, 39]
+  ]
+ },
+ "kich_thuoc": [43, 17, 40],
+ "chim": 3
+}

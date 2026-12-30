@@ -1,0 +1,16 @@
+{
+ "ma": "thuong_theo_vai_dong_gop",
+ "cc": "CC-076",
+ "ten": "Thưởng theo vai đóng góp",
+ "nhom": "Boss",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcThuongTheoVaiDongGop",
+ "so": {
+  "co_ban": 4,
+  "them": 8,
+  "san": 0.1,
+  "tran_tro": 40
+ },
+ "mo_ta": "Hạ boss thì nhận Tro Canh theo phần bạn gánh nhiều nhất: sát thương, đỡ đòn, chữa và cứu, hoặc khống chế. Ai gánh từ 10 % một phần là có.",
+ "cach_choi": "Chọn việc hợp với mình khi đánh boss: đứng trước giơ khiên, ném thuốc chữa, kéo bạn gục dậy hay làm boss chậm đều được tính, không cần đánh đau nhất."
+}

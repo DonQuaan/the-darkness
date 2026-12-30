@@ -2,10 +2,14 @@
   "required": true,
   "package": "quantri.mixin",
   "compatibilityLevel": "JAVA_25",
+  "mixins": ["BaseSpawnerMixin", "StructureSetMixin", "StructureTemplateManagerMixin", "TrialSpawnerMixin"],
   "server": [
-    "AbstractVillagerAccessor", "CayLenhMixin", "LenhNguoiChoiMixin", "GioiHanLenhMixin", "SinhChunkThucMixin", "PlayerListAccessor", "AnvilMenuMixin", "BaseSpawnerMixin", "ContainerMenuMixin", "CrafterBlockMixin", "GrindstoneMenuMixin", "HanChoMixin", "NoiKetMixin", "HoiSinhMixin", "ItemCombinerMenuMixin", "ItemMixin",
-    "LivingEntityMixin", "LuuNenMixin", "McEndgameDamageMixin", "NoiseColumnMixin", "PlayerListMixin", "ServerLoginAccessor", "OpCommandMixin", "DeOpCommandsMixin", "DedicatedPlayerListMixin", "RepairItemRecipeMixin", "ResultSlotAccessor", "RuneforgedGiantMixin", "RuneforgedHealthMixin", "ServerPlayerMixin", "StructureSetMixin", "StructureTemplateManagerMixin", "SurfaceExtensionsMixin", "TrialSpawnerMixin", "TuLuuMixin",
-    "VungBaoVeCongMixin", "VungBaoVeLevelMixin", "VungBaoVeLuatMixin", "VungBaoVeMutantMixin", "VungBaoVeNoMixin", "VungBaoVeThienThachMixin", "VungBaoVeTickMixin", "CayTienDoMixin"
+    "AbstractVillagerAccessor", "CayLenhMixin", "LenhNguoiChoiMixin", "GioiHanLenhMixin", "SinhChunkThucMixin", "PlayerListAccessor", "AnvilMenuMixin", "ContainerMenuMixin", "CrafterBlockMixin", "GrindstoneMenuMixin", "HoiSinhMixin", "ItemCombinerMenuMixin", "ItemMixin",
+    "LivingEntityMixin", "LuuNenMixin", "McEndgameDamageMixin", "NoiseColumnMixin", "PlayerListMixin", "ServerLoginAccessor", "OpCommandMixin", "DeOpCommandsMixin", "DedicatedPlayerListMixin", "RepairItemRecipeMixin", "ResultSlotAccessor", "RuneforgedGiantMixin", "RuneforgedHealthMixin", "ServerPlayerMixin", "SurfaceExtensionsMixin",
+    "VungBaoVeCongMixin", "VungBaoVeLevelMixin", "VungBaoVeLuatMixin", "VungBaoVeMutantMixin", "VungBaoVeNoMixin", "VungBaoVeThienThachMixin", "VungBaoVeTickMixin", "CayTienDoMixin",
+    "HanChoMixin",
+    "NoiKetMixin",
+    "TuLuuMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }

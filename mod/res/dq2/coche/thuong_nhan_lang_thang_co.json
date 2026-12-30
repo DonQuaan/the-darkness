@@ -1,0 +1,25 @@
+{
+ "ma": "thuong_nhan_lang_thang_co",
+ "cc": "CC-133",
+ "ten": "Thương nhân lang thang có hàng theo tiến độ",
+ "nhom": "Kinh tế và giao thương",
+ "loai": "du_lieu",
+ "lop": "dq2coche.CcThuongNhanLangThangCo",
+ "so": {
+  "ti_le": 0.25, "chac": 5, "o_lai": 9600,
+  "hang": [
+   { "mon": "minecraft:name_tag", "ten": "Thẻ tên", "sl": 1, "gia": 8, "ton": 2, "boss": 0 },
+   { "mon": "minecraft:experience_bottle", "ten": "Bình kinh nghiệm", "sl": 8, "gia": 6, "ton": 3, "boss": 0 },
+   { "mon": "minecraft:ender_pearl", "ten": "Ngọc Ender", "sl": 4, "gia": 10, "ton": 2, "boss": 1 },
+   { "mon": "minecraft:golden_carrot", "ten": "Cà rốt vàng", "sl": 12, "gia": 8, "ton": 3, "boss": 1 },
+   { "mon": "minecraft:nautilus_shell", "ten": "Vỏ ốc anh vũ", "sl": 1, "gia": 10, "ton": 3, "boss": 3 },
+   { "mon": "minecraft:ghast_tear", "ten": "Nước mắt Ghast", "sl": 2, "gia": 12, "ton": 2, "boss": 3 },
+   { "mon": "minecraft:shulker_shell", "ten": "Vỏ Shulker", "sl": 2, "gia": 28, "ton": 2, "boss": 6 },
+   { "mon": "minecraft:heart_of_the_sea", "ten": "Trái tim của biển", "sl": 1, "gia": 32, "ton": 1, "boss": 6 },
+   { "mon": "minecraft:totem_of_undying", "ten": "Vật tổ bất tử", "sl": 1, "gia": 48, "ton": 1, "boss": 10 },
+   { "mon": "minecraft:echo_shard", "ten": "Mảnh vọng âm", "sl": 4, "gia": 40, "ton": 1, "boss": 10 }
+  ]
+ },
+ "mo_ta": "Mỗi sáng trong game có 25 % một thương nhân ghé gần chỗ hồi sinh của một người trong nhóm (lâu nhất 5 sáng là tới), ở lại 8 phút. Hàng mở thêm theo số boss khác nhau nhóm đã hạ, mỗi lượt chỉ có vài phần.",
+ "cach_choi": "Khi có tin thương nhân ghé thì tới toạ độ đó, bấm chuột phải vào người bán để đổi ngọc lục bảo lấy hàng trước khi người đó đi. Hạ thêm boss để có hàng hiếm."
+}

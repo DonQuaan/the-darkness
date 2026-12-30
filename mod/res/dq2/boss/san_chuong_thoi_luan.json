@@ -1,0 +1,134 @@
+{
+ "ma": "san_chuong_thoi_luan",
+ "ten": "Thời Luân Cổ Chung",
+ "danh_hieu": "Chiếc Đồng Hồ Của Thế Giới",
+ "hang": "A",
+ "vung": "san_chuong",
+ "he": "gai",
+ "than": "iron_golem",
+ "kieu": "BO",
+ "chi_so": {"mau": 2460, "giap": 13, "chem": 11, "chem_phep": false, "toc_do": 0.18, "co": 4, "so_gd": 3, "nghi": 60},
+ "nhip": "phong_thu",
+ "rgb": "7DBE94",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "bell", "lech": 0, "cao": 0.1, "co": 2},
+  {"khoi": "gold_block", "lech": 4, "cao": -4.6, "co": 1.3},
+  {"khoi": "oxidized_cut_copper", "lech": 4, "cao": -4.6, "co": 1.1},
+  {"khoi": "copper_block", "lech": 4, "cao": -4.6, "co": 1.1},
+  {"khoi": "oxidized_cut_copper", "lech": 4, "cao": -4.6, "co": 1.1},
+  {"khoi": "gold_block", "lech": 4, "cao": -4.6, "co": 1.3},
+  {"khoi": "oxidized_cut_copper", "lech": 4, "cao": -4.6, "co": 1.1},
+  {"khoi": "copper_block", "lech": 4, "cao": -4.6, "co": 1.1},
+  {"khoi": "oxidized_cut_copper", "lech": 4, "cao": -4.6, "co": 1.1}
+ ],
+ "chieu": [
+  {
+   "ten": "Kim Quét",
+   "modun": "tia_xoay",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 2, "dai": 22, "lau": 160, "do": 1.8},
+   "bao": 34,
+   "dau_hieu": "hai vệt sáng vươn ra từ chân nó như hai kim đồng hồ, chấm trắng chạy trước báo chiều quay"
+  },
+  {
+   "ten": "Điểm Canh",
+   "modun": "an_toan",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"so": 1, "ban_kinh": 4},
+   "bao": 60,
+   "rgb": "F2C14E",
+   "dau_hieu": "chuông ngân một hồi, cả mặt sân sắp nổ, chỉ vòng sáng ở canh vừa được gọi là đứng yên được"
+  },
+  {
+   "ten": "Cát Chảy",
+   "modun": "vung",
+   "gd": 1,
+   "di": true,
+   "st": 3,
+   "so": {"so": 3, "ban_kinh": 4, "lau": 180, "nhip": 10},
+   "bao": 40,
+   "rgb": "E3C77A",
+   "hieu_ung": "slowness:40:1",
+   "dau_hieu": "vòng cát hiện dưới chân người và ngay bên cạnh, dứt tiếng báo thì lún xuống và nằm lại rất lâu"
+  },
+  {
+   "ten": "Quả Lắc",
+   "ghep": ["theo_nhip", "lao"],
+   "cach_tick": 100,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "dau_hieu": "chữ BƯỚC và ĐỨNG thay nhau hiện theo tiếng chuông, tiếng trống; dứt nhịp thì một vệt kẻ sẵn chỉ hướng cả khối đồng văng tới"
+  },
+  {
+   "ten": "Lùi Một Khắc",
+   "modun": "guong_nguoi",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"lau": 100, "ban_kinh": 3, "keo": 0.3},
+   "bao": 50,
+   "dau_hieu": "một cái bóng của bạn hiện ở phía bên kia sân, chép đúng từng bước, cạnh nó là vòng cùng màu đang hút nó vào"
+  },
+  {
+   "ten": "Đứng Kim",
+   "modun": "ban_loat",
+   "gd": 2,
+   "di": false,
+   "st": 9,
+   "so": {"so": 7, "toc": 1.1, "dot": 2, "xoe": 70},
+   "bao": 50,
+   "dau_hieu": "tiếng tích tắc dồn lại, những đường bay kẻ sẵn xoè ra như nan quạt, đợt sau lệch khe với đợt trước"
+  },
+  {
+   "ten": "Nợ Thời Gian",
+   "modun": "mam_hoi_mau",
+   "gd": 3,
+   "di": true,
+   "st": 0,
+   "so": {"so": 2, "mau": 14, "hoi": 0.0045, "lau": 240},
+   "bao": 36,
+   "dau_hieu": "mấy cái mầm nhú lên đứng yên quanh chuông, mỗi mầm nối một tia sáng bơm máu về cho nó"
+  },
+  {
+   "ten": "Vọng Ảnh",
+   "modun": "hien_sau_lung",
+   "gd": 3,
+   "di": false,
+   "st": 12,
+   "so": {"lan": 3, "tam": 4.5},
+   "bao": 32,
+   "dau_hieu": "cả quả chuông tan vào khói, rồi một đám khói khác dày dần ngay sau lưng bạn"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "can_du",
+   "so": {"so": 2, "giu": 60, "choang": 100},
+   "loi": "Bình cát có hai chốt, là hai ô viền vàng dưới sân. Đè cả hai cùng lúc và giữ ba giây thì chuông đứng máy; thiếu người thì đẩy khối đe vào."
+  }
+ ],
+ "luat_san": [{"ma": "troi_dem", "so": {"nhip": 1000, "lau": 300}}],
+ "loi": {
+  "ra_mat": [
+   "Cổng đóng đúng giờ. Các ngươi đã trễ.",
+   "Đến sớm cũng là sai giờ. Đứng yên trong vạch.",
+   "Cổ Chung đếm phần giờ còn lại của ngươi. Ít lắm.",
+   "Mỗi bước thừa, Cổ Chung trừ một khắc."
+  ],
+  "doi_pha": ["Quả lắc đã lên dây. Bước cho đúng tiếng, kẻo Cổ Chung ghi sổ.", "Các ngươi nợ giờ. Cổ Chung thu lại, từng giọt một."],
+  "thua": ["Chuông nứt, giờ vẫn trôi. Các ngươi thắng được một khắc thôi.", "Hết ca gác. Ghi vào sổ: kẻ trễ giờ, về trước Cổ Chung."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Đồng Hồ Cát Thời Luân",
+ "y_tuong": "Sân đấu là mặt đồng hồ và boss là người gác giờ. Người chơi chạy theo chiều kim, chuông gọi canh nào thì tới canh ấy, bước và dừng theo tiếng tích tắc, rồi chia nhau đè hai chốt bình cát cho cả cỗ máy đứng im.",
+ "noi_gap": "Sân boss vùng Sân Chuông: đốt đủ bốn bệ lửa, tới lượt thì cỗ đồng hồ già tự lên dây",
+ "meo": "Đứng gần nó mà chạy theo chiều kim quét, thấy vòng sáng thì nhảy vào; hai ô viền vàng hiện ra thì giữ cả hai đủ ba giây, đi một mình thì đẩy khối đe vào một ô rồi đứng ô kia."
+}

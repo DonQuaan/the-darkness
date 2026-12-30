@@ -1,0 +1,18 @@
+{
+ "ma": "q_bien_sau_lua_lan_tinh",
+ "ten": "Đốm Lân Tinh",
+ "loai": "thu_dich",
+ "vung": "bien_sau",
+ "he": "tro",
+ "than": "vex",
+ "chi_so": {"mau": 36, "danh": 7, "danh_phep": false, "toc": 0.9, "co": 0.98},
+ "net": [{"ma": "so_sang", "so": {"muc": 8, "chiu": 1.3}}, {"ma": "lao_toi", "so": {"tam": 8, "luc": 0.9, "nhip": 120}}, {"ma": "theo_dan", "so": {"ban_kinh": 8, "gay": 0.05}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Tro Lân Tinh"],
+ "y_tuong": "Ma trơi xanh lao thẳng vào người theo đàn, con nào ở gần con khác đánh mạnh hơn. Đứng trong vùng đèn sáng thì chúng dạt ra và yếu đi, nên thắp đèn quanh chỗ đứng để tách chúng khỏi đàn rồi đánh từng con lạc đàn.",
+ "diem_yeu": "Chúng yếu đi trong vùng sáng và dạt ra xa đèn.",
+ "noi_gap": "Boong tàu đắm nổi trên mặt nước vào đêm không trăng."
+}

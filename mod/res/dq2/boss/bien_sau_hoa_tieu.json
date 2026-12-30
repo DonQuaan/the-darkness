@@ -1,0 +1,78 @@
+{
+ "ma": "bien_sau_hoa_tieu",
+ "ten": "Hoa Tiêu Băng Giá",
+ "danh_hieu": "Kẻ Tin Vào Một Hướng",
+ "hang": "B",
+ "vung": "bien_sau",
+ "he": "suong",
+ "than": "stray",
+ "kieu": "BO",
+ "chi_so": {"mau": 950, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.23, "co": 1.5, "so_gd": 2, "nghi": 66},
+ "nhip": "phong_thu",
+ "rgb": "B3E5FC",
+ "thanh": "WHITE",
+ "mac": {
+  "HEAD": {"mon": "leather_helmet", "nhuom": "1A3A5C", "vien": ["gold", "coast"]},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "B3E5FC", "vien": ["gold", "coast"]},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "1A3A5C"},
+  "FEET": {"mon": "leather_boots", "nhuom": "1A3A5C"},
+  "MAINHAND": {"mon": "bow"},
+  "OFFHAND": {"mon": "compass"}
+ },
+ "trang_suc": [
+  {"khoi": "blue_ice", "lech": 0.9, "cao": 0.35, "co": 0.3},
+  {"khoi": "gold_block", "lech": 1.2, "cao": -0.3, "co": 0.18},
+  {"khoi": "red_concrete", "lech": 1.2, "cao": -0.3, "co": 0.18}
+ ],
+ "chieu": [
+  {
+   "ten": "Loạt Tên Theo Kim",
+   "modun": "ban_loat",
+   "gd": 1,
+   "di": false,
+   "st": 7,
+   "so": {"so": 5, "toc": 1.0, "dot": 2, "xoe": 60},
+   "dau_hieu": "Kim la bàn sáng, dây cung căng hai lần liền"
+  },
+  {"ten": "Gió Hướng Kim", "modun": "cuong_phong", "gd": 1, "di": false, "st": 6, "so": {"lau": 80, "luc": 0.4}, "dau_hieu": "Tuyết trên boong trôi đều về một phía"},
+  {
+   "ten": "Xoay Kim",
+   "modun": "day_troi",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 1, "mau": 3, "lau": 80},
+   "dau_hieu": "Hắn gạt kim la bàn, một vòng xích băng hiện quanh cổ chân"
+  },
+  {
+   "ten": "Mặt Băng Nứt",
+   "modun": "hang_no",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 9, "cach_tick": 3, "hang": 3, "ban_kinh": 1.5},
+   "dau_hieu": "Vạch trắng chạy ngoằn ngoèo từ chân hắn tới chân người"
+  },
+  {
+   "ten": "Thuỷ Thủ Giữ Vành",
+   "modun": "mam_hoi_mau",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 2, "mau": 8, "lau": 240},
+   "dau_hieu": "Hai tay áo băng vẫy bên mạn tàu, mầm đội hoa nhú lên rồi nối tia hồi máu vào hắn"
+  }
+ ],
+ "cach_pha": [{"ma": "can_du", "so": {"so": 2, "giu": 40, "choang": 80}, "loi": "Đè cả hai đầu kim cùng lúc để khoá la bàn. Đi một mình thì đẩy khối đe vào một đầu."}],
+ "luat_san": [{"ma": "gio_thoi", "so": {"nhip": 340, "luc": 0.025}}],
+ "loi": {
+  "ra_mat": ["Kim chỉ đâu, ta theo đó. Nó đang chỉ vào ngươi.", "Bốn mươi ngày kẹt trong băng, ta chưa lệch một vạch nào.", "Gió đổi thì kim đổi. Người đổi ý thì chết cóng."],
+  "doi_pha": ["Lệch hướng rồi! Thuỷ thủ, giữ vành lái cho ta!"],
+  "thua": ["Kim đứng yên rồi. Vậy bến là ở đây.", "Ghi vào hải trình: hôm nay hoa tiêu đi lạc."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "La Bàn Đóng Băng",
+ "y_tuong": "Hoa tiêu chỉ tin mặt la bàn giữa boong: gió đổi theo kim, tên bắn theo loạt. Người chơi đè cả hai đầu kim để khoá la bàn làm hắn mất phương hướng.",
+ "noi_gap": "Sân boss vùng Biển Sâu trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đứng lên cả hai ô ở hai đầu kim. Gió quét thì ngồi thấp xuống."
+}

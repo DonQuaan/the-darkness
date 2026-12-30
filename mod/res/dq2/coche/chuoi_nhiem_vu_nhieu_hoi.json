@@ -1,0 +1,22 @@
+{
+ "ma": "chuoi_nhiem_vu_nhieu_hoi",
+ "cc": "CC-135",
+ "ten": "Chuỗi nhiệm vụ nhiều hồi",
+ "nhom": "Kinh tế và giao thương",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcChuoiNhiemVuNhieuHoi",
+ "so": { "tran_ren": 3 },
+ "hoi": {
+  "mo": { "ten": "Hồi 1: Đèn tắt dưới hầm", "loi": "Khế Sử nhờ bạn dọn lối xuống hầm, nơi ngọn đèn đầu tiên đã tắt.", "vung": "long_dat", "can": 10, "toi": ["lua", "bang"] },
+  "lua": { "ten": "Hồi 2: Tro trên cát", "nut": "Theo dấu tro nóng ra hoang mạc", "loi": "Tro còn ấm vương khắp cát. Kẻ lấy lửa đã đi qua đây.", "vung": "sa_mac", "can": 12, "toi": ["lua2"] },
+  "lua2": { "ten": "Hồi 3: Lò dưới đất đỏ", "loi": "Ngọn lửa bị cướp đang cháy trong một lò dưới Hoả Ngục.", "vung": "nether", "can": 15,
+   "vat": { "mon": "minecraft:totem_of_undying", "ten": "Tim Đèn Khế Sử" },
+   "cong_thuc": { "ten": "Tôi than hồn", "gia": [{ "mon": "minecraft:blaze_powder", "so": 8, "ten": "bột quỷ lửa" }, { "mon": "minecraft:gold_ingot", "so": 8, "ten": "thỏi vàng" }], "duoc": { "mon": "nl:than_hon", "so": 1 } } },
+  "bang": { "ten": "Hồi 2: Sương trên đỉnh", "nut": "Theo vệt sương lên núi tuyết", "loi": "Sương lạnh đọng thành vệt kéo lên núi. Có ai đó đã ôm đèn đi.", "vung": "nui_bang", "can": 12, "toi": ["bang2"] },
+  "bang2": { "ten": "Hồi 3: Rừng nuốt tiếng", "loi": "Vệt sương mất hút giữa rừng cây và đầm lầy. Rừng tối về đêm không tính.", "vung": "rung_dam", "can": 15,
+   "vat": { "mon": "minecraft:enchanted_golden_apple", "ten": "Trái Sương Khế Sử" },
+   "cong_thuc": { "ten": "Ướp sương thành trang sử", "gia": [{ "mon": "minecraft:book", "so": 4, "ten": "quyển sách" }, { "mon": "minecraft:amethyst_shard", "so": 8, "ten": "mảnh thạch anh tím" }], "duoc": { "mon": "nl:trang_su", "so": 1 } } }
+ },
+ "mo_ta": "Chuỗi ba hồi hạ quái qua nhiều vùng, rẽ đôi sau hồi đầu. Trọn một nhánh được một thánh vật và học một công thức riêng, đi lại từ đầu để lấy nhánh kia.",
+ "cach_choi": "Mở trang trong Sổ Thắp Đêm và bấm Bắt đầu. Tới đúng vùng của hồi đang làm mà hạ quái, gặp ngã rẽ thì chọn đường ngay trên trang."
+}

@@ -1,0 +1,41 @@
+{
+ "ma": "o11_3",
+ "ten": "Lồng Sườn Hư Không",
+ "mat_bang": "o11",
+ "bien_the": 3,
+ "vung": "the_end",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "suon",
+  "ban_kinh": 20,
+  "cao": 22,
+  "so_cua": 4,
+  "manh_vo": 9,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_the_end_linh_gac_cong",
+  "q_the_end_de_suc_nang",
+  "q_the_end_ke_go_cau",
+  "q_the_end_dan_mot_nho"
+ ],
+ "viec": "Đứng giữa lõi đánh lui ba lượt quái của vùng; lượt cuối có tinh anh, dùng trụ gãy làm chỗ chắn.",
+ "su": "Mái đã bay mất, chỉ còn bộ sườn giữ lấy vành đỉnh. Vài mảnh vẫn lơ lửng đúng chỗ cũ, như chờ người lợp nốt rồi mới chịu rơi.",
+ "moc": {
+  "be": [
+   [21, 1, 11],
+   [30, 1, 26],
+   [12, 1, 26]
+  ],
+  "ruong": [
+   [21, 1, 6],
+   [7, 1, 27],
+   [35, 1, 14]
+  ],
+  "cua": [
+   [21, 1, 42]
+  ]
+ },
+ "kich_thuoc": [43, 23, 43]
+}

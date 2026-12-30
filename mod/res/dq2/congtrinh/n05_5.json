@@ -1,0 +1,42 @@
+{
+ "ma": "n05_5",
+ "ten": "Ba Chòm Đước Treo",
+ "mat_bang": "n05",
+ "bien_the": 5,
+ "vung": "bai_trieu",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "ba_cum",
+  "so_re": 3,
+  "noi_vom": true,
+  "ban_kinh": 22,
+  "cao": 14,
+  "so_be": 3,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_bai_trieu_cam_coc",
+  "q_bai_trieu_ganh_trieu",
+  "q_bai_trieu_vo_dau",
+  "q_bai_trieu_thu_pha_cong"
+ ],
+ "viec": "Đánh tan ba lượt quái dưới ba chòm rễ, lượt cuối có một con tinh anh. Lách giữa các chân rễ để không bị vây.",
+ "su": "Nhà trên chòm rễ chỉ còn sàn, lưới phơi vẫn vắt ở chân đước. Ba chiếc thuyền con từng buộc chung một cọc, giờ còn lại mỗi cái nút dây.",
+ "moc": {
+  "be": [
+   [20, 1, 29],
+   [9, 1, 9],
+   [31, 1, 9]
+  ],
+  "ruong": [
+   [6, 1, 6],
+   [34, 1, 6],
+   [24, 1, 31]
+  ],
+  "cua": [
+   [20, 1, 38]
+  ]
+ },
+ "kich_thuoc": [41, 17, 40]
+}

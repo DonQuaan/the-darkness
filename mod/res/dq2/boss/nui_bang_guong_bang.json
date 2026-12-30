@@ -1,0 +1,99 @@
+{
+ "ma": "nui_bang_guong_bang",
+ "ten": "Băng Cơ Ngàn Gương",
+ "danh_hieu": "Người Không Nhớ Mặt Mình",
+ "hang": "A",
+ "vung": "nui_bang",
+ "he": "quang",
+ "than": "illusioner",
+ "kieu": "BO",
+ "chi_so": {"mau": 2450, "giap": 10, "chem": 10, "chem_phep": true, "toc_do": 0.31, "co": 1.8, "so_gd": 2, "nghi": 42},
+ "nhip": "du_kich",
+ "rgb": "FFF59D",
+ "thanh": "YELLOW",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "light_blue_stained_glass", "lech": 1.2, "cao": 0.0, "co": 0.6},
+  {"khoi": "white_stained_glass", "lech": 1.2, "cao": 0.45, "co": 0.45},
+  {"khoi": "glowstone", "lech": 1.5, "cao": 0.25, "co": 0.35},
+  {"khoi": "glass", "lech": 0.9, "cao": -0.35, "co": 0.5}
+ ],
+ "chieu": [
+  {
+   "ten": "Nghìn Bóng",
+   "modun": "phan_than",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"so": 4, "lau": 220},
+   "dau_hieu": "mặt băng mờ hơi, từng bóng của bà bước ra đi vòng quanh sân"
+  },
+  {
+   "ten": "Tia Khúc Xạ",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": true,
+   "st": 7,
+   "so": {"so": 4, "toc": 0.42, "song": 90},
+   "dau_hieu": "bốn khối sáng quay quanh bà, vòng khép dưới chân rồi chúng lao theo"
+  },
+  {
+   "ten": "Sàn Soi",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"ban_kinh": 3, "them": 1, "xa": 5},
+   "dau_hieu": "vòng sáng in dưới chân mỗi người và kế bên, khép dần rồi nổ"
+  },
+  {
+   "ten": "Gương Vỡ Bắn",
+   "modun": "tra_dan",
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "so": {"so": 3, "toc": 0.55, "mau_boss": 0.015},
+   "dau_hieu": "mảnh gương sáng tụ trước ngực bà rồi bay tới, đánh trúng thì nó dội lại"
+  },
+  {
+   "ten": "Ánh Nhìn Đóng Băng",
+   "modun": "quay_mat",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"goc": 50, "lau": 20},
+   "dau_hieu": "bà ngẩng lên, một con mắt lớn hé dần trên đầu"
+  },
+  {
+   "ten": "Tráo Gương",
+   "modun": "xich_keo",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"so": 1, "mau": 2, "luc": 0.45, "lau": 60},
+   "dau_hieu": "bà xoay người, sợi bụi băng vươn dần tới người đứng xa nhất rồi hoá xích"
+  },
+  {
+   "ten": "Tuyệt Chiêu Soi Ngược",
+   "ghep": ["guong_nguoi", "tia_thang"],
+   "cach_tick": 60,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "dau_hieu": "mỗi người thấy một cái bóng chép bước mình, rồi tia sáng toé ra"
+  }
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 3, "mau": 12, "choang": 80}, "loi": "Mấy tế đàn quanh sân đang đỡ đòn cho bà. Đập vỡ hết thì bà mất chỗ dựa mà choáng."}],
+ "luat_san": [{"ma": "o_co", "so": {"o": 4, "nhip": 250}}],
+ "loi": {
+  "ra_mat": ["Ngươi thấy ta, hay chỉ thấy một mảnh vỡ của ta?", "Ta soi nghìn tấm gương mà chẳng nhớ nổi tấm nào đúng.", "Gương mặt ngươi đẹp đấy. Cho ta mượn một lát nhé."],
+  "doi_pha": ["Đừng nhìn ta như người lạ. Chính ta cũng đang nhìn ta như thế."],
+  "thua": ["À... thì ra đây là mặt ta. Trông nó đã mệt từ lâu lắm rồi.", "Đừng lau tấm gương cuối. Để ta còn in lại một chút."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Mảnh Gương Không Tan",
+ "y_tuong": "Người đàn bà quên mặt mình tráo chỗ giữa nghìn bóng, bắn mảnh gương và bắt khách đi ngược với bóng của chính họ. Chỉ bản thật có mảnh sáng xoay quanh; lúc con mắt lớn mở thì phải quay đi.",
+ "noi_gap": "Sân boss vùng Núi Băng trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Chỉ đánh bản có mảnh sáng xoay quanh, mắt lớn mở thì quay mặt đi, và đập vỡ hết tế đàn để bà hết được đỡ đòn."
+}

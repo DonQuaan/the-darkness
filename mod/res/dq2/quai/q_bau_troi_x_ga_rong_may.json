@@ -1,0 +1,18 @@
+{
+ "ma": "q_bau_troi_x_ga_rong_may",
+ "ten": "Gà Rong Mây",
+ "loai": "hien",
+ "vung": "bau_troi",
+ "he": "trieu",
+ "than": "chicken",
+ "chi_so": {"mau": 8, "danh": 0, "danh_phep": false, "toc": 1.2, "co": 1.15},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 5, "den": 9}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "ngay",
+ "thuong": {},
+ "chien_loi_pham": ["Lông Tơ Đẫm Sương", "Vỏ Trứng Xanh Nhạt"],
+ "y_tuong": "Gà thả rông trên núi, hễ bạn sán lại là nó lùi ra, nên đừng đuổi: đứng cách vài bước mà chờ, thỉnh thoảng có quả trứng rơi lại cho bạn nhặt.",
+ "diem_yeu": "Nhát và mỏng manh, đừng để quái lạc tới gần nó.",
+ "noi_gap": "Bãi cỏ thấp trên lưng núi"
+}

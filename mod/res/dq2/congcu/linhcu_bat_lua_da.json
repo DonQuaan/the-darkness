@@ -1,0 +1,14 @@
+{
+ "ma": "linhcu_bat_lua_da",
+ "ten": "Bật Lửa Đá Đánh",
+ "loai": "congcu",
+ "bac": 4,
+ "he": "loi",
+ "nen": "flint_and_steel",
+ "hinh": "",
+ "toc_dao": 7,
+ "ben": 1000,
+ "dong": [{"ma": "den_tam", "so": {"lau": 1200, "hoi": 20}}],
+ "mo_ta": ["Chuột phải để đặt đốm sáng tự tan, không tốn đuốc. Đứng mà bấm TNT, lửa trại, nến là vẫn châm.", "Đèn tạm trong hang giúp thấy quái trước khi chúng kịp lại gần."],
+ "nguon": {"lo_ren": ""}
+}

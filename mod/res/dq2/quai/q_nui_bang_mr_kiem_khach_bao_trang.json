@@ -1,0 +1,27 @@
+{
+ "ma": "q_nui_bang_mr_kiem_khach_bao_trang",
+ "ten": "Kiếm Khách Bão Trắng",
+ "loai": "tinh_anh",
+ "vung": "nui_bang",
+ "he": "suong",
+ "than": "skeleton",
+ "chi_so": {"mau": 82, "danh": 10, "danh_phep": false, "toc": 1.08, "co": 1.25},
+ "net": [
+  {"ma": "tang_hinh", "so": {"lau": 90, "nhip": 180}},
+  {"ma": "lao_toi", "so": {"tam": 11, "luc": 1.3, "nhip": 100}},
+  {"ma": "de_vung", "so": {"ban_kinh": 1.5, "st": 2, "lau": 60}}
+ ],
+ "mac": {
+  "HEAD": {"mon": "chainmail_helmet"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "1F4E79"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "E8F1F8"},
+  "MAINHAND": {"mon": "iron_sword"}
+ },
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Lưỡi Kiếm Sương", "Tua Kiếm Bạc"],
+ "y_tuong": "Thân hắn tan vào gió tuyết, chỉ còn giáp xanh với lưỡi kiếm lơ lửng. Quay lưng vào vách đá, thấy hắn vạch đường lấy đà thì né ngang cho hắn đâm sầm vào đá rồi mới dồn kiếm.",
+ "diem_yeu": "Đâm vào tường thì hắn đứng trơ lâu gấp đôi. Đánh trúng một nhát là hắn hiện hình.",
+ "noi_gap": "Đỉnh trống nơi tuyết bay mù mịt."
+}

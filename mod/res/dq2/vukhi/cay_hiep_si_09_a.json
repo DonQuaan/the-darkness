@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hiep_si_09_a",
+ "ten": "Thệ Kiếm Tinh Hoả",
+ "loai": "cay",
+ "vai": "hiep_si",
+ "bac": 9,
+ "nhanh": "a",
+ "he": "quang",
+ "nen": "netherite_sword",
+ "hinh": "new_ores_26_3_neo:angelite_sword",
+ "danh": 18.2,
+ "toc": 1.6,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "the_thu", "so": {"cua": 14, "he": 1.843, "hoi": 93}}, {"ma": "soi_sang", "so": {"he": 0.284, "lau": 146}}],
+ "mo_ta": ["Lưỡi thiên thạch sáng như sao rơi, chỉ kẻ dám đứng chắn mới được cầm.", "Đòn soi sáng làm mục tiêu lộ rõ, ai cũng biết phải đánh vào đâu."],
+ "nguon": {"lo_ren": "cay_hiep_si_08_a"}
+}

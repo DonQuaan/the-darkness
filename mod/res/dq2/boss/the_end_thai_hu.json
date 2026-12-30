@@ -1,0 +1,133 @@
+{
+ "ma": "the_end_thai_hu",
+ "ten": "Thái Hư Vạn Hình",
+ "danh_hieu": "Đấng Nặn Ra Hình Dạng",
+ "hang": "A",
+ "vung": "the_end",
+ "he": "quang",
+ "than": "ghast",
+ "kieu": "BAY",
+ "chi_so": {"mau": 2410, "giap": 14, "chem": 11.5, "chem_phep": true, "toc_do": 0.24, "co": 2.8, "so_gd": 4, "nghi": 52},
+ "nhip": "doi_pha",
+ "rgb": "DED58A",
+ "thanh": "WHITE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "light_blue_stained_glass", "lech": 6.6, "cao": -5.6, "co": 1.8},
+  {"khoi": "amethyst_block", "lech": 6.6, "cao": -1.6, "co": 1.0},
+  {"khoi": "yellow_stained_glass", "lech": 6.6, "cao": -5.6, "co": 1.8},
+  {"khoi": "amethyst_block", "lech": 6.6, "cao": -9.6, "co": 1.0},
+  {"khoi": "magenta_stained_glass", "lech": 6.6, "cao": -5.6, "co": 1.8},
+  {"khoi": "amethyst_block", "lech": 6.6, "cao": -1.6, "co": 1.0},
+  {"khoi": "white_stained_glass", "lech": 6.6, "cao": -5.6, "co": 1.8},
+  {"khoi": "amethyst_block", "lech": 6.6, "cao": -9.6, "co": 1.0}
+ ],
+ "chieu": [
+  {
+   "ten": "Phép Chiếu",
+   "modun": "an_toan",
+   "gd": 1,
+   "di": false,
+   "st": 10.5,
+   "so": {"so": 3, "ban_kinh": 3},
+   "bao": 60,
+   "dau_hieu": "tiếng chuông rền, cả sân sắp nổ, vài vòng sáng in xuống sân là chỗ đứng được"
+  },
+  {
+   "ten": "Đỉnh Giáng",
+   "modun": "bo_nhao",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"lan": 1, "ban_kinh": 4.5, "dau_dat": 80},
+   "bao": 32,
+   "dau_hieu": "khối vút lên, bóng tròn bám chân một người rồi đổi đỏ và đứng khựng trước cú cắm"
+  },
+  {
+   "ten": "Cạnh Sáng",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"so": 6, "dai": 28, "rong": 1, "xoe": 60},
+   "bao": 40,
+   "dau_hieu": "sáu vệt sáng toả đều từ dưới bụng khối ra khắp sân, càng ra xa khe giữa hai vệt càng rộng"
+  },
+  {
+   "ten": "Mặt Mở",
+   "ghep": ["hut", "goi_linh"],
+   "cach_tick": 70,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "dau_hieu": "khối kéo mọi người về phía dưới bụng rồi nổ, sau đó quái Hư Vô lao ra"
+  },
+  {
+   "ten": "Đối Xứng",
+   "modun": "guong_nguoi",
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "so": {"lau": 120, "ban_kinh": 3, "keo": 0.35},
+   "bao": 50,
+   "dau_hieu": "một cái bóng khối màu đứng đối xứng qua giữa sân, bước y theo bạn, cạnh nó có vòng hút bóng"
+  },
+  {
+   "ten": "Cắt Lát",
+   "ghep": ["tia_thang", "trong_luc"],
+   "cach_tick": 36,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 13,
+   "dau_hieu": "ba vệt sáng toả từ khối rạch qua sân, ngay sau đó những ô nặng ghì chân mở ra"
+  },
+  {
+   "ten": "Dồn Về Lõi",
+   "ghep": ["trong_luc", "vanh_khuyen"],
+   "cach_tick": 80,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 14,
+   "dau_hieu": "những ô nặng ghì chân mở quanh một người rồi một vành sáng rộng quanh khối sắp nổ, chỉ dưới bụng khối còn yên"
+  },
+  {
+   "ten": "Khép Hình",
+   "modun": "he_khien",
+   "gd": 3,
+   "di": false,
+   "st": 0,
+   "so": {"so": 3, "lau": 260},
+   "bao": 60,
+   "dau_hieu": "vài hộ vệ khiên phát sáng hiện quanh khối (đi một mình thì hai), còn đứa nào thì khối chưa ăn đòn, lâu quá chúng tự tan"
+  },
+  {
+   "ten": "Khép Lòng",
+   "modun": "vanh_khuyen",
+   "gd": 4,
+   "di": false,
+   "st": 11.5,
+   "so": {"trong": 6, "ngoai": 22},
+   "bao": 54,
+   "dau_hieu": "một vành sáng rộng quanh khối co dần lại, chỉ khoảng ngay dưới lõi còn yên"
+  }
+ ],
+ "cach_pha": [{"ma": "im_lang", "so": {"lau": 100, "choang": 100}, "loi": "Thỉnh thoảng Thái Hư lặng đi lắng nghe. Lúc ấy cả đội ngừng đánh, im đủ lâu là nó hẫng đà choáng váng!"}],
+ "luat_san": [{"ma": "lang_troi", "so": {"so": 6, "toc": 0.05}}],
+ "loi": {
+  "ra_mat": [
+   "Thái Hư nặn ra khoảng trống trước. Các ngươi là phần thừa.",
+   "Tròn thì lăn, vuông thì đứng. Các ngươi là hình gì mà cứ chạy mãi?",
+   "Đừng ngại. Góc vụng nào Thái Hư cũng gọt được."
+  ],
+  "doi_pha": ["Tám mặt nhìn chưa đủ. Thái Hư thêm bốn.", "Hai mươi mặt, mặt nào cũng thấy các ngươi lệch.", "Giờ Thái Hư khép lại. Chỉ còn dưới cái lõi là chỗ cho các ngươi."],
+  "thua": ["Thái Hư thu về một điểm. Mọi hình đều bắt đầu từ đó.", "Hoá ra góc thừa cũng chống được một hình. Thái Hư sẽ nhớ."]
+ },
+ "thuong": {"manh_thien_dang": 3, "than_hon": 5, "tro_canh": 38},
+ "ky_vat": "Điểm Khởi Hình",
+ "y_tuong": "Khối đa diện hoàn hảo đánh qua bốn giai đoạn, lần cuối dồn mọi người vào dưới lõi. Người chơi nghĩ bằng hình: đứng trong vòng chiếu, lọt vào khe giữa các cạnh, lái bóng đối xứng, hạ hộ vệ giữ khiên và biết dừng tay đúng lúc khối lắng nghe.",
+ "noi_gap": "Sân boss vùng Hư Vô: đốt đủ bốn bệ lửa, tới lượt thì khối nhiều mặt hiện ra giữa trời",
+ "meo": "Thấy chữ «Nó đang nghe» thì dừng tay cho tới khi nó hẫng; hộ vệ khiên hiện ra thì hạ chúng trước."
+}

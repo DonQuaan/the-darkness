@@ -6,6 +6,9 @@ import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 import java.util.function.LongConsumer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 /** Sự kiện giữa các mod: mod gây ra gọi hàm phát, mod quan tâm đăng ký nghe. Chỉ gọi trên luồng game. */
 public final class SuKien {
@@ -16,6 +19,9 @@ public final class SuKien {
 		void nghe(String maBoss, Set<UUID> duCong, Set<UUID> lanDau, boolean trongRaid);
 	}
 
+	/** Nơi một con boss vừa ngã. */
+	public record NoiHa(ServerLevel w, Vec3 cho) {}
+
 	public interface DoiRaid {
 		void nghe(TrangThaiRaid cu, TrangThaiRaid moi);
 	}
@@ -25,6 +31,7 @@ public final class SuKien {
 	private static final List<DoiRaid> RAID = new CopyOnWriteArrayList<>();
 	private static final List<LongConsumer> SANG_NGAY = new CopyOnWriteArrayList<>();
 	private static TrangThaiRaid raid = TrangThaiRaid.NGU;
+	private static @Nullable NoiHa noiHa;
 
 	private SuKien() {}
 
@@ -56,6 +63,22 @@ public final class SuKien {
 	/** Boss gọi khi một boss bị hạ. */
 	public static void bossHa(String maBoss, Set<UUID> duCong, Set<UUID> lanDau, boolean trongRaid) {
 		for (var f : BOSS) chay(() -> f.nghe(maBoss, duCong, lanDau, trongRaid));
+	}
+
+	/** Như trên, kèm nơi boss ngã: trong lúc phát tin, người nghe hỏi noiHa(). */
+	public static void bossHa(String maBoss, Set<UUID> duCong, Set<UUID> lanDau, boolean trongRaid, ServerLevel w, Vec3 cho) {
+		NoiHa cu = noiHa;
+		noiHa = new NoiHa(w, cho);
+		try {
+			bossHa(maBoss, duCong, lanDau, trongRaid);
+		} finally {
+			noiHa = cu;
+		}
+	}
+
+	/** Nơi boss vừa ngã; chỉ có trong lúc đang phát tin hạ boss, null khi bên phát không cho biết. Việc hẹn sang tick sau phải tự giữ lại. */
+	public static @Nullable NoiHa noiHa() {
+		return noiHa;
 	}
 
 	/** Raid gọi mỗi khi đổi trạng thái; trùng trạng thái cũ thì không phát. */

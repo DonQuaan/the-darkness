@@ -1,0 +1,40 @@
+{
+ "ma": "t05_3",
+ "ten": "Trại Nhốt Bánh Răng",
+ "mat_bang": "t05",
+ "bien_the": 3,
+ "vung": "co_may",
+ "kieu": "o_quai",
+ "tham_so": {
+  "so_do": "vuong",
+  "so_o": 8,
+  "mai": "kin",
+  "ban_kinh": 19,
+  "cao_tuong": 5,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_co_may_tuong_rinh_luong",
+  "q_co_may_khoi_loi_hai_the",
+  "q_co_may_no_thu_go",
+  "q_co_may_tran_mon_tuong"
+ ],
+ "viec": "Trụ qua ba lượt máy canh sổng chuồng, lượt cuối có con tinh anh; nấp trong ô mái kín khi bị bắn.",
+ "su": "Cần trục giữa sân còn buông một sợi xích, đầu xích cong như từng bị giật rất mạnh. Trên mái, lối đi của người gác đã mòn thành một vòng.",
+ "moc": {
+  "be": [
+   [11, 1, 19],
+   [27, 1, 19],
+   [19, 1, 11]
+  ],
+  "ruong": [
+   [1, 1, 9],
+   [29, 1, 37]
+  ],
+  "cua": [
+   [19, 1, 38]
+  ]
+ },
+ "kich_thuoc": [39, 20, 39]
+}

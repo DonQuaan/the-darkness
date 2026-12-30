@@ -1,0 +1,22 @@
+{
+ "ma": "doc_san_chuong_luoi_chuong",
+ "ten": "Lưỡi Chuông Câm",
+ "loai": "doc",
+ "vai": "trong_tran",
+ "bac": 10,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "mace",
+ "hinh": "",
+ "danh": 37,
+ "toc": 0.9,
+ "tam": 0,
+ "giap": 2,
+ "dong": [
+  {"ma": "dung_nhip", "so": {"nhip": 20, "cua": 4, "cong": 0.1, "toi_da": 3}},
+  {"ma": "no_lan", "so": {"moi": 3, "he": 0.9, "ban_kinh": 3.5}},
+  {"ma": "dong_cung", "so": {"moi": 9, "lau": 40}}
+ ],
+ "mo_ta": ["Gõ đều mỗi giây một tiếng thì tiếng sau nặng hơn tiếng trước.", "Tiếng thứ ba vang ra quanh chỗ đánh, tiếng thứ chín làm kẻ địch cứng người."],
+ "nguon": {"boss": "san_chuong_chuong_cuoi"}
+}

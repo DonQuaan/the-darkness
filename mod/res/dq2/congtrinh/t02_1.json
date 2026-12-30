@@ -1,0 +1,52 @@
+{
+ "ma": "t02_1",
+ "ten": "Vọng Đài Rụng Chóp",
+ "mat_bang": "t02",
+ "bien_the": 1,
+ "vung": "the_end",
+ "kieu": "o_quai",
+ "tham_so": {
+  "hinh": "tron",
+  "vat": 10,
+  "huong_gay": 20,
+  "xe": 0,
+  "loe": 0,
+  "troi": 7,
+  "quay": 0,
+  "quay_cao": 0,
+  "quay_hinh": "tron",
+  "quay_ho": 0,
+  "quay_thap": 0,
+  "nga": 0,
+  "cau": 0,
+  "thap": [
+   [0, 0, 7, 30]
+  ],
+  "so_be": 3,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_the_end_linh_gac_cong",
+  "q_the_end_ke_go_cau",
+  "q_the_end_phu_keo_mep",
+  "q_the_end_cung_thu_thap_tim"
+ ],
+ "viec": "Đứng ở chân tháp và chống đủ ba lượt quái hư không; lượt cuối có kẻ đầu đàn, tường tháp là chỗ chắn lưng.",
+ "su": "Chóp tháp đã rời khỏi thân mà không chịu rơi. Người lính canh cuối cùng để lại một chiếc đèn còn treo đó, như đang đợi ai lên đến nơi.",
+ "moc": {
+  "be": [
+   [4, 1, 15],
+   [8, 1, 3],
+   [18, 1, 17]
+  ],
+  "ruong": [
+   [11, 18, 5],
+   [11, 1, 6]
+  ],
+  "cua": [
+   [11, 1, 21]
+  ]
+ },
+ "kich_thuoc": [23, 48, 23]
+}

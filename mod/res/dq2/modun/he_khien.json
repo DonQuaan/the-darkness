@@ -1,0 +1,28 @@
+{
+ "ma": "he_khien",
+ "ten": "Hộ vệ khiên",
+ "lop": "dqboss.MdHeKhien",
+ "ne": "phá vật triệu hồi",
+ "vai": "goi",
+ "kieu": [
+  "BO",
+  "BAY",
+  "BOI"
+ ],
+ "bao": 30,
+ "st": 0.0,
+ "phep": false,
+ "so": {
+  "so": {
+   "mac": 2.0,
+   "tu": 1.0,
+   "den": 3.0
+  },
+  "lau": {
+   "mac": 400.0,
+   "tu": 200.0,
+   "den": 600.0
+  }
+ },
+ "mo_ta": "Hộ vệ đứng quanh giữ khiên cho boss."
+}

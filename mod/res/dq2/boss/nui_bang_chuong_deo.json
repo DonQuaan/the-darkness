@@ -1,0 +1,107 @@
+{
+ "ma": "nui_bang_chuong_deo",
+ "ten": "Người Canh Đèo Lặng",
+ "danh_hieu": "Kẻ Giữ Tiếng Núi",
+ "hang": "A",
+ "vung": "nui_bang",
+ "he": "loi",
+ "than": "evoker",
+ "kieu": "BO",
+ "chi_so": {"mau": 2470, "giap": 12, "chem": 10, "chem_phep": true, "toc_do": 0.25, "co": 2.0, "so_gd": 2, "nghi": 66},
+ "nhip": "phong_thu",
+ "rgb": "C5E1A5",
+ "thanh": "YELLOW",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "bell", "lech": 1.1, "cao": 0.2, "co": 0.75},
+  {"khoi": "lightning_rod", "lech": 0.8, "cao": 0.5, "co": 0.45},
+  {"khoi": "soul_lantern", "lech": 0.7, "cao": -0.4, "co": 0.35}
+ ],
+ "chieu": [
+  {
+   "ten": "Chuông Điểm Nhịp",
+   "modun": "theo_nhip",
+   "gd": 1,
+   "di": false,
+   "st": 8,
+   "so": {"nhip": 18, "so": 5},
+   "dau_hieu": "chuông điểm từng phách, vòng vàng dưới chân thì bước, vòng lam thì đứng"
+  },
+  {
+   "ten": "Hồi Chuông Đầu",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"nhat": 3, "cua": 10},
+   "dau_hieu": "lão giơ tay, vạch sáng chỉ đường chém, tiếng chuông reo là lúc giơ khiên"
+  },
+  {
+   "ten": "Băng Treo Rơi",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": true,
+   "st": 9,
+   "so": {"ban_kinh": 2.5, "them": 2, "xa": 7},
+   "dau_hieu": "vòng sáng khép dưới chân từng người và quanh đó, chỗ băng sắp rơi"
+  },
+  {
+   "ten": "Vọng Âm",
+   "modun": "tia_xoay",
+   "gd": 2,
+   "di": false,
+   "st": 7,
+   "so": {"so": 2, "dai": 20, "lau": 120, "do": 1.8},
+   "dau_hieu": "hai vệt tiếng ngân mọc từ chân lão, chấm trắng chạy trước chỉ chiều chúng sẽ quay"
+  },
+  {
+   "ten": "Gió Đèo",
+   "modun": "cuong_phong",
+   "gd": 2,
+   "di": false,
+   "st": 8,
+   "so": {"lau": 60, "luc": 0.45},
+   "dau_hieu": "mây trắng lùa ngang đèo, mũi tên dưới chân chỉ chiều gió sắp thổi"
+  },
+  {
+   "ten": "Gọi Hồn Lữ Khách",
+   "modun": "goi_linh",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "song": 500, "khien": 0},
+   "dau_hieu": "những vòng sáng lập loè quanh lão, kẻ lạc trên đèo sắp bước ra từ đó"
+  },
+  {
+   "ten": "Dây Chuông Níu Khách",
+   "modun": "xich_keo",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"so": 2, "mau": 3, "luc": 0.25, "lau": 90},
+   "dau_hieu": "sợi xích vươn dần từ lão tới những người đứng xa nhất"
+  },
+  {
+   "ten": "Tuyệt Chiêu Hai Hồi",
+   "ghep": ["tia_thang", "song"],
+   "cach_tick": 32,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "dau_hieu": "vệt sáng toả ra trước, liền sau đó một vành sóng lan sát đất"
+  }
+ ],
+ "cach_pha": [{"ma": "im_lang", "so": {"lau": 100, "choang": 100}, "loi": "Lão khum tay nghe thì cả đội thôi đánh. Im đủ lâu lão hẫng chân, lỡ tay thì lão gầm hất văng."}],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 5}}],
+ "loi": {
+  "ra_mat": ["Khẽ thôi. Vách đèo này có tai.", "Chuông cao thì bước, trống trầm thì đứng. Sai một nhịp là trả giá.", "Bao nhiêu khách đã hét ở đây, và tuyết giữ hết họ lại."],
+  "doi_pha": ["Ngươi làm vách rung rồi. Từ giờ chuông sẽ không nghỉ nữa."],
+  "thua": ["Chuông im rồi. Từ nay đèo muốn ồn thì cứ ồn.", "Cầm lấy lưỡi chuông. Người giữ đèo sau ta là ngươi đấy."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Lưỡi Chuông Đồng Lạnh",
+ "y_tuong": "Người canh đèo cấm tiếng động: lão đánh chuông bắt khách bước đúng nhịp, đỡ đúng hồi và nép khi gió đèo thổi. Lúc lão khum tay lắng nghe, ai cũng phải thu tay lại cho tới khi lão hẫng chân.",
+ "noi_gap": "Sân boss vùng Núi Băng trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Chuông cao thì cứ bước, trống trầm thì đứng im, thấy lão khum tay nghe thì dừng đánh hẳn cho lão hẫng chân."
+}

@@ -1,0 +1,9 @@
+{
+ "ma": "nr_nanh_sac",
+ "ten": "Nanh Sắc Xương Giòn",
+ "kieu": "nga_re",
+ "mo_ta": "Bắn từ xa, ra đòn rồi lui. Đứng đổi đòn với chúng là gục.",
+ "loi": "Quái đợt kế ít máu hơn 40%, dọn xong mỗi người nhận 2 Đồng Ấn Cũ và 6 Tro Canh.",
+ "hai": "Quái đợt kế đánh đau hơn 50%.",
+ "so": {"mau": 0.6, "dau": 1.5, "dong_an": 2, "tro_canh": 6}
+}

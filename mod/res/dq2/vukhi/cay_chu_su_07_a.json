@@ -1,0 +1,18 @@
+{
+ "ma": "cay_chu_su_07_a",
+ "ten": "Hoả Trượng Hồn Hoả",
+ "loai": "cay",
+ "vai": "chu_su",
+ "bac": 7,
+ "nhanh": "a",
+ "he": "tro",
+ "nen": "nether_star",
+ "hinh": "magicalscepter:arcane_scepter",
+ "danh": 18.9,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "vung_he", "so": {"ban_kinh": 3.045, "he": 0.257, "lau": 92, "hoi": 195}}, {"ma": "day_set", "so": {"so": 4, "he": 0.514, "tam": 6.614, "nhip": 49}}],
+ "mo_ta": ["Thân trượng nóng như có linh hồn lửa. Dây lửa nối từ mục tiêu này sang mục tiêu khác."],
+ "nguon": {"lo_ren": "cay_chu_su_06"}
+}

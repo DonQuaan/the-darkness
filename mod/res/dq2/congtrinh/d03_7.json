@@ -1,0 +1,53 @@
+{
+ "ma": "d03_7",
+ "ten": "Cầu Cạn Ba Phía Lửa",
+ "mat_bang": "d03",
+ "bien_the": 7,
+ "vung": "nether",
+ "kieu": "o_quai",
+ "tham_so": {
+  "hinh": "chu_u",
+  "co": 17,
+  "cao": 15,
+  "ha": 0,
+  "tang": 2,
+  "so_vom": 9,
+  "dut": [
+   [
+    0,
+    0.62,
+    16,
+    "dau"
+   ]
+  ],
+  "thap": [
+   [-17, -17, 3, 22],
+   [-17, 17, 3, 22]
+  ],
+  "so_be": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nether_linh_canh_tro",
+  "q_nether_giap_si_nung",
+  "q_nether_cung_xuong_lam",
+  "q_nether_loi_da_nong"
+ ],
+ "viec": "Vào sân giữa ba dãy vòm, đánh bại ba lượt quái; núp sau mảng tường đổ khi cần thở.",
+ "su": "Máng từng dẫn nước xuống đây để dập lò, giờ chỉ còn cặn trắng dưới đáy. Trong sân, gáo múc và xích thùng nằm chồng lên khiên cháy sém.",
+ "moc": {
+  "be": [
+   [15, 1, 21],
+   [27, 1, 21],
+   [21, 1, 13]
+  ],
+  "ruong": [
+   [5, 1, 5],
+   [39, 16, 19]
+  ],
+  "cua": [
+   [21, 1, 42]
+  ]
+ },
+ "kich_thuoc": [43, 24, 43]
+}

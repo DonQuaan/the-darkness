@@ -1,0 +1,44 @@
+{
+ "ma": "o02_4",
+ "ten": "Xưởng Kén Bốn Bậc",
+ "mat_bang": "o02",
+ "bien_the": 4,
+ "vung": "co_may",
+ "kieu": "di_tich",
+ "tham_so": {
+  "bo_cuc": "hang",
+  "so_tru": 4,
+  "so_ken": 6,
+  "cao_tru": 17,
+  "ban_kinh": 19,
+  "so_be": 5,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_co_may_nhen_thoi",
+  "q_co_may_dinh_oc",
+  "q_co_may_moc_xich",
+  "q_co_may_day_khoi"
+ ],
+ "viec": "Đọc đủ năm bệ rồi thắp đèn theo đúng thứ tự người thợ ghi: từ thấp lên cao, chỗ cao nhất để sau cùng.",
+ "su": "Thợ xe tơ để lại tờ dặn: thắp đèn dưới đất trước, từ tây sang đông, rồi mới lên cầu thấp, cuối cùng mới tới cầu cao. Làm ngược thì khung cửi kẹt.",
+ "moc": {
+  "be": [
+   [11, 2, 11],
+   [23, 2, 3],
+   [35, 2, 11],
+   [11, 11, 8],
+   [35, 25, 6]
+  ],
+  "ruong": [
+   [35, 25, 9],
+   [20, 2, 11]
+  ],
+  "cua": [
+   [23, 2, 15]
+  ]
+ },
+ "kich_thuoc": [47, 42, 16],
+ "chim": 1
+}

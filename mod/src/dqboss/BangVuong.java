@@ -165,12 +165,13 @@ final class BangVuong {
 		List<Vec3> c = new ArrayList<>();
 		rg.vong = c;
 		rg.tatVong = -1;
-		return i -> {
+		List<Entity> vet = new ArrayList<>();
+		return Mau.coVet(t, vet, i -> {
 			if (i == 0) {
 				int so = Math.max(2, (t.gan.size() + 1) / 2) + (dang == 1 ? 1 : 0);
 				for (int k = 0; k < so; k++) c.add(choTron(t, t.gan.get(k % t.gan.size()), c, xaNhau));
 				if (dang == 1) rg.tatVong = t.rnd.nextInt(so);
-				for (int k = 0; k < c.size(); k++) Ve.tranPhap(t, c.get(k), r, LUA, k == rg.tatVong ? tatLuc : bao + 1);
+				for (int k = 0; k < c.size(); k++) vet.addAll(Ve.phapGiu(t, c.get(k), r, LUA, k == rg.tatVong ? tatLuc : bao + 1));
 				for (ServerPlayer p : t.gan) p.sendOverlayMessage(Component.literal("Bão tuyết sắp ập tới! Chạy vào vòng lửa ấm!").withStyle(ChatFormatting.BOLD, ChatFormatting.RED));
 				Ve.am(t.w, t.boss.position(), SoundEvents.BELL_RESONATE, 3, 0.6);
 			}
@@ -192,7 +193,7 @@ final class BangVuong {
 			}
 			if (i == bao) for (ServerPlayer p : List.copyOf(t.gan)) if (!trongLua(t, c, rg.tatVong, r, p)) tuyetTrung(t, p);
 			return i < bao + 1;
-		};
+		});
 	}
 
 	private static boolean trongLua(Tran t, List<Vec3> c, int bo, double r, ServerPlayer p) {
@@ -301,6 +302,12 @@ final class BangVuong {
 				}
 				if (d0 == 2 && t.tho(THO_DOI + t.thoThem(), null)) dauDoi(t);
 				return false;
+			}
+
+			@Override
+			public void dut() {
+				tien.dut();
+				if (lui != null) lui.dut();
 			}
 		};
 	}
@@ -545,13 +552,13 @@ final class BangVuong {
 			p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 32, 6), t.boss);
 			p.setTicksFrozen(p.getTicksRequiredToFreeze() + 60);
 		});
-		return i -> {
+		return Mau.coDut(i -> {
 			// tiếng thuỷ tinh ngân: dấu của vòng thật
 			if (i == 0) Ve.am(t.w, t.boss.position(), SoundEvents.AMETHYST_BLOCK_CHIME, 3, 1.3);
 			if (henGio && i < bao && i % 2 == 0) for (Vec3 x : tam)
 				Ve.duong(t.w, Ve.bui(TRANG, 0.9), x.add(0, 0.2, 0), x.add(Mau.xoayNgang(new Vec3(0, 0, 1.9), -360.0 * i / bao)).add(0, 0.2, 0), 0.3);
 			return no.tick(i);
-		};
+		}, no::dut);
 	}
 
 	/** Đòn giả Mẫu Đối Chứng: nửa vành xanh, một tiếng gõ khô, tắt ở nhịp 16. Chỉ vẽ. */
@@ -604,6 +611,7 @@ final class BangVuong {
 		// [số lính đã ra, số lính đã vỡ]
 		int[] dem = new int[2];
 		List<Vec3> cho = new ArrayList<>();
+		List<Entity> vet = new ArrayList<>();
 		Chieu.Dien goi = Mau.goi(t, so, 24, 0xE1F5FE, !nn ? null : () -> {
 			Vec3 giua = Vec3.ZERO;
 			for (ServerPlayer p : t.gan) giua = giua.add(p.position().scale(1.0 / t.gan.size()));
@@ -616,7 +624,7 @@ final class BangVuong {
 				Vec3 x = Mau.nen(t, giua.add(Mau.xoayNgang(new Vec3(4, 0, 0), goc + 360.0 * i / so)));
 				cho.add(t.w.noCollision(EntityTypes.ZOMBIE.getSpawnAABB(x.x, x.y + 0.05, x.z)) ? x : t.boss.position());
 			}
-			if (!tu) Ve.tranPhap(t, Mau.nen(t, giua), 5, TRANG, Math.max(t.baoItNhat(), 24));
+			if (!tu) vet.addAll(Ve.phapGiu(t, Mau.nen(t, giua), 5, TRANG, Math.max(t.baoItNhat(), 24)));
 			else Ve.vo(t.w, t.boss.position(), Blocks.GLASS, 3, 0.5);
 			return cho;
 		}, (i, c) -> {
@@ -625,12 +633,15 @@ final class BangVuong {
 			});
 			if (m != null) dem[0]++;
 		});
-		if (!tu) return goi;
+		if (!tu) return Mau.coDut(goi, () -> {
+			goi.dut();
+			vet.forEach(t::boVat);
+		});
 		int bao = Math.max(t.baoItNhat(), 24);
-		return i -> {
+		return Mau.coDut(i -> {
 			if (i < bao && i % 4 == 0) for (Vec3 c : rieng(t).choTuong) Ve.hat(t.w, ParticleTypes.END_ROD, c.add(0, 1, 0), 8, 0.25, 0.6, 0.25, 0.02);
 			return goi.tick(i);
-		};
+		}, goi::dut);
 	}
 
 	// ---------- Khoảng thở ----------

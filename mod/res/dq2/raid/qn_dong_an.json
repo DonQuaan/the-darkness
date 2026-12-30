@@ -1,0 +1,10 @@
+{
+ "ma": "qn_dong_an",
+ "ten": "Túi Đồng Ấn",
+ "kieu": "quan_nhu",
+ "nhom": "nguyen_lieu",
+ "bieu_tuong": "minecraft:copper_ingot",
+ "mo_ta": "3 Đồng Ấn Cũ. Món đồ đang chờ đúng thứ này mà bạn chưa muốn đi mò rương công trình thì lấy túi này.",
+ "so": {"gia": 40, "tran_ngay": 2},
+ "nhan": {"nl:dong_an": 3}
+}

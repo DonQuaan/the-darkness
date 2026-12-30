@@ -1,0 +1,37 @@
+{
+ "ma": "b08_1",
+ "ten": "Ba Cửa Tiễn Đưa",
+ "mat_bang": "b08",
+ "bien_the": 1,
+ "vung": "nghia_dia",
+ "kieu": "hiem",
+ "tham_so": {
+  "so_cong": 3,
+  "xep": "hang",
+  "nua_ho": 3,
+  "cao_cong": 21,
+  "so_be": 1,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nghia_dia_linh_xep_thuan",
+  "q_nghia_dia_muon_den",
+  "q_nghia_dia_trap_khoi"
+ ],
+ "viec": "Qua cổng thứ hai: giữ vòng sáng trong mộ thất đủ chín mươi giây, hoặc cầm ấn cũ chạy ra cửa trong sáu mươi giây. Bị vây thì lùi sát cột hoặc thoát qua lỗ sập bên hông.",
+ "su": "Đôi ủng cũ xếp ngay ngắn dưới cổng đầu, mũi quay vào trong. Qua cổng thứ ba không còn đôi nào quay mũi ra ngoài.",
+ "moc": {
+  "be": [
+   [11, 1, 11]
+  ],
+  "ruong": [
+   [4, 1, 5],
+   [18, 1, 5]
+  ],
+  "cua": [
+   [11, 1, 41]
+  ]
+ },
+ "kich_thuoc": [23, 27, 42]
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_anh_sat_09_b",
+ "ten": "Đao Tinh Hoả",
+ "loai": "cay",
+ "vai": "anh_sat",
+ "bac": 9,
+ "nhanh": "b",
+ "he": "huyet",
+ "nen": "netherite_sword",
+ "hinh": "svm_ep:katana_demon",
+ "danh": 20.8,
+ "toc": 1.4,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dam_lung", "so": {"he": 0.73}}, {"ma": "ket_lieu", "so": {"nguong": 0.273, "he": 0.63}}],
+ "mo_ta": ["Đao tinh hoả đỏ rực như mắt quỷ, đâm vào kẻ sắp gục thì nở ra một vệt đỏ."],
+ "nguon": {"lo_ren": "cay_anh_sat_08_b"}
+}

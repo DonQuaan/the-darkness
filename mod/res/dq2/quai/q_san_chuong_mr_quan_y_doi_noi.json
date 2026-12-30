@@ -1,0 +1,18 @@
+{
+ "ma": "q_san_chuong_mr_quan_y_doi_noi",
+ "ten": "Quân Y Đội Nồi",
+ "loai": "thu_dich",
+ "vung": "san_chuong",
+ "he": "suong",
+ "than": "husk",
+ "chi_so": {"mau": 34, "danh": 4, "danh_phep": false, "toc": 0.9, "co": 1.02},
+ "net": [{"ma": "chua_ban", "so": {"ban_kinh": 11, "hoi": 0.1, "nhip": 90}}, {"ma": "giap_truoc", "so": {"chiu": 0.25, "goc": 80}}],
+ "mac": {"HEAD": {"mon": "iron_helmet"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "E6E1CF"}, "MAINHAND": {"mon": "bowl"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Nồi Thuốc Móp", "Nẹp Tre"],
+ "y_tuong": "Lão đội nồi sắt, mặt trước đỡ đòn rất kỹ, còn đồng đội thì được lão múc thuốc hồi từng mảng máu lớn. Cài sẵn mũi tên, lão vừa múc là bắn để cắt thuốc; muốn hạ hẳn thì đi vòng ra hông.",
+ "diem_yeu": "Chỉ một đòn sượt qua lúc lão đang múc là hỏng lần chữa. Đòn tay của lão rất nhẹ.",
+ "noi_gap": "Phía sau hàng quân, gần các lều băng bó."
+}

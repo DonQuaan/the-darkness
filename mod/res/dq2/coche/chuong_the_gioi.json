@@ -1,0 +1,22 @@
+{
+ "ma": "chuong_the_gioi",
+ "cc": "CC-173",
+ "ten": "Chương thế giới",
+ "nhom": "Tiến trình và danh hiệu",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcChuongTheGioi",
+ "so": {
+  "quai_gio": 80,
+  "san_gio": 3,
+  "nghi_giay": 300,
+  "chuong": [
+   { "ten": "Tro còn ấm", "truyen": "Bếp trong những ngôi nhà hoang vẫn còn ấm. Bù nhìn đứng canh thay chủ, và chúng không chịu rời đi.", "vung": "phe_tich", "loai": "q_phe_tich_bu_nhin_qua", "boss": 1, "quai": 60, "thuong": 2 },
+   { "ten": "Rừng nghe chuông", "truyen": "Trong rừng tối, tơ giăng đầy chuông cỏ. Ai chạm vào chuông là có thứ nghe thấy.", "vung": "rung_dam", "loai": "q_rung_dam_chang_chuong", "boss": 2, "quai": 120, "thuong": 3 },
+   { "ten": "Triều rút", "truyen": "Nước rút để lộ những hàng cọc mới đóng. Có kẻ đang rào bãi, không cho ai quay về.", "vung": "bai_trieu", "loai": "q_bai_trieu_cam_coc", "boss": 3, "quai": 180, "thuong": 4 },
+   { "ten": "Cát vùi tên", "truyen": "Gió lật cát, lộ ra hàng vò gốm không còn đọc được tên. Lính canh vẫn ném đuổi người lạ.", "vung": "sa_mac", "loai": "q_sa_mac_binh_dat_nung", "boss": 4, "quai": 260, "thuong": 5 },
+   { "ten": "Dưới lòng mỏ", "truyen": "Sâu dưới hầm, những phu chống lò vẫn giữ trần cho một ca làm đã tan từ lâu.", "vung": "long_dat", "loai": "q_long_dat_chong_lo", "boss": 6, "quai": 360, "thuong": 6 }
+  ]
+ },
+ "mo_ta": "Cả server hạ boss và quái để khép từng chương truyện. Chương nào khép thì mở quái săn riêng ở một vùng và thưởng Trang Sử Rách cho mọi người, vào muộn vẫn nhận được.",
+ "cach_choi": "Mở trang Chương thế giới trong Sổ Thắp Đêm xem còn thiếu gì. Khi chương đã khép, tới đúng vùng ghi trên trang rồi bấm Gọi quái, hạ nó lấy Đồng Ấn Cũ (tối đa 3 mỗi giờ chơi)."
+}

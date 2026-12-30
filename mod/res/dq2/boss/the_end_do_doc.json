@@ -1,0 +1,108 @@
+{
+ "ma": "the_end_do_doc",
+ "ten": "Thuyền Chủ Buồm Câm",
+ "danh_hieu": "Người Lái Qua Trời Gãy",
+ "hang": "A",
+ "vung": "the_end",
+ "he": "loi",
+ "than": "wither_skeleton",
+ "kieu": "BO",
+ "chi_so": {"mau": 2350, "giap": 10, "chem": 10, "chem_phep": false, "toc_do": 0.3, "co": 2.1, "so_gd": 2, "nghi": 44},
+ "nhip": "du_kich",
+ "rgb": "C5E1A5",
+ "thanh": "YELLOW",
+ "mac": {
+  "HEAD": {"mon": "copper_helmet"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "C5E1A5"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "C5E1A5"},
+  "MAINHAND": {"mon": "iron_spear"}
+ },
+ "trang_suc": [
+  {"khoi": "white_wool", "lech": 1.2, "cao": -0.9, "co": 0.85},
+  {"khoi": "lightning_rod", "lech": 1.1, "cao": -1.6, "co": 0.75},
+  {"khoi": "lantern", "lech": 1.1, "cao": -2.4, "co": 0.55},
+  {"khoi": "white_wool", "lech": 1.2, "cao": -0.9, "co": 0.85}
+ ],
+ "chieu": [
+  {
+   "ten": "Pháo Mạn Thuyền",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 10.0,
+   "so": {"ban_kinh": 3, "them": 2, "xa": 7},
+   "dau_hieu": "vòng ngắm hiện dưới chân từng người rồi khép lại"
+  },
+  {
+   "ten": "Gió Ngược Buồm",
+   "modun": "cuong_phong",
+   "gd": 1,
+   "di": false,
+   "st": 8.0,
+   "so": {"lau": 50, "luc": 0.55},
+   "dau_hieu": "mây trắng bay ngang sân, mũi tên dưới chân chỉ hướng gió sắp thổi"
+  },
+  {
+   "ten": "Sóng Neo",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 11.0,
+   "so": {"so": 2, "toc": 0.65, "cach": 14},
+   "dau_hieu": "một vòng sáng khép vào chân nó rồi sóng vàng sát đất lan ra"
+  },
+  {
+   "ten": "Lệnh Đổ Bộ",
+   "modun": "goi_linh",
+   "gd": 2,
+   "di": true,
+   "st": 0.0,
+   "so": {"so": 3, "song": 500},
+   "dau_hieu": "vòng trận vàng hiện quanh nó, rồi quân đổ bộ chui ra từ đó"
+  },
+  {
+   "ten": "Móc Lôi",
+   "modun": "xich_keo",
+   "gd": 2,
+   "di": false,
+   "st": 11.0,
+   "so": {"so": 2, "mau": 3, "luc": 0.45, "lau": 70},
+   "dau_hieu": "dây sáng vươn từ nó tới người đứng xa, vòng dưới chân người ấy khép lại"
+  },
+  {
+   "ten": "Dằn Boong",
+   "modun": "trong_luc",
+   "gd": 2,
+   "di": false,
+   "st": 10.0,
+   "so": {"ban_kinh": 4.5, "lau": 46, "nang": 0},
+   "dau_hieu": "ba quầng tím sẫm mở ra trên sân, bên trong có mũi tên chỉ xuống"
+  },
+  {
+   "ten": "Loạt Mạn Trái",
+   "ghep": ["hang_no", "doi_o"],
+   "cach_tick": 28,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11.0,
+   "dau_hieu": "một dãy vòng nổ chạy từ nó tới người, rồi sàn chia ô: đứng vào ô xanh"
+  }
+ ],
+ "cach_pha": [{"ma": "dut_xich", "so": {"so": 3, "mau": 4, "choang": 80}, "loi": "Dây néo buồm đang giữ nó đứng vững. Chém đứt mắt xích giữa mỗi dây là nó ngã lăn!"}],
+ "luat_san": [{"ma": "gio_thoi", "so": {"nhip": 340, "luc": 0.03}}],
+ "loi": {
+  "ra_mat": [
+   "Thuyền nhổ neo từ trước khi ngươi ra đời. Không có bến trả khách.",
+   "Gió trên này không tự thổi. Ta bắt nó thổi.",
+   "Lên boong rồi thì làm thuỷ thủ, không thì làm đồ dằn khoang."
+  ],
+  "doi_pha": ["Kéo hết buồm! Chuyến này ta đâm thẳng vào chỗ trời gãy."],
+  "thua": ["Hạ buồm... lần đầu ta nghe nó rũ xuống.", "Cầm la bàn đi. Nó vẫn chỉ về nơi ta không tới được."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "La Bàn Trời Gãy",
+ "y_tuong": "Trận trên boong thuyền End đang trôi: gió đổi chiều liên tục đẩy người đi, pháo và mỏ neo ép đổi chỗ, còn chỗ yếu là mấy dây néo đang giữ thuyền chủ đứng vững.",
+ "noi_gap": "Sân boss vùng Hư Vô: đốt đủ bốn bệ lửa, tới lượt thì thuyền chủ lên sân",
+ "meo": "Nhảy qua sóng neo, ngồi thấp khi buồm căng gió, và nửa sau trận chém đứt hết dây néo cho nó ngã."
+}

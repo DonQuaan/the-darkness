@@ -1,0 +1,18 @@
+{
+ "ma": "q_rung_dam_mr_ga_dap_dap",
+ "ten": "Gã Đắp Đập Lỳ Lợm",
+ "loai": "thu_dich",
+ "vung": "rung_dam",
+ "he": "trieu",
+ "than": "zombie",
+ "chi_so": {"mau": 34, "danh": 6, "danh_phep": false, "toc": 0.95, "co": 1.12},
+ "net": [{"ma": "dung_tuong", "so": {"dai": 4, "lau": 110, "nhip": 200}}, {"ma": "lao_toi", "so": {"tam": 10, "luc": 1.2, "nhip": 120}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "8A5A2B"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "1F8A8A"}, "MAINHAND": {"mon": "wooden_shovel"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Cọc Đập Ngấm Nước", "Nắm Đất Sét Đầm"],
+ "y_tuong": "Gã dựng một bờ đá xanh sau lưng bạn rồi rống lấy đà húc tới, ai quen chân lùi lại sẽ dính lưng vào bờ. Thấy vệt hạt phía sau thì lách sang bên, đứng nép sát bờ chờ đường lao vạch ra, rồi tránh đi cho gã tự tông vào công mình vừa đắp.",
+ "diem_yeu": "Tông vào tường, kể cả bờ gã vừa đắp, là đứng đơ hai giây, hở cả người.",
+ "noi_gap": "Bờ lạch và những vũng nước đọng trong rừng đầm."
+}

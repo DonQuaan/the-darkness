@@ -1,0 +1,58 @@
+{
+ "ma": "t08_3",
+ "ten": "Gò Tướng Bảy Cạnh",
+ "mat_bang": "t08",
+ "bien_the": 3,
+ "vung": "nghia_dia",
+ "kieu": "o_quai",
+ "tham_so": {
+  "canh": 7,
+  "xoay": 90,
+  "ban_kinh": 22,
+  "lom": 0.76,
+  "vong": [
+   [
+    0.84,
+    "luy",
+    3
+   ],
+   [
+    0.0,
+    "san",
+    0
+   ]
+  ],
+  "loi": "bac",
+  "cao_loi": 15,
+  "rong_loi": 14,
+  "thap_mui": 0,
+  "cat": [0, 0],
+  "sap": [330, 150],
+  "so_be": 3,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nghia_dia_linh_xep_thuan",
+  "q_nghia_dia_cung_thu_mua_ten",
+  "q_nghia_dia_trap_khoi",
+  "q_nghia_dia_muon_xuong"
+ ],
+ "viec": "Ba lượt lính chết quanh chân gò, lượt cuối có tinh anh. Vào phòng trong gò mà thủ, đừng để bị ép ngoài sân.",
+ "su": "Trên đỉnh gò không có bia, chỉ có một chiếc trống thủng mặt đã mục. Lính đắp thêm đất mỗi lần trở về, và lần cuối họ không trở về.",
+ "moc": {
+  "be": [
+   [21, 1, 14],
+   [16, 1, 21],
+   [26, 1, 21]
+  ],
+  "ruong": [
+   [21, 1, 15],
+   [26, 1, 17]
+  ],
+  "cua": [
+   [21, 1, 41]
+  ]
+ },
+ "kich_thuoc": [43, 20, 42]
+}

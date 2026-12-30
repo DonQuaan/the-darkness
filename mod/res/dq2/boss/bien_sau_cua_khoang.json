@@ -1,0 +1,76 @@
+{
+ "ma": "bien_sau_cua_khoang",
+ "ten": "Giáp Xác Đội Thuyền",
+ "danh_hieu": "Kẻ Mượn Xác Thuyền",
+ "hang": "B",
+ "vung": "bien_sau",
+ "he": "huyet",
+ "than": "spider",
+ "kieu": "BO",
+ "chi_so": {"mau": 1050, "giap": 8, "chem": 9, "chem_phep": false, "toc_do": 0.31, "co": 1.9, "so_gd": 2, "nghi": 40},
+ "nhip": "du_kich",
+ "rgb": "A1887F",
+ "thanh": "RED",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "barrel", "lech": 0.6, "cao": 0.45, "co": 0.6},
+  {"khoi": "stripped_spruce_log", "lech": 0.95, "cao": 0.1, "co": 0.34},
+  {"khoi": "spruce_planks", "lech": 0.95, "cao": -0.1, "co": 0.38}
+ ],
+ "chieu": [
+  {
+   "ten": "Húc Ngang",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"lan": 1, "dai": 14, "rong": 1.8, "toc": 0.95},
+   "dau_hieu": "Nó nghiêng vỏ, cào càng xuống cát, một vệt thẳng hiện ra",
+   "bao": 30
+  },
+  {"ten": "Càng Kẹp Ván", "modun": "do_khien", "gd": 1, "di": false, "st": 9, "so": {"nhat": 2, "cua": 10}, "dau_hieu": "Một càng giơ cao, mở rộng rồi sáng vạch chém"},
+  {
+   "ten": "Đổ Hàng Khoang",
+   "modun": "an_toan",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 3, "ban_kinh": 2.2},
+   "dau_hieu": "Khoang trên lưng kêu lộc cộc, thùng gỗ sắp đổ khắp bãi"
+  },
+  {
+   "ten": "Vùi Cát",
+   "modun": "mam_hoi_mau",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "mau": 6, "hoi": 0.008, "lau": 260},
+   "dau_hieu": "Nó đào xuống, mấy ụ cát cựa quậy rồi nhú thành mầm đội hoa nối tia hồi máu vào nó"
+  },
+  {
+   "ten": "Gõ Càng",
+   "modun": "song",
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "so": {"tam": 14, "toc": 0.7, "so": 2, "cach": 12},
+   "dau_hieu": "Hai càng đập liền xuống đất, sỏi nảy thành vòng"
+  }
+ ],
+ "cach_pha": [{"ma": "du_tuong", "so": {"choang": 100}, "loi": "Nó húc là không biết rẽ. Đứng trước cột buồm rồi né ngang cho vỏ cắm vào cột!"}],
+ "luat_san": [{"ma": "cot_sup", "so": {"so": 4, "ben": 3}}],
+ "loi": {
+  "ra_mat": [
+   "Lạch cạch. Cái vỏ này từng có thuyền trưởng. Giờ là ta.",
+   "Hàng trong khoang là của ta, kể cả món ngươi đang nhìn.",
+   "Ta chỉ đi ngang và đi tới. Đứng chắn đường thì tự chịu."
+  ],
+  "doi_pha": ["Cót két! Vỏ nứt thì ta đào, đào xong lại gõ cho ngươi nghe!"],
+  "thua": ["Vỏ nứt rồi. Ta lại phải đi tìm xác thuyền khác.", "Giữ lấy đống hàng... chúng nặng hơn ta tưởng."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Mảnh Giáp Khoang",
+ "y_tuong": "Con cua đeo khoang tàu làm vỏ, húc thẳng không biết rẽ; người chơi lừa nó đâm vào những cột buồm gãy, nhưng cột cũng nứt dần nếu nó đánh sát bên.",
+ "noi_gap": "Sân boss vùng Biển Sâu trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đứng trước cột buồm, chờ nó lao tới rồi bước ngang. Cột chỉ chịu được vài lần thôi."
+}

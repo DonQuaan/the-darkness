@@ -1,0 +1,43 @@
+{
+ "ma": "n05_7",
+ "ten": "Quạt Rễ Trăng Trắng",
+ "mat_bang": "n05",
+ "bien_the": 7,
+ "vung": "bau_troi",
+ "kieu": "di_tich",
+ "tham_so": {
+  "dang": "quat",
+  "so_re": 5,
+  "noi_vom": false,
+  "ban_kinh": 22,
+  "cao": 23,
+  "so_be": 5,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_bau_troi_nguoi_dan_trang",
+  "q_bau_troi_den_troi_oan",
+  "q_bau_troi_ke_giat_gio",
+  "q_bau_troi_nhen_to_suong"
+ ],
+ "viec": "Thắp đúng ngọn đầu tiên được nhắc tên, rồi đi theo lời chỉ của từng ngọn sáng tới ngọn kế ở đầu mỗi rễ. Sai một ngọn thì làm lại.",
+ "su": "Người giữ đèn để lại năm cây cột ở năm đầu rễ, cái xa cái gần. Sợi bấc nối các cột đã mục, nên đừng đoán theo độ dài: ngọn nào sáng rồi sẽ tự chỉ ngọn kế.",
+ "moc": {
+  "be": [
+   [38, 1, 17],
+   [34, 1, 33],
+   [17, 1, 42],
+   [7, 1, 24],
+   [2, 1, 12]
+  ],
+  "ruong": [
+   [22, 1, 5],
+   [36, 1, 30]
+  ],
+  "cua": [
+   [22, 1, 46]
+  ]
+ },
+ "kich_thuoc": [44, 23, 48]
+}

@@ -1,0 +1,43 @@
+{
+ "ma": "o07_6",
+ "ten": "Năm Bể Cánh San Hô",
+ "mat_bang": "o07",
+ "bien_the": 6,
+ "vung": "bien_sau",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "nam_canh",
+  "ban_kinh": 22,
+  "so_ngan": 6,
+  "dao": 6,
+  "sau": 2,
+  "cao_vanh": 7,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_bien_sau_cua_rong",
+  "q_bien_sau_ran_nuoc",
+  "q_bien_sau_phu_neo",
+  "q_bien_sau_ngam_hoi"
+ ],
+ "viec": "Chặn ba lượt quái trồi lên giữa năm bể, lượt cuối có tinh anh; dọn sạch mới nhận được đồ.",
+ "su": "Mỗi bể còn một cái lồng bẫy tôm, bốn cái rỗng và một cái bị phá từ bên trong. Cọc neo thuyền nghiêng hết về phía sân, như bị kéo.",
+ "moc": {
+  "be": [
+   [21, 3, 22],
+   [21, 3, 28],
+   [21, 3, 16]
+  ],
+  "ruong": [
+   [34, 3, 19],
+   [8, 3, 19],
+   [21, 3, 7]
+  ],
+  "cua": [
+   [21, 3, 44]
+  ]
+ },
+ "kich_thuoc": [43, 12, 45],
+ "chim": 2
+}

@@ -1,0 +1,8 @@
+{
+ "ma": "cd_lien_tram",
+ "ten": "Đồng Hồ Cát",
+ "kieu": "chien_dich",
+ "mo_ta": "Cát chảy không ngừng, chỉ có hạ quái mới đổ thêm cát. Đánh yếu cả đám trước rồi hạ liền một mạch: chuỗi càng dài càng được nhiều giây, chuỗi đủ dài thì bầy vỡ trận.",
+ "luat": "Hạ quái liền tay để giữ cát khỏi cạn, chuỗi đủ dài là bầy bỏ chạy.",
+ "so": {"dau": 45, "tran": 75, "moi": 5, "moi_chuoi": 0.8, "chia": 0.2, "dut": 8, "chuoi": 10, "chuoi_them": 2, "hong": 3, "phat": 1.12}
+}

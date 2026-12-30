@@ -1,0 +1,124 @@
+{
+ "ma": "long_dat_lo_chu",
+ "ten": "Lò Chủ Ngầm",
+ "danh_hieu": "Kẻ Đúc Không Nghỉ",
+ "hang": "A",
+ "vung": "long_dat",
+ "he": "tro",
+ "than": "piglin_brute",
+ "kieu": "BO",
+ "chi_so": {"mau": 2410, "giap": 10, "chem": 10, "chem_phep": false, "toc_do": 0.27, "co": 1.9, "so_gd": 2, "nghi": 72},
+ "nhip": "cham_nang",
+ "rgb": "FF7A2F",
+ "thanh": "RED",
+ "mac": {
+  "HEAD": {"mon": "iron_helmet", "vien": ["redstone", "eye"]},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "3E2A22", "vien": ["copper", "rib"]},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "FF7A2F"},
+  "MAINHAND": {"mon": "mace"}
+ },
+ "trang_suc": [
+  {"khoi": "magma_block", "lech": 1.1, "cao": -0.5, "co": 0.35},
+  {"khoi": "anvil", "lech": 1.1, "cao": -0.5, "co": 0.5},
+  {"khoi": "magma_block", "lech": 1.1, "cao": -0.5, "co": 0.35},
+  {"khoi": "blast_furnace", "lech": 1.1, "cao": -0.5, "co": 0.45}
+ ],
+ "chieu": [
+  {
+   "ten": "Rót Khuôn",
+   "modun": "lua_nuoc",
+   "gd": 1,
+   "di": true,
+   "st": 8,
+   "so": {"dot": 2, "so": 3},
+   "dau_hieu": "Lão nghiêng gầu, bệ đỏ bệ xanh hiện ra: nền rực lửa thì lên xanh, nền đóng băng thì lên đỏ"
+  },
+  {
+   "ten": "Búa Đe",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "bao": 34,
+   "so": {"tam": 16, "toc": 0.45, "so": 3, "cach": 18},
+   "dau_hieu": "Búa nện đe, mỗi tiếng đẩy một vành lửa sát sàn lan ra"
+  },
+  {
+   "ten": "Quăng Phôi Nóng",
+   "modun": "tra_dan",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"so": 1, "toc": 0.3, "mau_boss": 0.025},
+   "dau_hieu": "Lão kẹp phôi đỏ giơ ngang vai rồi quăng chậm: đập trúng thì phôi bay ngược lại"
+  },
+  {
+   "ten": "Tàn Lửa Bay",
+   "modun": "tia_xoay",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 3, "dai": 14, "lau": 120, "do": 1.6},
+   "dau_hieu": "Lò phụt tàn thành ba luồng lửa quay quanh lão như kim đồng hồ"
+  },
+  {
+   "ten": "Giáp Nung Đỏ",
+   "modun": "khien_phan",
+   "gd": 2,
+   "di": false,
+   "st": 8,
+   "so": {"lau": 60},
+   "dau_hieu": "Kính đỏ phủ dần quanh người lão: đánh vào lúc này là tự ăn đòn trả"
+  },
+  {
+   "ten": "Kéo Bễ",
+   "modun": "cuong_phong",
+   "gd": 2,
+   "di": false,
+   "st": 9,
+   "so": {"lau": 70, "luc": 0.6},
+   "dau_hieu": "Lão nắm tay bễ kéo mạnh, tàn lửa bắt đầu bay ngang về một phía"
+  },
+  {
+   "ten": "Khuôn Nhồi Thuốc",
+   "modun": "moc_no",
+   "gd": 2,
+   "di": true,
+   "st": 11.5,
+   "so": {"so": 4, "ban_kinh": 3.5, "han": 100},
+   "dau_hieu": "Khuôn nhồi thuốc nổ bày ra gần chỗ người đứng, vòng sáng khép dần và tiếng tích tắc dồn lên"
+  },
+  {
+   "ten": "Mẻ Đúc Tràn",
+   "ghep": ["cao_thap", "hang_no"],
+   "cach_tick": 34,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "dau_hieu": "Lão đạp đổ khuôn: hơi nóng tràn một tầng, rồi nước thép chạy thành hàng tới chân người"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "khac_he",
+   "so": {"st": 0.04, "han": 300, "choang": 90},
+   "loi": "Lúc lão khoác áo sáng, đánh bằng món hệ Triều, hoặc nhảy chém bằng món không hệ, tới khi giáp nứt."
+  }
+ ],
+ "luat_san": [{"ma": "nuoc_dang", "so": {"cao": 2}}],
+ "loi": {
+  "ra_mat": [
+   "Lò đang đỏ mà khách tới tay không à? Vậy thì làm nguyên liệu.",
+   "Sắt phải nung mới ra sắt. Người cũng thế thôi.",
+   "Giáp này ta nung bảy lượt rồi. Kiếm nguội của các ngươi không xi nhê."
+  ],
+  "doi_pha": ["Kéo bễ lên! Lửa còn non, chưa đủ chảy người đâu.", "Mương nước tôi thép vỡ rồi. Kệ nó, ta đúc giữa nước cũng được!"],
+  "thua": ["Lửa tắt mất... Mẻ cuối còn nằm nguyên trong khuôn.", "Cầm cái lõi đi. Đừng để nó nguội, nghe chưa."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Lõi Lò Chưa Nguội",
+ "y_tuong": "Thợ đúc ngầm không chịu tắt lò: nền đổi nóng lạnh, búa đẩy vành lửa, giáp nung trả đòn. Thỉnh thoảng lão khoác áo sáng, chỉ món hệ Triều hoặc nhát nhảy chém bằng món không hệ mới làm giáp nứt ra.",
+ "noi_gap": "Sân đấu vùng lòng đất, đốt đủ bốn bệ lửa thì lão thợ đúc có thể mò ra xin mồi lò",
+ "meo": "Chờ lão khoác áo sáng rồi dồn đòn bằng món hệ Triều, không có thì cầm món không hệ mà nhảy lên chém."
+}

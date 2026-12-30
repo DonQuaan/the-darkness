@@ -1,0 +1,40 @@
+{
+ "ma": "d08_4",
+ "ten": "Xưởng Sao Lục Răng Lược",
+ "mat_bang": "d08",
+ "bien_the": 4,
+ "vung": "co_may",
+ "kieu": "bia",
+ "tham_so": {
+  "so_do": "luoc",
+  "khuc_gay": 4,
+  "hoc": 6,
+  "thap": 13,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_co_may_den_canh_dem",
+  "q_co_may_nhac_cong",
+  "q_co_may_dong_ho_nguoc"
+ ],
+ "viec": "Đi hết bốn dãy xưởng, mở đọc đủ bốn tấm bia ở cuối mỗi dãy. Đọc dãy nào trước cũng được.",
+ "su": "Bốn dãy bàn chép còn nguyên, mỗi dãy một ống khói cao thấp khác nhau. Người thợ cuối cùng để bút gác ngang trang dở. Bản sao thứ ba chép sai một chữ, và không ai kịp sửa. Ngoài cửa xưởng, chồng giấy trắng vẫn được buộc dây cẩn thận, chờ một người chép tiếp.",
+ "moc": {
+  "ruong": [
+   [11, 1, 5],
+   [14, 1, 19]
+  ],
+  "cua": [
+   [4, 4, 41]
+  ],
+  "bia": [
+   [19, 1, 1],
+   [13, 1, 11],
+   [23, 1, 21],
+   [16, 1, 31]
+  ]
+ },
+ "kich_thuoc": [27, 19, 42],
+ "chim": 3
+}

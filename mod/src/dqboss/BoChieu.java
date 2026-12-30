@@ -70,10 +70,10 @@ final class BoChieu {
 	}
 
 	private static Chieu.Dien keoTheo(Tran t, Chieu.Dien chinh, Chieu.Dien phu) {
-		return i -> {
+		return Mau.coDut(i -> {
 			if (i == 0) t.nen(phu);
 			return chinh.tick(i);
-		};
+		}, chinh::dut);
 	}
 
 	// ---------- 1. Mộc Tinh Cổ Thụ ----------
@@ -121,6 +121,7 @@ final class BoChieu {
 		Chieu.Dien rieng = ThoMo.daoNgam(t);
 		if (rieng != null) return rieng;
 		return new Chieu.Dien() {
+			private final List<Entity> vetBao = new ArrayList<>();
 			private Vec3 c;
 			private final int bao = Mau.bao(t, 18);
 
@@ -147,7 +148,7 @@ final class BoChieu {
 					return true;
 				}
 				int k = i - 40;
-				if (k == 0) Ve.tranPhap(t, c, 2.5, 0xFFB300, bao);
+				if (k == 0) vetBao.addAll(Ve.phapGiu(t, c, 2.5, 0xFFB300, bao));
 				if (k < bao) {
 					if (k % 3 == 0) Ve.vong(t.w, Ve.bui(0xFFB300, 1.6), c, 2.5 * (1 - 0.7 * k / bao));
 					return true;
@@ -165,6 +166,7 @@ final class BoChieu {
 			@Override
 			public void dut() {
 				t.an(false);
+				vetBao.forEach(t::boVat);
 			}
 		};
 	}
@@ -397,6 +399,7 @@ final class BoChieu {
 		Chieu.Dien moi = HeoVuong.daiDiaChan(t);
 		if (moi != null) return moi;
 		return new Chieu.Dien() {
+			private final List<Entity> vetBao = new ArrayList<>();
 			private Vec3 c;
 			private final int bao = Mau.bao(t, 28);
 
@@ -409,7 +412,7 @@ final class BoChieu {
 				}
 				if (i == 8) {
 					c = Mau.nen(t, t.muc == null ? t.boss.position() : t.muc.position());
-					Ve.tranPhap(t, c, 4.6, 0xFF3D00, bao);
+					vetBao.addAll(Ve.phapGiu(t, c, 4.6, 0xFF3D00, bao));
 				}
 				if (i >= 8 && i % 4 == 0) Ve.vong(t.w, Ve.bui(0xFF3D00, 2), c, 4.6 * (1 - 0.7 * (i - 8) / bao));
 				if (i < 8 + bao) return true;
@@ -427,6 +430,7 @@ final class BoChieu {
 			@Override
 			public void dut() {
 				t.an(false);
+				vetBao.forEach(t::boVat);
 			}
 		};
 	}
@@ -656,6 +660,7 @@ final class BoChieu {
 	static Chieu.Dien nuotSang(Tran t) {
 		if (NuotSang.ngauNhien() || NuotSang.phaBat()) return NuotSang.nuotSang(t);
 		return new Chieu.Dien() {
+			private final List<Entity> vetBao = new ArrayList<>();
 			private Vec3 h;
 			private final int bao = Mau.bao(t, 20);
 
@@ -685,7 +690,7 @@ final class BoChieu {
 					t.an(false);
 					h = Mau.huong(t.boss.position(), t.muc.position());
 					Ve.am(t.w, t.boss.position(), SoundEvents.WARDEN_EMERGE, 2, 1.8);
-					t.vatBao(Ve.dai(t.w, t.boss.position(), Ve.yaw(h), 6, 5, 0x1DE9B6), bao);
+					vetBao.add(t.vatBao(Ve.dai(t.w, t.boss.position(), Ve.yaw(h), 6, 5, 0x1DE9B6), bao));
 				}
 				Vec3 a = t.boss.position();
 				t.nhinVe(a.add(h));
@@ -706,6 +711,7 @@ final class BoChieu {
 			@Override
 			public void dut() {
 				t.an(false);
+				vetBao.forEach(t::boVat);
 			}
 		};
 	}
@@ -756,6 +762,11 @@ final class BoChieu {
 				});
 				return d.tick(i);
 			}
+
+			@Override
+			public void dut() {
+				if (d != null) d.dut(); // chưa tới lượt thì chưa có gì để gỡ
+			}
 		};
 	}
 
@@ -771,7 +782,8 @@ final class BoChieu {
 		if (DiemVuong.ngauNhien() || DiemVuong.phaBat()) return DiemVuong.xich(t);
 		ServerPlayer xa = t.gan.stream().max(java.util.Comparator.comparingDouble(p -> p.distanceToSqr(t.boss))).orElse(null);
 		int bao = Mau.bao(t, 18);
-		return i -> {
+		List<Entity> vet = new ArrayList<>();
+		return Mau.coVet(t, vet, i -> {
 			if (xa == null || !t.trongTran(xa)) return false;
 			Vec3 a = t.bung();
 			if (i < 24) {
@@ -790,7 +802,7 @@ final class BoChieu {
 				return true;
 			}
 			if (i < 40 + bao) { // kéo lại gần xong là chém quanh mình, còn gần một giây để chạy ra
-				if (i == 40) Ve.tranPhap(t, t.boss.position(), 4.5, 0x00B0FF, bao);
+				if (i == 40) vet.addAll(Ve.phapGiu(t, t.boss.position(), 4.5, 0x00B0FF, bao));
 				if (i % 4 == 0) Ve.vong(t.w, Ve.bui(0x00B0FF, 2), t.boss.position(), 4.5);
 				return true;
 			}
@@ -799,7 +811,7 @@ final class BoChieu {
 			for (int k = 0; k < 10; k++) Ve.hat(t.w, ParticleTypes.SWEEP_ATTACK, t.boss.position().add(Math.cos(k * 0.63) * 3.2, 1.2, Math.sin(k * 0.63) * 3.2), 1, 0, 0);
 			for (ServerPlayer p : t.trong(t.boss.position(), 4.5)) t.danh(p, 17, false);
 			return false;
-		};
+		});
 	}
 
 	static Chieu.Dien phanXet(Tran t) {

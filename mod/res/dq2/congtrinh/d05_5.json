@@ -1,0 +1,41 @@
+{
+ "ma": "d05_5",
+ "ten": "Chiếc Hàm Bằng Đồng",
+ "mat_bang": "d05",
+ "bien_the": 5,
+ "vung": "co_may",
+ "kieu": "bia",
+ "tham_so": {
+  "huong": "dung",
+  "con": "ham",
+  "mu": "khien",
+  "chim": 2,
+  "a": 10,
+  "b": 14,
+  "c": 10
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_co_may_tho_han",
+  "q_co_may_dong_ho_nguoc",
+  "q_co_may_nhen_thoi"
+ ],
+ "viec": "Trèo vào lòng hàm tượng, đọc tấm bia của người thợ đúc để nhận trang sử.",
+ "su": "Phần trán đổ lăn sang một bên, mép cưa còn phẳng. Trong hàm có hộp đồ nghề mở nắp và tấm bia khắc dở dòng cuối.",
+ "moc": {
+  "be": [
+   [43, 1, 10]
+  ],
+  "ruong": [
+   [9, 1, 14],
+   [31, 1, 8]
+  ],
+  "cua": [
+   [11, 1, 31]
+  ],
+  "bia": [
+   [29, 1, 20]
+  ]
+ },
+ "kich_thuoc": [54, 34, 32]
+}

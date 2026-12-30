@@ -10,7 +10,7 @@ import quantri.SatThuong;
 /** Đánh dấu quái sinh từ lồng để miễn độ khó theo ngày. */
 @Mixin(BaseSpawner.class)
 abstract class BaseSpawnerMixin {
-	@ModifyArg(method = "serverTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;tryAddFreshEntityWithPassengers(Lnet/minecraft/world/entity/Entity;)Z"))
+	@ModifyArg(method = "serverTick", require = 0, at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;tryAddFreshEntityWithPassengers(Lnet/minecraft/world/entity/Entity;)Z"))
 	private Entity quantri$danhDau(Entity e) {
 		return SatThuong.danhDauSpawner(e);
 	}

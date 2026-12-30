@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thiet_ve_02",
+ "ten": "Búa Tay Than Hồng",
+ "loai": "cay",
+ "vai": "thiet_ve",
+ "bac": 2,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "mace",
+ "hinh": "weaponsexpanded:copper_hammer",
+ "danh": 14.9,
+ "toc": 0.7,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "hat_tung", "so": {"luc": 0.666, "moi": 7}}],
+ "mo_ta": ["Đầu búa đồng còn ấm, đập mạnh thì tóe lửa như mồi bếp.", "Đánh đủ nhát thì kẻ địch bị hất lên không, tạo lúc rảnh cho đồng đội."],
+ "nguon": {"lo_ren": "cay_thiet_ve_01"}
+}

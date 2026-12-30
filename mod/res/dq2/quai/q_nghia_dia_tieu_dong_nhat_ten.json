@@ -1,0 +1,18 @@
+{
+ "ma": "q_nghia_dia_tieu_dong_nhat_ten",
+ "ten": "Tiểu Đồng Nhặt Tên",
+ "loai": "hien",
+ "vung": "nghia_dia",
+ "he": "quang",
+ "than": "allay",
+ "chi_so": {"mau": 16, "danh": 0, "danh_phep": false, "toc": 0.97, "co": 0.9},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 4, "den": 8}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Bụi Sáng Nhạt"],
+ "y_tuong": "Đưa nó một mũi tên, nó bay theo người chơi và giữ một khoảng cách vừa phải: tới gần thì lùi, đi xa thì bay theo kịp. Nó không đánh ai.",
+ "diem_yeu": "Không chiến đấu; bị quái vây thì nó chỉ lùi và bay đi xa.",
+ "noi_gap": "Bay quanh đống giáo mác bỏ lại, lúc rạng sáng"
+}

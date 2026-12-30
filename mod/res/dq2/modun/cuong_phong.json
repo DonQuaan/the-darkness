@@ -1,0 +1,27 @@
+{
+ "ma": "cuong_phong",
+ "ten": "Cuồng phong",
+ "lop": "dqboss.MdCuongPhong",
+ "ne": "núp sau vật",
+ "vai": "khong",
+ "kieu": [
+  "BO",
+  "BAY"
+ ],
+ "bao": 40,
+ "st": 8.0,
+ "phep": true,
+ "so": {
+  "lau": {
+   "mac": 60.0,
+   "tu": 40.0,
+   "den": 100.0
+  },
+  "luc": {
+   "mac": 0.5,
+   "tu": 0.3,
+   "den": 0.9
+  }
+ },
+ "mo_ta": "Gió quét cả sân, đứng sau vật cản hoặc ngồi thấp."
+}

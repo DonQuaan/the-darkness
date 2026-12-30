@@ -1,0 +1,18 @@
+{
+ "ma": "q_san_chuong_nguoi_go_hoi_cuoi",
+ "ten": "Kẻ Gõ Tàn Canh",
+ "loai": "tinh_anh",
+ "vung": "san_chuong",
+ "he": "tich",
+ "than": "creaking",
+ "chi_so": {"mau": 98, "danh": 10, "danh_phep": false, "toc": 1.18, "co": 1.41},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 8}}, {"ma": "giu_khoang_cach", "so": {"tu": 5, "den": 9}}, {"ma": "manh_dem", "so": {"gay": 0.45, "toc": 0.2}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "3E2F1E"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "4A3B2A"}},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Dùi Chuông Đen", "Lõi Gỗ Câm"],
+ "y_tuong": "Nó canh một chỗ trong sân chuông, lùi khi bị áp sát và đánh nặng hơn hẳn lúc trời tối. Muốn hạ nó trong đêm phải ép nó lùi tới mép vòng canh, rồi đánh lúc nó đang lùi về.",
+ "diem_yeu": "Ban ngày đòn của nó không tăng, đánh giữa trưa đỡ đau hơn nhiều.",
+ "noi_gap": "Vết Nứt bậc khó mở cạnh gác chuông, chỉ về đêm"
+}

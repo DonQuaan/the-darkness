@@ -1,0 +1,37 @@
+{
+ "ma": "t06_3",
+ "ten": "Đàn Bậc Cát Cháy",
+ "mat_bang": "t06",
+ "bien_the": 3,
+ "vung": "sa_mac",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "bac_thang",
+  "so_ban": 9,
+  "so_vong": 2
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_sa_mac_binh_dat_nung",
+  "q_sa_mac_gai_bay",
+  "q_sa_mac_thay_cau_nang",
+  "q_sa_mac_tu_te_mat_troi_tat"
+ ],
+ "viec": "Đánh lui ba lượt quái trên các bậc đàn, lượt cuối có kẻ tư tế. Hành lang trong chân đài đi tắt được từ cửa đông sang cửa tây.",
+ "su": "Bậc đá mòn lõm ở giữa, hai bên còn nguyên cạnh sắc. Trong hầm dưới chân đài, mấy chiếc bát đất vẫn úp xuống, như thể người ta định mai mới bày cỗ.",
+ "moc": {
+  "be": [
+   [39, 4, 26],
+   [5, 4, 26],
+   [22, 4, 5]
+  ],
+  "ruong": [
+   [22, 1, 25],
+   [9, 1, 26]
+  ],
+  "cua": [
+   [22, 1, 44]
+  ]
+ },
+ "kich_thuoc": [45, 37, 45]
+}

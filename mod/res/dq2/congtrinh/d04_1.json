@@ -1,0 +1,50 @@
+{
+ "ma": "d04_1",
+ "ten": "Gò Chuông Câm",
+ "mat_bang": "d04",
+ "bien_the": 1,
+ "vung": "san_chuong",
+ "kieu": "di_tich",
+ "tham_so": {
+  "hinh": "tron",
+  "me": "vong",
+  "co": 18,
+  "cao": 9,
+  "phong": [-1, -1],
+  "phong_co": 2,
+  "sap": [
+   "west",
+   1
+  ],
+  "so_be": 5,
+  "so_bia": 0,
+  "ruong": 2,
+  "hang": 2,
+  "phu": "tuong"
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_san_chuong_nguoi_go_hoi_cuoi",
+  "q_san_chuong_vong_chuyen_than",
+  "q_san_chuong_vac_chuong"
+ ],
+ "viec": "Tìm năm ngọn đèn trong mê đạo dưới gò và thắp đúng thứ tự, bắt đầu từ ngọn được gọi tên; ngọn nào sáng sẽ chỉ chỗ ngọn kế.",
+ "su": "Trên nóc gò treo một quả chuông bị nhét giẻ vào lưỡi, trong gò còn năm đế đèn. Người giữ mộ khắc trên cửa đá: ngọn đang cháy sẽ chỉ lối tới ngọn kế, thắp lầm một ngọn thì cả gò tối lại.",
+ "moc": {
+  "be": [
+   [26, 1, 26],
+   [17, 1, 2],
+   [2, 1, 17],
+   [11, 1, 29],
+   [32, 1, 17]
+  ],
+  "ruong": [
+   [14, 1, 14],
+   [11, 1, 15]
+  ],
+  "cua": [
+   [17, 1, 35]
+  ]
+ },
+ "kich_thuoc": [36, 27, 36]
+}

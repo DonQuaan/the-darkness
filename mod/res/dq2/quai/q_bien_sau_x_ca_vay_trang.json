@@ -1,0 +1,16 @@
+{
+ "ma": "q_bien_sau_x_ca_vay_trang",
+ "ten": "Đàn Cá Vảy Trăng",
+ "loai": "hien",
+ "vung": "bien_sau",
+ "he": "quang",
+ "than": "salmon",
+ "chi_so": {"mau": 6, "danh": 0, "danh_phep": false, "toc": 1.2, "co": 1.3},
+ "net": [{"ma": "theo_dan", "so": {"ban_kinh": 14}}],
+ "do_hiem": "thuong",
+ "gio": "dem",
+ "chien_loi_pham": ["Vảy Trăng"],
+ "y_tuong": "Đêm xuống từng đàn cá lớn màu bạc tụ lại bơi cùng nhau, đáng dừng tay ngắm và nhẹ đòn quét khi chúng lướt ngang chỗ đang đánh.",
+ "diem_yeu": "Rất yếu, một đòn là mất; chúng không đánh lại ai.",
+ "noi_gap": "Vùng nước thoáng phía trên các vực, về đêm."
+}

@@ -1,0 +1,23 @@
+{
+ "ma": "q_the_end_ke_nguoc_troi",
+ "ten": "Chủ Tế Lật Trời",
+ "loai": "tinh_anh",
+ "vung": "the_end",
+ "he": "tich",
+ "than": "breeze",
+ "chi_so": {"mau": 91, "danh": 9, "danh_phep": true, "toc": 0.9, "co": 1.49},
+ "net": [
+  {"ma": "nhay_cao", "so": {"luc": 0.8, "nhip": 100, "ban_kinh": 2.5}},
+  {"ma": "day_lui", "so": {"luc": 0.9, "nhip": 80}},
+  {"ma": "nem_vat", "so": {"tam": 12, "st": 5, "nhip": 80}}
+ ],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Tim Gió Ngược", "Trang Kinh Lật Trời"],
+ "y_tuong": "Nó ném vật theo đường cong, áp sát thì hất người lùi xa, lại còn bật cao giậm xuống. Tránh đường ném và vòng đỏ rồi đánh khi nó vừa ném xong.",
+ "diem_yeu": "Đứng sát nó thì không có khoảng để ném, chỉ còn cú hất lùi và bật cao.",
+ "noi_gap": "Đảo ngoài có vòng đá dựng đứng, chỉ sau khi đã hạ Rồng Ender.",
+ "nhap": false
+}

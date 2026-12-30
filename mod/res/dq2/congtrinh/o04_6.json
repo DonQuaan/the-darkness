@@ -1,0 +1,46 @@
+{
+ "ma": "o04_6",
+ "ten": "Bãi Xoáy Sau Đê Liềm",
+ "mat_bang": "o04",
+ "bien_the": 6,
+ "vung": "bai_trieu",
+ "kieu": "o_quai",
+ "tham_so": {
+  "ban_kinh": 21,
+  "ngang": 21,
+  "dinh": 0,
+  "day": -8,
+  "so_vong": 1.0,
+  "so_cau": 1,
+  "dao": 4,
+  "cao_dao": -5,
+  "mieng": "de_song",
+  "so_be": 3,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_bai_trieu_ganh_trieu",
+  "q_bai_trieu_cam_coc",
+  "q_bai_trieu_rong_quan",
+  "q_bai_trieu_do_thong"
+ ],
+ "viec": "Trụ qua ba lượt quái bãi triều quanh ba bệ trên đáy xoáy; các bậc thềm là chỗ lùi lên khi bị dồn.",
+ "su": "Con đê cong chỉ còn chắn được nửa phía bắc, nửa kia sóng đã lấy đi. Trên hòn đá giữa đáy xoáy có một cái hòm buộc chặt, người buộc không quay lại mở.",
+ "moc": {
+  "be": [
+   [28, 1, 26],
+   [18, 1, 26],
+   [23, 1, 17]
+  ],
+  "ruong": [
+   [23, 4, 23],
+   [23, 1, 3]
+  ],
+  "cua": [
+   [23, 9, 47]
+  ]
+ },
+ "kich_thuoc": [47, 26, 48],
+ "chim": 8
+}

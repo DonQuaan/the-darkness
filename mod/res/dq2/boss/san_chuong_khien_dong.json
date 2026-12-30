@@ -1,0 +1,176 @@
+{
+ "ma": "san_chuong_khien_dong",
+ "ten": "Đội Trưởng Khiên Đồng",
+ "danh_hieu": "Bức Tường Biết Đi",
+ "hang": "B",
+ "vung": "san_chuong",
+ "he": "huyet",
+ "than": "zombie",
+ "kieu": "BO",
+ "chi_so": {
+  "mau": 1030,
+  "giap": 12,
+  "chem": 8,
+  "chem_phep": false,
+  "toc_do": 0.22,
+  "co": 1.55,
+  "so_gd": 2,
+  "nghi": 62
+ },
+ "nhip": "phong_thu",
+ "rgb": "D32F2F",
+ "thanh": "RED",
+ "mac": {
+  "HEAD": {
+   "mon": "copper_helmet"
+  },
+  "CHEST": {
+   "mon": "copper_chestplate"
+  },
+  "LEGS": {
+   "mon": "leather_leggings",
+   "nhuom": "D32F2F"
+  },
+  "MAINHAND": {
+   "mon": "copper_sword"
+  },
+  "OFFHAND": {
+   "mon": "shield"
+  }
+ },
+ "trang_suc": [
+  {
+   "khoi": "waxed_copper_block",
+   "lech": 1.05,
+   "cao": -0.1,
+   "co": 0.45
+  },
+  {
+   "khoi": "waxed_copper_block",
+   "lech": 1.05,
+   "cao": 0.25,
+   "co": 0.45
+  }
+ ],
+ "chieu": [
+  {
+   "ten": "Đẩy Tường Khiên",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 11.0,
+   "so": {
+    "lan": 1,
+    "dai": 12,
+    "rong": 2.4,
+    "toc": 0.85
+   },
+   "dau_hieu": "hắn dậm chân hai cái, một vệt rộng như bức tường kẻ sẵn",
+   "bao": 30
+  },
+  {
+   "ten": "Nện Mép Khiên",
+   "modun": "vanh_khuyen",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {
+    "trong": 3.5,
+    "ngoai": 10
+   },
+   "dau_hieu": "hắn nhấc khiên ngang vai, chừa khoảng trống dưới tay"
+  },
+  {
+   "ten": "Phản Quang",
+   "modun": "quay_mat",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {
+    "goc": 55,
+    "lau": 16
+   },
+   "dau_hieu": "mặt khiên bắt nắng và chói dần thành một con mắt lớn"
+  },
+  {
+   "ten": "Khép Vòng",
+   "modun": "song_khep",
+   "gd": 2,
+   "di": true,
+   "st": 10.0,
+   "so": {
+    "tam": 14,
+    "toc": 0.45
+   },
+   "dau_hieu": "một vòng ánh đồng cao ngang gối hiện ngoài xa rồi khép dần vào giữa"
+  },
+  {
+   "ten": "Cắm Khiên Trụ",
+   "modun": "he_khien",
+   "gd": 2,
+   "di": true,
+   "st": 0.0,
+   "so": {
+    "so": 3,
+    "lau": 300
+   },
+   "dau_hieu": "hắn cắm khiên xuống đất, lính khiên chạy tới đứng vòng quanh hắn"
+  },
+  {
+   "ten": "Ba Ngả Phá Trận",
+   "modun": "tia_thang",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {
+    "so": 3,
+    "dai": 16,
+    "rong": 1.5,
+    "xoe": 30
+   },
+   "dau_hieu": "hắn chĩa kiếm ba hướng, ba vệt đỏ kẻ dài trên sàn"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "lo_loi",
+   "so": {
+    "mo": 110,
+    "st": 0.035,
+    "choang": 90
+   },
+   "loi": "Khiên hắn chùng xuống, lưng hở sáng. Vòng ra sau mà đánh!"
+  }
+ ],
+ "luat_san": [
+  {
+   "ma": "o_co",
+   "so": {
+    "o": 3,
+    "nhip": 300
+   }
+  }
+ ],
+ "loi": {
+  "ra_mat": [
+   "Đội khiên, khép hàng. Không ai lọt qua cửa chuông.",
+   "Mười bảy năm giữ cửa, ta chưa lùi quá nửa bước.",
+   "Đánh vào mặt khiên đi. Đồng này nghe quen rồi."
+  ],
+  "doi_pha": [
+   "Lính! Đứng quanh ta, lấy thân làm tường."
+  ],
+  "thua": [
+   "Ra là ngươi vòng ra sau... chỗ đó trước giờ có anh em che.",
+   "Cửa này giao lại. Giữ cho tử tế."
+  ]
+ },
+ "thuong": {
+  "than_hon": 3,
+  "tro_canh": 22
+ },
+ "ky_vat": "Đồng Khiên Sứt",
+ "y_tuong": "Bức tường biết đi: muốn làm hắn choáng thì phải vòng ra sau lưng lúc khiên chùng, và phá đội hình lính khiên đứng vòng quanh.",
+ "noi_gap": "Sân boss vùng Sân Chuông trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đợi lưng hắn loé sáng rồi vòng ra sau đánh dồn, đánh trước mặt không tính vào việc làm hắn choáng."
+}

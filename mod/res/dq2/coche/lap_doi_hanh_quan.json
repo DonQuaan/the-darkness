@@ -1,0 +1,19 @@
+{
+ "ma": "lap_doi_hanh_quan",
+ "cc": "CC-157",
+ "ten": "Lập đội hành quân",
+ "nhom": "Đồng đội và hội nhóm",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcLapDoiHanhQuan",
+ "so": {
+  "toi_da": 5,
+  "han_moi": 2400,
+  "moc_cong": 10,
+  "xa_cong": 32,
+  "tran_gio": 4,
+  "so_qua": 2,
+  "nguy": 0.3
+ },
+ "mo_ta": "Mời nhau vào đội tối đa năm người để xem máu, vai, trạng thái và hướng của nhau, được báo khi đồng đội sắp gục; hạ quái cạnh nhau thì cả nhóm được chia công.",
+ "cach_choi": "Gõ /doi moi kèm tên người muốn rủ, người ấy gõ /doi nhan. Đi cùng nhau dưới 32 khối để chia công, mở trang đội trong Sổ Thắp Đêm để xem máu từng người."
+}

@@ -1,0 +1,39 @@
+{
+ "ma": "hut",
+ "ten": "Hút",
+ "lop": "dqboss.MdHut",
+ "ne": "bước ra khỏi vùng",
+ "vai": "giu",
+ "kieu": [
+  "BO",
+  "BAY",
+  "BOI"
+ ],
+ "bao": 28,
+ "ngat": true,
+ "st": 12.0,
+ "phep": true,
+ "so": {
+  "ban_kinh": {
+   "mac": 10.0,
+   "tu": 6.0,
+   "den": 16.0
+  },
+  "lau": {
+   "mac": 50.0,
+   "tu": 30.0,
+   "den": 80.0
+  },
+  "luc": {
+   "mac": 0.09,
+   "tu": 0.04,
+   "den": 0.16
+  },
+  "tam_no": {
+   "mac": 4.0,
+   "tu": 3.0,
+   "den": 6.0
+  }
+ },
+ "mo_ta": "Kéo mọi người về tâm rồi nổ ở tâm."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "ruong_can_chia_vung",
+ "cc": "CC-114",
+ "ten": "Rương cần chìa vùng",
+ "nhom": "Khám phá và công trình",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcRuongCanChiaVung",
+ "so": {
+  "moi": 3,
+  "mau": 40,
+  "ti": 0.08,
+  "chac": 12,
+  "giu": 3,
+  "tran": 6
+ },
+ "mo_ta": "Rương đôi và khoảng một phần ba rương đơn chưa ai mở trong công trình bị khoá, có đốm sáng vàng. Chìa theo vùng rơi chắc chắn từ tinh nhuệ, thỉnh thoảng từ quái thường.",
+ "cach_choi": "Gặp rương khoá thì dọn quái quanh đó: hạ tinh nhuệ là có chìa của vùng, quái thường thỉnh thoảng rơi. Cầm được chìa rồi thì bấm vào rương để mở, mỗi rương tốn một chìa."
+}

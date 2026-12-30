@@ -1,0 +1,22 @@
+{
+ "ma": "doc_bai_trieu_van_quan",
+ "ten": "Hổ Phù Vỡ Đôi",
+ "loai": "doc",
+ "vai": "trong_tran",
+ "bac": 10,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "mace",
+ "hinh": "",
+ "danh": 33,
+ "toc": 1.0,
+ "tam": 0.0,
+ "giap": 2,
+ "dong": [
+  {"ma": "dung_nhip", "so": {"nhip": 20, "cua": 4, "cong": 0.1, "toi_da": 5}},
+  {"ma": "soi_sang", "so": {"he": 0.18, "lau": 120}},
+  {"ma": "goi_bong", "so": {"lau": 240, "he": 0.3, "hoi": 600}}
+ ],
+ "mo_ta": ["Gõ đều nhịp trống trận thì nhát sau nặng hơn nhát trước, con trúng đòn lộ hình cho cả đội.", "Chuột phải để giơ hổ phù, gọi một bóng quân cùng xông trận."],
+ "nguon": {"boss": "bai_trieu_van_quan"}
+}

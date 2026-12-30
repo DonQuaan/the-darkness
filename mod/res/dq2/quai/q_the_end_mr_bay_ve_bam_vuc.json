@@ -1,0 +1,18 @@
+{
+ "ma": "q_the_end_mr_bay_ve_bam_vuc",
+ "ten": "Bầy Ve Bám Vực",
+ "loai": "thu_dich",
+ "vung": "the_end",
+ "he": "huyet",
+ "than": "endermite",
+ "chi_so": {"mau": 20, "danh": 5, "danh_phep": false, "toc": 1.2, "co": 1.5},
+ "net": [{"ma": "theo_dan", "so": {"ban_kinh": 8, "gay": 0.09}}, {"ma": "hut_mau", "so": {"phan": 0.5}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vòi Ve Vực", "Bụng Ve Căng"],
+ "y_tuong": "Đốm trên đầu chúng càng dày là bầy càng đông, vết cắn càng sâu, và con nào cắn trúng cũng no lại. Đừng đứng giữa: lùi vào ngách hẹp cho chúng nối đuôi nhau, giơ khiên đỡ rồi giết từng con một.",
+ "diem_yeu": "Con nào bị tách khỏi đàn thì cắn yếu đi. Khiên đỡ được là nó không hồi máu.",
+ "noi_gap": "Khe nứt và chân bậc thang trên đảo."
+}

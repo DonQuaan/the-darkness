@@ -1,0 +1,39 @@
+{
+ "ma": "o13_5",
+ "ten": "Đền Bánh Răng Ngủ",
+ "mat_bang": "o13",
+ "bien_the": 5,
+ "vung": "co_may",
+ "kieu": "hiem",
+ "tham_so": {
+  "dang": "banh_rang",
+  "so_bac": 8,
+  "cao_bac": 3,
+  "dinh": "nhon",
+  "ban_kinh": 17,
+  "hang": 4
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_co_may_khoi_loi_hai_the",
+  "q_co_may_dinh_oc",
+  "q_co_may_lo_hoi_nut",
+  "q_co_may_tho_han"
+ ],
+ "viec": "Vào lòng đền rồi làm theo lời báo: giữ vòng sáng ở tầng trên đủ chín mươi giây, hoặc lấy ấn ở chỗ sâu nhất rồi chạy ra cửa trong một phút.",
+ "su": "Tám chiếc răng đá bám quanh chân đền đã đứng im từ lâu, rỉ đồng chảy thành vệt. Cạnh thang trong còn một chiếc cờ lê, đặt ngay ngắn như người thợ chỉ đi một lát.",
+ "moc": {
+  "be": [
+   [21, 5, 21]
+  ],
+  "ruong": [
+   [21, 1, 15],
+   [24, 5, 18],
+   [26, 1, 21]
+  ],
+  "cua": [
+   [21, 1, 41]
+  ]
+ },
+ "kich_thuoc": [43, 32, 43]
+}

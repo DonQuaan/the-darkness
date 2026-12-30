@@ -1,0 +1,107 @@
+{
+ "ma": "sa_mac_tho_thuy_tinh",
+ "ten": "Thợ Luyện Lưu Ly",
+ "danh_hieu": "Người Nung Cát Đêm",
+ "hang": "A",
+ "vung": "sa_mac",
+ "he": "tro",
+ "than": "blaze",
+ "kieu": "BAY",
+ "chi_so": {"mau": 2330, "giap": 11, "chem": 10, "chem_phep": false, "toc_do": 0.22, "co": 2.1, "so_gd": 2, "nghi": 64},
+ "nhip": "phong_thu",
+ "rgb": "FF7A2F",
+ "thanh": "RED",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "blast_furnace", "lech": 1.2, "cao": -1.0, "co": 0.55},
+  {"khoi": "orange_stained_glass", "lech": 1.2, "cao": -0.3, "co": 0.45},
+  {"khoi": "glass", "lech": 1.2, "cao": -0.6, "co": 0.45},
+  {"khoi": "orange_stained_glass", "lech": 1.2, "cao": -0.3, "co": 0.45},
+  {"khoi": "glass", "lech": 1.2, "cao": -0.6, "co": 0.45}
+ ],
+ "chieu": [
+  {
+   "ten": "Mưa Mảnh Lưu Ly",
+   "modun": "tra_dan",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"so": 2, "toc": 0.38, "mau_boss": 0.02},
+   "dau_hieu": "những tấm lưu ly rung leng keng, quả cầu đỏ lửng lơ trôi ra khỏi lò"
+  },
+  {
+   "ten": "Hơi Thổi",
+   "modun": "bo_nhao",
+   "gd": 1,
+   "di": false,
+   "st": 13,
+   "so": {"ban_kinh": 3.5, "dau_dat": 55},
+   "bao": 32,
+   "dau_hieu": "nó hít vào, lửa quanh thân co lại thành quả cầu rồi bay vọt lên"
+  },
+  {
+   "ten": "Luồng Nung",
+   "modun": "cuong_phong",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"lau": 70, "luc": 0.4},
+   "bao": 48,
+   "dau_hieu": "lò quanh thân đỏ rực, gió nóng bắt đầu rà ngang cả sân"
+  },
+  {
+   "ten": "Sàn Chảy",
+   "modun": "trong_luc",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"ban_kinh": 4, "lau": 70, "nang": 0},
+   "dau_hieu": "ba vòng sủi bọt trên cát, mũi tên chỉ xuống, ai đứng trong sẽ nặng chân"
+  },
+  {
+   "ten": "Bễ Lò",
+   "modun": "he_khien",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 2, "lau": 300},
+   "dau_hieu": "hai hộ vệ bễ lò hiện lên quanh nó, còn chúng thì lò không ăn đòn"
+  },
+  {
+   "ten": "Vòng Than",
+   "modun": "vung",
+   "gd": 2,
+   "di": false,
+   "st": 3,
+   "so": {"so": 2, "ban_kinh": 3, "lau": 100},
+   "dau_hieu": "vòng than đỏ hiện dưới chân rồi cháy âm ỉ tại chỗ"
+  },
+  {
+   "ten": "Tuyệt Chiêu Mẻ Nung",
+   "ghep": ["bo_nhao", "ban_loat"],
+   "cach_tick": 56,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "so": {},
+   "dau_hieu": "lò phình đỏ, nó bổ xuống bóng tròn dưới chân người rồi văng mảnh lưu ly xoè hình quạt"
+  }
+ ],
+ "cach_pha": [{"ma": "tra_dan_du", "so": {"so": 3, "choang": 90}, "loi": "Đánh quả cầu lưu ly bay ngược về lò. Đủ ba quả thì lò nghẹt khói, nó choáng."}],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 6}}],
+ "loi": {
+  "ra_mat": [
+   "Cát nào cũng thành trong suốt, nếu đủ nóng. Người cũng vậy.",
+   "Lửa của ai cháy to thế kia? Đúng lúc lắm, lò của ta đang đói.",
+   "Đứng yên cho ta ngắm. Dáng ngươi mà đổ khuôn chắc đẹp lắm."
+  ],
+  "doi_pha": ["Mẻ đầu rạn cả rồi. Lần này ta kéo bễ cho lửa lên gấp đôi."],
+  "thua": ["Lò nguội rồi. Ta chưa kịp thổi xong chiếc cuối.", "Chiếc bình cuối cùng ấy, thôi để cát giữ hộ ta."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Phiến Lưu Ly Đêm",
+ "y_tuong": "Thợ thổi thuỷ tinh bay lơ lửng trên lò: cầu lưu ly trôi chậm, gió lò rà ngang, cát sủi dính chân, phu bễ che đòn. Những bức tường lò là chỗ nép, còn cầu lưu ly đánh trả về được chính là thứ làm lò nghẹt.",
+ "noi_gap": "Đốt đủ bốn bệ lửa ở sân boss vùng Sa Mạc, người thợ đêm mê ánh lửa nào cũng ghé",
+ "meo": "Đánh trả đủ ba quả cầu lưu ly là lò nghẹt; gió lò thổi thì nép sau tường hay ngồi xuống, thấy than đỏ dưới chân thì bước ra ngay."
+}

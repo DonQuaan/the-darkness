@@ -1,0 +1,21 @@
+{
+ "ma": "chia_se_muc_tieu",
+ "cc": "CC-165",
+ "ten": "Chia sẻ mục tiêu",
+ "nhom": "Đồng đội và hội nhóm",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcChiaSeMucTieu",
+ "so": {
+  "lau": 300,
+  "hoi": 100,
+  "tam": 32,
+  "he": 0.15,
+  "giu": 200,
+  "tran_gio": 40,
+  "moc": 10,
+  "qua": 2,
+  "tran_gio_qua": 2
+ },
+ "mo_ta": "Ngồi xuống đánh trúng một con quái để đánh dấu, cả đội thấy viền của nó; đòn đầu của mỗi đồng đội vào con ấy được một nấc Thế.",
+ "cach_choi": "Giữ Shift rồi đánh hoặc bắn trúng con quái muốn cả đội dồn vào. Đồng đội đánh đòn đầu vào nó thì đòn kế tiếp của họ mạnh hơn. Đi một mình thì đánh thêm vào nó để lấy nấc cho chính bạn."
+}

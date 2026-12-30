@@ -1,0 +1,46 @@
+{
+ "ma": "n02_4",
+ "ten": "Đôi Mắt Canh Mộ",
+ "mat_bang": "n02",
+ "bien_the": 4,
+ "vung": "nghia_dia",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "doi",
+  "mi": "song_mui",
+  "ban_kinh": 10,
+  "rong": 0,
+  "lech": 9,
+  "sau": 9,
+  "vong": 0.83,
+  "cao_mi": 15,
+  "khep": 0.3,
+  "so_be": 3,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_nghia_dia_linh_xep_thuan",
+  "q_nghia_dia_cung_thu_mua_ten",
+  "q_nghia_dia_cong_binh_dao_ham",
+  "q_nghia_dia_phat_the"
+ ],
+ "viec": "Đánh lui ba lượt quân gác dưới hai tròng mắt, lượt cuối có tên đầu đàn; eo đá giữa hai tròng là chỗ chặn họ.",
+ "su": "Hai hàng bát đất xếp đối nhau qua sống đá, mỗi bên đúng số như nhau. Riêng bên tây thiếu một chiếc, chỗ trống được quét sạch cẩn thận.",
+ "moc": {
+  "be": [
+   [14, 1, 14],
+   [32, 1, 14],
+   [23, 1, 14]
+  ],
+  "ruong": [
+   [22, 1, 6],
+   [6, 1, 4]
+  ],
+  "cua": [
+   [14, 10, 28]
+  ]
+ },
+ "kich_thuoc": [47, 26, 29],
+ "chim": 9
+}

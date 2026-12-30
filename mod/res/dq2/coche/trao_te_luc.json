@@ -1,0 +1,24 @@
+{
+ "ma": "trao_te_luc",
+ "cc": "CC-166",
+ "ten": "Trao tế lực",
+ "nhom": "Đồng đội và hội nhóm",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcTraoTeLuc",
+ "so": {
+  "lan_tu": 2,
+  "quen_sau": 12000,
+  "han": 200,
+  "tam": 16,
+  "mau": 4,
+  "con_it_nhat": 10,
+  "lau": 1200,
+  "khang": 200,
+  "hoi": 6000,
+  "moc": 3,
+  "qua": 3,
+  "tran_gio_qua": 1
+ },
+ "mo_ta": "Đồng đội gục từ lần thứ hai thì bạn cho mượn hai tim tối đa trong một phút để họ đứng dậy được thêm hai tim và kháng đòn một lúc.",
+ "cach_choi": "Khi có lời báo đồng đội gục lần nữa, bấm vào Trao tế lực hoặc đứng gần rồi gõ /hienmau Tên. Đỡ họ dậy bằng tay như thường thì tế lực mới tới; họ không đứng dậy được thì máu tối đa trở về với bạn."
+}

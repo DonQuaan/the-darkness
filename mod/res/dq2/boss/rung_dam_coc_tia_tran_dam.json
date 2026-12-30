@@ -1,0 +1,86 @@
+{
+ "ma": "rung_dam_coc_tia_tran_dam",
+ "ten": "Cóc Tía Trấn Đầm",
+ "danh_hieu": "Kẻ Nuốt Cả Mùa Mưa",
+ "hang": "B",
+ "vung": "rung_dam",
+ "he": "gai",
+ "than": "frog",
+ "kieu": "BO",
+ "chi_so": {"mau": 1320, "giap": 8, "chem": 5.5, "chem_phep": true, "toc_do": 0.24, "co": 2.8, "so_gd": 2, "nghi": 70},
+ "nhip": "cham_nang",
+ "rgb": "AB47BC",
+ "thanh": "PURPLE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "purpur_block", "lech": 0.9, "cao": 0.2, "co": 0.5},
+  {"khoi": "shroomlight", "lech": 1.0, "cao": -0.4, "co": 0.45},
+  {"khoi": "purple_wool", "lech": 0.9, "cao": 0.2, "co": 0.5},
+  {"khoi": "lily_pad", "lech": 0.8, "cao": 0.8, "co": 0.6}
+ ],
+ "chieu": [
+  {
+   "ten": "Lưỡi Cuốn",
+   "modun": "xich_keo",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 1, "mau": 3, "luc": 0.3, "lau": 80},
+   "dau_hieu": "cái lưỡi tím phóng ra dính vào người xa nhất rồi rút dần về miệng"
+  },
+  {
+   "ten": "Nhảy Đè",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"ban_kinh": 3.5, "them": 1},
+   "dau_hieu": "bốn chân nó co lại, bóng tròn khép dần dưới chân từng người",
+   "bao": 32
+  },
+  {
+   "ten": "Ba Tiếng Trống Cổ",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"tam": 16, "toc": 0.45, "so": 3, "cach": 20},
+   "dau_hieu": "túi cổ phồng to qua ba nhịp, mỗi nhịp đẩy một vành nước sát đất"
+  },
+  {
+   "ten": "Mưa Nhớt",
+   "modun": "vung",
+   "gd": 2,
+   "di": true,
+   "st": 3,
+   "so": {"ban_kinh": 2.5, "lau": 160, "so": 3},
+   "dau_hieu": "lưng nó lắc mạnh, nhớt rơi lộp bộp thành vũng nhầy",
+   "hieu_ung": "slowness:40:1"
+  },
+  {
+   "ten": "Túi Khí Đầm",
+   "modun": "moc_no",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 3, "ban_kinh": 4, "han": 90},
+   "dau_hieu": "mấy bọc khí đục nổi lên, kêu ục ục nhanh dần, đánh sớm thì văng vào cóc"
+  }
+ ],
+ "cach_pha": [{"ma": "tra_dan_du", "so": {"so": 3}, "loi": "Nó tham nuốt bọt khí: đánh quả cầu cho bay ngược vào miệng, đủ ba lần là lật ngửa."}],
+ "luat_san": [{"ma": "cay_hoi", "so": {"so": 3, "hoi": 0.5}}],
+ "loi": {
+  "ra_mat": [
+   "(Mặt đầm sôi lên, một tiếng kêu trầm vọng tới như trống.)",
+   "(Hai con mắt vàng nhô khỏi bèo, đảo theo từng miếng ăn trên người ngươi.)",
+   "(Cái miệng rộng hơn cửa nhà chép một tiếng. Trời đổ mưa.)"
+  ],
+  "doi_pha": ["(Túi cổ tím bầm lại. Mùa mưa trong bụng nó bắt đầu trào ra.)"],
+  "thua": ["(Cái bụng xẹp xuống, mưa trên đầm tạnh hẳn.)", "(Nó ợ ra một viên ngọc rồi lim dim, no tới mức chẳng buồn kêu.)"]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Ngọc Cóc",
+ "y_tuong": "Con cóc tham ăn: lưỡi nó cuốn người, còn bọt khí đầm thì nó đớp cả. Người chơi dùng chính cái tham ấy, đánh bọt khí bay ngược vào miệng cho nó lật ngửa.",
+ "noi_gap": "Sân boss vùng Rừng Đầm trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Chém lưỡi khi bị cuốn, nhảy qua ba vành tiếng kêu, và đánh quả cầu khí dội lại đủ ba lần."
+}

@@ -1,0 +1,3482 @@
+{
+ "o15": {
+  "ten": "Mực Đá Vươn Tua",
+  "khoi_hinh": "con mực hoá đá: một bầu thân phồng và nhiều tua dài uốn ra tứ phía, đầu tua cuộn ngóc lên",
+  "phong": "ruột bầu là phòng lớn, mỗi tua là ống hầm đi được, toả từ tâm",
+  "tham_so": {
+   "dang": "thế nằm của thân và tua",
+   "so_tua": "số tua 4 tới 10",
+   "cao_than": "chóp cao nhất"
+  },
+  "luu_y": "Tua chạm đất ở nhiều điểm để đỡ nhau; lòng tua rộng 2, cao 2 thì đi được; đầu tua ngóc là chỗ nhận ra dáng, đừng cắt.",
+  "bien_the": [
+   {
+    "so": 1,
+    "ma": "o15_1",
+    "ten": "Mực Già Mắc Cạn",
+    "vung": "bai_trieu",
+    "kieu": "hiem",
+    "tham_so": {
+     "dang": "mac_can",
+     "so_tua": 8,
+     "cao_than": 18
+    },
+    "dang": "Bầu thân bầu dục 40 x 24 nằm nghiêng một phía, tám tua bị nước kéo dồn hết về phía kia thành tám luống lượn song song dài 30.",
+    "co_uoc": [
+     70,
+     18,
+     45
+    ],
+    "gan_nhat": {
+     "ma": "b06_5",
+     "D_cao": 0.6,
+     "D_dang": 0.41
+    }
+   },
+   {
+    "so": 2,
+    "ma": "o15_2",
+    "ten": "Vòng Ôm Đáy Khơi",
+    "vung": "bien_sau",
+    "kieu": "san_boss",
+    "tham_so": {
+     "dang": "om_san",
+     "so_tua": 4,
+     "cao_than": 28
+    },
+    "dang": "Bầu cao 28 ngồi ở phía bắc, hai tua lớn khép thành vòng ôm sân tròn bán kính 20, chỗ hở phía sau lưng là cửa.",
+    "co_uoc": [
+     51,
+     28,
+     60
+    ],
+    "gan_nhat": {
+     "ma": "t11_3",
+     "D_cao": 0.66,
+     "D_dang": 0.48
+    }
+   },
+   {
+    "so": 3,
+    "ma": "o15_3",
+    "ten": "Sáu Tua Trồi Đá",
+    "vung": "long_dat",
+    "kieu": "o_quai",
+    "tham_so": {
+     "dang": "chui_len",
+     "so_tua": 6,
+     "cao_than": 22
+    },
+    "dang": "Thân chìm hẳn, chỉ lộ cái mỏ tròn ở giữa; sáu tua trồi lên rồi cắm xuống thành sáu vòm cao 22, chui qua được.",
+    "co_uoc": [
+     67,
+     22,
+     61
+    ],
+    "gan_nhat": {
+     "ma": "n05_1",
+     "D_cao": 0.78,
+     "D_dang": 0.62
+    }
+   },
+   {
+    "so": 4,
+    "ma": "o15_4",
+    "ten": "Lều Tua Than Đỏ",
+    "vung": "nether",
+    "kieu": "san_boss",
+    "tham_so": {
+     "dang": "doi_bung",
+     "so_tua": 8,
+     "cao_than": 36
+    },
+    "dang": "Bầu bị đội lên cao 20 tới 36, tám tua chống xiên xuống đất như chân lều; sân đấu nằm ngay dưới bụng.",
+    "co_uoc": [
+     46,
+     36,
+     46
+    ],
+    "gan_nhat": {
+     "ma": "y08_1",
+     "D_cao": 0.38,
+     "D_dang": 0.45
+    }
+   },
+   {
+    "so": 5,
+    "ma": "o15_5",
+    "ten": "Tua Quấn Hai Tháp",
+    "vung": "rung_dam",
+    "kieu": "o_quai",
+    "tham_so": {
+     "dang": "quan_thap",
+     "so_tua": 4,
+     "cao_than": 47
+    },
+    "dang": "Con mực bám đỉnh tháp cao 40, thả tua quấn sang tháp cụt cao 24 bên cạnh, thêm ba tua thõng xuống đất ba hướng.",
+    "co_uoc": [
+     56,
+     47,
+     47
+    ],
+    "gan_nhat": {
+     "ma": "b06_5",
+     "D_cao": 0.62,
+     "D_dang": 0.43
+    }
+   },
+   {
+    "so": 6,
+    "ma": "o15_6",
+    "ten": "Mười Tua Đo Sao",
+    "vung": "the_end",
+    "kieu": "di_tich",
+    "tham_so": {
+     "dang": "xoe",
+     "so_tua": 10,
+     "cao_than": 11
+    },
+    "dang": "Bẹp sát đất như sao mười cánh đường kính 70, thân chỉ cao 11, đầu mỗi tua ngóc lên một bệ đèn.",
+    "co_uoc": [
+     71,
+     11,
+     67
+    ],
+    "gan_nhat": {
+     "ma": "t08_3",
+     "D_cao": 0.66,
+     "D_dang": 0.61
+    }
+   },
+   {
+    "so": 7,
+    "ma": "o15_7",
+    "ten": "Mực Bơi Qua Mây",
+    "vung": "bau_troi",
+    "kieu": "bia",
+    "tham_so": {
+     "dang": "dang_boi",
+     "so_tua": 7,
+     "cao_than": 34
+    },
+    "dang": "Thân thoi mũi nhọn treo cao 22 tới 34, năm tua dài kéo thẳng về sau như đuôi, hai tua chống xuống làm lối lên.",
+    "co_uoc": [
+     70,
+     34,
+     32
+    ],
+    "gan_nhat": {
+     "ma": "l12_3",
+     "D_cao": 0.44,
+     "D_dang": 0.48
+    }
+   }
+  ]
+ },
+ "o16": {
+  "ten": "Tổ Ong Lục Giác",
+  "khoi_hinh": "nhiều ô lục giác lớn ghép khít nhau, ô cao ô thấp, nhìn từ trên xuống đúng hình tảng sáp ong",
+  "phong": "ô nối ô qua vách chung, vài ô bịt kín phải đi vòng",
+  "tham_so": {
+   "bo_cuc": "cách xếp ô",
+   "so_o": "số ô 7 tới 37",
+   "cao_nhat": "ô cao nhất"
+  },
+  "luu_y": "Vách lục giác dùng sáu cạnh thật (dáng luc trong bản phác), đừng làm tròn; mỗi ô có ít nhất một cửa sang ô bên.",
+  "bien_the": [
+   {
+    "so": 1,
+    "ma": "o16_1",
+    "ten": "Quạt Sáp Hai Tầng",
+    "vung": "long_dat",
+    "kieu": "san_boss",
+    "tham_so": {
+     "bo_cuc": "quat",
+     "so_o": 17,
+     "cao_nhat": 28
+    },
+    "dang": "Hai lớp ô xoè nửa vòng, lớp trong cao 12, lớp ngoài cao 24 tới 28, quay mặt vào một sân bán nguyệt trống.",
+    "co_uoc": [
+     67,
+     28,
+     50
+    ],
+    "gan_nhat": {
+     "ma": "n09_4",
+     "D_cao": 0.66,
+     "D_dang": 0.72
+    }
+   },
+   {
+    "so": 2,
+    "ma": "o16_2",
+    "ten": "Tháp Sáp Chảy",
+    "vung": "nether",
+    "kieu": "o_quai",
+    "tham_so": {
+     "bo_cuc": "thap",
+     "so_o": 7,
+     "cao_nhat": 47
+    },
+    "dang": "Bảy ô chụm khít thành một khối, sáu ô ngoài cao dần theo vòng từ 8 tới 38, ô giữa vọt lên 47.",
+    "co_uoc": [
+     35,
+     47,
+     37
+    ],
+    "gan_nhat": {
+     "ma": "y08_1",
+     "D_cao": 0.41,
+     "D_dang": 0.39
+    }
+   },
+   {
+    "so": 3,
+    "ma": "o16_3",
+    "ten": "Thảm Sáp Bỏ Quên",
+    "vung": "phe_tich",
+    "kieu": "hiem",
+    "tham_so": {
+     "bo_cuc": "tham",
+     "so_o": 37,
+     "cao_nhat": 11
+    },
+    "dang": "Ba mươi bảy ô thấp từ 3 tới 11 trải thành một lục giác lớn ngang 55; đi trên miệng ô, tụt xuống ô nào cũng phải tìm lối ra.",
+    "co_uoc": [
+     55,
+     11,
+     59
+    ],
+    "gan_nhat": {
+     "ma": "d05_1",
+     "D_cao": 0.9,
+     "D_dang": 0.44
+    }
+   },
+   {
+    "so": 4,
+    "ma": "o16_4",
+    "ten": "Giỏ Mật Giữa Hai Cây",
+    "vung": "rung_dam",
+    "kieu": "o_quai",
+    "tham_so": {
+     "bo_cuc": "treo",
+     "so_o": 9,
+     "cao_nhat": 42
+    },
+    "dang": "Hai thân trụ cao 40 bắc một xà ngang, dưới xà treo cái tổ hình giọt nước dày 12; lên bằng thang trong thân trụ.",
+    "co_uoc": [
+     46,
+     42,
+     19
+    ],
+    "gan_nhat": {
+     "ma": "o16_6",
+     "D_cao": 0.46,
+     "D_dang": 0.5
+    }
+   },
+   {
+    "so": 5,
+    "ma": "o16_5",
+    "ten": "Ba Cánh Mật Khô",
+    "vung": "sa_mac",
+    "kieu": "san_boss",
+    "tham_so": {
+     "bo_cuc": "ba_canh",
+     "so_o": 12,
+     "cao_nhat": 26
+    },
+    "dang": "Ba dãy ô toả ba hướng cao dần từ 10 lên 26 ở đầu mút, giữa là sân lục giác bán kính 14.",
+    "co_uoc": [
+     71,
+     26,
+     63
+    ],
+    "gan_nhat": {
+     "ma": "t12_5",
+     "D_cao": 0.74,
+     "D_dang": 0.76
+    }
+   },
+   {
+    "so": 6,
+    "ma": "o16_6",
+    "ten": "Bánh Sáp Dựng Đứng",
+    "vung": "the_end",
+    "kieu": "bia",
+    "tham_so": {
+     "bo_cuc": "dung",
+     "so_o": 24,
+     "cao_nhat": 40
+    },
+    "dang": "Một phiến sáp mỏng dày 9, ngang 46, cao 40 dựng đứng giữa trời, thủng lỗ lục giác, một góc trên bị gặm mất.",
+    "co_uoc": [
+     47,
+     40,
+     15
+    ],
+    "gan_nhat": {
+     "ma": "d14_1",
+     "D_cao": 0.54,
+     "D_dang": 0.35
+    }
+   },
+   {
+    "so": 7,
+    "ma": "o16_7",
+    "ten": "Dây Chuyền Tổ Đồng",
+    "vung": "co_may",
+    "kieu": "di_tich",
+    "tham_so": {
+     "bo_cuc": "chuoi",
+     "so_o": 9,
+     "cao_nhat": 26
+    },
+    "dang": "Chín ô nối nhau thành đường gấp khúc dài 70, chiều cao lên xuống như nhịp sóng, chỗ thắt chỉ rộng một cửa.",
+    "co_uoc": [
+     71,
+     26,
+     20
+    ],
+    "gan_nhat": {
+     "ma": "o15_1",
+     "D_cao": 0.72,
+     "D_dang": 0.73
+    }
+   }
+  ]
+ },
+ "o17": {
+  "ten": "Rùa Cõng Thành",
+  "khoi_hinh": "rùa đá khổng lồ, mai cong như quả đồi, đầu và bốn chân thò ra, trên lưng có nhà",
+  "phong": "ruột mai là sảnh lớn, đầu và chân là phòng con, đường trên lưng là phố",
+  "tham_so": {
+   "dang": "tư thế con rùa",
+   "cao_mai": "chóp mai",
+   "so_nha": "số nhà, số khối trên lưng"
+  },
+  "luu_y": "Dài hơn 48 nên cắt 2 tới 4 mảnh; cho nền mai chạy liền qua chỗ cắt. Bậc lên lưng đi ở cổ hoặc chân sau.",
+  "bien_the": [
+   {
+    "so": 1,
+    "ma": "o17_1",
+    "ten": "Làng Trên Mai Rùa",
+    "vung": "bai_trieu",
+    "kieu": "lang",
+    "tham_so": {
+     "dang": "nam_ngu",
+     "cao_mai": 16,
+     "so_nha": 9
+    },
+    "dang": "Rùa nằm ngủ, mai bầu dục 54 x 44 cao 16, chín nhà nhỏ quây vòng trên lưng và một chòi vuông cao 30 ở chính giữa.",
+    "co_uoc": [
+     68,
+     30,
+     53
+    ],
+    "gan_nhat": {
+     "ma": "d09_3",
+     "D_cao": 0.63,
+     "D_dang": 0.31
+    }
+   },
+   {
+    "so": 2,
+    "ma": "o17_2",
+    "ten": "Rùa Bơi Chở Đền",
+    "vung": "bien_sau",
+    "kieu": "di_tich",
+    "tham_so": {
+     "dang": "boi",
+     "cao_mai": 15,
+     "so_nha": 1
+    },
+    "dang": "Thân chìm một nửa, hai vây trước dài dang rộng 70 như cánh, hai vây sau ngắn, trên lưng một ngôi đền dài.",
+    "co_uoc": [
+     60,
+     19,
+     71
+    ],
+    "gan_nhat": {
+     "ma": "d04_1",
+     "D_cao": 0.4,
+     "D_dang": 0.66
+    }
+   },
+   {
+    "so": 3,
+    "ma": "o17_3",
+    "ten": "Mai Rụt Cổ",
+    "vung": "nui_bang",
+    "kieu": "hiem",
+    "tham_so": {
+     "dang": "rut_co",
+     "cao_mai": 28,
+     "so_nha": 0
+    },
+    "dang": "Đầu chân rụt hết, chỉ còn mai dốc cao 28 nứt một khe dọc rộng 5 chạy suốt từ trước ra sau; khe là lối vào.",
+    "co_uoc": [
+     43,
+     28,
+     45
+    ],
+    "gan_nhat": {
+     "ma": "y08_1",
+     "D_cao": 0.37,
+     "D_dang": 0.42
+    }
+   },
+   {
+    "so": 4,
+    "ma": "o17_4",
+    "ten": "Rùa Mẹ Dắt Đàn",
+    "vung": "phe_tich",
+    "kieu": "bia",
+    "tham_so": {
+     "dang": "me_con",
+     "cao_mai": 20,
+     "so_nha": 1
+    },
+    "dang": "Một rùa lớn cao 20 đi đầu, bốn rùa con to bằng cái chòi nối đuôi so le phía sau, cả đàn dài 70.",
+    "co_uoc": [
+     71,
+     28,
+     27
+    ],
+    "gan_nhat": {
+     "ma": "o15_1",
+     "D_cao": 0.49,
+     "D_dang": 0.62
+    }
+   },
+   {
+    "so": 5,
+    "ma": "o17_5",
+    "ten": "Mai Lật Phơi Bụng",
+    "vung": "rung_dam",
+    "kieu": "san_boss",
+    "tham_so": {
+     "dang": "lat_ngua",
+     "cao_mai": 10,
+     "so_nha": 0
+    },
+    "dang": "Rùa ngửa bụng: mai thành cái chảo miệng tròn cao 10, bốn chân chổng lên 22, đầu gục ra ngoài làm dốc vào; đấu trong lòng mai.",
+    "co_uoc": [
+     63,
+     22,
+     49
+    ],
+    "gan_nhat": {
+     "ma": "o12_1",
+     "D_cao": 0.6,
+     "D_dang": 0.65
+    }
+   },
+   {
+    "so": 6,
+    "ma": "o17_6",
+    "ten": "Phố Lưng Rùa Đứng",
+    "vung": "sa_mac",
+    "kieu": "o_quai",
+    "tham_so": {
+     "dang": "dung",
+     "cao_mai": 20,
+     "so_nha": 10
+    },
+    "dang": "Rùa đứng trên bốn chân cột cao 14, cổ vươn tới 42; trên lưng là một phố hai dãy mười nhà.",
+    "co_uoc": [
+     70,
+     42,
+     37
+    ],
+    "gan_nhat": {
+     "ma": "d04_3",
+     "D_cao": 0.78,
+     "D_dang": 0.41
+    }
+   },
+   {
+    "so": 7,
+    "ma": "o17_7",
+    "ten": "Sáu Mảnh Mai Bật",
+    "vung": "co_may",
+    "kieu": "san_boss",
+    "tham_so": {
+     "dang": "mai_mo",
+     "cao_mai": 26,
+     "so_nha": 0
+    },
+    "dang": "Mai tách làm sáu tấm bật ngửa ra ngoài như cánh hoa, mép ngoài cao 26, giữa trơ một sân máy tròn.",
+    "co_uoc": [
+     70,
+     26,
+     59
+    ],
+    "gan_nhat": {
+     "ma": "t08_4",
+     "D_cao": 0.88,
+     "D_dang": 0.51
+    }
+   }
+  ]
+ },
+ "t11": {
+  "ten": "Khí Cầu Neo Dây",
+  "khoi_hinh": "quả khí cầu lớn lơ lửng, dây neo căng xuống đất, giỏ hoặc khoang treo bên dưới",
+  "phong": "khoang treo, buồng khí và đài neo nối bằng thang dây",
+  "tham_so": {
+   "dang": "kiểu khí cầu",
+   "so_bau": "số bầu khí",
+   "so_day": "số dây neo, trụ neo"
+  },
+  "luu_y": "Bầu lơ lửng cần co_y_treo và lối lên thật (thang trong đài neo hoặc thang dây có trụ đỡ); vỏ rỗng dày 1 để nhẹ khối.",
+  "bien_the": [
+   {
+    "so": 1,
+    "ma": "t11_1",
+    "ten": "Khí Cầu Cháy Dở",
+    "vung": "nether",
+    "kieu": "hiem",
+    "tham_so": {
+     "dang": "roi",
+     "so_bau": 1,
+     "so_day": 0
+    },
+    "dang": "Đã rơi: chín vành khung xếp dọc 60, nửa trước còn tròn cao 18, nửa sau xẹp sát đất, khoang lái văng nằm chéo một bên.",
+    "co_uoc": [
+     61,
+     18,
+     36
+    ],
+    "gan_nhat": {
+     "ma": "y03_2",
+     "D_cao": 0.69,
+     "D_dang": 0.75
+    }
+   },
+   {
+    "so": 2,
+    "ma": "t11_2",
+    "ten": "Thuyền Bay Đậu Tháp",
+    "vung": "nui_bang",
+    "kieu": "o_quai",
+    "tham_so": {
+     "dang": "neo_thap",
+     "so_bau": 1,
+     "so_day": 1
+    },
+    "dang": "Một bầu thoi dài 56 ngậm mũi vào đỉnh tháp neo cao 41, đuôi có cánh lái ngang dọc, khoang hành lý bên dưới.",
+    "co_uoc": [
+     70,
+     41,
+     20
+    ],
+    "gan_nhat": {
+     "ma": "d14_1",
+     "D_cao": 0.75,
+     "D_dang": 0.31
+    }
+   },
+   {
+    "so": 3,
+    "ma": "t11_3",
+    "ten": "Bóng Tròn Bến Cát",
+    "vung": "sa_mac",
+    "kieu": "bia",
+    "tham_so": {
+     "dang": "cau_tron",
+     "so_bau": 1,
+     "so_day": 3
+    },
+    "dang": "Bầu tròn đường kính 26 treo lệch về đầu một cầu bến dài 56, dây chéo kéo sang cột tời cao 30 ở đầu kia.",
+    "co_uoc": [
+     60,
+     46,
+     37
+    ],
+    "gan_nhat": {
+     "ma": "y08_5",
+     "D_cao": 0.42,
+     "D_dang": 0.35
+    }
+   },
+   {
+    "so": 4,
+    "ma": "t11_4",
+    "ten": "Ba Bóng Đội Sân",
+    "vung": "san_chuong",
+    "kieu": "di_tich",
+    "tham_so": {
+     "dang": "chum_ba",
+     "so_bau": 3,
+     "so_day": 3
+    },
+    "dang": "Ba bầu tròn cao thấp 38, 42, 46 đứng ba góc, ba cầu ván chụm về một sàn tròn ở giữa cao 18.",
+    "co_uoc": [
+     46,
+     46,
+     42
+    ],
+    "gan_nhat": {
+     "ma": "n10_6",
+     "D_cao": 0.52,
+     "D_dang": 0.51
+    }
+   },
+   {
+    "so": 5,
+    "ma": "t11_5",
+    "ten": "Song Thân Lướt Hư Không",
+    "vung": "the_end",
+    "kieu": "o_quai",
+    "tham_so": {
+     "dang": "song_than",
+     "so_bau": 2,
+     "so_day": 4
+    },
+    "dang": "Hai bầu thoi dài 60 chạy song song, giữa kẹp một boong phẳng thấp hơn có chòi lái.",
+    "co_uoc": [
+     61,
+     34,
+     43
+    ],
+    "gan_nhat": {
+     "ma": "n10_2",
+     "D_cao": 0.48,
+     "D_dang": 0.53
+    }
+   },
+   {
+    "so": 6,
+    "ma": "t11_6",
+    "ten": "Sàn Đấu Bốn Bóng",
+    "vung": "bau_troi",
+    "kieu": "san_boss",
+    "tham_so": {
+     "dang": "san_treo",
+     "so_bau": 4,
+     "so_day": 4
+    },
+    "dang": "Sàn vuông 32 x 32 ở cao 14, bốn góc bốn bầu tròn nhấc lên tới 40, một dốc dài dẫn từ đất lên sàn.",
+    "co_uoc": [
+     59,
+     40,
+     66
+    ],
+    "gan_nhat": {
+     "ma": "l12_6",
+     "D_cao": 0.62,
+     "D_dang": 0.62
+    }
+   },
+   {
+    "so": 7,
+    "ma": "t11_7",
+    "ten": "Khung Bay Trơ Xương",
+    "vung": "co_may",
+    "kieu": "hiem",
+    "tham_so": {
+     "dang": "tro_khung",
+     "so_bau": 1,
+     "so_day": 2
+    },
+    "dang": "Chỉ còn mười vành khung thưa xỏ trên một sống dài 70 ở cao 20, đuôi còn bánh lái chữ thập.",
+    "co_uoc": [
+     71,
+     38,
+     27
+    ],
+    "gan_nhat": {
+     "ma": "l12_4",
+     "D_cao": 0.7,
+     "D_dang": 0.56
+    }
+   }
+  ]
+ },
+ "t12": {
+  "ten": "Trường Thành Vắt Đồi",
+  "khoi_hinh": "dải tường thành dài có đường đi trên mặt, cách quãng lại một vọng lâu nhô cao",
+  "phong": "đường mặt thành, ruột tường là hành lang thấp, vọng lâu là phòng đứng",
+  "tham_so": {
+   "tuyen": "đường chạy của tường",
+   "so_lau": "số vọng lâu 2 tới 5",
+   "doan_sap": "số chỗ sập"
+  },
+  "luu_y": "Tường dài tới 107 thì cắt ba mảnh theo chiều dài, giữ đáy y = 0 ở mọi mảnh để game san đất theo.",
+  "bien_the": [
+   {
+    "so": 1,
+    "ma": "t12_1",
+    "ten": "Trường Thành Uốn Tuyết",
+    "vung": "nui_bang",
+    "kieu": "o_quai",
+    "tham_so": {
+     "tuyen": "uon",
+     "so_lau": 5,
+     "doan_sap": 0
+    },
+    "dang": "Tường rộng 7, cao 12 uốn hai khúc như rắn trên quãng dài 105, năm vọng lâu vuông cao 22.",
+    "co_uoc": [
+     105,
+     22,
+     39
+    ],
+    "gan_nhat": {
+     "ma": "n09_3",
+     "D_cao": 0.87,
+     "D_dang": 0.56
+    }
+   },
+   {
+    "so": 2,
+    "ma": "t12_2",
+    "ten": "Trường Thành Hai Chỗ Sập",
+    "vung": "phe_tich",
+    "kieu": "di_tich",
+    "tham_so": {
+     "tuyen": "thang",
+     "so_lau": 4,
+     "doan_sap": 2
+    },
+    "dang": "Thẳng tắp dài 107, đứt hai quãng thành ba khúc rời, bốn vọng lâu cao 24 đứng ngay mép chỗ đứt.",
+    "co_uoc": [
+     107,
+     24,
+     18
+    ],
+    "gan_nhat": {
+     "ma": "l12_4",
+     "D_cao": 0.73,
+     "D_dang": 0.51
+    }
+   },
+   {
+    "so": 3,
+    "ma": "t12_3",
+    "ten": "Góc Thành Lau Lách",
+    "vung": "rung_dam",
+    "kieu": "hiem",
+    "tham_so": {
+     "tuyen": "chu_l",
+     "so_lau": 3,
+     "doan_sap": 1
+    },
+    "dang": "Hai cánh tường dài 60 gặp nhau vuông góc ở một pháo lâu tròn cao 30, hai đầu cụt có lâu nhỏ.",
+    "co_uoc": [
+     72,
+     30,
+     72
+    ],
+    "gan_nhat": {
+     "ma": "t12_6",
+     "D_cao": 0.69,
+     "D_dang": 0.5
+    }
+   },
+   {
+    "so": 4,
+    "ma": "t12_4",
+    "ten": "Ngõ Chặn Giữa Hai Tường",
+    "vung": "sa_mac",
+    "kieu": "san_boss",
+    "tham_so": {
+     "tuyen": "hai_lop",
+     "so_lau": 4,
+     "doan_sap": 0
+    },
+    "dang": "Hai lớp tường song song, lớp ngoài cao 17, lớp trong cao 10, kẹp một ngõ trống 66 x 20 làm chỗ đánh; bốn lâu ở bốn góc.",
+    "co_uoc": [
+     71,
+     28,
+     37
+    ],
+    "gan_nhat": {
+     "ma": "l09_3",
+     "D_cao": 0.63,
+     "D_dang": 0.64
+    }
+   },
+   {
+    "so": 5,
+    "ma": "t12_5",
+    "ten": "Ba Nhánh Tường Lặng",
+    "vung": "the_end",
+    "kieu": "o_quai",
+    "tham_so": {
+     "tuyen": "ba_nhanh",
+     "so_lau": 4,
+     "doan_sap": 0
+    },
+    "dang": "Pháo lâu tròn cao 26 ở giữa, ba nhánh tường toả ra dài 30, mỗi đầu nhánh một vọng lâu tròn.",
+    "co_uoc": [
+     61,
+     26,
+     59
+    ],
+    "gan_nhat": {
+     "ma": "d14_2",
+     "D_cao": 0.56,
+     "D_dang": 0.64
+    }
+   },
+   {
+    "so": 6,
+    "ma": "t12_6",
+    "ten": "Thành Leo Lên Mây",
+    "vung": "bau_troi",
+    "kieu": "o_quai",
+    "tham_so": {
+     "tuyen": "bac_thang",
+     "so_lau": 3,
+     "doan_sap": 0
+    },
+    "dang": "Tường leo từng nấc sáu khối từ 6 lên tới vọng lâu 47, rồi bẻ góc vuông tụt xuống phía bên kia.",
+    "co_uoc": [
+     62,
+     47,
+     64
+    ],
+    "gan_nhat": {
+     "ma": "t12_3",
+     "D_cao": 0.69,
+     "D_dang": 0.5
+    }
+   },
+   {
+    "so": 7,
+    "ma": "t12_7",
+    "ten": "Tay Thành Ôm Gò Mộ",
+    "vung": "nghia_dia",
+    "kieu": "hiem",
+    "tham_so": {
+     "tuyen": "mong_ngua",
+     "so_lau": 2,
+     "doan_sap": 1
+    },
+    "dang": "Tường cong ba phần tư vòng, đường kính 64, ôm một gò đất thấp; hai vọng lâu 25 kẹp miệng hở.",
+    "co_uoc": [
+     65,
+     25,
+     59
+    ],
+    "gan_nhat": {
+     "ma": "b10_2",
+     "D_cao": 0.69,
+     "D_dang": 0.66
+    }
+   }
+  ]
+ },
+ "t13": {
+  "ten": "Cỗ Máy Đi Bộ",
+  "khoi_hinh": "thân máy lớn đội trên những cái chân dài có khớp gối, khoảng trống dưới bụng nhìn xuyên qua được",
+  "phong": "khoang máy trong thân, thang leo trong chân, sàn mở dưới bụng",
+  "tham_so": {
+   "dang": "kiểu máy",
+   "so_chan": "số chân 2 tới 16",
+   "cao_than": "nóc thân"
+  },
+  "luu_y": "Chân phải nối liền từ đất lên thân nên không cần báo lơ lửng; ít nhất một chân rỗng có thang leo.",
+  "bien_the": [
+   {
+    "so": 1,
+    "ma": "t13_1",
+    "ten": "Máy Quỳ Bãi Bùn",
+    "vung": "bai_trieu",
+    "kieu": "o_quai",
+    "tham_so": {
+     "dang": "quy",
+     "so_chan": 4,
+     "cao_than": 24
+    },
+    "dang": "Thân nghiêng, đầu cắm đất, đuôi chổng cao 24, bốn chân bẹt ra hai bên với khớp gối nhô lên.",
+    "co_uoc": [
+     43,
+     24,
+     46
+    ],
+    "gan_nhat": {
+     "ma": "d05_3",
+     "D_cao": 0.49,
+     "D_dang": 0.51
+    }
+   },
+   {
+    "so": 2,
+    "ma": "t13_2",
+    "ten": "Cua Sắt Lội Khơi",
+    "vung": "bien_sau",
+    "kieu": "hiem",
+    "tham_so": {
+     "dang": "cua",
+     "so_chan": 8,
+     "cao_than": 19
+    },
+    "dang": "Thân bẹt 36 x 22, tám chân gập khuỷu cao hơn lưng, hai càng to vươn ra trước.",
+    "co_uoc": [
+     65,
+     19,
+     51
+    ],
+    "gan_nhat": {
+     "ma": "o13_1",
+     "D_cao": 0.55,
+     "D_dang": 0.61
+    }
+   },
+   {
+    "so": 3,
+    "ma": "t13_3",
+    "ten": "Kiềng Lửa Ba Chân",
+    "vung": "nether",
+    "kieu": "san_boss",
+    "tham_so": {
+     "dang": "kieng",
+     "so_chan": 3,
+     "cao_than": 47
+    },
+    "dang": "Thân tròn đội cao từ 34 tới 47 trên ba chân choãi rộng, dưới bụng là khoảng sân trống để đấu.",
+    "co_uoc": [
+     46,
+     47,
+     41
+    ],
+    "gan_nhat": {
+     "ma": "b09_5",
+     "D_cao": 0.49,
+     "D_dang": 0.44
+    }
+   },
+   {
+    "so": 4,
+    "ma": "t13_4",
+    "ten": "Voi Máy Đóng Băng",
+    "vung": "nui_bang",
+    "kieu": "bia",
+    "tham_so": {
+     "dang": "voi",
+     "so_chan": 4,
+     "cao_than": 34
+    },
+    "dang": "Bốn chân cột, thân cao 32, đầu tròn nhô trước, vòi thõng chạm tuyết và hai ngà thẳng chìa ra.",
+    "co_uoc": [
+     61,
+     34,
+     27
+    ],
+    "gan_nhat": {
+     "ma": "d04_3",
+     "D_cao": 0.74,
+     "D_dang": 0.36
+    }
+   },
+   {
+    "so": 5,
+    "ma": "t13_5",
+    "ten": "Chim Máy Ngủ Đứng",
+    "vung": "rung_dam",
+    "kieu": "bia",
+    "tham_so": {
+     "dang": "chim",
+     "so_chan": 2,
+     "cao_than": 47
+    },
+    "dang": "Dáng mảnh chỉ rộng 18: hai chân gập ngược, thân trứng, cổ vươn 47 cúi mỏ về trước, đuôi xuôi ra sau.",
+    "co_uoc": [
+     18,
+     47,
+     44
+    ],
+    "gan_nhat": {
+     "ma": "d14_1",
+     "D_cao": 0.53,
+     "D_dang": 0.4
+    }
+   },
+   {
+    "so": 6,
+    "ma": "t13_6",
+    "ten": "Rết Máy Chở Chuông",
+    "vung": "san_chuong",
+    "kieu": "o_quai",
+    "tham_so": {
+     "dang": "ret",
+     "so_chan": 16,
+     "cao_than": 18
+    },
+    "dang": "Tám đốt thân nối nhau uốn chữ S dài 70, mười sáu chân ngắn, hai râu chìa ở đầu.",
+    "co_uoc": [
+     70,
+     18,
+     49
+    ],
+    "gan_nhat": {
+     "ma": "l12_7",
+     "D_cao": 0.65,
+     "D_dang": 0.69
+    }
+   },
+   {
+    "so": 7,
+    "ma": "t13_7",
+    "ten": "Xưởng Tháo Chân Máy",
+    "vung": "co_may",
+    "kieu": "san_boss",
+    "tham_so": {
+     "dang": "thao_roi",
+     "so_chan": 3,
+     "cao_than": 42
+    },
+    "dang": "Máy bị tháo rời: cần cẩu cao 42 vắt chéo qua hố lắp tròn, thân nằm một góc, ba cái chân vứt quanh sân.",
+    "co_uoc": [
+     55,
+     42,
+     54
+    ],
+    "gan_nhat": {
+     "ma": "n05_6",
+     "D_cao": 0.75,
+     "D_dang": 0.73
+    }
+   }
+  ]
+ },
+ "d11": {
+  "ten": "Phố Chìm Đáy Nước",
+  "khoi_hinh": "cả một khu phố nằm dưới mặt nước hay dưới cát, mái nhà và ngọn tháp nhô lên lác đác",
+  "phong": "nhà nối nhà qua ngõ ngập, vài nhà còn túi khí để thở",
+  "tham_so": {
+   "so_do": "mặt bằng khu phố",
+   "sau": "độ chìm của đáy phố",
+   "so_nha": "số nhà"
+  },
+  "luu_y": "Ở Biển Sâu y = 0 là mặt nước, vẽ xuống y âm; vùng khác tự đào lòng hồ kín rồi đổ nước. Trong nhà phải khoét khí thật, có ít nhất một lối khô hoặc cột nước để lên.",
+  "bien_the": [
+   {
+    "so": 1,
+    "ma": "d11_1",
+    "ten": "Phố Dốc Trôi Biển",
+    "vung": "bai_trieu",
+    "kieu": "hiem",
+    "tham_so": {
+     "so_do": "doc",
+     "sau": 20,
+     "so_nha": 10
+    },
+    "dang": "Một phố hai dãy mười nhà trượt dần từ mặt đất xuống sâu 20, đầu trên còn khô, đầu dưới ngập tới nóc.",
+    "co_uoc": [
+     61,
+     30,
+     39
+    ],
+    "gan_nhat": {
+     "ma": "l09_2",
+     "D_cao": 0.41,
+     "D_dang": 0.57
+    }
+   },
+   {
+    "so": 2,
+    "ma": "d11_2",
+    "ten": "Phường Cũ Đáy Khơi",
+    "vung": "bien_sau",
+    "kieu": "di_tich",
+    "tham_so": {
+     "so_do": "ban_co",
+     "sau": 24,
+     "so_nha": 12
+    },
+    "dang": "Mười hai nhà xếp ô vuông 70 x 70 quanh một quảng trường, giữa có tháp chuông đổ nghiêng chọc lên khỏi mặt nước.",
+    "co_uoc": [
+     71,
+     34,
+     71
+    ],
+    "gan_nhat": {
+     "ma": "t06_1",
+     "D_cao": 0.92,
+     "D_dang": 0.61
+    }
+   },
+   {
+    "so": 3,
+    "ma": "d11_3",
+    "ten": "Giếng Phố Ba Vành",
+    "vung": "long_dat",
+    "kieu": "bia",
+    "tham_so": {
+     "so_do": "gieng",
+     "sau": 22,
+     "so_nha": 14
+    },
+    "dang": "Hố tròn ba bậc đồng tâm, chín nhà trên vành cao, năm nhà vành giữa, đáy là giếng nước.",
+    "co_uoc": [
+     47,
+     25,
+     47
+    ],
+    "gan_nhat": {
+     "ma": "o12_5",
+     "D_cao": 0.64,
+     "D_dang": 0.32
+    }
+   },
+   {
+    "so": 4,
+    "ma": "d11_4",
+    "ten": "Bốn Phường Kênh Lửa",
+    "vung": "nether",
+    "kieu": "o_quai",
+    "tham_so": {
+     "so_do": "chu_thap",
+     "sau": 8,
+     "so_nha": 8
+    },
+    "dang": "Bốn khối phố vuông tách nhau bởi hai con kênh lửa cắt chữ thập, mỗi khối một tháp canh cao khác nhau.",
+    "co_uoc": [
+     46,
+     24,
+     46
+    ],
+    "gan_nhat": {
+     "ma": "o07_2",
+     "D_cao": 0.49,
+     "D_dang": 0.54
+    }
+   },
+   {
+    "so": 5,
+    "ma": "d11_5",
+    "ten": "Mái Nhà Giữa Đầm",
+    "vung": "rung_dam",
+    "kieu": "di_tich",
+    "tham_so": {
+     "so_do": "mai_noi",
+     "sau": 8,
+     "so_nha": 12
+    },
+    "dang": "Chỉ còn mười hai mái nhà xoay đủ hướng nhô khỏi mặt đầm, nối nhau bằng ván hẹp; nhà nằm dưới chân người đi.",
+    "co_uoc": [
+     72,
+     14,
+     57
+    ],
+    "gan_nhat": {
+     "ma": "d12_3",
+     "D_cao": 0.73,
+     "D_dang": 0.74
+    }
+   },
+   {
+    "so": 6,
+    "ma": "d11_6",
+    "ten": "Đại Lộ Vùi Cát",
+    "vung": "sa_mac",
+    "kieu": "hiem",
+    "tham_so": {
+     "so_do": "cheo",
+     "sau": 12,
+     "so_nha": 11
+    },
+    "dang": "Một đại lộ chạy chéo, cát lấp dần từ mái này sang mái kia, cuối đường nhô một nửa vòm tròn và một ngọn tháp mảnh.",
+    "co_uoc": [
+     64,
+     24,
+     66
+    ],
+    "gan_nhat": {
+     "ma": "b09_1",
+     "D_cao": 0.78,
+     "D_dang": 0.79
+    }
+   },
+   {
+    "so": 7,
+    "ma": "d11_7",
+    "ten": "Hồ Vuông Chữ U",
+    "vung": "nghia_dia",
+    "kieu": "san_boss",
+    "tham_so": {
+     "so_do": "chu_u",
+     "sau": 14,
+     "so_nha": 11
+    },
+    "dang": "Mười một nhà xếp chữ U quanh một sân đáy hồ 30 x 34 đã cạn, phía hở là bậc xuống.",
+    "co_uoc": [
+     46,
+     24,
+     46
+    ],
+    "gan_nhat": {
+     "ma": "d03_7",
+     "D_cao": 0.6,
+     "D_dang": 0.5
+    }
+   }
+  ]
+ },
+ "d12": {
+  "ten": "Bàn Cờ Người Khổng Lồ",
+  "khoi_hinh": "mặt bàn vuông phẳng kẻ ô, trên có những quân cờ to như toà tháp",
+  "phong": "mặt bàn là sân, ruột quân cờ là phòng đứng, dưới bàn có hầm cất quân",
+  "tham_so": {
+   "the_co": "loại cờ, thế cờ",
+   "so_quan": "số quân còn lại",
+   "so_ban": "số bàn, số mảnh bàn"
+  },
+  "luu_y": "Quân cờ rỗng ruột, vỏ dày 1; ô sáng ô tối dùng hai khối của bảng màu vùng để người chơi đếm ô khi giải đố.",
+  "bien_the": [
+   {
+    "so": 1,
+    "ma": "d12_1",
+    "ten": "Tàn Cuộc Dưới Hang",
+    "vung": "long_dat",
+    "kieu": "di_tich",
+    "tham_so": {
+     "the_co": "tan_cuoc",
+     "so_quan": 5,
+     "so_ban": 1
+    },
+    "dang": "Bàn 42 x 42 gần như trống, năm quân cao từ 12 tới 26 dồn về một góc và một quân lẻ góc kia.",
+    "co_uoc": [
+     43,
+     26,
+     43
+    ],
+    "gan_nhat": {
+     "ma": "d12_4",
+     "D_cao": 0.59,
+     "D_dang": 0.79
+    }
+   },
+   {
+    "so": 2,
+    "ma": "d12_2",
+    "ten": "Khai Cuộc Cỏ Dại",
+    "vung": "phe_tich",
+    "kieu": "san_boss",
+    "tham_so": {
+     "the_co": "khai_cuoc",
+     "so_quan": 32,
+     "so_ban": 1
+    },
+    "dang": "Đủ hai phe: mỗi bên một hàng tháp cao và một hàng tốt thấp đứng sát mép, giữa bàn trống làm sân đấu.",
+    "co_uoc": [
+     47,
+     26,
+     47
+    ],
+    "gan_nhat": {
+     "ma": "d12_4",
+     "D_cao": 0.57,
+     "D_dang": 0.73
+    }
+   },
+   {
+    "so": 3,
+    "ma": "d12_3",
+    "ten": "Cờ Tướng Qua Sông",
+    "vung": "sa_mac",
+    "kieu": "di_tich",
+    "tham_so": {
+     "the_co": "co_tuong",
+     "so_quan": 12,
+     "so_ban": 2
+    },
+    "dang": "Hai nửa bàn cao 6 cách nhau một lòng sông cạn rộng 10, quân tròn dẹt nằm rải, mỗi bên một cung tướng vuông.",
+    "co_uoc": [
+     45,
+     15,
+     63
+    ],
+    "gan_nhat": {
+     "ma": "o10_1",
+     "D_cao": 0.73,
+     "D_dang": 0.45
+    }
+   },
+   {
+    "so": 4,
+    "ma": "d12_4",
+    "ten": "Ván Vây Hoa Rụng",
+    "vung": "san_chuong",
+    "kieu": "di_tich",
+    "tham_so": {
+     "the_co": "co_vay",
+     "so_quan": 15,
+     "so_ban": 1
+    },
+    "dang": "Mặt bàn 46 x 46 chỉ cao 3, mười lăm quân tròn úp như bát xếp thành thế vây, không quân nào cao quá 8.",
+    "co_uoc": [
+     47,
+     8,
+     47
+    ],
+    "gan_nhat": {
+     "ma": "o13_1",
+     "D_cao": 0.61,
+     "D_dang": 0.38
+    }
+   },
+   {
+    "so": 5,
+    "ma": "d12_5",
+    "ten": "Bàn Cờ Vỡ Tư",
+    "vung": "the_end",
+    "kieu": "san_boss",
+    "tham_so": {
+     "the_co": "vo_ban",
+     "so_quan": 3,
+     "so_ban": 4
+    },
+    "dang": "Bàn nứt làm bốn mảnh xoay lệch, cao dần 3, 10, 18, 26; quân vua đổ nằm vắt qua mảnh thấp, hai quân còn đứng ở mảnh cao.",
+    "co_uoc": [
+     54,
+     40,
+     55
+    ],
+    "gan_nhat": {
+     "ma": "d02_6",
+     "D_cao": 0.74,
+     "D_dang": 0.45
+    }
+   },
+   {
+    "so": 6,
+    "ma": "d12_6",
+    "ten": "Ba Bàn Chồng Mây",
+    "vung": "bau_troi",
+    "kieu": "hiem",
+    "tham_so": {
+     "the_co": "ba_tang",
+     "so_quan": 6,
+     "so_ban": 3
+    },
+    "dang": "Ba bàn vuông 26 xếp so le như bậc thang chéo ở cao 12, 24, 36, mỗi bàn hai quân, chuyền bàn này sang bàn kia.",
+    "co_uoc": [
+     47,
+     47,
+     47
+    ],
+    "gan_nhat": {
+     "ma": "n10_1",
+     "D_cao": 0.43,
+     "D_dang": 0.58
+    }
+   },
+   {
+    "so": 7,
+    "ma": "d12_7",
+    "ten": "Vua Ngã Bên Mộ",
+    "vung": "nghia_dia",
+    "kieu": "bia",
+    "tham_so": {
+     "the_co": "quan_nga",
+     "so_quan": 7,
+     "so_ban": 1
+    },
+    "dang": "Một quân vua khổng lồ đổ chéo, nửa thân trên bàn, chiếc mũ tròn gác ngoài đất, sáu quân tốt đứng thành hàng nhìn theo.",
+    "co_uoc": [
+     46,
+     13,
+     46
+    ],
+    "gan_nhat": {
+     "ma": "o13_6",
+     "D_cao": 0.55,
+     "D_dang": 0.61
+    }
+   }
+  ]
+ },
+ "d13": {
+  "ten": "Thang Mây",
+  "khoi_hinh": "cầu thang đá rộng dựng giữa không, bậc nối bậc lên tới một khung cửa trên cao",
+  "phong": "chuỗi chiếu nghỉ, phòng nhỏ giấu dưới gầm thang, cửa ở đỉnh",
+  "tham_so": {
+   "tuyen": "đường đi của thang",
+   "so_nghi": "số chiếu nghỉ",
+   "cao": "độ cao cửa đỉnh"
+  },
+  "luu_y": "Mỗi bậc cao 1; thang dốc hơn 45 độ thì tách nhịp có chiếu nghỉ. Gầm thang để hở vài nhịp cột cho nhìn xuyên, có lan can chống rơi.",
+  "bien_the": [
+   {
+    "so": 1,
+    "ma": "d13_1",
+    "ten": "Thang Rời Mặt Nước",
+    "vung": "bien_sau",
+    "kieu": "hiem",
+    "tham_so": {
+     "tuyen": "thang",
+     "so_nghi": 1,
+     "cao": 44
+    },
+    "dang": "Một mạch thẳng dài 71 đi từ mặt biển lên chiếu cửa cao 44, nhìn ngang như một lưỡi dao chéo.",
+    "co_uoc": [
+     71,
+     47,
+     19
+    ],
+    "gan_nhat": {
+     "ma": "o12_4",
+     "D_cao": 0.8,
+     "D_dang": 0.47
+    }
+   },
+   {
+    "so": 2,
+    "ma": "d13_2",
+    "ten": "Bốn Nhịp Qua Tuyết",
+    "vung": "nui_bang",
+    "kieu": "di_tich",
+    "tham_so": {
+     "tuyen": "gap_khuc",
+     "so_nghi": 4,
+     "cao": 46
+    },
+    "dang": "Bốn nhịp thang nằm sát nhau, đi qua đi lại, nhịp sau cao hơn nhịp trước 11 khối, đỉnh là góc chòi canh.",
+    "co_uoc": [
+     45,
+     46,
+     34
+    ],
+    "gan_nhat": {
+     "ma": "l10_5",
+     "D_cao": 0.54,
+     "D_dang": 0.38
+    }
+   },
+   {
+    "so": 3,
+    "ma": "d13_3",
+    "ten": "Thang Gãy Hai Lần",
+    "vung": "phe_tich",
+    "kieu": "o_quai",
+    "tham_so": {
+     "tuyen": "gay",
+     "so_nghi": 3,
+     "cao": 38
+    },
+    "dang": "Ba khúc rẽ vuông góc, giữa hai khúc chỉ còn trụ trơ phải nhảy, cuối thang là một sàn vuông mái đã mất.",
+    "co_uoc": [
+     34,
+     38,
+     46
+    ],
+    "gan_nhat": {
+     "ma": "n09_2",
+     "D_cao": 0.67,
+     "D_dang": 0.69
+    }
+   },
+   {
+    "so": 4,
+    "ma": "d13_4",
+    "ten": "Thang Quạt Quanh Cột Chuông",
+    "vung": "san_chuong",
+    "kieu": "bia",
+    "tham_so": {
+     "tuyen": "xoay",
+     "so_nghi": 1,
+     "cao": 40
+    },
+    "dang": "Một vòng thang rộng 8 xoay gần trọn quanh khoảng rỗng, bậc cuối nở thành ban công, giữa trơ một cột mảnh cao 40.",
+    "co_uoc": [
+     46,
+     40,
+     45
+    ],
+    "gan_nhat": {
+     "ma": "d11_3",
+     "D_cao": 0.59,
+     "D_dang": 0.62
+    }
+   },
+   {
+    "so": 5,
+    "ma": "d13_5",
+    "ten": "Hai Thang Gặp Nhau",
+    "vung": "the_end",
+    "kieu": "hiem",
+    "tham_so": {
+     "tuyen": "doi",
+     "so_nghi": 1,
+     "cao": 42
+    },
+    "dang": "Hai thang từ hai đầu dài 71 đâm vào nhau ở sàn giữa cao 30, trên sàn dựng một tấm cửa cao 42.",
+    "co_uoc": [
+     71,
+     42,
+     18
+    ],
+    "gan_nhat": {
+     "ma": "t13_5",
+     "D_cao": 0.48,
+     "D_dang": 0.59
+    }
+   },
+   {
+    "so": 6,
+    "ma": "d13_6",
+    "ten": "Chín Mâm Lên Trời",
+    "vung": "bau_troi",
+    "kieu": "di_tich",
+    "tham_so": {
+     "tuyen": "mam_roi",
+     "so_nghi": 9,
+     "cao": 46
+    },
+    "dang": "Chín mâm tròn cao dần từ 4 tới 40, lượn hình sóng, nối nhau bằng nhịp ván hẹp, mâm cuối có chòi.",
+    "co_uoc": [
+     69,
+     46,
+     37
+    ],
+    "gan_nhat": {
+     "ma": "l12_7",
+     "D_cao": 0.7,
+     "D_dang": 0.71
+    }
+   },
+   {
+    "so": 7,
+    "ma": "d13_7",
+    "ten": "Ngã Tư Thang Đưa Tiễn",
+    "vung": "nghia_dia",
+    "kieu": "di_tich",
+    "tham_so": {
+     "tuyen": "chu_thap",
+     "so_nghi": 4,
+     "cao": 36
+    },
+    "dang": "Bốn thang hẹp từ bốn hướng cùng leo lên một sàn vuông cao 22, giữa sàn cắm một cột cao 36; bốn góc bỏ trống.",
+    "co_uoc": [
+     67,
+     36,
+     67
+    ],
+    "gan_nhat": {
+     "ma": "d13_5",
+     "D_cao": 0.51,
+     "D_dang": 0.43
+    }
+   }
+  ]
+ },
+ "d14": {
+  "ten": "Bàn Tay Trồi Đất",
+  "khoi_hinh": "bàn tay đá khổng lồ, đếm được từng ngón từ xa",
+  "phong": "phòng trong lòng bàn tay, ngón tay là ống thang hẹp, cổ tay là hầm vào",
+  "tham_so": {
+   "the_tay": "thế tay",
+   "so_ngon": "số ngón nhìn rõ",
+   "cao": "ngón cao nhất"
+  },
+  "luu_y": "Ngón có ba đốt, khớp hơi phình và gập góc thì mới ra ngón tay; đừng làm thành cột tròn thẳng.",
+  "bien_the": [
+   {
+    "so": 1,
+    "ma": "d14_1",
+    "ten": "Tay Vẫy Giữa Khơi",
+    "vung": "bien_sau",
+    "kieu": "bia",
+    "tham_so": {
+     "the_tay": "vay",
+     "so_ngon": 5,
+     "cao": 46
+    },
+    "dang": "Bàn tay dựng đứng xoè năm ngón, rộng 33 mà chỉ dày 11, ngón giữa cao 46, ngón cái chìa ngang.",
+    "co_uoc": [
+     33,
+     46,
+     11
+    ],
+    "gan_nhat": {
+     "ma": "t11_2",
+     "D_cao": 0.75,
+     "D_dang": 0.31
+    }
+   },
+   {
+    "so": 2,
+    "ma": "d14_2",
+    "ten": "Nắm Đấm Lòng Núi",
+    "vung": "long_dat",
+    "kieu": "hiem",
+    "tham_so": {
+     "the_tay": "nam",
+     "so_ngon": 4,
+     "cao": 25
+    },
+    "dang": "Nắm tay khối vuông cao 25 với bốn khớp ngón gồ lên, cánh tay dài 30 nằm ngang phía sau là đường hầm vào.",
+    "co_uoc": [
+     46,
+     25,
+     25
+    ],
+    "gan_nhat": {
+     "ma": "b06_5",
+     "D_cao": 0.46,
+     "D_dang": 0.45
+    }
+   },
+   {
+    "so": 3,
+    "ma": "d14_3",
+    "ten": "Lòng Tay Hứng Tuyết",
+    "vung": "nui_bang",
+    "kieu": "san_boss",
+    "tham_so": {
+     "the_tay": "ngua",
+     "so_ngon": 5,
+     "cao": 20
+    },
+    "dang": "Bàn tay ngửa nằm dài 68: lòng tay 28 x 28 phẳng làm sân đấu, bốn ngón cong ngược lên 20 ở đầu kia.",
+    "co_uoc": [
+     68,
+     20,
+     44
+    ],
+    "gan_nhat": {
+     "ma": "d12_3",
+     "D_cao": 0.67,
+     "D_dang": 0.69
+    }
+   },
+   {
+    "so": 4,
+    "ma": "d14_4",
+    "ten": "Ngón Chỉ Trời",
+    "vung": "phe_tich",
+    "kieu": "di_tich",
+    "tham_so": {
+     "the_tay": "chi",
+     "so_ngon": 1,
+     "cao": 45
+    },
+    "dang": "Ngón trỏ vươn một mình tới 45 giữa bệ tròn, ba ngón kia gập thấp 24, ngón cái khoá ngang trước.",
+    "co_uoc": [
+     33,
+     45,
+     33
+    ],
+    "gan_nhat": {
+     "ma": "d05_6",
+     "D_cao": 0.42,
+     "D_dang": 0.45
+    }
+   },
+   {
+    "so": 5,
+    "ma": "d14_5",
+    "ten": "Hai Tay Chắp Cổng",
+    "vung": "rung_dam",
+    "kieu": "di_tich",
+    "tham_so": {
+     "the_tay": "chap",
+     "so_ngon": 8,
+     "cao": 35
+    },
+    "dang": "Hai cánh tay từ hai đầu dài 63 vươn vào, tám ngón chụm nhau ở cao 35 thành một cái cổng nhọn.",
+    "co_uoc": [
+     63,
+     35,
+     18
+    ],
+    "gan_nhat": {
+     "ma": "l12_5",
+     "D_cao": 0.52,
+     "D_dang": 0.36
+    }
+   },
+   {
+    "so": 6,
+    "ma": "d14_6",
+    "ten": "Tay Cào Sóng Cát",
+    "vung": "sa_mac",
+    "kieu": "o_quai",
+    "tham_so": {
+     "the_tay": "cao",
+     "so_ngon": 5,
+     "cao": 16
+    },
+    "dang": "Mu bàn tay nổi lên khỏi cát, bốn ngón dài uốn vòm song song rồi cắm xuống, chui được dưới từng ngón.",
+    "co_uoc": [
+     55,
+     16,
+     56
+    ],
+    "gan_nhat": {
+     "ma": "o13_1",
+     "D_cao": 0.52,
+     "D_dang": 0.52
+    }
+   },
+   {
+    "so": 7,
+    "ma": "d14_7",
+    "ten": "Mâm Đá Trên Năm Ngón",
+    "vung": "nghia_dia",
+    "kieu": "san_boss",
+    "tham_so": {
+     "the_tay": "do_mam",
+     "so_ngon": 5,
+     "cao": 33
+    },
+    "dang": "Năm ngón đỡ một mâm tròn đường kính 34 ở cao 28, đầu ngón nhô qua mép mâm; đánh trên mâm, lên bằng ngón cái.",
+    "co_uoc": [
+     42,
+     33,
+     46
+    ],
+    "gan_nhat": {
+     "ma": "y08_1",
+     "D_cao": 0.43,
+     "D_dang": 0.5
+    }
+   }
+  ]
+ },
+ "n09": {
+  "ten": "Đảo Nổi Đứt Rễ",
+  "khoi_hinh": "khối đất đá lơ lửng, mặt trên bằng, đáy nhọn lởm chởm rễ đứt thõng xuống",
+  "phong": "mặt đảo, hang trong lòng đảo, lối lên bằng rễ hoặc xích",
+  "tham_so": {
+   "bo_cuc": "cách xếp đảo",
+   "so_dao": "số đảo",
+   "cao_mat": "mặt đảo cao nhất"
+  },
+  "luu_y": "Cần co_y_treo cho từng đảo và một lối lên liền mạch từ y = 0 (rễ to có thang, xích lớn có bậc); vẽ không khí hoặc bệ ở y = 0 để đảo không rơi.",
+  "bien_the": [
+   {
+    "so": 1,
+    "ma": "n09_1",
+    "ten": "Đảo Trôi Hai Mỏm",
+    "vung": "bien_sau",
+    "kieu": "o_quai",
+    "tham_so": {
+     "bo_cuc": "mot_lon",
+     "so_dao": 3,
+     "cao_mat": 40
+    },
+    "dang": "Đảo dài 46 có hai mỏm cao 40 và 32, một bên bị khoét lõm, một đảo con thấp hơn nối bằng cầu rễ xuống gần mặt nước.",
+    "co_uoc": [
+     55,
+     40,
+     45
+    ],
+    "gan_nhat": {
+     "ma": "d13_2",
+     "D_cao": 0.5,
+     "D_dang": 0.49
+    }
+   },
+   {
+    "so": 2,
+    "ma": "n09_2",
+    "ten": "Đảo Nứt Hai Tầng Lửa",
+    "vung": "nether",
+    "kieu": "di_tich",
+    "tham_so": {
+     "bo_cuc": "nut_doi",
+     "so_dao": 2,
+     "cao_mat": 31
+    },
+    "dang": "Một đảo tròn nứt đôi, nửa này cao 19, nửa kia trồi lên 31, một dốc hẹp bắc qua khe.",
+    "co_uoc": [
+     47,
+     31,
+     37
+    ],
+    "gan_nhat": {
+     "ma": "o17_3",
+     "D_cao": 0.55,
+     "D_dang": 0.46
+    }
+   },
+   {
+    "so": 3,
+    "ma": "n09_3",
+    "ten": "Bảy Hạt Đảo Chuông",
+    "vung": "san_chuong",
+    "kieu": "hiem",
+    "tham_so": {
+     "bo_cuc": "chuoi",
+     "so_dao": 7,
+     "cao_mat": 26
+    },
+    "dang": "Bảy đảo nhỏ to nhỏ xen kẽ nối đuôi lượn hình sóng dài 70, giăng dây cầu mảnh, đảo cuối có gác chuông.",
+    "co_uoc": [
+     70,
+     34,
+     26
+    ],
+    "gan_nhat": {
+     "ma": "l12_7",
+     "D_cao": 0.59,
+     "D_dang": 0.63
+    }
+   },
+   {
+    "so": 4,
+    "ma": "n09_4",
+    "ten": "Vành Đảo Vỡ",
+    "vung": "the_end",
+    "kieu": "san_boss",
+    "tham_so": {
+     "bo_cuc": "vanh",
+     "so_dao": 4,
+     "cao_mat": 28
+    },
+    "dang": "Hơn nửa vành đảo rộng 10 ở cao 22 ôm lấy một đảo sân thấp ở giữa, hai mảnh vỡ rời lơ lửng ở chỗ hở.",
+    "co_uoc": [
+     57,
+     28,
+     57
+    ],
+    "gan_nhat": {
+     "ma": "o07_5",
+     "D_cao": 0.9,
+     "D_dang": 0.42
+    }
+   },
+   {
+    "so": 5,
+    "ma": "n09_5",
+    "ten": "Đảo Xếp Chồng Gió",
+    "vung": "bau_troi",
+    "kieu": "hiem",
+    "tham_so": {
+     "bo_cuc": "chong",
+     "so_dao": 4,
+     "cao_mat": 46
+    },
+    "dang": "Bốn đảo chồng lệch nhau như hòn đá cân, đường kính nhỏ dần từ 26 xuống 14, mặt trên cùng cao 46.",
+    "co_uoc": [
+     40,
+     46,
+     39
+    ],
+    "gan_nhat": {
+     "ma": "y08_1",
+     "D_cao": 0.45,
+     "D_dang": 0.45
+    }
+   },
+   {
+    "so": 6,
+    "ma": "n09_6",
+    "ten": "Đảo Xiềng Ba Trụ",
+    "vung": "co_may",
+    "kieu": "o_quai",
+    "tham_so": {
+     "bo_cuc": "xich",
+     "so_dao": 1,
+     "cao_mat": 33
+    },
+    "dang": "Đảo tam giác ở cao 24 bị ba xích lớn ghì vào ba trụ đứng xa ba phía, trên đảo một khối máy vuông.",
+    "co_uoc": [
+     62,
+     33,
+     56
+    ],
+    "gan_nhat": {
+     "ma": "d14_7",
+     "D_cao": 0.52,
+     "D_dang": 0.65
+    }
+   },
+   {
+    "so": 7,
+    "ma": "n09_7",
+    "ten": "Đảo Úp Bốn Chóp",
+    "vung": "nghia_dia",
+    "kieu": "bia",
+    "tham_so": {
+     "bo_cuc": "up_nguoc",
+     "so_dao": 1,
+     "cao_mat": 46
+    },
+    "dang": "Đảo lật ngược: mặt phẳng dài 62 quay xuống ở cao 12, bốn chóp đá mọc lên như răng, chóp cao nhất 46.",
+    "co_uoc": [
+     63,
+     46,
+     35
+    ],
+    "gan_nhat": {
+     "ma": "t13_4",
+     "D_cao": 0.43,
+     "D_dang": 0.57
+    }
+   }
+  ]
+ },
+ "n10": {
+  "ten": "Rừng Nấm Đội Trời",
+  "khoi_hinh": "nấm khổng lồ, mũ tròn chồng lên nhau, thân trắng cao như cột",
+  "phong": "đi trên mũ nấm, phòng trong thân, sân dưới tán",
+  "tham_so": {
+   "bo_cuc": "cách mọc",
+   "so_nam": "số nấm",
+   "cao_nhat": "mũ cao nhất"
+  },
+  "luu_y": "Mũ nấm dày 2 tới 3, mặt dưới có phiến toả từ thân; mũ liền thân nên không lơ lửng. Bậc lên là nấm con mọc quanh thân.",
+  "bien_the": [
+   {
+    "so": 1,
+    "ma": "n10_1",
+    "ten": "Ô Nấm Bãi Triều",
+    "vung": "bai_trieu",
+    "kieu": "bia",
+    "tham_so": {
+     "bo_cuc": "mot_o",
+     "so_nam": 4,
+     "cao_nhat": 37
+    },
+    "dang": "Một cây thân cong, mũ lệch hẳn về một bên đường kính 40, mẻ một miếng ở mép, ba nấm con dưới gốc.",
+    "co_uoc": [
+     62,
+     37,
+     45
+    ],
+    "gan_nhat": {
+     "ma": "d12_6",
+     "D_cao": 0.43,
+     "D_dang": 0.58
+    }
+   },
+   {
+    "so": 2,
+    "ma": "n10_2",
+    "ten": "Xóm Năm Mũ Nấm",
+    "vung": "long_dat",
+    "kieu": "lang",
+    "tham_so": {
+     "bo_cuc": "cum_tang",
+     "so_nam": 5,
+     "cao_nhat": 41
+    },
+    "dang": "Năm mũ rộng chờm lên nhau ở cao 14, 20, 27, 33, 41, đi vòng từ mũ này sang mũ kia như lên lầu.",
+    "co_uoc": [
+     56,
+     41,
+     51
+    ],
+    "gan_nhat": {
+     "ma": "t11_5",
+     "D_cao": 0.48,
+     "D_dang": 0.53
+    }
+   },
+   {
+    "so": 3,
+    "ma": "n10_3",
+    "ten": "Vòng Nấm Tro Hồng",
+    "vung": "nether",
+    "kieu": "hiem",
+    "tham_so": {
+     "bo_cuc": "vong",
+     "so_nam": 12,
+     "cao_nhat": 22
+    },
+    "dang": "Mười hai nấm nhỏ đứng thành vòng tròn đường kính 42, chiều cao xáo trộn từ 10 tới 22, giữa để trống.",
+    "co_uoc": [
+     46,
+     22,
+     46
+    ],
+    "gan_nhat": {
+     "ma": "d11_3",
+     "D_cao": 0.54,
+     "D_dang": 0.51
+    }
+   },
+   {
+    "so": 4,
+    "ma": "n10_4",
+    "ten": "Mũ Nấm Lật Ngửa",
+    "vung": "rung_dam",
+    "kieu": "san_boss",
+    "tham_so": {
+     "bo_cuc": "mu_lat",
+     "so_nam": 3,
+     "cao_nhat": 12
+    },
+    "dang": "Cái mũ rơi ngửa thành lòng chảo miệng rộng 38 để đánh nhau, thân nấm gãy nằm ngang bên cạnh, một nấm con còn đứng.",
+    "co_uoc": [
+     64,
+     12,
+     39
+    ],
+    "gan_nhat": {
+     "ma": "d12_3",
+     "D_cao": 0.66,
+     "D_dang": 0.67
+    }
+   },
+   {
+    "so": 5,
+    "ma": "n10_5",
+    "ten": "Vách Nấm Kệ",
+    "vung": "the_end",
+    "kieu": "o_quai",
+    "tham_so": {
+     "bo_cuc": "ke",
+     "so_nam": 5,
+     "cao_nhat": 42
+    },
+    "dang": "Một vách đá mỏng 46 x 42, năm mũ nấm bán nguyệt mọc chìa ra một phía ở năm độ cao như kệ sách.",
+    "co_uoc": [
+     56,
+     42,
+     21
+    ],
+    "gan_nhat": {
+     "ma": "l10_4",
+     "D_cao": 0.41,
+     "D_dang": 0.38
+    }
+   },
+   {
+    "so": 6,
+    "ma": "n10_6",
+    "ten": "Ba Phễu Nấm Đồng",
+    "vung": "co_may",
+    "kieu": "di_tich",
+    "tham_so": {
+     "bo_cuc": "pheu",
+     "so_nam": 3,
+     "cao_nhat": 45
+    },
+    "dang": "Ba nấm loe miệng như kèn cao 22, 33, 45 mọc chụm, lòng phễu trũng sâu 9.",
+    "co_uoc": [
+     47,
+     45,
+     46
+    ],
+    "gan_nhat": {
+     "ma": "t11_4",
+     "D_cao": 0.52,
+     "D_dang": 0.51
+    }
+   },
+   {
+    "so": 7,
+    "ma": "n10_7",
+    "ten": "Lối Nấm Đưa Tang",
+    "vung": "nghia_dia",
+    "kieu": "o_quai",
+    "tham_so": {
+     "bo_cuc": "hai_hang",
+     "so_nam": 16,
+     "cao_nhat": 32
+    },
+    "dang": "Hai hàng tám nấm mảnh thân cao mũ nhỏ kèm một lối đi dài 69, cao thấp chen nhau từ 16 tới 32.",
+    "co_uoc": [
+     69,
+     32,
+     27
+    ],
+    "gan_nhat": {
+     "ma": "l09_3",
+     "D_cao": 0.58,
+     "D_dang": 0.45
+    }
+   }
+  ]
+ },
+ "b09": {
+  "ten": "Vòm Kính Đáy Nước",
+  "khoi_hinh": "những vòm kính tròn nối nhau bằng ống, nằm dưới nước hoặc giữa hồ",
+  "phong": "mỗi vòm một phòng khô, ống nối là hành lang, có vòm đã vỡ ngập nước",
+  "tham_so": {
+   "so_do": "cách nối vòm",
+   "so_vom": "số vòm",
+   "sau": "độ sâu lòng hồ"
+  },
+  "luu_y": "Kính là kính màu sẵn có, gân là cột của vùng. Ở Biển Sâu vẽ từ y âm lên; nơi khác đào hồ kín. Lối vào là giếng thang khô nhô khỏi mặt nước. Nether thay nước bằng dung nham thì thành hồ phải kín.",
+  "bien_the": [
+   {
+    "so": 1,
+    "ma": "b09_1",
+    "ten": "Chuỗi Vòm Ngọc Trai",
+    "vung": "bai_trieu",
+    "kieu": "o_quai",
+    "tham_so": {
+     "so_do": "chuoi",
+     "so_vom": 5,
+     "sau": 14
+    },
+    "dang": "Năm vòm nhỏ dần từ cao 17 xuống 9 nối đuôi thành đường cong dài 70.",
+    "co_uoc": [
+     70,
+     17,
+     52
+    ],
+    "gan_nhat": {
+     "ma": "t13_6",
+     "D_cao": 0.66,
+     "D_dang": 0.66
+    }
+   },
+   {
+    "so": 2,
+    "ma": "b09_2",
+    "ten": "Làng Vòm Bảy Cánh",
+    "vung": "bien_sau",
+    "kieu": "lang",
+    "tham_so": {
+     "so_do": "bong_hoa",
+     "so_vom": 7,
+     "sau": 24
+    },
+    "dang": "Vòm lớn cao 22 ở giữa, sáu vòm nhỏ cao 10 quanh sáu ống như cánh hoa, một ống thang nhô lên 30.",
+    "co_uoc": [
+     63,
+     30,
+     55
+    ],
+    "gan_nhat": {
+     "ma": "o13_5",
+     "D_cao": 0.52,
+     "D_dang": 0.53
+    }
+   },
+   {
+    "so": 3,
+    "ma": "b09_3",
+    "ten": "Ống Kính Hồ Ngầm",
+    "vung": "long_dat",
+    "kieu": "hiem",
+    "tham_so": {
+     "so_do": "ong_dai",
+     "so_vom": 1,
+     "sau": 12
+    },
+    "dang": "Một vòm ống dài 66 bán nguyệt, hai ống ngang cắt qua, đầu ống có tháp van cao 26.",
+    "co_uoc": [
+     71,
+     26,
+     31
+    ],
+    "gan_nhat": {
+     "ma": "l12_5",
+     "D_cao": 0.54,
+     "D_dang": 0.35
+    }
+   },
+   {
+    "so": 4,
+    "ma": "b09_4",
+    "ten": "Vòm Lớn Đã Vỡ",
+    "vung": "rung_dam",
+    "kieu": "hiem",
+    "tham_so": {
+     "so_do": "vo",
+     "so_vom": 3,
+     "sau": 14
+    },
+    "dang": "Một vòm đường kính 42 thủng mất một mảng lớn, trong lòng còn hai vòm con nguyên vẹn, ngoài có máng thoát dốc lên.",
+    "co_uoc": [
+     46,
+     22,
+     37
+    ],
+    "gan_nhat": {
+     "ma": "o11_1",
+     "D_cao": 0.5,
+     "D_dang": 0.49
+    }
+   },
+   {
+    "so": 5,
+    "ma": "b09_5",
+    "ten": "Chuông Lặn Ao Hoa",
+    "vung": "san_chuong",
+    "kieu": "san_boss",
+    "tham_so": {
+     "so_do": "chuong_lan",
+     "so_vom": 1,
+     "sau": 8
+    },
+    "dang": "Chiếc chuông lặn cao 16 treo dưới giá ba chân cao 45 giữa ao tròn, đáy ao rút nước làm sân đấu.",
+    "co_uoc": [
+     45,
+     45,
+     46
+    ],
+    "gan_nhat": {
+     "ma": "d05_1",
+     "D_cao": 0.4,
+     "D_dang": 0.69
+    }
+   },
+   {
+    "so": 6,
+    "ma": "b09_6",
+    "ten": "Sáu Vòm Lưới Sao",
+    "vung": "the_end",
+    "kieu": "di_tich",
+    "tham_so": {
+     "so_do": "tam_giac",
+     "so_vom": 6,
+     "sau": 10
+    },
+    "dang": "Sáu vòm xếp tam giác ba, hai, một, ống nối thành lưới; vòm ở đỉnh cao 24, hàng đáy chỉ cao 10.",
+    "co_uoc": [
+     61,
+     24,
+     55
+    ],
+    "gan_nhat": {
+     "ma": "o03_6",
+     "D_cao": 0.65,
+     "D_dang": 0.71
+    }
+   },
+   {
+    "so": 7,
+    "ma": "b09_7",
+    "ten": "Vành Ống Thợ Lặn",
+    "vung": "co_may",
+    "kieu": "bia",
+    "tham_so": {
+     "so_do": "vanh",
+     "so_vom": 4,
+     "sau": 18
+    },
+    "dang": "Một ống kín chạy tròn đường kính 52, bốn vòm gắn ở bốn hướng, bốn nan ống vào trục giữa cao 32.",
+    "co_uoc": [
+     63,
+     32,
+     63
+    ],
+    "gan_nhat": {
+     "ma": "t06_1",
+     "D_cao": 0.89,
+     "D_dang": 0.46
+    }
+   }
+  ]
+ },
+ "b10": {
+  "ten": "Đập Nước Lớn",
+  "khoi_hinh": "bức tường chắn khổng lồ chắn ngang, một bên nước đầy, một bên trống",
+  "phong": "hành lang trong thân đập, buồng van, tháp điều khiển",
+  "tham_so": {
+   "dang_dap": "dáng đập",
+   "so_cua": "số cửa xả",
+   "cao": "mặt đập"
+  },
+  "luu_y": "Nước phải kín cả đáy lẫn thành hồ, bộ kiểm bắt nước chảy ra ngoài. Hồ sâu 3 tới 5 là đủ nhìn đầy, đừng đổ đặc cả khối.",
+  "bien_the": [
+   {
+    "so": 1,
+    "ma": "b10_1",
+    "ten": "Đập Cong Chắn Triều",
+    "vung": "bai_trieu",
+    "kieu": "hiem",
+    "tham_so": {
+     "dang_dap": "vong_cung",
+     "so_cua": 3,
+     "cao": 24
+    },
+    "dang": "Đập vòng cung dài 71 lưng quay ra biển, hai tháp vuông cao 31 kẹp hai đầu, sau lưng là hồ nông.",
+    "co_uoc": [
+     71,
+     31,
+     32
+    ],
+    "gan_nhat": {
+     "ma": "l12_3",
+     "D_cao": 0.67,
+     "D_dang": 0.69
+    }
+   },
+   {
+    "so": 2,
+    "ma": "b10_2",
+    "ten": "Vòng Đê Khô Giữa Biển",
+    "vung": "bien_sau",
+    "kieu": "san_boss",
+    "tham_so": {
+     "dang_dap": "de_tron",
+     "so_cua": 1,
+     "cao": 24
+    },
+    "dang": "Đê tròn đường kính 64 ngăn biển, trong lòng khô cạn sâu hơn mặt nước 14 khối, một tháp nước cao 36 và một dốc xuống sân.",
+    "co_uoc": [
+     65,
+     36,
+     67
+    ],
+    "gan_nhat": {
+     "ma": "n02_2",
+     "D_cao": 0.98,
+     "D_dang": 0.45
+    }
+   },
+   {
+    "so": 3,
+    "ma": "b10_3",
+    "ten": "Ba Đập Nối Tầng",
+    "vung": "long_dat",
+    "kieu": "o_quai",
+    "tham_so": {
+     "dang_dap": "ba_tang",
+     "so_cua": 3,
+     "cao": 28
+    },
+    "dang": "Ba đập song song, đập sau cao hơn đập trước 9 khối, giữa là ba hồ bậc, nước chảy từ hồ cao xuống hồ thấp.",
+    "co_uoc": [
+     71,
+     28,
+     38
+    ],
+    "gan_nhat": {
+     "ma": "l09_2",
+     "D_cao": 0.38,
+     "D_dang": 0.38
+    }
+   },
+   {
+    "so": 4,
+    "ma": "b10_4",
+    "ten": "Đập Vỡ Lửa Tràn",
+    "vung": "nether",
+    "kieu": "hiem",
+    "tham_so": {
+     "dang_dap": "vo_giua",
+     "so_cua": 2,
+     "cao": 28
+    },
+    "dang": "Đập thẳng dài 71 thủng toác ở giữa, mảnh đập văng ra trước, dòng lửa đông thành lưỡi dài, một tháp còn đứng một đầu.",
+    "co_uoc": [
+     71,
+     36,
+     33
+    ],
+    "gan_nhat": {
+     "ma": "b07_2",
+     "D_cao": 0.75,
+     "D_dang": 0.41
+    }
+   },
+   {
+    "so": 5,
+    "ma": "b10_5",
+    "ten": "Đập Bảy Sườn Chống",
+    "vung": "nui_bang",
+    "kieu": "di_tich",
+    "tham_so": {
+     "dang_dap": "suon",
+     "so_cua": 7,
+     "cao": 30
+    },
+    "dang": "Tường mỏng dài 62 cao 30, phía trước bảy sườn chống dốc xếp đều như răng lược; mỗi khe giữa hai sườn là một buồng.",
+    "co_uoc": [
+     63,
+     30,
+     30
+    ],
+    "gan_nhat": {
+     "ma": "l10_5",
+     "D_cao": 0.64,
+     "D_dang": 0.65
+    }
+   },
+   {
+    "so": 6,
+    "ma": "b10_6",
+    "ten": "Âu Thuyền Ba Cửa",
+    "vung": "phe_tich",
+    "kieu": "o_quai",
+    "tham_so": {
+     "dang_dap": "au_thuyen",
+     "so_cua": 3,
+     "cao": 24
+    },
+    "dang": "Con kênh dài 71 giữa hai bờ tường thấp, ba cặp tháp cổng 24 chặn thành hai khoang nước cao thấp.",
+    "co_uoc": [
+     71,
+     24,
+     28
+    ],
+    "gan_nhat": {
+     "ma": "l09_3",
+     "D_cao": 0.63,
+     "D_dang": 0.52
+    }
+   },
+   {
+    "so": 7,
+    "ma": "b10_7",
+    "ten": "Đập Mũi Tên Tháp Xả",
+    "vung": "co_may",
+    "kieu": "di_tich",
+    "tham_so": {
+     "dang_dap": "chu_v",
+     "so_cua": 1,
+     "cao": 22
+    },
+    "dang": "Hai cánh đập xếp chữ V dồn vào tháp xả tròn cao 42, sau tháp có giếng tràn hình vành, trước tháp máng xả dốc dài.",
+    "co_uoc": [
+     71,
+     42,
+     60
+    ],
+    "gan_nhat": {
+     "ma": "y08_1",
+     "D_cao": 0.61,
+     "D_dang": 0.7
+    }
+   }
+  ]
+ },
+ "l09": {
+  "ten": "Phố Hai Dãy",
+  "khoi_hinh": "dãy nhà mái dốc san sát hai bên một con đường, có cổng đầu phố",
+  "phong": "nhà phố hai tầng, ngõ ngang, gác nối mái sang mái",
+  "tham_so": {
+   "so_do": "hình con phố",
+   "so_nha": "số nhà",
+   "so_ngo": "số ngõ ngang"
+  },
+  "luu_y": "Nhà nào cũng phải có cửa ra đường; chỉ 3 tới 5 nhà vào sâu được, nhà còn lại là gian nông có đèn để đỡ khối. Kiểu lang chừa một khoảng trống cho người đứng.",
+  "bien_the": [
+   {
+    "so": 1,
+    "ma": "l09_1",
+    "ten": "Phố Vịnh Lưỡi Liềm",
+    "vung": "bai_trieu",
+    "kieu": "lang",
+    "tham_so": {
+     "so_do": "cong",
+     "so_nha": 12,
+     "so_ngo": 3
+    },
+    "dang": "Phố cong theo vịnh dài 71, dãy ngoài bảy nhà hai tầng, dãy trong năm nhà thấp nhìn ra nước.",
+    "co_uoc": [
+     71,
+     19,
+     29
+    ],
+    "gan_nhat": {
+     "ma": "o15_1",
+     "D_cao": 0.74,
+     "D_dang": 0.75
+    }
+   },
+   {
+    "so": 2,
+    "ma": "l09_2",
+    "ten": "Phố Dốc Năm Bậc",
+    "vung": "nui_bang",
+    "kieu": "o_quai",
+    "tham_so": {
+     "so_do": "doc",
+     "so_nha": 10,
+     "so_ngo": 4
+    },
+    "dang": "Năm bậc đất cao dần, mỗi bậc hai nhà đối mặt, cuối dốc một tháp gác 44 nhìn xuống cả phố.",
+    "co_uoc": [
+     71,
+     44,
+     30
+    ],
+    "gan_nhat": {
+     "ma": "b10_3",
+     "D_cao": 0.38,
+     "D_dang": 0.38
+    }
+   },
+   {
+    "so": 3,
+    "ma": "l09_3",
+    "ten": "Phố Chợ Cổng Đôi",
+    "vung": "phe_tich",
+    "kieu": "lang",
+    "tham_so": {
+     "so_do": "thang",
+     "so_nha": 14,
+     "so_ngo": 6
+    },
+    "dang": "Phố thẳng dài 71, mỗi bên bảy nhà mái dốc cao thấp xen nhau, hai cổng chắn hai đầu.",
+    "co_uoc": [
+     71,
+     19,
+     29
+    ],
+    "gan_nhat": {
+     "ma": "n10_7",
+     "D_cao": 0.58,
+     "D_dang": 0.45
+    }
+   },
+   {
+    "so": 4,
+    "ma": "l09_4",
+    "ten": "Hẻm Cát Mái Bằng",
+    "vung": "sa_mac",
+    "kieu": "lang",
+    "tham_so": {
+     "so_do": "hem",
+     "so_nha": 24,
+     "so_ngo": 9
+    },
+    "dang": "Khối nhà mái bằng dày đặc 48 x 47, cao lô nhô từ 6 tới 18, hẻm chỉ rộng một hai khối, giữa có sân giếng và một tháp gió 28.",
+    "co_uoc": [
+     48,
+     28,
+     47
+    ],
+    "gan_nhat": {
+     "ma": "o07_2",
+     "D_cao": 0.55,
+     "D_dang": 0.49
+    }
+   },
+   {
+    "so": 5,
+    "ma": "l09_5",
+    "ten": "Bùng Binh Năm Phố",
+    "vung": "san_chuong",
+    "kieu": "san_boss",
+    "tham_so": {
+     "so_do": "nga_nam",
+     "so_nha": 20,
+     "so_ngo": 5
+    },
+    "dang": "Năm con phố toả từ một sân tròn đường kính 30, mỗi phố bốn nhà; đấu ở sân, chạy vòng qua các phố.",
+    "co_uoc": [
+     71,
+     16,
+     69
+    ],
+    "gan_nhat": {
+     "ma": "d12_3",
+     "D_cao": 0.75,
+     "D_dang": 0.74
+    }
+   },
+   {
+    "so": 6,
+    "ma": "l09_6",
+    "ten": "Khu Thợ Chín Lô",
+    "vung": "co_may",
+    "kieu": "lang",
+    "tham_so": {
+     "so_do": "ban_co",
+     "so_nha": 9,
+     "so_ngo": 4
+    },
+    "dang": "Chín lô nhà vuông xếp ba hàng, cao từ 6 tới 18, năm ống khói mảnh cao 30, đường giữa lô rộng 6.",
+    "co_uoc": [
+     57,
+     30,
+     57
+    ],
+    "gan_nhat": {
+     "ma": "o07_2",
+     "D_cao": 0.76,
+     "D_dang": 0.57
+    }
+   },
+   {
+    "so": 7,
+    "ma": "l09_7",
+    "ten": "Ngã Ba Nhà Nghiêng",
+    "vung": "nghia_dia",
+    "kieu": "lang",
+    "tham_so": {
+     "so_do": "chu_t",
+     "so_nha": 14,
+     "so_ngo": 3
+    },
+    "dang": "Phố chữ T, nhà lành xen nhà đổ, vài mái còn sáng đèn, cuối nhánh là cổng nghĩa trang cao 20.",
+    "co_uoc": [
+     67,
+     20,
+     58
+    ],
+    "gan_nhat": {
+     "ma": "d12_3",
+     "D_cao": 0.72,
+     "D_dang": 0.8
+    }
+   }
+  ]
+ },
+ "l10": {
+  "ten": "Làng Treo Vách",
+  "khoi_hinh": "vách đá dựng đứng, nhà cửa bám lơ lửng vào mặt vách, nối nhau bằng ván và thang",
+  "phong": "nhà bám vách, sạn đạo, phòng khoét sâu trong đá",
+  "tham_so": {
+   "dang_vach": "dáng vách đá",
+   "so_nha": "số nhà bám",
+   "cao": "đỉnh vách"
+  },
+  "luu_y": "Vách là khối đặc của khuôn nên không phụ thuộc núi có sẵn; mỗi nhà gác trên dầm chống xiên chạm vách. Sạn đạo rộng 2, có rào mép ngoài.",
+  "bien_the": [
+   {
+    "so": 1,
+    "ma": "l10_1",
+    "ten": "Vách Cong Chắn Sóng",
+    "vung": "bien_sau",
+    "kieu": "bia",
+    "tham_so": {
+     "dang_vach": "vong_cung",
+     "so_nha": 7,
+     "cao": 40
+    },
+    "dang": "Vách cong gần nửa vòng dài 71 cao 40, bảy nhà bám mặt trong ở bốn độ cao, dưới chân là thềm đá.",
+    "co_uoc": [
+     71,
+     40,
+     33
+    ],
+    "gan_nhat": {
+     "ma": "l10_4",
+     "D_cao": 0.59,
+     "D_dang": 0.58
+    }
+   },
+   {
+    "so": 2,
+    "ma": "l10_2",
+    "ten": "Trụ Đá Đeo Nhà",
+    "vung": "long_dat",
+    "kieu": "o_quai",
+    "tham_so": {
+     "dang_vach": "tru",
+     "so_nha": 8,
+     "cao": 46
+    },
+    "dang": "Một trụ đá tròn đường kính 18 cao 46, tám nhà đeo quanh ở các độ cao khác nhau như quả trên cành.",
+    "co_uoc": [
+     35,
+     46,
+     35
+    ],
+    "gan_nhat": {
+     "ma": "o16_2",
+     "D_cao": 0.43,
+     "D_dang": 0.45
+    }
+   },
+   {
+    "so": 3,
+    "ma": "l10_3",
+    "ten": "Xóm Giữa Hai Vách Lửa",
+    "vung": "nether",
+    "kieu": "lang",
+    "tham_so": {
+     "dang_vach": "hai_vach",
+     "so_nha": 3,
+     "cao": 42
+    },
+    "dang": "Hai vách song song cao 42 và 34, ba nhà dài gác ngang từ vách này sang vách kia ở cao 14, 24, 32.",
+    "co_uoc": [
+     55,
+     42,
+     51
+    ],
+    "gan_nhat": {
+     "ma": "t02_6",
+     "D_cao": 0.92,
+     "D_dang": 0.38
+    }
+   },
+   {
+    "so": 4,
+    "ma": "l10_4",
+    "ten": "Sạn Đạo Lưng Tuyết",
+    "vung": "nui_bang",
+    "kieu": "lang",
+    "tham_so": {
+     "dang_vach": "thang",
+     "so_nha": 6,
+     "cao": 43
+    },
+    "dang": "Vách phẳng dài 61 cao 43, sáu nhà so le chìa ra, một sạn đạo chạy suốt ở cao 20.",
+    "co_uoc": [
+     61,
+     43,
+     20
+    ],
+    "gan_nhat": {
+     "ma": "n10_5",
+     "D_cao": 0.41,
+     "D_dang": 0.38
+    }
+   },
+   {
+    "so": 5,
+    "ma": "l10_5",
+    "ten": "Thành Trong Hốc Cát",
+    "vung": "sa_mac",
+    "kieu": "di_tich",
+    "tham_so": {
+     "dang_vach": "hoc",
+     "so_nha": 5,
+     "cao": 30
+    },
+    "dang": "Khối núi đỉnh bằng 54 x 30 bị khoét một hốc lớn ở mặt trước, trong hốc năm tháp nhà vuông cao thấp chen nhau.",
+    "co_uoc": [
+     55,
+     30,
+     39
+    ],
+    "gan_nhat": {
+     "ma": "d13_2",
+     "D_cao": 0.54,
+     "D_dang": 0.38
+    }
+   },
+   {
+    "so": 6,
+    "ma": "l10_6",
+    "ten": "Mũi Đá Chìa Hư Không",
+    "vung": "the_end",
+    "kieu": "hiem",
+    "tham_so": {
+     "dang_vach": "mui_nhon",
+     "so_nha": 4,
+     "cao": 46
+    },
+    "dang": "Khối đá hình nêm, đuôi rộng thấp, mũi thu nhọn vươn tới 46, bốn nhà bám hai bên sườn leo dần ra mũi.",
+    "co_uoc": [
+     46,
+     46,
+     40
+    ],
+    "gan_nhat": {
+     "ma": "y08_7",
+     "D_cao": 0.42,
+     "D_dang": 0.43
+    }
+   },
+   {
+    "so": 7,
+    "ma": "l10_7",
+    "ten": "Ba Ngọn Kim Nhà Gió",
+    "vung": "bau_troi",
+    "kieu": "lang",
+    "tham_so": {
+     "dang_vach": "ba_kim",
+     "so_nha": 3,
+     "cao": 48
+    },
+    "dang": "Ba cột đá cao 30, 38, 46 đứng rời, mỗi đỉnh một nhà, hai cầu dây dốc nối giữa các cột.",
+    "co_uoc": [
+     60,
+     48,
+     43
+    ],
+    "gan_nhat": {
+     "ma": "y08_3",
+     "D_cao": 0.68,
+     "D_dang": 0.7
+    }
+   }
+  ]
+ },
+ "l11": {
+  "ten": "Chợ Nổi",
+  "khoi_hinh": "thuyền mui và bè gỗ tụm trên mặt nước, cột cờ, đèn giăng ngang",
+  "phong": "bè là sàn, mỗi thuyền một gian hàng, đi bằng ván bắc",
+  "tham_so": {
+   "so_do": "cách đậu thuyền",
+   "so_thuyen": "số thuyền, số bè",
+   "so_ben": "số bến, số cầu"
+  },
+  "luu_y": "Mặt bè ngang mặt nước, nước nông 2 tới 3 trong lòng khuôn; ở vùng cạn tự đào hồ kín. Thuyền dài từ 10 để từ xa ra dáng thuyền.",
+  "bien_the": [
+   {
+    "so": 1,
+    "ma": "l11_1",
+    "ten": "Vòng Thuyền Đấu Bè",
+    "vung": "bai_trieu",
+    "kieu": "san_boss",
+    "tham_so": {
+     "so_do": "vong",
+     "so_thuyen": 10,
+     "so_ben": 1
+    },
+    "dang": "Mười thuyền buộc thành vòng quanh một bè vuông 27 x 27 làm sân đấu, một cột cờ cao 20 ở mép bè.",
+    "co_uoc": [
+     55,
+     20,
+     53
+    ],
+    "gan_nhat": {
+     "ma": "d12_4",
+     "D_cao": 0.66,
+     "D_dang": 0.76
+    }
+   },
+   {
+    "so": 2,
+    "ma": "l11_2",
+    "ten": "Chợ Bè Chín Mảng",
+    "vung": "bien_sau",
+    "kieu": "lang",
+    "tham_so": {
+     "so_do": "cum_be",
+     "so_thuyen": 9,
+     "so_ben": 3
+    },
+    "dang": "Chín bè vuông xoay lệch nhau ghép sát, mỗi bè một lều cao thấp, bè giữa có cột buồm và lá buồm 26.",
+    "co_uoc": [
+     57,
+     28,
+     48
+    ],
+    "gan_nhat": {
+     "ma": "d07_4",
+     "D_cao": 0.6,
+     "D_dang": 0.71
+    }
+   },
+   {
+    "so": 3,
+    "ma": "l11_3",
+    "ten": "Kênh Than Hai Bờ",
+    "vung": "nether",
+    "kieu": "o_quai",
+    "tham_so": {
+     "so_do": "kenh",
+     "so_thuyen": 5,
+     "so_ben": 2
+    },
+    "dang": "Năm thuyền sắt đậu so le trên một kênh lửa dài 70, hai bờ là tường kho cao 8, hai cổng cẩu chắn hai đầu.",
+    "co_uoc": [
+     71,
+     18,
+     39
+    ],
+    "gan_nhat": {
+     "ma": "d12_3",
+     "D_cao": 0.76,
+     "D_dang": 0.71
+    }
+   },
+   {
+    "so": 4,
+    "ma": "l11_4",
+    "ten": "Bến Quạt Năm Cầu",
+    "vung": "rung_dam",
+    "kieu": "lang",
+    "tham_so": {
+     "so_do": "re_quat",
+     "so_thuyen": 10,
+     "so_ben": 5
+    },
+    "dang": "Năm cầu ván xoè như nan quạt từ một nhà bến, mỗi cầu đậu hai thuyền mui.",
+    "co_uoc": [
+     71,
+     14,
+     50
+    ],
+    "gan_nhat": {
+     "ma": "d05_7",
+     "D_cao": 0.68,
+     "D_dang": 0.66
+    }
+   },
+   {
+    "so": 5,
+    "ma": "l11_5",
+    "ten": "Thuyền Rồng Hội Đèn",
+    "vung": "san_chuong",
+    "kieu": "lang",
+    "tham_so": {
+     "so_do": "thuyen_rong",
+     "so_thuyen": 4,
+     "so_ben": 1
+    },
+    "dang": "Một thuyền rồng dài 70, ba lầu trên boong cao 20, 28, 20, đầu rồng ngẩng 22, ba thuyền con kèm bên.",
+    "co_uoc": [
+     70,
+     27,
+     32
+    ],
+    "gan_nhat": {
+     "ma": "l12_3",
+     "D_cao": 0.54,
+     "D_dang": 0.37
+    }
+   },
+   {
+    "so": 6,
+    "ma": "l11_6",
+    "ten": "Thuyền Leo Cột Gió",
+    "vung": "bau_troi",
+    "kieu": "di_tich",
+    "tham_so": {
+     "so_do": "bac_thang",
+     "so_thuyen": 7,
+     "so_ben": 7
+    },
+    "dang": "Bảy thuyền mắc trên bảy cột, cao dần từ 8 tới 42 theo vòng xoắn, chuyền thuyền để lên.",
+    "co_uoc": [
+     56,
+     50,
+     47
+    ],
+    "gan_nhat": {
+     "ma": "o15_3",
+     "D_cao": 0.78,
+     "D_dang": 0.83
+    }
+   },
+   {
+    "so": 7,
+    "ma": "l11_7",
+    "ten": "Chợ Đêm Dưới Cầu Đá",
+    "vung": "nghia_dia",
+    "kieu": "lang",
+    "tham_so": {
+     "so_do": "duoi_cau",
+     "so_thuyen": 6,
+     "so_ben": 1
+    },
+    "dang": "Một cầu đá cong cao 16 bắc qua kênh thẳng dài 56, sáu thuyền đèn đậu so le hai phía cầu, hai quán chéo bờ.",
+    "co_uoc": [
+     61,
+     16,
+     65
+    ],
+    "gan_nhat": {
+     "ma": "o17_2",
+     "D_cao": 0.62,
+     "D_dang": 0.62
+    }
+   }
+  ]
+ },
+ "l12": {
+  "ten": "Phố Trên Cầu",
+  "khoi_hinh": "cây cầu dài gánh nguyên một dãy nhà trên lưng, dưới là nhịp vòm",
+  "phong": "lòng cầu là phố, nhà hai bên, phòng kho trong trụ cầu",
+  "tham_so": {
+   "dang_cau": "dáng cầu",
+   "so_nhip": "số nhịp",
+   "so_nha": "số nhà trên cầu"
+  },
+  "luu_y": "Dài khoảng 71 nên cắt hai mảnh ở giữa một trụ. Dưới nhịp phải khoét thông để nhìn xuyên; lối đi giữa phố rộng 3.",
+  "bien_the": [
+   {
+    "so": 1,
+    "ma": "l12_1",
+    "ten": "Phố Cầu Sụp Một Đầu",
+    "vung": "bai_trieu",
+    "kieu": "di_tich",
+    "tham_so": {
+     "dang_cau": "sup_dau",
+     "so_nhip": 4,
+     "so_nha": 5
+    },
+    "dang": "Nửa cầu còn nguyên cao 12 với ba nhà, đứt một quãng, nửa kia sụp dốc xuống nước kéo theo hai nhà nghiêng.",
+    "co_uoc": [
+     71,
+     27,
+     16
+    ],
+    "gan_nhat": {
+     "ma": "o02_4",
+     "D_cao": 0.65,
+     "D_dang": 0.43
+    }
+   },
+   {
+    "so": 2,
+    "ma": "l12_2",
+    "ten": "Phố Cầu Bắc Vực",
+    "vung": "long_dat",
+    "kieu": "hiem",
+    "tham_so": {
+     "dang_cau": "bac_vuc",
+     "so_nhip": 1,
+     "so_nha": 4
+    },
+    "dang": "Cầu hẹp bắc qua vực sâu 30, bốn nhà treo so le hai bên hông cầu, chìa hẳn ra trên khoảng trống.",
+    "co_uoc": [
+     71,
+     36,
+     43
+    ],
+    "gan_nhat": {
+     "ma": "y01_6",
+     "D_cao": 0.92,
+     "D_dang": 0.44
+    }
+   },
+   {
+    "so": 3,
+    "ma": "l12_3",
+    "ten": "Cầu Vồng Mái Đỏ",
+    "vung": "nether",
+    "kieu": "lang",
+    "tham_so": {
+     "dang_cau": "ban_nguyet",
+     "so_nhip": 1,
+     "so_nha": 6
+    },
+    "dang": "Một nhịp duy nhất cong vọt lên 26 ở giữa, sáu nhà xếp bậc theo lưng cầu, đi phố mà như leo đồi.",
+    "co_uoc": [
+     71,
+     33,
+     14
+    ],
+    "gan_nhat": {
+     "ma": "o02_4",
+     "D_cao": 0.59,
+     "D_dang": 0.37
+    }
+   },
+   {
+    "so": 4,
+    "ma": "l12_4",
+    "ten": "Phố Nửa Cầu Cao",
+    "vung": "phe_tich",
+    "kieu": "hiem",
+    "tham_so": {
+     "dang_cau": "cau_can",
+     "so_nhip": 8,
+     "so_nha": 4
+    },
+    "dang": "Cầu cạn thẳng cao 30, tám nhịp mảnh; bốn nhà chen ở nửa đầu, nửa sau trơ mặt cầu tới tháp cuối.",
+    "co_uoc": [
+     71,
+     42,
+     12
+    ],
+    "gan_nhat": {
+     "ma": "t11_2",
+     "D_cao": 0.47,
+     "D_dang": 0.49
+    }
+   },
+   {
+    "so": 5,
+    "ma": "l12_5",
+    "ten": "Cầu Ngói Ba Lầu",
+    "vung": "san_chuong",
+    "kieu": "lang",
+    "tham_so": {
+     "dang_cau": "cau_ngoi",
+     "so_nhip": 5,
+     "so_nha": 3
+    },
+    "dang": "Cầu thấp có mái ngói suốt chiều dài 71, ba lầu ba tầng mái nhô lên 24, 38, 24.",
+    "co_uoc": [
+     71,
+     38,
+     19
+    ],
+    "gan_nhat": {
+     "ma": "b09_3",
+     "D_cao": 0.54,
+     "D_dang": 0.35
+    }
+   },
+   {
+    "so": 6,
+    "ma": "l12_6",
+    "ten": "Hai Cầu Bắt Chéo",
+    "vung": "bau_troi",
+    "kieu": "san_boss",
+    "tham_so": {
+     "dang_cau": "bat_cheo",
+     "so_nhip": 4,
+     "so_nha": 8
+    },
+    "dang": "Hai cầu cắt nhau hình chữ X, chỗ giao nở thành sàn tròn đường kính 30 làm sân đấu, tám nhà nằm trên bốn nhánh.",
+    "co_uoc": [
+     65,
+     30,
+     49
+    ],
+    "gan_nhat": {
+     "ma": "d11_1",
+     "D_cao": 0.58,
+     "D_dang": 0.6
+    }
+   },
+   {
+    "so": 7,
+    "ma": "l12_7",
+    "ten": "Cầu Quay Kẹt Giữa Dòng",
+    "vung": "co_may",
+    "kieu": "o_quai",
+    "tham_so": {
+     "dang_cau": "cau_quay",
+     "so_nhip": 2,
+     "so_nha": 6
+    },
+    "dang": "Nhịp giữa dài 58 quay lệch 38 độ quanh tháp trục cao 34, không khớp với hai mố hai đầu; bốn nhà trên nhịp quay, hai nhà ở mố.",
+    "co_uoc": [
+     71,
+     34,
+     40
+    ],
+    "gan_nhat": {
+     "ma": "n09_3",
+     "D_cao": 0.59,
+     "D_dang": 0.63
+    }
+   }
+  ]
+ },
+ "y07": {
+  "ten": "Cối Xay Gió",
+  "khoi_hinh": "tháp cối và những cánh quạt lớn, nhìn xa thấy cánh trước rồi mới thấy nhà",
+  "phong": "sàn bột dưới, sàn cối giữa, buồng trục trên nóc, kho bên cạnh",
+  "tham_so": {
+   "dang": "kiểu cối",
+   "so_canh": "số cánh",
+   "cao": "đỉnh cánh"
+  },
+  "luu_y": "Cánh là khung gỗ và len hoặc ván thưa, dày 1 tới 2, gắn vào trục nên không lơ lửng. Cánh dựng đứng thì rất mảnh nhìn từ trên: dáng phân biệt bằng thân, đế và kho.",
+  "bien_the": [
+   {
+    "so": 1,
+    "ma": "y07_1",
+    "ten": "Năm Cối Trên Đê",
+    "vung": "bai_trieu",
+    "kieu": "di_tich",
+    "tham_so": {
+     "dang": "hang",
+     "so_canh": 20,
+     "cao": 23
+    },
+    "dang": "Năm cối nhỏ đứng cách đều trên con đê dài 71, thân cao thấp xen kẽ, mỗi cối bốn cánh dừng ở một góc khác nhau.",
+    "co_uoc": [
+     71,
+     23,
+     10
+    ],
+    "gan_nhat": {
+     "ma": "l12_1",
+     "D_cao": 0.55,
+     "D_dang": 0.57
+    }
+   },
+   {
+    "so": 2,
+    "ma": "y07_2",
+    "ten": "Cối Lớn Đồng Hoang",
+    "vung": "phe_tich",
+    "kieu": "lang",
+    "tham_so": {
+     "dang": "mot_lon",
+     "so_canh": 4,
+     "cao": 44
+    },
+    "dang": "Một tháp cối thuôn cao 34, bốn cánh sải 44, kho lúa mái dốc và nhà ở ghép thành chữ L sau lưng.",
+    "co_uoc": [
+     47,
+     44,
+     31
+    ],
+    "gan_nhat": {
+     "ma": "o08_7",
+     "D_cao": 0.48,
+     "D_dang": 0.5
+    }
+   },
+   {
+    "so": 3,
+    "ma": "y07_3",
+    "ten": "Tường Gió Bảy Khoang",
+    "vung": "sa_mac",
+    "kieu": "hiem",
+    "tham_so": {
+     "dang": "truc_dung",
+     "so_canh": 7,
+     "cao": 18
+    },
+    "dang": "Cối trục đứng kiểu sa mạc: tám vách mỏng cao 18 ngăn bảy khoang, trong mỗi khoang một trục quay, dài gần 60.",
+    "co_uoc": [
+     58,
+     18,
+     25
+    ],
+    "gan_nhat": {
+     "ma": "d02_1",
+     "D_cao": 0.77,
+     "D_dang": 0.58
+    }
+   },
+   {
+    "so": 4,
+    "ma": "y07_4",
+    "ten": "Chong Chóng Rơi Sân",
+    "vung": "san_chuong",
+    "kieu": "bia",
+    "tham_so": {
+     "dang": "roi_ngang",
+     "so_canh": 6,
+     "cao": 12
+    },
+    "dang": "Chỉ còn bộ cánh nằm ngửa trên đất: sáu cánh cong toả bán kính 31, mép cánh vênh dần từ 2 lên 9, trục tròn cao 12.",
+    "co_uoc": [
+     63,
+     12,
+     61
+    ],
+    "gan_nhat": {
+     "ma": "t06_3",
+     "D_cao": 0.71,
+     "D_dang": 0.71
+    }
+   },
+   {
+    "so": 5,
+    "ma": "y07_5",
+    "ten": "Cối Đỉnh Gò Gió",
+    "vung": "bau_troi",
+    "kieu": "lang",
+    "tham_so": {
+     "dang": "dinh_go",
+     "so_canh": 5,
+     "cao": 46
+    },
+    "dang": "Gò dài 52 cao 18, cối đứng lệch một đầu gò, năm cánh vươn tới 46, đường lượn quanh sườn, một nhà nhỏ giữa lưng gò.",
+    "co_uoc": [
+     67,
+     46,
+     30
+    ],
+    "gan_nhat": {
+     "ma": "t13_4",
+     "D_cao": 0.47,
+     "D_dang": 0.6
+    }
+   },
+   {
+    "so": 6,
+    "ma": "y07_6",
+    "ten": "Ba Tua Bin Quanh Sân",
+    "vung": "co_may",
+    "kieu": "san_boss",
+    "tham_so": {
+     "dang": "tua_bin",
+     "so_canh": 9,
+     "cao": 46
+    },
+    "dang": "Ba cột mảnh cao 34 đứng ba góc, mỗi cột ba cánh dài 13 quay ba hướng khác nhau, giữa là sân tròn đường kính 28.",
+    "co_uoc": [
+     55,
+     46,
+     52
+    ],
+    "gan_nhat": {
+     "ma": "t06_5",
+     "D_cao": 0.81,
+     "D_dang": 0.77
+    }
+   },
+   {
+    "so": 7,
+    "ma": "y07_7",
+    "ten": "Cối Cháy Rơi Cánh",
+    "vung": "nghia_dia",
+    "kieu": "bia",
+    "tham_so": {
+     "dang": "chay",
+     "so_canh": 2,
+     "cao": 34
+    },
+    "dang": "Tháp tròn cháy hở một phần tư, một cánh còn chĩa lên 34, một cánh rơi nằm dài phía trước giữa mấy ụ đất.",
+    "co_uoc": [
+     43,
+     34,
+     46
+    ],
+    "gan_nhat": {
+     "ma": "d07_3",
+     "D_cao": 0.67,
+     "D_dang": 0.66
+    }
+   }
+  ]
+ },
+ "y08": {
+  "ten": "Nhà Trên Tán",
+  "khoi_hinh": "cây sống khổng lồ, nhà gỗ và sàn nằm trong tán lá, cầu treo nối cây với cây",
+  "phong": "thang quanh thân, sàn trong tán, nhà lá, cầu treo",
+  "tham_so": {
+   "so_do": "kiểu cây và cách mọc",
+   "so_cay": "số cây",
+   "cao": "ngọn cao nhất"
+  },
+  "luu_y": "Lá đặt persistent để không rụng; tán rỗng ruột, chỉ dày 2 ở vỏ. Khác Cây Chết Rỗng ở chỗ còn lá và sống trên tán, không chui trong ruột thân.",
+  "bien_the": [
+   {
+    "so": 1,
+    "ma": "y08_1",
+    "ten": "Thông Già Bốn Vành Sàn",
+    "vung": "nui_bang",
+    "kieu": "hiem",
+    "tham_so": {
+     "so_do": "thong",
+     "so_cay": 1,
+     "cao": 47
+    },
+    "dang": "Một cây thông hình tháp cao 47, bốn tầng lá thu nhỏ dần, giữa hai tầng lá là một vành sàn, một nhà nhô ra ở tầng thấp.",
+    "co_uoc": [
+     41,
+     47,
+     41
+    ],
+    "gan_nhat": {
+     "ma": "d04_1",
+     "D_cao": 0.59,
+     "D_dang": 0.31
+    }
+   },
+   {
+    "so": 2,
+    "ma": "y08_2",
+    "ten": "Cây Đa Năm Nhánh",
+    "vung": "phe_tich",
+    "kieu": "o_quai",
+    "tham_so": {
+     "so_do": "da",
+     "so_cay": 1,
+     "cao": 29
+    },
+    "dang": "Thân cao 29, năm nhánh lớn toả ngang so le dài ngắn, mỗi nhánh một chùm tán riêng và một bó rễ phụ thả xuống đất.",
+    "co_uoc": [
+     60,
+     29,
+     50
+    ],
+    "gan_nhat": {
+     "ma": "n10_2",
+     "D_cao": 0.58,
+     "D_dang": 0.55
+    }
+   },
+   {
+    "so": 3,
+    "ma": "y08_3",
+    "ten": "Ba Cây Bắc Cầu",
+    "vung": "rung_dam",
+    "kieu": "lang",
+    "tham_so": {
+     "so_do": "ba_cay",
+     "so_cay": 3,
+     "cao": 37
+    },
+    "dang": "Ba tán tròn cao 24, 30, 37 đứng thành tam giác, ba cầu treo ở cao 17 nối vòng, một nhà ở giữa nhịp cầu dài.",
+    "co_uoc": [
+     61,
+     37,
+     53
+    ],
+    "gan_nhat": {
+     "ma": "t11_4",
+     "D_cao": 0.67,
+     "D_dang": 0.5
+    }
+   },
+   {
+    "so": 4,
+    "ma": "y08_4",
+    "ten": "Hàng Đào Gác Sàn",
+    "vung": "san_chuong",
+    "kieu": "lang",
+    "tham_so": {
+     "so_do": "hai_hang",
+     "so_cay": 8,
+     "cao": 24
+    },
+    "dang": "Tám cây đào tán thấp xếp hai hàng so le dọc một sàn dài 66 ở cao 12, hai nhà gác giữa các tán.",
+    "co_uoc": [
+     71,
+     24,
+     34
+    ],
+    "gan_nhat": {
+     "ma": "l09_2",
+     "D_cao": 0.53,
+     "D_dang": 0.56
+    }
+   },
+   {
+    "so": 5,
+    "ma": "y08_5",
+    "ten": "Cây Ngả Đỡ Nhà",
+    "vung": "the_end",
+    "kieu": "lang",
+    "tham_so": {
+     "so_do": "nga",
+     "so_cay": 1,
+     "cao": 45
+    },
+    "dang": "Một thân cây ngả hẳn sang bên từ gốc phình tới tán cao 45, tán lệch gốc gần 40 khối, nhà bám ở khúc gập.",
+    "co_uoc": [
+     66,
+     45,
+     31
+    ],
+    "gan_nhat": {
+     "ma": "t11_3",
+     "D_cao": 0.42,
+     "D_dang": 0.35
+    }
+   },
+   {
+    "so": 6,
+    "ma": "y08_6",
+    "ten": "Vành Tán Chín Cây",
+    "vung": "bau_troi",
+    "kieu": "san_boss",
+    "tham_so": {
+     "so_do": "vong_tan",
+     "so_cay": 9,
+     "cao": 38
+    },
+    "dang": "Chín cây đứng vòng tròn, tán chạm nhau thành vành lá đường kính 66, giữa là bãi trống để đấu, một tán hở làm cửa.",
+    "co_uoc": [
+     65,
+     38,
+     67
+    ],
+    "gan_nhat": {
+     "ma": "n02_2",
+     "D_cao": 0.99,
+     "D_dang": 0.39
+    }
+   },
+   {
+    "so": 7,
+    "ma": "y08_7",
+    "ten": "Nửa Cây Còn Xanh",
+    "vung": "nghia_dia",
+    "kieu": "di_tich",
+    "tham_so": {
+     "so_do": "nua_tan",
+     "so_cay": 1,
+     "cao": 40
+    },
+    "dang": "Một bên tán rậm cao 36, bên kia trụi lá chỉ còn ba cành khô chĩa ra, một căn nhà gác trên phía cành khô.",
+    "co_uoc": [
+     46,
+     40,
+     33
+    ],
+    "gan_nhat": {
+     "ma": "l10_6",
+     "D_cao": 0.42,
+     "D_dang": 0.43
+    }
+   }
+  ]
+ }
+}

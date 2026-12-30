@@ -1,0 +1,119 @@
+{
+ "ma": "bien_sau_do_doc",
+ "ten": "Đô Đốc Thuyền Ma",
+ "danh_hieu": "Chủ Hạm Đội Chìm",
+ "hang": "S",
+ "vung": "bien_sau",
+ "he": "tich",
+ "than": "skeleton",
+ "kieu": "BO",
+ "chi_so": {"mau": 2360, "giap": 12, "chem": 12, "chem_phep": false, "toc_do": 0.3, "co": 2.4, "so_gd": 3, "nghi": 56},
+ "nhip": "doi_pha",
+ "rgb": "80DEEA",
+ "thanh": "PURPLE",
+ "mac": {
+  "HEAD": {"mon": "golden_helmet", "vien": ["netherite", "tide"]},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "1A237E", "vien": ["gold", "tide"]},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "101935", "vien": ["gold", "tide"]},
+  "FEET": {"mon": "leather_boots", "nhuom": "0B0B14"},
+  "MAINHAND": {"mon": "golden_sword"},
+  "OFFHAND": {"mon": "spyglass"}
+ },
+ "trang_suc": [
+  {"khoi": "soul_lantern", "lech": 1.25, "cao": -0.8, "co": 0.5},
+  {"khoi": "barrel", "lech": 1.25, "cao": -2.6, "co": 0.45},
+  {"khoi": "soul_lantern", "lech": 1.25, "cao": -0.8, "co": 0.5},
+  {"khoi": "iron_chain", "lech": 1.25, "cao": -2.0, "co": 0.7}
+ ],
+ "chieu": [
+  {
+   "ten": "Loạt Pháo Mạn",
+   "modun": "an_toan",
+   "gd": 1,
+   "di": false,
+   "st": 12.5,
+   "so": {"so": 3, "ban_kinh": 2.5},
+   "dau_hieu": "Nắp pháo hai bên mạn lần lượt bật mở, chỉ vài vòng sáng trên boong là yên"
+  },
+  {
+   "ten": "Boong Chồm",
+   "modun": "trong_luc",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"ban_kinh": 4, "lau": 60, "nang": 0},
+   "dau_hieu": "Ván boong kẽo kẹt, ba vòng tím hiện ra, một vòng ngay dưới chân người bị nhắm"
+  },
+  {
+   "ten": "Neo Quét",
+   "modun": "song_khep",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"tam": 18, "toc": 0.45},
+   "dau_hieu": "Xích neo rê quanh mép boong, một vành sóng từ ngoài siết dần vào giữa"
+  },
+  {
+   "ten": "Lệnh Điểm Danh",
+   "modun": "he_khien",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "lau": 300},
+   "dau_hieu": "Đô Đốc gọi tên từng thuỷ thủ, vòng sáng hiện quanh hắn rồi hộ vệ cầm khiên đứng dậy từ đó"
+  },
+  {"ten": "Gươm Soái", "modun": "do_khien", "gd": 2, "di": false, "st": 13.5, "so": {"nhat": 2, "cua": 10}, "dau_hieu": "Đô Đốc nâng gươm ngang mày, lưỡi gươm loé trắng"},
+  {
+   "ten": "Án Đi Ván",
+   "modun": "hut",
+   "gd": 3,
+   "di": true,
+   "st": 12.5,
+   "so": {"ban_kinh": 11, "lau": 50, "luc": 0.09, "tam_no": 4},
+   "dau_hieu": "Vòng sáng hiện quanh hắn, ván sàn răng rắc và mọi bước chân bị kéo về đó"
+  },
+  {
+   "ten": "Khoang Thuốc Bén Lửa",
+   "ghep": ["lua_nuoc", "hang_no"],
+   "cach_tick": 30,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "dau_hieu": "Bệ đỏ và bệ xanh trồi quanh hắn, mặt boong đổi màu rồi thùng thuốc nổ thành hàng"
+  },
+  {
+   "ten": "Ấn Boong Nghiêng",
+   "modun": "ky_bien_sau_do_doc",
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 12,
+   "so": {"dot": 4, "nhip": 56, "mau_boss": 0.04},
+   "dau_hieu": "Chuông tàu gõ dồn, vạch trắng chẻ đôi boong, bánh lái và đại pháo trồi lên"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "do_khien_dung",
+   "so": {"so": 3, "choang": 80},
+   "loi": "Đỡ khiên ba lần liền trước nhát chém thường hay vành sóng neo thì gươm gãy; dính đòn là đếm lại. Không có khiên thì chém hắn lúc hắn vừa ra chiêu."
+  },
+  {"ma": "can_du", "so": {"so": 2, "giu": 30, "choang": 80}, "loi": "Đè đủ các ô sáng cùng lúc cho hắn ghì chặt xuống boong. Thiếu người thì đẩy khối đe vào ô."}
+ ],
+ "luat_san": [{"ma": "cot_sup", "so": {"so": 4, "ben": 2}}, {"ma": "xac_linh", "so": {"st": 0.012}}],
+ "loi": {
+  "ra_mat": [
+   "Lên tàu rồi thì tên ngươi nằm trong sổ của ta.",
+   "Gõ chuông giữa đêm là xin nhập đội. Hạm đội này không ai được nghỉ phép.",
+   "Boong tàu ta chưa bao giờ đứng yên. Để xem chân ngươi trụ được mấy hồi chuông."
+  ],
+  "doi_pha": ["Điểm danh! Đứa nào còn vắng trên boong thì đứng dậy mau!", "Thả hết buồm, tháo chốt pháo. Soái hạm này nghiêng theo ý ta!"],
+  "thua": ["Hạ cờ đi. Đêm nay hạm đội được về bến.", "Sổ hải trình... ghi giùm ta một dòng: đô đốc rời tàu sau cùng."]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Bánh Lái Vong Hạm",
+ "y_tuong": "Trận trên boong tàu ma: đọc mạn sắp chúc để giữ chỗ đứng, bẻ bánh lái cho đại pháo của hắn bắn trúng hắn, đỡ liền mấy nhát gươm và đè ô cân để ghì hắn lại.",
+ "noi_gap": "Sân boss vùng Biển Sâu trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đỡ khiên mấy nhát chém thường liền nhau là gươm gãy; khi boong nghiêng, đánh bánh lái cho pháo trượt về đúng chỗ hắn đứng."
+}

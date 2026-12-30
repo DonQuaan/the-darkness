@@ -1,0 +1,41 @@
+{
+ "ma": "b08_3",
+ "ten": "Vòng Sáu Cửa Hư Không",
+ "mat_bang": "b08",
+ "bien_the": 3,
+ "vung": "the_end",
+ "kieu": "san_boss",
+ "tham_so": {
+  "so_cong": 6,
+  "xep": "vong",
+  "nua_ho": 3,
+  "cao_cong": 20,
+  "so_be": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_the_end_linh_gac_cong",
+  "q_the_end_khien_guong",
+  "q_the_end_thay_tho_long_tho",
+  "q_the_end_bong_sau_lung"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa trong sân tròn để chủ nhân vùng hư không bước ra. Đòn nặng tới thì nấp sau chân cổng hoặc mảng tường gãy.",
+ "su": "Sáu khung cửa quay mặt vào nhau, ngưỡng nào cũng còn vết kéo hành lý. Không vết nào đi ra khỏi vòng.",
+ "moc": {
+  "be": [
+   [28, 2, 28],
+   [16, 2, 28],
+   [16, 2, 16],
+   [28, 2, 16]
+  ],
+  "ruong": [
+   [22, 1, 1],
+   [41, 1, 32]
+  ],
+  "cua": [
+   [22, 1, 43]
+  ]
+ },
+ "kich_thuoc": [45, 26, 45]
+}

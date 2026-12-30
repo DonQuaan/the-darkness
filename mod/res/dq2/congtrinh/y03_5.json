@@ -1,0 +1,36 @@
+{
+ "ma": "y03_5",
+ "ten": "Đôi Chồng Vườn Cát",
+ "mat_bang": "y03",
+ "bien_the": 5,
+ "vung": "sa_mac",
+ "kieu": "lang",
+ "tham_so": {
+  "so_do": "song",
+  "so_tang": 4,
+  "lech": 5,
+  "cao_tang": 5
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_sa_mac_binh_dat_nung",
+  "q_sa_mac_thay_cau_nang",
+  "q_sa_mac_cho_hoang_do"
+ ],
+ "viec": "Nghỉ dưới bóng tầng cho lành vết thương, ghé quầy đổi nguyên liệu hoặc kéo chuông nghe tin đồn.",
+ "su": "Bình đất nung xếp so le ở hai đầu cầu treo, một bên đầy cát, một bên còn vệt nước. Có người đã gánh nước qua cầu mỗi sáng cho tới khi chỉ còn một bên trồng được.",
+ "moc": {
+  "be": [
+   [10, 6, 16],
+   [34, 6, 6]
+  ],
+  "ruong": [
+   [38, 21, 6],
+   [6, 16, 16]
+  ],
+  "cua": [
+   [8, 1, 27]
+  ]
+ },
+ "kich_thuoc": [45, 31, 28]
+}

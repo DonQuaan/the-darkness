@@ -1,0 +1,14 @@
+{
+ "ma": "cuocdat_hut_gat",
+ "ten": "Cuốc Hút Gặt",
+ "loai": "congcu",
+ "bac": 8,
+ "he": "tich",
+ "nen": "diamond_hoe",
+ "hinh": "",
+ "toc_dao": 10,
+ "ben": 2500,
+ "dong": [{"ma": "hut_do", "so": {}}, {"ma": "gat_trong", "so": {}}],
+ "mo_ta": ["Chuột phải vào cây chín: cuốc gặt cả đám quanh đó rồi trồng lại.", "Đồ rơi từ khối vừa phá bay thẳng về túi, khỏi đi nhặt."],
+ "nguon": {"congtrinh": "y03"}
+}

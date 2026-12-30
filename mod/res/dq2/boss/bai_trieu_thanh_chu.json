@@ -1,0 +1,105 @@
+{
+ "ma": "bai_trieu_thanh_chu",
+ "ten": "Trầm Thành Chủ",
+ "danh_hieu": "Người Không Mở Cổng",
+ "hang": "A",
+ "vung": "bai_trieu",
+ "he": "gai",
+ "than": "iron_golem",
+ "kieu": "BO",
+ "chi_so": {"mau": 2390, "giap": 12, "chem": 10, "chem_phep": false, "toc_do": 0.23, "co": 1.8, "so_gd": 2, "nghi": 72},
+ "nhip": "phong_thu",
+ "rgb": "A1887F",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "mossy_stone_bricks", "lech": 1.35, "cao": -0.9, "co": 0.75},
+  {"khoi": "iron_bars", "lech": 1.45, "cao": -2.0, "co": 0.9},
+  {"khoi": "mossy_stone_bricks", "lech": 1.35, "cao": -0.9, "co": 0.75},
+  {"khoi": "iron_bars", "lech": 1.45, "cao": -2.0, "co": 0.9}
+ ],
+ "chieu": [
+  {
+   "ten": "Đá Lăn Cổng Thành",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 10.0,
+   "so": {"so": 9, "hang": 3, "cach": 2.5, "cach_tick": 5, "ban_kinh": 1.8},
+   "dau_hieu": "ba hàng vòng sáng chạy từ chân ông về phía người rồi nổ lần lượt"
+  },
+  {
+   "ten": "Dầu Đổ Mặt Thành",
+   "modun": "cao_thap",
+   "gd": 1,
+   "di": true,
+   "st": 11.0,
+   "bao": 48,
+   "so": {"cao": 1},
+   "dau_hieu": "dầu sôi đỏ sát sàn thì nhảy lên cao, khói tím ngang ngực thì ngồi thấp"
+  },
+  {
+   "ten": "Vai Thành Húc",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 13.0,
+   "so": {"dai": 12, "rong": 2.4, "toc": 0.9},
+   "dau_hieu": "ông hạ vai, một vệt rộng kẻ sẵn trên đất trước khi húc tới"
+  },
+  {
+   "ten": "Xích Cửa Sập",
+   "modun": "day_troi",
+   "gd": 2,
+   "di": false,
+   "st": 6.0,
+   "so": {"so": 2, "mau": 4, "lau": 100},
+   "dau_hieu": "vòng xích hiện dưới chân người bị nhắm rồi quấn chặt, chém sợi xích trước ngực là thoát"
+  },
+  {
+   "ten": "Lính Phá Đài",
+   "modun": "goi_linh",
+   "gd": 2,
+   "di": true,
+   "st": 0.0,
+   "so": {"so": 4, "song": 600, "khien": 1},
+   "dau_hieu": "vòng phép mở quanh sân, lính kéo ra và nối khiên che cho ông"
+  },
+  {
+   "ten": "Nện Đôi Tay",
+   "modun": "do_khien",
+   "gd": 2,
+   "di": false,
+   "st": 14.0,
+   "so": {"nhat": 2, "cua": 12},
+   "dau_hieu": "vạch sáng hiện trước mặt ông, chuông reo là đôi nắm đá sắp giáng xuống"
+  },
+  {
+   "ten": "Thành Sụp Bụi Cuốn",
+   "ghep": ["tia_thang", "loc_duoi"],
+   "cach_tick": 30,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {},
+   "dau_hieu": "vết nứt toả thẳng từ chân ông, rồi bụi đá cuộn thành cột đuổi theo người"
+  }
+ ],
+ "cach_pha": [{"ma": "nen_tat", "so": {"so": 3, "han": 300, "choang": 90}, "loi": "Ông thổi tắt đài nến. Bấm chuột phải hoặc đánh từng cây, thắp lại đủ ba trước khi hết giờ."}],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 6}}],
+ "loi": {
+  "ra_mat": [
+   "Cổng đóng rồi. Ta không hỏi ngươi là ai, ta chỉ không mở.",
+   "Gõ bao lâu cũng được. Đá của ta lì hơn tay ngươi.",
+   "Trên thành còn nến, dưới thành còn cổng. Còn hai thứ ấy thì ta còn đứng."
+  ],
+  "doi_pha": ["Tường nứt thì chính ta làm tường. Kéo xích, gọi lính!"],
+  "thua": ["Cổng... mở rồi. Ngoài kia còn ai đứng đợi không?", "Ta cài then chặt quá lâu, chẳng còn nghe ai xin vào."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Chìa Khoá Cổng Chìm",
+ "y_tuong": "Người giữ cổng chậm mà nặng: đá lăn, dầu sôi, xích cửa sập, lính phá đài. Người chơi giữ cho đài nến trên thành cháy để ông chói mắt mà hở đòn.",
+ "noi_gap": "Sân boss ở Bãi Triều thắp đủ bốn bệ lửa, hoặc lần manh mối boss ẩn Bãi Triều rồi mang lễ vật tới chỗ hẹn",
+ "meo": "Nến vừa tắt thì chia nhau thắp lại đủ ba cây trước khi hết giờ, ông chói mắt là xông vào đánh."
+}

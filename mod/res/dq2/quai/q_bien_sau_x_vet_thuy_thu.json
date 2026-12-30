@@ -1,0 +1,16 @@
+{
+ "ma": "q_bien_sau_x_vet_thuy_thu",
+ "ten": "Vẹt Thuỷ Thủ Già",
+ "loai": "hien",
+ "vung": "bien_sau",
+ "he": "loi",
+ "than": "parrot",
+ "chi_so": {"mau": 8, "danh": 0, "danh_phep": false, "toc": 1.0, "co": 1.2},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.02}}],
+ "do_hiem": "hiem",
+ "gio": "ngay",
+ "chien_loi_pham": ["Lông Vẹt Bạc Màu"],
+ "y_tuong": "Con vẹt đậu quanh chỗ cũ của chủ tàu và hay nhại tiếng quái gần đó, nghe nó kêu lạ thì dừng lại nhìn quanh trước khi lặn xuống.",
+ "diem_yeu": "Bé và yếu, đừng vung kiếm gần nó.",
+ "noi_gap": "Cột buồm và boong tàu đắm nhô khỏi mặt nước."
+}

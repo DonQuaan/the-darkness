@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hiep_si_06",
+ "ten": "Trường Kiếm Hoả Ấn",
+ "loai": "cay",
+ "vai": "hiep_si",
+ "bac": 6,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "diamond_sword",
+ "hinh": "weaponsexpanded:diamond_longsword",
+ "danh": 12.6,
+ "toc": 1.6,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "the_thu", "so": {"cua": 13, "he": 1.611, "hoi": 108}}],
+ "mo_ta": ["Kim cương mài thành lưỡi, khắc ấn lửa dọc theo sống kiếm.", "Giữ nhịp chặn cho chắc, rồi trả đòn trước khi kẻ địch kịp lùi."],
+ "nguon": {"lo_ren": "cay_hiep_si_05"}
+}

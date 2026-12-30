@@ -1,0 +1,18 @@
+{
+ "ma": "q_nether_mam_doc_tho",
+ "ten": "Kẻ Ươm Rêu Lệch",
+ "loai": "thu_dich",
+ "vung": "nether",
+ "he": "gai",
+ "than": "bogged",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 1.04, "co": 1.06},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 5, "den": 10}}, {"ma": "dung_tuong", "so": {"dai": 4, "lau": 100, "nhip": 200}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mầm Lệch", "Rêu Lam"],
+ "y_tuong": "Nó dựng vách nấm chắn đường chạy và giữ khoảng cách, càng bị áp sát càng lùi. Phải phá vách mở lối hoặc trèo lên cao mà bắn qua đầu.",
+ "diem_yeu": "Vách nấm mỏng và tan sau một lúc, nên hãy chờ nó dựng xong rồi đánh vào lúc vách tan.",
+ "noi_gap": "Rừng xanh lệch, ven các khoảng trống có rêu dày."
+}

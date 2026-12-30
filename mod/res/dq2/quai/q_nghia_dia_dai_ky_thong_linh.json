@@ -1,0 +1,18 @@
+{
+ "ma": "q_nghia_dia_dai_ky_thong_linh",
+ "ten": "Chưởng Kỳ Bất Khuất",
+ "loai": "tinh_anh",
+ "vung": "nghia_dia",
+ "he": "huyet",
+ "than": "piglin_brute",
+ "chi_so": {"mau": 77, "danh": 10, "danh_phep": false, "toc": 1.04, "co": 1.33},
+ "net": [{"ma": "goi_bay", "so": {"so": 2, "nhip": 400, "mau": 0.5}}, {"ma": "day_lui", "so": {"luc": 0.9, "nhip": 80}}, {"ma": "hut_mau", "so": {"phan": 0.5}}],
+ "mac": {"HEAD": {"mon": "golden_helmet"}, "CHEST": {"mon": "golden_chestplate"}},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Lõi Quân Kỳ", "Giáp Phiến Cổ"],
+ "y_tuong": "Khi máu xuống thấp hắn gọi thêm lính, mỗi lần một đợt. Cú đánh của hắn hất người lùi xa và mỗi đòn trúng là hắn tự hồi máu, nên người chơi phải hạ lính gọi thêm trước rồi mới dồn hắn bằng đòn liên tiếp.",
+ "diem_yeu": "Hắn chỉ hồi máu khi đang đánh trúng, nên đứng ngoài tầm đòn thì hắn không hồi được.",
+ "noi_gap": "Trung tâm bãi chiến địa cạnh nghĩa trang, đêm trăng tròn"
+}

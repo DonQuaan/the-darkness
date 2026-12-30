@@ -1,0 +1,18 @@
+{
+ "ma": "san_dau_la_vu_khi",
+ "cc": "CC-013",
+ "ten": "Sân đấu là vũ khí",
+ "nhom": "Chiến đấu và trạng thái",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcSanDauLaVuKhi",
+ "so": {
+  "ban_kinh": 5,
+  "giay_hieu_luc": 5,
+  "giay_nghi_dao_cu": 30,
+  "giay_hoi": 5,
+  "tran_gio": 30,
+  "ban_kinh_san": 16
+ },
+ "mo_ta": "Trong sân đánh dấu sẵn, đá lò lửa, kéo đổ cột đèn hay phá bờ nước để đốt, làm choáng hoặc cuốn bầy quái đi mà không khối nào bị phá.",
+ "cach_choi": "Đặt đá dẫn đường làm mốc sân, hoặc đánh trong công trình lớn. Dụ quái tới gần lửa trại, đèn trên cột hay mép nước rồi để tay trống, cúi người, bấm chuột phải vào đó."
+}

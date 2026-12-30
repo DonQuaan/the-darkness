@@ -1,0 +1,18 @@
+{
+ "ma": "cay_trong_tran_08_a",
+ "ten": "Khúc Khải Hoàn Lửa Cổ",
+ "loai": "cay",
+ "vai": "trong_tran",
+ "bac": 8,
+ "nhanh": "a",
+ "he": "quang",
+ "nen": "goat_horn",
+ "hinh": "xercamusic:lute",
+ "danh": 21.4,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dung_nhip", "so": {"nhip": 17, "cua": 5, "cong": 0.14, "toi_da": 6}}, {"ma": "nap_song", "so": {"can": 9, "he": 1.709, "dai": 10.545, "hoi": 49}}],
+ "mo_ta": ["Đàn lute ngân khúc khải hoàn từ lửa cổ, cả hàng bước theo như một người. Giữ nhịp để khúc không tắt."],
+ "nguon": {"lo_ren": "cay_trong_tran_07_a"}
+}

@@ -1,0 +1,16 @@
+{
+ "ma": "khe_bay_lua",
+ "ten": "Nền Lửa Theo Nhịp",
+ "kieu": "khe",
+ "mo_ta": "Cứ vài giây một vòng lửa hiện dưới chân từng người, hai giây sau bùng lên. Thấy vòng là bước ra ngay. Lợi: thắng trận được thêm 2 Đồng Ấn Cũ.",
+ "so": {
+  "chu_ky": 9,
+  "bao": 2,
+  "ban_kinh": 2.5,
+  "chay": 4
+ },
+ "loi": {
+  "qua": "dong_an",
+  "so": 2
+ }
+}

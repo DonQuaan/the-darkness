@@ -1,0 +1,11 @@
+{
+ "ma": "lich_tuan_truy_na",
+ "cc": "CC-081",
+ "ten": "Lịch tuần truy nã",
+ "nhom": "Boss",
+ "loai": "du_lieu",
+ "lop": "dq2coche.CcLichTuanTruyNa",
+ "so": { "loi": 0.2, "hai": 0.08, "he": 1, "du_ba": 4, "tran_gio": 4 },
+ "mo_ta": "Cứ bảy ngày trong game có một tờ truy nã mới gồm ba boss. Hạ mỗi tên được thêm một phần thưởng, đủ ba thêm 4 Mảnh Thiên Đăng. Đánh ba tên ấy phải theo một luật lạ, đổi theo từng tờ. Làm dở thì tờ được giữ lại, bận bao lâu cũng không mất.",
+ "cach_choi": "Mở trang xem ba tên và luật lạ của tờ, sửa cách đánh cho hợp luật rồi đi tìm chúng ngoài raid. Boss cũ cũng lên tờ, nên đừng vứt lễ vật."
+}

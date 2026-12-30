@@ -1,0 +1,37 @@
+{
+ "ma": "t06_4",
+ "ten": "Bãi Giỗ Cột Ngã",
+ "mat_bang": "t06",
+ "bien_the": 4,
+ "vung": "nghia_dia",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "bai_do",
+  "so_ban": 14,
+  "so_vong": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nghia_dia_diem_binh",
+  "q_nghia_dia_no_thu_ghim_chan",
+  "q_nghia_dia_trap_khoi",
+  "q_nghia_dia_dai_ky_thong_linh"
+ ],
+ "viec": "Dựng ba lượt quái giữa các vòng tường đổ, lượt cuối có viên đại kỳ. Khúc cột ngã là chỗ nấp khi nỏ thủ bắn tới.",
+ "su": "Cột lửa đổ ngang qua ba hàng bàn giỗ mà không ai dọn đi. Nến trên những bàn còn lại được thay mới, sáp chảy chồng lên lớp sáp cũ đã bạc.",
+ "moc": {
+  "be": [
+   [22, 1, 32],
+   [11, 1, 18],
+   [33, 1, 18]
+  ],
+  "ruong": [
+   [5, 1, 17],
+   [33, 1, 8]
+  ],
+  "cua": [
+   [22, 1, 44]
+  ]
+ },
+ "kich_thuoc": [45, 20, 45]
+}

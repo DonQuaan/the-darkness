@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thuong_ky_09_a",
+ "ten": "Trường Thương Tinh Hoả",
+ "loai": "cay",
+ "vai": "thuong_ky",
+ "bac": 9,
+ "nhanh": "a",
+ "he": "loi",
+ "nen": "netherite_spear",
+ "hinh": "runeforged:obsidian_spear",
+ "danh": 24.3,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "lao_chem", "so": {"xa": 7.068, "he": 1.336, "hoi": 142}}, {"ma": "moc_keo", "so": {"tam": 12.909, "he": 0.568, "hoi": 142}}],
+ "mo_ta": ["Mũi đá hắc diệu nhọn hoắt, đen tới mức không soi được bóng.", "Chuột phải để xông lên một đường; ngồi rồi chuột phải để giật kẻ đứng xa về."],
+ "nguon": {"lo_ren": "cay_thuong_ky_08_a"}
+}

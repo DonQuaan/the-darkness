@@ -1,0 +1,39 @@
+{
+ "ma": "o05_6",
+ "ten": "Vòng Lò Hư Không",
+ "mat_bang": "o05",
+ "bien_the": 6,
+ "vung": "the_end",
+ "kieu": "o_quai",
+ "tham_so": {
+  "bo_tri": "vong",
+  "so_ong": 1,
+  "cao_ong": 38,
+  "ban_kinh": 21,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_the_end_linh_gac_cong",
+  "q_the_end_khien_guong",
+  "q_the_end_ke_go_cau",
+  "q_the_end_sau_tu_qua"
+ ],
+ "viec": "Trụ qua ba lượt quái giữa sân vòng, lượt cuối có con tinh anh; cung lò đã sập ở phía đông bắc là lối thoát thứ hai.",
+ "su": "Lửa đi hết một vòng thì mẻ đầu vừa nguội, thế nên lò này chưa từng tắt. Cho tới hôm một cung tường đổ xuống, và những chồng gạch bị bỏ lại giữa đường.",
+ "moc": {
+  "be": [
+   [15, 2, 26],
+   [27, 2, 26],
+   [21, 2, 13]
+  ],
+  "ruong": [
+   [5, 1, 21],
+   [21, 1, 5]
+  ],
+  "cua": [
+   [21, 1, 43]
+  ]
+ },
+ "kich_thuoc": [43, 39, 45]
+}

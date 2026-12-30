@@ -1,0 +1,18 @@
+{
+ "ma": "cay_cuong_chien_11_b",
+ "ten": "Đại Kiếm Rạng Đông",
+ "loai": "cay",
+ "vai": "cuong_chien",
+ "bac": 11,
+ "nhanh": "b",
+ "he": "loi",
+ "nen": "netherite_sword",
+ "hinh": "svm_ep:big_blade",
+ "danh": 34.8,
+ "toc": 1.1,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "cuong_mau", "so": {"he": 0.708}}, {"ma": "no_lan", "so": {"moi": 5, "he": 1.175, "ban_kinh": 3.761}}],
+ "mo_ta": ["Đại kiếm bản rộng, mỗi lần quét là một luồng sáng xé qua.", "Đủ nhát mới nổ, nổ lan rộng và đánh vào mọi quái đứng gần."],
+ "nguon": {"lo_ren": "cay_cuong_chien_10_b"}
+}

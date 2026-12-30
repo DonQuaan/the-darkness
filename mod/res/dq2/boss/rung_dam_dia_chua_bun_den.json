@@ -1,0 +1,86 @@
+{
+ "ma": "rung_dam_dia_chua_bun_den",
+ "ten": "Đỉa Chúa Bùn",
+ "danh_hieu": "Kẻ Khát Không Nguôi",
+ "hang": "B",
+ "vung": "rung_dam",
+ "he": "huyet",
+ "than": "endermite",
+ "kieu": "BO",
+ "chi_so": {"mau": 1160, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.31, "co": 3.2, "so_gd": 2, "nghi": 34},
+ "nhip": "don_dap",
+ "rgb": "D32F2F",
+ "thanh": "RED",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "redstone_block", "lech": 0.8, "cao": 0.3, "co": 0.45},
+  {"khoi": "mud", "lech": 0.9, "cao": -0.2, "co": 0.55},
+  {"khoi": "nether_wart_block", "lech": 0.8, "cao": 0.3, "co": 0.45},
+  {"khoi": "black_concrete", "lech": 1.1, "cao": -0.3, "co": 0.4}
+ ],
+ "chieu": [
+  {
+   "ten": "Phóng Bám",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"lan": 2, "dai": 10, "toc": 1.2},
+   "dau_hieu": "thân nó cuộn lại như lò xo, một vệt đỏ kẻ tới chỗ ngươi"
+  },
+  {
+   "ten": "Lặn Bùn",
+   "modun": "lan_troi",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"lan": 2, "ban_kinh": 2.5, "dan": 30},
+   "dau_hieu": "nó chui mất, một gợn bùn đuổi theo gót chân rồi khựng lại",
+   "bao": 34
+  },
+  {
+   "ten": "Đàn Đỉa Con",
+   "modun": "bom_gan",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 2, "ban_kinh": 4.5},
+   "dau_hieu": "đỉa con búng lên bám vào người, vòng đỏ và số giây đếm ngược hiện ra"
+  },
+  {
+   "ten": "Quẫy Đuôi",
+   "modun": "song",
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "so": {"tam": 14, "toc": 0.65, "so": 2, "cach": 14},
+   "dau_hieu": "đuôi nó nhấc khỏi bùn rồi quật xuống, sóng đỏ sát mặt đất"
+  },
+  {
+   "ten": "Vũng Hút",
+   "modun": "hut",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"ban_kinh": 11, "lau": 50, "luc": 0.11, "tam_no": 4},
+   "dau_hieu": "một vũng đỏ sẫm loang ra quanh nó và xoáy vào giữa",
+   "hieu_ung": "slowness:40:0"
+  }
+ ],
+ "cach_pha": [{"ma": "dut_xich", "so": {"so": 3, "mau": 4}, "loi": "Chém đứt những vòi hút nối vào nó: còn sợi nào, nó còn hồi máu nhờ sợi ấy."}],
+ "luat_san": [{"ma": "nuoc_dang", "so": {"cao": 1}}],
+ "loi": {
+  "ra_mat": [
+   "(Không có lời nào, chỉ có mặt bùn phập phồng.)",
+   "(Thứ gì đó lạnh và trơn lướt qua cổ chân ngươi, như đang nếm thử.)",
+   "(Cái cọc đỏ đổ nghiêng. Bên dưới nó, bùn đang thở.)"
+  ],
+  "doi_pha": ["(Thân nó căng mọng đỏ sẫm, mấy cái vòi ngoi lên khỏi bùn tìm chỗ cắm.)"],
+  "thua": ["(Nó xẹp xuống, lặn vào bùn rồi im hẳn.)", "(Nước đầm trong dần, lần đầu tiên nhìn thấy đáy.)"]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Hạch Sắt Đỏ",
+ "y_tuong": "Đỉa chúa sống nhờ hút: lúc đói nó thả đỉa con bám người, lúc no nó cắm vòi vào quanh đầm mà hồi máu. Phải cắt vòi trước rồi mới mong hạ được.",
+ "noi_gap": "Sân boss vùng Rừng Đầm trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Bị đỉa con bám thì tách bạn ra và lại gần Đỉa Chúa để trả nó về; sang giai đoạn hai thì chém đứt hết vòi hút."
+}

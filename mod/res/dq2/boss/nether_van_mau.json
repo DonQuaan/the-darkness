@@ -1,0 +1,130 @@
+{
+ "ma": "nether_van_mau",
+ "ten": "Vân Mẫu Bạch Lệ",
+ "danh_hieu": "Mẹ Của Bầy Mây",
+ "hang": "A",
+ "vung": "nether",
+ "he": "suong",
+ "than": "happy_ghast",
+ "kieu": "BAY",
+ "chi_so": {"mau": 2490, "giap": 9, "chem": 10, "chem_phep": true, "toc_do": 0.24, "co": 1, "so_gd": 3, "nghi": 78},
+ "nhip": "cham_nang",
+ "rgb": "D3DFF0",
+ "thanh": "WHITE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "bone_block", "lech": 1.0, "cao": 0.0, "co": 1.4},
+  {"khoi": "light_blue_stained_glass", "lech": 4.8, "cao": -3.0, "co": 1.0},
+  {"khoi": "bone_block", "lech": 1.0, "cao": 0.0, "co": 1.4},
+  {"khoi": "light_blue_stained_glass", "lech": 4.8, "cao": -3.0, "co": 1.0}
+ ],
+ "chieu": [
+  {
+   "ten": "Chuyền Lệ",
+   "modun": "tra_dan",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"so": 1, "toc": 0.3, "mau_boss": 0.03},
+   "bao": 30,
+   "dau_hieu": "một giọt lệ xanh tụ lại trước thân bà, treo một nhịp rồi trôi thật chậm về phía một người"
+  },
+  {
+   "ten": "Chìm Mây",
+   "modun": "bo_nhao",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"lan": 1, "ban_kinh": 5, "dau_dat": 90},
+   "bao": 44,
+   "dau_hieu": "bà bay cao lên rồi lịm đi, vòng bóng lớn bám dưới chân một người, đứng yên lại là bà sắp rơi xuống"
+  },
+  {
+   "ten": "Rèm Tua",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"so": 7, "dai": 24, "rong": 1, "xoe": 50},
+   "bao": 30,
+   "dau_hieu": "bóng bảy dải tua in xuống cát thành bảy làn thẳng, giữa hai làn luôn hở một khe"
+  },
+  {
+   "ten": "Mưa Khóc",
+   "ghep": ["an_toan", "vong_no"],
+   "cach_tick": 52,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "dau_hieu": "lệ sắp trút khắp sân, chỉ vài vòng sáng là chỗ khô; mưa vừa dứt thì giọt cuối khép vòng ngay dưới chân người đang trú"
+  },
+  {
+   "ten": "Tiếng Nấc",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"trong": 7, "ngoai": 18},
+   "bao": 34,
+   "dau_hieu": "tiếng nấc nghẹn lại, vành sáng từ xa khép về phía bà, chỉ vòng trắng ngay dưới bụng bà là lặng"
+  },
+  {
+   "ten": "Hơi Trắng",
+   "modun": "cuong_phong",
+   "gd": 2,
+   "di": false,
+   "st": 9,
+   "so": {"lau": 60, "luc": 0.42},
+   "bao": 44,
+   "dau_hieu": "bà hít một hơi rất dài, mây mỏng trôi ngang ngực báo trước hướng gió"
+  },
+  {
+   "ten": "Mây Nâng",
+   "modun": "trong_luc",
+   "gd": 3,
+   "di": true,
+   "st": 7,
+   "so": {"ban_kinh": 4, "lau": 60, "nang": 1},
+   "bao": 32,
+   "dau_hieu": "ba cột mây tròn dựng lên từ mặt cát, mũi tên trong cột chạy ngược lên trời"
+  },
+  {
+   "ten": "Bão Lệ",
+   "modun": "dan_duoi",
+   "gd": 3,
+   "di": true,
+   "st": 8,
+   "so": {"so": 6, "toc": 0.24, "song": 120},
+   "bao": 32,
+   "dau_hieu": "sáu giọt lệ xanh treo thành vòng quanh bụng bà rồi lần lượt trôi theo bước người"
+  }
+ ],
+ "cach_pha": [
+  {"ma": "tra_dan_du", "so": {"so": 3, "choang": 100}, "loi": "Đánh trúng giọt lệ để nó bay ngược về bà. Trả đủ ba giọt thì bà choáng váng."},
+  {
+   "ma": "im_lang",
+   "so": {"lau": 110, "choang": 90},
+   "loi": "Cứ một lúc bà lại lặng đi nghe tiếng đàn con. Lúc ấy cả đội dừng tay, giữ cả thú nuôi lại, tới khi bà hẫng."
+  }
+ ],
+ "luat_san": [{"ma": "lang_troi", "so": {"so": 6, "toc": 0.03}}],
+ "loi": {
+  "ra_mat": [
+   "Mẹ khóc thay các con rồi. Các con còn giận mẹ, mẹ không trách.",
+   "Con đi nhẹ thôi. Dưới lớp cát kia, em con đang ngủ.",
+   "Mẹ đếm mãi vẫn thiếu. Con có thấy đứa nào của mẹ không?"
+  ],
+  "doi_pha": [
+   "Lệ mẹ rơi, con đánh trả lại mẹ. Con nhà ai mà mạnh tay thế?",
+   "Nín đi nào... Mẹ dỗ mãi mà chính mẹ lại không nín được.",
+   "Đất không giữ nổi các con đâu. Lên đây, mây của mẹ đỡ cho."
+  ],
+  "thua": ["Mẹ đi. Sau này đánh ai, các con cũng sẽ nhớ mẹ.", "Đủ cả rồi. Mẹ đưa các em về trời, con đừng tiễn."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Giọt Lệ Vân Mẫu",
+ "y_tuong": "Ghast mẹ khóc đàn con khô vùi trong cát. Bà không ghét ai, đòn nào cũng là nước mắt, nên trận này dạy hai việc ngược nhau: đánh cho giọt lệ bay về đúng chỗ của nó, và biết dừng tay khi bà lặng nghe tiếng con. Muốn chém thì đợi bà chìm xuống cát.",
+ "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì một ghast trắng đội vương miện xương trôi xuống giữa sân",
+ "meo": "Nhìn đất chứ đừng nhìn mặt bà: né khỏi vòng bóng rồi chém lúc bà nằm trên cát, còn khi bà lặng nghe thì cả đội phải dừng tay."
+}

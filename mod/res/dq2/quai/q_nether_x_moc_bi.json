@@ -1,0 +1,18 @@
+{
+ "ma": "q_nether_x_moc_bi",
+ "ten": "Kẻ Móc Bị",
+ "loai": "thu_dich",
+ "vung": "nether",
+ "he": "huyet",
+ "than": "piglin",
+ "chi_so": {"mau": 24, "danh": 4, "danh_phep": false, "toc": 1.2, "co": 0.86},
+ "net": [{"ma": "cap_do", "so": {"so": 2, "toc": 0.4}}],
+ "mac": {"CHEST": {"mon": "leather_chestplate", "nhuom": "5A3A24"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Bị Da Thủng Đáy", "Móc Sắt Cong"],
+ "y_tuong": "Nó rình túi mà đánh trúng một cái là thó luôn nguyên liệu rồi cắm đầu chạy, người chơi phải đuổi theo hạ nó để đòi lại gấp đôi, nhưng vẫn phải nhìn đường kẻo lao xuống dung nham.",
+ "diem_yeu": "Máu mỏng; chặn đúng lối chạy hoặc bắn cung là nó không kịp thoát.",
+ "noi_gap": "Quanh tàn tích pháo đài và những bãi heo hay tụ tập."
+}

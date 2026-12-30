@@ -1,0 +1,17 @@
+{
+ "ma": "quai_theo_gio_va_trang",
+ "cc": "CC-062",
+ "ten": "Quái theo giờ và trăng",
+ "nhom": "Quái và sinh thái",
+ "loai": "du_lieu",
+ "lop": "dq2coche.CcQuaiTheoGioVaTrang",
+ "so": {
+  "mau": 36,
+  "tran": 6,
+  "tro_binh_minh": 4,
+  "an_nua_dem": 1,
+  "an_trang_khuyet": 2
+ },
+ "mo_ta": "Xác Sương Sớm chỉ tìm tới lúc bình minh, Cung Thủ Canh Ba lúc giữa đêm, Phù Thuỷ Lưỡi Liềm vào đêm trăng lưỡi liềm. Mỗi đợt mỗi người gặp một con.",
+ "cach_choi": "Xem giờ và trăng trong Sổ Thắp Đêm, tới giờ thì ra ngoài trời, chỗ không có đuốc, chờ con mồi mò tới rồi hạ nó để nhận nguyên liệu."
+}

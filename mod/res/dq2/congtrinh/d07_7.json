@@ -1,0 +1,48 @@
+{
+ "ma": "d07_7",
+ "ten": "Ống Kính Chìa Vách Băng",
+ "mat_bang": "d07",
+ "bien_the": 7,
+ "vung": "nui_bang",
+ "kieu": "o_quai",
+ "tham_so": {
+  "doi": "vach",
+  "cao_doi": 15,
+  "bk_doi": 21,
+  "bk_vom": 7,
+  "cao_tuong": 6,
+  "tang": 5,
+  "vom": "vo_dong",
+  "goc_vo": 330,
+  "phu": "nha_nho",
+  "ham": 0,
+  "tat": "west",
+  "so_be": 3,
+  "so_bia": 0,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nui_bang_den_gia",
+  "q_nui_bang_soi_dong_tuyet",
+  "q_nui_bang_don_bang"
+ ],
+ "viec": "Quét sạch ba lượt quái kéo lên đài; chúng trồi lên quanh trục kính, lượt cuối có con tinh anh dẫn đầu.",
+ "su": "Ống kính chìa qua mép vách vẫn khoá ở một vì sao, ốc hãm đóng băng cứng. Trong chái nhà, hai bát cháo đông đá còn để nguyên thìa cạnh bếp đã nguội.",
+ "moc": {
+  "be": [
+   [15, 16, 15],
+   [18, 16, 8],
+   [21, 16, 15]
+  ],
+  "ruong": [
+   [18, 1, 9],
+   [18, 21, 7],
+   [34, 8, 25]
+  ],
+  "cua": [
+   [18, 1, 41]
+  ]
+ },
+ "kich_thuoc": [43, 36, 43]
+}

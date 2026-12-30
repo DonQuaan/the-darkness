@@ -1,0 +1,17 @@
+{
+ "ma": "q_bien_sau_x_oc_gia",
+ "ten": "Ốc Già Giữ Rạn",
+ "loai": "trung_lap",
+ "vung": "bien_sau",
+ "he": "suong",
+ "than": "nautilus",
+ "chi_so": {"mau": 40, "danh": 6, "danh_phep": false, "toc": 0.9, "co": 1.35},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.2, "goc": 60}}, {"ma": "lao_toi", "so": {"tam": 8, "luc": 1.0, "nhip": 140}}],
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mảnh Vỏ Vân", "Ngọc Đục"],
+ "y_tuong": "Cứ bơi vòng qua thì nó để yên, còn đã gây sự thì nó quay mai húc thẳng, phải lách sang bên rồi đánh vào phần thân hở.",
+ "diem_yeu": "Mai chỉ che phía trước; lách khỏi đường húc là đánh được bên hông.",
+ "noi_gap": "Lững lờ cạnh các rạn đá sâu."
+}

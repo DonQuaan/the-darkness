@@ -1,0 +1,14 @@
+{
+ "ma": "riu_dong_moc",
+ "ten": "Rìu Đồng Móc Sóng",
+ "loai": "congcu",
+ "bac": 3,
+ "he": "trieu",
+ "nen": "copper_axe",
+ "hinh": "",
+ "toc_dao": 6,
+ "ben": 900,
+ "dong": [{"ma": "moc_minh", "so": {"tam": 12, "hoi": 60}}],
+ "mo_ta": ["Chuột phải vào vách đá ở xa để móc đầu rìu vào rồi kéo mình tới đó.", "Rèn từ trận Bãi Triều, cán rìu lúc nào cũng ướt sương sớm."],
+ "nguon": {"boss": "bai_trieu_ket_nghia"}
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_hu_nhot",
+ "ten": "Hũ Nhốt Tiếng Gõ",
+ "loai": "thu_dich",
+ "vung": "phe_tich",
+ "he": "tich",
+ "than": "creeper",
+ "chi_so": {"mau": 30, "danh": 7, "danh_phep": false, "toc": 0.97, "co": 0.9},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.02}}, {"ma": "no_khi_chet", "so": {"ban_kinh": 3, "st": 8, "cho": 24}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Tro Hương Cũ", "Mảnh Sành Ấn"],
+ "y_tuong": "Nó canh cửa hầm mộ; vỡ ra rồi còn nhấp nháy và nổ tung mảnh sành, nên hãy hạ nó từ xa hoặc lùi ngay.",
+ "diem_yeu": "Đứng ngoài ba khối khi nó nổ thì không trúng.",
+ "noi_gap": "Hầm mộ và gian thờ trong phế tích"
+}

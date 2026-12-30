@@ -1,0 +1,20 @@
+{
+ "ma": "manh_ban_do_co",
+ "cc": "CC-119",
+ "ten": "Mảnh bản đồ cổ",
+ "nhom": "Khám phá và công trình",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcManhBanDoCo",
+ "so": {
+  "ti_le_quai": 0.03,
+  "chac_quai": 40,
+  "ti_le_quang": 0.04,
+  "chac_quang": 32,
+  "ti_le_cong_trinh": 0.34,
+  "chac_cong_trinh": 3,
+  "tran_gio": 1,
+  "la_ban_gio": 2
+ },
+ "mo_ta": "Ba mảnh bản đồ đến từ ba việc: hạ quái, đào quặng, hạ boss hoặc vào công trình. Ghép đủ ba mảnh thì nhận la bàn chỉ tới một công trình hiếm trong Miền Thắp Đêm.",
+ "cach_choi": "Đi săn, đào mỏ và đánh boss để gom đủ ba mảnh, mỗi loại giữ một mảnh. Mở trang Mảnh bản đồ cổ rồi bấm Ghép bản đồ, sau đó cầm la bàn đi theo."
+}

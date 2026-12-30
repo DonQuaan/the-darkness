@@ -1,0 +1,39 @@
+{
+ "ma": "t03_6",
+ "ten": "Đèo Kẹp Hai Vách",
+ "mat_bang": "t03",
+ "bien_the": 6,
+ "vung": "nui_bang",
+ "kieu": "hiem",
+ "tham_so": {
+  "so_do": "deo",
+  "thap": 2,
+  "lop": 1,
+  "rong": 45,
+  "cao": 34,
+  "hang": 4
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_nui_bang_canh_ret_dinh",
+  "q_nui_bang_gio_lan_tuyet",
+  "q_nui_bang_soi_dong_tuyet",
+  "q_nui_bang_tho_no_suong"
+ ],
+ "viec": "Có vòng sáng sau cổng thì đứng giữ đủ chín mươi giây, bước ra thì đồng hồ dừng chờ bạn. Có ấn cũ trong góc sâu thì cầm lấy rồi chạy ra cửa trong sáu mươi giây.",
+ "su": "Vách tây cao đến mức tuyết trên chóp tháp chưa lần nào tan. Trên mặt cổng có một chiếc rương được che bằng ba lớp áo lính.",
+ "moc": {
+  "be": [
+   [22, 1, 7]
+  ],
+  "ruong": [
+   [20, 11, 17],
+   [13, 1, 14],
+   [32, 1, 14]
+  ],
+  "cua": [
+   [22, 1, 32]
+  ]
+ },
+ "kich_thuoc": [45, 47, 33]
+}

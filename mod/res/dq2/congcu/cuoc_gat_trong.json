@@ -1,0 +1,14 @@
+{
+ "ma": "cuoc_gat_trong",
+ "ten": "Cuốc Gặt Trồng",
+ "loai": "congcu",
+ "bac": 4,
+ "he": "suong",
+ "nen": "copper_pickaxe",
+ "hinh": "",
+ "toc_dao": 7,
+ "ben": 1100,
+ "dong": [{"ma": "gat_trong", "so": {}}],
+ "mo_ta": ["Chuột phải vào cây đã chín để gặt, hạt được trồng lại ngay tại chỗ.", "Cây chín quanh đó cũng được gặt luôn, khỏi bấm từng gốc."],
+ "nguon": {"lo_ren": ""}
+}

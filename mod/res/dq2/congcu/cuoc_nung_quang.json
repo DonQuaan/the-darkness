@@ -1,0 +1,14 @@
+{
+ "ma": "cuoc_nung_quang",
+ "ten": "Cuốc Nung Quặng",
+ "loai": "congcu",
+ "bac": 2,
+ "he": "loi",
+ "nen": "stone_pickaxe",
+ "hinh": "",
+ "toc_dao": 6,
+ "ben": 600,
+ "dong": [{"ma": "nung_tay", "so": {}}],
+ "mo_ta": ["Đào quặng sắt hay đồng thì một phần rơi ra đã nung sẵn.", "Nhặt được ở những công trình lò cổ, đỡ than cho lò buổi đầu."],
+ "nguon": {"congtrinh": "o05"}
+}

@@ -1,0 +1,17 @@
+{
+ "ma": "tay_phu_co_chuc_nang",
+ "cc": "CC-042",
+ "ten": "Tay phụ có chức năng",
+ "nhom": "Vũ khí và rèn",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcTayPhuCoChucNang",
+ "so": {
+  "hoi_den": 600,
+  "hoi_sach": 900,
+  "hoi_ten": 80,
+  "hoi_tu_va": 1200,
+  "st_ten": 5
+ },
+ "mo_ta": "Đèn, sách, mũi tên thường và tù và ở tay trái mỗi thứ có một việc riêng: soi quái, gỡ hiệu ứng xấu, phóng tay một mũi tên, giục cả nhóm chạy nhanh.",
+ "cach_choi": "Để đèn lồng, sách, mũi tên thường hoặc tù và ở tay trái, ngồi xuống và bấm chuột phải vào khoảng không. Đang hồi thì xem số giây còn lại trong Sổ."
+}

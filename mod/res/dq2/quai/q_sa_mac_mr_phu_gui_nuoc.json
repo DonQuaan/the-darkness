@@ -1,0 +1,18 @@
+{
+ "ma": "q_sa_mac_mr_phu_gui_nuoc",
+ "ten": "Phu Gùi Nước Ngầm",
+ "loai": "thu_dich",
+ "vung": "sa_mac",
+ "he": "trieu",
+ "than": "husk",
+ "chi_so": {"mau": 30, "danh": 5, "danh_phep": false, "toc": 0.95, "co": 1.06},
+ "net": [{"ma": "chua_ban", "so": {"ban_kinh": 10, "hoi": 0.08, "nhip": 70}}, {"ma": "theo_dan", "so": {"ban_kinh": 12, "gay": 0.08}}],
+ "mac": {"CHEST": {"mon": "leather_chestplate", "nhuom": "3E7F8C"}, "MAINHAND": {"mon": "water_bucket"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Bầu Nước Cạn", "Đòn Gánh Nứt"],
+ "y_tuong": "Con quái nào gần hắn bị thương cũng được rưới nước cứu. Thấy sợi xanh giăng ra thì bỏ con đang đánh, quay sang chém hắn một nhát để ngắt. Nhiều phu đứng gần nhau còn nặng tay hơn, nên kéo ra hạ từng người.",
+ "diem_yeu": "Một mũi tên trúng lúc sợi xanh còn giăng là lần rưới ấy đổ bỏ.",
+ "noi_gap": "Đường đoàn lữ hành cũ, chỗ xác khô hay đi thành tốp."
+}

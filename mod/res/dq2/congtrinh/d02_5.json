@@ -1,0 +1,51 @@
+{
+ "ma": "d02_5",
+ "ten": "Hai Dãy Thư Phòng Trên Mây",
+ "mat_bang": "d02",
+ "bien_the": 5,
+ "vung": "bau_troi",
+ "kieu": "bia",
+ "tham_so": {
+  "hinh": "chu_h",
+  "so_gian": 9,
+  "phia_sap": "north",
+  "o_x": 8,
+  "o_z": 8,
+  "cao": [11, 11, 13, 11, 5, 4, 4, 4, 4],
+  "mai": [2, 2, 1, 2, 2, 0, 0, 1, 2],
+  "nen": 1,
+  "ham": 0,
+  "thap": 2,
+  "be": [],
+  "bia": [1, 3, 4, 6, 8],
+  "ruong": [
+   [2, 3],
+   [6, 2]
+  ]
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_bau_troi_nguoi_dan_trang",
+  "q_bau_troi_kien_loi",
+  "q_bau_troi_giap_mua"
+ ],
+ "viec": "Tìm và đọc đủ các tấm bia ở hai dãy phòng cùng gian cầu nối giữa; đọc theo thứ tự nào cũng được.",
+ "su": "Hai dãy phòng đối nhau, nối bằng một gian hẹp đủ chỗ cho một chiếc bàn. Trên bàn còn hai tách trà, một tách chưa ai nhấc. Dãy phía đông đã bị gió cuốn mất mái, sách nằm lẫn cùng lá khô. Dãy bên kia vẫn khoá cẩn thận từng kệ. Ai đó đã đợi người bên kia sang rất lâu.",
+ "moc": {
+  "ruong": [
+   [6, 8, 15],
+   [22, 2, 6]
+  ],
+  "cua": [
+   [4, 2, 37]
+  ],
+  "bia": [
+   [4, 2, 25],
+   [4, 2, 9],
+   [12, 2, 17],
+   [20, 2, 9],
+   [20, 2, 33]
+  ]
+ },
+ "kich_thuoc": [26, 27, 39]
+}

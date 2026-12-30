@@ -1,0 +1,80 @@
+{
+ "ma": "phe_tich_muc_tu",
+ "ten": "Mục Tử Gió Đồng",
+ "danh_hieu": "Kẻ Lùa Đàn Không Còn",
+ "hang": "B",
+ "vung": "phe_tich",
+ "he": "loi",
+ "than": "breeze",
+ "kieu": "BO",
+ "chi_so": {"mau": 940, "giap": 8, "chem": 5.5, "chem_phep": true, "toc_do": 0.31, "co": 1.5, "so_gd": 2, "nghi": 38},
+ "nhip": "don_dap",
+ "rgb": "C5E1A5",
+ "thanh": "YELLOW",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "white_wool", "lech": 1.0, "cao": -0.4, "co": 0.4},
+  {"khoi": "lightning_rod", "lech": 0.9, "cao": 0.4, "co": 0.55},
+  {"khoi": "bell", "lech": 0.9, "cao": -0.1, "co": 0.35},
+  {"khoi": "white_wool", "lech": 1.15, "cao": 0.1, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Lùa Đàn",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 8, "cach": 2.2, "hang": 3, "cach_tick": 3},
+   "dau_hieu": "bụi cuộn thành hàng chạy từ nó về phía người, tiếng móng dồn lại"
+  },
+  {
+   "ten": "Gậy Xoáy",
+   "modun": "tia_xoay",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"so": 1, "dai": 14, "lau": 90, "do": 2.0},
+   "dau_hieu": "cỏ rạp thành hình xoắn, chiếc gậy bắt đầu quay quanh nó"
+  },
+  {
+   "ten": "Gió Quật Ngang",
+   "modun": "cuong_phong",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"lau": 60, "luc": 0.55},
+   "dau_hieu": "cờ rách và ngọn cỏ cùng ngả một phía, gió rít ngang sân"
+  },
+  {
+   "ten": "Huýt Gọi Lốc",
+   "modun": "loc_duoi",
+   "gd": 2,
+   "di": true,
+   "st": 5.5,
+   "so": {"so": 2, "toc": 0.2, "lau": 140},
+   "dau_hieu": "nó đưa tay lên miệng huýt cao dần, cột bụi dựng dậy ở xa"
+  },
+  {
+   "ten": "Mắt Lốc",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"trong": 4, "ngoai": 15},
+   "dau_hieu": "gió hút quanh vòng ngoài, sát chân nó lặng hẳn"
+  }
+ ],
+ "cach_pha": [{"ma": "tra_dan_du", "so": {"so": 3, "choang": 80}, "loi": "Nó thả từng quả cầu gió chậm. Đánh cho cầu bay ngược về nó, đủ ba quả là nó choáng."}],
+ "luat_san": [{"ma": "gio_thoi", "so": {"nhip": 320, "luc": 0.035}}],
+ "loi": {
+  "ra_mat": ["Hết một, hết hai... đàn ta thiếu một con.", "Gió đồng này nghe lời gậy ta, không nghe lời ngươi.", "Lại đây, con lạc. Để ta lùa về chuồng."],
+  "doi_pha": ["Gọi nhẹ không về thì ta huýt cho cả trời nghe."],
+  "thua": ["Đàn ơi... về chuồng thôi.", "Cổng chuồng ta bỏ ngỏ lâu quá rồi, khép giùm nhé."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Còi Gió Đồng",
+ "y_tuong": "Gã chăn đàn đã mất hết đàn: lùa bụi chạy thành hàng, quay gậy, gọi lốc đuổi người. Gió cả sân đổi hướng liên tục, cầu gió thì đánh trả được.",
+ "noi_gap": "Sân boss vùng Phế Tích trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đánh trúng quả cầu gió chậm cho nó quay về chủ, đủ ba lần thì nó choáng. Gió mạnh thì ngồi thấp. Đừng bắn tên vào gã chăn đàn, tên sẽ dội ngược lại."
+}

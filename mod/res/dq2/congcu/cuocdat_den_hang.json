@@ -1,0 +1,14 @@
+{
+ "ma": "cuocdat_den_hang",
+ "ten": "Cuốc Đèn Hang",
+ "loai": "congcu",
+ "bac": 5,
+ "he": "huyet",
+ "nen": "iron_hoe",
+ "hinh": "",
+ "toc_dao": 8,
+ "ben": 1300,
+ "dong": [{"ma": "den_tam", "so": {}}],
+ "mo_ta": ["Chuột phải vào vách đá để đặt đốm sáng tự tan, không tốn đuốc.", "Hết đốm thì đặt lại, đi tới đâu sáng tới đó."],
+ "nguon": {"congtrinh": "n05"}
+}

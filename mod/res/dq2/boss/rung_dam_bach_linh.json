@@ -1,0 +1,155 @@
+{
+ "ma": "rung_dam_bach_linh",
+ "ten": "Bách Linh Dung Hợp",
+ "danh_hieu": "Kiệt Tác Của Nhà Lai Tạo",
+ "hang": "A",
+ "vung": "rung_dam",
+ "he": "suong",
+ "than": "polar_bear",
+ "kieu": "BO",
+ "chi_so": {"mau": 2450, "giap": 14, "chem": 13, "chem_phep": false, "toc_do": 0.31, "co": 3.6, "so_gd": 4, "nghi": 46},
+ "nhip": "doi_pha",
+ "rgb": "F2A0C4",
+ "thanh": "PINK",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "smooth_quartz", "lech": 3.0, "cao": -1.6, "co": 1.1},
+  {"khoi": "prismarine", "lech": 3.0, "cao": -0.8, "co": 1.0},
+  {"khoi": "honeycomb_block", "lech": 3.0, "cao": -2.0, "co": 0.9},
+  {"khoi": "moss_block", "lech": 3.0, "cao": -0.4, "co": 0.9},
+  {"khoi": "purpur_block", "lech": 3.0, "cao": -1.4, "co": 1.1},
+  {"khoi": "pink_stained_glass", "lech": 0.0, "cao": 0.3, "co": 1.6}
+ ],
+ "chieu": [
+  {
+   "ten": "Vồ",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "rgb": "F2A0C4",
+   "so": {"ban_kinh": 4.5, "them": 0, "xa": 6},
+   "bao": 30,
+   "dau_hieu": "nó thu mình, một vòng hồng lớn hiện dưới chân từng người rồi khép dần"
+  },
+  {
+   "ten": "Song Trảo",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"nhat": 2, "cua": 9},
+   "dau_hieu": "nó áp sát, vạch sáng loé cho vuốt trái rồi lại loé cho vuốt phải"
+  },
+  {
+   "ten": "Linh Hống",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "rgb": "F2A0C4",
+   "so": {"so": 7, "dai": 16, "rong": 1.5, "xoe": 15},
+   "bao": 40,
+   "dau_hieu": "bảy vệt hồng xoè hình quạt trước mặt nó, tiếng tích dồn lên rồi cùng phóng"
+  },
+  {
+   "ten": "Đầu Cá Sấu: Đớp Ngầm",
+   "modun": "lan_troi",
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "rgb": "6B8E23",
+   "so": {"lan": 1, "ban_kinh": 4.5, "dan": 40},
+   "bao": 30,
+   "dau_hieu": "nó chìm hẳn xuống đất, vệt đất vụn đuổi theo chân người rồi khoá thành vòng"
+  },
+  {
+   "ten": "Cánh Cá Đuối: Hải Lưu",
+   "modun": "cuong_phong",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "rgb": "29B6F6",
+   "so": {"lau": 100, "luc": 0.35},
+   "dau_hieu": "chữ báo hướng gió hiện lên, dòng cuốn sắp quét một chiều cả sân: nấp hoặc ngồi thấp"
+  },
+  {
+   "ten": "Hấp Thụ",
+   "ghep": ["moc_no", "hut"],
+   "cach_tick": 40,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {},
+   "dau_hieu": "bình thuốc nổ đếm ngược hiện quanh người, rồi nó há miệng hút cả sân về giữa và nổ"
+  },
+  {
+   "ten": "Đuôi Ong: Mưa Dược",
+   "modun": "lua_nuoc",
+   "gd": 3,
+   "di": false,
+   "st": 9,
+   "rgb": "FFC107",
+   "so": {"dot": 2, "so": 5},
+   "dau_hieu": "bệ đỏ và bệ xanh mọc quanh nó; nền rực đỏ thì lên bệ xanh, nền phủ băng thì lên bệ đỏ"
+  },
+  {
+   "ten": "Gạc Rêu: Lâm Sinh",
+   "modun": "mam_hoi_mau",
+   "gd": 3,
+   "di": true,
+   "st": 0,
+   "rgb": "7CB342",
+   "so": {"so": 3, "mau": 12, "hoi": 0.004, "lau": 220},
+   "bao": 40,
+   "dau_hieu": "ba mầm đầm lầy mọc lên, nối tia sáng vào thân nó: mầm còn đứng thì máu nó còn hồi"
+  },
+  {
+   "ten": "Phản Ứng Ghép",
+   "ghep": ["cuong_phong", "vung"],
+   "cach_tick": 24,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 5,
+   "rgb": "AED581",
+   "so": {},
+   "dau_hieu": "chữ báo hướng gió hiện lên, rồi giữa dòng cuốn vũng thuốc loang ra dưới chân người và nằm lại"
+  },
+  {
+   "ten": "Mai Chorus: Hiện Sau Lưng",
+   "modun": "hien_sau_lung",
+   "gd": 4,
+   "di": false,
+   "st": 12,
+   "rgb": "AB47BC",
+   "so": {"lan": 3, "tam": 4},
+   "bao": 30,
+   "dau_hieu": "nó tan vào khói rồi vệt khói hiện ngay sau lưng người bị nhắm, ba lần liền"
+  }
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 3, "mau": 14, "choang": 100}, "loi": "Ba tế đàn tím đang đỡ bớt đòn cho nó! Đập vỡ cả ba thì men sứ nứt, nó choáng."}],
+ "luat_san": [{"ma": "cay_hoi", "so": {"so": 3, "hoi": 0.5}}],
+ "loi": {
+  "ra_mat": [
+   "Vạn bản nháp mới nặn ra được ta. Các ngươi là bản nháp bị bỏ.",
+   "Đứng thẳng lên cho ta chấm. Bốn trên mười. Dáng vụng quá.",
+   "Nhìn cho kỹ. Đời các ngươi chỉ một lần được thấy mười trên mười."
+  ],
+  "doi_pha": [
+   "Thân này còn thiếu một nét. Để ta ghép thêm cho đủ.",
+   "Hàm khoẻ, cánh rộng. Ta vừa đẹp hơn chính ta lúc nãy.",
+   "Hai nét đặt cạnh nhau mới thành tranh. Xem ta trộn màu.",
+   "Vẫn chưa đổ? Ta nâng các ngươi lên năm trên mười.",
+   "Men nứt à? Không sao, vết nứt cũng là hoa văn.",
+   "Sứt mẻ thì ta vẫn mười trên mười. Nhìn lại đi. Nhìn cho kỹ."
+  ],
+  "thua": ["Rơi cả rồi. Nhặt lấy đi, mảnh nào cũng đẹp hơn các ngươi.", "Nét cuối cùng... các ngươi vẽ được. Chín trên mười."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Nanh Bách Linh",
+ "y_tuong": "Linh thú men sứ ghép bộ phận của muôn loài: hàm cá sấu, cánh cá đuối, đuôi ong, gạc rêu, mai chorus. Mỗi giai đoạn nó thêm kiểu săn mới, người chơi phải học lại cách né và phá tế đàn để nó choáng.",
+ "noi_gap": "Sân boss vùng Rừng Đầm trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Thấy mầm nối tia vào nó thì đánh gãy trước; muốn đứng gốc hoa hồi máu thì dụ nó ra xa đã."
+}

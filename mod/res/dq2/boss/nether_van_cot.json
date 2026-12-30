@@ -1,0 +1,127 @@
+{
+ "ma": "nether_van_cot",
+ "ten": "Vạn Cốt Đế Vương",
+ "danh_hieu": "Người Chơi Cờ Với Thế Gian",
+ "hang": "A",
+ "vung": "nether",
+ "he": "tich",
+ "than": "stray",
+ "kieu": "BO",
+ "chi_so": {"mau": 2470, "giap": 12, "chem": 12, "chem_phep": false, "toc_do": 0.2, "co": 4, "so_gd": 3, "nghi": 74},
+ "nhip": "cham_nang",
+ "rgb": "9FB4D9",
+ "thanh": "WHITE",
+ "mac": {
+  "HEAD": {"mon": "golden_helmet", "vien": ["quartz", "silence"]},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "3A4A6B", "vien": ["quartz", "rib"]},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "26314A"},
+  "MAINHAND": {"mon": "bone"},
+  "FEET": {"mon": "leather_boots", "nhuom": "26314A"}
+ },
+ "trang_suc": [
+  {"khoi": "red_concrete", "lech": 2.4, "cao": -3.4, "co": 1.0},
+  {"khoi": "skeleton_skull", "lech": 2.2, "cao": -1.6, "co": 1.3},
+  {"khoi": "black_concrete", "lech": 2.4, "cao": -3.4, "co": 1.0},
+  {"khoi": "red_concrete", "lech": 2.4, "cao": -3.4, "co": 1.0},
+  {"khoi": "bone_block", "lech": 2.2, "cao": -1.6, "co": 1.1},
+  {"khoi": "black_concrete", "lech": 2.4, "cao": -3.4, "co": 1.0}
+ ],
+ "chieu": [
+  {
+   "ten": "Nước Xe",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"so": 12, "cach": 2.5, "ban_kinh": 2, "cach_tick": 2, "hang": 1},
+   "bao": 40,
+   "dau_hieu": "vua đẩy quân Xe, một hàng vòng sáng thẳng tắp nối từ chỗ vua qua chỗ bạn"
+  },
+  {
+   "ten": "Nước Pháo",
+   "modun": "moc_no",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"so": 2, "ban_kinh": 5, "han": 85},
+   "dau_hieu": "quân Pháo đặt xuống cạnh bạn, ngòi bén lửa, vòng khép lại và tiếng tích tắc nhanh dần"
+  },
+  {
+   "ten": "Nước Mã",
+   "modun": "vanh_khuyen",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"trong": 4, "ngoai": 13},
+   "bao": 40,
+   "dau_hieu": "vó khói gõ một vòng quanh vua, vành màu khép dần vào, chỉ vòng trắng sát chân vua là yên"
+  },
+  {
+   "ten": "Bàn Tay Đế Vương",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"ban_kinh": 5, "them": 0, "xa": 6},
+   "bao": 40,
+   "dau_hieu": "bóng một bàn tay xương xoè rộng dưới chân bạn, vòng khép chậm rồi tay úp xuống"
+  },
+  {
+   "ten": "Gạt Bàn",
+   "modun": "cuong_phong",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"lau": 50, "luc": 0.8},
+   "bao": 50,
+   "dau_hieu": "vua đặt cẳng tay lên mép bàn, gió dồn về một phía và mũi tên dưới chân chỉ chiều gạt"
+  },
+  {
+   "ten": "Đảo Bàn",
+   "modun": "doi_o",
+   "gd": 3,
+   "di": false,
+   "st": 11,
+   "so": {"o": 4, "dot": 2, "sang": 0.4},
+   "bao": 56,
+   "dau_hieu": "bàn cờ nghiêng kêu ken két, ô sắp sụp thì mờ đỏ, ô yên thì sáng xanh"
+  },
+  {
+   "ten": "Tàn Cuộc Hai Nước",
+   "ghep": ["moc_no", "vanh_khuyen"],
+   "cach_tick": 36,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 14.5,
+   "dau_hieu": "hai ngón tay nhấc hai quân: ngòi Pháo bén lửa cạnh bạn trước, vó khói của Mã gõ vòng quanh vua ngay sau"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "can_du",
+   "so": {"so": 2, "giu": 40, "choang": 100},
+   "loi": "Chiếu tướng bằng hai ô sáng gần vua: đè đủ cả hai cùng lúc, thiếu người thì đẩy khối đe vào ô còn lại. Vua phải cúi đầu!"
+  }
+ ],
+ "luat_san": [{"ma": "o_co", "so": {"o": 4, "nhip": 240}}],
+ "loi": {
+  "ra_mat": [
+   "Ván cờ đã xong. Trẫm chỉ mời các ngươi xem lại từng nước.",
+   "Mời đi trước. Trẫm có cả vạn năm để chờ các ngươi sai.",
+   "Quân tốt qua sông thì không lùi được. Các ngươi vừa qua sông."
+  ],
+  "doi_pha": [
+   "Trung cuộc. Sông vỡ rồi, quân ở bờ nào chịu bờ ấy.",
+   "Trẫm để các ngươi thắng nước này. Nước sau cần các ngươi tin như vậy.",
+   "Tàn cuộc. Còn ba quân, trẫm chưa bao giờ cần tới bốn.",
+   "Vương miện rơi cũng là nước cờ. Các ngươi vừa đi hộ trẫm."
+  ],
+  "thua": ["Vậy là nước thứ mười một. Trẫm chỉ nhìn tới mười.", "Xoá biên bản đi. Lần đầu tiên trẫm không biết nước kế.", "Chiếu hết. Chữ đó, vạn năm nay chỉ có trẫm được nói."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Cung Vạn Cốt",
+ "y_tuong": "Vua xương đánh bằng nước cờ, đi rất chậm và nước nào cũng báo lâu. Không cần biết chơi cờ, chỉ cần đọc hình: hàng thẳng là Xe, ngòi cháy là Pháo, vành quanh vua là Mã. Đứng trên ô bàn cờ sáng thì chịu đòn nhẹ hơn, và chiếm đủ hai ô chiếu thì vua phải cúi đầu.",
+ "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì nghe một quân cờ đặt xuống thật nặng",
+ "meo": "Ngòi Pháo cháy thì đánh mạnh một nhát vào ngòi, vó khói gõ thì chạy sát vào vua. Đè đủ hai ô cạnh vua, một ô dùng khối đe, là chiếu hết."
+}

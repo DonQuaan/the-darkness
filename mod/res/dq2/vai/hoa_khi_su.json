@@ -1,0 +1,32 @@
+{
+ "ma": "hoa_khi_su",
+ "ten": "Hoả Khí Sư",
+ "nhom": "công diện rộng",
+ "lop": "dq2vai.VaiHoaKhiSu",
+ "y": "Mỗi phát một tiếng sấm. Tính chỗ đứng trước rồi mới bóp cò: quét cả bầy ở gần, khoét giáp con to ở xa.",
+ "gay": 1.44,
+ "chiu": 1.02,
+ "ban_cong": 0.03,
+ "ban_song": 0.01,
+ "tay_phu": "đạn, thuốc nổ",
+ "nhanh": { "a": "Sấm Gần", "b": "Sấm Xa" },
+ "noi_tai": { "ten": "Nòng Nóng", "mo_ta": "Bắn liền 3 phát thì nòng nóng: đánh mạnh thêm 10 %, nạp chậm thêm 20 %. Đứng yên không bắn 2 giây thì nguội. Không có bạn nào trong 24 khối thì bạn chịu đòn nhẹ hơn 8 %." },
+ "chieu": [
+  { "ma": "dan_ria_lua", "ten": "Đạn Ria Lửa", "nhanh": "a", "hoi": 260, "mo_ta": "Phun một chùm đạn hình nón dài 7 khối, mỗi con trúng 130 % đòn và bị hất lùi 4 khối (boss chỉ 1 khối). Đứng một mình thì hồi nhanh hơn 25 %." },
+  { "ma": "dan_xuyen_giap", "ten": "Đạn Xuyên Giáp", "nhanh": "b", "hoi": 300, "mo_ta": "Một phát thẳng: 220 % đòn nếu con quái cách hơn 16 khối, gần hơn chỉ 120 %. Khoét 40 % giáp của nó trong 6 giây cho cả đội đánh." }
+ ],
+ "tuyet_ky": { "ten": "Trận Địa Pháo", "mo_ta": "Đặt khẩu pháo trong 10 giây, bắn 5 phát vào chỗ quái đông nhất trong 16 khối, mỗi phát 90 % đòn trong 3,5 khối, không phá khối. Dưới bậc VIII pháo đứng 6 giây và bắn 3 phát." },
+ "vach": { "danh": 2, "bi_danh": 1 },
+ "loi_dung": [
+  { "ten": "Thuyền Trưởng", "nhanh": "a", "do": "Giáp dày, phép Vững Chãi", "khi": "Chặn cửa, đỡ đợt quái đông" },
+  { "ten": "Xạ Pháo", "nhanh": "b", "do": "Đá rune vật lý, phép Linh Giác", "khi": "Boss to, sân rộng, đội có người đứng đỡ phía trước" },
+  { "ten": "Người Đốt Kho", "nhanh": "a", "do": "Mang gấp đôi đạn, phép Khiên Hồn", "khi": "Chơi một mình: lùa bầy chụm lại rồi quét" }
+ ],
+ "meo": [
+  "Đạn Xuyên Giáp phải đứng xa hơn 16 khối mới đủ lực. Lùi ra rồi hãy bấm.",
+  "Khoét giáp boss xong thì bảo cả đội dồn đòn ngay, giáp chỉ mỏng trong 6 giây.",
+  "Thấy khói ở tay là nòng nóng. Lúc boss nghỉ thì đứng yên 2 giây cho nguội.",
+  "Đừng nạp đạn trong vòng báo đòn. Né ra khỏi vạch đỏ rồi mới nạp.",
+  "Đặt Trận Địa Pháo lúc lính của boss ùa ra, pháo tự chọn đám đông nhất để nã."
+ ]
+}

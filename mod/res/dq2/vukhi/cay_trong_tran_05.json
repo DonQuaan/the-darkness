@@ -1,0 +1,18 @@
+{
+ "ma": "cay_trong_tran_05",
+ "ten": "Nhạc Khí Lửa Rèn",
+ "loai": "cay",
+ "vai": "trong_tran",
+ "bac": 5,
+ "nhanh": "",
+ "he": "loi",
+ "nen": "goat_horn",
+ "hinh": "xercamusic:trumpet",
+ "danh": 15.0,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dung_nhip", "so": {"nhip": 17, "cua": 4, "cong": 0.12, "toi_da": 5}}],
+ "mo_ta": ["Kèn xé ra từ lò rèn nóng rực, nện thẳng vào lòng kẻ thù. Mỗi nhịp đánh phải đúng tay mới vang."],
+ "nguon": {"lo_ren": "cay_trong_tran_04"}
+}

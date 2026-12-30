@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thuong_ky_07_b",
+ "ten": "Kích Hồn Hoả",
+ "loai": "cay",
+ "vai": "thuong_ky",
+ "bac": 7,
+ "nhanh": "b",
+ "he": "trieu",
+ "nen": "netherite_spear",
+ "hinh": "weaponsexpanded:diamond_glaive",
+ "danh": 18.9,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "lao_chem", "so": {"xa": 6.614, "he": 1.227, "hoi": 156}}, {"ma": "pha_giap", "so": {"he": 0.309}}],
+ "mo_ta": ["Lưỡi kích hai nhánh ánh lam, móc đúng khe giáp. Kẻ mặc giáp càng dày càng đau."],
+ "nguon": {"lo_ren": "cay_thuong_ky_06"}
+}

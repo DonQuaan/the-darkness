@@ -1,0 +1,50 @@
+{
+ "ma": "d02_6",
+ "ten": "Thư Khố Giếng Sâu",
+ "mat_bang": "d02",
+ "bien_the": 6,
+ "vung": "long_dat",
+ "kieu": "hiem",
+ "tham_so": {
+  "hinh": "vanh",
+  "so_gian": 9,
+  "phia_sap": "east",
+  "o_x": 11,
+  "o_z": 11,
+  "cao": [6, 6, 8, 12, 8, 5, 5, 5, 9],
+  "mai": [2, 2, 1, 2, 1, 0, 0, 0, 0],
+  "nen": 0,
+  "ham": 3,
+  "thap": -1,
+  "be": [8, 3],
+  "bia": [],
+  "ruong": [
+   [3, 4],
+   [5, 2]
+  ]
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_long_dat_mam_tinh_the",
+  "q_long_dat_nhen_to_quang",
+  "q_long_dat_hoi_tho_ham",
+  "q_long_dat_cai_nguc_sat"
+ ],
+ "viec": "Tuỳ nơi gặp: đứng giữ vòng sáng đủ chín mươi giây, hoặc lấy ấn ở chỗ sâu nhất rồi chạy ra cửa trong sáu mươi giây.",
+ "su": "Người ta cất những cuốn không nên mở xuống giếng giữa kho. Dây thừng đã đứt, bậc đá vẫn còn. Ai xuống được thì nhớ đường lên trước khi chạm vào bất cứ thứ gì.",
+ "moc": {
+  "be": [
+   [16, 1, 16],
+   [5, 4, 5]
+  ],
+  "ruong": [
+   [9, 4, 1],
+   [31, 4, 1]
+  ],
+  "cua": [
+   [16, 4, 33]
+  ]
+ },
+ "kich_thuoc": [38, 22, 35],
+ "chim": 3
+}

@@ -1,0 +1,17 @@
+{
+ "ma": "q_nether_x_cuong_vuc",
+ "ten": "Lợn Cuồng Húc Vực",
+ "loai": "thu_dich",
+ "vung": "nether",
+ "he": "loi",
+ "than": "zoglin",
+ "chi_so": {"mau": 44, "danh": 7, "danh_phep": false, "toc": 1.04, "co": 1.06},
+ "net": [{"ma": "lao_toi", "so": {"tam": 12, "luc": 1.2}}, {"ma": "day_lui", "so": {"luc": 1.3, "nhip": 90}}],
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Nanh Mẻ Tóe Lửa", "Da Lợn Nứt Nẻ"],
+ "y_tuong": "Nó lao từ xa tới rồi hất người bay đi rất xa, người chơi phải đứng quay lưng vào vách đá, đừng bao giờ đánh nó khi sau lưng là vực hay hồ dung nham.",
+ "diem_yeu": "Nó chỉ lao thẳng; thấy nó khựng lại thì bước sang bên.",
+ "noi_gap": "Bãi đất trống ven vực trong rừng đỏ."
+}

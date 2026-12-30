@@ -1,0 +1,37 @@
+{
+ "ma": "o05_5",
+ "ten": "Cổ Chai Giữ Lửa",
+ "mat_bang": "o05",
+ "bien_the": 5,
+ "vung": "nui_bang",
+ "kieu": "hiem",
+ "tham_so": {
+  "bo_tri": "chai",
+  "so_ong": 1,
+  "cao_ong": 40,
+  "ban_kinh": 12,
+  "hang": 4
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_nui_bang_giu_lua_lanh",
+  "q_nui_bang_den_gia",
+  "q_nui_bang_don_bang",
+  "q_nui_bang_gio_lan_tuyet"
+ ],
+ "viec": "Tuỳ nơi mà giữ vòng sáng giữa lòng lò đủ 90 giây, hoặc lấy ấn ở chỗ sâu nhất rồi mang ra cửa trong 60 giây.",
+ "su": "Cả làng từng sống nhờ một ngọn lửa không được phép tắt. Bên đống củi cuối cùng có đôi găng tay cháy sém, đặt ngay ngắn như chủ nó định quay lại.",
+ "moc": {
+  "be": [
+   [19, 1, 16]
+  ],
+  "ruong": [
+   [1, 1, 16],
+   [37, 1, 16]
+  ],
+  "cua": [
+   [19, 1, 31]
+  ]
+ },
+ "kich_thuoc": [39, 41, 33]
+}

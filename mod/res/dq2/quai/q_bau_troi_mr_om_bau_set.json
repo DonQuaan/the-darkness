@@ -1,0 +1,18 @@
+{
+ "ma": "q_bau_troi_mr_om_bau_set",
+ "ten": "Kẻ Ôm Bầu Sét",
+ "loai": "thu_dich",
+ "vung": "bau_troi",
+ "he": "loi",
+ "than": "husk",
+ "chi_so": {"mau": 26, "danh": 6, "danh_phep": false, "toc": 1.08, "co": 1.04},
+ "net": [{"ma": "don_tho", "so": {"nhip": 190, "tam": 10}}, {"ma": "no_khi_chet", "so": {"ban_kinh": 3.5, "st": 9, "cho": 26}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "F4D03F"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "6C5CE7"}, "MAINHAND": {"mon": "lightning_rod"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mảnh Bầu Sét", "Dây Đai Cháy Khét"],
+ "y_tuong": "Nó chui xuống đất rồi trồi lên cạnh người, thích nhất là sau lưng, và lúc gục thì bầu sét phát nổ. Chém nhát cuối xong là phải chạy ra khỏi vòng đỏ.",
+ "diem_yeu": "Đất bốc bụi đúng chỗ nó sắp trồi, bước đi rồi quay lại đánh lúc nó còn khựng. Vách đá chắn được sức nổ.",
+ "noi_gap": "Bãi đất trống bị sét đánh nhiều lần."
+}

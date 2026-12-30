@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hiep_si_07_b",
+ "ten": "Đại Đao Hồn Hoả",
+ "loai": "cay",
+ "vai": "hiep_si",
+ "bac": 7,
+ "nhanh": "b",
+ "he": "loi",
+ "nen": "netherite_sword",
+ "hinh": "weaponsexpanded:netherite_broadsword",
+ "danh": 20.7,
+ "toc": 1.1,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "the_thu", "so": {"cua": 13, "he": 1.689, "hoi": 103}}, {"ma": "dau_an", "so": {"chong": 5, "he": 1.436}}],
+ "mo_ta": ["Đại đao nặng đến mức phải dừng nhịp mới giữ được thế.", "Mỗi lần trúng để lại một dấu, đủ dấu thì nhát chém bùng lên."],
+ "nguon": {"lo_ren": "cay_hiep_si_06"}
+}

@@ -1,0 +1,17 @@
+{
+ "ma": "q_long_dat_x_vet_ham",
+ "ten": "Vẹt Thợ Mỏ",
+ "loai": "hien",
+ "vung": "long_dat",
+ "he": "loi",
+ "than": "parrot",
+ "chi_so": {"mau": 12, "danh": 0, "danh_phep": false, "toc": 1.0, "co": 1.0},
+ "net": [{"ma": "theo_dan", "so": {"ban_kinh": 8, "gay": 0.03}}],
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Lông Vẹt Ám Khói"],
+ "y_tuong": "Cho nó hạt để làm quen rồi để nó đậu vai, nghe nó nhại tiếng quái là biết quanh đó có gì mà thủ thế trước khi rẽ ngách.",
+ "diem_yeu": "Nó nhỏ và không biết đánh, gặp trận lớn thì cho nó ngồi yên ở chỗ an toàn.",
+ "noi_gap": "Lán nghỉ của thợ và cửa lò có ánh đèn."
+}

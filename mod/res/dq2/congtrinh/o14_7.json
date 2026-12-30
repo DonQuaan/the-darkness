@@ -1,0 +1,45 @@
+{
+ "ma": "o14_7",
+ "ten": "Thuyền Kẹt Vòng Gai Băng",
+ "mat_bang": "o14",
+ "bien_the": 7,
+ "vung": "nui_bang",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "bang",
+  "dai": 30,
+  "rong": 5,
+  "sau": 6,
+  "nghieng": 0.35,
+  "doc": 0.25,
+  "cot": 2,
+  "gay": 0,
+  "so_be": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nui_bang_canh_ret_dinh",
+  "q_nui_bang_soi_dong_tuyet",
+  "q_nui_bang_don_bang",
+  "q_nui_bang_hiep_si_ngu_bang"
+ ],
+ "viec": "Thắp đủ bốn bệ lửa trên sân băng cạnh mạn thuyền để gọi boss của vùng; lên boong nếu cần nhìn bao quát trận đấu.",
+ "su": "Đống củi cuối cùng được xếp gọn cạnh bếp trong khoang, chưa cây nào cháy. Bên trên, chiếc áo khoác vẫn vắt trên lan can, cứng đờ vì sương.",
+ "moc": {
+  "be": [
+   [26, 1, 14],
+   [36, 1, 14],
+   [26, 1, 30],
+   [36, 1, 30]
+  ],
+  "ruong": [
+   [13, 1, 32],
+   [13, 3, 12]
+  ],
+  "cua": [
+   [23, 1, 42]
+  ]
+ },
+ "kich_thuoc": [46, 26, 45]
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "doc_sa_mac_tho_thuy_tinh",
+ "ten": "Nỏ Lưu Ly Đêm",
+ "loai": "doc",
+ "vai": "hoa_khi_su",
+ "bac": 7,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "crossbow",
+ "hinh": "",
+ "danh": 28.4,
+ "toc": 0.8,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "no_lan", "so": {"moi": 4, "he": 0.6, "ban_kinh": 2.5}}, {"ma": "dong_cung", "so": {"moi": 8, "lau": 40}}],
+ "mo_ta": ["Phát thứ tư nổ tung mảnh kính, hãy để dành nó cho chỗ đông nhất.", "Đủ tám phát thì con trúng tên đứng cứng như tượng thuỷ tinh."],
+ "nguon": {"boss": "sa_mac_tho_thuy_tinh"}
+}

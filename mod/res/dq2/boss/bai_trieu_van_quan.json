@@ -1,0 +1,122 @@
+{
+ "ma": "bai_trieu_van_quan",
+ "ten": "Vạn Quân Soái",
+ "danh_hieu": "Trận Đồ Chưa Tan",
+ "hang": "S",
+ "vung": "bai_trieu",
+ "he": "tich",
+ "than": "wither_skeleton",
+ "kieu": "BO",
+ "chi_so": {"mau": 2360, "giap": 12, "chem": 12, "chem_phep": false, "toc_do": 0.25, "co": 2.4, "so_gd": 3, "nghi": 50},
+ "nhip": "trieu_hoi",
+ "rgb": "80DEEA",
+ "thanh": "PURPLE",
+ "mac": {
+  "HEAD": {"mon": "netherite_helmet", "vien": ["redstone", "sentry"]},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "B71C1C", "vien": ["gold", "sentry"]},
+  "LEGS": {"mon": "netherite_leggings", "vien": ["gold", "sentry"]},
+  "MAINHAND": {"mon": "netherite_sword"}
+ },
+ "trang_suc": [
+  {"khoi": "light_blue_wool", "lech": 1.15, "cao": 0.35, "co": 0.55},
+  {"khoi": "yellow_wool", "lech": 1.15, "cao": 0.35, "co": 0.55},
+  {"khoi": "red_wool", "lech": 1.15, "cao": 0.35, "co": 0.55}
+ ],
+ "chieu": [
+  {
+   "ten": "Một Gươm Phân Trận",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 10.0,
+   "so": {"nhat": 2, "cua": 11},
+   "dau_hieu": "soái hạ thấp mũi gươm, lưỡi loé sáng trước mỗi nhát, có hai nhát liền"
+  },
+  {
+   "ten": "Giáo Dựng Đất",
+   "modun": "song_khep",
+   "gd": 1,
+   "di": false,
+   "st": 10.0,
+   "so": {"tam": 14, "toc": 0.45},
+   "dau_hieu": "một vòng mũi giáo hiện ở rìa sân rồi dồn dần vào giữa"
+  },
+  {
+   "ten": "Lệnh Đột Kích",
+   "modun": "xich_keo",
+   "gd": 1,
+   "di": false,
+   "st": 11.0,
+   "so": {"so": 1, "mau": 3, "luc": 0.35, "lau": 70},
+   "dau_hieu": "xích lệnh phóng tới người đứng xa nhất rồi kéo dần về chỗ soái"
+  },
+  {
+   "ten": "Vạn Tiễn",
+   "modun": "an_toan",
+   "gd": 2,
+   "di": false,
+   "st": 12.0,
+   "bao": 60,
+   "so": {"so": 2, "ban_kinh": 2.5},
+   "dau_hieu": "tên sắp phủ kín sân, chỉ còn vài vòng sáng là hở"
+  },
+  {
+   "ten": "Gọng Kìm",
+   "modun": "tia_xoay",
+   "gd": 2,
+   "di": false,
+   "st": 7.0,
+   "so": {"so": 2, "dai": 16, "lau": 140, "do": 2.4},
+   "dau_hieu": "hai dải sáng toả ra hai phía đối nhau rồi cùng quét vòng quanh soái"
+  },
+  {
+   "ten": "Hoả Công Phá Trận",
+   "modun": "moc_no",
+   "gd": 2,
+   "di": true,
+   "st": 12.0,
+   "so": {"so": 4, "han": 90, "ban_kinh": 3.5},
+   "dau_hieu": "thuốc nổ hiện gần người chơi, tiếng giục nhanh dần, vòng quanh mỗi khối khép lại"
+  },
+  {
+   "ten": "Cuồng Kỳ Xung Trận",
+   "ghep": ["loc_duoi", "lao"],
+   "cach_tick": 24,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "so": {},
+   "dau_hieu": "cờ cuốn thành lốc đuổi theo người, rồi soái hạ gươm lao thẳng tới"
+  },
+  {
+   "ten": "Hịch Ba Cờ",
+   "modun": "ky_bai_trieu_van_quan",
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 13,
+   "so": {"vong_cung": 8.5, "rong_ky": 1.5, "mau": 3, "nhip": 56},
+   "dau_hieu": "ba lá cờ cắm quanh sân, soái chỉ gươm vào lá nào thì vệt màu lá đó hiện"
+  }
+ ],
+ "cach_pha": [
+  {"ma": "do_khien_dung", "so": {"so": 3, "choang": 80}, "loi": "Đỡ đủ ba đòn liền, không ai trúng đòn nào. Không có khiên thì đánh soái ngay lúc soái vừa ra chiêu."},
+  {"ma": "pha_vat", "so": {"so": 3, "mau": 12, "choang": 90}, "loi": "Tế đàn đang đỡ đòn cho soái. Đập vỡ hết ba tế đàn quanh sân thì soái lảo đảo."}
+ ],
+ "luat_san": [{"ma": "o_co", "so": {"o": 4, "nhip": 260}}, {"ma": "troi_dem", "so": {"nhip": 900, "lau": 240}}],
+ "loi": {
+  "ra_mat": [
+   "Điểm danh. Vạn người đã mất, còn một soái, vẫn đủ giữ trận.",
+   "Chưa có lệnh lui thì trận chưa tan. Đứng vào hàng, hoặc đứng vào tầm gươm.",
+   "Cung, kỵ, giáo nghe hịch: khách đã tới cửa trận."
+  ],
+  "doi_pha": ["Hàng trước vỡ. Trống thúc, hàng sau tiến!", "Toàn quân nhìn gươm ta. Ba cờ cùng phất."],
+  "thua": ["Cuốn cờ lại. Cho anh em... về nhà.", "Trận này ta thua. Ghi tên ta, đừng ghi tên lính."]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Hổ Phù Vỡ Đôi",
+ "y_tuong": "Soái bày trận bằng gươm, giáo, xích lệnh rồi cuối trận cắm ba lá cờ cung, kỵ, giáo; cờ nào còn đứng thì lối đánh ấy còn. Người chơi chọn thứ tự đốn cờ để đổi trận đồ theo sở trường của mình.",
+ "noi_gap": "Sân boss ở Bãi Triều: thắp đủ bốn bệ lửa rồi chờ chủ tướng ra trận",
+ "meo": "Đốn đúng lá cờ soái đang chỉ để tắt hồi đó; đỡ ba đòn liền hoặc đập hết tế đàn thì soái choáng."
+}

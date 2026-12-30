@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thiet_ve_08_b",
+ "ten": "Chuỳ Gai Lửa Cổ",
+ "loai": "cay",
+ "vai": "thiet_ve",
+ "bac": 8,
+ "nhanh": "b",
+ "he": "gai",
+ "nen": "mace",
+ "hinh": "knightarmorweapons:knight_spiked_mace",
+ "danh": 36.5,
+ "toc": 0.7,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "hat_tung", "so": {"luc": 0.911, "moi": 5}}, {"ma": "no_lan", "so": {"moi": 6, "he": 1.025, "ban_kinh": 3.42}}],
+ "mo_ta": ["Chuỳ gai bạc có vết cháy xém, đánh vào là rách da kẻ thù.", "Đủ nhát thì vùng quanh mục tiêu nổ lên, nên tránh xa khi đang đứng gần."],
+ "nguon": {"lo_ren": "cay_thiet_ve_07_b"}
+}

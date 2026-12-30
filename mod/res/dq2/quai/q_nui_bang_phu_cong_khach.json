@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_phu_cong_khach",
+ "ten": "Phu Cõng Khách",
+ "loai": "thu_dich",
+ "vung": "nui_bang",
+ "he": "tich",
+ "than": "zombie_villager",
+ "chi_so": {"mau": 32, "danh": 5, "danh_phep": false, "toc": 1.04, "co": 1.14},
+ "net": [{"ma": "day_lui", "so": {"luc": 1.3, "nhip": 110}}, {"ma": "theo_dan", "so": {"ban_kinh": 9, "gay": 0.08}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "5E6B5A"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "6B7F8C"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Dây Địu Cũ", "Túi Da Lữ Khách"],
+ "y_tuong": "Nó hay đi cùng đồng loại, đứng gần nhau thì đánh mạnh hơn. Trúng cú quật của nó là bị hất xa, nên tách nó khỏi bầy rồi mới tiến lại.",
+ "diem_yeu": "Đứng một mình thì không được cộng sức từ đàn, tách ra là hạ nhanh.",
+ "noi_gap": "Băng nguyên trống, đi về phía trại bỏ hoang sau mỗi cơn bão tuyết."
+}

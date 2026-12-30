@@ -1,0 +1,44 @@
+{
+ "ma": "o08_4",
+ "ten": "Ba Khúc Xương Bãi Lầy",
+ "mat_bang": "o08",
+ "bien_the": 4,
+ "vung": "bai_trieu",
+ "kieu": "di_tich",
+ "tham_so": {
+  "dang": "gay_khuc",
+  "do_cong": 9,
+  "so_suon": 12,
+  "huong_dau": "north",
+  "cao": 7,
+  "rong": 6,
+  "so_be": 5,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_bai_trieu_co_thu",
+  "q_bai_trieu_cam_coc",
+  "q_bai_trieu_giap_ha",
+  "q_bai_trieu_vo_dau"
+ ],
+ "viec": "Thắp đủ năm ngọn đèn quanh bộ xương: bắt đầu từ ngọn được báo tên, mỗi ngọn sáng sẽ chỉ chỗ ngọn kế, bấm sai thì đèn tắt hết.",
+ "su": "Người đánh cá chăng dây từ cọc này sang cọc khác, chẳng theo vòng nào. Muốn lần lại, hãy tìm cọc còn đọc được tên rồi đi theo đầu dây của từng ngọn đèn.",
+ "moc": {
+  "be": [
+   [11, 1, 15],
+   [29, 1, 25],
+   [17, 1, 35],
+   [19, 1, 6],
+   [35, 1, 9]
+  ],
+  "ruong": [
+   [2, 1, 30],
+   [36, 1, 20]
+  ],
+  "cua": [
+   [20, 1, 45]
+  ]
+ },
+ "kich_thuoc": [44, 17, 46]
+}

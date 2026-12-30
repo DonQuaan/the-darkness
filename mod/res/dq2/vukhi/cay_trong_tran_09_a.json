@@ -1,0 +1,18 @@
+{
+ "ma": "cay_trong_tran_09_a",
+ "ten": "Khúc Khải Hoàn Tinh Hoả",
+ "loai": "cay",
+ "vai": "trong_tran",
+ "bac": 9,
+ "nhanh": "a",
+ "he": "quang",
+ "nen": "goat_horn",
+ "hinh": "xercamusic:harp",
+ "danh": 24.2,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dung_nhip", "so": {"nhip": 17, "cua": 5, "cong": 0.146, "toi_da": 6}}, {"ma": "nap_song", "so": {"can": 8, "he": 1.782, "dai": 10.909, "hoi": 45}}],
+ "mo_ta": ["Đàn harp rải tinh hoả khắp trận, đồng đội như được thắp sáng lên. Người giữ nhịp để lại dấu trên từng nốt."],
+ "nguon": {"lo_ren": "cay_trong_tran_08_a"}
+}

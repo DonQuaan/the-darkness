@@ -1,0 +1,18 @@
+{
+ "ma": "q_nghia_dia_cung_thu_mua_ten",
+ "ten": "Xạ Thủ Mưa Tên",
+ "loai": "thu_dich",
+ "vung": "nghia_dia",
+ "he": "loi",
+ "than": "skeleton",
+ "chi_so": {"mau": 36, "danh": 7, "danh_phep": false, "toc": 0.97, "co": 1.14},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}, {"ma": "theo_dan", "so": {"ban_kinh": 10, "gay": 0.06}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "4E6B3A"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "4E6B3A"}},
+ "do_hiem": "thuong",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lông Tên Xám", "Gân Cung Khô"],
+ "y_tuong": "Nó giữ khoảng cách, lùi khi bị áp sát và tiến lại khi quá xa, và đứng gần đồng đội thì đánh mạnh lên. Người chơi phải áp sát khi đàn còn ít, đừng đứng thẳng trong tầm cung của cả toán.",
+ "diem_yeu": "Lùi chậm khi bị dồn vào tường, nên ép nó vào góc là nó không còn chỗ giữ khoảng cách.",
+ "noi_gap": "Gò đất cao trong nghĩa địa lính, ban đêm"
+}

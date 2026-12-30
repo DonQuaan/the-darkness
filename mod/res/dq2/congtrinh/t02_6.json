@@ -1,0 +1,50 @@
+{
+ "ma": "t02_6",
+ "ten": "Lầu Chuông Đỏ",
+ "mat_bang": "t02",
+ "bien_the": 6,
+ "vung": "san_chuong",
+ "kieu": "hiem",
+ "tham_so": {
+  "hinh": "vuong",
+  "vat": 0,
+  "huong_gay": 330,
+  "xe": 0,
+  "loe": 5,
+  "troi": 0,
+  "quay": 0,
+  "quay_cao": 0,
+  "quay_hinh": "tron",
+  "quay_ho": 0,
+  "quay_thap": 0,
+  "nga": 0,
+  "cau": 0,
+  "thap": [
+   [0, 0, 5, 33]
+  ],
+  "so_be": 1,
+  "hang": 4
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_san_chuong_chuong_dong_song",
+  "q_san_chuong_trong_quan_giuc_tran",
+  "q_san_chuong_vac_chuong",
+  "q_san_chuong_doi_phao_hieu"
+ ],
+ "viec": "Leo lên sàn chuông: giữ vòng sáng dưới mái đủ chín mươi giây trong khi quái trèo cầu thang lên từng đợt, hoặc cầm ấn cũ chạy xuống cửa trong sáu mươi giây.",
+ "su": "Quả chuông chỉ kêu khi có người chịu đứng dưới nó đủ lâu. Trên lan can có khắc những vạch đếm, vạch cuối dang dở giữa chừng.",
+ "moc": {
+  "be": [
+   [10, 31, 7]
+  ],
+  "ruong": [
+   [10, 31, 6],
+   [10, 1, 7]
+  ],
+  "cua": [
+   [10, 1, 18]
+  ]
+ },
+ "kich_thuoc": [21, 47, 21]
+}

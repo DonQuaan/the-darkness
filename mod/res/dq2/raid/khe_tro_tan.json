@@ -1,0 +1,15 @@
+{
+ "ma": "khe_tro_tan",
+ "ten": "Tro Còn Cháy",
+ "kieu": "khe",
+ "mo_ta": "Quái chết để lại đám tro, một lát sau bùng khói làm héo ai còn đứng trong. Hạ xong thì lùi một bước. Lợi: thắng trận được thêm 1 Than Hồn.",
+ "so": {
+  "tre": 1.5,
+  "ban_kinh": 2.5,
+  "giay": 4
+ },
+ "loi": {
+  "qua": "than_hon",
+  "so": 1
+ }
+}

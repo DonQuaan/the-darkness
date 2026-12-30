@@ -1,0 +1,21 @@
+{
+ "ma": "cong_cu_co_pham",
+ "cc": "CC-043",
+ "ten": "Công cụ có phẩm",
+ "nhom": "Vũ khí và rèn",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcCongCuCoPham",
+ "so": {
+  "moc2": 200,
+  "moc3": 800,
+  "cau2": 20,
+  "cau3": 80,
+  "tran_khoi": 600,
+  "tran_cau": 30,
+  "than": 5,
+  "tam_do": 8,
+  "hoi_do": 200
+ },
+ "mo_ta": "Cuốc, rìu, xẻng và cần câu ghi sản lượng thật lên chính nó. Phẩm hai thì đồ đào tự về túi; phẩm ba thì cuốc dò mạch, rìu hạ đoạn thân, xẻng lấy cả vạt, cần câu thêm may mắn.",
+ "cach_choi": "Cứ đào, chặt, xúc, câu như thường. Lên phẩm ba thì ngồi xuống để dùng thao tác mới, riêng cuốc là ngồi và bấm chuột phải để dò mạch quặng."
+}

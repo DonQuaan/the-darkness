@@ -1,0 +1,42 @@
+{
+ "ma": "d08_3",
+ "ten": "Hầm Rễ Chép Truyện",
+ "mat_bang": "d08",
+ "bien_the": 3,
+ "vung": "rung_dam",
+ "kieu": "di_tich",
+ "tham_so": {
+  "so_do": "ngoan_ngoeo",
+  "khuc_gay": 10,
+  "hoc": 5,
+  "thap": 11,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_rung_dam_dom_ma_troi",
+  "q_rung_dam_nau_nam",
+  "q_rung_dam_chang_chuong",
+  "q_rung_dam_cua_gong"
+ ],
+ "viec": "Lần theo hầm ngoằn ngoèo, thắp đủ năm ngọn đèn đúng thứ tự. Sai thì đèn tắt và quái trong rễ thức dậy.",
+ "su": "Sổ tre treo trên rễ, thẻ nào cũng khắc một mũi tên và vài vạch đếm. Muốn đọc hết chuyện thì thắp ngọn đầu rồi đi đúng số bước mà ngọn ấy chỉ.",
+ "moc": {
+  "be": [
+   [3, 1, 40],
+   [21, 1, 31],
+   [3, 1, 24],
+   [21, 1, 17],
+   [3, 1, 10]
+  ],
+  "ruong": [
+   [1, 1, 22],
+   [1, 1, 8]
+  ],
+  "cua": [
+   [20, 4, 43]
+  ]
+ },
+ "kich_thuoc": [25, 17, 44],
+ "chim": 3
+}

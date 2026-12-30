@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hiep_si_10_b",
+ "ten": "Đại Đao Nhật Thực",
+ "loai": "cay",
+ "vai": "hiep_si",
+ "bac": 10,
+ "nhanh": "b",
+ "he": "loi",
+ "nen": "netherite_sword",
+ "hinh": "advancednetherite:netherite_iron_sword",
+ "danh": 30.2,
+ "toc": 1.1,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "the_thu", "so": {"cua": 15, "he": 1.92, "hoi": 87}}, {"ma": "dau_an", "so": {"chong": 5, "he": 1.655}}],
+ "mo_ta": ["Thanh đại đao sắt tối màu, cứ chém là một vết xám hằn lên quái.", "Dồn đủ dấu rồi chém một nhát, vết đó không dễ lành."],
+ "nguon": {"lo_ren": "cay_hiep_si_09_b"}
+}

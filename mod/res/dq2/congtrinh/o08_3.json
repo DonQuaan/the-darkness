@@ -1,0 +1,42 @@
+{
+ "ma": "o08_3",
+ "ten": "Gian Sườn Treo Đèn Trận",
+ "mat_bang": "o08",
+ "bien_the": 3,
+ "vung": "san_chuong",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "gian_dai",
+  "do_cong": 0,
+  "so_suon": 8,
+  "huong_dau": "south",
+  "cao": 19,
+  "rong": 8,
+  "so_be": 3,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_san_chuong_cam_co_tu",
+  "q_san_chuong_khieng_cong",
+  "q_san_chuong_niem_dao",
+  "q_san_chuong_vach_cua"
+ ],
+ "viec": "Vào gian xương dài và trụ qua ba lượt quái của sân chuông; lượt cuối có tinh anh, dọn sạch mới được nghỉ.",
+ "su": "Quân giữ sân đã mượn bộ sườn này làm trại, treo đèn dọc sống lưng. Giáo vẫn dựng bên vách, còn người canh thì không ai đổi ca nữa.",
+ "moc": {
+  "be": [
+   [18, 1, 11],
+   [14, 1, 23],
+   [22, 1, 29]
+  ],
+  "ruong": [
+   [2, 1, 19],
+   [34, 1, 26]
+  ],
+  "cua": [
+   [18, 1, 46]
+  ]
+ },
+ "kich_thuoc": [37, 25, 47]
+}

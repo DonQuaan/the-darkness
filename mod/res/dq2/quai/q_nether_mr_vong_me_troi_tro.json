@@ -1,0 +1,18 @@
+{
+ "ma": "q_nether_mr_vong_me_troi_tro",
+ "ten": "Vong Mẹ Trôi Tro",
+ "loai": "tinh_anh",
+ "vung": "nether",
+ "he": "trieu",
+ "than": "ghast",
+ "chi_so": {"mau": 72, "danh": 9, "danh_phep": true, "toc": 0.9, "co": 1.12},
+ "net": [{"ma": "nem_vat", "so": {"tam": 18, "st": 7, "nhip": 90}}, {"ma": "goi_bay", "so": {"so": 1, "nhip": 900, "mau": 0.5}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Lệ Tro Đông Cứng", "Màng Vong Mỏng"],
+ "y_tuong": "Ngoài cầu lửa, nó còn khựng lại trút một bọc lệ xuống đúng chỗ bạn đứng, có vòng nước bắn báo trước. Cạn nửa máu nó khóc gọi thêm một vong nữa, nên để dành tên cho đoạn ấy.",
+ "diem_yeu": "Đánh bật cầu lửa trúng lại nó là đòn kết liễu. Bọc lệ thì chỉ có cách bước khỏi vòng, còn đứng ngoài mười sáu khối mà bắn thì nó không gọi được ai.",
+ "noi_gap": "Khoảng không rộng trên biển dung nham và đồng cát linh hồn."
+}

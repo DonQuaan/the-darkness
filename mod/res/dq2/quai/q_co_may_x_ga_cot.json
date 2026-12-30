@@ -1,0 +1,17 @@
+{
+ "ma": "q_co_may_x_ga_cot",
+ "ten": "Gà Cót Canh Sân",
+ "loai": "hien",
+ "vung": "co_may",
+ "he": "quang",
+ "than": "chicken",
+ "chi_so": {"mau": 12, "danh": 0, "danh_phep": false, "toc": 0.9, "co": 1.3},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 6, "hoi": 0.02}}],
+ "do_hiem": "it",
+ "gio": "ngay",
+ "thuong": {},
+ "chien_loi_pham": ["Lông Đồng Mỏng"],
+ "y_tuong": "Nó quanh quẩn đúng một mảnh sân và luôn lạch bạch quay về đó, người đi lạc trong phế tích có thể lấy nó làm mốc để nhớ đường.",
+ "diem_yeu": "Không biết đánh, chỉ cần để yên cho nó đi.",
+ "noi_gap": "Sân trước các xưởng đổ, ban ngày"
+}

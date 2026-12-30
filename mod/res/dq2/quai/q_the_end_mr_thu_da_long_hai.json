@@ -1,0 +1,22 @@
+{
+ "ma": "q_the_end_mr_thu_da_long_hai",
+ "ten": "Thú Đá Lòng Hai Lớp",
+ "loai": "tinh_anh",
+ "vung": "the_end",
+ "he": "loi",
+ "than": "piglin_brute",
+ "chi_so": {"mau": 88, "danh": 9, "danh_phep": false, "toc": 1.0, "co": 1.45},
+ "net": [
+  {"ma": "phan_than", "so": {"so": 2, "mau": 0.4}},
+  {"ma": "lao_toi", "so": {"tam": 11, "luc": 1.2, "nhip": 120}},
+  {"ma": "nhay_cao", "so": {"luc": 0.8, "nhip": 160, "ban_kinh": 3}}
+ ],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "A4A4B0"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "6E6E7A"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Lớp Vỏ Đá Ngoài", "Ruột Đá Hai Lớp"],
+ "y_tuong": "Máu tụt còn nửa là nó phồng lên rồi tách ra hai con nhỏ, cả ba cùng húc và giậm. Thấy vạch hạt thì bước ngang, thấy vòng đỏ thì ra ngoài. Tách xong đừng để cả ba kẹp bạn vào giữa: lùi về lối hẹp mà đánh từng con.",
+ "diem_yeu": "Lúc phồng lên nó đứng yên chịu đòn. Dụ nó húc vào vách thì nó đứng trơ lâu gấp đôi.",
+ "noi_gap": "Bãi đá rộng ở đảo ngoài."
+}

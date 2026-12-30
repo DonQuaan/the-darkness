@@ -1,0 +1,40 @@
+{
+ "ma": "b07_4",
+ "ten": "Điện Treo Đứt Nhịp",
+ "mat_bang": "b07",
+ "bien_the": 4,
+ "vung": "phe_tich",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "mong_ngua",
+  "so_khoi": 5,
+  "so_xich": 2,
+  "cao": 26,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_phe_tich_linh_khien_muc",
+  "q_phe_tich_doi_goi_chuong",
+  "q_phe_tich_rut_gach"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa trong sân giữa các hàng cột để gọi kẻ giữ phế tích; lên hành lang treo khi cần tránh đòn.",
+ "su": "Năm gian điện được treo lên cao từ ngày nền bắt đầu lún. Hai nhịp vòm đã rơi trước, mà mâm lễ trong gian giữa vẫn bày đủ bát.",
+ "moc": {
+  "be": [
+   [14, 1, 16],
+   [28, 1, 16],
+   [28, 1, 27],
+   [14, 1, 27]
+  ],
+  "ruong": [
+   [21, 9, 5],
+   [10, 9, 10],
+   [21, 1, 4]
+  ],
+  "cua": [
+   [21, 1, 42]
+  ]
+ },
+ "kich_thuoc": [43, 30, 44]
+}

@@ -1,0 +1,17 @@
+{
+ "ma": "q_nghia_dia_x_oan_hon_niu_ao",
+ "ten": "Oan Hồn Níu Áo",
+ "loai": "thu_dich",
+ "vung": "nghia_dia",
+ "he": "suong",
+ "than": "vex",
+ "chi_so": {"mau": 20, "danh": 4, "danh_phep": false, "toc": 1.0, "co": 1.15},
+ "net": [{"ma": "keo_gan", "so": {"tam": 10, "luc": 0.7, "nhip": 100}}, {"ma": "hut_mau", "so": {"phan": 0.6}}],
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mảnh Áo Sờn", "Hơi Sương Lạnh"],
+ "y_tuong": "Ai chạy xa nó níu kéo lại và mỗi lần chạm trúng nó lại hồi máu, nên người chơi phải quay lại đánh dứt điểm thay vì bỏ chạy.",
+ "diem_yeu": "Ít máu; đỡ được đòn thì nó không hồi được gì.",
+ "noi_gap": "Quanh những ngôi mộ không tên, ban đêm"
+}

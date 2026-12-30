@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
  */
 @Mixin(StructureTemplateManager.class)
 abstract class StructureTemplateManagerMixin {
-	@Redirect(method = "get", at = @At(value = "INVOKE", target = "Ljava/util/Map;computeIfAbsent(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;"))
+	@Redirect(method = "get", require = 0, at = @At(value = "INVOKE", target = "Ljava/util/Map;computeIfAbsent(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;"))
 	private Object quantri$loadOutside(Map<Object, Object> map, Object id, Function<Object, Object> load) {
 		Object have = map.get(id);
 		if (have != null) return have;

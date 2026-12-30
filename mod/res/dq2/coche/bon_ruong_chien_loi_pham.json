@@ -1,0 +1,25 @@
+{
+ "ma": "bon_ruong_chien_loi_pham",
+ "cc": "CC-085",
+ "ten": "Bốn rương chiến lợi phẩm",
+ "nhom": "Raid và phòng thủ căn cứ",
+ "loai": "luat_moi",
+ "trong_he": "raid2",
+ "tep": "mod/src/dq2raid/RuongRaid.java",
+ "so": {
+  "cong": { "nl:than_hon": 0.5, "minecraft:netherite_scrap": 0.2 },
+  "thu": { "minecraft:golden_apple": 0.5, "nl:dong_an": 0.5 },
+  "tro": { "nl:manh_thien_dang": 0.25, "minecraft:experience_bottle": 1.5 },
+  "doi": { "nl:tro_canh": 4, "minecraft:diamond": 0.6 },
+  "ten": {
+   "minecraft:netherite_scrap": "Mảnh Netherite",
+   "minecraft:golden_apple": "Táo Vàng",
+   "minecraft:experience_bottle": "Bình Kinh Nghiệm",
+   "minecraft:diamond": "Kim Cương"
+  },
+  "ti_le_vat": 0.1,
+  "tran_xui": 10
+ },
+ "mo_ta": "Raid xong, chiến lợi phẩm nằm trong bốn rương ở Sổ Thắp Đêm, chia theo việc mỗi người đã làm trong trận, kèm một rương chung cho cả đội.",
+ "cach_choi": "Muốn Rương Công đầy thì dồn đòn vào quái, muốn Rương Thủ đầy thì đứng ra chắn cho đồng đội, muốn Rương Trợ đầy thì đỡ người gục dậy và hồi máu cho đội. Về xong mở Sổ Thắp Đêm, trang Rương raid, bấm mở từng rương lúc nào cũng được."
+}

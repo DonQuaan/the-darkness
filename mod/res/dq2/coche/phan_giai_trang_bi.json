@@ -1,0 +1,12 @@
+{
+ "ma": "phan_giai_trang_bi",
+ "cc": "CC-039",
+ "ten": "Phân giải trang bị",
+ "nhom": "Vũ khí và rèn",
+ "loai": "luat_moi",
+ "trong_he": "bac",
+ "tep": "mod/src/dq2vukhi/LoPhu.java",
+ "so": {},
+ "mo_ta": "Vũ khí hay công cụ không dùng nữa thì đem phân giải, lấy lại một phần nguyên liệu để rèn món chính.",
+ "cach_choi": "Cầm món thừa ở tay chính, mở Sổ Thắp Đêm, trang Phân giải trong Lò Rèn. Trang báo trước sẽ thu lại gì; bấm hai lần trong 10 giây thì món mất và nguyên liệu vào hồ sơ."
+}

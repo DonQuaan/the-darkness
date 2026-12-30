@@ -92,7 +92,7 @@ final class PhanThuong {
 		}
 		SoTran.luu();
 		// sự kiện chỉ kể người đủ công: người chỉ chém nhát cuối không làm thành "dìu bạn" (họ vẫn có daHa, hỏi BossApi.daHa)
-		SuKien.bossHa(l.ma, cong, lanDau.stream().filter(cong::contains).collect(Collectors.toSet()), trongRaid);
+		SuKien.bossHa(l.ma, cong, lanDau.stream().filter(cong::contains).collect(Collectors.toSet()), trongRaid, w, cho);
 		loanTin(l, w, ten);
 	}
 
@@ -172,9 +172,11 @@ final class PhanThuong {
 		if (chon) SoTran.themChon(p.getUUID(), l, n.sach());
 		if (n.dau() || p.getRandom().nextDouble() < CauHinh.doLanSau) {
 			ItemStack mon = huyenThoai(l, p.registryAccess());
-			p.sendSystemMessage(DqBoss.hien("Bạn nhận được ", ChatFormatting.YELLOW).append(mon.getDisplayName()), false);
-			ghiSoDo(p, mon, l);
-			dua(p, mon);
+			if (!mon.isEmpty()) { // boss dữ liệu có thể không khai món riêng
+				p.sendSystemMessage(DqBoss.hien("Bạn nhận được ", ChatFormatting.YELLOW).append(mon.getDisplayName()), false);
+				ghiSoDo(p, mon, l);
+				dua(p, mon);
+			}
 		} else {
 			p.sendSystemMessage(DqBoss.hien("Lần này " + l.ten + " giấu kỹ món huyền thoại rồi. Bạn vẫn có sách và kinh nghiệm.", ChatFormatting.GRAY), false);
 		}
@@ -254,31 +256,32 @@ final class PhanThuong {
 
 	// ---------- Món huyền thoại ----------
 	static ItemStack huyenThoai(LoaiBoss l, RegistryAccess r) {
-		return switch (l) {
-			case MOC_TINH -> vuKhi(l, r, Items.NETHERITE_AXE, "Rìu Cổ Thụ", 1.12, 1.1, "Chặt cây nào, rìu xin lỗi cây đó.", them(Attributes.BLOCK_BREAK_SPEED, 0.15, true));
-			case THO_MO -> vuKhi(l, r, Items.NETHERITE_PICKAXE, "Cuốc Tăng Ca", 1.13, 1.1, "Bảo hành một trăm năm. Còn đúng ba ngày.", them(Attributes.BLOCK_BREAK_SPEED, 0.2, true), them(Attributes.BLOCK_INTERACTION_RANGE, 1, false));
-			case PHARAOH -> {
+		return switch (l.ma) {
+			case "moc_tinh" -> vuKhi(l, r, Items.NETHERITE_AXE, "Rìu Cổ Thụ", 1.12, 1.1, "Chặt cây nào, rìu xin lỗi cây đó.", them(Attributes.BLOCK_BREAK_SPEED, 0.15, true));
+			case "tho_mo" -> vuKhi(l, r, Items.NETHERITE_PICKAXE, "Cuốc Tăng Ca", 1.13, 1.1, "Bảo hành một trăm năm. Còn đúng ba ngày.", them(Attributes.BLOCK_BREAK_SPEED, 0.2, true), them(Attributes.BLOCK_INTERACTION_RANGE, 1, false));
+			case "pharaoh" -> {
 				ItemStack s = vuKhi(l, r, Items.NETHERITE_SWORD, "Kiếm Mặt Trời", 1.14, 1.08, "Cầm lên thấy nóng tay. Không phải do nắng.", them(Attributes.BURNING_TIME, -0.3, true));
 				s.set(DataComponents.ITEM_MODEL, Identifier.withDefaultNamespace("golden_sword"));
 				yield s;
 			}
-			case TUONG_QUAN -> giap(l, r, Items.NETHERITE_HELMET, EquipmentSlotGroup.HEAD, "Mũ Tướng Quân", 1.2, 0.12, TrimMaterials.DIAMOND, TrimPatterns.VEX, "Chủ cũ không còn chỗ để đội.", them(Attributes.ATTACK_DAMAGE, 0.05, true));
-			case HEO_VUONG -> giap(l, r, Items.NETHERITE_LEGGINGS, EquipmentSlotGroup.LEGS, "Quần Heo Vương", 1.17, 0.25, TrimMaterials.GOLD, TrimPatterns.SNOUT, "Lưng thun, mặc ăn buffet vẫn vừa.", them(Attributes.EXPLOSION_KNOCKBACK_RESISTANCE, 0.3, false));
-			case BANG_VUONG -> giap(l, r, Items.NETHERITE_BOOTS, EquipmentSlotGroup.FEET, "Hài Băng Vực", 1.17, 0.1, TrimMaterials.QUARTZ, TrimPatterns.SPIRE, "Đi êm như ru. Ru trên băng mỏng.", them(Attributes.MOVEMENT_SPEED, 0.08, true), them(Attributes.MOVEMENT_EFFICIENCY, 0.3, false));
-			case LOI_DIEU -> vuKhi(l, r, Items.MACE, "Chuỳ Thiên Lôi", 1.12, 1.1, "Sét không đánh hai lần một chỗ. Chuỳ thì có.", them(Attributes.SAFE_FALL_DISTANCE, 4, false));
-			case HAI_VUONG -> vuKhi(l, r, Items.TRIDENT, "Đinh Ba Hải Vương", 1.13, 1.1, "Ba mũi: một để đánh, một để dọa, một để xiên cá.", them(Attributes.OXYGEN_BONUS, 2, false), them(Attributes.WATER_MOVEMENT_EFFICIENCY, 0.3, false));
-			case THACH_VE -> {
+			case "tuong_quan" -> giap(l, r, Items.NETHERITE_HELMET, EquipmentSlotGroup.HEAD, "Mũ Tướng Quân", 1.2, 0.12, TrimMaterials.DIAMOND, TrimPatterns.VEX, "Chủ cũ không còn chỗ để đội.", them(Attributes.ATTACK_DAMAGE, 0.05, true));
+			case "heo_vuong" -> giap(l, r, Items.NETHERITE_LEGGINGS, EquipmentSlotGroup.LEGS, "Quần Heo Vương", 1.17, 0.25, TrimMaterials.GOLD, TrimPatterns.SNOUT, "Lưng thun, mặc ăn buffet vẫn vừa.", them(Attributes.EXPLOSION_KNOCKBACK_RESISTANCE, 0.3, false));
+			case "bang_vuong" -> giap(l, r, Items.NETHERITE_BOOTS, EquipmentSlotGroup.FEET, "Hài Băng Vực", 1.17, 0.1, TrimMaterials.QUARTZ, TrimPatterns.SPIRE, "Đi êm như ru. Ru trên băng mỏng.", them(Attributes.MOVEMENT_SPEED, 0.08, true), them(Attributes.MOVEMENT_EFFICIENCY, 0.3, false));
+			case "loi_dieu" -> vuKhi(l, r, Items.MACE, "Chuỳ Thiên Lôi", 1.12, 1.1, "Sét không đánh hai lần một chỗ. Chuỳ thì có.", them(Attributes.SAFE_FALL_DISTANCE, 4, false));
+			case "hai_vuong" -> vuKhi(l, r, Items.TRIDENT, "Đinh Ba Hải Vương", 1.13, 1.1, "Ba mũi: một để đánh, một để dọa, một để xiên cá.", them(Attributes.OXYGEN_BONUS, 2, false), them(Attributes.WATER_MOVEMENT_EFFICIENCY, 0.3, false));
+			case "thach_ve" -> {
 				ItemStack s = mon(l, r, Items.SHIELD, "Khiên Thạch Vệ", "Nặng bằng nửa toà tháp. Nửa kia ở trong lòng bạn.", 3);
 				s.set(DataComponents.ATTRIBUTE_MODIFIERS, gan(ItemAttributeModifiers.EMPTY, l, EquipmentSlotGroup.HAND, them(Attributes.ARMOR, 2, false), them(Attributes.ARMOR_TOUGHNESS, 1, false), them(Attributes.KNOCKBACK_RESISTANCE, 0.2, false)));
 				yield s;
 			}
-			case NUOT_SANG -> vuKhi(l, r, Items.NETHERITE_SPEAR, "Thương Tĩnh Lặng", 1.13, 1.1, "Đâm không một tiếng động. Tiếng hét là của người khác.", them(Attributes.SNEAKING_SPEED, 0.3, false), them(Attributes.ATTACK_KNOCKBACK, 0.5, false));
-			case DIEM_VUONG -> giap(l, r, Items.NETHERITE_CHESTPLATE, EquipmentSlotGroup.CHEST, "Áo Bào Diêm Vương", 1.18, 0.15, TrimMaterials.REDSTONE, TrimPatterns.SILENCE, "Mặc vào là có quyền gạch tên người khác khỏi sổ nợ.", them(Attributes.BURNING_TIME, -0.6, true), them(Attributes.ATTACK_DAMAGE, 0.05, true));
-			case HU_KHONG -> {
+			case "nuot_sang" -> vuKhi(l, r, Items.NETHERITE_SPEAR, "Thương Tĩnh Lặng", 1.13, 1.1, "Đâm không một tiếng động. Tiếng hét là của người khác.", them(Attributes.SNEAKING_SPEED, 0.3, false), them(Attributes.ATTACK_KNOCKBACK, 0.5, false));
+			case "diem_vuong" -> giap(l, r, Items.NETHERITE_CHESTPLATE, EquipmentSlotGroup.CHEST, "Áo Bào Diêm Vương", 1.18, 0.15, TrimMaterials.REDSTONE, TrimPatterns.SILENCE, "Mặc vào là có quyền gạch tên người khác khỏi sổ nợ.", them(Attributes.BURNING_TIME, -0.6, true), them(Attributes.ATTACK_DAMAGE, 0.05, true));
+			case "hu_khong" -> {
 				ItemStack s = vuKhi(l, r, Items.NETHERITE_SWORD, "Kiếm Hư Không", 1.15, 1.08, "Nhìn kỹ vào lưỡi kiếm, lưỡi kiếm cũng nhìn kỹ vào bạn.", them(Attributes.ENTITY_INTERACTION_RANGE, 0.5, false));
 				s.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
 				yield s;
 			}
+			default -> l.monRieng == null ? ItemStack.EMPTY : l.monRieng.apply(r);
 		};
 	}
 

@@ -1,0 +1,47 @@
+{
+ "ma": "ky_bien_sau_ngan_dong",
+ "ten": "Vòng hải lưu",
+ "lop": "dqboss.MdKyBienSauNganDong",
+ "ne": "rời dòng chảy",
+ "vai": "giu",
+ "kieu": [
+  "BOI"
+ ],
+ "bao": 40,
+ "st": 13.0,
+ "phep": true,
+ "rieng": "bien_sau_ngan_dong",
+ "so": {
+  "nhip": {
+   "mac": 56,
+   "tu": 54,
+   "den": 58
+  },
+  "r": {
+   "mac": 6,
+   "tu": 5,
+   "den": 7
+  },
+  "nua": {
+   "mac": 1.3,
+   "tu": 1.1,
+   "den": 1.6
+  },
+  "luc": {
+   "mac": 0.45,
+   "tu": 0.4,
+   "den": 0.6
+  },
+  "nhat": {
+   "mac": 1,
+   "tu": 1,
+   "den": 2
+  },
+  "mau_boss": {
+   "mac": 0.04,
+   "tu": 0.02,
+   "den": 0.06
+  }
+ },
+ "mo_ta": "Ba vây đá phun ba dòng hải lưu cuốn người đi, cuối mỗi đợt nước nín lại rồi xiết. Rời dòng trước lúc xiết. Đánh vây để xoay dòng, nối cả ba thành vòng kín thì nước cuốn chính boss."
+}

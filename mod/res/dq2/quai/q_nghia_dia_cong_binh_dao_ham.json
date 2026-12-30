@@ -1,0 +1,18 @@
+{
+ "ma": "q_nghia_dia_cong_binh_dao_ham",
+ "ten": "Công Binh Đào Hào",
+ "loai": "thu_dich",
+ "vung": "nghia_dia",
+ "he": "gai",
+ "than": "silverfish",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": false, "toc": 1.04, "co": 0.98},
+ "net": [{"ma": "don_tho", "so": {"nhip": 200, "tam": 8}}, {"ma": "lao_toi", "so": {"tam": 10, "luc": 1.1, "nhip": 100}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lưỡi Xẻng Mẻ", "Đất Hào Nén"],
+ "y_tuong": "Nó chui xuống nền đất xốp rồi trồi lên ngay cạnh người, và khi trồi lên là lao vào đánh. Người chơi phải đổi chỗ liên tục, và đánh ngay khi nó vừa trồi lên vì đó là lúc nó hở.",
+ "diem_yeu": "Vừa trồi lên là hở, đứng yên một nhịp trước khi lao tới.",
+ "noi_gap": "Nền đất xốp giữa các hàng mộ, mọi giờ"
+}

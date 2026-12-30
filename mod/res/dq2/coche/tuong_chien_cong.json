@@ -1,0 +1,14 @@
+{
+ "ma": "tuong_chien_cong",
+ "cc": "CC-180",
+ "ten": "Tượng chiến công",
+ "nhom": "Tiến trình và danh hiệu",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcTuongChienCong",
+ "so": {
+  "boss_nhieu": 10,
+  "quai": 1000
+ },
+ "mo_ta": "Lúc đạt mốc lớn (hạ boss đầu tiên, mười lần hạ boss, thắng raid, nghìn quái) thì đồ đang mặc được chụp lại. Người chơi dựng một tượng mang da mình và đúng bộ đồ ấy, đồ trên tượng không lấy ra được.",
+ "cach_choi": "Đạt mốc rồi đứng ở sảnh, quay mặt về hướng muốn tượng nhìn, mở trang Tượng chiến công trong Sổ Thắp Đêm và chọn khoảnh khắc. Dỡ hay dời tượng cũng ở trang đó."
+}

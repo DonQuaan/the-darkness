@@ -1,0 +1,99 @@
+{
+ "ma": "bien_sau_chua_bao",
+ "ten": "Chúa Bão Khơi",
+ "danh_hieu": "Gió Dữ Không Bến",
+ "hang": "A",
+ "vung": "bien_sau",
+ "he": "loi",
+ "than": "breeze",
+ "kieu": "BO",
+ "chi_so": {"mau": 2380, "giap": 10, "chem": 10, "chem_phep": true, "toc_do": 0.25, "co": 1.9, "so_gd": 2, "nghi": 44},
+ "nhip": "du_kich",
+ "rgb": "FFEB3B",
+ "thanh": "YELLOW",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "lightning_rod", "lech": 1.1, "cao": -0.7, "co": 0.8},
+  {"khoi": "light_gray_stained_glass", "lech": 1.1, "cao": -2.0, "co": 0.45},
+  {"khoi": "lightning_rod", "lech": 1.1, "cao": -0.7, "co": 0.8},
+  {"khoi": "light_gray_stained_glass", "lech": 1.1, "cao": -2.0, "co": 0.45}
+ ],
+ "chieu": [
+  {
+   "ten": "Gió Giật Ghềnh",
+   "modun": "cuong_phong",
+   "gd": 1,
+   "di": false,
+   "st": 8,
+   "so": {"lau": 60, "luc": 0.5},
+   "dau_hieu": "Gió rít đổi giọng, từng vệt bụi nước bay ngang cả sân về một hướng"
+  },
+  {
+   "ten": "Sét Đánh Chân",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": true,
+   "st": 11,
+   "so": {"ban_kinh": 3, "them": 2, "xa": 7},
+   "dau_hieu": "Tóc và giáp lách tách, một vòng sáng khép dần dưới chân từng người"
+  },
+  {
+   "ten": "Mắt Bão",
+   "modun": "vanh_khuyen",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"trong": 4.5, "ngoai": 18},
+   "dau_hieu": "Mây xoáy thành vành rộng, riêng khoảng sát người nó thì lặng gió"
+  },
+  {
+   "ten": "Cầu Sét Đôi",
+   "modun": "bom_gan",
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "so": {"ban_kinh": 4.5, "so": 2},
+   "dau_hieu": "Tia điện mảnh bám lên vài người, vòng sét quanh họ đếm lùi"
+  },
+  {
+   "ten": "Lốc Cột Nước",
+   "modun": "loc_duoi",
+   "gd": 2,
+   "di": true,
+   "st": 6,
+   "so": {"so": 3, "toc": 0.2, "lau": 160, "ban_kinh": 2},
+   "dau_hieu": "Cột lốc nước dựng lên ở xa rồi lượn theo người gần nhất"
+  },
+  {
+   "ten": "Dây Gió Kéo Về",
+   "modun": "xich_keo",
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "so": {"so": 2, "mau": 3, "luc": 0.4, "lau": 80},
+   "dau_hieu": "Gió xoắn thành sợi xích vắt từ nó tới người đứng xa nhất"
+  },
+  {
+   "ten": "Sét Mở Đường Cho Bão",
+   "ghep": ["vong_no", "cuong_phong"],
+   "cach_tick": 30,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "dau_hieu": "Vòng sét dưới chân vừa khép thì gió rít lên, bụi nước bay ngang sân"
+  }
+ ],
+ "cach_pha": [{"ma": "dut_xich", "so": {"so": 3, "mau": 4, "choang": 80}, "loi": "Cọc thuyền nối xích vào nó và nuôi máu nó. Chém đứt mắt xích sáng giữa mỗi dây."}],
+ "luat_san": [{"ma": "gio_thoi", "so": {"nhip": 320, "luc": 0.035}}],
+ "loi": {
+  "ra_mat": ["Thuyền nào qua đây cũng phải để lại một thứ.", "Ngươi đi bằng đôi chân à? Ghềnh này chỉ nể cánh buồm.", "Nghe sấm chưa? Nó đang gọi tên chiếc thuyền kế tiếp."],
+  "doi_pha": ["Đùa với gió thế đủ rồi. Giờ ta cho cả ghềnh biết thế nào là giông!"],
+  "thua": ["Trời quang rồi. Ra khơi đi, kẻo ta đổi ý.", "Cọc nào cũng giữ được thuyền... chỉ không giữ nổi gió."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Lõi Gió Khơi",
+ "y_tuong": "Gió của nó quét dạt cả ghềnh; người chơi nấp vách hoặc ngồi thấp chờ gió qua, rồi chém đứt những sợi xích nối cọc thuyền cho nó rơi xuống.",
+ "noi_gap": "Sân boss vùng Biển Sâu trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Gió quét thì nấp sau vách hoặc ngồi thấp, xích nối cọc hiện ra thì chém giữa dây; đừng bắn tên vào nó, tên sẽ dội ngược lại."
+}

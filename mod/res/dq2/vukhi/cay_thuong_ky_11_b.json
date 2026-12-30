@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thuong_ky_11_b",
+ "ten": "Kích Rạng Đông",
+ "loai": "cay",
+ "vai": "thuong_ky",
+ "bac": 11,
+ "nhanh": "b",
+ "he": "trieu",
+ "nen": "netherite_spear",
+ "hinh": "arcananovum:shadow_stalkers_glaive",
+ "danh": 31.9,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "lao_chem", "so": {"xa": 7.523, "he": 1.445, "hoi": 127}}, {"ma": "pha_giap", "so": {"he": 0.382}}],
+ "mo_ta": ["Kích bóng đen như mang hình khiên bóng, chém xuống là cả mặt đất cũng rung theo."],
+ "nguon": {"lo_ren": "cay_thuong_ky_10_b"}
+}

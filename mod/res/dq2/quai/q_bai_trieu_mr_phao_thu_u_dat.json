@@ -1,0 +1,22 @@
+{
+ "ma": "q_bai_trieu_mr_phao_thu_u_dat",
+ "ten": "Pháo Thủ Già Ụ Đất",
+ "loai": "tinh_anh",
+ "vung": "bai_trieu",
+ "he": "tro",
+ "than": "skeleton",
+ "chi_so": {"mau": 84, "danh": 9, "danh_phep": false, "toc": 0.95, "co": 1.3},
+ "net": [
+  {"ma": "canh_giu", "so": {"ban_kinh": 12, "hoi": 0.03}},
+  {"ma": "giu_khoang_cach", "so": {"tu": 5, "den": 12}},
+  {"ma": "nem_vat", "so": {"tam": 18, "st": 8, "nhip": 60}}
+ ],
+ "mac": {"HEAD": {"mon": "golden_helmet"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "7A3B2E"}, "LEGS": {"mon": "leather_leggings", "nhuom": "4A2A20"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Đạn Đá Khắc Số", "Thước Ngắm Đồng"],
+ "y_tuong": "Lão giữ ụ vừa giương cung vừa nã đạn lửa rất xa. Lách giữa các vòng rơi mà áp vào rồi đánh dồn, đừng để lão có lúc nghỉ tay.",
+ "diem_yeu": "Áp sát trong ba khối thì lão hết nã đạn lửa, chỉ còn cung. Để lão đứng trên ụ quá ba giây không trúng đòn là máu hồi rất nhanh.",
+ "noi_gap": "Ụ pháo đắp cao nhìn ra cửa sông."
+}

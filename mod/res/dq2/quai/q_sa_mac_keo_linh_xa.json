@@ -1,0 +1,18 @@
+{
+ "ma": "q_sa_mac_keo_linh_xa",
+ "ten": "Thú Kéo Linh Xa",
+ "loai": "tinh_anh",
+ "vung": "sa_mac",
+ "he": "tich",
+ "than": "ravager",
+ "chi_so": {"mau": 84, "danh": 11, "danh_phep": false, "toc": 1.04, "co": 1.41},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 10, "hoi": 0.03}}, {"ma": "day_lui", "so": {"luc": 1.0, "nhip": 90}}, {"ma": "goi_bay", "so": {"so": 2, "nhip": 400, "mau": 0.5}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Chốt Xe Đồng", "Mảnh Giáp Lăng"],
+ "y_tuong": "Nó đứng canh một chỗ, ai đến gần thì bị hất lùi. Khi máu xuống thấp nó gọi thêm bầy đến, nên phải hạ nó nhanh trong đợt đầu, hoặc đứng ngoài tầm để nó không rời chỗ canh.",
+ "diem_yeu": "Gọi bầy chỉ một lần mỗi đợt, nên dồn đánh hạ nhanh trước khi bầy kịp vào.",
+ "noi_gap": "Đại sảnh đền cát lớn hoặc hẻm núi đỏ, mỗi nơi một con, lâu mới hiện lại."
+}

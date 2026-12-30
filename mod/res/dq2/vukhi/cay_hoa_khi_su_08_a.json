@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hoa_khi_su_08_a",
+ "ten": "Súng Loe Lửa Cổ",
+ "loai": "cay",
+ "vai": "hoa_khi_su",
+ "bac": 8,
+ "nhanh": "a",
+ "he": "tro",
+ "nen": "crossbow",
+ "hinh": "weaponmod:blunderbuss",
+ "danh": 25.6,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "no_lan", "so": {"moi": 6, "he": 1.025, "ban_kinh": 3.42}}, {"ma": "vung_he", "so": {"ban_kinh": 3.136, "he": 0.27, "lau": 97, "hoi": 186}}],
+ "mo_ta": ["Ống loe cháy đỏ như than cổ. Đứng xa mà bắn cho chắc, tiếng nổ dội lại nghe rát tai."],
+ "nguon": {"lo_ren": "cay_hoa_khi_su_07_a"}
+}

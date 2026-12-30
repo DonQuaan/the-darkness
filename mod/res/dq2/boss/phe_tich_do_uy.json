@@ -1,0 +1,90 @@
+{
+ "ma": "phe_tich_do_uy",
+ "ten": "Đô Uý Tàn Đồn",
+ "danh_hieu": "Người Không Nhận Lệnh Rút",
+ "hang": "A",
+ "vung": "phe_tich",
+ "he": "huyet",
+ "than": "vindicator",
+ "kieu": "BO",
+ "chi_so": {"mau": 2360, "giap": 11, "chem": 10, "chem_phep": false, "toc_do": 0.24, "co": 1.9, "so_gd": 2, "nghi": 62},
+ "nhip": "phong_thu",
+ "rgb": "D32F2F",
+ "thanh": "RED",
+ "mac": {"MAINHAND": {"mon": "iron_sword"}},
+ "trang_suc": [
+  {"khoi": "red_wool", "lech": 0.8, "cao": 0.65, "co": 0.42},
+  {"khoi": "iron_block", "lech": 0.75, "cao": 0.1, "co": 0.3},
+  {"khoi": "iron_block", "lech": 0.75, "cao": 0.1, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Lệnh Tiến",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"lan": 2, "dai": 12, "rong": 1.6, "toc": 1.0},
+   "dau_hieu": "hắn hạ vai, một vệt đỏ kẻ thẳng tới chỗ bạn rồi cả người xông theo"
+  },
+  {
+   "ten": "Mưa Tên Lệnh",
+   "modun": "ban_loat",
+   "gd": 1,
+   "di": false,
+   "st": 7,
+   "so": {"so": 5, "dot": 3, "xoe": 70, "toc": 0.9},
+   "dau_hieu": "hắn phất tay ra lệnh, đường đạn của đội cung cũ kẻ sẵn thành hình quạt"
+  },
+  {
+   "ten": "Chém Quân Pháp",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 13,
+   "so": {"nhat": 2, "cua": 10},
+   "dau_hieu": "hắn rút gươm thật chậm, lưỡi loé một vệt dọc, chuông reo là gươm xuống"
+  },
+  {"ten": "Lệnh Giữ", "modun": "khien_phan", "gd": 2, "di": false, "st": 8, "so": {"lau": 60}, "dau_hieu": "hắn dựng gươm ngang ngực, một lớp kính phủ dần quanh người"},
+  {
+   "ten": "Móc Xích Kéo",
+   "modun": "xich_keo",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"so": 2, "mau": 3, "luc": 0.35, "lau": 90},
+   "dau_hieu": "xích rít trên vai, móc quay vòng trên đầu rồi quăng vào người đứng xa nhất"
+  },
+  {
+   "ten": "Tù Và Gọi Viện",
+   "modun": "goi_linh",
+   "gd": 2,
+   "di": false,
+   "st": 0,
+   "so": {"so": 2, "song": 500, "khien": 0},
+   "dau_hieu": "hắn đưa tù và lên miệng, vòng tập hợp hiện ra dưới đất"
+  },
+  {
+   "ten": "Toàn Đồn Xuất Kích",
+   "ghep": ["lao", "cao_thap"],
+   "cach_tick": 30,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 13,
+   "dau_hieu": "hắn hạ vai xông thẳng, tiếp đó quân hiệu loé đỏ sát đất hoặc tím ngang ngực"
+  }
+ ],
+ "cach_pha": [{"ma": "can_du", "so": {"so": 2, "giu": 30, "choang": 90}, "loi": "Đè cùng lúc hai ô sáng quanh nó, một mình thì đẩy đe vào thay người. Hai lệnh trái nhau đè xuống, hắn đứng sững."}],
+ "luat_san": [{"ma": "san_thu_hep", "so": {"con": 0.7}}],
+ "loi": {
+  "ra_mat": ["Đứng lại! Khẩu lệnh đêm nay là gì?", "Sổ quân ba mươi người. Điểm danh mãi chỉ còn mình ta thưa.", "Cấp trên bảo giữ đồn đến khi có lệnh mới. Lệnh mới chưa tới."],
+  "doi_pha": ["Toàn đồn nghe đây! Còn mảnh xương nào thì đứng dậy!"],
+  "thua": ["Lệnh rút... sao tận giờ này mới tới?", "Ghi vào sổ: đồn được giữ tới người cuối cùng."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Thẻ Lệnh Tàn Đồn",
+ "y_tuong": "Viên đô uý chỉ biết làm theo lệnh: tiến thì lao, giữ thì dựng gươm đợi ai đánh vào để dội ngược, thổi tù và thì gọi quân. Ép hắn nhận hai lệnh trái nhau cùng lúc là hắn đứng sững.",
+ "noi_gap": "Sân boss vùng Phế Tích trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đè cùng lúc hai ô sáng thì hắn đứng sững, thiếu người thì đẩy đe vào thay; thấy kính phủ quanh hắn thì dừng tay."
+}

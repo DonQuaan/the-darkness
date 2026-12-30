@@ -1,0 +1,49 @@
+{
+ "ma": "o01_7",
+ "ten": "Hai Khán Đài Đối Mặt",
+ "mat_bang": "o01",
+ "bien_the": 7,
+ "vung": "nui_bang",
+ "kieu": "san_boss",
+ "tham_so": {
+  "ban_kinh": 22,
+  "long_san": 12,
+  "bac_khan_dai": 4,
+  "cao_bac": 2,
+  "tuong": 1,
+  "cung_sap": 85,
+  "huong_sap": [0, 180],
+  "hinh": "tron",
+  "dai": 0,
+  "hoc": 4,
+  "thap": 4,
+  "cao_thap": 24,
+  "so_be": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nui_bang_don_bang",
+  "q_nui_bang_khoi_bang_soi",
+  "q_nui_bang_tho_no_suong",
+  "q_nui_bang_cong_thap"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa thì chúa vùng núi băng ra sân; gió thổi dọc hai cửa sập nên hãy kéo nó về phía có khán đài chắn.",
+ "su": "Hai phe ngồi hai bên và chưa bao giờ đổi chỗ, kể cả khi mái tuyết đổ xuống giữa trận. Những chiếc cốc trên lan can bắc vẫn còn đầy, đông cứng.",
+ "moc": {
+  "be": [
+   [28, 2, 28],
+   [16, 2, 28],
+   [16, 2, 16],
+   [28, 2, 16]
+  ],
+  "ruong": [
+   [14, 1, 8],
+   [21, 8, 3]
+  ],
+  "cua": [
+   [22, 1, 44]
+  ]
+ },
+ "kich_thuoc": [45, 31, 45]
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_bien_sau_mr_cua_mot_ngoc",
+ "ten": "Cua Mượn Hồn Mót Ngọc",
+ "loai": "thu_dich",
+ "vung": "bien_sau",
+ "he": "quang",
+ "than": "spider",
+ "chi_so": {"mau": 34, "danh": 4, "danh_phep": false, "toc": 1.05, "co": 0.85},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.2, "goc": 80}}, {"ma": "cap_do", "so": {"so": 2, "toc": 0.3}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 2},
+ "chien_loi_pham": ["Ngọc Trai Méo", "Vỏ Ốc Đi Mượn"],
+ "y_tuong": "Mai trước đỡ gần hết đòn còn càng thì chực móc túi, nên đánh từ bên hông. Khi nó đứng lấp lánh rình đồ thì giơ khiên. Lỡ bị móc, cứ đuổi: lúc chạy nó chìa cả cái lưng mềm ra.",
+ "diem_yeu": "Hông và lưng không có vỏ. Đỡ được cú kẹp bằng khiên thì nó chẳng lấy được gì.",
+ "noi_gap": "Bãi cát có vỏ trai vỡ."
+}

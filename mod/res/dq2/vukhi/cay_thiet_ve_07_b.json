@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thiet_ve_07_b",
+ "ten": "Chuỳ Gai Hồn Hoả",
+ "loai": "cay",
+ "vai": "thiet_ve",
+ "bac": 7,
+ "nhanh": "b",
+ "he": "gai",
+ "nen": "mace",
+ "hinh": "weaponsexpanded:diamond_morningstar",
+ "danh": 32.4,
+ "toc": 0.7,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "hat_tung", "so": {"luc": 0.87, "moi": 5}}, {"ma": "no_lan", "so": {"moi": 6, "he": 0.975, "ban_kinh": 3.307}}],
+ "mo_ta": ["Chuỳ đầy gai đen, mỗi nhát in dấu nhọn xuống mặt đất.", "Đủ số nhát thì nổ quanh mục tiêu, kẻ đứng gần cũng dính đòn."],
+ "nguon": {"lo_ren": "cay_thiet_ve_06"}
+}

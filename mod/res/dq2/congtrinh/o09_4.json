@@ -1,0 +1,40 @@
+{
+ "ma": "o09_4",
+ "ten": "Thân Thắp Năm Đèn",
+ "mat_bang": "o09",
+ "bien_the": 4,
+ "vung": "the_end",
+ "kieu": "di_tich",
+ "tham_so": {
+  "dang": "thap",
+  "cao": 34,
+  "so_canh": 4,
+  "gay": 6
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_the_end_bong_sau_lung",
+  "q_the_end_sau_tu_qua",
+  "q_the_end_cung_thu_thap_tim",
+  "q_the_end_vo_ma_tach"
+ ],
+ "viec": "Thắp năm ngọn đèn đúng thứ tự: một ngọn dưới chân trụ và bốn ngọn ở đầu bốn cành, leo thang trong lòng cây để sang từng cành.",
+ "su": "Người giữ đèn khắc vào thang: ngọn nào sáng cũng chỉ sang ngọn kế, mấy bước, cao hơn mấy bậc. Hãy đọc trước khi trèo, vì thắp sai một lần là cả năm cùng tắt.",
+ "moc": {
+  "be": [
+   [17, 1, 15],
+   [36, 8, 13],
+   [3, 14, 13],
+   [19, 20, 28],
+   [29, 26, 3]
+  ],
+  "ruong": [
+   [17, 26, 14],
+   [22, 1, 11]
+  ],
+  "cua": [
+   [19, 1, 31]
+  ]
+ },
+ "kich_thuoc": [40, 37, 32]
+}

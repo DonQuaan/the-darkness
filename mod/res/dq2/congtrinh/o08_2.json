@@ -1,0 +1,43 @@
+{
+ "ma": "o08_2",
+ "ten": "Vòng Cốt Ngủ Trong Tro",
+ "mat_bang": "o08",
+ "bien_the": 2,
+ "vung": "nether",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "khoanh",
+  "do_cong": 312,
+  "so_suon": 15,
+  "huong_dau": "south",
+  "cao": 9,
+  "rong": 4,
+  "so_be": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nether_giap_si_nung",
+  "q_nether_linh_canh_tro",
+  "q_nether_thay_tro_tan",
+  "q_nether_hon_cat_xich"
+ ],
+ "viec": "Đi qua khe giữa đầu và đuôi, đốt đủ bốn bệ lửa trong lòng khoanh để gọi boss ra; hạ xong phải đợi ba ngày game.",
+ "su": "Con rồng cuộn mình ôm lấy đống đồ cũ và ngậm sát đuôi. Trong vòng xương còn bốn bếp than nguội, xếp quay mặt vào nhau.",
+ "moc": {
+  "be": [
+   [23, 1, 31],
+   [32, 1, 27],
+   [23, 1, 13],
+   [14, 1, 27]
+  ],
+  "ruong": [
+   [17, 1, 17],
+   [31, 1, 19]
+  ],
+  "cua": [
+   [23, 1, 47]
+  ]
+ },
+ "kich_thuoc": [47, 19, 48]
+}

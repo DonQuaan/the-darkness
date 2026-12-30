@@ -1,0 +1,17 @@
+{
+ "ma": "q_rung_dam_x_luon_dun_bun",
+ "ten": "Lươn Đùn Bùn",
+ "loai": "thu_dich",
+ "vung": "rung_dam",
+ "he": "trieu",
+ "than": "silverfish",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 1.1, "co": 1.7},
+ "net": [{"ma": "don_tho", "so": {"nhip": 160, "tam": 8}}, {"ma": "de_vung", "so": {"ban_kinh": 2, "st": 2, "lau": 80}}],
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Nhớt Lươn"],
+ "y_tuong": "Nó chui bùn rồi trồi ngay cạnh chân và bò tới đâu để lại vũng độc tới đó, người chơi phải đổi chỗ liên tục và nhử nó ra khỏi lối mình cần đi.",
+ "diem_yeu": "Trồi lên rồi thì máu mỏng; vũng tự tan sau ít giây.",
+ "noi_gap": "Đáy bùn nông quanh các vũng."
+}

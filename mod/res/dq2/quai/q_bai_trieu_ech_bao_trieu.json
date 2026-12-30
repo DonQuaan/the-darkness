@@ -1,0 +1,18 @@
+{
+ "ma": "q_bai_trieu_ech_bao_trieu",
+ "ten": "Ếch Báo Triều",
+ "loai": "hien",
+ "vung": "bai_trieu",
+ "he": "trieu",
+ "than": "frog",
+ "chi_so": {"mau": 12, "danh": 0, "danh_phep": false, "toc": 1.18, "co": 0.9},
+ "net": [{"ma": "nhay_cao", "so": {"luc": 0.8, "nhip": 100, "ban_kinh": 2.5}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Nhớt Ếch Trong"],
+ "y_tuong": "Cầm cục chất nhờn thì nó theo chân bạn. Lỡ đánh trúng thì nó bật cao rồi giậm xuống, đứng sát là bị hất lên.",
+ "diem_yeu": "Rất yếu máu, phải che chở khỏi tên lạc.",
+ "noi_gap": "Đám lau sậy ven hào, nhiều hơn khi trời mưa."
+}

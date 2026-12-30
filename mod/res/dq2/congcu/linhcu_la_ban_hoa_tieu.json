@@ -1,0 +1,14 @@
+{
+ "ma": "linhcu_la_ban_hoa_tieu",
+ "ten": "La Bàn Hoa Tiêu",
+ "loai": "congcu",
+ "bac": 6,
+ "he": "suong",
+ "nen": "compass",
+ "hinh": "",
+ "toc_dao": 9,
+ "ben": 1600,
+ "dong": [{"ma": "la_ban", "so": {"hoi": 600}}],
+ "mo_ta": ["Chuột phải ở Miền Thắp Đêm để biết hướng công trình gần nhất bạn chưa tìm ra.", "Mảnh la bàn lấy từ hoa tiêu biển sâu, hợp cho người hay đi xa."],
+ "nguon": {"boss": "bien_sau_hoa_tieu"}
+}

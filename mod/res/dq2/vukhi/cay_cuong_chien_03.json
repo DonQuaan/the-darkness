@@ -1,0 +1,18 @@
+{
+ "ma": "cay_cuong_chien_03",
+ "ten": "Rìu Chặt Đốm Lửa",
+ "loai": "cay",
+ "vai": "cuong_chien",
+ "bac": 3,
+ "nhanh": "",
+ "he": "huyet",
+ "nen": "iron_axe",
+ "hinh": "weaponsexpanded:iron_battleaxe",
+ "danh": 13.1,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "cuong_mau", "so": {"he": 0.472}}],
+ "mo_ta": ["Rìu sắt có đốm lửa nhỏ, chém ra tia lửa sáng cả mắt.", "Bị thương nhiều thì đánh mạnh, nhưng một đòn nổ là gục."],
+ "nguon": {"lo_ren": "cay_cuong_chien_02"}
+}

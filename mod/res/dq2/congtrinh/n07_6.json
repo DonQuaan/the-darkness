@@ -1,0 +1,46 @@
+{
+ "ma": "n07_6",
+ "ten": "Sân Nổi Giữa Khơi Lặng",
+ "mat_bang": "n07",
+ "bien_the": 6,
+ "vung": "bien_sau",
+ "kieu": "san_boss",
+ "tham_so": {
+  "so_do": "san_giua",
+  "so_dinh": 0,
+  "rong": 21,
+  "dai": 21,
+  "cao_dinh": 22,
+  "hang": 4
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_bien_sau_phu_neo",
+  "q_bien_sau_tha_den",
+  "q_bien_sau_thuyen_truong",
+  "q_bien_sau_cua_rong"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa trên vành sân nổi để gọi chủ vùng biển sâu. Con biết bơi trồi lên từ hồ giữa sân, con khác ra ngay trên vành đá; lỡ rơi xuống hồ thì bơi vào gờ nông sát bờ mà leo lên. Hạ xong thì ba ngày game sau sân mới mở lại.",
+ "su": "Đê đá chắn được sóng của ba phía, phía còn lại người ta để ngỏ cho thuyền về. Cuộn dây neo vẫn khoanh tròn dưới tháp đèn gãy, chưa lần nào được tung ra.",
+ "moc": {
+  "be": [
+   [29, 7, 29],
+   [15, 7, 29],
+   [15, 7, 15],
+   [29, 7, 15]
+  ],
+  "ruong": [
+   [24, 7, 5],
+   [5, 7, 24],
+   [39, 7, 24]
+  ],
+  "cua": [
+   [22, 7, 46]
+  ],
+  "boss": [
+   [22, 1, 22]
+  ]
+ },
+ "kich_thuoc": [45, 30, 47],
+ "chim": 6
+}

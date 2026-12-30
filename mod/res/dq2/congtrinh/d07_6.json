@@ -1,0 +1,45 @@
+{
+ "ma": "d07_6",
+ "ten": "Vòm Trơ Bốn Tháp Mộ",
+ "mat_bang": "d07",
+ "bien_the": 6,
+ "vung": "nghia_dia",
+ "kieu": "hiem",
+ "tham_so": {
+  "doi": "bon_thap",
+  "cao_doi": 5,
+  "bk_doi": 17,
+  "bk_vom": 9,
+  "cao_tuong": 4,
+  "tang": 0,
+  "vom": "suon",
+  "goc_vo": 0,
+  "phu": "bon_thap",
+  "ham": 0,
+  "tat": "east",
+  "so_be": 1,
+  "so_bia": 0,
+  "hang": 4
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_nghia_dia_muon_den",
+  "q_nghia_dia_linh_xep_thuan",
+  "q_nghia_dia_phat_the"
+ ],
+ "viec": "Vào dưới vòm trơ sườn rồi giữ được chỗ sáng giữa sảnh, hoặc lấy ấn ở chỗ sâu nhất và thoát ra cửa nam kịp giờ.",
+ "su": "Bốn tháp góc còn treo bốn cái kẻng, cái nào cũng mòn đúng một chỗ gõ. Dưới hầm, chiếc đèn gác đổ nghiêng, dầu loang thành vệt chạy ra phía đường hầm.",
+ "moc": {
+  "be": [
+   [18, 6, 22]
+  ],
+  "ruong": [
+   [18, 1, 15],
+   [16, 6, 12]
+  ],
+  "cua": [
+   [18, 1, 35]
+  ]
+ },
+ "kich_thuoc": [37, 30, 37]
+}

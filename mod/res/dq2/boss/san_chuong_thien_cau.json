@@ -1,0 +1,115 @@
+{
+ "ma": "san_chuong_thien_cau",
+ "ten": "Thiên Cẩu",
+ "danh_hieu": "Kẻ Nuốt Mặt Trời",
+ "hang": "A",
+ "vung": "san_chuong",
+ "he": "quang",
+ "than": "wolf",
+ "kieu": "BO",
+ "chi_so": {"mau": 2470, "giap": 13, "chem": 11, "chem_phep": false, "toc_do": 0.33, "co": 4.0, "so_gd": 3, "nghi": 46},
+ "nhip": "don_dap",
+ "rgb": "FF9E1B",
+ "thanh": "YELLOW",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "shroomlight", "lech": 0.0, "cao": 0.6, "co": 1.0},
+  {"khoi": "black_wool", "lech": 1.4, "cao": -1.7, "co": 1.0},
+  {"khoi": "orange_stained_glass", "lech": 1.5, "cao": -0.9, "co": 0.8},
+  {"khoi": "black_wool", "lech": 1.4, "cao": -1.7, "co": 1.0},
+  {"khoi": "orange_stained_glass", "lech": 1.5, "cao": -0.9, "co": 0.8},
+  {"khoi": "black_wool", "lech": 1.4, "cao": -1.7, "co": 1.0},
+  {"khoi": "orange_stained_glass", "lech": 1.5, "cao": -0.9, "co": 0.8}
+ ],
+ "chieu": [
+  {
+   "ten": "Nuốt Nhật",
+   "modun": "moc_no",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"so": 3, "ban_kinh": 5, "han": 150},
+   "bao": 50,
+   "dau_hieu": "nó ngửa cổ há miệng, những khối nổ có cột sáng mọc quanh người rồi đếm lùi mỗi lúc một gấp"
+  },
+  {
+   "ten": "Vồ Nhật",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"ban_kinh": 5, "them": 0, "xa": 6},
+   "bao": 36,
+   "dau_hieu": "nó rùn mình lấy đà, một vòng rất rộng hiện dưới chân từng người rồi khép lại"
+  },
+  {
+   "ten": "Tru Hoàng Hôn",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"so": 7, "dai": 24, "rong": 1.2, "xoe": 12},
+   "bao": 28,
+   "dau_hieu": "nó hít sâu, ngực phồng, bảy vệt sáng xoè hình quạt từ chân nó, một vệt chỉ đúng người bị nhắm"
+  },
+  {
+   "ten": "Cắn Nắng",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"nhat": 2, "cua": 11},
+   "bao": 30,
+   "dau_hieu": "nó áp sát, vạch sáng loé trước mõm, chuông reo đúng lúc hàm sắp sập, hai cú liền nhau"
+  },
+  {
+   "ten": "Nhật Hoa",
+   "modun": "quay_mat",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"goc": 60, "lau": 24},
+   "bao": 40,
+   "hieu_ung": "blindness:30:0",
+   "dau_hieu": "nắng dâng từ họng lên trán nó thành con mắt chói đang hé mở, nhìn thẳng vào là loá"
+  },
+  {
+   "ten": "Ba Cái Bóng",
+   "ghep": ["lao", "hien_sau_lung"],
+   "cach_tick": 42,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "dau_hieu": "nó lao dọc một dải kẻ sẵn rồi tan thành khói, ngay sau đó khói bốc lên sau lưng một người, hai lần"
+  },
+  {
+   "ten": "Nhật Quỹ",
+   "modun": "an_toan",
+   "gd": 3,
+   "di": false,
+   "st": 11.5,
+   "so": {"so": 2, "ban_kinh": 2.8},
+   "bao": 60,
+   "dau_hieu": "cả sân rực trắng sắp cháy nắng, chỉ vài vòng sáng tròn là đứng được"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "nen_tat",
+   "so": {"so": 3, "han": 260, "choang": 100},
+   "loi": "Nó hít một hơi là nến quanh sân tắt hết. Thắp lại đủ ba cây kịp giờ thì nó chói mắt, choáng váng!"
+  }
+ ],
+ "luat_san": [{"ma": "troi_dem", "so": {"nhip": 800, "lau": 260}}],
+ "loi": {
+  "ra_mat": ["Ta ăn mặt trời vào bữa trưa. Các ngươi chỉ là muối.", "Đứng yên cho ta ngửi. Ừm, miếng này nhạt.", "Trời còn sáng à? Để ta cắn thêm một miếng."],
+  "doi_pha": ["Nắng còn kẹt trong họng ta đây. Cứ nhìn thẳng vào đi, đẹp lắm.", "Ta no rồi. Trả lại các ngươi ít nắng, tìm được chỗ đứng thì đứng."],
+  "thua": ["Trả mặt trời cho các ngươi đấy. Ta đã nếm rồi, cũng tầm thường.", "Nghẹn... Cả ngàn năm ta mới bỏ dở một bữa."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Nanh Ngậm Nắng",
+ "y_tuong": "Sói trời lông đen bờm lửa nuốt mặt trời ngay giữa trận. Sân cứ tối đi theo nhịp và trong tối nó nhanh hơn, nên người chơi vừa né vồ vừa chia nhau giữ nến, rồi nhớ đừng nhìn thẳng lúc nắng bật ngược ra từ họng nó.",
+ "noi_gap": "Sân boss vùng Sân Chuông trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì con sói nuốt mặt trời tìm tới",
+ "meo": "Nến tắt thì chia nhau thắp lại đủ ba cây; khối nổ đếm lùi thì đánh mạnh cho văng về phía nó; con mắt nắng trên trán nó mở thì quay mặt đi."
+}

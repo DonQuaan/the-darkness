@@ -1,0 +1,38 @@
+{
+ "ma": "l02_6",
+ "ten": "Thành Xoắn Canh Cát",
+ "mat_bang": "l02",
+ "bien_the": 6,
+ "vung": "sa_mac",
+ "kieu": "hiem",
+ "tham_so": {
+  "so_do": "xoan_vuong",
+  "nha_phu": 0,
+  "xoay": 1080,
+  "cao": 24,
+  "ban_kinh": 20,
+  "vat": 4,
+  "hang": 4
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_sa_mac_vong_khat",
+  "q_sa_mac_bong_gio_xoay",
+  "q_sa_mac_doc_bia"
+ ],
+ "viec": "Leo hết thềm xoắn tới chòi đỉnh: đứng giữ vòng sáng đủ chín mươi giây trong khi quái kéo lên theo lối duy nhất, hoặc cầm ấn cũ chạy ngược xuống cửa trước khi hết giờ.",
+ "su": "Trên chòi đỉnh còn cái đồng hồ cát nứt đáy, cát đã chảy hết từ đời nào. Dọc thềm xoắn vẫn thấy vết nước ai đó đánh đổ khi chạy lên.",
+ "moc": {
+  "be": [
+   [23, 24, 23]
+  ],
+  "ruong": [
+   [23, 23, 21]
+  ],
+  "cua": [
+   [23, 1, 45]
+  ]
+ },
+ "kich_thuoc": [47, 42, 47],
+ "giay_thoat": 125
+}

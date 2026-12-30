@@ -1,0 +1,152 @@
+{
+ "ma": "the_end_vinh_da",
+ "ten": "Vĩnh Dạ",
+ "danh_hieu": "Đêm Trước Khi Có Ngày",
+ "hang": "S",
+ "vung": "the_end",
+ "he": "tich",
+ "than": "giant",
+ "kieu": "BO",
+ "chi_so": {"mau": 2470, "giap": 13, "chem": 14, "chem_phep": false, "toc_do": 0.18, "co": 1.6, "so_gd": 4, "nghi": 80},
+ "nhip": "cham_nang",
+ "rgb": "6C7BD1",
+ "thanh": "PURPLE",
+ "mac": {
+  "HEAD": {"mon": "leather_helmet", "nhuom": "1B1F4B", "vien": ["amethyst", "silence"]},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "14173A", "vien": ["amethyst", "silence"]},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "14173A"},
+  "FEET": {"mon": "leather_boots", "nhuom": "0E1028"}
+ },
+ "trang_suc": [
+  {"khoi": "lantern", "lech": 3.1, "cao": 0.1, "co": 1.5},
+  {"khoi": "tinted_glass", "lech": 5.6, "cao": -6.4, "co": 2.6},
+  {"khoi": "soul_lantern", "lech": 3.1, "cao": 0.1, "co": 1.5},
+  {"khoi": "blue_stained_glass", "lech": 5.6, "cao": -6.4, "co": 2.6},
+  {"khoi": "lantern", "lech": 3.1, "cao": 0.1, "co": 1.5},
+  {"khoi": "tinted_glass", "lech": 5.6, "cao": -6.4, "co": 2.6},
+  {"khoi": "soul_lantern", "lech": 3.1, "cao": 0.1, "co": 1.5},
+  {"khoi": "blue_stained_glass", "lech": 5.6, "cao": -6.4, "co": 2.6}
+ ],
+ "chieu": [
+  {
+   "ten": "Bàn Tay Đêm",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"so": 5, "cach": 3, "ban_kinh": 2, "cach_tick": 3, "hang": 5},
+   "bao": 40,
+   "dau_hieu": "năm hàng vòng tối xoè ra từ chân nó như năm ngón tay, vươn về phía một người"
+  },
+  {
+   "ten": "Tắt Đèn",
+   "modun": "mat_den",
+   "gd": 1,
+   "di": true,
+   "st": 6,
+   "so": {"so": 4, "ban_kinh": 3.5, "lau": 160},
+   "bao": 60,
+   "dau_hieu": "bốn ngọn đèn hiện thành một vòng, cả sân sắp tối, rồi từng ngọn nhấp nháy và tắt lần lượt"
+  },
+  {
+   "ten": "Màn Buông",
+   "modun": "doi_o",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"o": 5, "dot": 3, "sang": 0.35},
+   "bao": 46,
+   "dau_hieu": "sàn chia thành ô lớn như bàn cờ, vài ô phủ xanh còn các ô khác viền đỏ, ba đợt đổi chỗ liền nhau"
+  },
+  {
+   "ten": "Mưa Sao Tắt",
+   "modun": "vong_no",
+   "gd": 2,
+   "di": true,
+   "st": 9,
+   "so": {"ban_kinh": 2, "them": 4, "xa": 9},
+   "bao": 28,
+   "dau_hieu": "nhiều vòng nhỏ mọc dày dưới chân và quanh người, khép lại cùng một lúc"
+  },
+  {
+   "ten": "Hơi Thở Đêm",
+   "modun": "cuong_phong",
+   "gd": 2,
+   "di": false,
+   "st": 9,
+   "so": {"lau": 80, "luc": 0.6},
+   "bao": 44,
+   "dau_hieu": "hạt bụi bay ngang cả sân theo một hướng, dòng chữ báo gió sắp thổi về phía nào"
+  },
+  {
+   "ten": "Vay Mặt Quen",
+   "ghep": ["guong_nguoi", "an_toan"],
+   "cach_tick": 40,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 13,
+   "dau_hieu": "bóng của bạn hiện ở phía bên kia sân kèm một vòng cùng màu, rồi vài vòng sáng bật lên giữa nền sắp nổ"
+  },
+  {
+   "ten": "Vòng Tay Ôm",
+   "modun": "song_khep",
+   "gd": 3,
+   "di": false,
+   "st": 13,
+   "so": {"tam": 20, "toc": 0.5},
+   "bao": 50,
+   "dau_hieu": "một vành khối đen thấp dựng dần từ rìa xa, kín vòng rồi khép vào giữa sân"
+  },
+  {
+   "ten": "Kéo Hồn",
+   "modun": "xich_keo",
+   "gd": 3,
+   "di": false,
+   "st": 11,
+   "so": {"so": 2, "mau": 4, "luc": 0.32, "lau": 110},
+   "bao": 40,
+   "hieu_ung": "weakness:160:0",
+   "dau_hieu": "sợi xích phóng từ người nó tới hai kẻ đứng xa nhất, căng dần rồi lôi về phía nó"
+  },
+  {
+   "ten": "Đêm Dài Nhất",
+   "ghep": ["doi_o", "chiu_chung"],
+   "cach_tick": 120,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 15.5,
+   "dau_hieu": "ô xanh ô đỏ đổi chỗ ba lần, vừa dứt thì một vòng trắng mở ra và đếm số người đứng trong"
+  },
+  {
+   "ten": "Lửa Truyền Tay",
+   "ghep": ["hau_quan", "mat_den"],
+   "cach_tick": 100,
+   "chu_ky": true,
+   "gd": 4,
+   "di": false,
+   "st": 12,
+   "dau_hieu": "hai đốm sáng rơi xuống quanh nó, một cái bệ hiện ở phía khác, rồi mấy ngọn đèn thắp thành vòng và cả sân bắt đầu tối"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "nen_tat",
+   "so": {"so": 4, "han": 360, "choang": 90},
+   "loi": "Mỗi lần nó thổi tắt bốn cây nến quanh sân, bấm hoặc đánh từng cây cho sáng lại đủ bốn trước khi hết giờ, nó sẽ chói mắt mà gục."
+  },
+  {"ma": "im_lang", "so": {"lau": 120, "choang": 110}, "loi": "Có lúc đêm cúi xuống lắng nghe. Cả đội hạ vũ khí, giữ cả thú nuôi lại, im đủ lâu thì nó hẫng chân."}
+ ],
+ "luat_san": [{"ma": "xac_linh", "so": {"st": 0.015}}, {"ma": "san_thu_hep", "so": {"con": 0.8}}],
+ "loi": {
+  "ra_mat": ["Đèn còn sáng vì ta chưa tắt.", "Các ngươi thắp hết chỗ này thật sao.", "Trước ngày đầu tiên, đã có ta."],
+  "doi_pha": ["Ta mượn vài trò của những kẻ cũ. Ngươi nhớ họ chứ.", "Lại gần đây. Hồn ngươi vốn cũng từ đêm mà ra.", "Các ngươi đặt cả ngày mai lên hai đốm lửa này."],
+  "thua": ["Cứ thắp đi. Ta là thứ còn lại khi đèn cạn.", "Ta không phải kẻ thù của ngày. Để ta về đúng chỗ của đêm."]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Đèn Rạng Đông",
+ "y_tuong": "Trùm cuối của The Darkness: đêm đầu tiên ngồi dậy, tới giai đoạn cuối thì khép từ rìa sân vào. Trận đấu gom lại những bài học cũ, từ giữ mình trong quầng đèn, nhặt mảnh sáng đêm đánh rơi để đánh trả, coi chừng bóng mình tới đứng chung một vòng. Đêm chỉ chịu gục trước đội nào lần nào nến tắt cũng thắp lại cho đủ.",
+ "noi_gap": "Sân boss vùng Hư Vô: đốt đủ bốn bệ lửa, tới lượt thì đêm ngồi dậy",
+ "meo": "Đừng mải đuổi đánh: nến tắt thì thắp lại đủ bốn cây, nó lắng nghe thì ngừng tay; tới giai đoạn cuối vành đỏ khép lại thì lùi vào trong mà đánh."
+}

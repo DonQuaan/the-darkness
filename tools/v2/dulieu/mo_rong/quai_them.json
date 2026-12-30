@@ -1,0 +1,5483 @@
+{
+ "quai": [
+  {
+   "ma": "q_bai_trieu_mr_khien_van_thuyen",
+   "ten": "Lính Khiên Ván Thuyền",
+   "loai": "thu_dich",
+   "vung": "bai_trieu",
+   "he": "gai",
+   "than": "zombie",
+   "chi_so": {
+    "mau": 32,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 0.96,
+    "co": 1.12
+   },
+   "net": [
+    {
+     "ma": "giap_truoc",
+     "so": {
+      "chiu": 0.25,
+      "goc": 75
+     }
+    },
+    {
+     "ma": "lao_toi",
+     "so": {
+      "tam": 11,
+      "luc": 1.2,
+      "nhip": 110
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "chainmail_helmet"
+    },
+    "OFFHAND": {
+     "mon": "shield"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Ván Thuyền Đóng Đinh",
+    "Quai Khiên Bện Cói"
+   ],
+   "y_tuong": "Nó giơ ván thuyền đỡ gần hết đòn trước mặt rồi ủi thẳng tới. Đứng quay lưng vào tường hay gốc cây, né ngang cho nó tông vào đó và đánh vào hông lúc nó đứng trơ.",
+   "diem_yeu": "Đâm trúng vật cản thì đứng trơ lâu gấp đôi, hai bên hông không có gì che.",
+   "noi_gap": "Trên con đê đất dẫn vào thành luỹ.",
+   "nhap": true
+  },
+  {
+   "ma": "q_bai_trieu_mr_ganh_diem_sinh",
+   "ten": "Phu Gánh Diêm Sinh",
+   "loai": "thu_dich",
+   "vung": "bai_trieu",
+   "he": "tro",
+   "than": "husk",
+   "chi_so": {
+    "mau": 24,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 0.94,
+    "co": 1.0
+   },
+   "net": [
+    {
+     "ma": "theo_dan",
+     "so": {
+      "ban_kinh": 9,
+      "gay": 0.08
+     }
+    },
+    {
+     "ma": "no_khi_chet",
+     "so": {
+      "ban_kinh": 3,
+      "st": 7,
+      "cho": 30
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "C9A227"
+    },
+    "LEGS": {
+     "mon": "leather_leggings",
+     "nhuom": "5A4A2A"
+    }
+   },
+   "do_hiem": "thuong",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Gói Diêm Sinh Vón",
+    "Đòn Tre Cháy Sém"
+   ],
+   "y_tuong": "Đi thành tốp thì đánh mạnh, hạ xuống thì gánh diêm phát nổ. Kéo từng đứa ra khỏi tốp, dứt đòn cuối xong phải lùi ngay, đừng đứng nhặt đồ giữa đám xác đang chớp.",
+   "diem_yeu": "Tách khỏi đồng bọn là đánh yếu hẳn, xác chớp một lúc mới nổ nên đủ giờ chạy.",
+   "noi_gap": "Quanh kho thuốc súng sập bên mép nước.",
+   "nhap": true
+  },
+  {
+   "ma": "q_bai_trieu_mr_canh_so_duoc",
+   "ten": "Lính Canh Sợ Đuốc",
+   "loai": "thu_dich",
+   "vung": "bai_trieu",
+   "he": "tich",
+   "than": "stray",
+   "chi_so": {
+    "mau": 28,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 1.02,
+    "co": 1.05
+   },
+   "net": [
+    {
+     "ma": "so_sang",
+     "so": {
+      "muc": 9,
+      "chiu": 1.6
+     }
+    },
+    {
+     "ma": "tang_hinh",
+     "so": {
+      "lau": 55,
+      "nhip": 180
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "2E4053"
+    },
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "1F2D3A"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "dem",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Bấc Đuốc Tắt",
+    "Mũ Lính Phủ Muối"
+   ],
+   "y_tuong": "Nó bắn rồi mờ đi trong bóng tối, đuổi theo không kịp. Cắm đuốc quanh chỗ mình đứng: gặp sáng nó phải lùi và ăn đòn đau hơn, khói dưới chân cho biết nó đang nấp đâu.",
+   "diem_yeu": "Đứng trong vùng sáng thì chịu đòn nặng và chỉ lo tìm chỗ tối.",
+   "noi_gap": "Chòi canh mất đèn ngoài bãi lầy, ban đêm.",
+   "nhap": true
+  },
+  {
+   "ma": "q_bai_trieu_mr_mot_day_hao",
+   "ten": "Ma Mót Đáy Hào",
+   "loai": "thu_dich",
+   "vung": "bai_trieu",
+   "he": "huyet",
+   "than": "drowned",
+   "chi_so": {
+    "mau": 34,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.1,
+    "co": 0.92
+   },
+   "net": [
+    {
+     "ma": "rinh_sau",
+     "so": {
+      "gay": 0.5,
+      "tam": 12
+     }
+    },
+    {
+     "ma": "cap_do",
+     "so": {
+      "so": 3,
+      "toc": 0.3
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "4A5D3A"
+    },
+    "FEET": {
+     "mon": "leather_boots",
+     "nhuom": "3A2E1E"
+    }
+   },
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 2
+   },
+   "chien_loi_pham": [
+    "Đãy Tiền Chìm",
+    "Móc Mò Xác"
+   ],
+   "y_tuong": "Nó chỉ mò tới khi bạn ngoảnh đi và thò tay vào túi. Quay mặt về phía nó thì nó khựng ở xa. Lỡ mất đồ thì đuổi cho kịp trong nửa phút, hạ được sẽ lấy lại gấp đôi.",
+   "diem_yeu": "Bị nhìn thì đứng yên chịu trận, lấy cung bắn lúc ấy là chắc ăn nhất.",
+   "noi_gap": "Trong lòng hào cạn đầy đồ rơi của hai đạo quân.",
+   "nhap": true
+  },
+  {
+   "ma": "q_bai_trieu_mr_dap_de_lo_ca",
+   "ten": "Phu Đắp Đê Lỡ Ca",
+   "loai": "thu_dich",
+   "vung": "bai_trieu",
+   "he": "trieu",
+   "than": "zombie_villager",
+   "chi_so": {
+    "mau": 30,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 0.95,
+    "co": 1.1
+   },
+   "net": [
+    {
+     "ma": "dung_tuong",
+     "so": {
+      "dai": 4,
+      "lau": 110,
+      "nhip": 220
+     }
+    },
+    {
+     "ma": "nem_vat",
+     "so": {
+      "tam": 13,
+      "st": 5,
+      "nhip": 90
+     }
+    }
+   ],
+   "mac": {
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "6B7B4B"
+    },
+    "MAINHAND": {
+     "mon": "iron_shovel"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Sọt Đất Nện",
+    "Cọc Mốc Con Nước"
+   ],
+   "y_tuong": "Nó đắp một đoạn đê chặn sau lưng bạn rồi đứng xa ném đất đá. Thấy vệt báo trên nền thì đừng lùi thẳng, chạy ngang khỏi vòng rơi và vòng qua đầu đê mà áp sát.",
+   "diem_yeu": "Vật ném bay vồng cao, bước khỏi vòng hạt là trượt. Áp sát thì nó hết ném.",
+   "noi_gap": "Đoạn đê vỡ cạnh cổng thuỷ.",
+   "nhap": true
+  },
+  {
+   "ma": "q_bai_trieu_mr_bui_dia_hao",
+   "ten": "Búi Đỉa Hào Nước",
+   "loai": "thu_dich",
+   "vung": "bai_trieu",
+   "he": "huyet",
+   "than": "slime",
+   "chi_so": {
+    "mau": 36,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.0,
+    "co": 1.15
+   },
+   "net": [
+    {
+     "ma": "hut_mau",
+     "so": {
+      "phan": 0.8
+     }
+    },
+    {
+     "ma": "phan_than",
+     "so": {
+      "so": 2,
+      "mau": 0.3
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "thuong",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Giác Đỉa Khô",
+    "Nhớt Hào Đỏ"
+   ],
+   "y_tuong": "Mỗi lần chạm được bạn là nó hút máu hồi lại, còn nửa máu thì rã thành hai búi nhỏ. Giữ nó ngoài tầm chạm bằng khiên hay cung, để dành đòn nặng dứt điểm lúc nó đang tách.",
+   "diem_yeu": "Đỡ được bằng khiên thì nó không hút được giọt nào, chết trong lúc đang tách là hết.",
+   "noi_gap": "Hào nước tù dưới chân tường thành.",
+   "nhap": true
+  },
+  {
+   "ma": "q_bai_trieu_mr_chuong_co_moc_sat",
+   "ten": "Chưởng Cơ Móc Sắt",
+   "loai": "tinh_anh",
+   "vung": "bai_trieu",
+   "he": "loi",
+   "than": "drowned",
+   "chi_so": {
+    "mau": 96,
+    "danh": 10,
+    "danh_phep": false,
+    "toc": 1.0,
+    "co": 1.35
+   },
+   "net": [
+    {
+     "ma": "keo_gan",
+     "so": {
+      "tam": 12,
+      "luc": 1.0,
+      "nhip": 140
+     }
+    },
+    {
+     "ma": "goi_bay",
+     "so": {
+      "so": 2,
+      "nhip": 600,
+      "mau": 0.45
+     }
+    },
+    {
+     "ma": "yeu_lung",
+     "so": {
+      "chiu": 0.3,
+      "lung": 1.7
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "iron_helmet"
+    },
+    "CHEST": {
+     "mon": "iron_chestplate"
+    },
+    "MAINHAND": {
+     "mon": "iron_sword"
+    }
+   },
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Ấn Chưởng Cơ Gỉ",
+    "Móc Sắt Chín Ngạnh"
+   ],
+   "y_tuong": "Hắn quăng móc lôi người ở xa về, đỡ đòn trước mặt rất giỏi, còn nửa máu thì gọi thêm hai cái bóng của mình. Nấp sau tường khi dây hiện ra, đợi hắn khựng lại rồi vòng ra lưng mà dồn.",
+   "diem_yeu": "Sau cú đánh trúng hắn hay khựng không xoay người, lưng là chỗ mỏng nhất.",
+   "noi_gap": "Cầu tàu của thuỷ trại bỏ hoang.",
+   "nhap": true
+  },
+  {
+   "ma": "q_bai_trieu_mr_phao_thu_u_dat",
+   "ten": "Pháo Thủ Già Ụ Đất",
+   "loai": "tinh_anh",
+   "vung": "bai_trieu",
+   "he": "tro",
+   "than": "skeleton",
+   "chi_so": {
+    "mau": 84,
+    "danh": 9,
+    "danh_phep": false,
+    "toc": 0.95,
+    "co": 1.3
+   },
+   "net": [
+    {
+     "ma": "canh_giu",
+     "so": {
+      "ban_kinh": 12,
+      "hoi": 0.03
+     }
+    },
+    {
+     "ma": "giu_khoang_cach",
+     "so": {
+      "tu": 5,
+      "den": 12
+     }
+    },
+    {
+     "ma": "nem_vat",
+     "so": {
+      "tam": 18,
+      "st": 8,
+      "nhip": 60
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "golden_helmet"
+    },
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "7A3B2E"
+    },
+    "LEGS": {
+     "mon": "leather_leggings",
+     "nhuom": "4A2A20"
+    }
+   },
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Đạn Đá Khắc Số",
+    "Thước Ngắm Đồng"
+   ],
+   "y_tuong": "Nó ôm ụ đất, vừa bắn tên vừa nã đá liên hồi. Băng qua theo đường chữ chi giữa các vòng rơi, dồn nó vào vách rồi đánh liền tay, bỏ đi giữa chừng là nó về ụ hồi máu.",
+   "diem_yeu": "Vào gần dưới bốn bước thì không nã đá được nữa.",
+   "noi_gap": "Ụ pháo đắp cao nhìn ra cửa sông.",
+   "nhap": true
+  },
+  {
+   "ma": "q_bau_troi_mr_non_mua",
+   "ten": "Xạ Thủ Đội Nón Mưa",
+   "loai": "thu_dich",
+   "vung": "bau_troi",
+   "he": "trieu",
+   "than": "skeleton",
+   "chi_so": {
+    "mau": 28,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 1.05,
+    "co": 1.02
+   },
+   "net": [
+    {
+     "ma": "manh_mua",
+     "so": {
+      "gay": 0.6,
+      "hoi": 0.02
+     }
+    },
+    {
+     "ma": "giu_khoang_cach",
+     "so": {
+      "tu": 7,
+      "den": 13
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "8FA88A"
+    },
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "5C6E58"
+    }
+   },
+   "do_hiem": "thuong",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Vành Nón Sũng Nước",
+    "Ống Tên Bọc Lá"
+   ],
+   "y_tuong": "Dưới mưa tên nó đau hơn hẳn và vết thương tự liền. Đừng đọ cung ngoài trời: chui vào hang hay dựng mái, dụ nó bước vào chỗ khô rồi mới đánh.",
+   "diem_yeu": "Đứng dưới mái là mất hết sức mưa, bị dồn góc thì chỉ biết lùi.",
+   "noi_gap": "Sườn núi lộng gió khi trời đổ mưa.",
+   "nhap": true
+  },
+  {
+   "ma": "q_bau_troi_mr_luoi_suong",
+   "ten": "Nhện Thả Lưới Sương",
+   "loai": "thu_dich",
+   "vung": "bau_troi",
+   "he": "suong",
+   "than": "spider",
+   "chi_so": {
+    "mau": 30,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 1.0,
+    "co": 1.18
+   },
+   "net": [
+    {
+     "ma": "keo_gan",
+     "so": {
+      "tam": 11,
+      "luc": 0.9,
+      "nhip": 130
+     }
+    },
+    {
+     "ma": "de_vung",
+     "so": {
+      "ban_kinh": 2.5,
+      "st": 2,
+      "lau": 100
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "thuong",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Kén Sương",
+    "Sợi Tơ Đọng Nước"
+   ],
+   "y_tuong": "Nó trải vũng sương buốt trên đường đi rồi giật bạn từ xa về đúng chỗ đó. Lấy tảng đá làm vật che khi dây hiện ra, và đánh nó ở mảng đất còn sạch.",
+   "diem_yeu": "Mất đường nhìn là dây đứt, nhảy cao hơn một khối thì qua được vũng.",
+   "noi_gap": "Khe đá mù sương gần đỉnh núi.",
+   "nhap": true
+  },
+  {
+   "ma": "q_bau_troi_mr_om_bau_set",
+   "ten": "Kẻ Ôm Bầu Sét",
+   "loai": "thu_dich",
+   "vung": "bau_troi",
+   "he": "loi",
+   "than": "husk",
+   "chi_so": {
+    "mau": 26,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 1.08,
+    "co": 1.04
+   },
+   "net": [
+    {
+     "ma": "don_tho",
+     "so": {
+      "nhip": 190,
+      "tam": 10
+     }
+    },
+    {
+     "ma": "no_khi_chet",
+     "so": {
+      "ban_kinh": 3.5,
+      "st": 9,
+      "cho": 26
+     }
+    }
+   ],
+   "mac": {
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "6C5CE7"
+    },
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "3F3D56"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Mảnh Bầu Sét",
+    "Dây Đai Cháy Khét"
+   ],
+   "y_tuong": "Nó chui xuống rồi trồi ngay sau lưng, chết thì bầu sét trên tay phát nổ. Thấy đất dưới chân mình bụi lên là bước tới trước và quay lại, hạ xong thì chạy khỏi vòng đỏ.",
+   "diem_yeu": "Chỗ sắp trồi lên có bụi báo trước, vách đá chắn được sức nổ.",
+   "noi_gap": "Bãi đất trống bị sét đánh nhiều lần.",
+   "nhap": true
+  },
+  {
+   "ma": "q_bau_troi_mr_dong_va_may",
+   "ten": "Bà Đồng Vá Mây",
+   "loai": "thu_dich",
+   "vung": "bau_troi",
+   "he": "quang",
+   "than": "witch",
+   "chi_so": {
+    "mau": 30,
+    "danh": 4,
+    "danh_phep": true,
+    "toc": 0.92,
+    "co": 1.06
+   },
+   "net": [
+    {
+     "ma": "chua_ban",
+     "so": {
+      "ban_kinh": 10,
+      "hoi": 0.08,
+      "nhip": 70
+     }
+    },
+    {
+     "ma": "tang_hinh",
+     "so": {
+      "lau": 50,
+      "nhip": 170
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Kim Khâu Bạc",
+    "Mụn Vải Trắng"
+   ],
+   "y_tuong": "Đồng bọn vừa rách máu là bà vá lại, xong thì mờ mất. Để ý dải hạt xanh nối từ bà sang con được chữa, lần theo đầu dải mà đánh trúng một nhát để cắt ngang.",
+   "diem_yeu": "Đứng khựng khi niệm, trúng một đòn là hỏng phép. Một mình thì chẳng chữa được cho ai.",
+   "noi_gap": "Lẫn giữa các toán quái trên cao nguyên gió.",
+   "nhap": true
+  },
+  {
+   "ma": "q_bau_troi_mr_quat_dinh_deo",
+   "ten": "Phu Quạt Đỉnh Đèo",
+   "loai": "thu_dich",
+   "vung": "bau_troi",
+   "he": "loi",
+   "than": "vindicator",
+   "chi_so": {
+    "mau": 34,
+    "danh": 7,
+    "danh_phep": false,
+    "toc": 1.02,
+    "co": 1.12
+   },
+   "net": [
+    {
+     "ma": "day_lui",
+     "so": {
+      "luc": 1.4,
+      "nhip": 90
+     }
+    },
+    {
+     "ma": "lao_toi",
+     "so": {
+      "tam": 12,
+      "luc": 1.1,
+      "nhip": 130
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "D9D2B0"
+    },
+    "MAINHAND": {
+     "mon": "stick"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Nan Quạt Gãy",
+    "Khăn Đèo Bạc Phếch"
+   ],
+   "y_tuong": "Cú húc rồi cú quạt của nó đủ hất bạn rơi khỏi mép núi. Đừng bao giờ đứng quay lưng ra vực: đổi chỗ để vách đá ở sau mình, hoặc giơ khiên đỡ trọn cú quạt.",
+   "diem_yeu": "Cả hai đòn đều lấy đà rõ ràng, khiên đỡ được và không bị hất.",
+   "noi_gap": "Đường mòn hẹp men theo vực.",
+   "nhap": true
+  },
+  {
+   "ma": "q_bau_troi_mr_trom_sao",
+   "ten": "Đứa Ở Trộm Sao",
+   "loai": "thu_dich",
+   "vung": "bau_troi",
+   "he": "tich",
+   "than": "vex",
+   "chi_so": {
+    "mau": 26,
+    "danh": 4,
+    "danh_phep": false,
+    "toc": 1.15,
+    "co": 0.9
+   },
+   "net": [
+    {
+     "ma": "cap_do",
+     "so": {
+      "so": 4,
+      "toc": 0.4
+     }
+    },
+    {
+     "ma": "tang_hinh",
+     "so": {
+      "lau": 40,
+      "nhip": 200
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "hiem",
+   "gio": "dem",
+   "thuong": {
+    "tro_canh": 2
+   },
+   "chien_loi_pham": [
+    "Vụn Sao Trong Tay Áo",
+    "Túi Vải Thủng"
+   ],
+   "y_tuong": "Nó rình túi bạn, chạm được là ôm đồ bay mất, thỉnh thoảng lại mờ đi. Giơ khiên khi người nó lấp lánh. Mất rồi thì bám theo quầng sáng và hạ nó trong nửa phút.",
+   "diem_yeu": "Đỡ được cú chạm là giữ được đồ, máu nó rất mỏng.",
+   "noi_gap": "Trời đêm quang trên đỉnh cao.",
+   "nhap": true
+  },
+  {
+   "ma": "q_bau_troi_mr_ung_ba_bong",
+   "ten": "Ưng Sấm Ba Bóng",
+   "loai": "tinh_anh",
+   "vung": "bau_troi",
+   "he": "loi",
+   "than": "phantom",
+   "chi_so": {
+    "mau": 90,
+    "danh": 9,
+    "danh_phep": false,
+    "toc": 1.05,
+    "co": 1.7
+   },
+   "net": [
+    {
+     "ma": "nem_vat",
+     "so": {
+      "tam": 16,
+      "st": 7,
+      "nhip": 80
+     }
+    },
+    {
+     "ma": "phan_than",
+     "so": {
+      "so": 3,
+      "mau": 0.25
+     }
+    },
+    {
+     "ma": "tang_hinh",
+     "so": {
+      "lau": 45,
+      "nhip": 220
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Lông Ưng Ba Sắc",
+    "Trứng Đá Lôi"
+   ],
+   "y_tuong": "Nó ném đá sấm từ trên cao, còn nửa máu thì tách thêm ba bóng con. Canh cung ngay từ đầu, chừa đòn mạnh để dứt nó trong khoảnh khắc đang tách, không kịp thì dọn từng bóng.",
+   "diem_yeu": "Bóng con máu rất mỏng, vài mũi tên là rụng, trúng tên khi đang mờ thì hiện hình.",
+   "noi_gap": "Lượn quanh mỏm đá cao nhất vùng.",
+   "nhap": true
+  },
+  {
+   "ma": "q_bau_troi_mr_phap_chuong_gio",
+   "ten": "Hộ Pháp Chuông Gió",
+   "loai": "tinh_anh",
+   "vung": "bau_troi",
+   "he": "quang",
+   "than": "wither_skeleton",
+   "chi_so": {
+    "mau": 104,
+    "danh": 10,
+    "danh_phep": false,
+    "toc": 0.93,
+    "co": 1.4
+   },
+   "net": [
+    {
+     "ma": "canh_giu",
+     "so": {
+      "ban_kinh": 10,
+      "hoi": 0.035
+     }
+    },
+    {
+     "ma": "keo_gan",
+     "so": {
+      "tam": 10,
+      "luc": 0.8,
+      "nhip": 150
+     }
+    },
+    {
+     "ma": "yeu_lung",
+     "so": {
+      "chiu": 0.2,
+      "lung": 1.8
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "golden_helmet"
+    },
+    "CHEST": {
+     "mon": "golden_chestplate"
+    },
+    "MAINHAND": {
+     "mon": "golden_axe"
+    }
+   },
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Quả Lắc Đồng",
+    "Dải Phướn Phai"
+   ],
+   "y_tuong": "Nó giữ gác chuông, lôi ai đứng xa vào và đánh trước mặt gần như không xước. Bám trong tầm canh đừng để nó về hồi máu, đợi nó khựng thì vòng ra sau lưng.",
+   "diem_yeu": "Mỗi lần đứng khựng để rung chuông, lưng hở hoàn toàn.",
+   "noi_gap": "Gác chuông đá trơ trọi giữa mây.",
+   "nhap": true
+  },
+  {
+   "ma": "q_bien_sau_mr_thuy_binh_loi_hang",
+   "ten": "Thuỷ Binh Lội Hàng",
+   "loai": "thu_dich",
+   "vung": "bien_sau",
+   "he": "trieu",
+   "than": "drowned",
+   "chi_so": {
+    "mau": 30,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 1.06,
+    "co": 1.04
+   },
+   "net": [
+    {
+     "ma": "manh_mua",
+     "so": {
+      "gay": 0.55,
+      "hoi": 0.02
+     }
+    },
+    {
+     "ma": "theo_dan",
+     "so": {
+      "ban_kinh": 11,
+      "gay": 0.07
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "chainmail_helmet"
+    },
+    "FEET": {
+     "mon": "leather_boots",
+     "nhuom": "1B4F72"
+    }
+   },
+   "do_hiem": "thuong",
+   "gio": "dem",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Thẻ Thuỷ Binh",
+    "Xà Cạp Ngâm Nước"
+   ],
+   "y_tuong": "Cả hàng lội cùng nhau dưới nước thì vừa đánh đau vừa tự liền da. Đừng lao xuống giữa bọn chúng: lên bờ hay sàn khô, nhử từng tên rời nước rời hàng rồi mới đánh.",
+   "diem_yeu": "Lên cạn và đứng lẻ thì chỉ là lính thường.",
+   "noi_gap": "Mép rạn ngập nông quanh xác tàu, ban đêm.",
+   "nhap": true
+  },
+  {
+   "ma": "q_bien_sau_mr_bach_tuoc_bam_got",
+   "ten": "Bạch Tuộc Bám Gót",
+   "loai": "thu_dich",
+   "vung": "bien_sau",
+   "he": "huyet",
+   "than": "cave_spider",
+   "chi_so": {
+    "mau": 28,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.12,
+    "co": 1.2
+   },
+   "net": [
+    {
+     "ma": "rinh_sau",
+     "so": {
+      "gay": 0.9,
+      "tam": 13
+     }
+    },
+    {
+     "ma": "hut_mau",
+     "so": {
+      "phan": 0.7
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Giác Mút Tím",
+    "Túi Mực Cạn"
+   ],
+   "y_tuong": "Nó bò theo sau lưng, vồ một phát đau rồi hút luôn máu đó. Luôn xoay mặt về phía nó: nghe tiếng thở sát gáy thì quay lại ngay cho nó vồ hụt rồi đánh trả.",
+   "diem_yeu": "Vồ hụt thì khựng khá lâu, bị nhìn thì không dám tới gần.",
+   "noi_gap": "Khoang tối trong lòng tàu đắm.",
+   "nhap": true
+  },
+  {
+   "ma": "q_bien_sau_mr_vong_niu_chan",
+   "ten": "Vong Đắm Níu Chân",
+   "loai": "thu_dich",
+   "vung": "bien_sau",
+   "he": "suong",
+   "than": "stray",
+   "chi_so": {
+    "mau": 30,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 0.98,
+    "co": 1.06
+   },
+   "net": [
+    {
+     "ma": "keo_gan",
+     "so": {
+      "tam": 13,
+      "luc": 1.1,
+      "nhip": 120
+     }
+    },
+    {
+     "ma": "so_sang",
+     "so": {
+      "muc": 11,
+      "chiu": 1.5
+     }
+    }
+   ],
+   "mac": {
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "5D8AA8"
+    },
+    "LEGS": {
+     "mon": "leather_leggings",
+     "nhuom": "34495E"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "dem",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Neo Con",
+    "Vạt Áo Đóng Muối"
+   ],
+   "y_tuong": "Đứng trong chỗ tối nó quăng dây níu chân lôi bạn về phía mình. Mang theo đèn mà đặt xuống: chỗ sáng nó không dám đứng và yếu đi, còn khi dây đã hiện thì nấp sau cột đá.",
+   "diem_yeu": "Sợ ánh đèn, bị soi là lùi và chịu đòn nặng hơn.",
+   "noi_gap": "Gờ đá tối sát vùng nước đen, ban đêm.",
+   "nhap": true
+  },
+  {
+   "ma": "q_bien_sau_mr_ke_da_ngam",
+   "ten": "Thợ Kè Đá Ngầm",
+   "loai": "thu_dich",
+   "vung": "bien_sau",
+   "he": "gai",
+   "than": "vindicator",
+   "chi_so": {
+    "mau": 34,
+    "danh": 7,
+    "danh_phep": false,
+    "toc": 0.97,
+    "co": 1.14
+   },
+   "net": [
+    {
+     "ma": "dung_tuong",
+     "so": {
+      "dai": 4,
+      "lau": 120,
+      "nhip": 200
+     }
+    },
+    {
+     "ma": "day_lui",
+     "so": {
+      "luc": 1.3,
+      "nhip": 80
+     }
+    }
+   ],
+   "mac": {
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "707B7C"
+    },
+    "MAINHAND": {
+     "mon": "stone_pickaxe"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Đá Kè Bám Rong",
+    "Dây Dọi Chì"
+   ],
+   "y_tuong": "Nó xây kè ngay sau lưng rồi quật cho bạn đập vào đó, hết đường giãn ra. Thấy vệt báo thì dịch sang ngang, lúc nó gầm thì giơ khiên hoặc bước khỏi tầm tay.",
+   "diem_yeu": "Đoạn kè ngắn và tự sập, vòng qua đầu kè là thoát.",
+   "noi_gap": "Chân đập đá chắn sóng đã chìm.",
+   "nhap": true
+  },
+  {
+   "ma": "q_bien_sau_mr_boc_trung_sua",
+   "ten": "Bọc Trứng Sứa Lửa",
+   "loai": "thu_dich",
+   "vung": "bien_sau",
+   "he": "tro",
+   "than": "slime",
+   "chi_so": {
+    "mau": 30,
+    "danh": 4,
+    "danh_phep": false,
+    "toc": 0.9,
+    "co": 1.25
+   },
+   "net": [
+    {
+     "ma": "phan_than",
+     "so": {
+      "so": 3,
+      "mau": 0.25
+     }
+    },
+    {
+     "ma": "no_khi_chet",
+     "so": {
+      "ban_kinh": 2.5,
+      "st": 6,
+      "cho": 30
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Màng Sứa Cháy",
+    "Hạt Trứng Đỏ"
+   ],
+   "y_tuong": "Còn nửa máu nó vỡ ra mấy bọc con, bọc nào chết cũng nổ. Đánh giáp mặt là ăn nổ dây chuyền: bắn cung từ xa, hoặc dứt một nhát thật nặng trước khi nó kịp vỡ.",
+   "diem_yeu": "Di chuyển chậm, chớp lâu rồi mới nổ.",
+   "noi_gap": "Trôi lập lờ trên bãi cạn ấm.",
+   "nhap": true
+  },
+  {
+   "ma": "q_bien_sau_mr_cua_mot_ngoc",
+   "ten": "Cua Mượn Hồn Mót Ngọc",
+   "loai": "thu_dich",
+   "vung": "bien_sau",
+   "he": "quang",
+   "than": "spider",
+   "chi_so": {
+    "mau": 34,
+    "danh": 4,
+    "danh_phep": false,
+    "toc": 1.05,
+    "co": 0.85
+   },
+   "net": [
+    {
+     "ma": "giap_truoc",
+     "so": {
+      "chiu": 0.2,
+      "goc": 80
+     }
+    },
+    {
+     "ma": "cap_do",
+     "so": {
+      "so": 3,
+      "toc": 0.3
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 2
+   },
+   "chien_loi_pham": [
+    "Ngọc Trai Méo",
+    "Vỏ Ốc Đi Mượn"
+   ],
+   "y_tuong": "Vỏ trước cứng gần như không đánh thủng, mà nó chỉ chực kẹp đồ trong túi. Đừng để nó chạm; nếu nó cắp được thì đó là lúc nó quay lưng chạy, đuổi theo mà bổ từ phía sau.",
+   "diem_yeu": "Phía sau mềm, khi chạy trốn là phơi hết ra.",
+   "noi_gap": "Bãi cát có vỏ trai vỡ.",
+   "nhap": true
+  },
+  {
+   "ma": "q_bien_sau_mr_thuy_tuong_gay_cheo",
+   "ten": "Thuỷ Tướng Gãy Chèo",
+   "loai": "tinh_anh",
+   "vung": "bien_sau",
+   "he": "loi",
+   "than": "drowned",
+   "chi_so": {
+    "mau": 100,
+    "danh": 10,
+    "danh_phep": false,
+    "toc": 1.0,
+    "co": 1.45
+   },
+   "net": [
+    {
+     "ma": "nem_vat",
+     "so": {
+      "tam": 14,
+      "st": 8,
+      "nhip": 100
+     }
+    },
+    {
+     "ma": "lao_toi",
+     "so": {
+      "tam": 11,
+      "luc": 1.2,
+      "nhip": 120
+     }
+    },
+    {
+     "ma": "yeu_lung",
+     "so": {
+      "chiu": 0.25,
+      "lung": 1.6
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "iron_helmet"
+    },
+    "CHEST": {
+     "mon": "chainmail_chestplate"
+    },
+    "MAINHAND": {
+     "mon": "iron_axe"
+    }
+   },
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Mái Chèo Gãy Bọc Đồng",
+    "Hổ Phù Đóng Hà"
+   ],
+   "y_tuong": "Xa thì hắn ném đá ngầm, vừa tầm thì xốc tới, trước mặt lại chịu đòn rất giỏi. Ra khỏi vòng rơi, nhử hắn lao trượt vào vách rồi chạy ra sau lưng trút đòn.",
+   "diem_yeu": "Lao đụng vật cản là đứng trơ, lưng không được giáp che.",
+   "noi_gap": "Boong tàu chiến nằm nghiêng dưới đáy.",
+   "nhap": true
+  },
+  {
+   "ma": "q_bien_sau_mr_ba_tu_ca_ong",
+   "ten": "Bà Từ Miếu Cá Ông",
+   "loai": "tinh_anh",
+   "vung": "bien_sau",
+   "he": "quang",
+   "than": "witch",
+   "chi_so": {
+    "mau": 86,
+    "danh": 6,
+    "danh_phep": true,
+    "toc": 0.9,
+    "co": 1.3
+   },
+   "net": [
+    {
+     "ma": "canh_giu",
+     "so": {
+      "ban_kinh": 11,
+      "hoi": 0.02
+     }
+    },
+    {
+     "ma": "chua_ban",
+     "so": {
+      "ban_kinh": 12,
+      "hoi": 0.1,
+      "nhip": 60
+     }
+    },
+    {
+     "ma": "goi_bay",
+     "so": {
+      "so": 2,
+      "nhip": 600,
+      "mau": 0.5
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Lư Hương Vỏ Sò",
+    "Sắc Phong Ướt"
+   ],
+   "y_tuong": "Bà giữ miếu, chữa cho quái đứng gần, đau quá thì gọi thêm hai bóng bà từ biết chữa cho nhau. Canh lúc bà niệm mà bắn trúng để cắt, đã gọi bóng ra thì hạ bà thật trước.",
+   "diem_yeu": "Niệm chữa thì đứng yên, một mũi tên là đứt phép.",
+   "noi_gap": "Miếu đá thờ cá voi trên đảo ngầm.",
+   "nhap": true
+  },
+  {
+   "ma": "q_co_may_mr_nhen_do_nhua",
+   "ten": "Nhện Đổ Nhựa Thông",
+   "loai": "thu_dich",
+   "vung": "co_may",
+   "he": "tro",
+   "than": "spider",
+   "chi_so": {
+    "mau": 32,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 1.04,
+    "co": 1.16
+   },
+   "net": [
+    {
+     "ma": "de_vung",
+     "so": {
+      "ban_kinh": 2.5,
+      "st": 3,
+      "lau": 120
+     }
+    },
+    {
+     "ma": "dung_tuong",
+     "so": {
+      "dai": 3,
+      "lau": 90,
+      "nhip": 180
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "thuong",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Thùng Nhựa Móp",
+    "Vòi Rót Đồng"
+   ],
+   "y_tuong": "Đường nó bò qua đọng nhựa nóng, lại còn kéo tường chặn lối sau, sàn đứng được cứ hẹp dần. Đánh sớm ở chỗ rộng, vừa đánh vừa đi vòng, đừng đứng một góc mà chờ.",
+   "diem_yeu": "Máu không dày, bị ép đánh ngay từ đầu thì chưa kịp rải đầy sàn.",
+   "noi_gap": "Xưởng nấu nhựa của Miền Thắp Đêm.",
+   "nhap": true
+  },
+  {
+   "ma": "q_co_may_mr_pit_tong",
+   "ten": "Pít Tông Biết Đi",
+   "loai": "thu_dich",
+   "vung": "co_may",
+   "he": "gai",
+   "than": "husk",
+   "chi_so": {
+    "mau": 34,
+    "danh": 7,
+    "danh_phep": false,
+    "toc": 0.9,
+    "co": 1.2
+   },
+   "net": [
+    {
+     "ma": "nhay_cao",
+     "so": {
+      "luc": 0.9,
+      "nhip": 120,
+      "ban_kinh": 3
+     }
+    },
+    {
+     "ma": "giap_truoc",
+     "so": {
+      "chiu": 0.3,
+      "goc": 60
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "iron_helmet"
+    },
+    "CHEST": {
+     "mon": "iron_chestplate"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Trục Đẩy Cong",
+    "Vòng Đệm Chai"
+   ],
+   "y_tuong": "Nó dậm như búa máy, mặt trước bọc thép. Vòng đỏ hiện ra thì bước hẳn ra ngoài, đợi nó nện xuống rồi áp vào hông mà đánh trước khi nó xoay lại.",
+   "diem_yeu": "Chỗ dậm đã vẽ sẵn, hông và lưng không có thép.",
+   "noi_gap": "Dây chuyền dập khuôn còn chạy.",
+   "nhap": true
+  },
+  {
+   "ma": "q_co_may_mr_ngam_len",
+   "ten": "Khôi Lỗi Ngắm Lén",
+   "loai": "thu_dich",
+   "vung": "co_may",
+   "he": "tich",
+   "than": "pillager",
+   "chi_so": {
+    "mau": 26,
+    "danh": 7,
+    "danh_phep": false,
+    "toc": 1.02,
+    "co": 1.02
+   },
+   "net": [
+    {
+     "ma": "giu_khoang_cach",
+     "so": {
+      "tu": 8,
+      "den": 14
+     }
+    },
+    {
+     "ma": "tang_hinh",
+     "so": {
+      "lau": 70,
+      "nhip": 190
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "4D4D4D"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Kính Ngắm Nứt",
+    "Lẫy Nỏ"
+   ],
+   "y_tuong": "Bắn xong nó mờ đi và đổi chỗ, bạn không biết mũi sau đến từ đâu. Nấp sau thùng máy, chờ vệt khói dưới chân lộ vị trí rồi mới xông ra đúng hướng đó.",
+   "diem_yeu": "Trúng một đòn là hiện hình, mỏng máu nên áp được là xong.",
+   "noi_gap": "Gác lửng nhìn xuống xưởng.",
+   "nhap": true
+  },
+  {
+   "ma": "q_co_may_mr_kien_van_oc",
+   "ten": "Kiến Thợ Vặn Ốc",
+   "loai": "thu_dich",
+   "vung": "co_may",
+   "he": "loi",
+   "than": "silverfish",
+   "chi_so": {
+    "mau": 20,
+    "danh": 4,
+    "danh_phep": false,
+    "toc": 1.1,
+    "co": 1.3
+   },
+   "net": [
+    {
+     "ma": "chua_ban",
+     "so": {
+      "ban_kinh": 7,
+      "hoi": 0.1,
+      "nhip": 60
+     }
+    },
+    {
+     "ma": "theo_dan",
+     "so": {
+      "ban_kinh": 8,
+      "gay": 0.1
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "thuong",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Ốc Sáu Cạnh",
+    "Cờ Lê Tí Hon"
+   ],
+   "y_tuong": "Cả tổ vừa cắn mạnh theo đàn vừa vặn lại cho nhau, đánh dàn trải thì không con nào chết. Chọn một con mà đánh đến gục, rồi mới sang con kế.",
+   "diem_yeu": "Từng con rất yếu, lùa riêng ra là không ai sửa cho.",
+   "noi_gap": "Kẽ sàn lưới quanh hộp bánh răng.",
+   "nhap": true
+  },
+  {
+   "ma": "q_co_may_mr_phu_lo_ca_dem",
+   "ten": "Phu Lò Ca Đêm",
+   "loai": "thu_dich",
+   "vung": "co_may",
+   "he": "huyet",
+   "than": "zombie",
+   "chi_so": {
+    "mau": 32,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 0.96,
+    "co": 1.12
+   },
+   "net": [
+    {
+     "ma": "manh_dem",
+     "so": {
+      "gay": 0.55,
+      "toc": 0.25
+     }
+    },
+    {
+     "ma": "hut_mau",
+     "so": {
+      "phan": 0.6
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "3B3B3B"
+    },
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "8B2500"
+    },
+    "MAINHAND": {
+     "mon": "iron_pickaxe"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Thẻ Chấm Công",
+    "Găng Lò Rách"
+   ],
+   "y_tuong": "Trời tối là hắn vào ca: nhanh hơn, đau hơn, đánh trúng còn lấy lại máu. Ban đêm thì thủ khiên, chém một nhát rồi lùi; muốn đánh thoải mái thì đợi sáng.",
+   "diem_yeu": "Ban ngày chậm và hiền tay hơn nhiều, khiên chặn luôn phần hồi máu.",
+   "noi_gap": "Cửa lò đúc của Miền Thắp Đêm.",
+   "nhap": true
+  },
+  {
+   "ma": "q_co_may_mr_chuot_cot_ngam_kip",
+   "ten": "Chuột Cót Ngậm Kíp",
+   "loai": "thu_dich",
+   "vung": "co_may",
+   "he": "tro",
+   "than": "endermite",
+   "chi_so": {
+    "mau": 22,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.2,
+    "co": 1.7
+   },
+   "net": [
+    {
+     "ma": "rinh_sau",
+     "so": {
+      "gay": 0.6,
+      "tam": 10
+     }
+    },
+    {
+     "ma": "no_khi_chet",
+     "so": {
+      "ban_kinh": 3,
+      "st": 10,
+      "cho": 24
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 2
+   },
+   "chien_loi_pham": [
+    "Chìa Lên Cót",
+    "Kíp Đồng Xịt"
+   ],
+   "y_tuong": "Bé tí, chỉ lẻn tới khi bạn quay đi và mang kíp nổ trong mồm. Nhìn thẳng vào nó thì nó đứng im cho bạn chọn chỗ đánh, hạ xong đá lùi ra ngay.",
+   "diem_yeu": "Bị nhìn là khựng, một hai đòn là gục.",
+   "noi_gap": "Gầm băng chuyền chất đầy phế liệu.",
+   "nhap": true
+  },
+  {
+   "ma": "q_co_may_mr_cai_can_cau",
+   "ten": "Cai Cần Cẩu",
+   "loai": "tinh_anh",
+   "vung": "co_may",
+   "he": "loi",
+   "than": "piglin_brute",
+   "chi_so": {
+    "mau": 108,
+    "danh": 11,
+    "danh_phep": false,
+    "toc": 0.92,
+    "co": 1.35
+   },
+   "net": [
+    {
+     "ma": "keo_gan",
+     "so": {
+      "tam": 14,
+      "luc": 1.2,
+      "nhip": 130
+     }
+    },
+    {
+     "ma": "nhay_cao",
+     "so": {
+      "luc": 1.0,
+      "nhip": 140,
+      "ban_kinh": 3.5
+     }
+    },
+    {
+     "ma": "yeu_lung",
+     "so": {
+      "chiu": 0.3,
+      "lung": 1.7
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "golden_helmet"
+    },
+    "CHEST": {
+     "mon": "iron_chestplate"
+    },
+    "MAINHAND": {
+     "mon": "iron_axe"
+    }
+   },
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Móc Cẩu Mạ Vàng",
+    "Còi Đổi Ca"
+   ],
+   "y_tuong": "Hắn cẩu người ở xa về sát chân rồi nện xuống. Cột máy là chỗ trốn khỏi dây, bị kéo tới nơi thì chạy ngay khỏi vòng đỏ, nện xong hãy lách ra sau lưng.",
+   "diem_yeu": "Sau cú nện và cú đánh hắn chậm xoay, đòn sau lưng ăn rất sâu.",
+   "noi_gap": "Bãi bốc hàng dưới giàn cẩu.",
+   "nhap": true
+  },
+  {
+   "ma": "q_co_may_mr_xe_ui_dut_phanh",
+   "ten": "Xe Ủi Đứt Phanh",
+   "loai": "tinh_anh",
+   "vung": "co_may",
+   "he": "tro",
+   "than": "zoglin",
+   "chi_so": {
+    "mau": 112,
+    "danh": 11,
+    "danh_phep": false,
+    "toc": 0.96,
+    "co": 1.3
+   },
+   "net": [
+    {
+     "ma": "lao_toi",
+     "so": {
+      "tam": 14,
+      "luc": 1.4,
+      "nhip": 90
+     }
+    },
+    {
+     "ma": "giap_truoc",
+     "so": {
+      "chiu": 0.2,
+      "goc": 65
+     }
+    },
+    {
+     "ma": "de_vung",
+     "so": {
+      "ban_kinh": 2,
+      "st": 3,
+      "lau": 80
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Lưỡi Gạt Mẻ",
+    "Má Phanh Cháy"
+   ],
+   "y_tuong": "Nó húc liên tục, đầu bọc thép và để lại dầu cháy phía sau. Đứng trước tường máy làm mồi, né sang bên cho nó đâm vào, đánh hông lúc choáng và đừng giẫm vào vệt dầu.",
+   "diem_yeu": "Đâm tường thì đứng choáng gấp đôi, thân sau không có thép.",
+   "noi_gap": "Đường ray chở quặng cụt đầu.",
+   "nhap": true
+  },
+  {
+   "ma": "q_long_dat_mr_phu_nem_than_so_nen",
+   "ten": "Phu Ném Than Sợ Nến",
+   "loai": "thu_dich",
+   "vung": "long_dat",
+   "he": "tro",
+   "than": "zombie",
+   "chi_so": {
+    "mau": 28,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 0.95,
+    "co": 1.0
+   },
+   "net": [
+    {
+     "ma": "nem_vat",
+     "so": {
+      "tam": 13,
+      "st": 5,
+      "nhip": 80
+     }
+    },
+    {
+     "ma": "so_sang",
+     "so": {
+      "muc": 9,
+      "chiu": 1.6
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "2B2B2B"
+    },
+    "MAINHAND": {
+     "mon": "coal"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Cục Than Còn Ấm",
+    "Khăn Bịt Mắt Bồ Hóng"
+   ],
+   "y_tuong": "Nó đứng trong bóng tối lia từng tảng than xuống chỗ bạn. Cắm đuốc lấn dần về phía nó thì nó phải bỏ chỗ nấp, lại còn ăn đòn đau hơn hẳn.",
+   "diem_yeu": "Ở chỗ sáng nó lùi và chịu đòn nặng; đứng sát chân thì nó không ném được.",
+   "noi_gap": "Ngách than cụt, nơi đuốc cũ đã tắt từ lâu.",
+   "nhap": true
+  },
+  {
+   "ma": "q_long_dat_mr_phu_cong_kip_no",
+   "ten": "Phu Cõng Kíp Nổ",
+   "loai": "thu_dich",
+   "vung": "long_dat",
+   "he": "loi",
+   "than": "zombie",
+   "chi_so": {
+    "mau": 30,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.0,
+    "co": 1.08
+   },
+   "net": [
+    {
+     "ma": "keo_gan",
+     "so": {
+      "tam": 11,
+      "luc": 0.9,
+      "nhip": 140
+     }
+    },
+    {
+     "ma": "no_khi_chet",
+     "so": {
+      "ban_kinh": 3.5,
+      "st": 9,
+      "cho": 28
+     }
+    }
+   ],
+   "mac": {
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "7A2E1E"
+    },
+    "OFFHAND": {
+     "mon": "tnt"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Ngòi Kíp Ám Khói",
+    "Gùi Kíp Rỗng"
+   ],
+   "y_tuong": "Sợi dây giăng ra là nó sắp lôi bạn vào lòng, mà trên lưng nó còn nguyên gùi kíp. Nép sau cột đá khi dây căng, chém nhát cuối rồi chạy khỏi vòng đỏ.",
+   "diem_yeu": "Dây không kéo được qua vật cản, và gùi kíp chỉ nổ sau một nhịp nhấp nháy.",
+   "noi_gap": "Đoạn lò có đường ray gãy và thùng gỗ vỡ.",
+   "nhap": true
+  },
+  {
+   "ma": "q_long_dat_mr_nhen_deo_gay",
+   "ten": "Nhện Đeo Gáy",
+   "loai": "thu_dich",
+   "vung": "long_dat",
+   "he": "huyet",
+   "than": "spider",
+   "chi_so": {
+    "mau": 26,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.12,
+    "co": 0.92
+   },
+   "net": [
+    {
+     "ma": "rinh_sau",
+     "so": {
+      "gay": 1.0,
+      "tam": 11
+     }
+    },
+    {
+     "ma": "hut_mau",
+     "so": {
+      "phan": 0.6
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "thuong",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Râu Nhện Dính Máu"
+   ],
+   "y_tuong": "Lúc bạn mải đào hay mải đánh con khác thì nó bò tới gáy, cắn một miếng đau rồi no lại. Tựa lưng vào vách mà đánh, nghe tiếng rít là quay ngay.",
+   "diem_yeu": "Bị nhìn thẳng thì nó đứng im; vồ hụt người đang đối mặt thì khựng rất lâu.",
+   "noi_gap": "Hầm đào dở còn nhiều hốc hở sau lưng.",
+   "nhap": true
+  },
+  {
+   "ma": "q_long_dat_mr_cai_chuong_doi_ca",
+   "ten": "Cai Chuông Đổi Ca",
+   "loai": "thu_dich",
+   "vung": "long_dat",
+   "he": "gai",
+   "than": "zombie_villager",
+   "chi_so": {
+    "mau": 32,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 0.92,
+    "co": 1.05
+   },
+   "net": [
+    {
+     "ma": "canh_giu",
+     "so": {
+      "ban_kinh": 9,
+      "hoi": 0.03
+     }
+    },
+    {
+     "ma": "goi_bay",
+     "so": {
+      "so": 3,
+      "nhip": 600,
+      "mau": 0.65
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "golden_helmet"
+    },
+    "MAINHAND": {
+     "mon": "bell"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Dùi Chuông Đổi Ca",
+    "Sổ Chấm Công Mốc"
+   ],
+   "y_tuong": "Mới mất hơn một phần ba máu là ông ta đứng lại rung chuông gọi cả ca dậy. Để dành đòn mạnh nhất cho đúng lúc ấy và đừng bỏ lửng, vì lui ra là ông ta về chỗ liền da.",
+   "diem_yeu": "Đang rung chuông thì đứng yên một chỗ; hạ được lúc đó là không ai tới.",
+   "noi_gap": "Lán nghỉ dưới hầm, cạnh chiếc chuông treo đã xanh rỉ.",
+   "nhap": true
+  },
+  {
+   "ma": "q_long_dat_mr_bo_xuong_gui_da",
+   "ten": "Bộ Xương Gùi Đá",
+   "loai": "thu_dich",
+   "vung": "long_dat",
+   "he": "tich",
+   "than": "skeleton",
+   "chi_so": {
+    "mau": 30,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 0.9,
+    "co": 1.05
+   },
+   "net": [
+    {
+     "ma": "nem_vat",
+     "so": {
+      "tam": 14,
+      "st": 6,
+      "nhip": 90
+     }
+    },
+    {
+     "ma": "phan_than",
+     "so": {
+      "so": 2,
+      "mau": 0.45
+     }
+    }
+   ],
+   "mac": {
+    "MAINHAND": {
+     "mon": "stone_pickaxe"
+    },
+    "CHEST": {
+     "mon": "chainmail_chestplate"
+    }
+   },
+   "do_hiem": "thuong",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Đá Gùi Đẽo Dở"
+   ],
+   "y_tuong": "Ở xa nó cứ lấy đá trong gùi mà quăng, nên phải lao thẳng vào sát chân. Đánh đến gần nửa máu thì dồn một mạch cho gục, chần chừ là đống xương tách làm đôi.",
+   "diem_yeu": "Sát người thì không ném được; dứt điểm lúc nó đang phồng là khỏi có con nhỏ.",
+   "noi_gap": "Bãi đá thải rộng dưới các hang lớn.",
+   "nhap": true
+  },
+  {
+   "ma": "q_long_dat_mr_tho_ca_lung_tran",
+   "ten": "Thợ Cả Lưng Trần",
+   "loai": "tinh_anh",
+   "vung": "long_dat",
+   "he": "gai",
+   "than": "zombie",
+   "chi_so": {
+    "mau": 80,
+    "danh": 9,
+    "danh_phep": false,
+    "toc": 0.92,
+    "co": 1.38
+   },
+   "net": [
+    {
+     "ma": "yeu_lung",
+     "so": {
+      "chiu": 0.12,
+      "lung": 1.8
+     }
+    },
+    {
+     "ma": "day_lui",
+     "so": {
+      "luc": 1.2,
+      "nhip": 110
+     }
+    },
+    {
+     "ma": "de_vung",
+     "so": {
+      "ban_kinh": 2,
+      "st": 3,
+      "lau": 90
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "iron_helmet"
+    },
+    "MAINHAND": {
+     "mon": "iron_pickaxe"
+    }
+   },
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Búa Ký Của Thợ Cả",
+    "Đai Lưng Da Sờn"
+   ],
+   "y_tuong": "Ngực hắn chai như đá, tấm lưng mới là chỗ ăn đòn. Chọn khoảng hang rộng, dụ hắn quật hụt hoặc đỡ lấy một cú, rồi vòng ra sau lúc hắn chưa kịp xoay, tránh giẫm lại vệt mạt đá.",
+   "diem_yeu": "Sau cú đánh trúng và thỉnh thoảng hắn đứng khựng không xoay được.",
+   "noi_gap": "Gian hầm chính, nơi còn cột chống to nhất.",
+   "nhap": true
+  },
+  {
+   "ma": "q_long_dat_mr_ba_lang_ham_toi",
+   "ten": "Bà Lang Hầm Tối",
+   "loai": "tinh_anh",
+   "vung": "long_dat",
+   "he": "suong",
+   "than": "witch",
+   "chi_so": {
+    "mau": 74,
+    "danh": 9,
+    "danh_phep": false,
+    "toc": 0.98,
+    "co": 1.2
+   },
+   "net": [
+    {
+     "ma": "chua_ban",
+     "so": {
+      "ban_kinh": 10,
+      "hoi": 0.08,
+      "nhip": 70
+     }
+    },
+    {
+     "ma": "dung_tuong",
+     "so": {
+      "dai": 4,
+      "lau": 120,
+      "nhip": 220
+     }
+    },
+    {
+     "ma": "goi_bay",
+     "so": {
+      "so": 1,
+      "nhip": 800,
+      "mau": 0.4
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Gói Rễ Hầm Sao Khô",
+    "Cối Giã Sứt"
+   ],
+   "y_tuong": "Bà ta chắn đường lui bằng vách đá rồi ung dung vá vết thương cho cả bầy, gần kiệt sức còn gọi thêm người. Mang theo cúp, thấy sợi chỉ xanh nối sang con nào thì bắn hay chém bà ta ngay để cắt.",
+   "diem_yeu": "Trúng một đòn giữa lúc đang chữa là hỏng phép; bà ta ngã thì vách đổ theo.",
+   "noi_gap": "Hốc hang ẩm có nấm và hũ thuốc vỡ.",
+   "nhap": true
+  },
+  {
+   "ma": "q_long_dat_mr_ke_doi_den_ngoc",
+   "ten": "Kẻ Đội Đèn Ngọc",
+   "loai": "thu_dich",
+   "vung": "long_dat",
+   "he": "quang",
+   "than": "zombie",
+   "chi_so": {
+    "mau": 36,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.05,
+    "co": 0.95
+   },
+   "net": [
+    {
+     "ma": "cap_do",
+     "so": {
+      "so": 4,
+      "toc": 0.45
+     }
+    },
+    {
+     "ma": "no_khi_chet",
+     "so": {
+      "ban_kinh": 4,
+      "st": 10,
+      "cho": 30
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "lantern"
+    }
+   },
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 4,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Tim Đèn Ngọc Lục",
+    "Quai Đèn Đồng"
+   ],
+   "y_tuong": "Ánh đèn trên đầu nó là kho báu biết chạy: nó cuỗm nguyên liệu rồi chuồn. Đuổi giữ cự ly mà bắn hạ, đừng kè sát, vì gục xuống là chiếc đèn nổ tung.",
+   "diem_yeu": "Đã ôm đồ thì nó chỉ lo chạy, không đánh trả; khiên đỡ được cú cắp.",
+   "noi_gap": "Rất sâu, ở những đường hầm chưa ai đặt đuốc.",
+   "nhap": true
+  },
+  {
+   "ma": "q_nether_mr_linh_heo_ho_trai",
+   "ten": "Lính Heo Hô Trại",
+   "loai": "thu_dich",
+   "vung": "nether",
+   "he": "huyet",
+   "than": "piglin",
+   "chi_so": {
+    "mau": 30,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.0,
+    "co": 1.05
+   },
+   "net": [
+    {
+     "ma": "goi_bay",
+     "so": {
+      "so": 3,
+      "nhip": 500,
+      "mau": 0.7
+     }
+    },
+    {
+     "ma": "theo_dan",
+     "so": {
+      "ban_kinh": 12,
+      "gay": 0.08
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "golden_helmet"
+    },
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "8B1A1A"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Tù Và Răng Lợn"
+   ],
+   "y_tuong": "Chạm vào nó giữa đám đông là tự rước thêm một đám nữa. Chờ nó lạc bầy rồi hãy ra tay, hoặc dồn hết đòn lúc nó đang ngửa cổ hú.",
+   "diem_yeu": "Đứng một mình thì đánh nhẹ; đang hú thì không nhúc nhích.",
+   "noi_gap": "Quanh các trại da căng giữa rừng đỏ thẫm.",
+   "nhap": true
+  },
+  {
+   "ma": "q_nether_mr_cot_than_hai_nhip",
+   "ten": "Cốt Than Hai Nhịp",
+   "loai": "thu_dich",
+   "vung": "nether",
+   "he": "tro",
+   "than": "wither_skeleton",
+   "chi_so": {
+    "mau": 34,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 0.96,
+    "co": 1.05
+   },
+   "net": [
+    {
+     "ma": "nem_vat",
+     "so": {
+      "tam": 14,
+      "st": 6,
+      "nhip": 90
+     }
+    },
+    {
+     "ma": "nhay_cao",
+     "so": {
+      "luc": 0.9,
+      "nhip": 130,
+      "ban_kinh": 3
+     }
+    }
+   ],
+   "mac": {
+    "MAINHAND": {
+     "mon": "blaze_rod"
+    },
+    "HEAD": {
+     "mon": "chainmail_helmet"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Ống Than Rỗng",
+    "Đốt Xương Nung"
+   ],
+   "y_tuong": "Xa thì nó quăng than, rồi bất ngờ nhảy bổ xuống đúng chỗ bạn né. Đọc hai cái vòng dưới chân và đừng bao giờ lùi theo cùng một nhịp.",
+   "diem_yeu": "Lúc vừa giậm đất xong nó đứng trơ, đó là khoảng trống để chém.",
+   "noi_gap": "Bãi tro xám giữa các cột bazan.",
+   "nhap": true
+  },
+  {
+   "ma": "q_nether_mr_ke_moc_den_hoa_nguc",
+   "ten": "Kẻ Móc Đèn Hỏa Ngục",
+   "loai": "thu_dich",
+   "vung": "nether",
+   "he": "tich",
+   "than": "enderman",
+   "chi_so": {
+    "mau": 44,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 1.0,
+    "co": 1.02
+   },
+   "net": [
+    {
+     "ma": "keo_gan",
+     "so": {
+      "tam": 12,
+      "luc": 1.0,
+      "nhip": 130
+     }
+    },
+    {
+     "ma": "so_sang",
+     "so": {
+      "muc": 12,
+      "chiu": 1.7
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Móc Sắt Ám Khói",
+    "Bấc Đèn Đen"
+   ],
+   "y_tuong": "Nó ưa đứng ở hốc tối mà móc người lại. Đừng đứng chờ bị lôi vào đó: nép sau cột đá mà tránh dây, cắm đuốc hay đá phát sáng lấn dần tới, ép nó lọt giữa quầng sáng rồi dồn đòn.",
+   "diem_yeu": "Ở nơi sáng nó chịu đòn rất nặng và cứ muốn lùi.",
+   "noi_gap": "Thung lũng cát linh hồn và các khe đá không có dung nham.",
+   "nhap": true
+  },
+  {
+   "ma": "q_nether_mr_cot_nhoi_diem",
+   "ten": "Cốt Nhồi Diêm",
+   "loai": "thu_dich",
+   "vung": "nether",
+   "he": "loi",
+   "than": "skeleton",
+   "chi_so": {
+    "mau": 26,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.05,
+    "co": 1.0
+   },
+   "net": [
+    {
+     "ma": "giu_khoang_cach",
+     "so": {
+      "tu": 6,
+      "den": 12
+     }
+    },
+    {
+     "ma": "no_khi_chet",
+     "so": {
+      "ban_kinh": 4,
+      "st": 11,
+      "cho": 24
+     }
+    }
+   ],
+   "mac": {
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "C9A227"
+    },
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "C9A227"
+    }
+   },
+   "do_hiem": "thuong",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Bột Diêm Vàng"
+   ],
+   "y_tuong": "Bộ xương mặc áo vàng khè này giữ tầm mà bắn, và trong lồng ngực là cả bọc diêm. Đấu cung với nó từ sau vật che là êm nhất, đuổi tới chém thì phải rút chân kịp.",
+   "diem_yeu": "Mọi đòn từ xa đều an toàn trước vụ nổ lúc nó tan.",
+   "noi_gap": "Đồng hoang đá đỏ, đường đi trống trải.",
+   "nhap": true
+  },
+  {
+   "ma": "q_nether_mr_linh_heo_khat_tiet",
+   "ten": "Lính Heo Khát Tiết",
+   "loai": "thu_dich",
+   "vung": "nether",
+   "he": "gai",
+   "than": "piglin",
+   "chi_so": {
+    "mau": 32,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 1.04,
+    "co": 1.12
+   },
+   "net": [
+    {
+     "ma": "hut_mau",
+     "so": {
+      "phan": 0.8
+     }
+    },
+    {
+     "ma": "lao_toi",
+     "so": {
+      "tam": 10,
+      "luc": 1.2,
+      "nhip": 90
+     }
+    }
+   ],
+   "mac": {
+    "MAINHAND": {
+     "mon": "golden_axe"
+    },
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "5A0F0F"
+    }
+   },
+   "do_hiem": "thuong",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Nanh Sứt Nhuộm Đỏ"
+   ],
+   "y_tuong": "Mỗi lần húc trúng là vết thương của nó lại khép miệng. Khiên phải giơ sẵn khi thấy nó cào chân, đỡ được thì nó chẳng uống được giọt nào.",
+   "diem_yeu": "Đỡ hoặc né được cú lao là nó đứng trơ một nhịp, không hồi được gì.",
+   "noi_gap": "Cổng đá đen đổ nát và lối vào pháo đài cũ.",
+   "nhap": true
+  },
+  {
+   "ma": "q_nether_mr_lon_chua_vet_lua",
+   "ten": "Lợn Chúa Vệt Lửa",
+   "loai": "tinh_anh",
+   "vung": "nether",
+   "he": "tro",
+   "than": "hoglin",
+   "chi_so": {
+    "mau": 96,
+    "danh": 10,
+    "danh_phep": false,
+    "toc": 0.95,
+    "co": 1.22
+   },
+   "net": [
+    {
+     "ma": "lao_toi",
+     "so": {
+      "tam": 13,
+      "luc": 1.4,
+      "nhip": 100
+     }
+    },
+    {
+     "ma": "de_vung",
+     "so": {
+      "ban_kinh": 2.5,
+      "st": 3,
+      "lau": 110
+     }
+    },
+    {
+     "ma": "nhay_cao",
+     "so": {
+      "luc": 0.7,
+      "nhip": 160,
+      "ban_kinh": 3.5
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Bờm Cháy Không Tàn",
+    "Móng Chẻ Nung Đỏ"
+   ],
+   "y_tuong": "Nó cày qua đâu là đất ở đó còn đỏ rực. Né ngang hẳn sang bên, tuyệt đối không lùi dọc theo đường húc, và giữ lại một khoảng sạch để chạy khi nó nhún mình.",
+   "diem_yeu": "Cuối đường lao nó khựng lại, hông phơi ra hoàn toàn.",
+   "noi_gap": "Giữa rừng đỏ thẫm, chỗ đất bị cày nát.",
+   "nhap": true
+  },
+  {
+   "ma": "q_nether_mr_vong_me_troi_tro",
+   "ten": "Vong Mẹ Trôi Tro",
+   "loai": "tinh_anh",
+   "vung": "nether",
+   "he": "trieu",
+   "than": "ghast",
+   "chi_so": {
+    "mau": 72,
+    "danh": 9,
+    "danh_phep": true,
+    "toc": 0.9,
+    "co": 1.12
+   },
+   "net": [
+    {
+     "ma": "nem_vat",
+     "so": {
+      "tam": 18,
+      "st": 7,
+      "nhip": 90
+     }
+    },
+    {
+     "ma": "goi_bay",
+     "so": {
+      "so": 1,
+      "nhip": 900,
+      "mau": 0.5
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Lệ Tro Đông Cứng",
+    "Màng Vong Mỏng"
+   ],
+   "y_tuong": "Lửng lơ nhỏ tro xuống đầu người, còn nửa máu thì nó khóc gọi một vong nữa tới. Gom sẵn tên, tỉa dè chừng rồi trút cả loạt khi máu gần chạm vạch giữa.",
+   "diem_yeu": "Hạ được nó giữa lúc đang khóc gọi thì không vong nào tới.",
+   "noi_gap": "Khoảng không rộng trên biển dung nham và đồng cát linh hồn.",
+   "nhap": true
+  },
+  {
+   "ma": "q_nether_mr_ke_om_ruong_chay",
+   "ten": "Kẻ Ôm Rương Cháy",
+   "loai": "thu_dich",
+   "vung": "nether",
+   "he": "quang",
+   "than": "zombified_piglin",
+   "chi_so": {
+    "mau": 40,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 1.1,
+    "co": 0.9
+   },
+   "net": [
+    {
+     "ma": "cap_do",
+     "so": {
+      "so": 5,
+      "toc": 0.4
+     }
+    },
+    {
+     "ma": "tang_hinh",
+     "so": {
+      "lau": 70,
+      "nhip": 140
+     }
+    }
+   ],
+   "mac": {
+    "OFFHAND": {
+     "mon": "chest"
+    },
+    "HEAD": {
+     "mon": "golden_helmet"
+    }
+   },
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 4,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Bản Lề Rương Vàng",
+    "Then Cài Cong"
+   ],
+   "y_tuong": "Nó sán lại, móc túi, ôm rương chạy và chốc chốc lại mờ đi giữa làn khói. Đừng nhìn thân nó, cứ bám theo viền sáng và quét đòn vào đó cho nó hiện nguyên hình.",
+   "diem_yeu": "Ôm đồ thì người nó phát sáng, tàng hình cũng không giấu được viền.",
+   "noi_gap": "Hiếm khi thấy, quanh đám heo xác ở đồng đá đỏ.",
+   "nhap": true
+  },
+  {
+   "ma": "q_nghia_dia_mr_xac_doi_mo_moi",
+   "ten": "Xác Đội Mộ Mới",
+   "loai": "thu_dich",
+   "vung": "nghia_dia",
+   "he": "gai",
+   "than": "zombie",
+   "chi_so": {
+    "mau": 28,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 0.95,
+    "co": 1.02
+   },
+   "net": [
+    {
+     "ma": "don_tho",
+     "so": {
+      "nhip": 170,
+      "tam": 10
+     }
+    },
+    {
+     "ma": "de_vung",
+     "so": {
+      "ban_kinh": 1.8,
+      "st": 2,
+      "lau": 70
+     }
+    }
+   ],
+   "mac": {
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "4A3B2A"
+    }
+   },
+   "do_hiem": "thuong",
+   "gio": "dem",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Nắm Đất Mộ Còn Tơi"
+   ],
+   "y_tuong": "Nó rúc xuống đất, ngoi lên ngay bên chân bạn và để lại vạt đất thối sau mỗi bước. Thấy bụi tung là dời sang cỏ lành, chờ nó nhô hẳn lên mới đánh.",
+   "diem_yeu": "Vừa trồi lên nó đứng yên một lúc.",
+   "noi_gap": "Những nấm mộ mới đắp ở bìa làng.",
+   "nhap": true
+  },
+  {
+   "ma": "q_nghia_dia_mr_cot_go_mo_canh_ba",
+   "ten": "Cốt Gõ Mõ Canh Ba",
+   "loai": "thu_dich",
+   "vung": "nghia_dia",
+   "he": "loi",
+   "than": "skeleton",
+   "chi_so": {
+    "mau": 26,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.0,
+    "co": 1.0
+   },
+   "net": [
+    {
+     "ma": "manh_dem",
+     "so": {
+      "gay": 0.45,
+      "toc": 0.2
+     }
+    },
+    {
+     "ma": "goi_bay",
+     "so": {
+      "so": 2,
+      "nhip": 480,
+      "mau": 0.55
+     }
+    }
+   ],
+   "mac": {
+    "MAINHAND": {
+     "mon": "stick"
+    },
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "3D3D5C"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Mõ Tre Nứt",
+    "Dùi Gõ Mòn"
+   ],
+   "y_tuong": "Đêm xuống nó đánh nhanh tay và còn gõ mõ réo thêm bạn. Đã ra tay thì dứt cho trọn khi máu nó chạm lưng chừng, hoặc lánh đi chờ trời sáng.",
+   "diem_yeu": "Trời sáng thì nó chậm và nhẹ tay; hạ lúc đang gõ là không ai tới.",
+   "noi_gap": "Lối giữa hai hàng bia, rừng sẫm.",
+   "nhap": true
+  },
+  {
+   "ma": "q_nghia_dia_mr_nhen_chang_loi_tao_mo",
+   "ten": "Nhện Chăng Lối Tảo Mộ",
+   "loai": "thu_dich",
+   "vung": "nghia_dia",
+   "he": "tich",
+   "than": "spider",
+   "chi_so": {
+    "mau": 24,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.1,
+    "co": 0.95
+   },
+   "net": [
+    {
+     "ma": "dung_tuong",
+     "so": {
+      "dai": 3,
+      "lau": 90,
+      "nhip": 210
+     }
+    },
+    {
+     "ma": "keo_gan",
+     "so": {
+      "tam": 10,
+      "luc": 0.85,
+      "nhip": 130
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "thuong",
+   "gio": "dem",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Tơ Vương Khói Nhang"
+   ],
+   "y_tuong": "Vệt hạt hiện sau lưng là nó sắp bít lối về, rồi giăng dây lôi bạn lại. Chạy vượt vệt ấy trước khi tường mọc, đứng sau thân cây hay bia mộ cho dây không bắt được.",
+   "diem_yeu": "Tường tan ngay khi nó chết; dây đứt nếu có vật chắn giữa.",
+   "noi_gap": "Lối mòn đi tảo mộ len giữa bụi rậm.",
+   "nhap": true
+  },
+  {
+   "ma": "q_nghia_dia_mr_vong_so_nen_nhang",
+   "ten": "Vong Sợ Nến Nhang",
+   "loai": "thu_dich",
+   "vung": "nghia_dia",
+   "he": "huyet",
+   "than": "zombie",
+   "chi_so": {
+    "mau": 30,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 1.14,
+    "co": 0.96
+   },
+   "net": [
+    {
+     "ma": "so_sang",
+     "so": {
+      "muc": 10,
+      "chiu": 1.8
+     }
+    },
+    {
+     "ma": "hut_mau",
+     "so": {
+      "phan": 0.9
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "E8E4D8"
+    },
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "E8E4D8"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "dem",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Khăn Sô Bạc Màu",
+    "Chân Nhang Tàn"
+   ],
+   "y_tuong": "Trong tối đổi đòn với nó là thiệt, vì nó hút lại gần hết. Thắp đuốc dày quanh chỗ giao chiến trước, chờ nó lỡ bước vào quầng sáng rồi đuổi theo dứt điểm trong lúc nó mải tìm bóng tối.",
+   "diem_yeu": "Đứng chỗ sáng thì da mỏng như giấy và chỉ chực bỏ đi.",
+   "noi_gap": "Quanh những phần mộ không còn ai thắp hương.",
+   "nhap": true
+  },
+  {
+   "ma": "q_nghia_dia_mr_phu_cuom_do_tuy_tang",
+   "ten": "Phu Cuỗm Đồ Tùy Táng",
+   "loai": "thu_dich",
+   "vung": "nghia_dia",
+   "he": "tro",
+   "than": "zombie_villager",
+   "chi_so": {
+    "mau": 30,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.08,
+    "co": 0.94
+   },
+   "net": [
+    {
+     "ma": "yeu_lung",
+     "so": {
+      "chiu": 0.2,
+      "lung": 2.0
+     }
+    },
+    {
+     "ma": "cap_do",
+     "so": {
+      "so": 3,
+      "toc": 0.3
+     }
+    }
+   ],
+   "mac": {
+    "MAINHAND": {
+     "mon": "iron_shovel"
+    },
+    "OFFHAND": {
+     "mon": "golden_apple"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Xẻng Đào Trộm",
+    "Tay Nải Vá Chằng"
+   ],
+   "y_tuong": "Đối mặt thì chém mãi chẳng ăn thua, vậy mà lúc ôm đồ bỏ chạy nó lại chìa cả lưng ra. Thủ sẵn cung hay đôi chân nhanh, đợi nó quay đi mới đánh thật.",
+   "diem_yeu": "Lưng nó ăn đòn gấp đôi, và kẻ đang chạy trốn thì toàn đưa lưng cho bạn.",
+   "noi_gap": "Hố đào dở bên cạnh mộ lớn.",
+   "nhap": true
+  },
+  {
+   "ma": "q_nghia_dia_mr_nguoi_canh_huyet_khong_ten",
+   "ten": "Người Canh Huyệt Không Tên",
+   "loai": "tinh_anh",
+   "vung": "nghia_dia",
+   "he": "suong",
+   "than": "enderman",
+   "chi_so": {
+    "mau": 90,
+    "danh": 10,
+    "danh_phep": false,
+    "toc": 0.95,
+    "co": 1.25
+   },
+   "net": [
+    {
+     "ma": "canh_giu",
+     "so": {
+      "ban_kinh": 10,
+      "hoi": 0.04
+     }
+    },
+    {
+     "ma": "keo_gan",
+     "so": {
+      "tam": 13,
+      "luc": 1.0,
+      "nhip": 140
+     }
+    },
+    {
+     "ma": "manh_dem",
+     "so": {
+      "gay": 0.35,
+      "toc": 0.1
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "hiem",
+   "gio": "dem",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Bài Vị Để Trống",
+    "Sợi Xích Huyệt"
+   ],
+   "y_tuong": "Dụ nó đi quá xa là nó bỏ về huyệt và lành lại như chưa hề bị đụng. Đã đánh thì phải ở lì trong vòng quanh huyệt, thay nhau chém, không cho nó yên quá ba giây.",
+   "diem_yeu": "Không rời huyệt quá mười khối, nên chỗ đánh do bạn dọn trước được.",
+   "noi_gap": "Huyệt đào sẵn chưa có bia, giữa nghĩa địa.",
+   "nhap": true
+  },
+  {
+   "ma": "q_nghia_dia_mr_do_thong_giap_muc",
+   "ten": "Đô Thống Giáp Mục",
+   "loai": "tinh_anh",
+   "vung": "nghia_dia",
+   "he": "trieu",
+   "than": "zombie",
+   "chi_so": {
+    "mau": 92,
+    "danh": 11,
+    "danh_phep": false,
+    "toc": 0.9,
+    "co": 1.42
+   },
+   "net": [
+    {
+     "ma": "giap_truoc",
+     "so": {
+      "chiu": 0.25,
+      "goc": 80
+     }
+    },
+    {
+     "ma": "nhay_cao",
+     "so": {
+      "luc": 0.95,
+      "nhip": 120,
+      "ban_kinh": 3.5
+     }
+    },
+    {
+     "ma": "goi_bay",
+     "so": {
+      "so": 2,
+      "nhip": 800,
+      "mau": 0.4
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "iron_helmet"
+    },
+    "CHEST": {
+     "mon": "iron_chestplate"
+    },
+    "MAINHAND": {
+     "mon": "iron_sword"
+    }
+   },
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Ấn Đô Thống Sứt Góc",
+    "Vảy Giáp Rỉ Xanh"
+   ],
+   "y_tuong": "Tấm giáp ngực nuốt gần hết đòn. Đợi vòng đỏ hiện thì nhảy ra, ông ta vừa chạm đất là lẻn ra sau mà chém, và giữ sức cho lúc ông ta hô quân.",
+   "diem_yeu": "Sau lưng và hai bên hông không có giáp che.",
+   "noi_gap": "Nền đền tử sĩ đổ, cỏ mọc ngang gối.",
+   "nhap": true
+  },
+  {
+   "ma": "q_nghia_dia_mr_nguoi_goi_hon_thoi_nen",
+   "ten": "Người Gọi Hồn Thổi Nến",
+   "loai": "thu_dich",
+   "vung": "nghia_dia",
+   "he": "quang",
+   "than": "witch",
+   "chi_so": {
+    "mau": 34,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 1.02,
+    "co": 0.95
+   },
+   "net": [
+    {
+     "ma": "tang_hinh",
+     "so": {
+      "lau": 90,
+      "nhip": 160
+     }
+    },
+    {
+     "ma": "chua_ban",
+     "so": {
+      "ban_kinh": 11,
+      "hoi": 0.1,
+      "nhip": 60
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "hiem",
+   "gio": "dem",
+   "thuong": {
+    "tro_canh": 4,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Nến Trắng Cháy Nửa",
+    "Chuông Gọi Vía"
+   ],
+   "y_tuong": "Mụ biến mất mà đám quái vẫn cứ lành lặn trở lại. Lần theo sợi chỉ xanh về đầu bên kia rồi chém vào khoảng không ở đó, trúng một nhát là mụ lộ mặt.",
+   "diem_yeu": "Sợi chỉ chữa thương luôn chỉ đúng chỗ mụ đứng.",
+   "noi_gap": "Đêm sương, cạnh những bàn cúng bỏ lại.",
+   "nhap": true
+  },
+  {
+   "ma": "q_nui_bang_mr_ke_vui_minh_duoi_tuyet",
+   "ten": "Kẻ Vùi Mình Dưới Tuyết",
+   "loai": "thu_dich",
+   "vung": "nui_bang",
+   "he": "suong",
+   "than": "stray",
+   "chi_so": {
+    "mau": 28,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.05,
+    "co": 1.0
+   },
+   "net": [
+    {
+     "ma": "don_tho",
+     "so": {
+      "nhip": 180,
+      "tam": 11
+     }
+    },
+    {
+     "ma": "rinh_sau",
+     "so": {
+      "gay": 0.9,
+      "tam": 10
+     }
+    }
+   ],
+   "mac": {
+    "MAINHAND": {
+     "mon": "iron_shovel"
+    },
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "F2F6FA"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Mảnh Vải Liệm Đóng Băng"
+   ],
+   "y_tuong": "Nó lặn dưới tuyết rồi nhè lúc bạn quay đi mà áp tới. Nghe tiếng sột soạt thì xoay người một vòng, mắt đã thấy nó thì nó chẳng dám nhúc nhích.",
+   "diem_yeu": "Bị nhìn thẳng thì đứng như cọc; bụi tuyết báo trước chỗ nó sắp ngoi.",
+   "noi_gap": "Triền tuyết dày không có lấy một gốc cây.",
+   "nhap": true
+  },
+  {
+   "ma": "q_nui_bang_mr_phu_khien_bang_nem_da",
+   "ten": "Phu Khiên Băng Ném Đá",
+   "loai": "thu_dich",
+   "vung": "nui_bang",
+   "he": "gai",
+   "than": "zombie",
+   "chi_so": {
+    "mau": 30,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 0.92,
+    "co": 1.12
+   },
+   "net": [
+    {
+     "ma": "giap_truoc",
+     "so": {
+      "chiu": 0.3,
+      "goc": 70
+     }
+    },
+    {
+     "ma": "nem_vat",
+     "so": {
+      "tam": 13,
+      "st": 5,
+      "nhip": 90
+     }
+    }
+   ],
+   "mac": {
+    "OFFHAND": {
+     "mon": "shield"
+    },
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "9CC9E3"
+    }
+   },
+   "do_hiem": "thuong",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Đai Khiên Cứng Giá"
+   ],
+   "y_tuong": "Đứng xa đấu tên với nó là thua: khiên chắn hết còn đá thì rơi trúng đầu. Chạy zíc zắc vào tận chân nó cho tay ném thành vô dụng, rồi lách ra sau khiên.",
+   "diem_yeu": "Áp sát thì hết ném, hông và lưng không được khiên che.",
+   "noi_gap": "Đèo hẹp có những đống đá xếp sẵn.",
+   "nhap": true
+  },
+  {
+   "ma": "q_nui_bang_mr_nhen_dap_ken_tuyet",
+   "ten": "Nhện Đắp Kén Tuyết",
+   "loai": "thu_dich",
+   "vung": "nui_bang",
+   "he": "huyet",
+   "than": "spider",
+   "chi_so": {
+    "mau": 26,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 1.08,
+    "co": 1.02
+   },
+   "net": [
+    {
+     "ma": "dung_tuong",
+     "so": {
+      "dai": 4,
+      "lau": 110,
+      "nhip": 200
+     }
+    },
+    {
+     "ma": "hut_mau",
+     "so": {
+      "phan": 0.7
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Kén Tuyết Đặc"
+   ],
+   "y_tuong": "Nó xây vách sau lưng để nhốt bạn vào cùng một chỗ với hàm răng đang khát. Đừng quýnh quáng: phá một ô mà ra, hoặc quay khiên lại chịu cho nó đói máu.",
+   "diem_yeu": "Khiên đỡ được thì nó không hồi; hạ nó là vách sụp.",
+   "noi_gap": "Khe đá khuất gió, mạng nhện phủ sương.",
+   "nhap": true
+  },
+  {
+   "ma": "q_nui_bang_mr_xac_u_than_hong",
+   "ten": "Xác Ủ Than Hồng",
+   "loai": "thu_dich",
+   "vung": "nui_bang",
+   "he": "tro",
+   "than": "zombie",
+   "chi_so": {
+    "mau": 28,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.0,
+    "co": 1.06
+   },
+   "net": [
+    {
+     "ma": "manh_dem",
+     "so": {
+      "gay": 0.55,
+      "toc": 0.25
+     }
+    },
+    {
+     "ma": "no_khi_chet",
+     "so": {
+      "ban_kinh": 3.5,
+      "st": 10,
+      "cho": 26
+     }
+    }
+   ],
+   "mac": {
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "C4551F"
+    },
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "4A2A1A"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Than Ủ Trong Áo",
+    "Lò Sưởi Tay Méo"
+   ],
+   "y_tuong": "Cái xác bốc khói giữa trời rét này đêm đến thì chạy như ma đuổi. Canh ban ngày mà hạ, còn nếu gặp đêm thì đánh một nhát lùi một bước và chuồn khỏi vòng đỏ khi nó gục.",
+   "diem_yeu": "Trời sáng nó chậm và nhẹ tay; vụ nổ báo trước đủ lâu để chạy.",
+   "noi_gap": "Xác trại đốt lửa bị tuyết lấp một nửa.",
+   "nhap": true
+  },
+  {
+   "ma": "q_nui_bang_mr_boc_bang_niu_chan",
+   "ten": "Bọc Băng Níu Chân",
+   "loai": "thu_dich",
+   "vung": "nui_bang",
+   "he": "trieu",
+   "than": "creeper",
+   "chi_so": {
+    "mau": 26,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 0.95,
+    "co": 0.95
+   },
+   "net": [
+    {
+     "ma": "de_vung",
+     "so": {
+      "ban_kinh": 2.5,
+      "st": 2,
+      "lau": 100
+     }
+    },
+    {
+     "ma": "keo_gan",
+     "so": {
+      "tam": 9,
+      "luc": 0.75,
+      "nhip": 160
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "thuong",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Giọt Băng Đục"
+   ],
+   "y_tuong": "Nó trải một vệt nước buốt rồi giật bạn băng qua vệt đó vào cạnh cái bụng sắp nổ. Đứng núp sau tảng đá, bắn từ chỗ khuất và đừng để dây có đường thẳng tới mình.",
+   "diem_yeu": "Không thấy thẳng người thì dây không giăng; vũng tan khi nó chết.",
+   "noi_gap": "Sườn băng trơn, dưới các mỏm đá nhô.",
+   "nhap": true
+  },
+  {
+   "ma": "q_nui_bang_mr_kiem_khach_bao_trang",
+   "ten": "Kiếm Khách Bão Trắng",
+   "loai": "tinh_anh",
+   "vung": "nui_bang",
+   "he": "suong",
+   "than": "skeleton",
+   "chi_so": {
+    "mau": 82,
+    "danh": 10,
+    "danh_phep": false,
+    "toc": 1.08,
+    "co": 1.25
+   },
+   "net": [
+    {
+     "ma": "tang_hinh",
+     "so": {
+      "lau": 90,
+      "nhip": 180
+     }
+    },
+    {
+     "ma": "lao_toi",
+     "so": {
+      "tam": 11,
+      "luc": 1.3,
+      "nhip": 100
+     }
+    },
+    {
+     "ma": "de_vung",
+     "so": {
+      "ban_kinh": 1.5,
+      "st": 2,
+      "lau": 60
+     }
+    }
+   ],
+   "mac": {
+    "MAINHAND": {
+     "mon": "iron_sword"
+    },
+    "HEAD": {
+     "mon": "chainmail_helmet"
+    },
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "DDE8F0"
+    }
+   },
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Lưỡi Kiếm Sương",
+    "Tua Kiếm Bạc"
+   ],
+   "y_tuong": "Người thì tan vào bão nhưng gót chân vẫn in vệt băng. Đọc vệt ấy để biết nó đang vòng hướng nào, chém chặn đầu trước khi nó lao ra.",
+   "diem_yeu": "Đánh trúng là hiện hình; sau cú lao nó đứng trơ.",
+   "noi_gap": "Đỉnh trống nơi tuyết bay mù mịt.",
+   "nhap": true
+  },
+  {
+   "ma": "q_nui_bang_mr_luc_si_pha_tang_bang",
+   "ten": "Lực Sĩ Phá Tảng Băng",
+   "loai": "tinh_anh",
+   "vung": "nui_bang",
+   "he": "gai",
+   "than": "zombie",
+   "chi_so": {
+    "mau": 96,
+    "danh": 11,
+    "danh_phep": false,
+    "toc": 0.86,
+    "co": 1.45
+   },
+   "net": [
+    {
+     "ma": "nhay_cao",
+     "so": {
+      "luc": 1.0,
+      "nhip": 110,
+      "ban_kinh": 4
+     }
+    },
+    {
+     "ma": "yeu_lung",
+     "so": {
+      "chiu": 0.15,
+      "lung": 1.7
+     }
+    },
+    {
+     "ma": "nem_vat",
+     "so": {
+      "tam": 15,
+      "st": 8,
+      "nhip": 120
+     }
+    }
+   ],
+   "mac": {
+    "MAINHAND": {
+     "mon": "mace"
+    },
+    "CHEST": {
+     "mon": "leather_chestplate"
+    }
+   },
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Lõi Băng Nghìn Đông",
+    "Quấn Tay Da Gấu"
+   ],
+   "y_tuong": "Xa thì hắn vác tảng băng mà liệng, gần thì nhảy bổ xuống, còn chém trước ngực thì như chém vách núi. Né vòng giậm rộng, rồi lập tức chui ra sau khi hắn còn đang gượng dậy.",
+   "diem_yeu": "Đánh sau lưng đau nhất, và hắn khựng lại sau mỗi cú đánh trúng.",
+   "noi_gap": "Bãi tảng băng vỡ dưới chân dốc lớn.",
+   "nhap": true
+  },
+  {
+   "ma": "q_nui_bang_mr_de_chua_sung_pha_le",
+   "ten": "Dê Chúa Sừng Pha Lê",
+   "loai": "trung_lap",
+   "vung": "nui_bang",
+   "he": "quang",
+   "than": "goat",
+   "chi_so": {
+    "mau": 44,
+    "danh": 7,
+    "danh_phep": false,
+    "toc": 1.0,
+    "co": 1.3
+   },
+   "net": [
+    {
+     "ma": "lao_toi",
+     "so": {
+      "tam": 12,
+      "luc": 1.3,
+      "nhip": 90
+     }
+    },
+    {
+     "ma": "phan_than",
+     "so": {
+      "so": 3,
+      "mau": 0.4
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 4,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Sừng Pha Lê Ngũ Sắc"
+   ],
+   "y_tuong": "Con dê đầu đàn to hơn hẳn đồng loại, đã bị chọc là húc không ngơi. Muốn lấy sừng thì đánh cầm chừng tới gần nửa máu rồi trút đòn mạnh, không là thành cả đàn dê con quây lấy bạn.",
+   "diem_yeu": "Đang phồng mình để tách thì đứng yên, dứt điểm được là xong.",
+   "noi_gap": "Mỏm đá cao nhất của sườn tuyết.",
+   "nhap": true
+  },
+  {
+   "ma": "q_phe_tich_mr_ke_rai_ngoi_sau_lung",
+   "ten": "Kẻ Rải Ngói Sau Lưng",
+   "loai": "thu_dich",
+   "vung": "phe_tich",
+   "he": "gai",
+   "than": "zombie",
+   "chi_so": {
+    "mau": 28,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.1,
+    "co": 0.95
+   },
+   "net": [
+    {
+     "ma": "rinh_sau",
+     "so": {
+      "gay": 1.1,
+      "tam": 11
+     }
+    },
+    {
+     "ma": "nem_vat",
+     "so": {
+      "tam": 14,
+      "st": 5,
+      "nhip": 80
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "9A4B2F"
+    },
+    "MAINHAND": {
+     "mon": "brick"
+    }
+   },
+   "do_hiem": "thuong",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Mảnh Ngói Âm Dương"
+   ],
+   "y_tuong": "Bạn nhìn thì nó đứng im ném ngói, bạn quay đi thì nó rón rén tới nện. Vừa để mắt vào nó vừa bước lệch khỏi vòng rơi, tiến dần chứ đừng bỏ đi.",
+   "diem_yeu": "Đã bị nhìn thì chân không bước được, lại gần là hết ném.",
+   "noi_gap": "Nền đình sụp còn ngói vụn khắp nơi.",
+   "nhap": true
+  },
+  {
+   "ma": "q_phe_tich_mr_doi_ban_chung_bat",
+   "ten": "Đôi Bạn Chung Bát",
+   "loai": "thu_dich",
+   "vung": "phe_tich",
+   "he": "suong",
+   "than": "zombie_villager",
+   "chi_so": {
+    "mau": 28,
+    "danh": 4,
+    "danh_phep": false,
+    "toc": 0.98,
+    "co": 1.0
+   },
+   "net": [
+    {
+     "ma": "chua_ban",
+     "so": {
+      "ban_kinh": 8,
+      "hoi": 0.09,
+      "nhip": 60
+     }
+    },
+    {
+     "ma": "theo_dan",
+     "so": {
+      "ban_kinh": 8,
+      "gay": 0.1
+     }
+    }
+   ],
+   "mac": {
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "6B6B4F"
+    },
+    "OFFHAND": {
+     "mon": "bowl"
+    }
+   },
+   "do_hiem": "thuong",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Bát Mẻ Ăn Chung"
+   ],
+   "y_tuong": "Con quái nào đang đau nó cũng đắp thuốc cho, còn gặp được đứa cùng phường thì cả hai đánh nặng tay hơn. Câu một đứa ra thật xa rồi mới đánh, hoặc chém trúng kẻ đang đưa tay chữa.",
+   "diem_yeu": "Cách đồng bọn hơn tám khối là hết được tiếp sức lẫn tiếp thuốc.",
+   "noi_gap": "Cổng chợ cũ, bên bậc đá mòn.",
+   "nhap": true
+  },
+  {
+   "ma": "q_phe_tich_mr_nhen_du_gac_chuong",
+   "ten": "Nhện Đu Gác Chuông",
+   "loai": "thu_dich",
+   "vung": "phe_tich",
+   "he": "trieu",
+   "than": "spider",
+   "chi_so": {
+    "mau": 24,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.1,
+    "co": 1.08
+   },
+   "net": [
+    {
+     "ma": "nhay_cao",
+     "so": {
+      "luc": 1.15,
+      "nhip": 90,
+      "ban_kinh": 3
+     }
+    },
+    {
+     "ma": "de_vung",
+     "so": {
+      "ban_kinh": 2.5,
+      "st": 2,
+      "lau": 100
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Nọc Đọng Đáy Chuông"
+   ],
+   "y_tuong": "Nó nhảy liên hồi và mỗi chỗ đáp lại đọng nọc. Đừng đứng một chỗ mà chém: cứ dời chân theo vòng tròn rộng, đón nó ở mép chứ không bước vào vũng.",
+   "diem_yeu": "Sau mỗi cú giậm là một quãng nghỉ khá dài.",
+   "noi_gap": "Chân gác chuông nghiêng giữa đồng.",
+   "nhap": true
+  },
+  {
+   "ma": "q_phe_tich_mr_luc_dien_cuong_ruong_hoang",
+   "ten": "Lực Điền Cuồng Ruộng Hoang",
+   "loai": "thu_dich",
+   "vung": "phe_tich",
+   "he": "tro",
+   "than": "zombie",
+   "chi_so": {
+    "mau": 34,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 0.94,
+    "co": 1.15
+   },
+   "net": [
+    {
+     "ma": "manh_dem",
+     "so": {
+      "gay": 0.5,
+      "toc": 0.3
+     }
+    },
+    {
+     "ma": "lao_toi",
+     "so": {
+      "tam": 12,
+      "luc": 1.25,
+      "nhip": 80
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "C2A45A"
+    },
+    "MAINHAND": {
+     "mon": "iron_hoe"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Lưỡi Cuốc Quằn",
+    "Nón Lá Rách"
+   ],
+   "y_tuong": "Tối đến hắn húc liên tục như trâu điên. Đừng chạy thẳng, cứ đợi hắn cúi đầu lấy đà rồi nhảy sang ngang, hoặc để dành món nợ này tới sáng.",
+   "diem_yeu": "Đường lao khóa cứng từ lúc khựng, bước ngang là trượt.",
+   "noi_gap": "Thửa ruộng bỏ hoang cạnh tường đổ.",
+   "nhap": true
+  },
+  {
+   "ma": "q_phe_tich_mr_tho_dap_tuong_thanh_cu",
+   "ten": "Thợ Đắp Tường Thành Cũ",
+   "loai": "thu_dich",
+   "vung": "phe_tich",
+   "he": "loi",
+   "than": "skeleton",
+   "chi_so": {
+    "mau": 26,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 0.95,
+    "co": 1.04
+   },
+   "net": [
+    {
+     "ma": "dung_tuong",
+     "so": {
+      "dai": 5,
+      "lau": 140,
+      "nhip": 200
+     }
+    },
+    {
+     "ma": "nem_vat",
+     "so": {
+      "tam": 16,
+      "st": 6,
+      "nhip": 70
+     }
+    }
+   ],
+   "mac": {
+    "MAINHAND": {
+     "mon": "stone_shovel"
+    },
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "8C8C84"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Bay Thợ Nề Cổ",
+    "Gạch In Chữ Triện"
+   ],
+   "y_tuong": "Nó dựng bức tường dài chặn ngay sau lưng bạn rồi nã gạch, ép bạn vào chân tường mà chịu trận. Men theo tường ra một đầu, vừa đi vừa né vòng rơi, rồi quặt vào đánh gần.",
+   "diem_yeu": "Gạch ném vỡ khi vướng khối đặc, nên góc khuất che được.",
+   "noi_gap": "Đoạn thành đất còn sót giữa đồng cỏ cao.",
+   "nhap": true
+  },
+  {
+   "ma": "q_phe_tich_mr_dai_tuong_cot_dong",
+   "ten": "Đại Tướng Cột Đồng",
+   "loai": "tinh_anh",
+   "vung": "phe_tich",
+   "he": "huyet",
+   "than": "zombie",
+   "chi_so": {
+    "mau": 94,
+    "danh": 11,
+    "danh_phep": false,
+    "toc": 0.95,
+    "co": 1.4
+   },
+   "net": [
+    {
+     "ma": "keo_gan",
+     "so": {
+      "tam": 13,
+      "luc": 1.1,
+      "nhip": 130
+     }
+    },
+    {
+     "ma": "nhay_cao",
+     "so": {
+      "luc": 0.8,
+      "nhip": 130,
+      "ban_kinh": 4
+     }
+    },
+    {
+     "ma": "day_lui",
+     "so": {
+      "luc": 1.4,
+      "nhip": 100
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "copper_helmet"
+    },
+    "CHEST": {
+     "mon": "copper_chestplate"
+    },
+    "LEGS": {
+     "mon": "copper_leggings"
+    },
+    "MAINHAND": {
+     "mon": "copper_axe"
+    }
+   },
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Mảnh Cột Đồng Khắc Chữ",
+    "Tua Mũ Tướng"
+   ],
+   "y_tuong": "Ông ta lôi người tới, giậm cho choáng váng rồi quật văng ra để lôi lại lần nữa. Lấy cột đá làm lá chắn: nấp khi dây căng, chỉ ló ra chém lúc ông ta vừa tung xong một đòn.",
+   "diem_yeu": "Dây không xuyên qua cột, và mỗi đòn của ông ta đều khựng trước khi ra.",
+   "noi_gap": "Sân điện cũ còn hàng cột đứng chơ vơ.",
+   "nhap": true
+  },
+  {
+   "ma": "q_phe_tich_mr_ba_tu_tat_den",
+   "ten": "Bà Từ Tắt Đèn",
+   "loai": "tinh_anh",
+   "vung": "phe_tich",
+   "he": "tich",
+   "than": "witch",
+   "chi_so": {
+    "mau": 76,
+    "danh": 9,
+    "danh_phep": false,
+    "toc": 0.96,
+    "co": 1.22
+   },
+   "net": [
+    {
+     "ma": "so_sang",
+     "so": {
+      "muc": 9,
+      "chiu": 1.8
+     }
+    },
+    {
+     "ma": "chua_ban",
+     "so": {
+      "ban_kinh": 12,
+      "hoi": 0.1,
+      "nhip": 80
+     }
+    },
+    {
+     "ma": "goi_bay",
+     "so": {
+      "so": 1,
+      "nhip": 700,
+      "mau": 0.5
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "hiem",
+   "gio": "dem",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Chìa Khóa Từ Đường",
+    "Đĩa Dầu Cạn"
+   ],
+   "y_tuong": "Bà rúc trong chỗ tối nhất của đền mà nuôi đám tay chân. Việc đầu tiên không phải là rút kiếm mà là thắp đèn khắp sân, dồn bà vào vùng sáng rồi ép tới cùng.",
+   "diem_yeu": "Chỗ sáng làm bà yếu đi và chỉ lo lùi; đánh trúng là cắt được phép chữa.",
+   "noi_gap": "Gian thờ mất mái, đêm không trăng.",
+   "nhap": true
+  },
+  {
+   "ma": "q_phe_tich_mr_ong_do_giu_so_lang",
+   "ten": "Ông Đồ Giữ Sổ Làng",
+   "loai": "thu_dich",
+   "vung": "phe_tich",
+   "he": "quang",
+   "than": "zombie_villager",
+   "chi_so": {
+    "mau": 38,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 1.0,
+    "co": 0.98
+   },
+   "net": [
+    {
+     "ma": "tang_hinh",
+     "so": {
+      "lau": 100,
+      "nhip": 150
+     }
+    },
+    {
+     "ma": "goi_bay",
+     "so": {
+      "so": 3,
+      "nhip": 600,
+      "mau": 0.6
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "1E1E2E"
+    },
+    "MAINHAND": {
+     "mon": "writable_book"
+    }
+   },
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 4,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Trang Sổ Đinh Ố Vàng",
+    "Bút Lông Cùn"
+   ],
+   "y_tuong": "Cụ vừa mờ đi vừa chực đọc tên gọi cả làng dậy. Máu cụ qua vạch thì quét ngang liên tiếp vào làn khói, bắt cụ hiện ra và gục trước khi đọc xong.",
+   "diem_yeu": "Đang đọc sổ thì cụ đứng yên, khói quanh người vẫn chỉ chỗ.",
+   "noi_gap": "Hiếm, bên bia đá ghi tên người trong làng.",
+   "nhap": true
+  },
+  {
+   "ma": "q_rung_dam_mr_nhen_dan_gam_tan",
+   "ten": "Nhện Đàn Gầm Tán",
+   "loai": "thu_dich",
+   "vung": "rung_dam",
+   "he": "gai",
+   "than": "spider",
+   "nhap": true,
+   "chi_so": {
+    "mau": 26,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.1,
+    "co": 0.82
+   },
+   "net": [
+    {
+     "ma": "so_sang",
+     "so": {
+      "muc": 9,
+      "chiu": 1.6
+     }
+    },
+    {
+     "ma": "theo_dan",
+     "so": {
+      "ban_kinh": 9,
+      "gay": 0.08
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "thuong",
+   "gio": "dem",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Kén Tơ Xám",
+    "Chân Nhện Lông Tơ"
+   ],
+   "y_tuong": "Chúng tụ thành ổ trong chỗ tối, càng đông cắn càng đau. Đừng lao vào đám đó: cắm vài ngọn đuốc rồi đứng trong quầng sáng, chúng sẽ dạt ra và ăn đòn nặng hơn hẳn.",
+   "diem_yeu": "Chỗ sáng làm chúng mềm ra, một vòng đuốc quanh chân là đủ giữ thế.",
+   "noi_gap": "Dưới những tán lá dày che kín trời giữa rừng."
+  },
+  {
+   "ma": "q_rung_dam_mr_ga_dap_dap",
+   "ten": "Gã Đắp Đập Lỳ Lợm",
+   "loai": "thu_dich",
+   "vung": "rung_dam",
+   "he": "trieu",
+   "than": "zombie",
+   "nhap": true,
+   "chi_so": {
+    "mau": 34,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 0.95,
+    "co": 1.12
+   },
+   "net": [
+    {
+     "ma": "dung_tuong",
+     "so": {
+      "dai": 4,
+      "lau": 110,
+      "nhip": 200
+     }
+    },
+    {
+     "ma": "lao_toi",
+     "so": {
+      "tam": 10,
+      "luc": 1.2,
+      "nhip": 120
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "6B5A3A"
+    },
+    "LEGS": {
+     "mon": "leather_leggings",
+     "nhuom": "4A5C3B"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Cọc Đập Ngấm Nước",
+    "Nắm Đất Sét Đầm"
+   ],
+   "y_tuong": "Gã dựng một bờ đất sau lưng bạn rồi lấy đà húc tới, ai quen lùi lại sẽ đụng ngay vào đó. Khi thấy vệt hạt phía sau thì bước ngang, đợi gã lao hụt rồi mới đánh.",
+   "diem_yeu": "Lao hụt xong gã đứng trơ một nhịp, hở cả người.",
+   "noi_gap": "Bờ lạch và những vũng nước đọng trong rừng đầm."
+  },
+  {
+   "ma": "q_rung_dam_mr_ke_nem_trai_uung",
+   "ten": "Kẻ Ném Trái Ủng",
+   "loai": "thu_dich",
+   "vung": "rung_dam",
+   "he": "huyet",
+   "than": "stray",
+   "nhap": true,
+   "chi_so": {
+    "mau": 28,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.05,
+    "co": 1.0
+   },
+   "net": [
+    {
+     "ma": "nem_vat",
+     "so": {
+      "tam": 15,
+      "st": 5,
+      "nhip": 70
+     }
+    },
+    {
+     "ma": "giu_khoang_cach",
+     "so": {
+      "tu": 7,
+      "den": 13
+     }
+    }
+   ],
+   "mac": {
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "7C6A2E"
+    }
+   },
+   "do_hiem": "thuong",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Hạt Trái Ủng",
+    "Túi Lưới Đan"
+   ],
+   "y_tuong": "Nó vừa lùi vừa ném trái thối theo đường vòng cung. Đứng xa đôi co thì thiệt, hãy lách khỏi vòng hạt rồi ép nó vào gốc cây, vì sát chân thì nó hết ném được.",
+   "diem_yeu": "Bị dồn vào tường hay thân cây thì không lùi được nữa.",
+   "noi_gap": "Lối mòn hẹp giữa các gốc cây lớn."
+  },
+  {
+   "ma": "q_rung_dam_mr_cao_dom_trom_tui",
+   "ten": "Cáo Đốm Trộm Túi",
+   "loai": "thu_dich",
+   "vung": "rung_dam",
+   "he": "suong",
+   "than": "fox",
+   "nhap": true,
+   "chi_so": {
+    "mau": 26,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.2,
+    "co": 1.1
+   },
+   "net": [
+    {
+     "ma": "cap_do",
+     "so": {
+      "so": 2,
+      "toc": 0.35
+     }
+    },
+    {
+     "ma": "tang_hinh",
+     "so": {
+      "lau": 50,
+      "nhip": 180
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Chiếc Khuy Đánh Rơi",
+    "Lông Cáo Đốm"
+   ],
+   "y_tuong": "Nó mờ đi để áp sát rồi móc túi. Bị lấy mất đồ thì bỏ mọi việc khác mà đuổi theo cái bóng phát sáng, hạ kịp sẽ được trả gấp đôi.",
+   "diem_yeu": "Đánh trúng một nhát là nó hiện nguyên hình.",
+   "noi_gap": "Trảng cỏ thưa ven rừng, nơi người đi hái lượm hay dừng chân."
+  },
+  {
+   "ma": "q_rung_dam_mr_xac_dia_trau",
+   "ten": "Xác Đeo Đỉa Trâu",
+   "loai": "thu_dich",
+   "vung": "rung_dam",
+   "he": "huyet",
+   "than": "drowned",
+   "nhap": true,
+   "chi_so": {
+    "mau": 32,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 0.95,
+    "co": 1.04
+   },
+   "net": [
+    {
+     "ma": "manh_mua",
+     "so": {
+      "gay": 0.5,
+      "hoi": 0.02
+     }
+    },
+    {
+     "ma": "hut_mau",
+     "so": {
+      "phan": 0.7
+     }
+    }
+   ],
+   "mac": {
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "3F4F2F"
+    }
+   },
+   "do_hiem": "thuong",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Đỉa Trâu Phơi Khô",
+    "Mảnh Áo Tơi"
+   ],
+   "y_tuong": "Dưới nước hay trong mưa nó vừa tự liền da vừa đánh đau, lại hút máu qua từng cú trúng. Kéo nó lên bờ có mái che và giơ khiên đỡ, đừng lội xuống đánh tay đôi.",
+   "diem_yeu": "Ở chỗ khô và đỡ được đòn thì nó chẳng hồi lại được gì.",
+   "noi_gap": "Lạch nước tù và mép đầm, nhất là lúc trời đổ mưa."
+  },
+  {
+   "ma": "q_rung_dam_mr_me_boc_bun",
+   "ten": "Mẫu Bọc Bùn Đầm",
+   "loai": "tinh_anh",
+   "vung": "rung_dam",
+   "he": "trieu",
+   "than": "slime",
+   "nhap": true,
+   "chi_so": {
+    "mau": 88,
+    "danh": 9,
+    "danh_phep": false,
+    "toc": 0.9,
+    "co": 1.3
+   },
+   "net": [
+    {
+     "ma": "phan_than",
+     "so": {
+      "so": 3,
+      "mau": 0.4
+     }
+    },
+    {
+     "ma": "de_vung",
+     "so": {
+      "ban_kinh": 2.2,
+      "st": 2,
+      "lau": 100
+     }
+    },
+    {
+     "ma": "nhay_cao",
+     "so": {
+      "luc": 0.7,
+      "nhip": 130,
+      "ban_kinh": 3
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Màng Bọc Đầm",
+    "Nhân Bùn Đông"
+   ],
+   "y_tuong": "Còn nửa máu nó phồng lên chực tách làm ba. Hãy để dành đòn mạnh nhất cho đúng lúc ấy mà dứt điểm, còn trước đó thì bước khỏi vòng giậm và đừng đứng trong vũng bùn nó rớt lại.",
+   "diem_yeu": "Lúc đang phồng nó đứng yên, hạ được ngay thì không sinh ra con nào.",
+   "noi_gap": "Hố bùn sâu ở lòng đầm lầy."
+  },
+  {
+   "ma": "q_rung_dam_mr_than_go_moc_re",
+   "ten": "Thần Gỗ Móc Rễ",
+   "loai": "tinh_anh",
+   "vung": "rung_dam",
+   "he": "gai",
+   "than": "creaking",
+   "nhap": true,
+   "chi_so": {
+    "mau": 94,
+    "danh": 10,
+    "danh_phep": false,
+    "toc": 0.85,
+    "co": 1.25
+   },
+   "net": [
+    {
+     "ma": "keo_gan",
+     "so": {
+      "tam": 13,
+      "luc": 1.1,
+      "nhip": 120
+     }
+    },
+    {
+     "ma": "day_lui",
+     "so": {
+      "luc": 1.3,
+      "nhip": 100
+     }
+    },
+    {
+     "ma": "giap_truoc",
+     "so": {
+      "chiu": 0.3,
+      "goc": 60
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "hiem",
+   "gio": "dem",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Vòng Vân Gỗ",
+    "Móc Rễ Cứng"
+   ],
+   "y_tuong": "Đứng xa thì bị rễ giật vào, tới gần lại bị quật văng ra. Khi dây rễ vừa căng, hãy nấp sau một thân cây cho nó kéo hụt, rồi vòng sang hông mà chặt vì mặt trước của nó rất dày.",
+   "diem_yeu": "Có vật che giữa hai bên thì rễ không kéo được.",
+   "noi_gap": "Khoảnh rừng già, nơi các thân cây mọc sát nhau."
+  },
+  {
+   "ma": "q_rung_dam_mr_lang_bac_goi_dan",
+   "ten": "Lang Bạc Gọi Đàn",
+   "loai": "thu_dich",
+   "vung": "rung_dam",
+   "he": "suong",
+   "than": "wolf",
+   "nhap": true,
+   "chi_so": {
+    "mau": 44,
+    "danh": 7,
+    "danh_phep": false,
+    "toc": 1.15,
+    "co": 1.3
+   },
+   "net": [
+    {
+     "ma": "goi_bay",
+     "so": {
+      "so": 3,
+      "nhip": 600,
+      "mau": 0.7
+     }
+    },
+    {
+     "ma": "nhay_cao",
+     "so": {
+      "luc": 0.8,
+      "nhip": 110,
+      "ban_kinh": 2.5
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "hiem",
+   "gio": "dem",
+   "thuong": {
+    "tro_canh": 3,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Nanh Bạc Đầu Đàn",
+    "Chùm Bờm Sương"
+   ],
+   "y_tuong": "Mới xước da nó đã ngửa cổ hú gọi thêm ba con. Đừng đánh nhử cầm chừng: gom đủ sức rồi mới ra tay, và khi nó khựng lại để hú thì dồn đòn cho gục trước khi đàn tới.",
+   "diem_yeu": "Tiếng hú mất một lúc, hạ nó giữa chừng là không con nào đến.",
+   "noi_gap": "Gò cao phủ sương giữa rừng, hiếm khi gặp."
+  },
+  {
+   "ma": "q_sa_mac_mr_de_cong_than",
+   "ten": "Dê Cõng Than Hồng",
+   "loai": "thu_dich",
+   "vung": "sa_mac",
+   "he": "tro",
+   "than": "goat",
+   "nhap": true,
+   "chi_so": {
+    "mau": 30,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.1,
+    "co": 1.05
+   },
+   "net": [
+    {
+     "ma": "lao_toi",
+     "so": {
+      "tam": 11,
+      "luc": 1.3,
+      "nhip": 110
+     }
+    },
+    {
+     "ma": "de_vung",
+     "so": {
+      "ban_kinh": 1.6,
+      "st": 3,
+      "lau": 90
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "thuong",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Gùi Than Cháy Dở",
+    "Móng Dê Sém"
+   ],
+   "y_tuong": "Than rơi theo từng bước chân nó, lao qua đâu là để lại vệt nóng ở đó. Né ngang khi nó lấy đà, đừng rượt theo sau đuôi mà hãy đón đầu từ bên sạch.",
+   "diem_yeu": "Vệt than chỉ là từng đốm rời, nhảy qua được.",
+   "noi_gap": "Sườn đồi đất đỏ lởm chởm đá."
+  },
+  {
+   "ma": "q_sa_mac_mr_bo_cap_mai_muoi",
+   "ten": "Bọ Cạp Mai Muối",
+   "loai": "thu_dich",
+   "vung": "sa_mac",
+   "he": "gai",
+   "than": "cave_spider",
+   "nhap": true,
+   "chi_so": {
+    "mau": 28,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 0.95,
+    "co": 1.35
+   },
+   "net": [
+    {
+     "ma": "yeu_lung",
+     "so": {
+      "chiu": 0.1,
+      "lung": 1.9
+     }
+    },
+    {
+     "ma": "de_vung",
+     "so": {
+      "ban_kinh": 1.8,
+      "st": 2,
+      "lau": 70
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "it",
+   "gio": "dem",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Ngòi Bọ Cạp",
+    "Vảy Muối Kết"
+   ],
+   "y_tuong": "Chém vào mặt nó chỉ nghe tiếng lạch cạch. Cứ nhử cho nó cắn một cái hoặc đợi nó khựng, rồi vòng ra sau mà đánh, nhớ chọn lối không dính nọc nó rải.",
+   "diem_yeu": "Sau mỗi lần cắn trúng nó đờ ra, chưa xoay mình kịp.",
+   "noi_gap": "Bãi muối nứt nẻ và chân các cồn cát."
+  },
+  {
+   "ma": "q_sa_mac_mr_tho_xay_lang",
+   "ten": "Thợ Xây Lăng Mù",
+   "loai": "thu_dich",
+   "vung": "sa_mac",
+   "he": "tro",
+   "than": "zombie_villager",
+   "nhap": true,
+   "chi_so": {
+    "mau": 32,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 0.9,
+    "co": 1.08
+   },
+   "net": [
+    {
+     "ma": "dung_tuong",
+     "so": {
+      "dai": 5,
+      "lau": 130,
+      "nhip": 180
+     }
+    },
+    {
+     "ma": "nem_vat",
+     "so": {
+      "tam": 13,
+      "st": 6,
+      "nhip": 90
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "B8895A"
+    },
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "8F6B45"
+    }
+   },
+   "do_hiem": "thuong",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Bay Xây Mẻ",
+    "Gạch Lăng Vỡ"
+   ],
+   "y_tuong": "Ông ta xây tường chặn sau lưng rồi ném gạch tới, lùi là kẹt. Cứ tiến thẳng vào: áp sát thì hết ném được, còn bức tường sẽ đổ ngay khi ông gục.",
+   "diem_yeu": "Đứng kề bên thì ông chẳng làm gì được ngoài mấy cú đấm yếu.",
+   "noi_gap": "Công trường bỏ dở quanh các lăng cát."
+  },
+  {
+   "ma": "q_sa_mac_mr_xac_kho_so_lua",
+   "ten": "Xác Khô Sợ Lửa",
+   "loai": "thu_dich",
+   "vung": "sa_mac",
+   "he": "tich",
+   "than": "skeleton",
+   "nhap": true,
+   "chi_so": {
+    "mau": 26,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 1.1,
+    "co": 1.0
+   },
+   "net": [
+    {
+     "ma": "rinh_sau",
+     "so": {
+      "gay": 1.0,
+      "tam": 14
+     }
+    },
+    {
+     "ma": "so_sang",
+     "so": {
+      "muc": 10,
+      "chiu": 1.7
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "3B3128"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "dem",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Bấc Đèn Cũ",
+    "Đốt Xương Ám Khói"
+   ],
+   "y_tuong": "Nó chỉ mò tới khi bạn ngoảnh đi và ghét mọi quầng sáng. Cắm đuốc ngay chỗ mình đứng, giữ mắt về phía nó, đợi nó chùn lại ở mép sáng thì bước ra đánh.",
+   "diem_yeu": "Đứng chỗ sáng nó nhận đòn nặng gần gấp đôi.",
+   "noi_gap": "Hẻm cát tối và cửa hầm mộ về đêm."
+  },
+  {
+   "ma": "q_sa_mac_mr_phu_gui_nuoc",
+   "ten": "Phu Gùi Nước Ngầm",
+   "loai": "thu_dich",
+   "vung": "sa_mac",
+   "he": "trieu",
+   "than": "husk",
+   "nhap": true,
+   "chi_so": {
+    "mau": 30,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 0.95,
+    "co": 1.06
+   },
+   "net": [
+    {
+     "ma": "chua_ban",
+     "so": {
+      "ban_kinh": 10,
+      "hoi": 0.08,
+      "nhip": 70
+     }
+    },
+    {
+     "ma": "theo_dan",
+     "so": {
+      "ban_kinh": 12,
+      "gay": 0.04
+     }
+    }
+   ],
+   "mac": {
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "3E7F8C"
+    }
+   },
+   "do_hiem": "thuong",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Bầu Nước Cạn",
+    "Đòn Gánh Nứt"
+   ],
+   "y_tuong": "Hắn đi cùng đám đông và liên tục rưới nước cứu con đang bị thương, đánh mãi không chết con nào. Lách qua hàng đầu mà hạ hắn trước, thấy dây xanh vừa giăng thì chém một nhát để ngắt.",
+   "diem_yeu": "Trúng đòn lúc đang rưới là lần chữa ấy hỏng.",
+   "noi_gap": "Đường đoàn lữ hành cũ, chỗ xác khô hay đi thành tốp."
+  },
+  {
+   "ma": "q_sa_mac_mr_nhen_gieng_can",
+   "ten": "Nhện Chúa Giếng Cạn",
+   "loai": "tinh_anh",
+   "vung": "sa_mac",
+   "he": "huyet",
+   "than": "spider",
+   "nhap": true,
+   "chi_so": {
+    "mau": 86,
+    "danh": 9,
+    "danh_phep": false,
+    "toc": 1.05,
+    "co": 1.6
+   },
+   "net": [
+    {
+     "ma": "keo_gan",
+     "so": {
+      "tam": 12,
+      "luc": 1.0,
+      "nhip": 130
+     }
+    },
+    {
+     "ma": "hut_mau",
+     "so": {
+      "phan": 0.9
+     }
+    },
+    {
+     "ma": "giap_truoc",
+     "so": {
+      "chiu": 0.4,
+      "goc": 60
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "hiem",
+   "gio": "dem",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Tuyến Tơ Giếng",
+    "Mắt Kép Khô"
+   ],
+   "y_tuong": "Nó kéo con mồi về tận miệng rồi hút gần bằng đúng phần máu vừa cắn. Không cần đánh nhanh, cần đánh mà không bị trúng: giơ khiên chịu cú cắn, đỡ xong mới chém vào hông.",
+   "diem_yeu": "Cắn vào khiên thì nó không hồi được chút nào.",
+   "noi_gap": "Lòng giếng cổ đã cạn và các hố sụt giữa cát."
+  },
+  {
+   "ma": "q_sa_mac_mr_lao_chum_dau",
+   "ten": "Lão Ôm Chum Dầu",
+   "loai": "tinh_anh",
+   "vung": "sa_mac",
+   "he": "tro",
+   "than": "husk",
+   "nhap": true,
+   "chi_so": {
+    "mau": 90,
+    "danh": 10,
+    "danh_phep": false,
+    "toc": 0.8,
+    "co": 1.5
+   },
+   "net": [
+    {
+     "ma": "no_khi_chet",
+     "so": {
+      "ban_kinh": 5,
+      "st": 12,
+      "cho": 34
+     }
+    },
+    {
+     "ma": "nhay_cao",
+     "so": {
+      "luc": 0.7,
+      "nhip": 140,
+      "ban_kinh": 3.5
+     }
+    },
+    {
+     "ma": "day_lui",
+     "so": {
+      "luc": 1.1,
+      "nhip": 120
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "7A4A22"
+    },
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "5E3A1C"
+    }
+   },
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Nút Chum Bịt Sáp",
+    "Đáy Chum Ám Khói"
+   ],
+   "y_tuong": "Cái chum trên lưng lão nổ rất rộng khi lão ngã. Giữ sẵn cung cho đoạn cuối, hạ lão từ ngoài tầm, hoặc chém nhát chót rồi chạy ra sau mô đá ngay.",
+   "diem_yeu": "Chum nhấp nháy khá lâu trước khi nổ, đủ để tìm chỗ nấp.",
+   "noi_gap": "Kho dầu vùi nửa trong cát cạnh phế đài."
+  },
+  {
+   "ma": "q_sa_mac_mr_cao_vang_om_hu",
+   "ten": "Cáo Vàng Ôm Hũ",
+   "loai": "thu_dich",
+   "vung": "sa_mac",
+   "he": "quang",
+   "than": "fox",
+   "nhap": true,
+   "chi_so": {
+    "mau": 40,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 1.35,
+    "co": 1.2
+   },
+   "net": [
+    {
+     "ma": "cap_do",
+     "so": {
+      "so": 4,
+      "toc": 0.45
+     }
+    },
+    {
+     "ma": "lao_toi",
+     "so": {
+      "tam": 9,
+      "luc": 1.0,
+      "nhip": 100
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "hiem",
+   "gio": "ngay",
+   "thuong": {
+    "tro_canh": 3,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Hũ Đất Leng Keng",
+    "Lông Cáo Ánh Vàng"
+   ],
+   "y_tuong": "Nghe tiếng hít và thấy vòng hạt là nó đang rình túi, cú trúng kế tiếp sẽ giật mất cả nắm nguyên liệu. Né ngang khi nó húc; lỡ mất thì rượt ngay, bắn theo càng sớm càng tốt.",
+   "diem_yeu": "Hạ nó trong lúc đang ôm đồ thì được lại gấp đôi.",
+   "noi_gap": "Rìa ốc đảo giữa ban ngày, hiếm lắm mới thấy."
+  },
+  {
+   "ma": "q_san_chuong_mr_no_thu_vong_lau",
+   "ten": "Nỏ Thủ Vọng Lâu",
+   "loai": "thu_dich",
+   "vung": "san_chuong",
+   "he": "loi",
+   "than": "pillager",
+   "nhap": true,
+   "chi_so": {
+    "mau": 28,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.0,
+    "co": 1.0
+   },
+   "net": [
+    {
+     "ma": "nem_vat",
+     "so": {
+      "tam": 18,
+      "st": 6,
+      "nhip": 90
+     }
+    },
+    {
+     "ma": "giu_khoang_cach",
+     "so": {
+      "tu": 8,
+      "den": 16
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "4B5D78"
+    }
+   },
+   "do_hiem": "thuong",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Đạn Đất Nung",
+    "Ống Ngắm Đồng"
+   ],
+   "y_tuong": "Hắn đứng rất xa mà ném đạn xuống đúng chỗ bạn đang đứng. Đi từ cột này sang cột kia cho đạn vỡ vào đá, tới đủ gần mới xông ra.",
+   "diem_yeu": "Vật chắn nào cũng làm đạn vỡ giữa đường.",
+   "noi_gap": "Rìa sân, gần chân các vọng lâu."
+  },
+  {
+   "ma": "q_san_chuong_mr_toan_tuan_dem",
+   "ten": "Toán Tuần Đêm",
+   "loai": "thu_dich",
+   "vung": "san_chuong",
+   "he": "tich",
+   "than": "zombie",
+   "nhap": true,
+   "chi_so": {
+    "mau": 27,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.0,
+    "co": 1.0
+   },
+   "net": [
+    {
+     "ma": "manh_dem",
+     "so": {
+      "gay": 0.45,
+      "toc": 0.2
+     }
+    },
+    {
+     "ma": "theo_dan",
+     "so": {
+      "ban_kinh": 7,
+      "gay": 0.1
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "chainmail_helmet"
+    },
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "2F3445"
+    }
+   },
+   "do_hiem": "thuong",
+   "gio": "dem",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Thẻ Tuần Canh",
+    "Đèn Bão Vỡ"
+   ],
+   "y_tuong": "Ban đêm cả toán vừa nhanh vừa nặng tay, đứng sát nhau lại còn mạnh thêm. Dụ từng tên ra khỏi đội qua ô cửa hẹp, hoặc cầm cự tới sáng rồi phản công.",
+   "diem_yeu": "Một tên đứng lẻ giữa ban ngày chỉ là lính quèn.",
+   "noi_gap": "Đường tuần dọc tường bao, sau khi mặt trời lặn."
+  },
+  {
+   "ma": "q_san_chuong_mr_quan_y_doi_noi",
+   "ten": "Quân Y Đội Nồi",
+   "loai": "thu_dich",
+   "vung": "san_chuong",
+   "he": "suong",
+   "than": "husk",
+   "nhap": true,
+   "chi_so": {
+    "mau": 34,
+    "danh": 4,
+    "danh_phep": false,
+    "toc": 0.9,
+    "co": 1.02
+   },
+   "net": [
+    {
+     "ma": "chua_ban",
+     "so": {
+      "ban_kinh": 11,
+      "hoi": 0.1,
+      "nhip": 90
+     }
+    },
+    {
+     "ma": "giap_truoc",
+     "so": {
+      "chiu": 0.25,
+      "goc": 80
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "iron_helmet"
+    },
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "B9B2A0"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Nồi Thuốc Móp",
+    "Nẹp Tre"
+   ],
+   "y_tuong": "Lão che cái nồi trước ngực và cứu đồng đội từng mảng máu lớn. Đừng phí sức đánh vào nồi: đi vòng ra sau, canh đúng lúc lão giăng dây xanh mà chém.",
+   "diem_yeu": "Sau lưng lão không có gì che, và lão đánh rất yếu.",
+   "noi_gap": "Phía sau hàng quân, gần các lều băng bó."
+  },
+  {
+   "ma": "q_san_chuong_mr_thich_khach_day_chuong",
+   "ten": "Thích Khách Dây Chuông",
+   "loai": "thu_dich",
+   "vung": "san_chuong",
+   "he": "huyet",
+   "than": "vindicator",
+   "nhap": true,
+   "chi_so": {
+    "mau": 26,
+    "danh": 7,
+    "danh_phep": false,
+    "toc": 1.2,
+    "co": 0.95
+   },
+   "net": [
+    {
+     "ma": "tang_hinh",
+     "so": {
+      "lau": 80,
+      "nhip": 180
+     }
+    },
+    {
+     "ma": "lao_toi",
+     "so": {
+      "tam": 12,
+      "luc": 1.4,
+      "nhip": 100
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "1E1E24"
+    },
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "1E1E24"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Dây Chuông Cắt Vụn",
+    "Mặt Nạ Vải Đen"
+   ],
+   "y_tuong": "Hắn biến mất rồi lao ra từ khoảng không. Hãy lắng tiếng báo, nhìn vạch hạt chỉ đường lao mà bước sang bên, rồi quật ngay lúc hắn đứng trơ.",
+   "diem_yeu": "Máu mỏng, ăn vài nhát lúc hụt đà là gục.",
+   "noi_gap": "Lối đi dưới các giá treo chuông."
+  },
+  {
+   "ma": "q_san_chuong_mr_linh_nhay_tuong",
+   "ten": "Lính Ôm Pháo Nhảy Tường",
+   "loai": "thu_dich",
+   "vung": "san_chuong",
+   "he": "tro",
+   "than": "creeper",
+   "nhap": true,
+   "chi_so": {
+    "mau": 24,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.05,
+    "co": 0.95
+   },
+   "net": [
+    {
+     "ma": "nhay_cao",
+     "so": {
+      "luc": 1.1,
+      "nhip": 90,
+      "ban_kinh": 2.5
+     }
+    },
+    {
+     "ma": "no_khi_chet",
+     "so": {
+      "ban_kinh": 3.5,
+      "st": 9,
+      "cho": 24
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "thuong",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Ống Pháo Xịt",
+    "Dây Ngòi Ướt"
+   ],
+   "y_tuong": "Tường và hàng rào không cản được nó, cứ vài giây lại bật lên giậm xuống. Nhìn vòng đỏ mà rời chỗ, hạ xong thì lùi tiếp vì xác còn nổ.",
+   "diem_yeu": "Máu ít, hai ba nhát sau khi nó vừa tiếp đất là xong.",
+   "noi_gap": "Góc sân chất thùng pháo hiệu."
+  },
+  {
+   "ma": "q_san_chuong_mr_ong_tu_duc_chuong",
+   "ten": "Ông Từ Đúc Chuông",
+   "loai": "tinh_anh",
+   "vung": "san_chuong",
+   "he": "loi",
+   "than": "piglin_brute",
+   "nhap": true,
+   "chi_so": {
+    "mau": 96,
+    "danh": 10,
+    "danh_phep": false,
+    "toc": 0.85,
+    "co": 1.35
+   },
+   "net": [
+    {
+     "ma": "canh_giu",
+     "so": {
+      "ban_kinh": 9,
+      "hoi": 0.04
+     }
+    },
+    {
+     "ma": "keo_gan",
+     "so": {
+      "tam": 10,
+      "luc": 1.2,
+      "nhip": 120
+     }
+    },
+    {
+     "ma": "nhay_cao",
+     "so": {
+      "luc": 0.9,
+      "nhip": 130,
+      "ban_kinh": 4
+     }
+    }
+   ],
+   "mac": {
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "6E4B2A"
+    }
+   },
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Khuôn Đúc Chuông",
+    "Tạp Dề Da Cháy"
+   ],
+   "y_tuong": "Ông giữ bệ đúc: kéo người lại rồi nện xuống, ai bỏ chạy xa thì ông quay về hồi sức. Phải đánh ngay trong sân của ông, bị giật vào thì chạy xuyên ra khỏi vòng đỏ rồi quay lại liền, đừng nghỉ lâu.",
+   "diem_yeu": "Cú nện vẽ vòng trước khi rơi, né được thì có một khoảng rảnh để chém.",
+   "noi_gap": "Bệ đúc chuông giữa Sân Chuông."
+  },
+  {
+   "ma": "q_san_chuong_mr_quan_su_co_lenh",
+   "ten": "Quân Sư Cờ Lệnh",
+   "loai": "tinh_anh",
+   "vung": "san_chuong",
+   "he": "quang",
+   "than": "evoker",
+   "nhap": true,
+   "chi_so": {
+    "mau": 82,
+    "danh": 8,
+    "danh_phep": false,
+    "toc": 1.0,
+    "co": 1.15
+   },
+   "net": [
+    {
+     "ma": "goi_bay",
+     "so": {
+      "so": 3,
+      "nhip": 500,
+      "mau": 0.75
+     }
+    },
+    {
+     "ma": "chua_ban",
+     "so": {
+      "ban_kinh": 12,
+      "hoi": 0.06,
+      "nhip": 80
+     }
+    },
+    {
+     "ma": "giu_khoang_cach",
+     "so": {
+      "tu": 6,
+      "den": 12
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "golden_helmet"
+    },
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "8E2F2F"
+    }
+   },
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Cờ Lệnh Rách",
+    "Quạt Mo Của Quân Sư"
+   ],
+   "y_tuong": "Hắn đứng cuối trận, vừa gọi viện vừa vá lính. Dọn lính ngoài chỉ tốn công: tìm đường xuyên thẳng tới hắn, ép vào tường và ngắt mỗi lần hắn khựng.",
+   "diem_yeu": "Dồn được vào góc thì hắn không còn chỗ lùi.",
+   "noi_gap": "Đài chỉ huy trong những đợt đánh lớn ở Sân Chuông."
+  },
+  {
+   "ma": "q_san_chuong_mr_hon_uong_den",
+   "ten": "Hồn Uống Dầu Đèn",
+   "loai": "thu_dich",
+   "vung": "san_chuong",
+   "he": "tich",
+   "than": "vex",
+   "nhap": true,
+   "chi_so": {
+    "mau": 40,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 1.1,
+    "co": 1.3
+   },
+   "net": [
+    {
+     "ma": "so_sang",
+     "so": {
+      "muc": 11,
+      "chiu": 1.8
+     }
+    },
+    {
+     "ma": "hut_mau",
+     "so": {
+      "phan": 1.0
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "hiem",
+   "gio": "dem",
+   "thuong": {
+    "tro_canh": 3,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Giọt Dầu Đèn Lạnh",
+    "Tim Bấc Tàn"
+   ],
+   "y_tuong": "Trong tối nó cắn bao nhiêu hồi bấy nhiêu, đánh mãi như không. Trước hết phải làm sáng cái sân: đặt đèn thành vòng, đứng giữa đó chờ nó buộc phải thò vào.",
+   "diem_yeu": "Gặp ánh sáng mạnh nó vừa yếu vừa tìm đường tháo lui.",
+   "noi_gap": "Những góc sân đèn đã tắt, hiếm khi xuất hiện."
+  },
+  {
+   "ma": "q_the_end_mr_nhen_cau_to_vuc",
+   "ten": "Nhện Câu Tơ Vực",
+   "loai": "thu_dich",
+   "vung": "the_end",
+   "he": "gai",
+   "than": "spider",
+   "nhap": true,
+   "chi_so": {
+    "mau": 30,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.05,
+    "co": 1.1
+   },
+   "net": [
+    {
+     "ma": "keo_gan",
+     "so": {
+      "tam": 14,
+      "luc": 1.2,
+      "nhip": 110
+     }
+    },
+    {
+     "ma": "day_lui",
+     "so": {
+      "luc": 0.8,
+      "nhip": 110
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "thuong",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Cuộn Tơ Vực",
+    "Càng Móc Tím"
+   ],
+   "y_tuong": "Nó giăng tơ lôi bạn về phía nó rồi hất đi, đang đứng trên cao là ngã đau. Giữ một cây cột hay gờ đá giữa hai bên, và chọn chỗ đánh cách xa mép.",
+   "diem_yeu": "Tơ căng khá lâu, kịp lách ra sau trụ cho nó kéo hụt.",
+   "noi_gap": "Những chỗ cao có trụ đá tím."
+  },
+  {
+   "ma": "q_the_end_mr_ke_ri_bong",
+   "ten": "Kẻ Rỉ Bóng Đen",
+   "loai": "thu_dich",
+   "vung": "the_end",
+   "he": "tich",
+   "than": "husk",
+   "nhap": true,
+   "chi_so": {
+    "mau": 32,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 1.05,
+    "co": 1.0
+   },
+   "net": [
+    {
+     "ma": "rinh_sau",
+     "so": {
+      "gay": 1.1,
+      "tam": 13
+     }
+    },
+    {
+     "ma": "de_vung",
+     "so": {
+      "ban_kinh": 2.4,
+      "st": 2,
+      "lau": 110
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "2A1F3D"
+    },
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "2A1F3D"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Vệt Bóng Đặc",
+    "Mảnh Áo Ám Tím"
+   ],
+   "y_tuong": "Bị nhìn thì nó đứng như tượng, quay đi là nó lẻn tới và để lại bóng độc dọc đường. Đi giật lùi trên nền sạch, mắt giữ vào nó, hoặc nhờ bạn đi cùng canh sau lưng.",
+   "diem_yeu": "Quay lại đúng lúc nó vồ thì nó hụt và đứng ngẩn rất lâu.",
+   "noi_gap": "Hành lang dài trong thành tím."
+  },
+  {
+   "ma": "q_the_end_mr_mot_da_no",
+   "ten": "Mọt Đá Ngậm Sáng",
+   "loai": "thu_dich",
+   "vung": "the_end",
+   "he": "quang",
+   "than": "silverfish",
+   "nhap": true,
+   "chi_so": {
+    "mau": 24,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.15,
+    "co": 1.45
+   },
+   "net": [
+    {
+     "ma": "don_tho",
+     "so": {
+      "nhip": 160,
+      "tam": 10
+     }
+    },
+    {
+     "ma": "no_khi_chet",
+     "so": {
+      "ban_kinh": 3,
+      "st": 8,
+      "cho": 28
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "thuong",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Vỏ Mọt Phát Quang",
+    "Sỏi Tím Rỗng"
+   ],
+   "y_tuong": "Nó chui vào đá rồi trồi lên ngay cạnh chân, chết thì bụng sáng nổ tung. Thấy bụi dưới chân thì bước đi, chém lúc nó vừa ló lên, rồi lùi thêm vài bước.",
+   "diem_yeu": "Vừa trồi lên nó còn đứng yên một chút.",
+   "noi_gap": "Nền đá nhạt rải rác trên đảo ngoài."
+  },
+  {
+   "ma": "q_the_end_mr_linh_da_tim",
+   "ten": "Lính Đá Tím Ném Tảng",
+   "loai": "thu_dich",
+   "vung": "the_end",
+   "he": "tro",
+   "than": "wither_skeleton",
+   "nhap": true,
+   "chi_so": {
+    "mau": 36,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 0.85,
+    "co": 1.05
+   },
+   "net": [
+    {
+     "ma": "giap_truoc",
+     "so": {
+      "chiu": 0.2,
+      "goc": 75
+     }
+    },
+    {
+     "ma": "nem_vat",
+     "so": {
+      "tam": 14,
+      "st": 7,
+      "nhip": 100
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "leather_helmet",
+     "nhuom": "8A6BB5"
+    },
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "5B4480"
+    }
+   },
+   "do_hiem": "it",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Tảng Ném Dở",
+    "Đai Đá Tím"
+   ],
+   "y_tuong": "Phía trước gần như không xước, mà đứng xa thì ăn đá tảng. Lách khỏi vòng rơi, chạy chéo vào sát người rồi bám hông mà đánh.",
+   "diem_yeu": "Đã áp sát thì hắn không nhấc nổi đá lên ném.",
+   "noi_gap": "Cầu đá và sân trước các tháp."
+  },
+  {
+   "ma": "q_the_end_mr_bay_ve_bam_vuc",
+   "ten": "Bầy Ve Bám Vực",
+   "loai": "thu_dich",
+   "vung": "the_end",
+   "he": "huyet",
+   "than": "endermite",
+   "nhap": true,
+   "chi_so": {
+    "mau": 24,
+    "danh": 5,
+    "danh_phep": false,
+    "toc": 1.2,
+    "co": 1.5
+   },
+   "net": [
+    {
+     "ma": "theo_dan",
+     "so": {
+      "ban_kinh": 8,
+      "gay": 0.09
+     }
+    },
+    {
+     "ma": "hut_mau",
+     "so": {
+      "phan": 0.5
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "thuong",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 1
+   },
+   "chien_loi_pham": [
+    "Vòi Ve Vực",
+    "Bụng Ve Căng"
+   ],
+   "y_tuong": "Cả bầy cùng bám một người, đông thì cắn đau và con nào cũng tự no lại. Đừng đứng giữa: lùi vào ngách một ô cho chúng xếp hàng, giơ khiên rồi diệt từng con.",
+   "diem_yeu": "Con đã lạc bầy thì yếu hẳn.",
+   "noi_gap": "Khe nứt và chân bậc thang trên đảo."
+  },
+  {
+   "ma": "q_the_end_mr_tong_canh_den_den",
+   "ten": "Tổng Canh Đèn Đen",
+   "loai": "tinh_anh",
+   "vung": "the_end",
+   "he": "tich",
+   "than": "wither_skeleton",
+   "nhap": true,
+   "chi_so": {
+    "mau": 92,
+    "danh": 10,
+    "danh_phep": false,
+    "toc": 0.95,
+    "co": 1.4
+   },
+   "net": [
+    {
+     "ma": "so_sang",
+     "so": {
+      "muc": 8,
+      "chiu": 1.5
+     }
+    },
+    {
+     "ma": "giap_truoc",
+     "so": {
+      "chiu": 0.3,
+      "goc": 60
+     }
+    },
+    {
+     "ma": "goi_bay",
+     "so": {
+      "so": 2,
+      "nhip": 500,
+      "mau": 0.5
+     }
+    }
+   ],
+   "mac": {
+    "HEAD": {
+     "mon": "netherite_helmet"
+    },
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "17121F"
+    }
+   },
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Lồng Đèn Đen",
+    "Chùm Khóa Canh Ngục"
+   ],
+   "y_tuong": "Hắn cứng mặt trước, gọi thêm lính canh và chỉ dai sức khi còn bóng tối che. Dọn sân trước: cắm đuốc khắp chỗ định đánh, dụ hắn vào đó rồi mới vòng hông.",
+   "diem_yeu": "Đứng trong sáng hắn nhận đòn nặng và chỉ muốn lùi ra.",
+   "noi_gap": "Gian ngục không đèn sâu trong thành."
+  },
+  {
+   "ma": "q_the_end_mr_thu_da_long_hai",
+   "ten": "Thú Đá Lòng Hai Lớp",
+   "loai": "tinh_anh",
+   "vung": "the_end",
+   "he": "loi",
+   "than": "piglin_brute",
+   "nhap": true,
+   "chi_so": {
+    "mau": 88,
+    "danh": 9,
+    "danh_phep": false,
+    "toc": 1.0,
+    "co": 1.45
+   },
+   "net": [
+    {
+     "ma": "phan_than",
+     "so": {
+      "so": 2,
+      "mau": 0.55
+     }
+    },
+    {
+     "ma": "lao_toi",
+     "so": {
+      "tam": 11,
+      "luc": 1.2,
+      "nhip": 120
+     }
+    },
+    {
+     "ma": "nhay_cao",
+     "so": {
+      "luc": 0.8,
+      "nhip": 160,
+      "ban_kinh": 3
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 6,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Lớp Vỏ Đá Ngoài",
+    "Ruột Đá Hai Lớp"
+   ],
+   "y_tuong": "Bên trong con thú còn hai con nữa chực chui ra khi vỏ vỡ một nửa. Né cú húc và vòng giậm mà bào dần, gần tới vạch nửa máu thì giữ sức, chờ nó khựng phồng lên rồi trút hết.",
+   "diem_yeu": "Gục lúc đang phồng thì không có gì chui ra.",
+   "noi_gap": "Bãi đá rộng ở đảo ngoài."
+  },
+  {
+   "ma": "q_the_end_mr_loc_nhat_sao",
+   "ten": "Lốc Nhỏ Nhặt Sao",
+   "loai": "thu_dich",
+   "vung": "the_end",
+   "he": "quang",
+   "than": "breeze",
+   "nhap": true,
+   "chi_so": {
+    "mau": 42,
+    "danh": 6,
+    "danh_phep": false,
+    "toc": 1.15,
+    "co": 0.9
+   },
+   "net": [
+    {
+     "ma": "cap_do",
+     "so": {
+      "so": 3,
+      "toc": 0.4
+     }
+    },
+    {
+     "ma": "tang_hinh",
+     "so": {
+      "lau": 40,
+      "nhip": 160
+     }
+    }
+   ],
+   "mac": {},
+   "do_hiem": "hiem",
+   "gio": "moi",
+   "thuong": {
+    "tro_canh": 3,
+    "dong_an": 1
+   },
+   "chien_loi_pham": [
+    "Bụi Sao Cuốn Theo",
+    "Hạt Gió Tím"
+   ],
+   "y_tuong": "Cơn lốc con này mê đồ lấp lánh: ẩn đi, hiện ra sát bên rồi cuỗm mất. Nghe nó hít hơi thì đánh chặn trước, lỡ bị lấy thì đuổi theo đốm sáng, chạy tới đâu nhớ ngó chân tới đó.",
+   "diem_yeu": "Trúng một nhát là lộ hình, khó trốn tiếp.",
+   "noi_gap": "Quanh các đống đồ rơi trên đảo xa, rất hiếm."
+  }
+ ]
+}

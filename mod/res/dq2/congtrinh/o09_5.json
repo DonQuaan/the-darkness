@@ -1,0 +1,37 @@
+{
+ "ma": "o09_5",
+ "ten": "Cầu Gỗ Dưới Đáy Sóng",
+ "mat_bang": "o09",
+ "bien_the": 5,
+ "vung": "bien_sau",
+ "kieu": "hiem",
+ "tham_so": {
+  "dang": "vong",
+  "cao": 11,
+  "so_canh": 6,
+  "gay": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_bien_sau_ran_nuoc",
+  "q_bien_sau_den_du",
+  "q_bien_sau_bong_song",
+  "q_bien_sau_cua_rong"
+ ],
+ "viec": "Lên tổ gỗ trên đỉnh cầu: giữ vòng sáng cho đủ chín mươi giây, hoặc cầm ấn cũ rồi chạy xuống cửa trong sáu mươi giây.",
+ "su": "Trên lưng cây còn hàng đinh đóng đều, mỗi đinh giữ một đoạn thừng đứt. Cái tổ trên đỉnh lót toàn vải buồm, gấp gọn như chờ người về.",
+ "moc": {
+  "be": [
+   [22, 12, 10]
+  ],
+  "ruong": [
+   [19, 1, 10],
+   [25, 12, 13]
+  ],
+  "cua": [
+   [0, 1, 10],
+   [22, 1, 18]
+  ]
+ },
+ "kich_thuoc": [46, 21, 22]
+}

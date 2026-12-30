@@ -1,0 +1,13 @@
+{
+ "ma": "ph_tham_loc",
+ "ten": "Tham Lộc",
+ "kieu": "phuoc",
+ "loai": "doi_chac",
+ "luat": "chi_so",
+ "mo_ta": "Nguyên liệu kiếm trong trận nhiều hơn 30 %, đòn trúng mình đau thêm 15 %. Ham thì phải giữ mình.",
+ "so": {
+  "loc": 1.3,
+  "chiu": 1.15
+ },
+ "chong": true
+}

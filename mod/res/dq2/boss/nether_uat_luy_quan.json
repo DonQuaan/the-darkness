@@ -1,0 +1,123 @@
+{
+ "ma": "nether_uat_luy_quan",
+ "ten": "Uất Luỹ Quan",
+ "danh_hieu": "Cửa Ải Hai Thần",
+ "hang": "A",
+ "vung": "nether",
+ "he": "gai",
+ "than": "iron_golem",
+ "kieu": "BO",
+ "chi_so": {"mau": 2380, "giap": 13, "chem": 12, "chem_phep": false, "toc_do": 0.22, "co": 3.6, "so_gd": 3, "nghi": 66},
+ "nhip": "phong_thu",
+ "rgb": "4FA37E",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "oxidized_chiseled_copper", "lech": 3.9, "cao": -5.6, "co": 2.6},
+  {"khoi": "chiseled_polished_blackstone", "lech": 0, "cao": 0.2, "co": 3.0},
+  {"khoi": "magma_block", "lech": 3.4, "cao": -4.6, "co": 1.2},
+  {"khoi": "oxidized_chiseled_copper", "lech": 3.9, "cao": -5.6, "co": 2.6},
+  {"khoi": "shroomlight", "lech": 0, "cao": 3.2, "co": 1.2},
+  {"khoi": "magma_block", "lech": 3.4, "cao": -4.6, "co": 1.2}
+ ],
+ "chieu": [
+  {
+   "ten": "Xe Công Thành",
+   "modun": "hau_quan",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"so": 3, "han": 260},
+   "dau_hieu": "mấy khúc gỗ húc phát sáng rơi quanh cổng, giá xe sáng lên ở phía bên kia chờ người vác tới"
+  },
+  {
+   "ten": "Dầu Lửa",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"so": 5, "dai": 20, "rong": 1.4, "xoe": 60},
+   "bao": 30,
+   "dau_hieu": "năm lỗ châu mai đỏ lên, năm vệt dầu bò dài ra trước khi bén lửa",
+   "rgb": "FF7A2E"
+  },
+  {
+   "ten": "Máy Bắn Đá",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"ban_kinh": 4, "them": 2, "xa": 10},
+   "bao": 40,
+   "dau_hieu": "tiếng cần gỗ bật, mấy bóng tròn khép dần dưới chân trong hai giây"
+  },
+  {
+   "ten": "Xuất Thành",
+   "ghep": ["goi_linh", "tia_thang"],
+   "cach_tick": 40,
+   "chu_ky": true,
+   "gd": 1,
+   "di": false,
+   "st": 13,
+   "dau_hieu": "cổng hé, tù và rúc, quân ùa ra rồi ba vệt lửa phụt theo sau lưng chúng",
+   "rgb": "FF7A2E"
+  },
+  {
+   "ten": "Hít Cổng",
+   "modun": "cuong_phong",
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "so": {"lau": 70, "luc": 0.6},
+   "bao": 40,
+   "dau_hieu": "khe cửa rít một hơi dài, tro bay rạt về một phía sân và mũi tên dưới chân chỉ chiều gió"
+  },
+  {
+   "ten": "Môn Thần Trảm",
+   "modun": "do_khien",
+   "gd": 3,
+   "di": false,
+   "st": 14,
+   "so": {"nhat": 2, "cua": 10},
+   "bao": 32,
+   "dau_hieu": "mắt thần sáng cam, kiếm đồng giơ lên theo tiếng chuông; nhát thứ hai nối ngay sau nhát đầu"
+  },
+  {
+   "ten": "Khép Cửa",
+   "modun": "song_khep",
+   "gd": 3,
+   "di": false,
+   "st": 14,
+   "so": {"tam": 18, "toc": 0.55},
+   "bao": 50,
+   "dau_hieu": "nền rung từ mép sân, một vành thấp dựng lên quanh sân như hai cánh cổng rồi khép dần vào giữa"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "can_du",
+   "so": {"so": 2, "giu": 40, "choang": 100},
+   "loi": "Hai ô sáng là hai khe cửa. Đứng đè cả hai cùng lúc, thiếu người thì đẩy khối đe vào một khe. Cửa kẹt là hai thần đứng sững!"
+  },
+  {
+   "ma": "dut_xich",
+   "so": {"so": 2, "mau": 5, "choang": 80},
+   "loi": "Khi hai cột mờ mọc lên, xích sáng đang nuôi máu cho cổng. Chém đứt mắt xích giữa cả hai dây thì cổng khuỵu!"
+  }
+ ],
+ "luat_san": [{"ma": "cot_sup", "so": {"so": 4, "ben": 3}}],
+ "loi": {
+  "ra_mat": [
+   "Thần Trà hỏi tên. Uất Luỹ gạch tên. Cửa đóng.",
+   "Gõ một tiếng là khách. Gõ ba tiếng là kẻ gõ cửa. Hai ta đếm đủ ba.",
+   "Thần Trà giữ bên trái. Uất Luỹ giữ bên phải. Ở giữa không có phần cho ai."
+  ],
+  "doi_pha": ["Ngoài cửa còn có đường về. Trong cửa chỉ còn đường của hai ta.", "Một cánh thức. Hai cánh thức. Kẻ gõ cửa, giờ thì cửa gõ lại."],
+  "thua": ["Cửa này mở rồi. Nhưng kẻ bước qua, cửa sau vẫn không nhận.", "Thần Trà quên hỏi. Uất Luỹ quên gạch. Tên các ngươi còn nguyên đó."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Vòng Gõ Cửa",
+ "y_tuong": "Boss là một cổng thành sống, hai thần một giọng. Lúc đầu là trận công thành: lách vệt dầu, tránh đá, vác gỗ húc về giá xe, mượn cột đá mà nấp hơi gió. Về sau kiếm chém liền hai nhát và cả sân khép lại như cửa; cách thắng là chèn đủ hai khe rồi chặt xích nuôi cổng.",
+ "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì có ba tiếng gõ từ phía trong cổng",
+ "meo": "Hai ô sáng gần cổng thì đẩy khối đe vào một ô rồi tự đứng ô còn lại. Kiếm bổ hai nhát liền nhau, mỗi tiếng chuông giơ khiên một lần."
+}

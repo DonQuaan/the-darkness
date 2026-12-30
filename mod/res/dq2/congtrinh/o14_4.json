@@ -1,0 +1,46 @@
+{
+ "ma": "o14_4",
+ "ten": "Thuyền Úp Bụng Dưới Lòng Đất",
+ "mat_bang": "o14",
+ "bien_the": 4,
+ "vung": "long_dat",
+ "kieu": "di_tich",
+ "tham_so": {
+  "dang": "up",
+  "dai": 42,
+  "rong": 10,
+  "sau": 9,
+  "nghieng": 0.0,
+  "doc": 0.0,
+  "cot": 0,
+  "gay": 0,
+  "so_be": 5,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_long_dat_bong_khi_mo",
+  "q_long_dat_tho_xay_cam",
+  "q_long_dat_xac_nuot_duoc"
+ ],
+ "viec": "Đọc lời nhắn rồi thắp năm ngọn đèn dưới bụng thuyền đúng thứ tự; thắp sai thì đèn tắt hết và quái tỉnh dậy.",
+ "su": "Thủy thủ khắc lên sườn thuyền: ngọn đầu tiên tự xưng tên, ngọn nào cháy rồi thì chỉ đường tới ngọn sau. Đếm bước, đừng đoán.",
+ "moc": {
+  "be": [
+   [7, 1, 11],
+   [17, 1, 18],
+   [7, 1, 25],
+   [17, 1, 32],
+   [12, 1, 5]
+  ],
+  "ruong": [
+   [12, 1, 3],
+   [19, 1, 25]
+  ],
+  "cua": [
+   [12, 1, 44],
+   [1, 1, 21]
+  ]
+ },
+ "kich_thuoc": [27, 15, 45]
+}

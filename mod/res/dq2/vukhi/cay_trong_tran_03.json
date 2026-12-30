@@ -1,0 +1,18 @@
+{
+ "ma": "cay_trong_tran_03",
+ "ten": "Nhạc Khí Đốm Lửa",
+ "loai": "cay",
+ "vai": "trong_tran",
+ "bac": 3,
+ "nhanh": "",
+ "he": "loi",
+ "nen": "goat_horn",
+ "hinh": "xercamusic:drum",
+ "danh": 10.9,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dung_nhip", "so": {"nhip": 17, "cua": 4, "cong": 0.108, "toi_da": 5}}],
+ "mo_ta": ["Mặt trống căng ra, một tiếng đập bắn đốm lửa khắp hàng. Lệch nhịp thì tiếng trống tắt ngay."],
+ "nguon": {"lo_ren": "cay_trong_tran_02"}
+}

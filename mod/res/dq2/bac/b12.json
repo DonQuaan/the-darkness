@@ -1,0 +1,22 @@
+{
+ "ma": "b12",
+ "so": 12,
+ "ten": "Thần Khí",
+ "gay": 2.76,
+ "thu": 2.02,
+ "mo": "hai nhánh hợp lại",
+ "gia": {
+  "tro_canh": 2730,
+  "dong_an": 67,
+  "than_hon": 67,
+  "trang_su": 117,
+  "manh_thien_dang": 60,
+  "sap_rang_dong": 40,
+  "dau_dia_chi": 10
+ },
+ "dieu_kien": {
+  "vat_chung": 16,
+  "boss_hang": "S"
+ },
+ "mo_ta": "Hai nhánh của vai nhập làm một, thành món Thần Khí do chính tay bạn rèn."
+}

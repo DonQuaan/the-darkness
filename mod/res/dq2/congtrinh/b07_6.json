@@ -1,0 +1,39 @@
+{
+ "ma": "b07_6",
+ "ten": "Tháp Úp Miệng Hầm",
+ "mat_bang": "b07",
+ "bien_the": 6,
+ "vung": "long_dat",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "thap_up",
+  "so_khoi": 1,
+  "so_xich": 8,
+  "cao": 36,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_long_dat_chong_lo",
+  "q_long_dat_tho_xay_cam",
+  "q_long_dat_nhen_to_quang"
+ ],
+ "viec": "Dọn sạch ba lượt quái bò ra quanh miệng hầm dưới mũi tháp, lượt cuối có một con tinh anh; tường thấp ở bốn góc là chỗ nấp.",
+ "su": "Thợ mỏ xây tháp từ đáy lên rồi mới lật ngược, để đáy tháp che miệng hầm như một cái nắp. Đống xích thừa còn nằm cuộn cạnh trụ, chưa ai dám tháo móc nào.",
+ "moc": {
+  "be": [
+   [20, 1, 31],
+   [31, 1, 20],
+   [9, 1, 20],
+   [20, 1, 9]
+  ],
+  "ruong": [
+   [20, 25, 14],
+   [14, 25, 20]
+  ],
+  "cua": [
+   [20, 1, 41]
+  ]
+ },
+ "kich_thuoc": [41, 42, 43]
+}

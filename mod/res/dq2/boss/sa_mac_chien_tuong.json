@@ -1,0 +1,151 @@
+{
+ "ma": "sa_mac_chien_tuong",
+ "ten": "Vạn Quân Chiến Tượng",
+ "danh_hieu": "Ngai Voi Của Đại Nguyên Nhung",
+ "hang": "A",
+ "vung": "sa_mac",
+ "he": "quang",
+ "than": "ravager",
+ "kieu": "BO",
+ "chi_so": {"mau": 2440, "giap": 14, "chem": 13, "chem_phep": false, "toc_do": 0.26, "co": 3.2, "so_gd": 4, "nghi": 54},
+ "nhip": "trieu_hoi",
+ "rgb": "7DA693",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "red_wool", "lech": 3.5, "cao": -0.6, "co": 1.2},
+  {"khoi": "yellow_wool", "lech": 3.5, "cao": -0.6, "co": 1.2},
+  {"khoi": "blue_wool", "lech": 3.5, "cao": -0.6, "co": 1.2},
+  {"khoi": "gold_block", "lech": 0.0, "cao": 0.2, "co": 1.6}
+ ],
+ "chieu": [
+  {
+   "ten": "Cờ Đỏ: Giáo Trận",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "rgb": "E53935",
+   "so": {"so": 12, "cach": 2, "ban_kinh": 3, "cach_tick": 3, "hang": 1},
+   "bao": 40,
+   "dau_hieu": "cờ đỏ dẫn trận: vòng đỏ mọc nối nhau thành một dải rộng thẳng về phía người bị chỉ"
+  },
+  {
+   "ten": "Cờ Vàng: Tiễn Vũ",
+   "modun": "vanh_khuyen",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "rgb": "FDD835",
+   "so": {"trong": 6, "ngoai": 22},
+   "bao": 46,
+   "dau_hieu": "cờ vàng phất: vành vàng khép dần vào chân voi, chỉ trong vòng trắng sát bụng voi là yên"
+  },
+  {
+   "ten": "Cờ Xanh: Gọng Kìm",
+   "modun": "song_khep",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "rgb": "1E88E5",
+   "so": {"tam": 18, "toc": 0.45},
+   "bao": 40,
+   "dau_hieu": "cờ xanh phất: một vành đá sáng viền hạt xanh dựng quanh giữa sân rồi khép dồn vào, tới chân thì nhảy"
+  },
+  {
+   "ten": "Ngà Quét",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"nhat": 2, "cua": 10},
+   "dau_hieu": "voi áp sát người bị nhắm, vạch sáng loé trước mặt ngay trước mỗi nhát ngà"
+  },
+  {
+   "ten": "Trống Thúc",
+   "modun": "song",
+   "gd": 2,
+   "di": false,
+   "st": 9,
+   "rgb": "BF8A3D",
+   "so": {"so": 3, "cach": 18, "toc": 0.55, "tam": 20},
+   "bao": 30,
+   "dau_hieu": "vòng màu đồng thu dần quanh chân voi, rồi ba hồi trống là ba vành sóng nối nhau"
+  },
+  {
+   "ten": "Vòi Cuốn",
+   "modun": "day_troi",
+   "gd": 2,
+   "di": false,
+   "st": 8,
+   "so": {"so": 1, "mau": 3, "lau": 100},
+   "bao": 30,
+   "dau_hieu": "vòng xích hiện dưới chân một người, vòi voi sắp quấn giữ chân: chém đứt sợi xích"
+  },
+  {
+   "ten": "Cướp Cờ",
+   "modun": "hau_quan",
+   "gd": 2,
+   "di": true,
+   "st": 11,
+   "rgb": "FFFFFF",
+   "so": {"so": 2, "han": 240},
+   "dau_hieu": "cờ hiệu rơi xuống thành đốm sáng, một bệ cắm cờ sáng lên phía kia: nhặt cờ mang về bệ"
+  },
+  {
+   "ten": "Đạn Đá Ném Trả",
+   "modun": "tra_dan",
+   "gd": 2,
+   "di": true,
+   "st": 11,
+   "rgb": "BDBDBD",
+   "so": {"so": 2, "toc": 0.45, "mau_boss": 0.03},
+   "dau_hieu": "đạn đá sáng viền tụ trước ngực voi rồi bay chậm tới: đánh trúng thì nó dội ngược về"
+  },
+  {
+   "ten": "Thiên Quân Vạn Mã",
+   "modun": "tia_xoay",
+   "gd": 3,
+   "di": false,
+   "st": 7,
+   "so": {"so": 4, "dai": 24, "lau": 140, "do": 1.3},
+   "bao": 60,
+   "dau_hieu": "bốn dải sáng hình chữ thập toả từ chân voi rồi cùng quay: chạy vòng theo chiều quay"
+  },
+  {
+   "ten": "Song Kỳ Trảm",
+   "ghep": ["do_khien", "hang_no"],
+   "cach_tick": 32,
+   "chu_ky": true,
+   "gd": 4,
+   "di": false,
+   "st": 13,
+   "rgb": "E53935",
+   "so": {},
+   "dau_hieu": "vạch sáng loé cho nhát chém, ngay sau đó một dãy vòng đỏ chạy thẳng tới chân người"
+  }
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 3, "mau": 16, "choang": 100}, "loi": "Ba tế đàn quân lệnh đang đỡ bớt đòn cho voi! Đập vỡ cả ba thì voi choáng, xông vào đánh."}],
+ "luat_san": [{"ma": "san_thu_hep", "so": {"con": 0.82}}],
+ "loi": {
+  "ra_mat": [
+   "Truyền lệnh: địch không đáng xếp trận. Cứ giẫm qua mà đi.",
+   "Tả quân nhìn cờ, hữu quân nhìn cờ. Chẳng ai phải nhìn mặt địch làm gì.",
+   "Đánh trống. Để voi khởi động chân một chút."
+  ],
+  "doi_pha": [
+   "Đẩy máy bắn đá lên! Trống đâu, thúc voi đi!",
+   "Trống dồn thêm một hồi. Địch vẫn còn đứng, chướng mắt quá.",
+   "Bốn trận giáp mặt! Tiền hậu tả hữu, quét cùng một vòng!",
+   "Không được dừng chân voi! Giẫm nát chỗ nó đứng.",
+   "Vây sân lại! Trận cuối, bản soái tự tay cầm hai cờ.",
+   "Giữ lấy cờ! Kẻ nào để mất cờ, bản soái không nhận lại."
+  ],
+  "thua": ["Các ngươi... thắng. Lần đầu bản soái phải nói thẳng với địch.", "Hạ cờ. Trận này bản soái không chép vào sổ chiến công."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Trống Đồng Xuất Trận",
+ "y_tuong": "Màu cờ là hiệu lệnh của trận: đỏ là giáo tiến thẳng, vàng là mưa tên, xanh là gọng kìm, và vòng báo trên sàn mang đúng màu ấy. Đọc được cờ thì đoán được đòn; phá ba tế đàn quân lệnh thì voi choáng.",
+ "noi_gap": "Sân boss vùng Sa Mạc trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Cờ đỏ thì bước ngang khỏi dải, cờ vàng thì chạy vào sát bụng voi, cờ xanh thì nhảy; rảnh tay thì đập tế đàn."
+}

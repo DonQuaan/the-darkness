@@ -1,0 +1,24 @@
+{
+ "ma": "moc_keo",
+ "ten": "Móc Kéo",
+ "loai": "vukhi",
+ "lop": "dq2vukhi.DongMocKeo",
+ "so": {
+  "tam": {
+   "mac": 12.0,
+   "tu": 8.0,
+   "den": 16.0
+  },
+  "he": {
+   "mac": 0.4,
+   "tu": 0.2,
+   "den": 0.8
+  },
+  "hoi": {
+   "mac": 120.0,
+   "tu": 80.0,
+   "den": 240.0
+  }
+ },
+ "mo_ta": "Kéo mục tiêu về, hoặc kéo mình tới con quá nặng."
+}

@@ -1,0 +1,14 @@
+{
+ "ma": "san_doi_giua_tran",
+ "cc": "CC-074",
+ "ten": "Sân đổi giữa trận",
+ "nhom": "Boss",
+ "loai": "luat_moi",
+ "trong_he": "nd.boss",
+ "tep": "mod/src/dqboss/DlSanDoi.java",
+ "so": {
+  "bao": 60
+ },
+ "mo_ta": "Boss hạng S sang giai đoạn cuối thì luật của sân đổi sang một luật khác, có chuông và đếm ngược báo trước ba giây.",
+ "cach_choi": "Nghe chuông và đọc tên luật sân mới trong khung chat, trong ba giây hãy rời chỗ đang đứng cho thoáng rồi đánh theo luật mới tới hết trận."
+}

@@ -1,0 +1,22 @@
+{
+ "ma": "q_phe_tich_cai_nghia_trang",
+ "ten": "Cai Quản Nghĩa Trang",
+ "loai": "tinh_anh",
+ "vung": "phe_tich",
+ "he": "tich",
+ "than": "evoker",
+ "chi_so": {"mau": 84, "danh": 11, "danh_phep": true, "toc": 0.97, "co": 1.41},
+ "net": [
+  {"ma": "goi_bay", "so": {"so": 3, "nhip": 500, "mau": 0.4}},
+  {"ma": "dung_tuong", "so": {"dai": 4, "lau": 120, "nhip": 260}},
+  {"ma": "canh_giu", "so": {"ban_kinh": 10, "hoi": 0.03}}
+ ],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "2E2A3A"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "3A2F45"}},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Sổ Mộ Phần", "Ấn Đá Canh Mộ"],
+ "y_tuong": "Nó dựng tường đá tạm chắn đường chạy rồi giữ chặt chỗ đứng quanh mộ. Khi máu xuống thấp nó gọi người nằm dưới mộ dậy, nên người chơi phải vượt hoặc phá được tường và dồn nó ra khỏi chỗ canh trước khi máu nó xuống mức gọi.",
+ "diem_yeu": "Bị dồn ra khỏi tầm canh thì nó không quay về được ngay, và tường tạm tự tan sau một lúc.",
+ "noi_gap": "Trung tâm nghĩa địa lớn, đêm không trăng"
+}

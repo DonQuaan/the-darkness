@@ -1,0 +1,18 @@
+{
+ "ma": "q_sa_mac_lac_da_lac_chu",
+ "ten": "Lạc Đà Lạc Chủ",
+ "loai": "hien",
+ "vung": "sa_mac",
+ "he": "gai",
+ "than": "camel",
+ "chi_so": {"mau": 13, "danh": 0, "danh_phep": false, "toc": 1.04, "co": 1.14},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 4, "den": 8}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "ngay",
+ "thuong": {},
+ "chien_loi_pham": ["Lông Lạc Đà", "Chuông Cổ Lữ Hành"],
+ "y_tuong": "Lạc đà không đánh trả. Nó đi theo người chơi giữ một quãng, bị bỏ lại xa thì chạy đuổi kịp như con vật đồng hành.",
+ "diem_yeu": "Máu mỏng, dễ chết khi bị quái vây; người chơi phải che chắn cho nó.",
+ "noi_gap": "Ốc đảo và đường lữ hành cũ, ban ngày."
+}

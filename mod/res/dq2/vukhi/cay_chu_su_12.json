@@ -1,0 +1,22 @@
+{
+ "ma": "cay_chu_su_12",
+ "ten": "Cổ Chú Khai Thiên",
+ "loai": "cay",
+ "vai": "chu_su",
+ "bac": 12,
+ "nhanh": "hop",
+ "he": "quang",
+ "nen": "nether_star",
+ "hinh": "enchantable_staffs:plated_netherite_staff",
+ "danh": 36.8,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [
+  {"ma": "vung_he", "so": {"ban_kinh": 3.5, "he": 0.325, "lau": 115, "hoi": 150}},
+  {"ma": "day_set", "so": {"so": 5, "he": 0.65, "tam": 7.75, "nhip": 35}},
+  {"ma": "nap_song", "so": {"can": 7, "he": 2.0, "dai": 12.0, "hoi": 33}}
+ ],
+ "mo_ta": ["Trượng mạ cả lửa lẫn băng, đúc từ mảnh trời sập.", "Chuột phải để đặt vùng sáng dưới chân; sóng đầy thì ngồi rồi chuột phải để phóng."],
+ "nguon": {"lo_ren": "cay_chu_su_11_a"}
+}

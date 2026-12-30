@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hoa_khi_su_10_b",
+ "ten": "Trường Hoả Thương Nhật Thực",
+ "loai": "cay",
+ "vai": "hoa_khi_su",
+ "bac": 10,
+ "nhanh": "b",
+ "he": "loi",
+ "nen": "crossbow",
+ "hinh": "weaponmod:musketbayonet.netherite",
+ "danh": 33.3,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "no_lan", "so": {"moi": 5, "he": 1.125, "ban_kinh": 3.648}}, {"ma": "phan_doi", "so": {"he": 0.63, "tam": 5.636}}],
+ "mo_ta": ["Thương sắt hạt nether lạnh và đen. Gặp đám đông thì càng lợi, một phát trúng còn lan sang con đứng cạnh."],
+ "nguon": {"lo_ren": "cay_hoa_khi_su_09_b"}
+}

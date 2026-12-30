@@ -1,0 +1,18 @@
+{
+ "ma": "q_bai_trieu_mr_dap_de_lo_ca",
+ "ten": "Phu Đắp Đê Lỡ Ca",
+ "loai": "thu_dich",
+ "vung": "bai_trieu",
+ "he": "trieu",
+ "than": "zombie_villager",
+ "chi_so": {"mau": 30, "danh": 5, "danh_phep": false, "toc": 0.95, "co": 1.1},
+ "net": [{"ma": "dung_tuong", "so": {"dai": 4, "lau": 110, "nhip": 220}}, {"ma": "nem_vat", "so": {"tam": 13, "st": 5, "nhip": 90}}],
+ "mac": {"CHEST": {"mon": "leather_chestplate", "nhuom": "E67E22"}, "LEGS": {"mon": "leather_leggings", "nhuom": "6E4B2A"}, "MAINHAND": {"mon": "iron_shovel"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Sọt Đất Nện", "Cọc Mốc Con Nước"],
+ "y_tuong": "Nó dựng một đoạn đê sau lưng bạn để hết đường lùi, rồi vừa lội tới vừa hất bùn. Nhớ liếc lại sau: thấy vệt hạt mọc lên thì xông tới hoặc lách ngang, đừng giật lùi.",
+ "diem_yeu": "Bùn văng vồng cao, bước khỏi vòng hạt là trượt. Áp sát còn chừng ba khối thì nó hết ném được, còn hạ nó là đê sập ngay.",
+ "noi_gap": "Đoạn đê vỡ cạnh cổng thuỷ."
+}

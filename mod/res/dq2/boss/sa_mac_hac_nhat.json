@@ -1,0 +1,132 @@
+{
+ "ma": "sa_mac_hac_nhat",
+ "ten": "Hắc Nhật Kim Ô",
+ "danh_hieu": "Mặt Trời Quên Mọc",
+ "hang": "A",
+ "vung": "sa_mac",
+ "he": "tro",
+ "than": "ghast",
+ "kieu": "BAY",
+ "chi_so": {"mau": 2440, "giap": 13, "chem": 11.5, "chem_phep": true, "toc_do": 0.26, "co": 2.6, "so_gd": 4, "nghi": 44},
+ "nhip": "don_dap",
+ "rgb": "F08A24",
+ "thanh": "YELLOW",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "black_concrete", "lech": 6.6, "cao": -5.6, "co": 2.6},
+  {"khoi": "gold_block", "lech": 6.6, "cao": -5.6, "co": 1.8},
+  {"khoi": "black_concrete", "lech": 6.6, "cao": -5.6, "co": 2.6},
+  {"khoi": "ochre_froglight", "lech": 6.6, "cao": -5.6, "co": 1.8},
+  {"khoi": "black_concrete", "lech": 6.6, "cao": -5.6, "co": 2.6},
+  {"khoi": "gold_block", "lech": 6.6, "cao": -5.6, "co": 1.8},
+  {"khoi": "black_concrete", "lech": 6.6, "cao": -5.6, "co": 2.6},
+  {"khoi": "ochre_froglight", "lech": 6.6, "cao": -5.6, "co": 1.8}
+ ],
+ "chieu": [
+  {
+   "ten": "Bóng Đổ",
+   "modun": "guong_nguoi",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"lau": 120, "ban_kinh": 2.5, "keo": 0.25},
+   "bao": 40,
+   "dau_hieu": "bóng của bạn tách ra, đứng ở phía bên kia sân và chép từng bước, cạnh nó là vòng cùng màu đang kéo nó vào"
+  },
+  {
+   "ten": "Xích Đạo",
+   "modun": "bo_nhao",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"lan": 1, "ban_kinh": 5, "dau_dat": 90},
+   "bao": 44,
+   "dau_hieu": "mặt trời đen vút lên cao, bóng tròn lớn bám chân một người rồi khựng lại, nó đè xuống và lún luôn ở đó"
+  },
+  {
+   "ten": "Hắc Diễm",
+   "modun": "vung",
+   "gd": 1,
+   "di": true,
+   "st": 3,
+   "so": {"so": 4, "ban_kinh": 3, "lau": 180, "nhip": 10},
+   "bao": 36,
+   "dau_hieu": "những vòng lửa hiện dưới chân người và quanh đó, dứt tiếng báo thì bén lên và cháy lại rất lâu"
+  },
+  {
+   "ten": "Nhật Hoa",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 10.5,
+   "so": {"trong": 6, "ngoai": 20},
+   "bao": 40,
+   "rgb": "F2C14E",
+   "dau_hieu": "một vòng trắng hiện ngay dưới nó, từ vòng ấy trở ra cả vành sàn rực lên sắp cháy"
+  },
+  {
+   "ten": "Mặt Trời Con",
+   "modun": "he_khien",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "lau": 400},
+   "bao": 36,
+   "dau_hieu": "mấy hộ vệ phát sáng tách ra đứng vòng quanh mẹ, còn chúng thì đòn nào đánh vào mẹ cũng vô ích"
+  },
+  {
+   "ten": "Lông Vàng",
+   "modun": "dan_duoi",
+   "gd": 3,
+   "di": true,
+   "st": 8.5,
+   "so": {"so": 5, "toc": 0.35, "song": 110},
+   "bao": 30,
+   "dau_hieu": "năm chiếc lông cháy rực xoay quanh thân nó, vòng nhắm khép dưới chân từng người, rồi chúng rời ra đuổi theo"
+  },
+  {
+   "ten": "Tam Túc",
+   "ghep": ["bo_nhao", "an_toan"],
+   "cach_tick": 50,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 14,
+   "dau_hieu": "bóng bám chân một người rồi khựng lại, nó giáng xuống cắm chặt, liền sau đó cả sân rực lên trừ vài vòng sáng"
+  },
+  {
+   "ten": "Nhật Thực",
+   "modun": "chiu_chung",
+   "gd": 4,
+   "di": false,
+   "st": 11.5,
+   "so": {"ban_kinh": 3.5, "nguoi": 3},
+   "bao": 80,
+   "hieu_ung": "slowness:60:0",
+   "dau_hieu": "một vòng trắng mở ra cách nó vài bước, trên đầu vòng hiện số người đã vào và số người còn thiếu"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "lo_loi",
+   "so": {"mo": 120, "st": 0.02, "choang": 100},
+   "loi": "Cứ một lúc, lõi vàng sau lưng nó lại mở ra. Vòng ra phía sau mà bắn hay chém, đánh trước mặt không tới lõi."
+  }
+ ],
+ "luat_san": [{"ma": "cot_sup", "so": {"so": 5, "ben": 3}}],
+ "loi": {
+  "ra_mat": [
+   "Các ngươi đánh thức ta. Giờ các ngươi là đồ chơi.",
+   "Món này nhỏ. Để xem gãy ở đâu trước.",
+   "Ta ngủ trước khi có ngày. Đứng yên cho ta thử.",
+   "Bóng ngươi dài quá. Ta giẫm lên nó trước."
+  ],
+  "doi_pha": ["Ta thả mấy mặt trời con ra chơi. Món nào chảy trước, ta bỏ món ấy.", "Vỏ chật rồi. Ta ra ngoài.", "Tắt nắng nhé. Đồ chơi sợ tối thì tự nép vào nhau."],
+  "thua": ["Ta mọc đây. Đồ chơi thì ở lại trong hộp tối.", "Món này bền. Ta thôi không thử nữa."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Áo Choàng Kim Ô",
+ "y_tuong": "Mặt trời đen treo trên sân bắt mỗi người phải trông chừng cái bóng của chính mình. Lúc nó rực thì chui vào ngay dưới bụng nó, lúc nó tắt thì chạy về đứng chung một vòng, còn mỗi lần nó đè xuống cát là mỗi lần có cửa chém.",
+ "noi_gap": "Sân boss vùng Sa Mạc: đốt đủ bốn bệ lửa, tới lượt thì thứ đáp lại ánh lửa là một mặt trời đen",
+ "meo": "Tránh cú đè rồi xông vào chém lúc nó còn lún dưới cát; lõi vàng mở thì vòng ra sau lưng nó, hộ vệ phát sáng hiện ra thì hạ hết chúng trước."
+}

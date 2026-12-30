@@ -1,0 +1,18 @@
+{
+ "ma": "cay_tien_thu_10_a",
+ "ten": "Trường Cung Nhật Thực",
+ "loai": "cay",
+ "vai": "tien_thu",
+ "bac": 10,
+ "nhanh": "a",
+ "he": "quang",
+ "nen": "bow",
+ "hinh": "new_ores_26_3_neo:star_bow",
+ "danh": 33.3,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "phan_doi", "so": {"he": 0.63, "tam": 5.636}}, {"ma": "mua_ten", "so": {"so": 11, "he": 0.338, "hoi": 229}}],
+ "mo_ta": ["Trường cung nhật thực, tên bay như vạch đen mờ trên nền trời tối."],
+ "nguon": {"lo_ren": "cay_tien_thu_09_a"}
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "doc_phe_tich_tho_dap",
+ "ten": "Xẻng Vữa Phế Thành",
+ "loai": "doc",
+ "vai": "hoa_khi_su",
+ "bac": 8,
+ "nhanh": "",
+ "he": "gai",
+ "nen": "netherite_shovel",
+ "hinh": "",
+ "danh": 21.3,
+ "toc": 1.2,
+ "tam": 0.0,
+ "giap": 2,
+ "dong": [{"ma": "vung_he", "so": {"ban_kinh": 3, "he": 0.2, "lau": 100, "hoi": 180}}, {"ma": "no_lan", "so": {"moi": 6, "he": 1.1, "ban_kinh": 2.5}}],
+ "mo_ta": ["Trát một mảng vữa gai xuống đất, kẻ đứng trong đó bị cào liên tục.", "Nhát thứ sáu làm mẻ vữa nổ tung. Dồn địch vào mảng rồi hãy gõ."],
+ "nguon": {"boss": "phe_tich_tho_dap"}
+}

@@ -254,13 +254,13 @@ final class Pharaoh {
 		int bao = Math.max(t.baoItNhat(), 44);
 		Vec3 cho = tam.get();
 		ParticleOptions chay = new BlockParticleOption(ParticleTypes.FALLING_DUST, Blocks.SAND.defaultBlockState());
-		return i -> {
+		return Mau.coDut(i -> {
 			if (i < bao) {
 				if (i % 8 == 0) Ve.hat(t.w, chay, cho.add(0, 1.2, 0), 5, 1.2, 0);
 				if (i % 10 == 0) Ve.am(t.w, cho, SoundEvents.BEACON_AMBIENT, 2, 0.3);
 			}
 			return d.tick(i);
-		};
+		}, d::dut);
 	}
 
 	/** Hai hố nhỏ hai bên; khe giữa không hút, không nổ. */
@@ -269,14 +269,15 @@ final class Pharaoh {
 		Vec3[] c = new Vec3[3];
 		Vec3[] ben = new Vec3[1];
 		Set<UUID> da = new HashSet<>();
-		return i -> {
+		List<Entity> vet = new ArrayList<>();
+		return Mau.coVet(t, vet, i -> {
 			if (i == 0) {
 				c[2] = tam.get();
 				Vec3 h = Mau.huong(t.boss.position(), c[2]);
 				ben[0] = new Vec3(-h.z, 0, h.x);
 				for (int k = 0; k < 2; k++) {
 					c[k] = Mau.nen(t, c[2].add(ben[0].scale(k == 0 ? 3 : -3)));
-					Ve.tranPhap(t, c[k], 1.9, VANG, bao + 50);
+					vet.addAll(Ve.phapGiu(t, c[k], 1.9, VANG, bao + 50));
 				}
 			}
 			if (i < bao + 50) {
@@ -300,7 +301,7 @@ final class Pharaoh {
 				for (ServerPlayer p : t.trong(c[k], 1.9)) if (da.add(p.getUUID())) lunTrung(t).accept(p);
 			}
 			return false;
-		};
+		});
 	}
 
 	/** Đòn giả Thánh Chỉ Suông: viền xanh lưu ly, cát không chảy vào tâm, một tiếng chiêng ngắn. Chỉ vẽ. */

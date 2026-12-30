@@ -1,0 +1,18 @@
+{
+ "ma": "q_nghia_dia_mr_vong_so_nen_nhang",
+ "ten": "Vong Sợ Nến Nhang",
+ "loai": "thu_dich",
+ "vung": "nghia_dia",
+ "he": "huyet",
+ "than": "zombie",
+ "chi_so": {"mau": 30, "danh": 6, "danh_phep": false, "toc": 1.14, "co": 0.96},
+ "net": [{"ma": "so_sang", "so": {"muc": 10, "chiu": 1.8}}, {"ma": "hut_mau", "so": {"phan": 0.9}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "E8E4D8"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "E8E4D8"}},
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Khăn Sô Bạc Màu", "Chân Nhang Tàn"],
+ "y_tuong": "Đổi đòn với nó trong tối là lỗ, vì mỗi nhát trúng bạn nó bù lại gần hết chừng ấy máu. Cắm đuốc kín chỗ định đánh trước, kéo nó vào quầng sáng rồi ra tay, đòn nào cũng đau gần gấp đôi.",
+ "diem_yeu": "Một hai cây nến chưa đủ sáng, phải đuốc hay đèn lồng. Khiên chắn kịp thì nó không hút được giọt nào.",
+ "noi_gap": "Quanh những phần mộ không còn ai thắp hương."
+}

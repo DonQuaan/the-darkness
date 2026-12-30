@@ -1,0 +1,17 @@
+{
+ "ma": "q_bai_trieu_x_chim_de",
+ "ten": "Chim Dẽ Chạy Sóng",
+ "loai": "hien",
+ "vung": "bai_trieu",
+ "he": "trieu",
+ "than": "parrot",
+ "chi_so": {"mau": 12, "danh": 0, "danh_phep": false, "toc": 1.2, "co": 0.8},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 5, "den": 10}}, {"ma": "nhay_cao", "so": {"luc": 0.6, "nhip": 90, "ban_kinh": 2}}],
+ "do_hiem": "it",
+ "gio": "ngay",
+ "thuong": {},
+ "chien_loi_pham": ["Lông Chim Dẽ", "Vỏ Sò Trắng"],
+ "y_tuong": "Chim nhỏ trên mép sóng, lại gần thì nó nhảy tránh ra xa, muốn ngắm kỹ bộ lông thì phải đứng yên từ xa mà nhìn.",
+ "diem_yeu": "Nhát người, không đánh trả bao giờ.",
+ "noi_gap": "Mép nước nông lúc trời sáng."
+}

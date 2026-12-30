@@ -1,0 +1,39 @@
+{
+ "ma": "t05_6",
+ "ten": "Chuồng Xoắn Ốc Ven Triều",
+ "mat_bang": "t05",
+ "bien_the": 6,
+ "vung": "bai_trieu",
+ "kieu": "hiem",
+ "tham_so": {
+  "so_do": "xoan",
+  "so_o": 7,
+  "mai": "ho",
+  "ban_kinh": 22,
+  "cao_tuong": 10,
+  "hang": 4
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_bai_trieu_chien_khuyen",
+  "q_bai_trieu_thu_pha_cong",
+  "q_bai_trieu_trung_hao",
+  "q_bai_trieu_do_thong"
+ ],
+ "viec": "Thấy vòng sáng ở lòng xoắn thì đứng giữ đủ chín mươi giây; thấy ấn cũ thì cầm rồi chạy ngược đường xoắn ra cửa trong sáu mươi giây.",
+ "su": "Vách càng vào sâu càng cao, như thể thứ nhốt trong cùng không được phép nhìn thấy biển. Lớp rơm ở lòng chuồng đã mục thành bùn, riêng cái máng vẫn đầy.",
+ "moc": {
+  "be": [
+   [23, 1, 23]
+  ],
+  "ruong": [
+   [23, 1, 20],
+   [12, 1, 12],
+   [41, 1, 29]
+  ],
+  "cua": [
+   [19, 1, 46]
+  ]
+ },
+ "kich_thuoc": [47, 21, 47]
+}

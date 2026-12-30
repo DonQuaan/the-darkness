@@ -1,0 +1,17 @@
+{
+ "ma": "q_nether_x_do_khat",
+ "ten": "Bóng Đỏ Khát Máu",
+ "loai": "thu_dich",
+ "vung": "nether",
+ "he": "huyet",
+ "than": "vex",
+ "chi_so": {"mau": 20, "danh": 5, "danh_phep": false, "toc": 1.1, "co": 1.14},
+ "net": [{"ma": "tang_hinh", "so": {"lau": 50, "nhip": 180}}, {"ma": "hut_mau", "so": {"phan": 0.7}}],
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Giọt Đỏ Đông Cứng", "Vuốt Trong Suốt"],
+ "y_tuong": "Nó mờ đi để áp sát và mỗi nhát trúng lại hồi sức cho nó, người chơi phải giơ khiên đỡ nhát đầu rồi dồn đòn ngay lúc nó vừa hiện hình.",
+ "diem_yeu": "Đánh không trúng ai thì nó không hồi được giọt máu nào.",
+ "noi_gap": "Trên cao trong rừng nấm đỏ, gần những vách đá."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_chu_su_05",
+ "ten": "Quyền Trượng Lửa Rèn",
+ "loai": "cay",
+ "vai": "chu_su",
+ "bac": 5,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "echo_shard",
+ "hinh": "enchantable_staffs:gold_staff",
+ "danh": 15.0,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "vung_he", "so": {"ban_kinh": 2.864, "he": 0.23, "lau": 83, "hoi": 214}}],
+ "mo_ta": ["Trượng vàng khắc hoa văn tinh xảo. Mỗi phép để lại vệt nóng chạy dọc mặt đất."],
+ "nguon": {"lo_ren": "cay_chu_su_04"}
+}

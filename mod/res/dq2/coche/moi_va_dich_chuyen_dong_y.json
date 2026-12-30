@@ -1,0 +1,12 @@
+{
+ "ma": "moi_va_dich_chuyen_dong_y",
+ "cc": "CC-083",
+ "ten": "Mời và dịch chuyển đồng ý",
+ "nhom": "Raid và phòng thủ căn cứ",
+ "loai": "luat_moi",
+ "trong_he": "raid2",
+ "tep": "mod/src/dq2raid/MoiVao.java",
+ "so": {},
+ "mo_ta": "Chuông raid gửi lời mời, ai bấm đồng ý thì vào sân và được đưa về đúng chỗ cũ khi xong.",
+ "cach_choi": "Gõ /raid hoặc mở Sổ, trang Raid, chọn tầng rồi gọi trận. Ai muốn đi thì bấm Đồng ý trong 60 giây, không bấm là ở lại và cứ làm việc của mình. Lỡ lời mời vẫn vào được khi trận chưa qua nửa số đợt. Xong trận bạn về đúng chỗ đã đứng; thoát game giữa chừng thì lần sau vào sẽ tự về."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_co_may_mr_phu_lo_ca_dem",
+ "ten": "Phu Lò Ca Đêm",
+ "loai": "thu_dich",
+ "vung": "co_may",
+ "he": "huyet",
+ "than": "zombie",
+ "chi_so": {"mau": 32, "danh": 6, "danh_phep": false, "toc": 0.96, "co": 1.12},
+ "net": [{"ma": "manh_dem", "so": {"gay": 0.55, "toc": 0.25}}, {"ma": "hut_mau", "so": {"phan": 0.6}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "3B3B3B"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "B23A0E"}, "MAINHAND": {"mon": "iron_pickaxe"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Thẻ Chấm Công", "Găng Lò Rách"],
+ "y_tuong": "Trời tối là hắn vào ca: chân nhanh, tay nặng, cuốc trúng ai là hắn lại được hồi sức. Gặp ban đêm hãy giơ khiên đỡ rồi mới chém trả; muốn đánh thong thả thì đợi trời sáng.",
+ "diem_yeu": "Cú nào bị khiên chặn là hắn không hút được gì; ban ngày hắn chậm và nhẹ tay hẳn.",
+ "noi_gap": "Cửa lò đúc của Miền Thắp Đêm."
+}

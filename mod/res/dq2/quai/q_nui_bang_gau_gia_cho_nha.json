@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_gau_gia_cho_nha",
+ "ten": "Gấu Già Bạc Lưng",
+ "loai": "trung_lap",
+ "vung": "nui_bang",
+ "he": "gai",
+ "than": "polar_bear",
+ "chi_so": {"mau": 42, "danh": 6, "danh_phep": false, "toc": 0.97, "co": 0.9},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.05}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lông Bạc Dày"],
+ "y_tuong": "Nó canh đúng cửa hang và không đuổi ra khỏi vùng. Để yên thì nó không đánh, đã đánh thì nó đánh trả; lui ra ngoài là nó về chỗ và hồi máu nhanh.",
+ "diem_yeu": "Vì không rời vùng canh, đánh xa rồi rút thì nó không đuổi được, nhưng nó hồi máu nhanh nên phải dồn liền một mạch.",
+ "noi_gap": "Hang nông và tảng băng ven hồ trên băng nguyên."
+}

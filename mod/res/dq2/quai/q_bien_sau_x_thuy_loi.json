@@ -1,0 +1,17 @@
+{
+ "ma": "q_bien_sau_x_thuy_loi",
+ "ten": "Thuỷ Lôi Rỉ Sét",
+ "loai": "thu_dich",
+ "vung": "bien_sau",
+ "he": "tro",
+ "than": "pufferfish",
+ "chi_so": {"mau": 20, "danh": 4, "danh_phep": true, "toc": 0.8, "co": 1.7},
+ "net": [{"ma": "no_khi_chet", "so": {"ban_kinh": 3.5, "st": 10, "cho": 30}}, {"ma": "keo_gan", "so": {"tam": 7, "luc": 0.6, "nhip": 140}}],
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Gai Sắt Hoen", "Ngòi Ướt"],
+ "y_tuong": "Quả cầu gai này hút người lại sát mình, giết nó thì nó nhấp nháy rồi nổ, nên phải chém xong là bơi ngay ra xa chứ đừng đứng nhặt đồ.",
+ "diem_yeu": "Máu mỏng và trôi chậm; bắn tên từ ngoài tầm hút là xong mà không dính vụ nổ.",
+ "noi_gap": "Trôi lơ lửng quanh xác tàu chiến và cửa hang ngầm."
+}

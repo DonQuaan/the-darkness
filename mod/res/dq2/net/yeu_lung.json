@@ -1,0 +1,18 @@
+{
+ "ma": "yeu_lung",
+ "ten": "chỉ yếu khi quay lưng",
+ "lop": "dq2quai.NetYeuLung",
+ "so": {
+  "chiu": {
+   "mac": 0.2,
+   "tu": 0.05,
+   "den": 0.5
+  },
+  "lung": {
+   "mac": 1.6,
+   "tu": 1.2,
+   "den": 2.2
+  }
+ },
+ "mo_ta": "Gần như không xước nếu đánh từ phía trước."
+}

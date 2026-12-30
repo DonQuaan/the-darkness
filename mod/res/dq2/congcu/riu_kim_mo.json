@@ -1,0 +1,14 @@
+{
+ "ma": "riu_kim_mo",
+ "ten": "Rìu Kim Cương Mở Gỗ",
+ "loai": "congcu",
+ "bac": 10,
+ "he": "gai",
+ "nen": "diamond_axe",
+ "hinh": "",
+ "toc_dao": 11,
+ "ben": 3400,
+ "dong": [{"ma": "dao_rong", "so": {"canh": 4}}, {"ma": "hut_do", "so": {"ban_kinh": 8}}],
+ "mo_ta": ["Phá một khối gỗ là vỡ cả mặt vuông gỗ cạnh bốn ô, đồ rơi bay thẳng về túi.", "Ngồi thì chỉ phá một ô, dùng khi cần tỉa cho gọn."],
+ "nguon": {"lo_ren": ""}
+}

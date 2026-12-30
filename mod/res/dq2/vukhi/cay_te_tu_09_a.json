@@ -1,0 +1,18 @@
+{
+ "ma": "cay_te_tu_09_a",
+ "ten": "Bùa Ấm Tinh Hoả",
+ "loai": "cay",
+ "vai": "te_tu",
+ "bac": 9,
+ "nhanh": "a",
+ "he": "tro",
+ "nen": "nether_star",
+ "hinh": "mcendgame:totem_of_restoration",
+ "danh": 24.3,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "soi_sang", "so": {"he": 0.284, "lau": 146}}, {"ma": "nap_song", "so": {"can": 8, "he": 1.782, "dai": 10.909, "hoi": 45}}],
+ "mo_ta": ["Bùa ánh sao đêm, lất phất như mưa phùn. Kẻ bị soi lộ hình để cả đội cùng đánh."],
+ "nguon": {"lo_ren": "cay_te_tu_08_a"}
+}

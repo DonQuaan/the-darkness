@@ -1,0 +1,18 @@
+{
+ "ma": "doc_nui_bang_son_mau",
+ "ten": "Chuỳ Tim Đá Vĩnh Đông",
+ "loai": "doc",
+ "vai": "thiet_ve",
+ "bac": 10,
+ "nhanh": "",
+ "he": "suong",
+ "nen": "mace",
+ "hinh": "",
+ "danh": 37,
+ "toc": 0.9,
+ "tam": 0.0,
+ "giap": 4,
+ "dong": [{"ma": "the_thu", "so": {"cua": 14, "he": 1.8, "hoi": 90}}, {"ma": "no_lan", "so": {"moi": 4, "he": 0.7, "ban_kinh": 4}}, {"ma": "pha_giap", "so": {"he": 0.25}}],
+ "mo_ta": ["Đỡ đúng lúc đòn giáng tới như nép sau tảng đá, rồi trả lại ngay.", "Nhát thứ tư đổ sụp như tuyết lở quanh mục tiêu. Kẻ giáp dày chịu đau hơn."],
+ "nguon": {"boss": "nui_bang_son_mau"}
+}

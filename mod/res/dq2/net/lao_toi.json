@@ -1,0 +1,23 @@
+{
+ "ma": "lao_toi",
+ "ten": "lao tới",
+ "lop": "dq2quai.NetLaoToi",
+ "so": {
+  "tam": {
+   "mac": 10.0,
+   "tu": 6.0,
+   "den": 14.0
+  },
+  "luc": {
+   "mac": 1.1,
+   "tu": 0.7,
+   "den": 1.6
+  },
+  "nhip": {
+   "mac": 100.0,
+   "tu": 60.0,
+   "den": 180.0
+  }
+ },
+ "mo_ta": "Khựng lại lấy đà rồi lao thẳng."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_x_xac_boc_bang",
+ "ten": "Xác Bọc Băng",
+ "loai": "thu_dich",
+ "vung": "nui_bang",
+ "he": "suong",
+ "than": "zombie",
+ "chi_so": {"mau": 36, "danh": 6, "danh_phep": false, "toc": 0.9, "co": 1.25},
+ "net": [{"ma": "phan_than", "so": {"so": 2, "mau": 0.4}}],
+ "mac": {"HEAD": {"mon": "ice"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "A8D8EA"}},
+ "do_hiem": "thuong",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mảnh Vỏ Băng"],
+ "y_tuong": "Đánh đến nửa máu thì lớp băng vỡ ra thành hai con nhỏ, nên chọn chỗ rộng rãi và xa mép vực trước khi đánh tiếp.",
+ "diem_yeu": "Con lớn chậm chạp; bọn con ít máu, quét một nhát rộng là gọn.",
+ "noi_gap": "Khe tuyết sâu và chân vách băng."
+}

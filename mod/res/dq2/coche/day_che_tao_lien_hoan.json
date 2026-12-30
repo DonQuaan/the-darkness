@@ -1,0 +1,18 @@
+{
+ "ma": "day_che_tao_lien_hoan",
+ "cc": "CC-151",
+ "ten": "Dây chế tạo liên hoàn",
+ "nhom": "Xây dựng và tự động hoá",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcDayCheTaoLienHoan",
+ "so": {
+  "tick_moi_me": 100,
+  "ban_moi_nguoi": 2,
+  "ban_toi_da": 12,
+  "me_moi_don": 16,
+  "don_toi_da": 256,
+  "tran_gio": 128
+ },
+ "mo_ta": "Bàn tự chế nhớ một công thức rồi làm theo đơn: lấy nguyên liệu từ thùng đặt trên bàn, trả hàng vào thùng đặt dưới bàn, mỗi 5 giây một mẻ, không cần đá đỏ.",
+ "cach_choi": "Xếp mẫu vào bàn tự chế, nhìn vào bàn và nhận công thức trong Sổ, lấy mẫu ra. Đặt một thùng trên bàn chứa nguyên liệu, một thùng dưới bàn, rồi đặt đơn. Bàn chỉ làm khi bạn đang chơi và vùng đó được nạp."
+}

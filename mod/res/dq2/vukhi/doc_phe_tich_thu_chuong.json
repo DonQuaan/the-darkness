@@ -1,0 +1,26 @@
+{
+ "ma": "doc_phe_tich_thu_chuong",
+ "ten": "Chày Chuông Tàn Canh",
+ "loai": "doc",
+ "vai": "te_tu",
+ "bac": 9,
+ "nhanh": "",
+ "he": "quang",
+ "nen": "mace",
+ "hinh": "",
+ "danh": 26.5,
+ "toc": 1.1,
+ "tam": 0.0,
+ "giap": 3,
+ "dong": [
+  {"ma": "nap_song", "so": {"can": 6, "he": 1.2, "dai": 10, "hoi": 40}},
+  {"ma": "soi_sang", "so": {"he": 0.25, "lau": 140}},
+  {"ma": "hut_mau", "so": {"phan": 0.05, "tran": 2}}
+ ],
+ "mo_ta": [
+  "Đánh đủ sáu nhát thì chuột phải cho chuông điểm canh, sóng sáng quét thẳng phía trước.",
+  "Kẻ bị soi lộ hình và chịu đau hơn từ cả đội.",
+  "Mỗi nhát đánh trả lại cho bạn chút máu."
+ ],
+ "nguon": {"boss": "phe_tich_thu_chuong"}
+}

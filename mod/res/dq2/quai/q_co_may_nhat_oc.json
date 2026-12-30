@@ -1,0 +1,18 @@
+{
+ "ma": "q_co_may_nhat_oc",
+ "ten": "Đồng Tử Vá Đồ",
+ "loai": "hien",
+ "vung": "co_may",
+ "he": "quang",
+ "than": "allay",
+ "chi_so": {"mau": 17, "danh": 0, "danh_phep": false, "toc": 0.97, "co": 1.14},
+ "net": [{"ma": "chua_ban", "so": {"ban_kinh": 8, "hoi": 0.05, "nhip": 80}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Bấc Đèn Cổ"],
+ "y_tuong": "Nó quanh quẩn bên bạn như món đồ lên dây cót và hồi máu cho đồng loại bị thương trong tám khối. Quái nào đang bị thương gần nó sẽ được hồi, nên hạ quái đó trước khi nó kịp chữa.",
+ "diem_yeu": "Máu rất ít nên một đòn trúng là hết.",
+ "noi_gap": "Thư khố và mê cung phế tích"
+}

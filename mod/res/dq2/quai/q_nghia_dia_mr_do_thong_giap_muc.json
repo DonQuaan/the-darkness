@@ -1,0 +1,27 @@
+{
+ "ma": "q_nghia_dia_mr_do_thong_giap_muc",
+ "ten": "Đô Thống Giáp Mục",
+ "loai": "tinh_anh",
+ "vung": "nghia_dia",
+ "he": "trieu",
+ "than": "zombie",
+ "chi_so": {"mau": 92, "danh": 11, "danh_phep": false, "toc": 0.9, "co": 1.42},
+ "net": [
+  {"ma": "giap_truoc", "so": {"chiu": 0.25, "goc": 80}},
+  {"ma": "nhay_cao", "so": {"luc": 0.95, "nhip": 120, "ban_kinh": 3.5}},
+  {"ma": "goi_bay", "so": {"so": 2, "nhip": 800, "mau": 0.4}}
+ ],
+ "mac": {
+  "HEAD": {"mon": "leather_helmet", "nhuom": "3F7A5C"},
+  "CHEST": {"mon": "iron_chestplate"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "3F7A5C"},
+  "MAINHAND": {"mon": "iron_sword"}
+ },
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Ấn Đô Thống Sứt Góc", "Vảy Giáp Rỉ Xanh"],
+ "y_tuong": "Chém thẳng vào ngực ông ta gần như phí sức, phải đứng lệch sang hông mà đánh và bước khỏi vòng đỏ dưới chân. Ông ta cất tiếng hô là sắp có thêm hai kẻ giống hệt, máu mỏng hơn: chọn sẵn chỗ hẹp kẻo bị vây.",
+ "diem_yeu": "Lưng và hai hông không có giáp che. Lúc khựng lại gọi quân, ông ta đứng một chỗ.",
+ "noi_gap": "Nền đền tử sĩ đổ, cỏ mọc ngang gối."
+}

@@ -1,0 +1,39 @@
+{
+ "ma": "o07_5",
+ "ten": "Vòng Máng Lơ Lửng",
+ "mat_bang": "o07",
+ "bien_the": 5,
+ "vung": "the_end",
+ "kieu": "hiem",
+ "tham_so": {
+  "dang": "mang_treo",
+  "ban_kinh": 19,
+  "so_ngan": 5,
+  "dao": 5,
+  "sau": 1,
+  "cao_vanh": 11,
+  "hang": 4
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_the_end_ke_nguoc_troi",
+  "q_the_end_bong_sau_lung",
+  "q_the_end_linh_gac_cong"
+ ],
+ "viec": "Giữ được chỗ giữa bãi suốt chín mươi giây, hoặc lấy ấn rồi thoát ra cửa kịp giờ; lỡ tay thì quay lại thử sau.",
+ "su": "Máng đá gãy một đoạn mà nước vẫn nằm yên trên cao, không chảy xuống giọt nào. Đôi cánh vỡ nằm dưới chỗ gãy, dây buộc còn thắt nút.",
+ "moc": {
+  "be": [
+   [19, 2, 19]
+  ],
+  "ruong": [
+   [34, 11, 18],
+   [22, 11, 4]
+  ],
+  "cua": [
+   [19, 2, 38]
+  ]
+ },
+ "kich_thuoc": [39, 17, 39],
+ "chim": 1
+}

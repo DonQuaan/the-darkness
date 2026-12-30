@@ -1,0 +1,102 @@
+{
+ "ma": "bai_trieu_do_doc",
+ "ten": "Thuyền Soái Bến Trầm",
+ "danh_hieu": "Kẻ Còn Ra Lệnh Nhổ Neo",
+ "hang": "A",
+ "vung": "bai_trieu",
+ "he": "loi",
+ "than": "drowned",
+ "kieu": "BO",
+ "chi_so": {"mau": 2430, "giap": 10, "chem": 10, "chem_phep": false, "toc_do": 0.25, "co": 1.9, "so_gd": 2, "nghi": 54},
+ "nhip": "doi_pha",
+ "rgb": "C5E1A5",
+ "thanh": "YELLOW",
+ "mac": {
+  "HEAD": {"mon": "leather_helmet", "nhuom": "1A237E", "vien": ["gold", "coast"]},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "263238", "vien": ["copper", "coast"]},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "37474F"},
+  "FEET": {"mon": "leather_boots", "nhuom": "3E2723"},
+  "MAINHAND": {"mon": "fishing_rod"},
+  "OFFHAND": {"mon": "spyglass"}
+ },
+ "trang_suc": [
+  {"khoi": "lantern", "lech": 1.2, "cao": -0.3, "co": 0.55},
+  {"khoi": "spruce_trapdoor", "lech": 1.5, "cao": -2.6, "co": 0.7},
+  {"khoi": "lantern", "lech": 1.2, "cao": -0.3, "co": 0.55},
+  {"khoi": "spruce_trapdoor", "lech": 1.5, "cao": -2.6, "co": 0.7}
+ ],
+ "chieu": [
+  {
+   "ten": "Buồm Gió Ngược",
+   "modun": "cuong_phong",
+   "gd": 1,
+   "di": false,
+   "st": 9.0,
+   "so": {"lau": 60, "luc": 0.45},
+   "dau_hieu": "mũi tên gió hiện khắp sân, bụi bay ngang: nấp sau tường hoặc ngồi thấp"
+  },
+  {
+   "ten": "Pháo Mạn Nghiêng",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 11.0,
+   "so": {"ban_kinh": 3, "them": 3, "xa": 10},
+   "dau_hieu": "vòng sáng đánh dấu chỗ đạn sắp rơi, dưới chân người và rải quanh boong"
+  },
+  {
+   "ten": "Dậm Boong Dậy Sóng",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 10.0,
+   "so": {"toc": 0.75, "tam": 18},
+   "dau_hieu": "vòng sáng thu dần dưới chân ông rồi một vành sóng bật ra rất nhanh"
+  },
+  {
+   "ten": "Câu Móc Sắt",
+   "modun": "xich_keo",
+   "gd": 2,
+   "di": false,
+   "st": 12.0,
+   "so": {"so": 2, "mau": 3, "luc": 0.3, "lau": 90},
+   "dau_hieu": "xích sắt vươn từ ông tới người đứng xa nhất rồi lôi dần về"
+  },
+  {
+   "ten": "Thuỷ Thủ Giữ Neo",
+   "modun": "he_khien",
+   "gd": 2,
+   "di": true,
+   "st": 0.0,
+   "so": {"so": 2, "lau": 300},
+   "dau_hieu": "vòng phép hiện trên boong, hộ vệ trồi lên rồi nối tia sáng vào ông"
+  },
+  {
+   "ten": "Vòng Lái Đắm Thuyền",
+   "ghep": ["tia_xoay", "lan_troi"],
+   "cach_tick": 150,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {},
+   "dau_hieu": "vạch sáng quay như nan bánh lái, tia tắt thì ông chìm xuống, ụ đất đuổi theo chân người"
+  }
+ ],
+ "cach_pha": [{"ma": "dut_xich", "so": {"so": 3, "mau": 4, "choang": 80}, "loi": "Xích neo đang nuôi ông. Chém đứt mắt xích sáng giữa mỗi dây, đứt hết thì ông ngã khuỵu."}],
+ "luat_san": [{"ma": "lang_troi", "so": {"so": 5, "toc": 0.045}}],
+ "loi": {
+  "ra_mat": [
+   "Nhổ neo! Bến này chìm lâu rồi, nhưng lệnh của ta thì chưa.",
+   "Thêm một tay chèo mới. Vai rộng đấy, xuống khoang đi.",
+   "Ván kêu răng rắc, gió đang trở chiều. Khách lên boong thì bám cho chắc."
+  ],
+  "doi_pha": ["Thuỷ thủ đâu, thả neo! Cho khách biết bến này không có lối về."],
+  "thua": ["Hạ buồm đi. Lần này ta cập bến thật rồi.", "Hải đồ của ta đấy, cầm lấy. Đừng lạc đường như ta."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Hải Đồ Ố Vàng",
+ "y_tuong": "Thuyền soái đánh trên bến chìm còn những phiến đá trôi vòng. Ông dùng gió, móc xích và neo để bứng người chơi khỏi chỗ đang đứng chắc, nên phải biết lúc nào bám phiến, lúc nào rời ra.",
+ "noi_gap": "Sân boss ở Bãi Triều thắp đủ bốn bệ lửa, hoặc lần manh mối boss ẩn Bãi Triều rồi mang lễ vật tới chỗ hẹn",
+ "meo": "Xích neo giăng ra thì chém đứt mắt xích sáng; gió nổi thì ngồi thấp hoặc nấp sau tường."
+}

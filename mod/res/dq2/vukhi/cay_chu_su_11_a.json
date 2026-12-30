@@ -1,0 +1,18 @@
+{
+ "ma": "cay_chu_su_11_a",
+ "ten": "Hoả Trượng Rạng Đông",
+ "loai": "cay",
+ "vai": "chu_su",
+ "bac": 11,
+ "nhanh": "a",
+ "he": "tro",
+ "nen": "nether_star",
+ "hinh": "arcananovum:nul_guardian_staff",
+ "danh": 31.9,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "vung_he", "so": {"ban_kinh": 3.409, "he": 0.311, "lau": 110, "hoi": 159}}, {"ma": "day_set", "so": {"so": 5, "he": 0.623, "tam": 7.523, "nhip": 38}}],
+ "mo_ta": ["Trượng ánh vàng ban mai, lửa sáng dần theo từng nhịp. Càng về sau càng nóng."],
+ "nguon": {"lo_ren": "cay_chu_su_10_a"}
+}

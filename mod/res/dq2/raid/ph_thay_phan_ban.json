@@ -1,0 +1,13 @@
+{
+ "ma": "ph_thay_phan_ban",
+ "ten": "Thay Phần Bạn",
+ "kieu": "phuoc",
+ "loai": "doi",
+ "luat": "thay_ban",
+ "mo_ta": "Có đồng đội gục hay bỏ mạng thì bạn đánh mạnh thêm 30 % và bị đánh nhẹ đi 20 %.",
+ "so": {
+  "gay": 1.3,
+  "chiu": 0.8
+ },
+ "can_doi": true
+}

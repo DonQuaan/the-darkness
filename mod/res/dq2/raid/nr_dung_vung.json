@@ -1,0 +1,9 @@
+{
+ "ma": "nr_dung_vung",
+ "ten": "Giao Kèo Đứng Vững",
+ "kieu": "nga_re",
+ "mo_ta": "Đứng gần nhau mà đỡ đòn cho nhau, máu thấp thì lùi ra ngay.",
+ "loi": "Không ai gục suốt đợt kế, mỗi người nhận 2 Than Hồn và 10 Tro Canh.",
+ "hai": "Quái đợt kế đánh đau hơn 25%. Chỉ một người gục là mất quà.",
+ "so": {"khong_guc": 1, "dau": 1.25, "than_hon": 2, "tro_canh": 10}
+}

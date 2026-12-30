@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_x_de_cut_sung",
+ "ten": "Dê Cụt Sừng",
+ "loai": "trung_lap",
+ "vung": "nui_bang",
+ "he": "gai",
+ "than": "goat",
+ "chi_so": {"mau": 42, "danh": 6, "danh_phep": false, "toc": 1.04, "co": 1.14},
+ "net": [{"ma": "day_lui", "so": {"luc": 1.3, "nhip": 80}}, {"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.02}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "ngay",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mẩu Sừng Cụt"],
+ "y_tuong": "Con dê khó tính chỉ gây sự khi bị chọc, cú húc hất người rất xa, muốn đánh thì xoay sao cho lưng mình quay vào núi chứ đừng quay ra vực.",
+ "diem_yeu": "Không rời xa mỏm đá của nó; bỏ đi là xong chuyện.",
+ "noi_gap": "Mỏm đá cheo leo có chút cỏ."
+}

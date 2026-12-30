@@ -1,0 +1,18 @@
+{
+ "ma": "cay_trong_tran_11_b",
+ "ten": "Khúc Trấn Hồn Rạng Đông",
+ "loai": "cay",
+ "vai": "trong_tran",
+ "bac": 11,
+ "nhanh": "b",
+ "he": "tich",
+ "nen": "goat_horn",
+ "hinh": "xercamusic:drum_kit",
+ "danh": 31.9,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dung_nhip", "so": {"nhip": 17, "cua": 5, "cong": 0.159, "toi_da": 7}}, {"ma": "soi_sang", "so": {"he": 0.311, "lau": 159}}],
+ "mo_ta": ["Bộ trống gầm lên lúc rạng đông, đánh đúng nhịp thì không đòn nào phí.", "Trấn hồn xong một nhát, kẻ địch hết đường lẫn vào bóng tối."],
+ "nguon": {"lo_ren": "cay_trong_tran_10_b"}
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_tho_no_suong",
+ "ten": "Bọc Sương Nén",
+ "loai": "thu_dich",
+ "vung": "nui_bang",
+ "he": "suong",
+ "than": "creeper",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 1.18, "co": 0.9},
+ "net": [{"ma": "no_khi_chet", "so": {"ban_kinh": 4, "st": 10, "cho": 30}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Bột Sương Nén"],
+ "y_tuong": "Khi bị hạ nó nổ thành một vòng quanh chỗ chết, ai đứng trong vòng đều chịu. Hãy hạ nó từ xa, hoặc chém nhát cuối rồi lùi ngay.",
+ "diem_yeu": "Hạ nó khi nó còn cách người hơn bốn bước thì vụ nổ không tới được người chơi.",
+ "noi_gap": "Lối mòn phủ tuyết và miệng hang, ban đêm."
+}

@@ -101,6 +101,7 @@ final class CauHinh {
 		rieng.clear();
 		JsonObject b = con(o, "boss");
 		for (LoaiBoss l : LoaiBoss.values()) dat(l, con(b, l.ma));
+		for (LoaiBoss l : LoaiBoss.duLieu()) dat(l, con(b, l.ma));
 		DqBoss.LOG.info("[Boss] {} boss bat, tu nhien: {}", rieng.values().stream().filter(Rieng::bat).count(), tuNhien);
 	}
 
@@ -134,7 +135,12 @@ final class CauHinh {
 	}
 
 	static Rieng cua(LoaiBoss l) {
-		return rieng.get(l.ma);
+		Rieng r = rieng.get(l.ma);
+		if (r == null) { // boss dữ liệu đăng ký sau lần đọc cấu hình
+			dat(l, new JsonObject());
+			r = rieng.get(l.ma);
+		}
+		return r;
 	}
 
 	private static JsonObject con(JsonObject o, String k) {

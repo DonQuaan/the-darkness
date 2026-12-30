@@ -1,0 +1,17 @@
+{
+ "ma": "q_co_may_x_tu_sat",
+ "ten": "Tủ Sắt Canh Kho",
+ "loai": "trung_lap",
+ "vung": "co_may",
+ "he": "gai",
+ "than": "copper_golem",
+ "chi_so": {"mau": 40, "danh": 5, "danh_phep": true, "toc": 0.8, "co": 1.5},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.03}}, {"ma": "dung_tuong", "so": {"dai": 3, "lau": 80, "nhip": 240}}],
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Chìa Khoá Cụt"],
+ "y_tuong": "Nó chỉ đứng giữ góc kho của mình và không gây sự; lỡ đánh nó thì tường mọc chắn lối, người chơi nên đi vòng hoặc dụ xa rồi tính.",
+ "diem_yeu": "Nó không rời chỗ canh xa; bước ra khỏi góc kho là yên chuyện.",
+ "noi_gap": "Cửa các gian kho còn khoá"
+}

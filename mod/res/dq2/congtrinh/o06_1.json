@@ -1,0 +1,46 @@
+{
+ "ma": "o06_1",
+ "ten": "Đài Sấm Rễ Đước",
+ "mat_bang": "o06",
+ "bien_the": 1,
+ "vung": "rung_dam",
+ "kieu": "san_boss",
+ "tham_so": {
+  "hinh": "vuong",
+  "r": 11,
+  "cao": 9,
+  "tang": 3,
+  "than": 0,
+  "bac": 4,
+  "so_cot": 4,
+  "cao_cot": 11,
+  "dinh": "chac",
+  "so_be": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_rung_dam_nguoi_giu_rung",
+  "q_rung_dam_soi_tru_suong",
+  "q_rung_dam_cay_thuc_giac",
+  "q_rung_dam_re_nga_chan"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa trên đỉnh đài giật tầng thì boss của rừng đầm ra; bốn mặt đều có bậc, thấy đòn nặng thì lui về sau vách thấp.",
+ "su": "Rễ đước ken vào đá tới tận tầng thứ hai. Dưới hầm đèn vẫn treo, rương vẫn đóng, người cất đồ chắc định quay lại trước mùa nước.",
+ "moc": {
+  "be": [
+   [26, 10, 27],
+   [16, 10, 27],
+   [16, 10, 15],
+   [26, 10, 15]
+  ],
+  "ruong": [
+   [18, 1, 16],
+   [12, 10, 15]
+  ],
+  "cua": [
+   [21, 1, 42]
+  ]
+ },
+ "kich_thuoc": [43, 27, 43]
+}

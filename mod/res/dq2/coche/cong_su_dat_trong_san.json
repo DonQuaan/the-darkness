@@ -1,0 +1,17 @@
+{
+ "ma": "cong_su_dat_trong_san",
+ "cc": "CC-090",
+ "ten": "Công sự đặt trong sân",
+ "nhom": "Raid và phòng thủ căn cứ",
+ "loai": "luat_moi",
+ "trong_he": "raid2",
+ "tep": "mod/src/dq2raid/CongSu.java",
+ "so": {
+  "toi_da": 12,
+  "diem_ha": 1,
+  "gam": 1.5,
+  "toi_da_gam": 4
+ },
+ "mo_ta": "Hạ quái trong trận được điểm chung của đội, dùng để dựng tường, bẫy gai, tháp nỏ, cờ hồi, chuông choáng, đèn soi và sửa chúng giữa hai đợt.",
+ "cach_choi": "Trong sân gõ /congsu hoặc mở Sổ, mục Công sự. Công sự mọc trước mặt 2 bước, không được sát cửa quái ra hay bệ đứng dậy; quái đứng sát sẽ đập nó. Tối đa 12 cái, lúc nghỉ thì sửa."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_bien_sau_phu_neo",
+ "ten": "Phu Neo Chìm",
+ "loai": "thu_dich",
+ "vung": "bien_sau",
+ "he": "huyet",
+ "than": "drowned",
+ "chi_so": {"mau": 32, "danh": 5, "danh_phep": false, "toc": 0.9, "co": 1.14},
+ "net": [{"ma": "keo_gan", "so": {"tam": 9, "luc": 0.9, "nhip": 120}}, {"ma": "giap_truoc", "so": {"chiu": 0.25, "goc": 70}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "3F5E63"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "2E4A50"}},
+ "do_hiem": "thuong",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mắt Xích Rỉ", "Sắt Ngâm Mặn"],
+ "y_tuong": "Nó quăng xích kéo người đứng xa về phía mình. Đòn từ phía trước chỉ còn một phần, nên phải vòng sang hông hoặc ra sau lưng mà chém.",
+ "diem_yeu": "Giáp chỉ che được phía trước; từ hông và sau lưng đòn vào nó đủ sức.",
+ "noi_gap": "Đáy biển quanh xác tàu đắm, cả ngày lẫn đêm."
+}

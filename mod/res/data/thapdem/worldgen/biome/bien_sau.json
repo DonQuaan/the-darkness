@@ -1,0 +1,374 @@
+{
+ "attributes": {
+  "minecraft:audio/background_music": {
+   "default": {
+    "sound": "minecraft:music.game",
+    "min_delay": 12000,
+    "max_delay": 24000
+   },
+   "underwater": {
+    "sound": "minecraft:music.under_water",
+    "min_delay": 12000,
+    "max_delay": 24000
+   }
+  },
+  "minecraft:gameplay/natural_mob_spawns": {
+   "argument": {
+    "spawn_costs": {
+     "minecraft:breeze": {
+      "charge": 1.0,
+      "energy_budget": 0.12
+     },
+     "minecraft:guardian": {
+      "charge": 1.0,
+      "energy_budget": 0.12
+     },
+     "minecraft:phantom": {
+      "charge": 1.0,
+      "energy_budget": 0.12
+     },
+     "minecraft:shulker": {
+      "charge": 1.0,
+      "energy_budget": 0.12
+     },
+     "minecraft:silverfish": {
+      "charge": 1.0,
+      "energy_budget": 0.12
+     },
+     "minecraft:vex": {
+      "charge": 1.0,
+      "energy_budget": 0.12
+     },
+     "minecraft:vindicator": {
+      "charge": 1.0,
+      "energy_budget": 0.12
+     }
+    },
+    "spawns_by_category": {
+     "monster": [
+      {
+       "type": "minecraft:skeleton",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 4
+       },
+       "weight": 40
+      },
+      {
+       "type": "minecraft:spider",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 4
+       },
+       "weight": 40
+      },
+      {
+       "type": "minecraft:cave_spider",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 3
+       },
+       "weight": 15
+      },
+      {
+       "type": "minecraft:guardian",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 2
+       },
+       "weight": 4
+      },
+      {
+       "type": "minecraft:vindicator",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 2
+       },
+       "weight": 5
+      },
+      {
+       "type": "minecraft:drowned",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 3
+       },
+       "weight": 120
+      },
+      {
+       "type": "minecraft:zombie",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 4
+       },
+       "weight": 60
+      },
+      {
+       "type": "minecraft:stray",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 4
+       },
+       "weight": 60
+      },
+      {
+       "type": "minecraft:bogged",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 4
+       },
+       "weight": 50
+      },
+      {
+       "type": "minecraft:slime",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 3
+       },
+       "weight": 30
+      },
+      {
+       "type": "minecraft:silverfish",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 3
+       },
+       "weight": 25
+      },
+      {
+       "type": "minecraft:wither_skeleton",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 2
+       },
+       "weight": 10
+      },
+      {
+       "type": "minecraft:witch",
+       "count": 1,
+       "weight": 12
+      },
+      {
+       "type": "minecraft:breeze",
+       "count": 1,
+       "weight": 6
+      },
+      {
+       "type": "minecraft:phantom",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 2
+       },
+       "weight": 4
+      },
+      {
+       "type": "minecraft:vex",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 2
+       },
+       "weight": 4
+      },
+      {
+       "type": "minecraft:shulker",
+       "count": 1,
+       "weight": 1
+      }
+     ],
+     "creature": [
+      {
+       "type": "minecraft:parrot",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 2
+       },
+       "weight": 2
+      },
+      {
+       "type": "minecraft:polar_bear",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 2
+       },
+       "weight": 3
+      }
+     ],
+     "axolotls": [
+      {
+       "type": "minecraft:axolotl",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 4
+       },
+       "weight": 10
+      }
+     ],
+     "underground_water_creature": [
+      {
+       "type": "minecraft:glow_squid",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 5
+       },
+       "weight": 10
+      }
+     ],
+     "water_creature": [
+      {
+       "type": "minecraft:nautilus",
+       "count": 1,
+       "weight": 3
+      },
+      {
+       "type": "minecraft:squid",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 4
+       },
+       "weight": 10
+      },
+      {
+       "type": "minecraft:dolphin",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 2
+       },
+       "weight": 3
+      }
+     ],
+     "water_ambient": [
+      {
+       "type": "minecraft:pufferfish",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 3
+       },
+       "weight": 8
+      },
+      {
+       "type": "minecraft:cod",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 3,
+        "max_inclusive": 6
+       },
+       "weight": 15
+      },
+      {
+       "type": "minecraft:salmon",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 5
+       },
+       "weight": 5
+      }
+     ]
+    }
+   },
+   "modifier": "overlay"
+  },
+  "minecraft:gameplay/surface_slime_spawn_chance": 0.15,
+  "minecraft:visual/fog_color": "#8fb3c4",
+  "minecraft:visual/sky_color": "#4a7fb5",
+  "minecraft:visual/water_fog_color": "#061c33"
+ },
+ "carvers": [
+  "minecraft:cave",
+  "minecraft:cave_extra_underground",
+  "minecraft:canyon"
+ ],
+ "downfall": 0.8,
+ "effects": {
+  "foliage_color": "#4c8a68",
+  "grass_color": "#5f9e7a",
+  "water_color": "#1d5a9e"
+ },
+ "features": [
+  [],
+  [
+   "minecraft:lake_lava_underground"
+  ],
+  [
+   "minecraft:amethyst_geode"
+  ],
+  [
+   "minecraft:monster_room",
+   "minecraft:monster_room_deep"
+  ],
+  [
+   "minecraft:blue_ice"
+  ],
+  [],
+  [
+   "minecraft:ore_dirt",
+   "minecraft:ore_gravel",
+   "minecraft:ore_granite_upper",
+   "minecraft:ore_granite_lower",
+   "minecraft:ore_diorite_upper",
+   "minecraft:ore_diorite_lower",
+   "minecraft:ore_andesite_upper",
+   "minecraft:ore_andesite_lower",
+   "minecraft:ore_tuff",
+   "minecraft:ore_coal_upper",
+   "minecraft:ore_coal_lower",
+   "minecraft:ore_iron_upper",
+   "minecraft:ore_iron_middle",
+   "minecraft:ore_iron_small",
+   "minecraft:ore_gold",
+   "minecraft:ore_gold_lower",
+   "minecraft:ore_redstone",
+   "minecraft:ore_redstone_lower",
+   "minecraft:ore_diamond",
+   "minecraft:ore_diamond_medium",
+   "minecraft:ore_diamond_large",
+   "minecraft:ore_diamond_buried",
+   "minecraft:ore_lapis",
+   "minecraft:ore_lapis_buried",
+   "minecraft:ore_copper",
+   "minecraft:underwater_magma",
+   "minecraft:disk_sand",
+   "minecraft:disk_clay",
+   "minecraft:disk_gravel"
+  ],
+  [],
+  [
+   "minecraft:spring_water",
+   "minecraft:spring_lava"
+  ],
+  [
+   "minecraft:glow_lichen",
+   "minecraft:trees_water",
+   "minecraft:flower_default",
+   "minecraft:patch_grass_badlands",
+   "minecraft:patch_sugar_cane",
+   "minecraft:seagrass_deep",
+   "minecraft:kelp_cold"
+  ],
+  [
+   "minecraft:freeze_top_layer"
+  ]
+ ],
+ "has_precipitation": true,
+ "temperature": 0.5
+}

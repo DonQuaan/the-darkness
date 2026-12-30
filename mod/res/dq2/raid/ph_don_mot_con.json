@@ -1,0 +1,12 @@
+{
+ "ma": "ph_don_mot_con",
+ "ten": "Dồn Một Con",
+ "kieu": "phuoc",
+ "loai": "muc_tieu",
+ "luat": "don_nhip",
+ "mo_ta": "Đánh liền cùng một con, mỗi đòn mạnh thêm 7 %, tối đa năm nấc. Đổi con là mất nấc.",
+ "so": {
+  "moi": 0.07,
+  "toi_da": 5
+ }
+}

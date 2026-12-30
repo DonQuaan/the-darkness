@@ -1,0 +1,11 @@
+{
+ "ma": "don_dat_hang_giua_ban",
+ "cc": "CC-130",
+ "ten": "Đơn đặt hàng giữa bạn",
+ "nhom": "Kinh tế và giao thương",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcDonDatHangGiuaBan",
+ "so": { "toi_da_don": 3, "dat_gio": 8, "thuong_toi_da": 256 },
+ "mo_ta": "Cầm mẫu một món thường rồi đặt thêm món ấy, thù lao ngọc lục bảo gửi trước vào sổ. Bạn bè giao từng phần lúc rảnh, lĩnh phần thưởng theo số đã giao; hàng chuyển tới người đặt kể cả khi họ vắng. Tối đa 3 đơn cùng lúc, 8 đơn mỗi giờ chơi, huỷ đơn thì nhận lại phần chưa trả.",
+ "cach_choi": "Cầm mẫu món cần, chọn số lượng và thù lao trong trang đơn đặt hàng rồi bấm đặt. Bạn bè mở cùng trang và bấm giao hàng khi trong túi có món đó."
+}

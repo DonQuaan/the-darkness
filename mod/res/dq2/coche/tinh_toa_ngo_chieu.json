@@ -1,0 +1,30 @@
+{
+ "ma": "tinh_toa_ngo_chieu",
+ "cc": "CC-198",
+ "ten": "Tĩnh toạ ngộ chiêu",
+ "nhom": "Nghỉ ngơi và đời sống",
+ "loai": "du_lieu",
+ "lop": "dq2coche.CcTinhToaNgoChieu",
+ "so": {
+  "giay": 60,
+  "thao": 40,
+  "tt_thao": 100,
+  "ban_kinh": 3,
+  "noi": {
+   "minecraft:bell": "chuong",
+   "minecraft:enchanting_table": "chu_co",
+   "minecraft:chiseled_stone_bricks": "den",
+   "minecraft:chiseled_deepslate": "den",
+   "minecraft:chiseled_sandstone": "den",
+   "minecraft:cherry_leaves": "canh_hoa"
+  },
+  "dang": {
+   "chuong": "Tiếng Chuông",
+   "chu_co": "Chữ Cổ",
+   "den": "Đền Sáng",
+   "canh_hoa": "Cánh Hoa"
+  }
+ },
+ "mo_ta": "Ngồi yên đủ lâu ở nơi thiêng để một chiêu đã dùng thạo có thêm vòng hoa tiết mỗi lần ra chiêu. Dáng tuỳ nơi ngồi, sức mạnh giữ nguyên.",
+ "cach_choi": "Nhận vai, dùng một chiêu đủ 40 lần, rồi ngồi (giữ phím ngồi) yên 60 giây cạnh chuông, bàn phù phép, đá chạm khắc hoặc dưới tán anh đào lúc không giao chiến."
+}

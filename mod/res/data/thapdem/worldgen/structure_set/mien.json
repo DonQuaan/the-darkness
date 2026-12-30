@@ -1,0 +1,1130 @@
+{
+ "structures": [
+  {
+   "structure": "thapdem:b04_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b04_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b04_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b04_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b04_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b04_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b04_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b06_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b06_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b06_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b06_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b06_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b06_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b06_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b07_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b07_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b07_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b07_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b07_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b07_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b07_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b08_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b08_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b08_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b08_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b08_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b08_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:b08_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d01_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d01_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d01_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d01_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d01_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d01_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d01_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d02_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d02_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d02_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d02_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d02_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d02_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d02_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d03_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d03_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d03_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d03_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d03_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d03_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d03_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d04_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d04_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d04_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d04_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d04_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d04_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d04_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d05_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d05_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d05_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d05_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d05_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d05_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d05_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d07_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d07_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d07_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d07_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d07_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d07_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d07_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d08_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d08_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d08_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d08_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d08_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d08_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d08_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d09_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d09_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d09_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d09_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d09_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d09_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:d09_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:l02_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:l02_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:l02_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:l02_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:l02_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:l02_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:l02_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n01_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n01_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n01_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n01_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n01_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n01_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n01_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n02_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n02_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n02_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n02_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n02_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n02_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n02_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n05_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n05_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n05_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n05_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n05_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n05_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n05_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n07_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n07_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n07_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n07_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n07_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n07_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:n07_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o01_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o01_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o01_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o01_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o01_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o01_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o01_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o02_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o02_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o02_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o02_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o02_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o02_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o02_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o03_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o03_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o03_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o03_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o03_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o03_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o03_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o04_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o04_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o04_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o04_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o04_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o04_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o04_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o05_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o05_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o05_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o05_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o05_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o05_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o05_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o06_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o06_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o06_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o06_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o06_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o06_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o06_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o07_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o07_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o07_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o07_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o07_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o07_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o07_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o08_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o08_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o08_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o08_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o08_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o08_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o08_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o09_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o09_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o09_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o09_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o09_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o09_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o09_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o10_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o10_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o10_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o10_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o10_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o10_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o10_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o11_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o11_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o11_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o11_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o11_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o11_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o11_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o12_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o12_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o12_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o12_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o12_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o12_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o12_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o13_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o13_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o13_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o13_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o13_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o13_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o13_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o14_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o14_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o14_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o14_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o14_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o14_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:o14_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t02_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t02_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t02_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t02_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t02_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t02_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t02_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t03_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t03_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t03_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t03_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t03_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t03_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t03_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t05_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t05_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t05_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t05_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t05_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t05_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t05_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t06_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t06_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t06_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t06_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t06_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t06_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t06_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t07_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t07_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t07_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t07_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t07_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t07_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t07_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t08_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t08_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t08_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t08_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t08_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t08_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t08_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t10_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t10_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t10_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t10_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t10_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t10_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:t10_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:y01_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:y01_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:y01_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:y01_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:y01_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:y01_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:y01_7",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:y03_1",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:y03_2",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:y03_3",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:y03_4",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:y03_5",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:y03_6",
+   "weight": 1
+  },
+  {
+   "structure": "thapdem:y03_7",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 20,
+  "separation": 8,
+  "salt": 20261230
+ }
+}

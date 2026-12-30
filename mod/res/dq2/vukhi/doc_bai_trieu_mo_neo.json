@@ -1,0 +1,18 @@
+{
+ "ma": "doc_bai_trieu_mo_neo",
+ "ten": "Mỏ Neo Triều Lặng",
+ "loai": "doc",
+ "vai": "thiet_ve",
+ "bac": 9,
+ "nhanh": "",
+ "he": "trieu",
+ "nen": "mace",
+ "hinh": "",
+ "danh": 29,
+ "toc": 1.0,
+ "tam": 0.5,
+ "giap": 2,
+ "dong": [{"ma": "moc_keo", "so": {"tam": 14, "hoi": 140}}, {"ma": "hat_tung", "so": {"moi": 5}}, {"ma": "vung_he", "so": {"ban_kinh": 3.5, "he": 0.15, "lau": 100, "hoi": 220}}],
+ "mo_ta": ["Chuột phải để móc con ở xa lại gần, con nặng quá thì chính bạn bị kéo tới.", "Cứ năm nhát thì hất nó lên. Ngồi mà chuột phải để dâng một vũng triều dưới chân địch."],
+ "nguon": {"boss": "bai_trieu_trieu_de"}
+}

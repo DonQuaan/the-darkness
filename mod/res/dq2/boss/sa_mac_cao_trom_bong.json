@@ -1,0 +1,79 @@
+{
+ "ma": "sa_mac_cao_trom_bong",
+ "ten": "Cáo Trộm Bóng",
+ "danh_hieu": "Kẻ Lấy Mất Ánh Đèn",
+ "hang": "B",
+ "vung": "sa_mac",
+ "he": "tich",
+ "than": "fox",
+ "kieu": "BO",
+ "chi_so": {"mau": 1100, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.33, "co": 1.9, "so_gd": 2, "nghi": 40},
+ "nhip": "du_kich",
+ "rgb": "5E35B1",
+ "thanh": "PURPLE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "lantern", "lech": 1.0, "cao": 0.5, "co": 0.45},
+  {"khoi": "soul_lantern", "lech": 1.0, "cao": 0.15, "co": 0.4},
+  {"khoi": "lantern", "lech": 1.0, "cao": 0.8, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Cắn Lén",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"nhat": 1, "cua": 8},
+   "dau_hieu": "hai đốm mắt chớp lên, nó thu mình và một vạch sáng hiện trước mõm"
+  },
+  {
+   "ten": "Đuôi Khói",
+   "modun": "vung",
+   "gd": 1,
+   "di": true,
+   "st": 3,
+   "so": {"ban_kinh": 2.5, "lau": 140, "so": 3},
+   "dau_hieu": "khói đen rỉ ra sau đuôi và đọng lại trên cát"
+  },
+  {
+   "ten": "Ngoạm Đèn",
+   "modun": "mat_den",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 4, "ban_kinh": 3.5, "lau": 120},
+   "dau_hieu": "đuôi nó quét đất, đèn quanh sân bị ngoạm tắt từng ngọn"
+  },
+  {
+   "ten": "Trộm Bóng",
+   "modun": "guong_nguoi",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"lau": 90, "ban_kinh": 2.5},
+   "dau_hieu": "bóng dưới chân người tách ra và bước theo phía bên kia sân"
+  },
+  {
+   "ten": "Vồ Sát Cát",
+   "modun": "song_khep",
+   "gd": 2,
+   "di": false,
+   "st": 9.5,
+   "so": {"tam": 14, "toc": 0.6},
+   "dau_hieu": "nó chổng mông, ép thân sát cát, vành bụi ngoài xa dựng lên"
+  }
+ ],
+ "cach_pha": [{"ma": "nen_tat", "so": {"so": 4, "han": 260, "choang": 80}, "loi": "Nó thổi tắt hết nến. Bấm chuột phải hoặc đánh từng cây, thắp đủ trước khi hết giờ!"}],
+ "luat_san": [{"ma": "den_giu_sang", "so": {"so": 4, "ban_kinh": 3}}],
+ "loi": {
+  "ra_mat": ["Đèn đẹp đấy. Cho ta mượn tới sáng.", "Suỵt. Tối một chút thì có sao, ta nhìn rõ lắm.", "Một ngọn, hai ngọn... cái đuôi ta còn chỗ treo mà."],
+  "doi_pha": ["Đèn chưa đủ đâu. Ta lấy luôn cả cái bóng của ngươi."],
+  "thua": ["Trả đây, trả hết. Đêm của ngươi lại sáng rồi.", "Hừm, cáo thua vì sáng quá. Đừng kể với ai."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Đuôi Lông Khói",
+ "y_tuong": "Cáo ăn trộm ánh sáng: nó ngoạm đèn, thổi nến và nhấc cả bóng người đi. Phải giữ vùng sáng, chạy thắp lại nến và dắt cái bóng của mình ra khỏi chỗ nổ.",
+ "noi_gap": "Sân boss vùng Sa Mạc trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Nến tắt thì bấm chuột phải từng cây; lúc đèn bị ngoạm thì đứng trong vòng sáng còn lại."
+}

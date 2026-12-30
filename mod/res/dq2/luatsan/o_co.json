@@ -1,0 +1,18 @@
+{
+ "ma": "o_co",
+ "ten": "Bàn Cờ",
+ "lop": "dqboss.LsOCo",
+ "so": {
+  "o": {
+   "mac": 4.0,
+   "tu": 3.0,
+   "den": 6.0
+  },
+  "nhip": {
+   "mac": 300.0,
+   "tu": 200.0,
+   "den": 500.0
+  }
+ },
+ "mo_ta": "Nền chia ô, đứng trong ô sáng thì đỡ đòn hơn."
+}

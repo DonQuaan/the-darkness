@@ -1,0 +1,17 @@
+{
+ "ma": "q_long_dat_x_nhat_quang",
+ "ten": "Kẻ Nhặt Quặng Rơi",
+ "loai": "trung_lap",
+ "vung": "long_dat",
+ "he": "tich",
+ "than": "enderman",
+ "chi_so": {"mau": 38, "danh": 6, "danh_phep": false, "toc": 1.1, "co": 0.95},
+ "net": [{"ma": "cap_do", "so": {"so": 2, "toc": 0.35}}],
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Túi Vải Vá", "Vụn Quặng Đen"],
+ "y_tuong": "Để yên thì nó chẳng đụng tới ai, còn chọc vào rồi để nó đánh trúng lúc đang rình túi là mất nguyên liệu, lúc ấy phải đuổi cho kịp mà đòi lại.",
+ "diem_yeu": "Đừng nhìn vào mặt nó nếu chưa muốn gây sự; hạ được nó thì lấy lại gấp đôi phần đã mất.",
+ "noi_gap": "Bãi đá thải và cuối các đường lò tối."
+}

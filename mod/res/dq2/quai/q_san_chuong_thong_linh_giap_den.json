@@ -1,0 +1,22 @@
+{
+ "ma": "q_san_chuong_thong_linh_giap_den",
+ "ten": "Đô Thống Giáp Đen",
+ "loai": "tinh_anh",
+ "vung": "san_chuong",
+ "he": "huyet",
+ "than": "piglin_brute",
+ "chi_so": {"mau": 84, "danh": 11, "danh_phep": false, "toc": 0.9, "co": 1.25},
+ "net": [
+  {"ma": "lao_toi", "so": {"tam": 10, "luc": 1.3, "nhip": 120}},
+  {"ma": "goi_bay", "so": {"so": 2, "nhip": 400, "mau": 0.4}},
+  {"ma": "yeu_lung", "so": {"chiu": 0.05, "lung": 2}}
+ ],
+ "mac": {"HEAD": {"mon": "netherite_helmet"}, "CHEST": {"mon": "netherite_chestplate"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Ấn Giáp Đen", "Giáp Phiến Đen"],
+ "y_tuong": "Đô thống lao thẳng vào người gần nhất và gọi thêm lính khi máu xuống thấp. Giáp trước của nó gần như không xước, nên phải vòng sang hông hoặc sau lưng mới đánh được.",
+ "diem_yeu": "Đòn sau lưng đau nhất, đánh ngang hông cũng ăn đủ sát thương.",
+ "noi_gap": "Sân Chuông, đợt raid cuối ở độ khó cao"
+}

@@ -1,0 +1,38 @@
+{
+ "ma": "t06_7",
+ "ten": "Năm Lò Đèn Chìm",
+ "mat_bang": "t06",
+ "bien_the": 7,
+ "vung": "bien_sau",
+ "kieu": "di_tich",
+ "tham_so": {
+  "dang": "nam_lo",
+  "so_ban": 10,
+  "so_vong": 2
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_bien_sau_ngam_hoi",
+  "q_bien_sau_rac_rong",
+  "q_bien_sau_tha_den"
+ ],
+ "viec": "Thắp đèn trong năm lò theo đúng thứ tự: bắt đầu từ ngọn được gọi tên, mỗi ngọn sáng chỉ đường tới ngọn kế.",
+ "su": "Người giữ lò khắc lên thành bếp: thắp đúng một ngọn thì lửa chỉ cho ngọn sau cách mấy bước, về hướng nào; thắp sai là cả năm lò tối lại từ đầu.",
+ "moc": {
+  "be": [
+   [22, 1, 6],
+   [37, 1, 17],
+   [31, 1, 35],
+   [13, 1, 35],
+   [7, 1, 17]
+  ],
+  "ruong": [
+   [22, 1, 4],
+   [22, 1, 20]
+  ],
+  "cua": [
+   [22, 1, 44]
+  ]
+ },
+ "kich_thuoc": [45, 20, 45]
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_anh_sat_03",
+ "ten": "Dao Đốm Lửa",
+ "loai": "cay",
+ "vai": "anh_sat",
+ "bac": 3,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "iron_sword",
+ "hinh": "runeforged:iron_dagger",
+ "danh": 5.5,
+ "toc": 2.4,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dam_lung", "so": {"he": 0.539}}],
+ "mo_ta": ["Dao sắt đốm lửa nhỏ, đâm nhanh như chim sẻ bay, kẻ thù khó kịp quay lại."],
+ "nguon": {"lo_ren": "cay_anh_sat_02"}
+}

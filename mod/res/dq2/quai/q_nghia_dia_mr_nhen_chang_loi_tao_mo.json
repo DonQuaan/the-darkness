@@ -1,0 +1,18 @@
+{
+ "ma": "q_nghia_dia_mr_nhen_chang_loi_tao_mo",
+ "ten": "Nhện Chăng Lối Tảo Mộ",
+ "loai": "thu_dich",
+ "vung": "nghia_dia",
+ "he": "tich",
+ "than": "spider",
+ "chi_so": {"mau": 24, "danh": 5, "danh_phep": false, "toc": 1.1, "co": 0.95},
+ "net": [{"ma": "dung_tuong", "so": {"dai": 3, "lau": 90, "nhip": 210}}, {"ma": "keo_gan", "so": {"tam": 10, "luc": 0.85, "nhip": 130}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Tơ Vương Khói Nhang"],
+ "y_tuong": "Vệt hạt hiện sau lưng là tường sắp mọc bít lối về, chạy vượt vệt ấy trước khi nó thành tường. Sợi dây hạt căng ra là nó sắp lôi bạn lại, nấp sau bia mộ hay gốc cây là thoát.",
+ "diem_yeu": "Cứ lao sát vào dưới ba khối, nó hết giăng tường lẫn kéo dây. Tường đào được, và đổ ngay khi nhện chết.",
+ "noi_gap": "Lối mòn đi tảo mộ len giữa bụi rậm."
+}

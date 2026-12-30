@@ -1,0 +1,37 @@
+{
+ "ma": "d08_6",
+ "ten": "Tháp Chuông Giữ Ấn",
+ "mat_bang": "d08",
+ "bien_the": 6,
+ "vung": "san_chuong",
+ "kieu": "hiem",
+ "tham_so": {
+  "so_do": "thap_chuong",
+  "khuc_gay": 0,
+  "hoc": 6,
+  "thap": 23,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_san_chuong_trong_quan_giuc_tran",
+  "q_san_chuong_niem_dao",
+  "q_san_chuong_huong_me"
+ ],
+ "viec": "Mỗi căn đòi một cách: hoặc đứng giữ vòng sáng trong tháp đủ chín mươi giây, hoặc lấy ấn ở chỗ sâu nhất rồi chạy ra cửa trong sáu mươi giây.",
+ "su": "Dây chuông đã đứt nhưng quả chuông vẫn treo đó. Cuối lối thẳng, người giữ ấn để lại đôi giày quay mũi ra cửa, như đã tính sẵn đường chạy.",
+ "moc": {
+  "be": [
+   [7, 1, 4]
+  ],
+  "ruong": [
+   [10, 1, 25],
+   [4, 1, 18]
+  ],
+  "cua": [
+   [7, 4, 43]
+  ]
+ },
+ "kich_thuoc": [15, 32, 44],
+ "chim": 3
+}

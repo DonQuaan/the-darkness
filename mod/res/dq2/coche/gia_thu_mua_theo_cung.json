@@ -1,0 +1,27 @@
+{
+ "ma": "gia_thu_mua_theo_cung",
+ "cc": "CC-132",
+ "ten": "Giá thu mua theo cung",
+ "nhom": "Kinh tế và giao thương",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcGiaThuMuaTheoCung",
+ "so": {
+  "lo_moi_nac": 2, "gia_san": 1, "hoi_ngay": 4, "tran_gio": 48,
+  "hang": [
+   { "mon": "minecraft:wheat", "ten": "Lúa mì", "lo": 64, "gia": 4 },
+   { "mon": "minecraft:carrot", "ten": "Cà rốt", "lo": 64, "gia": 4 },
+   { "mon": "minecraft:potato", "ten": "Khoai tây", "lo": 64, "gia": 4 },
+   { "mon": "minecraft:pumpkin", "ten": "Bí ngô", "lo": 32, "gia": 4 },
+   { "mon": "minecraft:melon_slice", "ten": "Dưa hấu (lát)", "lo": 64, "gia": 3 },
+   { "mon": "minecraft:sugar_cane", "ten": "Mía", "lo": 64, "gia": 4 },
+   { "mon": "minecraft:iron_ingot", "ten": "Thỏi sắt", "lo": 16, "gia": 4 },
+   { "mon": "minecraft:gold_ingot", "ten": "Thỏi vàng", "lo": 16, "gia": 5 },
+   { "mon": "minecraft:rotten_flesh", "ten": "Thịt thối", "lo": 64, "gia": 3 },
+   { "mon": "minecraft:bone", "ten": "Xương", "lo": 64, "gia": 4 },
+   { "mon": "minecraft:string", "ten": "Tơ nhện", "lo": 64, "gia": 4 },
+   { "mon": "minecraft:gunpowder", "ten": "Thuốc súng", "lo": 32, "gia": 5 }
+  ]
+ },
+ "mo_ta": "Quầy thu mua trả ngọc lục bảo cho từng lô nông sản và đồ quái. Cứ 2 lô cùng món đã bán thì giá món đó tụt 1 ngọc (thấp nhất 1), mỗi sáng trong game hồi 4 lô. Giá tụt chung cả thế giới, mỗi người nhận tối đa 48 ngọc mỗi giờ chơi.",
+ "cach_choi": "Mở trang quầy thu mua trong Sổ Thắp Đêm và bấm bán một lô. Món nào giá đã tụt thì đổi sang bán món khác, sáng hôm sau giá lại lên."
+}

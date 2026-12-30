@@ -1,0 +1,48 @@
+{
+ "ma": "d04_6",
+ "ten": "Lăng Cát Bốn Tay",
+ "mat_bang": "d04",
+ "bien_the": 6,
+ "vung": "sa_mac",
+ "kieu": "hiem",
+ "tham_so": {
+  "hinh": "chu_thap",
+  "me": "toa",
+  "co": 21,
+  "cao": 7,
+  "phong": [-1, -1],
+  "phong_co": 2,
+  "sap": [
+   "west",
+   0
+  ],
+  "so_be": 1,
+  "so_bia": 0,
+  "ruong": 4,
+  "hang": 4,
+  "phu": "san"
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_sa_mac_xac_cong_muoi",
+  "q_sa_mac_vong_khat",
+  "q_sa_mac_noi_chop"
+ ],
+ "viec": "Lăng này không cho ở lâu: hoặc giữ được vòng sáng trong mộ thất đủ 90 giây, hoặc lấy ấn rồi ra tới cửa trước khi hết giờ.",
+ "su": "Bốn cánh lăng chỉ về bốn phía, cát đã liếm tới lưng tường. Trong mộ thất còn một cái bát uống nước úp ngược, dấu chân đi vào thì có mà dấu chân quay ra thì không.",
+ "moc": {
+  "be": [
+   [19, 1, 20]
+  ],
+  "ruong": [
+   [17, 1, 17],
+   [23, 1, 2],
+   [2, 1, 17],
+   [39, 1, 23]
+  ],
+  "cua": [
+   [20, 1, 41]
+  ]
+ },
+ "kich_thuoc": [42, 18, 42]
+}

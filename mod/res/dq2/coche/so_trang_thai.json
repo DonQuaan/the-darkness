@@ -1,0 +1,21 @@
+{
+ "ma": "so_trang_thai",
+ "cc": "CC-001",
+ "ten": "Sổ Trạng Thái",
+ "nhom": "Chiến đấu và trạng thái",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcSoTrangThai",
+ "so": {
+  "giu": 120,
+  "tut": 15,
+  "nghi": 60,
+  "he": 1.2,
+  "them": 0.35,
+  "mau": 0.2,
+  "tran_gio": 40,
+  "moi_qua": 10,
+  "qua": 2
+ },
+ "mo_ta": "Mỗi con quái có bốn vạch: chảy máu, cháy, buốt, choáng. Đòn trúng làm đầy vạch theo nết của món đang cầm. Vạch đầy thì chờ một cú nhảy chém để bùng; để nhiều vạch cùng đầy rồi bùng một lượt thì mạnh hơn hẳn. Ngừng đánh 6 giây thì vạch bắt đầu tụt.",
+ "cach_choi": "Nghe tiếng chuông là một vạch đã đầy. Nhảy chém ngay để bùng, hoặc đổi sang món khác nết, làm đầy thêm vạch nữa rồi mới nhảy chém. Vào trang này để xem vạch của con vừa đánh và chọn thứ tẩm vũ khí."
+}

@@ -1,0 +1,22 @@
+{
+ "ma": "q_nghia_dia_than_tien_canh_ai",
+ "ten": "Thần Tiễn Cô Độc",
+ "loai": "tinh_anh",
+ "vung": "nghia_dia",
+ "he": "gai",
+ "than": "bogged",
+ "chi_so": {"mau": 84, "danh": 11, "danh_phep": false, "toc": 0.97, "co": 1.41},
+ "net": [
+  {"ma": "tang_hinh", "so": {"lau": 60, "nhip": 200}},
+  {"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}},
+  {"ma": "de_vung", "so": {"ban_kinh": 2.5, "st": 3, "lau": 90}}
+ ],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "4E5E3A"}},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Cung Gỗ Thuỷ Tùng", "Nọc Đầu Tên"],
+ "y_tuong": "Nó tàng hình một lúc rồi bắn từ xa, đánh trúng thì hiện ra ngay. Bị áp sát thì nó lùi, chỗ nó đi qua để lại vũng hại. Nấp sau bia đá rồi tiến từng chặng.",
+ "diem_yeu": "Dồn nó vào tường thì hết chỗ lùi, và lúc đó mới đánh được gần.",
+ "noi_gap": "Gác chuông đổ hoặc đỉnh gò nhìn xuống nghĩa trang, đêm sương"
+}

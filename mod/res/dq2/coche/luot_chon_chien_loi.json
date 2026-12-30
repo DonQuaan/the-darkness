@@ -1,0 +1,27 @@
+{
+ "ma": "luot_chon_chien_loi",
+ "cc": "CC-077",
+ "ten": "Lượt chọn chiến lợi",
+ "nhom": "Boss",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcLuotChonChienLoi",
+ "so": {
+  "tran_gio": 4,
+  "cho_toi_da": 8,
+  "chung": "minecraft:golden_apple*Táo vàng*2;minecraft:experience_bottle*Bình kinh nghiệm*12;nl:tro_canh*Tro Canh*10;minecraft:iron_ingot*Thỏi sắt*12",
+  "hiep_si": "minecraft:shield*Khiên*1;minecraft:golden_apple*Táo vàng*2;minecraft:cooked_beef*Bò chín*16;minecraft:iron_ingot*Thỏi sắt*12",
+  "thiet_ve": "minecraft:shield*Khiên*1;minecraft:obsidian*Hắc diện thạch*8;minecraft:golden_apple*Táo vàng*2;minecraft:iron_ingot*Thỏi sắt*16",
+  "tien_thu": "minecraft:arrow*Mũi tên*48;minecraft:spectral_arrow*Mũi tên phát sáng*24;minecraft:string*Sợi tơ*16;minecraft:golden_carrot*Cà rốt vàng*12",
+  "chu_su": "minecraft:lapis_lazuli*Ngọc lưu ly*16;minecraft:experience_bottle*Bình kinh nghiệm*16;minecraft:amethyst_shard*Mảnh thạch anh tím*12;minecraft:ender_pearl*Ngọc Ender*4",
+  "te_tu": "minecraft:glistering_melon_slice*Dưa dát vàng*8;minecraft:ghast_tear*Nước mắt ma địa ngục*2;minecraft:golden_apple*Táo vàng*3;minecraft:golden_carrot*Cà rốt vàng*12",
+  "cuong_chien": "minecraft:cooked_beef*Bò chín*24;minecraft:golden_apple*Táo vàng*2;minecraft:experience_bottle*Bình kinh nghiệm*12;minecraft:diamond*Kim cương*2",
+  "anh_sat": "minecraft:ender_pearl*Ngọc Ender*6;minecraft:phantom_membrane*Màng bóng ma*4;minecraft:golden_carrot*Cà rốt vàng*12;minecraft:gold_ingot*Thỏi vàng*8",
+  "thuong_ky": "minecraft:golden_carrot*Cà rốt vàng*16;minecraft:iron_ingot*Thỏi sắt*12;minecraft:lead*Dây dắt*2;minecraft:golden_apple*Táo vàng*2",
+  "trong_tran": "minecraft:honey_bottle*Bình mật ong*6;minecraft:blaze_powder*Bột quỷ lửa*8;minecraft:gold_ingot*Thỏi vàng*8;minecraft:golden_apple*Táo vàng*2",
+  "hoa_khi_su": "minecraft:gunpowder*Thuốc súng*16;minecraft:blaze_powder*Bột quỷ lửa*8;minecraft:redstone*Bột đá đỏ*24;minecraft:copper_ingot*Thỏi đồng*24",
+  "ngu_linh_su": "minecraft:bone*Xương*16;minecraft:cooked_porkchop*Heo chín*16;minecraft:lead*Dây dắt*2;minecraft:name_tag*Thẻ tên*1",
+  "phong_an_su": "minecraft:ink_sac*Túi mực*12;minecraft:paper*Giấy*24;minecraft:lapis_lazuli*Ngọc lưu ly*16;minecraft:obsidian*Hắc diện thạch*8"
+ },
+ "mo_ta": "Mỗi lần góp công hạ boss được một lượt, chọn một trong ba món hợp vai đang giữ. Giữ tối đa 8 lượt, mỗi giờ chơi đổi 4 lượt.",
+ "cach_choi": "Sau khi hạ boss, gõ /so hoặc bấm G để mở Sổ Thắp Đêm, vào trang Lượt chọn chiến lợi rồi bấm lấy món bạn đang cần. Đổi vai thì danh sách món đổi theo."
+}

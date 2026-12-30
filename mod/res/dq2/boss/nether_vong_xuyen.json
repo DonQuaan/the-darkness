@@ -1,0 +1,156 @@
+{
+ "ma": "nether_vong_xuyen",
+ "ten": "Vong Xuyên Đế Quân",
+ "danh_hieu": "Người Giữ Đèn Cuối Thung Lũng",
+ "hang": "S",
+ "vung": "nether",
+ "he": "quang",
+ "than": "giant",
+ "kieu": "BO",
+ "chi_so": {"mau": 2410, "giap": 12, "chem": 13, "chem_phep": false, "toc_do": 0.18, "co": 0.85, "so_gd": 3, "nghi": 66},
+ "nhip": "doi_pha",
+ "rgb": "2FA8C7",
+ "thanh": "BLUE",
+ "mac": {
+  "HEAD": {"mon": "leather_helmet", "nhuom": "12303F", "vien": ["quartz", "rib"]},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "1B4557", "vien": ["gold", "flow"]},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "8A6B4C"},
+  "FEET": {"mon": "leather_boots", "nhuom": "8A6B4C"},
+  "MAINHAND": {"mon": "soul_lantern"}
+ },
+ "trang_suc": [
+  {"khoi": "soul_lantern", "lech": 3.6, "cao": -4.6, "co": 3.4},
+  {"khoi": "bone_block", "lech": 1.5, "cao": 0.1, "co": 1.1},
+  {"khoi": "soul_lantern", "lech": 3.2, "cao": -7.0, "co": 1.8},
+  {"khoi": "bone_block", "lech": 1.5, "cao": 0.1, "co": 1.1},
+  {"khoi": "soul_sand", "lech": 2.8, "cao": -9.0, "co": 1.6},
+  {"khoi": "bone_block", "lech": 1.5, "cao": 0.1, "co": 1.1}
+ ],
+ "chieu": [
+  {
+   "ten": "Bàn Tay Cát",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"ban_kinh": 4.5, "them": 1, "xa": 7},
+   "bao": 34,
+   "rgb": "D9B676",
+   "dau_hieu": "vòng cát vàng rộng như một bàn tay loang dưới chân từng người rồi khép dần lại"
+  },
+  {
+   "ten": "Mạch Lửa Xanh",
+   "modun": "vung",
+   "gd": 1,
+   "di": true,
+   "st": 3,
+   "so": {"ban_kinh": 2.5, "lau": 160, "nhip": 10, "so": 4},
+   "bao": 30,
+   "rgb": "4FD8E8",
+   "dau_hieu": "những vòng sáng xanh rỉ lên từ cát dưới chân rồi bén thành từng vạt lửa nằm lại rất lâu"
+  },
+  {
+   "ten": "Đèn Quét Sông",
+   "ghep": ["tia_xoay", "vong_no"],
+   "cach_tick": 66,
+   "chu_ky": true,
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "dau_hieu": "hai vệt đèn kẻ từ chân ông ra xa rồi quay quanh như kim đồng hồ, giữa lượt quay lại có vòng sáng khép dưới chân từng người"
+  },
+  {
+   "ten": "Nối Lửa",
+   "modun": "hau_quan",
+   "gd": 1,
+   "di": true,
+   "st": 12,
+   "so": {"so": 4, "han": 300},
+   "bao": 60,
+   "rgb": "4FD8E8",
+   "dau_hieu": "trống dồn, những mồi lửa phát sáng rơi quanh sân và một bệ đèn dựng lên ở phía đối diện chờ người mang lửa về"
+  },
+  {
+   "ten": "Gió Tắt Đèn",
+   "modun": "cuong_phong",
+   "gd": 2,
+   "di": false,
+   "st": 7,
+   "so": {"lau": 70, "luc": 0.5},
+   "bao": 44,
+   "hieu_ung": "darkness:60:0",
+   "dau_hieu": "gió dồn về một phía, dải mây bay ngang ngực kéo suốt mặt sân trước khi nó nổi hẳn lên"
+  },
+  {
+   "ten": "Đoàn Người Về",
+   "modun": "doi_o",
+   "gd": 2,
+   "di": true,
+   "st": 11,
+   "so": {"o": 5, "dot": 4, "sang": 0.4},
+   "bao": 40,
+   "dau_hieu": "từng nhịp mõ, đoàn người vô hình đặt chân xuống cát: ô sáng xanh là chỗ họ đang đứng, các ô viền đỏ sắp sụt"
+  },
+  {
+   "ten": "Cát Vùi",
+   "modun": "xich_keo",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"so": 2, "mau": 3, "luc": 0.3, "lau": 100},
+   "rgb": "D9B676",
+   "dau_hieu": "một dòng cát sáng vươn từ vạt áo ông tới người đứng xa nhất rồi căng ra mà kéo"
+  },
+  {
+   "ten": "Đêm Hoa Đăng",
+   "ghep": ["mat_den", "vong_no"],
+   "cach_tick": 88,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 12,
+   "dau_hieu": "vài ngọn đèn lớn mọc lên, cả sân sập tối, đèn tắt dần từng ngọn rồi vòng cát lại khép đúng chỗ người đang trú"
+  },
+  {
+   "ten": "Lật Đồng Hồ",
+   "modun": "vanh_khuyen",
+   "gd": 3,
+   "di": false,
+   "st": 12.5,
+   "so": {"trong": 6, "ngoai": 22},
+   "bao": 56,
+   "dau_hieu": "vành sáng từ rìa sân khép dần vào, chỉ vòng trắng ngay sát chân ông là yên"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "nen_tat",
+   "so": {"so": 4, "han": 320, "choang": 100},
+   "loi": "Khi bốn ngọn nến quanh sân bị thổi tắt, chia nhau bấm hoặc đánh từng cây cho cháy lại đủ trước khi hết giờ."
+  },
+  {
+   "ma": "can_du",
+   "so": {"so": 2, "giu": 50, "choang": 90},
+   "loi": "Hai ô sáng là hai đĩa cân: đè cả hai cùng lúc và giữ vài giây. Thiếu người thì đi vào khối đe, đẩy nó vào ô."
+  }
+ ],
+ "luat_san": [{"ma": "den_giu_sang", "so": {"so": 5, "ban_kinh": 3}}, {"ma": "san_thu_hep", "so": {"con": 0.75}}],
+ "loi": {
+  "ra_mat": [
+   "Lữ khách mệt rồi. Đưa đèn đây, quả nhân giữ hộ.",
+   "Đừng sợ tối. Bao nhiêu người đi qua thung lũng này, quả nhân đều giữ lại cả.",
+   "Nghỉ đi. Đường về xa lắm, mà quả nhân thì thương lữ khách."
+  ],
+  "doi_pha": [
+   "Cát rút rồi. Xuống đây với quả nhân, dưới này lặng gió hơn.",
+   "Mồi lửa ấy nặng lắm. Để quả nhân cầm hộ, lữ khách cứ ngồi xuống nghỉ.",
+   "Trời hết sao thì còn đèn. Nghìn ngọn ấy, quả nhân chưa làm lạc ngọn nào."
+  ],
+  "thua": ["Cầm lấy đèn. Rồi lữ khách sẽ hiểu vì sao quả nhân không buông.", "Họ về cả rồi sao? Vậy ra cổng vẫn mở. Quả nhân giữ họ lâu quá."]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Tim Đèn Vong Xuyên",
+ "y_tuong": "Vị vua cát khổng lồ giữ chiếc đèn chứa nghìn đốm hồn; ông không ác, chỉ sợ họ lạc nên giữ mãi. Trận đánh là giành lại ánh lửa: thắp lại bốn ngọn nến, đè cân hai đĩa, đứng vào chỗ đoàn người đang bước. Hai giai đoạn đầu trú trong quầng đèn thì đỡ đau, tới giai đoạn cuối đèn không còn che, sân co lại và ai cũng phải đứng gần ông.",
+ "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì thung lũng tối đi và một ngọn đèn lớn đu đưa giữa trời",
+ "meo": "Nến tắt thì bỏ đánh mà đi thắp, gió nổi thì nấp hoặc ngồi, sân sập tối thì chạy vào quầng đèn, vành sáng khép vào thì chạy sát chân ông."
+}

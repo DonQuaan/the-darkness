@@ -1,0 +1,17 @@
+{
+ "ma": "q_co_may_x_tho_gach",
+ "ten": "Thợ Gạch Tự Hành",
+ "loai": "thu_dich",
+ "vung": "co_may",
+ "he": "gai",
+ "than": "snow_golem",
+ "chi_so": {"mau": 30, "danh": 5, "danh_phep": true, "toc": 0.9, "co": 1.15},
+ "net": [{"ma": "dung_tuong", "so": {"dai": 4, "lau": 100, "nhip": 180}}, {"ma": "nem_vat", "so": {"tam": 13, "st": 4, "nhip": 70}}],
+ "do_hiem": "it",
+ "gio": "ngay",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Bay Trát Gỉ", "Gạch Non"],
+ "y_tuong": "Nó ném gạch theo đường cong và dựng tường chắn lối chạy, người chơi phải lách sang bên, vòng qua tường chứ đừng cắm đầu chạy thẳng.",
+ "diem_yeu": "Gạch bay cong nên né ngang là trượt; tường chỉ đứng được một lát rồi tan.",
+ "noi_gap": "Công trường dang dở cạnh đống gạch cổ"
+}

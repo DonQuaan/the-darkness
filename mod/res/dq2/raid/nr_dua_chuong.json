@@ -1,0 +1,9 @@
+{
+ "ma": "nr_dua_chuong",
+ "ten": "Đua Với Chuông",
+ "kieu": "nga_re",
+ "mo_ta": "Chia nhau ra các cửa mà đánh cho nhanh, lúc này ngồi thủ là thua chuông.",
+ "loi": "Dọn sạch đợt kế trong 90 giây, mỗi người nhận 14 Tro Canh và 3 Đồng Ấn Cũ.",
+ "hai": "Chậm chuông thì quái và trùm từ đó về sau thêm 15% sức.",
+ "so": {"han": 90, "phat": 1.15, "tro_canh": 14, "dong_an": 3}
+}

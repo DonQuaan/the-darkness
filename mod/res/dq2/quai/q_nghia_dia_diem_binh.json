@@ -1,0 +1,18 @@
+{
+ "ma": "q_nghia_dia_diem_binh",
+ "ten": "Hiệu Uý Điểm Binh",
+ "loai": "thu_dich",
+ "vung": "nghia_dia",
+ "he": "tich",
+ "than": "wither_skeleton",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 0.9, "co": 1.06},
+ "net": [{"ma": "goi_bay", "so": {"so": 2, "nhip": 400, "mau": 0.5}}, {"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}],
+ "mac": {"CHEST": {"mon": "leather_chestplate", "nhuom": "2B2B2B"}, "LEGS": {"mon": "leather_leggings", "nhuom": "2B2B2B"}},
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Sổ Điểm Binh", "Cán Cờ Mun"],
+ "y_tuong": "Hắn đứng sau bầy lính và giữ khoảng cách, bị áp sát là lùi lại. Khi máu xuống thấp hắn gọi thêm lính, nên người chơi phải dọn lính trong tầm gọi trước rồi mới dồn hắn vào góc.",
+ "diem_yeu": "Mỗi đợt hắn chỉ gọi một lần, dọn hết lính thì chỉ còn mình hắn.",
+ "noi_gap": "Giữa các toán lính chết trên chiến địa, ban đêm"
+}

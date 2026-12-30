@@ -1,0 +1,99 @@
+{
+ "ma": "long_dat_bong_day",
+ "ten": "Bóng Soi Đáy Vực",
+ "danh_hieu": "Kẻ Đi Ngược Bước Ngươi",
+ "hang": "A",
+ "vung": "long_dat",
+ "he": "tich",
+ "than": "illusioner",
+ "kieu": "BO",
+ "chi_so": {"mau": 2470, "giap": 10, "chem": 10, "chem_phep": true, "toc_do": 0.3, "co": 1.9, "so_gd": 2, "nghi": 56},
+ "nhip": "doi_pha",
+ "rgb": "5E35B1",
+ "thanh": "PURPLE",
+ "mac": {"HEAD": {"mon": "tinted_glass"}},
+ "trang_suc": [
+  {"khoi": "tinted_glass", "lech": 1.2, "cao": -0.9, "co": 0.55},
+  {"khoi": "crying_obsidian", "lech": 1.2, "cao": -0.9, "co": 0.3},
+  {"khoi": "tinted_glass", "lech": 1.2, "cao": -0.9, "co": 0.55},
+  {"khoi": "crying_obsidian", "lech": 1.2, "cao": -0.9, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Đổi Chỗ Soi Gương",
+   "modun": "guong_nguoi",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"lau": 100, "ban_kinh": 2.5},
+   "dau_hieu": "Một cái bóng hiện đối diện qua giữa sân, ngươi bước đâu nó bước theo đó"
+  },
+  {
+   "ten": "Nhát Soi Ngược",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"nhat": 2, "cua": 9},
+   "dau_hieu": "Nó giơ tay rồi đứng khựng như ảnh trong gương, một vạch sáng loé ngay trước mặt"
+  },
+  {
+   "ten": "Ánh Nhìn Đáy Nước",
+   "modun": "quay_mat",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"goc": 55, "lau": 16},
+   "dau_hieu": "Trên đầu nó một con mắt lớn mở dần, ai còn nhìn thẳng vào là trúng"
+  },
+  {
+   "ten": "Bóng Nhân Đôi",
+   "modun": "he_khien",
+   "gd": 2,
+   "di": false,
+   "st": 0,
+   "so": {"so": 2, "lau": 300},
+   "dau_hieu": "Nó gọi hộ vệ cầm khiên sáng viền ra đứng quanh, họ còn đứng thì đòn không vào được nó"
+  },
+  {
+   "ten": "Vết Chân Trả Lại",
+   "modun": "lan_troi",
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "so": {"lan": 2, "ban_kinh": 2.8, "dan": 34},
+   "dau_hieu": "Nó tan vào nền, một vệt vụn bám gót một người rồi khoá lại thành vòng tròn"
+  },
+  {
+   "ten": "Nước Dâng Gương",
+   "modun": "cao_thap",
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "so": {"dot": 2, "cao": 1.2},
+   "dau_hieu": "Mặt gương dâng lên: hạt đỏ sát đất thì nhảy, hạt tím ngang ngực thì ngồi"
+  },
+  {
+   "ten": "Gương Vỡ Văng Mảnh",
+   "ghep": ["vanh_khuyen", "ban_loat"],
+   "cach_tick": 26,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 10.5,
+   "dau_hieu": "Một vòng gương rộng sáng quanh nó, vừa vỡ xong thì mảnh văng thành chùm"
+  }
+ ],
+ "cach_pha": [{"ma": "nen_tat", "so": {"so": 4, "han": 300, "choang": 80}, "loi": "Nó thổi tắt nến thì bấm hoặc đánh từng cây, thắp lại đủ bốn cây trước khi hết giờ."}],
+ "luat_san": [{"ma": "lang_troi", "so": {"so": 5, "toc": 0.05}}],
+ "loi": {
+  "ra_mat": ["Ngươi bước trái, ta bước phải. Thử xem ai lạc trước.", "Dưới đáy nước có một kẻ giống hệt ngươi. Nó chờ lâu rồi.", "Đừng soi lâu quá. Cái bóng biết nhìn lại đấy."],
+  "doi_pha": ["Ngươi học được bước của ta rồi à? Vậy ta đổi chân.", "Mặt gương nứt rồi. Giờ thì ai là thật, ai là bóng?"],
+  "thua": ["Đừng quay đi. Không có ngươi đứng đó, ta biết đứng ở đâu?", "Mặt nước lặng lại rồi. Bên này giờ chỉ còn mỗi ngươi."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Mảnh Gương Đáy Vực",
+ "y_tuong": "Kẻ sống dưới mặt nước đen, dựng cái bóng đối xứng chép từng bước người chơi. Muốn thắng phải tự điều khiển bóng bằng chân mình, không nhìn vào mắt nó, và giữ cho nến trong sảnh còn cháy.",
+ "noi_gap": "Sân đấu vùng lòng đất, đốt đủ bốn bệ lửa thì có lúc cái bóng bước ra trước cả ngươi",
+ "meo": "Bước sao cho bóng của mình ra khỏi vòng, còn khi nến tắt thì chạy đi thắp lại đủ bốn cây."
+}

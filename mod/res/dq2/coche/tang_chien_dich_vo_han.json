@@ -1,0 +1,16 @@
+{
+ "ma": "tang_chien_dich_vo_han",
+ "cc": "CC-093",
+ "ten": "Tầng chiến dịch vô hạn",
+ "nhom": "Raid và phòng thủ căn cứ",
+ "loai": "luat_moi",
+ "trong_he": "raid2",
+ "tep": "mod/src/dq2raid/TangSau.java",
+ "so": {
+  "moi_khe": 5,
+  "tran": 20,
+  "khe": 16
+ },
+ "mo_ta": "Thắng thì mở tầng sau. Tầng càng cao quái càng trâu và đau, cứ năm tầng thêm một khế đổi hẳn cách đánh, và bảng kỷ lục ghi tên đội đi sâu nhất.",
+ "cach_choi": "Chọn tầng ở trang Raid rồi đọc kỹ các khế hiện ra lúc vào sân: mỗi khế bắt đổi một thói quen và đi kèm một phần lợi. Thắng để mở tầng kế, xem kỷ lục ở trang Tầng sâu trong Sổ."
+}

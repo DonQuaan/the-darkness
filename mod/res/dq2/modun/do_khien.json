@@ -1,0 +1,26 @@
+{
+ "ma": "do_khien",
+ "ten": "Đỡ khiên đúng lúc",
+ "lop": "dqboss.MdDoKhien",
+ "ne": "đỡ khiên đúng lúc",
+ "vai": "st",
+ "kieu": [
+  "BO"
+ ],
+ "bao": 30,
+ "st": 13.0,
+ "phep": false,
+ "so": {
+  "nhat": {
+   "mac": 1.0,
+   "tu": 1.0,
+   "den": 3.0
+  },
+  "cua": {
+   "mac": 10.0,
+   "tu": 6.0,
+   "den": 14.0
+  }
+ },
+ "mo_ta": "Đòn chém có vạch sáng: giơ khiên đúng lúc, hoặc lùi quá bốn khối."
+}

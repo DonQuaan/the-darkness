@@ -1,0 +1,45 @@
+{
+ "ma": "o14_2",
+ "ten": "Xác Thuyền Gãy Đôi Giữa Phế Tích",
+ "mat_bang": "o14",
+ "bien_the": 2,
+ "vung": "phe_tich",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "gay",
+  "dai": 44,
+  "rong": 6,
+  "sau": 6,
+  "nghieng": 0.3,
+  "doc": 0.1,
+  "cot": 1,
+  "gay": 1,
+  "so_be": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_phe_tich_cam_co",
+  "q_phe_tich_linh_khien_muc",
+  "q_phe_tich_mot_tuong",
+  "q_phe_tich_phu_cay_dem"
+ ],
+ "viec": "Đốt bốn bệ lửa trong khoảng sân giữa hai nửa thuyền để gọi boss của vùng ra; ván vỡ quanh sân dùng làm chỗ núp.",
+ "su": "Cột buồm đổ vắt ngang sân, vết rìu còn mới hơn mọi thứ khác ở đây. Ai đó đã tự chặt nó xuống, rồi để lại cây rìu trong khoang đuôi.",
+ "moc": {
+  "be": [
+   [30, 1, 27],
+   [34, 1, 21],
+   [31, 1, 34],
+   [36, 1, 32]
+  ],
+  "ruong": [
+   [6, 2, 42],
+   [13, 2, 8]
+  ],
+  "cua": [
+   [42, 1, 30]
+  ]
+ },
+ "kich_thuoc": [45, 28, 53]
+}

@@ -1,0 +1,38 @@
+{
+ "ma": "lao",
+ "ten": "Lao tới",
+ "lop": "dqboss.MdLao",
+ "ne": "bước ra khỏi vùng",
+ "vai": "st",
+ "kieu": [
+  "BO",
+  "BAY",
+  "BOI"
+ ],
+ "bao": 24,
+ "st": 11.0,
+ "phep": false,
+ "so": {
+  "lan": {
+   "mac": 1.0,
+   "tu": 1.0,
+   "den": 3.0
+  },
+  "dai": {
+   "mac": 14.0,
+   "tu": 8.0,
+   "den": 22.0
+  },
+  "rong": {
+   "mac": 1.4,
+   "tu": 1.0,
+   "den": 2.5
+  },
+  "toc": {
+   "mac": 1.1,
+   "tu": 0.8,
+   "den": 1.6
+  }
+ },
+ "mo_ta": "Lao theo vệt kẻ sẵn; đâm tường thì dừng."
+}

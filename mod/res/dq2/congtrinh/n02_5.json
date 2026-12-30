@@ -1,0 +1,45 @@
+{
+ "ma": "n02_5",
+ "ten": "Miệng Băng Trừng Mắt",
+ "mat_bang": "n02",
+ "bien_the": 5,
+ "vung": "nui_bang",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "tron",
+  "mi": "non",
+  "ban_kinh": 9,
+  "rong": 0,
+  "lech": 0,
+  "sau": 6,
+  "vong": 0.83,
+  "cao_mi": 17,
+  "khep": 0.2,
+  "so_be": 3,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_nui_bang_soi_dong_tuyet",
+  "q_nui_bang_don_bang",
+  "q_nui_bang_phu_thu_tuyet"
+ ],
+ "viec": "Chui qua hầm ở chân nam, xuống lòng miệng núi và đánh bại ba lượt quái; lượt cuối có tinh anh.",
+ "su": "Hai cây gậy chống vẫn cắm thẳng hai bên cửa hầm, tuyết lấp tới nửa thân. Người vào đã để chúng lại, như thể xuống dưới kia không cần giữ thăng bằng.",
+ "moc": {
+  "be": [
+   [21, 1, 17],
+   [24, 1, 23],
+   [18, 1, 23]
+  ],
+  "ruong": [
+   [32, 1, 26],
+   [10, 1, 26]
+  ],
+  "cua": [
+   [21, 7, 42]
+  ]
+ },
+ "kich_thuoc": [43, 30, 43],
+ "chim": 6
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_anh_sat_10_b",
+ "ten": "Đao Nhật Thực",
+ "loai": "cay",
+ "vai": "anh_sat",
+ "bac": 10,
+ "nhanh": "b",
+ "he": "huyet",
+ "nen": "netherite_sword",
+ "hinh": "svm_ep:katana_void",
+ "danh": 23.8,
+ "toc": 1.4,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dam_lung", "so": {"he": 0.761}}, {"ma": "ket_lieu", "so": {"nguong": 0.282, "he": 0.661}}],
+ "mo_ta": ["Đao hư không lặng im, chém không tiếng động, chỉ thấy địch ngã khi đã quá muộn."],
+ "nguon": {"lo_ren": "cay_anh_sat_09_b"}
+}

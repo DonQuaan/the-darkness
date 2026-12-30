@@ -7,6 +7,7 @@ import dqchung.ThoiQuen;
 import dqchung.CongTac;
 import java.util.List;
 import java.util.UUID;
+import java.util.function.BooleanSupplier;
 import net.fabricmc.api.DedicatedServerModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -46,17 +47,35 @@ public final class DqBoss implements DedicatedServerModInitializer {
 	static long ton;
 	/** Tick nặng nhất (ns), chỉ bộ tự kiểm đọc. */
 	static long nang;
+	/** Có cho gọi trận mới (nghi thức, boss tự tìm tới, tặng sổ tay) không. Server riêng luôn cho; chơi đơn thì hỏi công tắc của DlChoiDon. */
+	private static BooleanSupplier choGoi = () -> true;
+	private static boolean daDangKy;
 
 	@Override
 	public void onInitializeServer() {
+		dangKy(false, choGoi);
+	}
+
+	/**
+	 * Nối trận boss vào game, đúng một lần cho cả phiên chạy: sự kiện sống suốt đời chương trình, còn thế giới thì mở đóng nhiều lần.
+	 * choiDon: server tích hợp trong máy người chơi (DlChoiDon gọi); ở đó không có bộ tự kiểm và không có mixin báo lúc túi được ghi. Trả false nếu đã nối rồi.
+	 */
+	static boolean dangKy(boolean choiDon, BooleanSupplier cho) {
+		if (daDangKy) return false;
+		daDangKy = true;
+		choGoi = cho;
 		ServerLifecycleEvents.SERVER_STARTING.register(s -> {
+			if (choiDon) DlChoiDon.donSach(); // phòng khi thế giới trước sập, chưa kịp dọn lúc đóng
 			CauHinh.doc();
 			SoTran.mo(s);
 			NghiThuc.quen();
 			TuNhien.quen();
 		});
 		ServerLifecycleEvents.SERVER_STOPPING.register(s -> SoTran.dong());
-		ServerLifecycleEvents.BEFORE_SAVE.register((s, flush, force) -> SoTran.luu());
+		ServerLifecycleEvents.BEFORE_SAVE.register((s, flush, force) -> {
+			if (choiDon) SoTran.chotHet(); // game vừa ghi túi mọi người xong ngay trước sự kiện này
+			else SoTran.luu();
+		});
 		ServerTickEvents.END_SERVER_TICK.register(DqBoss::tick);
 		ServerEntityEvents.ENTITY_LOAD.register(SoTran::khiNap);
 		ServerEntityEvents.ENTITY_UNLOAD.register((e, w) -> SoTran.khiGo(e));
@@ -93,29 +112,32 @@ public final class DqBoss implements DedicatedServerModInitializer {
 			}
 			return net.minecraft.world.InteractionResult.PASS;
 		});
-		UseBlockCallback.EVENT.register(NghiThuc::chamKhoi);
+		UseBlockCallback.EVENT.register((p, w, tay, hit) -> choGoi.getAsBoolean() ? NghiThuc.chamKhoi(p, w, tay, hit) : net.minecraft.world.InteractionResult.PASS);
 		net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register(ThoMo::goDa);
 		net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register(BangVuong::chamCau);
 		net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register(ThachVe::goCuoc);
 		net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register(DiemVuong::danhSo);
 		net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register(Pharaoh::chamPhien);
 		net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register(Pharaoh::chamPhien);
+		net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register(ChanBam::bam);
 		UseItemCallback.EVENT.register((p, w, tay) -> {
 			var so = SachBoss.moSo(p, w, tay);
 			return so != net.minecraft.world.InteractionResult.PASS ? so : NghiThuc.dungDo(p, w);
 		});
 		ChonSach.dangKy();
-		ThuBoss.khoiDong();
+		if (!choiDon) ThuBoss.khoiDong();
 		ServerPlayConnectionEvents.JOIN.register((h, gui, s) -> s.execute(() -> {
 			PhanThuong.traNo(h.player);
 			PhanThuong.traHoan(h.player);
-			SachBoss.phatLanDau(h.player);
+			if (choGoi.getAsBoolean()) SachBoss.phatLanDau(h.player);
 			ChonSach.nhac(h.player);
 		}));
 		CommandRegistrationCallback.EVENT.register((d, r, moi) -> {
 			SachBoss.lenh(d);
-			ThuBoss.lenh(d);
+			if (choiDon) DlChoiDon.gacLenh(d);
+			else ThuBoss.lenh(d); // mỗi lần dựng cây lệnh nó gắn thêm một nhịp, mà chơi đơn dựng lại cây lệnh mỗi lần mở thế giới
 		});
+		return true;
 	}
 
 	/** Mixin gọi ngay sau khi game ghi túi của một người. */
@@ -139,8 +161,13 @@ public final class DqBoss implements DedicatedServerModInitializer {
 					t.ketThuc();
 				}
 			}
-			NghiThuc.tick(s);
-			TuNhien.tick(s);
+			if (choGoi.getAsBoolean()) {
+				NghiThuc.tick(s);
+				TuNhien.tick(s);
+			} else { // vừa tắt giữa lúc đếm ngược: thôi luôn, lễ vật chỉ bị lấy khi boss đã ra nên không ai mất gì
+				NghiThuc.quen();
+				TuNhien.quen();
+			}
 			SoTran.don();
 			if (s.getTickCount() % 100 == 0 && !SoTran.no.isEmpty()) for (ServerPlayer p : s.getPlayerList().getPlayers()) if (p.isAlive() && SoTran.no.containsKey(p.getUUID())) PhanThuong.traNo(p);
 			if (s.getTickCount() % 200 == 0 && SoTran.hetHan()) SoTran.luu();

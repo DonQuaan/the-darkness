@@ -1,0 +1,21 @@
+{
+ "ma": "bien_dem_co_hiem",
+ "cc": "CC-111",
+ "ten": "Biển đêm có hiểm",
+ "nhom": "Thế giới và thời tiết",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcBienDemCoHiem",
+ "so": {
+  "m1": 32,
+  "m2": 64,
+  "m3": 112,
+  "nghi": 900,
+  "ti": 0.05,
+  "den": 0.35,
+  "thuong": 6,
+  "tran": 36,
+  "truoc": 14
+ },
+ "mo_ta": "Đi thuyền trên biển ban đêm, càng xa bờ càng dễ gặp ma đuốc, xoáy nước rồi thủy quái nhỏ. Cầm đèn thì ít gặp hơn hẳn. Vượt được hiểm thì có Tro Canh, giới hạn mỗi giờ chơi.",
+ "cach_choi": "Lên thuyền ra khơi lúc trời tối, cầm đuốc hay đèn lồng để bớt hiểm. Chèo tới ma đuốc khi có đèn, chèo ra khỏi vòng xoáy, đánh hạ thủy quái để lấy Tro Canh."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_nghia_dia_no_thu_ghim_chan",
+ "ten": "Nỏ Binh Ghim Bóng",
+ "loai": "thu_dich",
+ "vung": "nghia_dia",
+ "he": "tich",
+ "than": "pillager",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": false, "toc": 0.97, "co": 1.14},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 5, "den": 11}}, {"ma": "canh_giu", "so": {"ban_kinh": 9, "hoi": 0.02}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "5C5C5C"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "6B5A3E"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Chốt Nỏ Đen", "Dây Gai Bện"],
+ "y_tuong": "Nó canh một chỗ, giữ khoảng cách và bắn từ xa vào người đang tiến tới. Người chơi phải nấp sau bia mộ rồi lao vào sát, trước khi nó kịp lùi xa hơn.",
+ "diem_yeu": "Khi đang chạy về chỗ canh thì nó chưa kịp hồi máu, nên phải đánh dồn lúc ấy.",
+ "noi_gap": "Tháp canh đổ ở rìa nghĩa trang, mọi giờ trong bóng râm"
+}

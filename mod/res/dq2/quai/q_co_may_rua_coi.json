@@ -1,0 +1,18 @@
+{
+ "ma": "q_co_may_rua_coi",
+ "ten": "Rùa Cối Đá",
+ "loai": "hien",
+ "vung": "co_may",
+ "he": "gai",
+ "than": "turtle",
+ "chi_so": {"mau": 12, "danh": 0, "danh_phep": false, "toc": 0.7, "co": 0.9},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.3, "goc": 80}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "ngay",
+ "thuong": {},
+ "chien_loi_pham": ["Bột Quặng", "Mai Đá Cối"],
+ "y_tuong": "Nó nằm yên bên kênh, mai đá đỡ gần hết đòn đánh từ phía trước. Vòng ra sau lưng nó thì đánh mới đau, và nó không chủ động gây hại ai.",
+ "diem_yeu": "Đánh từ phía sau lưng thì mai không đỡ được.",
+ "noi_gap": "Bờ kênh cạnh cối xay cổ, ban ngày"
+}

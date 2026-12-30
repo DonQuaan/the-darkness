@@ -1,0 +1,14 @@
+{
+ "ma": "cuoc_goi_dan",
+ "ten": "Cuốc Gọi Đàn",
+ "loai": "congcu",
+ "bac": 10,
+ "he": "tich",
+ "nen": "netherite_pickaxe",
+ "hinh": "",
+ "toc_dao": 12,
+ "ben": 4200,
+ "dong": [{"ma": "goi_ban", "so": {}}, {"ma": "thuan_thu", "so": {}}],
+ "mo_ta": ["Chuột phải để đánh dấu chỗ đang đứng cho cả đội thấy.", "Ngồi rồi chuột phải để gọi thú của mình về và dỗ thú hoang gần đó đi theo."],
+ "nguon": {"lo_ren": ""}
+}

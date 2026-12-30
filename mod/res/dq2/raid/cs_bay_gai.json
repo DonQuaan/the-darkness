@@ -1,0 +1,16 @@
+{
+ "ma": "cs_bay_gai",
+ "ten": "Bẫy Gai",
+ "kieu": "cong_su",
+ "mo_ta": "Quái giẫm vào thì đau và chậm lại, mỗi lần giẫm gai mòn đi. Rải ở lối chúng phải qua rồi dụ chúng chạy ngang.",
+ "mon": "minecraft:dead_bush",
+ "khoi": [
+  "dead_bush"
+ ],
+ "so": {
+  "gia": 8,
+  "mau": 120,
+  "tam": 2,
+  "danh": 4
+ }
+}

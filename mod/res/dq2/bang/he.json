@@ -1,0 +1,69 @@
+{
+ "ma": "he",
+ "muc": {
+  "tro": {
+   "ten": "Tro",
+   "rgb": "FF8A3D",
+   "hat": "flame",
+   "tieng": "item.firecharge.use",
+   "khoi": "magma_block",
+   "khac": "gai"
+  },
+  "gai": {
+   "ten": "Gai",
+   "rgb": "7CB342",
+   "hat": "spore_blossom_air",
+   "tieng": "block.sweet_berry_bush.pick_berries",
+   "khoi": "moss_block",
+   "khac": "loi"
+  },
+  "loi": {
+   "ten": "Lôi",
+   "rgb": "FFEB3B",
+   "hat": "electric_spark",
+   "tieng": "entity.lightning_bolt.impact",
+   "khoi": "yellow_stained_glass",
+   "khac": "trieu"
+  },
+  "trieu": {
+   "ten": "Triều",
+   "rgb": "29B6F6",
+   "hat": "splash",
+   "tieng": "entity.player.splash.high_speed",
+   "khoi": "prismarine",
+   "khac": "tro"
+  },
+  "quang": {
+   "ten": "Quang",
+   "rgb": "FFF3B0",
+   "hat": "end_rod",
+   "tieng": "block.amethyst_block.chime",
+   "khoi": "glowstone",
+   "khac": "tich"
+  },
+  "tich": {
+   "ten": "Tịch",
+   "rgb": "7E57C2",
+   "hat": "soul",
+   "tieng": "particle.soul_escape",
+   "khoi": "sculk",
+   "khac": "huyet"
+  },
+  "huyet": {
+   "ten": "Huyết",
+   "rgb": "D32F2F",
+   "hat": "crimson_spore",
+   "tieng": "block.honey_block.break",
+   "khoi": "redstone_block",
+   "khac": "suong"
+  },
+  "suong": {
+   "ten": "Sương",
+   "rgb": "B3E5FC",
+   "hat": "snowflake",
+   "tieng": "block.powder_snow.break",
+   "khoi": "blue_ice",
+   "khac": "quang"
+  }
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "ma": "nether_xich_cu_linh",
+ "ten": "Xích Cự Linh",
+ "danh_hieu": "Kẻ Đội Biển Lửa Đứng Dậy",
+ "hang": "S",
+ "vung": "nether",
+ "he": "tro",
+ "than": "iron_golem",
+ "kieu": "BO",
+ "chi_so": {"mau": 2490, "giap": 13, "chem": 13, "chem_phep": false, "toc_do": 0.2, "co": 4.0, "so_gd": 4, "nghi": 72},
+ "nhip": "cham_nang",
+ "rgb": "D9481C",
+ "thanh": "RED",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "magma_block", "lech": 0, "cao": -0.2, "co": 2.2},
+  {"khoi": "polished_basalt", "lech": 3.0, "cao": -2.4, "co": 2.2},
+  {"khoi": "basalt", "lech": 1.2, "cao": 0.6, "co": 1.5},
+  {"khoi": "magma_block", "lech": 3.3, "cao": -5.0, "co": 1.4},
+  {"khoi": "basalt", "lech": 0, "cao": 1.6, "co": 1.3},
+  {"khoi": "polished_basalt", "lech": 3.0, "cao": -2.4, "co": 2.2},
+  {"khoi": "basalt", "lech": 1.2, "cao": 0.6, "co": 1.5},
+  {"khoi": "magma_block", "lech": 3.3, "cao": -5.0, "co": 1.4}
+ ],
+ "chieu": [
+  {
+   "ten": "Chưởng Sơn",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 12.5,
+   "so": {"so": 5, "dai": 20, "rong": 1.5, "xoe": 30},
+   "bao": 42,
+   "dau_hieu": "bàn tay đá giơ lên, năm vệt cam như năm ngón tay xoè ra từ chân nó, kẽ giữa hai ngón để trống"
+  },
+  {
+   "ten": "Gạt Biển",
+   "modun": "cao_thap",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"dot": 3, "cao": 1.2},
+   "bao": 42,
+   "dau_hieu": "cánh tay hạ ngang chuẩn bị gạt: hạt đỏ sát đất thì chờ hiệu rồi nhảy, hạt tím ngang ngực thì ngồi thấp xuống"
+  },
+  {
+   "ten": "Vốc Lửa",
+   "ghep": ["vong_no", "vung"],
+   "cach_tick": 34,
+   "chu_ky": true,
+   "gd": 1,
+   "di": false,
+   "st": 12.5,
+   "dau_hieu": "nó vục tay xuống biển lửa rồi hất lên: vòng cam khép dưới chân từng người, nổ xong thì vũng lửa mới loang ra, còn cháy lâu"
+  },
+  {
+   "ten": "Thở Núi",
+   "modun": "cuong_phong",
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "so": {"lau": 75, "luc": 0.6},
+   "bao": 50,
+   "dau_hieu": "lồng ngực phồng lên, các dải tro kẻ dọc sân theo một hướng rồi gió nóng thổi xiết về phía ấy"
+  },
+  {
+   "ten": "Leo Cánh Tay",
+   "modun": "moc_no",
+   "gd": 2,
+   "di": false,
+   "st": 12.5,
+   "so": {"so": 3, "ban_kinh": 4, "han": 150},
+   "bao": 50,
+   "dau_hieu": "đinh núi trên cánh tay long ra, rơi cắm quanh bạn, vòng quanh mỗi chiếc khép dần theo tiếng đếm nhanh dần; đánh mạnh thì đinh văng về phía nó"
+  },
+  {
+   "ten": "Cân Lòng Tay",
+   "modun": "doi_o",
+   "gd": 3,
+   "di": false,
+   "st": 11,
+   "so": {"o": 5, "dot": 3, "sang": 0.35},
+   "bao": 46,
+   "dau_hieu": "nền chao nghiêng như lòng bàn tay, chia thành ô lớn: ô sáng xanh còn vững, ô viền đỏ sắp sụt"
+  },
+  {
+   "ten": "Nắm Tay",
+   "modun": "an_toan",
+   "gd": 3,
+   "di": false,
+   "st": 12.5,
+   "so": {"so": 1, "ban_kinh": 3},
+   "bao": 80,
+   "dau_hieu": "năm ngón tay đá cụp chậm trên đầu cả sân, chỉ khe cổ tay còn chừa vòng sáng để chui vào, đông người thì có thêm vòng"
+  },
+  {
+   "ten": "Nhịp Tim",
+   "modun": "song",
+   "gd": 4,
+   "di": false,
+   "st": 11,
+   "so": {"tam": 24, "toc": 0.5, "so": 3, "cach": 24},
+   "bao": 30,
+   "dau_hieu": "ngọn lửa sau lồng ngực loé lên theo nhịp đập, mỗi nhịp đẩy ra một vành lửa sát đất"
+  },
+  {
+   "ten": "Biển Gọi Về",
+   "ghep": ["vung", "lua_nuoc"],
+   "cach_tick": 54,
+   "chu_ky": true,
+   "gd": 4,
+   "di": false,
+   "st": 11,
+   "dau_hieu": "dung nham loang thành vũng dưới chân, rồi bệ đỏ và bệ xanh nhô lên quanh nó: nền rực đỏ thì lên bệ xanh, nền phủ băng thì lên bệ đỏ"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "pha_vat",
+   "so": {"so": 3, "mau": 16, "choang": 100},
+   "loi": "Ba tế đàn là ba chân núi ghim giáp cho nó. Còn cái nào thì đòn của bạn còn bị đỡ bớt, đập vỡ cả ba là nó khuỵu."
+  },
+  {
+   "ma": "can_du",
+   "so": {"so": 2, "giu": 40, "choang": 100},
+   "loi": "Hai ô sáng là chỗ nó tì tay. Đè đủ cả hai cùng lúc thì tay nó kẹt cứng; thiếu người thì đi vào khối đe mà đẩy sang ô kia."
+  }
+ ],
+ "luat_san": [{"ma": "hai_tang", "so": {"cao": 3, "be": 4}}, {"ma": "cot_sup", "so": {"so": 5, "ben": 3}}],
+ "loi": {
+  "ra_mat": [
+   "Núi ngủ, núi dậy. Loài ngươi chỉ là bụi ở giữa.",
+   "Có ai đốt lửa trên bờ. Lần trước ta thấy lửa, biển này còn là đồng cỏ.",
+   "Đứng yên một trăm năm đi, hạt bụi. Ta mới kịp nhìn ra mặt ngươi."
+  ],
+  "doi_pha": [
+   "Đinh núi trên tay ta long ra rồi. Hạt bụi nào đủ sức thì cứ hất trả.",
+   "Vào lòng tay ta. Ta muốn nhìn cho rõ thứ gì mà dai hơn cả mưa.",
+   "Ngực ta hở rồi. Trong ấy có một ngọn lửa già hơn mọi cái tên ngươi biết."
+  ],
+  "thua": ["Ta lại hoá đá. Núi chưa kịp mòn, tên ngươi đã mòn hết.", "Đi đi, ta đặt tay sát bờ rồi. Hoá ra hạt bụi cũng có lúc nặng bằng núi."]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Mảnh Tim Bazan",
+ "y_tuong": "Người khổng lồ bazan đội biển lửa đứng dậy, chậm mà đòn nào cũng to bằng bàn tay: lách vào kẽ năm ngón, nhảy hoặc cúi khi cánh tay gạt, chui vào khe cổ tay khi nắm tay khép. Muốn nó khuỵu thì đập tế đàn hoặc đè đủ hai ô sáng. Cuối trận phải nhảy qua từng nhịp tim lửa.",
+ "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì nó chống tay đứng dậy",
+ "meo": "Năm vệt ngón tay hiện ra thì lách vào kẽ giữa; đập vỡ ba tế đàn hoặc đè đủ hai ô sáng cùng lúc để nó khuỵu."
+}

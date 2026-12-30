@@ -1,0 +1,43 @@
+{
+ "ma": "o08_1",
+ "ten": "Hàm Rồng Khớp Đồng",
+ "mat_bang": "o08",
+ "bien_the": 1,
+ "vung": "co_may",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "chu_s",
+  "do_cong": 11,
+  "so_suon": 9,
+  "huong_dau": "south",
+  "cao": 12,
+  "rong": 7,
+  "so_be": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_co_may_day_khoi",
+  "q_co_may_khoan_ngam",
+  "q_co_may_tho_han",
+  "q_co_may_moc_xich"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa trong khung xương để đánh thức kẻ canh sân; hạ xong thì ba ngày game sau mới đốt lại được.",
+ "su": "Ai đó đã tán đinh từng đốt sống và để quên chiếc búa cạnh sườn thứ ba. Sợi xích nâng đầu vẫn căng, như đang đợi người quay dây.",
+ "moc": {
+  "be": [
+   [21, 1, 39],
+   [14, 1, 37],
+   [28, 1, 37],
+   [31, 1, 12]
+  ],
+  "ruong": [
+   [5, 1, 27],
+   [38, 1, 9]
+  ],
+  "cua": [
+   [21, 1, 46]
+  ]
+ },
+ "kich_thuoc": [43, 21, 47]
+}

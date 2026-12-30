@@ -1,0 +1,42 @@
+{
+ "ma": "t03_7",
+ "ten": "Tứ Môn Lặng",
+ "mat_bang": "t03",
+ "bien_the": 7,
+ "vung": "the_end",
+ "kieu": "di_tich",
+ "tham_so": {
+  "so_do": "tu_mon",
+  "thap": 8,
+  "lop": 4,
+  "rong": 39,
+  "cao": 26,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_the_end_khien_guong",
+  "q_the_end_linh_gac_cong",
+  "q_the_end_tu_nhan_tru_sang",
+  "q_the_end_bong_sau_lung"
+ ],
+ "viec": "Thắp đủ năm ngọn đèn theo đúng thứ tự; thắp sai thì tất cả tắt và có kẻ tới canh.",
+ "su": "Người gác khắc dưới chân cổng bắc: cứ thử một ngọn, ngọn nào chịu sáng sẽ nói ngọn kế cách mấy bước, về hướng nào. Đi theo lời nó, đừng đoán.",
+ "moc": {
+  "be": [
+   [19, 1, 19],
+   [12, 1, 12],
+   [26, 1, 12],
+   [26, 1, 26],
+   [12, 1, 26]
+  ],
+  "ruong": [
+   [16, 1, 1],
+   [1, 1, 22]
+  ],
+  "cua": [
+   [19, 1, 38]
+  ]
+ },
+ "kich_thuoc": [39, 31, 39]
+}

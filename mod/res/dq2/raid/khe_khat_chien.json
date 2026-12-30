@@ -1,0 +1,14 @@
+{
+ "ma": "khe_khat_chien",
+ "ten": "Khát Chiến",
+ "kieu": "khe",
+ "mo_ta": "Giữa đợt, thuốc và thức ăn không chữa được gì, chỉ tự tay hạ quái mới hồi 2 tim. Giữ máu và giành đòn kết liễu. Lợi: đầu mỗi đợt được thêm tim vàng.",
+ "so": {
+  "hoi": 4
+ },
+ "loi": {
+  "phuoc": "absorption",
+  "giay": 120,
+  "cap": 1
+ }
+}

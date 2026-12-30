@@ -1,0 +1,18 @@
+{
+ "ma": "q_long_dat_nguoi_go_vach",
+ "ten": "Người Gõ Vách",
+ "loai": "trung_lap",
+ "vung": "long_dat",
+ "he": "loi",
+ "than": "skeleton",
+ "chi_so": {"mau": 42, "danh": 6, "danh_phep": false, "toc": 1.18, "co": 0.9},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 12, "hoi": 0.02}}, {"ma": "giu_khoang_cach", "so": {"tu": 5, "den": 11}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "6B5A43"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "7A6650"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Dùi Xương", "Mảnh Đồng"],
+ "y_tuong": "Nó canh một chỗ trong hang và lùi ra khi bị áp sát, nên đừng đuổi theo: đứng đợi nó trở về chỗ canh rồi mới tiến.",
+ "diem_yeu": "Khi đứng đúng chỗ canh nó mới hồi máu, nên kéo nó ra khỏi đó để chặn việc hồi.",
+ "noi_gap": "Hang có mạch đồng, tối đen và yên ắng."
+}

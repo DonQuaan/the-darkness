@@ -1,0 +1,39 @@
+{
+ "ma": "y01_6",
+ "ten": "Quán Cầu Tro",
+ "mat_bang": "y01",
+ "bien_the": 6,
+ "vung": "nether",
+ "kieu": "bia",
+ "tham_so": {
+  "dang": "cau_noi",
+  "so_do": "I",
+  "tang": 3,
+  "dai": 27,
+  "rong": 11
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nether_linh_canh_tro",
+  "q_nether_thu_san_tan_do",
+  "q_nether_treo_thuong"
+ ],
+ "viec": "Đọc đủ bốn tấm bia dựng từ mặt đường lên tới buồng cầu để biết chuyện đêm quán đóng cửa.",
+ "su": "Quán này bắc ngang đường để khách đi đâu cũng phải qua dưới mái nhà. Đêm lửa dâng, bà chủ cho người trọ trèo lên cầu trước, còn mình ở lại dưới bếp. Chái tây cao thêm một tầng là chỗ bà định dành cho con gái. Chìa khoá buồng ấy vẫn treo trên cầu, chưa ai lấy xuống.",
+ "moc": {
+  "ruong": [
+   [16, 9, 8],
+   [5, 17, 8]
+  ],
+  "cua": [
+   [13, 1, 14]
+  ],
+  "bia": [
+   [13, 1, 6],
+   [3, 1, 7],
+   [10, 9, 8],
+   [22, 9, 6]
+  ]
+ },
+ "kich_thuoc": [28, 22, 15]
+}

@@ -1,0 +1,73 @@
+{
+ "ma": "rung_dam_lao_rua_vuon_re",
+ "ten": "Lão Rùa Vườn Rễ",
+ "danh_hieu": "Hòn Đảo Biết Đi",
+ "hang": "B",
+ "vung": "rung_dam",
+ "he": "trieu",
+ "than": "turtle",
+ "kieu": "BO",
+ "chi_so": {"mau": 1020, "giap": 14, "chem": 5.5, "chem_phep": true, "toc_do": 0.2, "co": 3.2, "so_gd": 2, "nghi": 72},
+ "nhip": "phong_thu",
+ "rgb": "7CB342",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "flowering_azalea", "lech": 0.45, "cao": 0.75, "co": 0.7},
+  {"khoi": "mangrove_roots", "lech": 1.1, "cao": -0.1, "co": 0.5},
+  {"khoi": "azalea", "lech": 0.45, "cao": 0.75, "co": 0.6},
+  {"khoi": "mangrove_roots", "lech": 1.1, "cao": -0.1, "co": 0.5},
+  {"khoi": "moss_block", "lech": 0.2, "cao": 0.55, "co": 0.55}
+ ],
+ "chieu": [
+  {
+   "ten": "Xoay Mai Rễ",
+   "modun": "hut",
+   "gd": 1,
+   "di": true,
+   "st": 6,
+   "so": {"ban_kinh": 9, "lau": 60, "luc": 0.08, "tam_no": 4},
+   "dau_hieu": "đầu và chân thụt vào, mai rêu bắt đầu quay cuốn mọi thứ lại"
+  },
+  {
+   "ten": "Lắc Lưng",
+   "modun": "vanh_khuyen",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"trong": 4.5, "ngoai": 15},
+   "dau_hieu": "mai nghiêng hai nhịp, bùn ở xa sủi lên còn sát chân lão vẫn phẳng"
+  },
+  {
+   "ten": "Lặn Sâu",
+   "modun": "trong_luc",
+   "gd": 1,
+   "di": false,
+   "st": 5,
+   "so": {"ban_kinh": 4.5, "lau": 60, "nang": 0},
+   "dau_hieu": "lão thở ra một chuỗi bọt dài, một khoảng đất tròn trĩu xuống"
+  },
+  {"ten": "Đớp Nước", "modun": "do_khien", "gd": 2, "di": false, "st": 6.5, "so": {"nhat": 1, "cua": 12}, "dau_hieu": "cổ rụt ngắn rồi mỏ hé mở"},
+  {
+   "ten": "Cá Gai Hộ Vệ",
+   "modun": "mam_hoi_mau",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 2, "mau": 8, "hoi": 0.0075, "lau": 200},
+   "dau_hieu": "những quả cầu gai nhỏ nổi quanh mai rồi nở thành mầm đội hoa, nhả tia hồi máu về phía lão"
+  }
+ ],
+ "cach_pha": [{"ma": "dut_xich", "so": {"so": 3, "mau": 5, "choang": 100}, "loi": "Rễ nối từ quanh sân vào mai đang nuôi lão. Chặt đứt cả ba dây, lão sẽ đờ ra!"}],
+ "luat_san": [{"ma": "lang_troi", "so": {"so": 6, "toc": 0.03}}],
+ "loi": {
+  "ra_mat": ["Lại có kẻ tưởng lưng ta là đất trống.", "Cây trên mai ta lớn hơn ông nội ngươi. Đừng giẫm.", "Ta chợp mắt có một lúc, mà mấy đời chèo thuyền đã ghé qua rồi..."],
+  "doi_pha": ["Được. Rễ ơi, dậy giữ lấy già này."],
+  "thua": ["Thôi được... hái đi, rồi để ta ngủ.", "Lần sau ghé thì buộc thuyền cho nhẹ tay, rễ ta còn đau."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Mai Rêu Cổ",
+ "y_tuong": "Hòn đảo biết đi, mai dày cứng, sự sống nằm ở đám rễ nối từ mai ra quanh đầm. Người chơi đứng trên các phiến trôi, áp sát khi lão lắc lưng và chặt rễ khi rễ mọc ra ở giai đoạn sau.",
+ "noi_gap": "Sân boss vùng Rừng Đầm trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Sang giai đoạn hai, ba dây rễ mọc ra nối vào mai: chặt giữa dây cho đứt hết. Lão lắc lưng thì chui sát chân lão."
+}

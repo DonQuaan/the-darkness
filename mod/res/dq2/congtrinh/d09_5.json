@@ -1,0 +1,40 @@
+{
+ "ma": "d09_5",
+ "ten": "Nguyện Đường Sân Mộ",
+ "mat_bang": "d09",
+ "bien_the": 5,
+ "vung": "nghia_dia",
+ "kieu": "bia",
+ "tham_so": {
+  "so_do": "san_mo",
+  "do_chim": 4,
+  "so_gian": 3,
+  "thap": 1,
+  "cao_thap": 20,
+  "rong": 4,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_nghia_dia_diem_binh",
+  "q_nghia_dia_muon_den",
+  "q_nghia_dia_linh_chet_tro_day"
+ ],
+ "viec": "Qua sân mộ, xuống nhà nguyện và đọc đủ hai tấm bia; có đường ngầm sang tháp chuông để thoát lên sân.",
+ "su": "Cuốn sổ tang ghi tên từng ngôi mộ ngoài sân, trang cuối bỏ trống một dòng. Cây xẻng của người đào huyệt vẫn dựng ở cửa hầm, đất trên lưỡi còn mới.",
+ "moc": {
+  "ruong": [
+   [15, 1, 9],
+   [32, 21, 8]
+  ],
+  "cua": [
+   [18, 5, 36]
+  ],
+  "bia": [
+   [16, 1, 9],
+   [20, 1, 12]
+  ]
+ },
+ "kich_thuoc": [37, 37, 37],
+ "chim": 4
+}

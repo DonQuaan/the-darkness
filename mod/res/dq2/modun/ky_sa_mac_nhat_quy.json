@@ -1,0 +1,32 @@
+{
+ "ma": "ky_sa_mac_nhat_quy",
+ "ten": "Mặt Đồng Hồ Nắng",
+ "lop": "dqboss.MdKySaMacNhatQuy",
+ "rieng": "sa_mac_nhat_quy",
+ "ne": "theo bóng xoay kim",
+ "vai": "giu",
+ "kieu": [
+  "BO"
+ ],
+ "bao": 44,
+ "st": 13.0,
+ "phep": true,
+ "so": {
+  "nhip": {
+   "mac": 52,
+   "tu": 48,
+   "den": 54
+  },
+  "rong": {
+   "mac": 1.4,
+   "tu": 1.2,
+   "den": 1.8
+  },
+  "nac": {
+   "mac": 2,
+   "tu": 2,
+   "den": 3
+  }
+ },
+ "mo_ta": "Nắng thiêu cả sân trừ bóng cây kim đá, cuối mỗi đợt giờ mà bóng trôi tới sẽ nổ. Đánh chốt đẩy bóng tới một giờ, chuột phải kéo lui một giờ. Đưa bóng phủ lên boss thì nó khựng lại."
+}

@@ -1,0 +1,136 @@
+{
+ "ma": "the_end_vo_cang",
+ "ten": "Vô Cảng Hạm",
+ "danh_hieu": "Con Tàu Cuối Cùng Rời Thành",
+ "hang": "A",
+ "vung": "the_end",
+ "he": "trieu",
+ "than": "ghast",
+ "kieu": "BAY",
+ "chi_so": {"mau": 2480, "giap": 14, "chem": 11.5, "chem_phep": true, "toc_do": 0.3, "co": 2.5, "so_gd": 3, "nghi": 68},
+ "nhip": "du_kich",
+ "rgb": "3FB8AF",
+ "thanh": "BLUE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "dragon_head", "lech": 7.0, "cao": -4.0, "co": 2.2},
+  {"khoi": "purpur_block", "lech": 6.8, "cao": -7.0, "co": 2.0},
+  {"khoi": "cyan_wool", "lech": 5.6, "cao": 0.6, "co": 2.4},
+  {"khoi": "purple_shulker_box", "lech": 6.8, "cao": -7.0, "co": 1.8},
+  {"khoi": "purpur_pillar", "lech": 6.8, "cao": -4.0, "co": 1.8},
+  {"khoi": "purpur_block", "lech": 6.8, "cao": -7.0, "co": 2.0},
+  {"khoi": "cyan_wool", "lech": 5.6, "cao": 0.6, "co": 2.4},
+  {"khoi": "purple_shulker_box", "lech": 6.8, "cao": -7.0, "co": 1.8}
+ ],
+ "chieu": [
+  {
+   "ten": "Pháo Mạn",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"so": 5, "dai": 28, "rong": 1.3, "xoe": 24},
+   "bao": 34,
+   "dau_hieu": "năm vệt đỏ xoè trên sàn từ dưới thân tàu, cả năm khẩu pháo sẽ bắn cùng một lúc",
+   "rgb": "FF5A4D"
+  },
+  {
+   "ten": "Đâm Mũi",
+   "modun": "bo_nhao",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"lan": 1, "ban_kinh": 5, "dau_dat": 90},
+   "bao": 60,
+   "dau_hieu": "tàu lấy độ cao, bóng mũi tàu bám một người rồi khoá lại trên sàn"
+  },
+  {
+   "ten": "Đạn Truy Cánh",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": true,
+   "st": 8,
+   "so": {"so": 4, "toc": 0.34, "song": 140},
+   "bao": 30,
+   "dau_hieu": "bốn quả đạn xoay quanh mạn tàu, tách ra rồi quay đầu đuổi theo người"
+  },
+  {
+   "ten": "Đạn Lạc Mạn",
+   "modun": "tra_dan",
+   "gd": 1,
+   "di": true,
+   "st": 11,
+   "so": {"so": 2, "toc": 0.4, "mau_boss": 0.025},
+   "bao": 30,
+   "rgb": "FF8A4C",
+   "dau_hieu": "hai quả đạn pháo viền cam trôi chậm về phía người bị nhắm, như chờ ai đánh ngược lại"
+  },
+  {
+   "ten": "Đổi Gió",
+   "modun": "cuong_phong",
+   "gd": 2,
+   "di": false,
+   "st": 9,
+   "so": {"lau": 90, "luc": 0.45},
+   "bao": 60,
+   "dau_hieu": "mây trôi ngang sân, mũi tên dưới chân chỉ chiều gió sắp thổi"
+  },
+  {
+   "ten": "Thả Neo",
+   "ghep": ["vong_no", "day_troi"],
+   "cach_tick": 34,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 13,
+   "dau_hieu": "vòng tròn khép dưới chân từng người rồi neo cắm xuống, liền sau đó vòng xích quấn chân một người"
+  },
+  {
+   "ten": "Vỏ Động Cơ",
+   "modun": "he_khien",
+   "gd": 2,
+   "di": false,
+   "st": 0,
+   "so": {"so": 2, "lau": 360},
+   "bao": 36,
+   "dau_hieu": "vòng sáng mở quanh tàu, thuỷ thủ cầm khiên hiện ra: họ còn đứng thì đòn nào vào tàu cũng vô ích"
+  },
+  {
+   "ten": "Hơi Thở Đầu Rồng",
+   "ghep": ["vanh_khuyen", "vung"],
+   "cach_tick": 40,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 14.5,
+   "rgb": "B388FF",
+   "dau_hieu": "lửa tím từ rìa khép vào, chỉ vòng trắng ngay dưới tàu là yên; lửa vừa tắt thì vài vũng khói còn cháy trên sàn"
+  },
+  {
+   "ten": "Khai Hoả Toàn Hạm",
+   "modun": "an_toan",
+   "gd": 3,
+   "di": false,
+   "st": 11.5,
+   "so": {"so": 2, "ban_kinh": 3},
+   "bao": 80,
+   "dau_hieu": "mọi cửa pháo cùng nạp đạn, vài vòng sáng hiện gần người: ngoài vòng là cả sân nổ"
+  }
+ ],
+ "cach_pha": [{"ma": "tra_dan_du", "so": {"so": 4, "choang": 100}, "loi": "Đánh ngược đạn pháo viền cam vào thân tàu. Đủ bốn quả là cả tàu khựng lại giữa trời!"}],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 7}}],
+ "loi": {
+  "ra_mat": [
+   "Bản hạm không quay đầu. Ai chậm thì ở lại.",
+   "Neo đã nhổ từ đời nào. Kẻ trên bến còn vẫy tay làm gì?",
+   "Mũi bản hạm chỉ ra khơi. Đứng chắn trước mũi thì chỉ có sóng."
+  ],
+  "doi_pha": ["Gió đổi rồi. Thuỷ thủ, giữ lấy động cơ!", "Hết đường vòng. Bản hạm bắn cạn kho đạn rồi mới rơi."],
+  "thua": ["Bản hạm rơi, mũi vẫn hướng ra khơi. Các ngươi thắng, và ở lại bến.", "Buồm rách rồi. Cuối cùng cũng có một chỗ để đậu."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Neo Vô Cảng",
+ "y_tuong": "Đánh nhau với cả một chiến hạm bay: đọc vệt pháo mà lách, mượn tường mà tránh gió và đạn đuổi, đánh ngược đạn lạc vào thân tàu. Mỗi lần nó đâm mũi xuống sân và mắc lại là lúc người cầm kiếm được đánh thoả tay.",
+ "noi_gap": "Sân boss vùng Hư Vô trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì con tàu bay vào từ rìa trời",
+ "meo": "Đứng vào khe giữa hai vệt đỏ, thấy quả đạn viền cam thì đánh ngược lại. Bóng mũi tàu khoá xong thì chạy ra, rồi quay vào đánh lúc tàu còn mắc dưới đất."
+}

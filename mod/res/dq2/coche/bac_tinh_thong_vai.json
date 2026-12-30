@@ -1,0 +1,19 @@
+{
+ "ma": "bac_tinh_thong_vai",
+ "cc": "CC-019",
+ "ten": "Bậc tinh thông vai",
+ "nhom": "Vai trò và kỹ năng",
+ "loai": "luat_moi",
+ "trong_he": "vai",
+ "tep": "mod/src/dq2vai/TinhThong.java",
+ "so": {
+  "tran_gio": 120,
+  "ha_quai": 1,
+  "dung_chieu": 3,
+  "boss": 25,
+  "moc": [15, 40, 80, 140, 220, 320, 450, 610, 800, 1000],
+  "danh_xung": ["Tập Sự", "Nhập Môn", "Quen Tay", "Vững Tay", "Lành Nghề", "Thạo Việc", "Trụ Cột", "Lão Luyện", "Bậc Thầy", "Huyền Thoại"]
+ },
+ "mo_ta": "Mỗi vai có mười nấc tinh thông riêng, lên bằng cách làm việc của vai: hạ quái khi cầm vũ khí của vai, ra chiêu lúc đang giao chiến, góp công hạ boss. Mỗi nấc bớt 1 % hồi chiêu và mở một mẹo hoặc một danh xưng. Điểm nhận được trong mỗi giờ chơi có trần.",
+ "cach_choi": "Nhận một vai, cầm đúng vũ khí rồi đi đánh: dùng chiêu giữa trận và cùng đội hạ boss để lên nấc nhanh. Xem tiến độ ở Sổ, trang Vai, mục Xem kỹ."
+}

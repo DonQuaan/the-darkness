@@ -1,0 +1,40 @@
+{
+ "ma": "t03_2",
+ "ten": "Tam Quan Trên Mây",
+ "mat_bang": "t03",
+ "bien_the": 2,
+ "vung": "bau_troi",
+ "kieu": "o_quai",
+ "tham_so": {
+  "so_do": "tam_quan",
+  "thap": 6,
+  "lop": 3,
+  "rong": 17,
+  "cao": 30,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_bau_troi_den_troi_oan",
+  "q_bau_troi_ke_giat_gio",
+  "q_bau_troi_tho_san_bong_trang",
+  "q_bau_troi_kien_loi"
+ ],
+ "viec": "Ba lớp cổng, ba lượt quân gác trời; lượt cuối có tinh anh, lên cầu gió mà đánh nếu dưới lối bị vây.",
+ "su": "Mỗi lớp cổng cao hơn lớp trước, người đi sau phải ngửa cổ mới thấy đỉnh. Trên cầu gió còn cuộn dây diều buộc dở, đầu dây đã bạc màu.",
+ "moc": {
+  "be": [
+   [10, 1, 31],
+   [10, 1, 15],
+   [10, 1, 1]
+  ],
+  "ruong": [
+   [5, 7, 22],
+   [17, 1, 6]
+  ],
+  "cua": [
+   [10, 1, 44]
+  ]
+ },
+ "kich_thuoc": [21, 43, 45]
+}

@@ -1,0 +1,11 @@
+{
+ "ma": "sanh_hoi_nang_cap",
+ "cc": "CC-159",
+ "ten": "Sảnh hội nâng cấp",
+ "nhom": "Đồng đội và hội nhóm",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcSanhHoiNangCap",
+ "so": { "lo_tro_canh": 60, "bai_tro_canh": 80, "bai_dong_an": 6, "bia_dong_an": 10, "bia_trang_su": 4, "giam_moi_cap": 0.05, "moi_lan": 10, "tran_lo": 128, "hoi_tap": 12000, "tran_bia": 1 },
+ "mo_ta": "Góp nguyên liệu mở ba phòng sảnh: lò nung đồ đang cầm không tốn than, bãi tập cho chạy và đào nhanh ba phút, bia sảnh gỡ hiệu ứng xấu và thêm máu tạm. Có huy hội thì cả hội góp chung, cấp hội làm giá rẻ hơn.",
+ "cach_choi": "Mở trang Sảnh hội trong Sổ Thắp Đêm, bấm Góp cho đủ nguyên liệu của từng phòng, rồi bấm nút của phòng khi không đang giao chiến."
+}

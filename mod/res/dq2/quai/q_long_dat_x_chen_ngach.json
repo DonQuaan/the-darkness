@@ -1,0 +1,17 @@
+{
+ "ma": "q_long_dat_x_chen_ngach",
+ "ten": "Kẻ Chẹn Ngách",
+ "loai": "thu_dich",
+ "vung": "long_dat",
+ "he": "gai",
+ "than": "creeper",
+ "chi_so": {"mau": 30, "danh": 6, "danh_phep": false, "toc": 1.05, "co": 1.1},
+ "net": [{"ma": "dung_tuong", "so": {"dai": 4, "lau": 90, "nhip": 180}}],
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Đá Chèn Cháy", "Ngòi Ẩm"],
+ "y_tuong": "Nó dựng tường chặn đường lui rồi mới áp vào nổ, nên quen chạy giật lùi là kẹt: phải mở đường hoặc hạ nó trước khi nó tới gần.",
+ "diem_yeu": "Tường chỉ đứng được một lúc và nhịp dựng thưa; bắn hạ từ xa hoặc đục lối thoát ngay khi tường vừa mọc.",
+ "noi_gap": "Ngách hẹp và đoạn hầm cụt trong mỏ cũ."
+}

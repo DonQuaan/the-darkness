@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_bong_hut_am",
+ "ten": "Bóng Khát Hơi Ấm",
+ "loai": "thu_dich",
+ "vung": "nui_bang",
+ "he": "tich",
+ "than": "enderman",
+ "chi_so": {"mau": 32, "danh": 5, "danh_phep": false, "toc": 1.11, "co": 0.98},
+ "net": [{"ma": "hut_mau", "so": {"phan": 0.5}}, {"ma": "so_sang", "so": {"muc": 10, "chiu": 1.4}}, {"ma": "manh_dem", "so": {"gay": 0.35, "toc": 0.15}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mảnh Đêm Lạnh"],
+ "y_tuong": "Mỗi đòn trúng là nó hồi lại một phần máu. Đứng chỗ sáng thì nó yếu đi và lùi ra; ban đêm nó đánh mạnh và nhanh hơn, nên hãy thắp lửa làm chỗ đứng.",
+ "diem_yeu": "Đứng trong ánh lửa thì nó chịu đòn nặng hơn và lùi ra.",
+ "noi_gap": "Đỉnh tuyết vào đêm không trăng."
+}

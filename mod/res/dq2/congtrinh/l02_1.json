@@ -1,0 +1,35 @@
+{
+ "ma": "l02_1",
+ "ten": "Thư Tháp Giờ Canh",
+ "mat_bang": "l02",
+ "bien_the": 1,
+ "vung": "san_chuong",
+ "kieu": "lang",
+ "tham_so": {
+  "so_do": "vong",
+  "nha_phu": 5,
+  "xoay": 540,
+  "cao": 24,
+  "ban_kinh": 6,
+  "vat": 7,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_san_chuong_cam_co_tu",
+  "q_san_chuong_trong_quan_giuc_tran",
+  "q_san_chuong_linh_mo_neo"
+ ],
+ "viec": "Vào làng dưới chân tháp để nghỉ, đổi nguyên liệu và nghe tin đồn chỉ đường tới những công trình quanh vùng.",
+ "su": "Trên bàn học còn một tấm bảng chia giờ canh, ô cuối bị gạch đi gạch lại đến thủng gỗ. Đèn trong các gian vẫn có người châm, dù lớp đã vãn từ lâu.",
+ "moc": {
+  "ruong": [
+   [21, 18, 24],
+   [3, 1, 16]
+  ],
+  "cua": [
+   [20, 1, 40]
+  ]
+ },
+ "kich_thuoc": [41, 33, 42]
+}

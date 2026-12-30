@@ -1,0 +1,118 @@
+{
+ "ma": "long_dat_that_quang",
+ "ten": "Thất Quang Tinh Long",
+ "danh_hieu": "Viên Ngọc Biết Thở",
+ "hang": "A",
+ "vung": "long_dat",
+ "he": "quang",
+ "than": "ravager",
+ "kieu": "BO",
+ "chi_so": {"mau": 2480, "giap": 13, "chem": 11, "chem_phep": false, "toc_do": 0.22, "co": 2.8, "so_gd": 3, "nghi": 70},
+ "nhip": "phong_thu",
+ "rgb": "5FE0C7",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "red_stained_glass", "lech": 2.3, "cao": 0.1, "co": 1.0},
+  {"khoi": "orange_stained_glass", "lech": 2.3, "cao": 0.7, "co": 1.0},
+  {"khoi": "yellow_stained_glass", "lech": 2.3, "cao": 0.1, "co": 1.0},
+  {"khoi": "lime_stained_glass", "lech": 2.3, "cao": 0.7, "co": 1.0},
+  {"khoi": "light_blue_stained_glass", "lech": 2.3, "cao": 0.1, "co": 1.0},
+  {"khoi": "blue_stained_glass", "lech": 2.3, "cao": 0.7, "co": 1.0},
+  {"khoi": "purple_stained_glass", "lech": 2.3, "cao": 0.1, "co": 1.0},
+  {"khoi": "sea_lantern", "lech": 0.0, "cao": 0.8, "co": 1.1}
+ ],
+ "chieu": [
+  {
+   "ten": "Giậm Cộng Hưởng",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"so": 3, "tam": 20, "toc": 0.55, "cach": 22},
+   "bao": 28,
+   "dau_hieu": "vòng sáng co lại dưới chân nó theo nốt nhạc cao dần, chân vừa chạm sàn thì ba vành sóng lần lượt lan ra"
+  },
+  {
+   "ten": "Vườn Tinh Thể",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": true,
+   "st": 9,
+   "so": {"ban_kinh": 2.2, "them": 4, "xa": 9},
+   "bao": 30,
+   "rgb": "FF7AD9",
+   "dau_hieu": "nhiều vòng nhỏ mọc lên dưới chân từng người và quanh đó, cùng khép lại một lúc"
+  },
+  {
+   "ten": "Chiết Quang",
+   "ghep": ["tia_thang", "chiu_chung"],
+   "cach_tick": 50,
+   "chu_ky": true,
+   "gd": 1,
+   "di": false,
+   "st": 14.5,
+   "rgb": "FFFFFF",
+   "hieu_ung": "glowing:100:0",
+   "dau_hieu": "ba vệt sáng kẻ xoè từ ngực nó, chém xong thì một vòng trắng có cột sáng hiện gần nó, trên vòng đếm số người đứng vào"
+  },
+  {
+   "ten": "Vỏ Hoá Gương",
+   "modun": "khien_phan",
+   "gd": 2,
+   "di": false,
+   "st": 8,
+   "so": {"lau": 60},
+   "bao": 32,
+   "dau_hieu": "lớp gương phủ dần quanh thân nó, dòng chữ đỏ nhắc cả đội dừng tay"
+  },
+  {
+   "ten": "Soi Từng Ô",
+   "modun": "doi_o",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"o": 4, "dot": 4, "sang": 0.35},
+   "bao": 38,
+   "dau_hieu": "sàn quanh một người chia thành ô vuông, vài ô phủ xanh, những ô còn lại viền đỏ mờ"
+  },
+  {
+   "ten": "Lột Xác",
+   "modun": "moc_no",
+   "gd": 2,
+   "di": true,
+   "st": 11,
+   "so": {"so": 4, "ban_kinh": 5, "han": 130},
+   "bao": 44,
+   "dau_hieu": "nó trút lớp vỏ cũ thành mấy khối nổ đỏ rải quanh người, vòng quanh mỗi khối khép dần theo tiếng đếm"
+  },
+  {
+   "ten": "Nhật Thực Ngọc",
+   "modun": "quay_mat",
+   "gd": 3,
+   "di": false,
+   "st": 11,
+   "so": {"goc": 70, "lau": 30},
+   "bao": 50,
+   "dau_hieu": "một con mắt ngọc hé dần trên đầu nó, vành sáng quanh mắt co lại theo tiếng tích"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "can_du",
+   "so": {"so": 2, "giu": 40, "choang": 100},
+   "loi": "Khi hai ô sáng hiện ra quanh nó, đứng đủ cả hai cùng lúc là vỏ ngọc vỡ. Thiếu người thì đi vào khối đe để đẩy nó vào ô!"
+  }
+ ],
+ "luat_san": [{"ma": "den_giu_sang", "so": {"so": 5, "ban_kinh": 3}}],
+ "loi": {
+  "ra_mat": ["Ta xem ngọc đã vạn năm. Các ngươi chỉ là sỏi.", "Lại gần chút nữa. Ta muốn soi xem các ngươi nứt từ chỗ nào.", "Viên này sáng đấy. Tiếc là sáng ở lớp ngoài."],
+  "doi_pha": ["Vỏ ngoài của ta vỡ rồi. Các ngươi vừa mài giúp ta lớp sáng như gương.", "Đẹp lắm, vết nứt này. Giờ thì để ta mở mắt, nhìn các ngươi cho kỹ."],
+  "thua": ["Ngọc vỡ vẫn là ngọc. Sỏi thắng vẫn là sỏi.", "Tắt đèn giúp ta. Ta không quen để ai soi ngược lại mình."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Mảnh Tim Quang",
+ "y_tuong": "Con rồng ngọc ra đòn thưa, đứng ngắm lâu và phạt kẻ vung tay bừa: chém đúng lúc vỏ nó thành gương là tự chịu đòn. Người chơi thắng nhờ biết dừng, nhìn ô mà đứng, rồi dồn đủ sức nặng lên hai ô lăng kính để tới lượt mình đánh.",
+ "noi_gap": "Sân đấu vùng Lòng Đất, đốt đủ bốn bệ lửa thì có lúc khối ngọc bảy màu bắt đầu thở",
+ "meo": "Vỏ nó phủ gương thì cả đội dừng tay, gương tan nó sẽ khựng; đè đủ hai ô sáng cùng lúc thì vỏ vỡ, một mình thì đẩy khối đe vào ô thứ hai."
+}

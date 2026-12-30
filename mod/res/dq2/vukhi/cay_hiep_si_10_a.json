@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hiep_si_10_a",
+ "ten": "Thệ Kiếm Nhật Thực",
+ "loai": "cay",
+ "vai": "hiep_si",
+ "bac": 10,
+ "nhanh": "a",
+ "he": "quang",
+ "nen": "netherite_sword",
+ "hinh": "advancednetherite:netherite_gold_sword",
+ "danh": 20.8,
+ "toc": 1.6,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "the_thu", "so": {"cua": 15, "he": 1.92, "hoi": 87}}, {"ma": "soi_sang", "so": {"he": 0.298, "lau": 152}}],
+ "mo_ta": ["Lưỡi vàng đen, bóng tối ăn dần mép kiếm rồi ánh sáng lại trở về.", "Kẻ bị soi sáng lộ rõ hơn, cả đội đánh vào đó sẽ đau hơn."],
+ "nguon": {"lo_ren": "cay_hiep_si_09_a"}
+}

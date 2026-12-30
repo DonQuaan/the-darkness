@@ -100,6 +100,9 @@ final class TuKiemWeb {
 		JsonObject truoc = TrangQt.congTac(s, new JsonObject());
 		int so = ok(truoc) ? truoc.getAsJsonArray("ds").size() : 0;
 		kiem("cong tac: doc du bang", so >= 15, so);
+		// trang lọc từng dòng theo mẫu: mẫu hẹp hơn mẫu khai khoá thì mục mới biến mất khỏi trang mà không ai biết
+		int biet = dqchung.CongTac.soKhoa();
+		kiem("cong tac: trang co du moi khoa", so == biet, so + "/" + biet);
 		boolean g3 = dqchung.CongTac.bat("g3");
 		JsonObject tat = goi("khoa", "g3");
 		tat.addProperty("bat", false);

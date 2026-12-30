@@ -1,0 +1,18 @@
+{
+ "ma": "q_bien_sau_mr_bach_tuoc_bam_got",
+ "ten": "Bạch Tuộc Bám Gót",
+ "loai": "thu_dich",
+ "vung": "bien_sau",
+ "he": "huyet",
+ "than": "cave_spider",
+ "chi_so": {"mau": 28, "danh": 5, "danh_phep": false, "toc": 1.12, "co": 1.2},
+ "net": [{"ma": "rinh_sau", "so": {"gay": 0.9, "tam": 13}}, {"ma": "hut_mau", "so": {"phan": 0.7}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Giác Mút Tím", "Túi Mực Cạn"],
+ "y_tuong": "Ở xa mà bị nhìn thì nó nằm im, quay lưng là nó bò tới vồ một cú đau rồi hút máu về mình. Nghe tiếng thở sau gáy thì quay phắt lại cho nó vồ hụt, rồi đánh trả ngay.",
+ "diem_yeu": "Vồ hụt là khựng một giây rưỡi. Đỡ bằng khiên thì nó không hút được giọt nào.",
+ "noi_gap": "Những khoang tối của miền Biển Sâu."
+}

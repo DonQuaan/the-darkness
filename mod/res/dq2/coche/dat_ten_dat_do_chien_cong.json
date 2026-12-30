@@ -1,0 +1,11 @@
+{
+ "ma": "dat_ten_dat_do_chien_cong",
+ "cc": "CC-107",
+ "ten": "Đặt tên đất do chiến công",
+ "nhom": "Thế giới và thời tiết",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcDatTenDatDoChienCong",
+ "so": { "ban_kinh": 64, "tran_gio": 3, "dai_nhat": 24, "khoa_khe": "cc.khe_nut_bong_toi.dong", "the_chua": "dq2.chuavung" },
+ "mo_ta": "Hạ boss, hạ chúa vùng hay đóng khe nứt ở nơi chưa có tên thì những người góp công được đặt tên địa danh. Ai bước vào trong vòng 64 khối đều thấy tên ấy. Mỗi giờ chơi mở được tối đa 3 nơi.",
+ "cach_choi": "Hạ boss hay chúa vùng ngoài sân đấu, hoặc đóng khe nứt, ở vùng chưa có tên, rồi chọn tên gợi ý trong Sổ Thắp Đêm hoặc gõ /datten và tên bạn muốn."
+}

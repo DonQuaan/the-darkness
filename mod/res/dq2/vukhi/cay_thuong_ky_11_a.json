@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thuong_ky_11_a",
+ "ten": "Trường Thương Rạng Đông",
+ "loai": "cay",
+ "vai": "thuong_ky",
+ "bac": 11,
+ "nhanh": "a",
+ "he": "loi",
+ "nen": "netherite_spear",
+ "hinh": "advancednetherite:netherite_diamond_spear",
+ "danh": 31.9,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "lao_chem", "so": {"xa": 7.523, "he": 1.445, "hoi": 127}}, {"ma": "moc_keo", "so": {"tam": 13.636, "he": 0.623, "hoi": 127}}],
+ "mo_ta": ["Mũi thương ánh vàng nhạt như mặt trời ló khỏi rừng sương.", "Chuột phải để lướt chém xuyên hàng; ngồi rồi chuột phải để móc kéo."],
+ "nguon": {"lo_ren": "cay_thuong_ky_10_a"}
+}

@@ -1,0 +1,44 @@
+{
+ "ma": "n05_6",
+ "ten": "Sân Bốn Gốc Già",
+ "mat_bang": "n05",
+ "bien_the": 6,
+ "vung": "phe_tich",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "bat_cheo",
+  "so_re": 8,
+  "noi_vom": true,
+  "ban_kinh": 21,
+  "cao": 19,
+  "so_be": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_phe_tich_rut_gach",
+  "q_phe_tich_cam_co",
+  "q_phe_tich_linh_khien_muc",
+  "q_phe_tich_doi_goi_chuong"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa để gọi chủ sân ra đấu. Bốn gốc rỗng ở góc là chỗ núp khi nó ra đòn nặng.",
+ "su": "Bốn gốc cây được trồng cùng một ngày ở bốn góc sân, khắc bốn tên. Rễ tìm tới nhau trên đầu, còn những tấm bia dưới chân đều quay lưng lại.",
+ "moc": {
+  "be": [
+   [30, 1, 21],
+   [12, 1, 21],
+   [21, 1, 30],
+   [21, 1, 12]
+  ],
+  "ruong": [
+   [4, 1, 4],
+   [38, 1, 4],
+   [4, 1, 38],
+   [38, 1, 38]
+  ],
+  "cua": [
+   [21, 1, 42]
+  ]
+ },
+ "kich_thuoc": [43, 21, 45]
+}

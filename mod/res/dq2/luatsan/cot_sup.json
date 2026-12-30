@@ -1,0 +1,18 @@
+{
+ "ma": "cot_sup",
+ "ten": "Cột Sụp",
+ "lop": "dqboss.LsCotSup",
+ "so": {
+  "so": {
+   "mac": 4.0,
+   "tu": 3.0,
+   "den": 6.0
+  },
+  "ben": {
+   "mac": 2.0,
+   "tu": 1.0,
+   "den": 4.0
+  }
+ },
+ "mo_ta": "Cột đá che được đòn. Nấp sát lúc boss dứt chiêu thì cột nứt dần rồi sập."
+}

@@ -1,0 +1,40 @@
+{
+ "ma": "o10_5",
+ "ten": "Giếng Gió Xoắn",
+ "mat_bang": "o10",
+ "bien_the": 5,
+ "vung": "bau_troi",
+ "kieu": "hiem",
+ "tham_so": {
+  "so_do": "cau_xoan",
+  "so_nhip": 6,
+  "nhip_dut": [2, 4],
+  "sau": 5,
+  "so_be": 1,
+  "hang": 4
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_bau_troi_ke_giat_gio",
+  "q_bau_troi_nhen_to_suong",
+  "q_bau_troi_vong_dieu_dut_day",
+  "q_bau_troi_loi_tuong_tan_quan"
+ ],
+ "viec": "Trèo đường ván xoắn lên đỉnh trụ, giữ vòng sáng chín mươi giây, hoặc cầm ấn rồi chạy xuống cửa kịp giờ.",
+ "su": "Diều giấy rách mắc trên xà đỡ, sợi dây đứt vẫn quấn quanh trụ mấy vòng. Trên đỉnh còn một chiếc ghế con quay mặt về phía gió, không ai ngồi.",
+ "moc": {
+  "be": [
+   [21, 24, 26]
+  ],
+  "ruong": [
+   [21, 24, 16],
+   [33, 1, 21],
+   [9, 1, 18]
+  ],
+  "cua": [
+   [21, 6, 42]
+  ]
+ },
+ "kich_thuoc": [43, 35, 43],
+ "chim": 5
+}

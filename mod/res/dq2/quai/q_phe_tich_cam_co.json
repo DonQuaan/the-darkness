@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_cam_co",
+ "ten": "Lữ Khách Cầm Cố",
+ "loai": "thu_dich",
+ "vung": "phe_tich",
+ "he": "huyet",
+ "than": "pillager",
+ "chi_so": {"mau": 36, "danh": 7, "danh_phep": false, "toc": 0.97, "co": 1.14},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}, {"ma": "nhay_cao", "so": {"luc": 1.0, "nhip": 120, "ban_kinh": 3.5}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "6B4F2A"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "7A6B4E"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Giấy Cầm Đồ", "Đồng Xu Mòn"],
+ "y_tuong": "Hắn giữ khoảng cách và thỉnh thoảng bật cao rồi giậm xuống, sát thương lan ra quanh chỗ đáp. Người chơi phải áp sát lúc hắn vừa lùi xong và tránh đứng trong bán kính khi hắn đang lấy đà.",
+ "diem_yeu": "Bị dồn vào góc thì hắn hết chỗ lùi và chỉ còn đánh gần.",
+ "noi_gap": "Ngã ba đường mòn đồng bằng, lúc chạng vạng"
+}

@@ -1,5 +1,6 @@
 package quantri.mixin;
 
+import dq2nen.KhoiTam;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
@@ -14,6 +15,7 @@ import quantri.VungBaoVe;
 abstract class VungBaoVeLevelMixin {
 	@Inject(method = "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z", at = @At("HEAD"), cancellable = true)
 	private void quantri$dat(BlockPos p, BlockState s, int co, int sau, CallbackInfoReturnable<Boolean> c) {
+		if (KhoiTam.dangTra()) return; // trả khối tạm của 2.0 về như cũ
 		if (VungBaoVe.chanDat((Level) (Object) this, p, s)) c.setReturnValue(false);
 	}
 

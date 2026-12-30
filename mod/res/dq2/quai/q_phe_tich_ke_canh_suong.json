@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_ke_canh_suong",
+ "ten": "Kẻ Canh Sương",
+ "loai": "thu_dich",
+ "vung": "phe_tich",
+ "he": "suong",
+ "than": "stray",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 1.18, "co": 0.9},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 4, "den": 10}}, {"ma": "de_vung", "so": {"ban_kinh": 2, "st": 1, "lau": 60}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "8FA9B8"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lông Tên Sương", "Xương Lạnh"],
+ "y_tuong": "Nó đi tới đâu để lại vũng băng hại tới đó và lùi khi bị áp sát, phải tiến theo chỗ đất sạch rồi ép nó vào góc.",
+ "diem_yeu": "Vũng băng tan sau vài giây, chờ một chút rồi hãy tiến.",
+ "noi_gap": "Chòi canh tiền đồn lúc sương sớm"
+}

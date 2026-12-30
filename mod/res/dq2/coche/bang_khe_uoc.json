@@ -1,0 +1,21 @@
+{
+ "ma": "bang_khe_uoc",
+ "cc": "CC-134",
+ "ten": "Bảng khế ước",
+ "nhom": "Kinh tế và giao thương",
+ "loai": "du_lieu",
+ "lop": "dq2coche.CcBangKheUoc",
+ "so": { "coc": 3, "tran_nop": 3, "moi_bac": 0.08, "mau_to": 40 },
+ "viec": [
+  { "ma": "diet", "chu": "Dẹp quái thù địch", "kieu": "quai", "can": 40, "vai": ["hiep_si", "cuong_chien", "trong_tran"], "thuong": { "mon": "nl:dong_an", "so": 4 } },
+  { "ma": "xa", "chu": "Kết liễu quái bằng tên hoặc đồ ném", "kieu": "xa", "can": 15, "vai": ["tien_thu", "chu_su", "hoa_khi_su"], "thuong": { "mon": "nl:dong_an", "so": 5 } },
+  { "ma": "dem", "chu": "Săn quái trong đêm", "kieu": "dem", "can": 30, "vai": ["anh_sat", "phong_an_su"], "thuong": { "mon": "nl:than_hon", "so": 1 } },
+  { "ma": "to", "chu": "Hạ quái từ 40 máu trở lên", "kieu": "to", "can": 5, "vai": ["cuong_chien", "trong_tran", "anh_sat"], "thuong": { "mon": "nl:than_hon", "so": 2 } },
+  { "ma": "sau", "chu": "Dọn quái dưới Lòng Đất", "kieu": "sau", "can": 30, "vai": ["thiet_ve", "thuong_ky", "ngu_linh_su"], "thuong": { "mon": "nl:dong_an", "so": 6 } },
+  { "ma": "quang", "chu": "Đào quặng không dùng Lụa Chạm", "kieu": "quang", "can": 48, "vai": ["thiet_ve", "hoa_khi_su", "te_tu"], "thuong": { "mon": "nl:dong_an", "so": 4 } },
+  { "ma": "nguy", "chu": "Hạ quái khi máu bạn còn dưới một nửa", "kieu": "nguy", "can": 12, "vai": ["thuong_ky", "te_tu", "ngu_linh_su"], "thuong": { "mon": "nl:manh_thien_dang", "so": 1 } },
+  { "ma": "cao", "chu": "Đứng trên cao mà hạ quái ở dưới", "kieu": "cao", "can": 20, "vai": ["te_tu", "phong_an_su", "tien_thu"], "thuong": { "mon": "nl:than_hon", "so": 2 } }
+ ],
+ "mo_ta": "Ba khế ước khó, ô đầu hợp với vai đang theo, số việc và thưởng tăng theo bậc trang bị. Nhận thì cọc cấp kinh nghiệm, xong được trả cọc kèm vật liệu, bỏ thì mất cọc.",
+ "cach_choi": "Mở trang Bảng khế ước trong Sổ Thắp Đêm, chọn khế ước rồi đặt cọc. Làm đủ số việc thì quay lại trang bấm Lĩnh thưởng."
+}

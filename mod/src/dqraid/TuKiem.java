@@ -1789,11 +1789,11 @@ final class TuKiem {
 			// đặt chuông bằng lệnh op tại chỗ đang nhìn
 			Nguoi n = nguoi.get(0);
 			n.lookAt(EntityAnchorArgument.Anchor.EYES, Vec3.atCenterOf(chuong()).add(0, -0.1, 0));
-			s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withEntity(n).withSuppressedOutput(), "raid chuong");
-			kiem("/raid chuong dat chuong dang nhin", Raid.so.chuong != null && Raid.so.chuong.o().equals(chuong()), Raid.so.chuong);
+			s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withEntity(n).withSuppressedOutput(), "dqraid chuong");
+			kiem("/dqraid chuong dat chuong dang nhin", Raid.so.chuong != null && Raid.so.chuong.o().equals(chuong()), Raid.so.chuong);
 			n.lookAt(EntityAnchorArgument.Anchor.EYES, n.getEyePosition().add(0, 5, 0));
-			s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withEntity(n).withSuppressedOutput(), "raid chuong");
-			kiem("/raid chuong nhin len troi thi khong doi", Raid.so.chuong != null && Raid.so.chuong.o().equals(chuong()), Raid.so.chuong);
+			s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withEntity(n).withSuppressedOutput(), "dqraid chuong");
+			kiem("/dqraid chuong nhin len troi thi khong doi", Raid.so.chuong != null && Raid.so.chuong.o().equals(chuong()), Raid.so.chuong);
 			kiem("chi chuong da dang ky moi tinh", Chuong.laChuong(w, chuong()) && !Chuong.laChuong(w, chuong().above()), "");
 			dungIm(n, 40, 0);
 			kiem("dung xa chuong thi khong rung duoc", !Chuong.rung(n) && p() == null, gd());

@@ -1,0 +1,18 @@
+{
+ "ma": "q_san_chuong_x_tho_suong",
+ "ten": "Thỏ Sương Nhát Đèn",
+ "loai": "hien",
+ "vung": "san_chuong",
+ "he": "suong",
+ "than": "rabbit",
+ "chi_so": {"mau": 8, "danh": 0, "danh_phep": false, "toc": 1.2, "co": 0.9},
+ "net": [{"ma": "so_sang", "so": {"muc": 9, "chiu": 1.2}}, {"ma": "tang_hinh", "so": {"lau": 80, "nhip": 200}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {},
+ "chien_loi_pham": ["Nhúm Lông Sương"],
+ "y_tuong": "Chú thỏ trắng đục thỉnh thoảng mờ vào sương và lánh khỏi chỗ sáng, muốn thấy nó thì cất đuốc đi và rình ở góc sân tối.",
+ "diem_yeu": "Nhát ánh sáng: một cây đuốc là đủ đẩy nó ra chỗ khác.",
+ "noi_gap": "Góc khuất không đèn ở Sân Chuông, lúc đêm xuống."
+}

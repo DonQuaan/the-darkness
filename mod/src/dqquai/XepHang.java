@@ -91,6 +91,9 @@ public final class XepHang {
 	/** Hệ số tỉ lệ kim cương và sách của từng người (Nếp Kho Chiến Lợi); mặc định 1. */
 	public static ToDoubleFunction<ServerPlayer> heHiem = p -> 1;
 
+	/** 2.0: thay da con quái vừa sinh trước khi quay hạng; mặc định không làm gì. */
+	public static java.util.function.Consumer<Mob> truocHang = m -> {};
+
 	private XepHang() {}
 
 	private static Identifier ma(String s) {
@@ -110,6 +113,7 @@ public final class XepHang {
 	/** Gọi từ NaturalSpawnerMixin, ngay trước khi quái được thêm vào thế giới. */
 	public static void sinhTuNhien(Entity e) {
 		e.getSelfAndPassengers().forEach(x -> {
+			if (x instanceof Mob m) truocHang.accept(m);
 			if (x instanceof Mob m && duoc(m)) apDung(m, chinh(m, quay(Ngay.nay() + bu.applyAsInt(m), m.getRandom())));
 		});
 	}

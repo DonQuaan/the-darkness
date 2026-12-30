@@ -1,0 +1,18 @@
+{
+ "ma": "doc_nether_nha_vuong",
+ "ten": "Rìu Nanh Đỏ",
+ "loai": "doc",
+ "vai": "cuong_chien",
+ "bac": 8,
+ "nhanh": "",
+ "he": "gai",
+ "nen": "netherite_axe",
+ "hinh": "",
+ "danh": 25.6,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "cuong_mau", "so": {"he": 0.65}}, {"ma": "gai_chong", "so": {"chong": 5, "he": 0.1, "lau": 80}}],
+ "mo_ta": ["Càng bị thương càng chém mạnh, đừng vội lùi khi còn đứng được.", "Vết nanh chồng lên nhau, bám một con mà chém cho đủ tầng."],
+ "nguon": {"boss": "nether_nha_vuong"}
+}

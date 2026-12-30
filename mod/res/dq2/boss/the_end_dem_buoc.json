@@ -1,0 +1,89 @@
+{
+ "ma": "the_end_dem_buoc",
+ "ten": "Kẻ Đếm Bước",
+ "danh_hieu": "Người Gác Lặng Lẽ",
+ "hang": "B",
+ "vung": "the_end",
+ "he": "tich",
+ "than": "enderman",
+ "kieu": "BO",
+ "chi_so": {"mau": 1020, "giap": 6, "chem": 9, "chem_phep": false, "toc_do": 0.3, "co": 1.5, "so_gd": 2, "nghi": 66},
+ "nhip": "cham_nang",
+ "rgb": "AB47BC",
+ "thanh": "PURPLE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "quartz_pillar", "lech": 0.9, "cao": 0.1, "co": 0.35},
+  {"khoi": "sculk", "lech": 0.9, "cao": -0.3, "co": 0.3},
+  {"khoi": "chiseled_deepslate", "lech": 0.9, "cao": 0.5, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Đếm Nhịp Bước",
+   "modun": "theo_nhip",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"nhip": 18, "so": 4},
+   "dau_hieu": "nó giơ một ngón tay, vòng sáng khép dần dưới chân từng người"
+  },
+  {
+   "ten": "Vạch Chia Sàn",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 4, "xoe": 45, "rong": 0.9, "dai": 20},
+   "dau_hieu": "những vệt tím kẻ thẳng trên sàn, sáng dần"
+  },
+  {
+   "ten": "Nhìn Lại Dấu",
+   "modun": "quay_mat",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"goc": 55, "lau": 20},
+   "bao": 40,
+   "dau_hieu": "nó quay đầu thật chậm, một con mắt lớn mở dần trên đỉnh đầu"
+  },
+  {
+   "ten": "Trả Đủ Bước",
+   "modun": "hien_sau_lung",
+   "gd": 2,
+   "di": false,
+   "st": 13,
+   "so": {"lan": 2, "tam": 3.5},
+   "dau_hieu": "nó biến mất kèm một tiếng gõ, khói tím hiện ra sau lưng"
+  },
+  {
+   "ten": "Cọc Đếm",
+   "modun": "mam_hoi_mau",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "mau": 8, "lau": 260},
+   "dau_hieu": "những cọc đếm mọc quanh nó, nảy mầm đội hoa rồi nối tia hồi máu vào người nó"
+  },
+  {
+   "ten": "Gom Dấu Chân",
+   "modun": "vong_no",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"ban_kinh": 2.5, "them": 2, "xa": 8},
+   "dau_hieu": "dấu chân cũ quanh người chơi phát sáng và co giật"
+  }
+ ],
+ "cach_pha": [{"ma": "im_lang", "so": {"lau": 80, "choang": 90}, "loi": "Khi nó khum tay đếm lại, cả đội ngừng đánh cho tới lúc đếm xong: nó đếm hụt và khựng ra."}],
+ "luat_san": [{"ma": "o_co", "so": {"o": 3, "nhip": 300}}],
+ "loi": {
+  "ra_mat": ["Một. Ngươi đã bước vào.", "Hai, ba. Ta ghi cả những bước ngươi định giấu.", "Đi cho đều. Ta ghét con số lẻ nhịp."],
+  "doi_pha": ["Sổ đầy một trang rồi. Sang trang mới, ta đếm nhanh hơn."],
+  "thua": ["Ta... đếm nhầm sao?", "Bước cuối của ngươi, ta không kịp ghi."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Bàn Tính Xương Đen",
+ "y_tuong": "Người gác đếm nhịp chân: chuông cao thì phải bước, trống trầm thì phải đứng. Thỉnh thoảng nó dừng lại đếm lại từ đầu, lúc ấy ai nóng tay đánh nó là làm mất cơ hội khiến nó đếm hụt.",
+ "noi_gap": "Sân boss vùng Hư Vô trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Nghe chuông thì bước, nghe trống thì đứng; khi nó khum tay đếm thì đừng đánh."
+}

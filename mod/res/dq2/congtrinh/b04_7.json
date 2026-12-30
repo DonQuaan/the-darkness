@@ -1,0 +1,45 @@
+{
+ "ma": "b04_7",
+ "ten": "Hầm Khoá Trục Sâu",
+ "mat_bang": "b04",
+ "bien_the": 7,
+ "vung": "long_dat",
+ "kieu": "bia",
+ "tham_so": {
+  "loi": "vuong",
+  "nua": 11,
+  "cao": 1,
+  "dinh": "vom",
+  "do_vui": 8,
+  "so_canh": 2,
+  "san": 0,
+  "so_be": 0,
+  "hang": 1,
+  "canh": [
+   [270, 25, 3, 1, 0, 0, -8],
+   [270, 25, 3, 1, 0, 0, 8]
+  ]
+ },
+ "hang_ruong": 1,
+ "quai": [
+  "q_long_dat_cai_nguc_sat",
+  "q_long_dat_mam_tinh_the",
+  "q_long_dat_phu_da_phien"
+ ],
+ "viec": "Theo dốc xuống đáy hầm, đi hết gian chính và đọc tấm bia giữa hai ngọn đèn ở vách bắc.",
+ "su": "Trên mặt đất chỉ còn một trục khoá và hai ngọn đèn đung đưa. Người thủ kho để lại chùm chìa không vừa ổ nào, hãy xuống đọc điều ông viết ở vách bắc.",
+ "moc": {
+  "ruong": [
+   [3, 1, 4],
+   [19, 1, 4]
+  ],
+  "cua": [
+   [11, 9, 49]
+  ],
+  "bia": [
+   [11, 1, 19]
+  ]
+ },
+ "kich_thuoc": [23, 25, 52],
+ "chim": 8
+}

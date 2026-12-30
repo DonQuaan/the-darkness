@@ -1,0 +1,18 @@
+{
+ "ma": "q_sa_mac_cao_dan_nuoc",
+ "ten": "Cáo Tìm Nước",
+ "loai": "hien",
+ "vung": "sa_mac",
+ "he": "trieu",
+ "than": "fox",
+ "chi_so": {"mau": 14, "danh": 0, "danh_phep": false, "toc": 1.18, "co": 1.06},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 5, "den": 12}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Nhúm Lông Nhạt"],
+ "y_tuong": "Cáo nhát, đi theo người chơi giữ một quãng. Quá xa thì nó chạy lại gần, còn người chơi tiến lại gần thì nó lùi ra.",
+ "diem_yeu": "Nhát, đánh gần đó là nó chạy mất; người chơi nên tiến lại chậm.",
+ "noi_gap": "Rìa sa mạc lúc rạng sáng và chạng vạng."
+}

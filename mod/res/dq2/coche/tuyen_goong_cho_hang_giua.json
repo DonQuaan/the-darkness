@@ -1,0 +1,17 @@
+{
+ "ma": "tuyen_goong_cho_hang_giua",
+ "cc": "CC-148",
+ "ten": "Tuyến goòng chở hàng giữa kho",
+ "nhom": "Xây dựng và tự động hoá",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcTuyenGoongChoHangGiua",
+ "so": {
+  "tick_moi_khoi": 4,
+  "it_nhat": 200,
+  "lau_nhat": 12000,
+  "xa_nhat": 3000,
+  "tran_gio": 12
+ },
+ "mo_ta": "Khai một rương gửi và một rương nhận trong cùng thế giới. Goòng chở tới 27 chồng đồ, đi càng xa càng lâu, từ 10 giây tới 10 phút, không cần giữ vùng nào luôn nạp.",
+ "cach_choi": "Nhìn vào rương hoặc thùng để đặt trạm gửi, trạm nhận, đứng cạnh trạm gửi rồi bấm Gửi hàng. Đồ vào rương nhận khi vùng đó được nạp; rương đầy hay bị phá thì tới gần mà dỡ vào túi."
+}

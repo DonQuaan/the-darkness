@@ -1,0 +1,18 @@
+{
+ "ma": "q_nghia_dia_x_khieng_quan",
+ "ten": "Phu Khiêng Quan Tài",
+ "loai": "thu_dich",
+ "vung": "nghia_dia",
+ "he": "tro",
+ "than": "zombie",
+ "chi_so": {"mau": 36, "danh": 6, "danh_phep": false, "toc": 0.85, "co": 1.12},
+ "net": [{"ma": "dung_tuong", "so": {"dai": 3, "lau": 100, "nhip": 180}}, {"ma": "giap_truoc", "so": {"chiu": 0.3, "goc": 60}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "3A3A3A"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "4A3B2A"}},
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Đinh Ván Thiên", "Dây Đòn Khiêng"],
+ "y_tuong": "Nó ôm ván che trước ngực và dựng tường chặn đường lui, người chơi đừng quay đầu chạy mà phải lách sang sườn để đánh.",
+ "diem_yeu": "Đi chậm; đánh từ sườn hoặc sau lưng thì ăn trọn đòn, tường tự sập sau ít giây.",
+ "noi_gap": "Lối đi giữa các hàng mộ mới đắp, ban đêm"
+}

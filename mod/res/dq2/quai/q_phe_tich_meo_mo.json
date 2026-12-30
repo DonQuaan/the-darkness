@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_meo_mo",
+ "ten": "Mèo Giữ Mộ",
+ "loai": "hien",
+ "vung": "phe_tich",
+ "he": "tich",
+ "than": "cat",
+ "chi_so": {"mau": 13, "danh": 0, "danh_phep": false, "toc": 1.04, "co": 1.14},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 6, "hoi": 0.05}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Lông Mèo Bạc"],
+ "y_tuong": "Nó quanh quẩn canh một chỗ cạnh bia mộ, bị dụ đi xa là tự quay về, về tới nơi mà được yên thì hồi máu. Cho cá mà thuần được thì nó thành mèo của bạn.",
+ "diem_yeu": "Máu rất ít và không tự đánh, người chơi phải che cho nó.",
+ "noi_gap": "Ngồi trên bia mộ cũ, lúc hoàng hôn"
+}

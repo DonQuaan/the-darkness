@@ -1,0 +1,18 @@
+{
+ "ma": "q_bien_sau_cua_rong",
+ "ten": "Ốc Giáp San Hô",
+ "loai": "thu_dich",
+ "vung": "bien_sau",
+ "he": "gai",
+ "than": "shulker",
+ "chi_so": {"mau": 36, "danh": 7, "danh_phep": true, "toc": 0.97, "co": 1.14},
+ "net": [{"ma": "canh_giu", "so": {}}, {"ma": "nem_vat", "so": {"st": 5}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mảnh Vỏ Ốc Cổ", "San Hô Cứng"],
+ "y_tuong": "Nó canh đúng vách rạn và ném mảnh san hô theo đường cong. Bước khỏi vòng đánh dấu, hoặc đứng sát chân thì nó không ném được.",
+ "diem_yeu": "Chỉ hồi máu khi ở đúng chỗ canh; áp sát được là đánh thoải mái.",
+ "noi_gap": "Bám trên vách rạn san hô và cửa hang ngầm."
+}

@@ -1,0 +1,52 @@
+{
+ "ma": "d02_4",
+ "ten": "Tàng Thư Tháp Gãy",
+ "mat_bang": "d02",
+ "bien_the": 4,
+ "vung": "phe_tich",
+ "kieu": "bia",
+ "tham_so": {
+  "hinh": "chu_t",
+  "so_gian": 7,
+  "phia_sap": "east",
+  "o_x": 8,
+  "o_z": 9,
+  "cao": [5, 5, 19, 6, 6, 6, 4],
+  "mai": [2, 2, 2, 2, 2, 1, 0],
+  "nen": 0,
+  "ham": 0,
+  "thap": 2,
+  "be": [],
+  "bia": [0, 4, 5, 6],
+  "ruong": [
+   [2, 3],
+   [4, 2],
+   [6, 1]
+  ]
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_phe_tich_khoc_muon",
+  "q_phe_tich_den_ma_troi",
+  "q_phe_tich_cam_co"
+ ],
+ "viec": "Đọc đủ các tấm bia rải trong dãy kho và dưới chân tháp sách; thứ tự nào cũng được, đọc hết thì nhận thưởng.",
+ "su": "Chiếc thang vẫn dựng vào gác sách, bậc trên cùng mòn hơn cả. Dưới chân tháp, mấy cuốn sổ buộc dây thành bó, như chờ một chuyến xe không tới. Gian cuối phía đông chỉ còn kệ, mái đã đổ từ lâu. Người chủ kho dặn khắc vào đá: đọc đủ thì mới hiểu vì sao họ đi.",
+ "moc": {
+  "ruong": [
+   [22, 7, 2],
+   [6, 1, 1],
+   [38, 1, 1]
+  ],
+  "cua": [
+   [20, 1, 27]
+  ],
+  "bia": [
+   [20, 1, 22],
+   [4, 1, 4],
+   [28, 1, 4],
+   [36, 1, 4]
+  ]
+ },
+ "kich_thuoc": [46, 32, 29]
+}

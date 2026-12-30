@@ -1,0 +1,18 @@
+{
+ "ma": "doc_san_chuong_ho_phu",
+ "ten": "Hổ Phù Quân Đêm",
+ "loai": "doc",
+ "vai": "ngu_linh_su",
+ "bac": 9,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "netherite_sword",
+ "hinh": "",
+ "danh": 24.2,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 1,
+ "dong": [{"ma": "goi_bong", "so": {"lau": 240, "he": 0.35, "hoi": 600}}, {"ma": "soi_sang", "so": {"he": 0.15, "lau": 120}}, {"ma": "cuong_mau", "so": {"he": 0.35}}],
+ "mo_ta": ["Chuột phải gọi bóng quân ra trận. Kẻ bạn chém lộ hình và chịu đau hơn từ cả đội.", "Cầm ấn thì càng bị vây, máu càng cạn, bạn đánh càng nặng."],
+ "nguon": {"boss": "san_chuong_dai_soai"}
+}

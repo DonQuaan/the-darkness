@@ -1,0 +1,18 @@
+{
+ "ma": "q_sa_mac_cho_hoang_do",
+ "ten": "Sói Đất Đỏ",
+ "loai": "thu_dich",
+ "vung": "sa_mac",
+ "he": "huyet",
+ "than": "wolf",
+ "chi_so": {"mau": 36, "danh": 7, "danh_phep": false, "toc": 0.9, "co": 1.14},
+ "net": [{"ma": "theo_dan", "so": {"ban_kinh": 10, "gay": 0.06}}, {"ma": "lao_toi", "so": {"tam": 10, "luc": 1.1, "nhip": 120}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Da Sói Đỏ", "Nanh Nhuộm Đất"],
+ "y_tuong": "Cả đàn đi cùng nhau, có bầy bên cạnh thì cắn mạnh thêm. Con nào khựng lại vạch hạt là sắp lao: bước ngang cho nó trượt, đánh lúc nó đứng trơ và kéo từng con ra khỏi đàn.",
+ "diem_yeu": "Tách riêng từng con thì sức đánh không tăng; lao trượt là nó đứng trơ một nhịp.",
+ "noi_gap": "Hoang mạc đỏ, đi đàn 4 đến 6 con lúc chạng vạng và đêm."
+}

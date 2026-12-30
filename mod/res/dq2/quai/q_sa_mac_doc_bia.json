@@ -1,0 +1,18 @@
+{
+ "ma": "q_sa_mac_doc_bia",
+ "ten": "Kẻ Đọc Văn Bia",
+ "loai": "thu_dich",
+ "vung": "sa_mac",
+ "he": "tich",
+ "than": "zombie_villager",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 0.9, "co": 1.06},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.03}}, {"ma": "nem_vat", "so": {"st": 5, "tam": 10, "nhip": 90}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "B8A36A"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "3D5A80"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Sa Thạch Khắc", "Đục Đồng Cũ"],
+ "y_tuong": "Nó canh một chỗ, khựng lại giơ mảnh đá rồi ném vòng xuống chỗ bạn đứng. Thấy vòng hạt thì bước ra, kéo nó khỏi chỗ canh rồi dồn đòn, vì về tới nơi là nó hồi máu.",
+ "diem_yeu": "Đứng sát chân thì nó không ném được, chỉ còn đánh tay.",
+ "noi_gap": "Đền cát đổ nát và công trường lăng bỏ dở."
+}

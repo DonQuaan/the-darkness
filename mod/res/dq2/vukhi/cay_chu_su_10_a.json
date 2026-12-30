@@ -1,0 +1,18 @@
+{
+ "ma": "cay_chu_su_10_a",
+ "ten": "Hoả Trượng Nhật Thực",
+ "loai": "cay",
+ "vai": "chu_su",
+ "bac": 10,
+ "nhanh": "a",
+ "he": "tro",
+ "nen": "nether_star",
+ "hinh": "magicalscepter:charged_arcane_scepter",
+ "danh": 27.7,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "vung_he", "so": {"ban_kinh": 3.318, "he": 0.298, "lau": 106, "hoi": 168}}, {"ma": "day_set", "so": {"so": 5, "he": 0.595, "tam": 7.295, "nhip": 40}}],
+ "mo_ta": ["Trượng đen viền ánh đỏ, như vầng nhật thực. Lửa toả từ tâm rồi lùi trở vào."],
+ "nguon": {"lo_ren": "cay_chu_su_09_a"}
+}

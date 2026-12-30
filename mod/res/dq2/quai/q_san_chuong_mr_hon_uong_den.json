@@ -1,0 +1,18 @@
+{
+ "ma": "q_san_chuong_mr_hon_uong_den",
+ "ten": "Hồn Uống Dầu Đèn",
+ "loai": "thu_dich",
+ "vung": "san_chuong",
+ "he": "tich",
+ "than": "vex",
+ "chi_so": {"mau": 40, "danh": 6, "danh_phep": false, "toc": 1.1, "co": 1.3},
+ "net": [{"ma": "so_sang", "so": {"muc": 11, "chiu": 1.8}}, {"ma": "hut_mau", "so": {"phan": 1.0}}],
+ "mac": {"OFFHAND": {"mon": "soul_lantern"}},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 2, "dong_an": 1},
+ "chien_loi_pham": ["Giọt Dầu Đèn Lạnh", "Tim Bấc Tàn"],
+ "y_tuong": "Nó cắn mất của bạn bao nhiêu máu thì hồi bấy nhiêu, đổi đòn trong tối là đánh mãi không xong, nấp sau vách cũng vô ích vì nó bay xuyên tường. Thắp đèn thành vòng rồi đứng giữa, giơ khiên đón cú bổ nhào và chém trả khi nó lọt vào vùng sáng.",
+ "diem_yeu": "Khiên đỡ được thì nó không hồi gì. Đứng gần đèn, nó ăn đòn nặng gần gấp đôi.",
+ "noi_gap": "Những góc sân đèn đã tắt, hiếm khi xuất hiện."
+}

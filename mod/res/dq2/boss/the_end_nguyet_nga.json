@@ -1,0 +1,124 @@
+{
+ "ma": "the_end_nguyet_nga",
+ "ten": "Nguyệt Ngà Hoàng Hậu",
+ "danh_hieu": "Nữ Hoàng Vạn Vỏ",
+ "hang": "A",
+ "vung": "the_end",
+ "he": "suong",
+ "than": "vex",
+ "kieu": "BAY",
+ "chi_so": {"mau": 2400, "giap": 14, "chem": 11, "chem_phep": false, "toc_do": 0.26, "co": 4, "so_gd": 3, "nghi": 56},
+ "nhip": "doi_pha",
+ "rgb": "C79BFF",
+ "thanh": "PINK",
+ "mac": {"MAINHAND": {"mon": "end_rod"}},
+ "trang_suc": [
+  {"khoi": "bone_block", "lech": 2.4, "cao": -0.6, "co": 1.1},
+  {"khoi": "calcite", "lech": 2.0, "cao": -1.4, "co": 1.0},
+  {"khoi": "purple_shulker_box", "lech": 2.4, "cao": -0.6, "co": 1.0},
+  {"khoi": "smooth_quartz", "lech": 2.0, "cao": -1.4, "co": 1.0},
+  {"khoi": "bone_block", "lech": 2.4, "cao": -0.6, "co": 1.1},
+  {"khoi": "pearlescent_froglight", "lech": 1.2, "cao": -1.8, "co": 0.9}
+ ],
+ "chieu": [
+  {
+   "ten": "Đạn Song Sắc",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": true,
+   "st": 8,
+   "so": {"so": 5, "toc": 0.24, "song": 160},
+   "bao": 26,
+   "dau_hieu": "năm viên đạn băng xoay quanh thân nàng, nhả ra rồi chậm rãi bám theo người"
+  },
+  {
+   "ten": "Vỏ Úp",
+   "modun": "bo_nhao",
+   "gd": 1,
+   "di": false,
+   "st": 14,
+   "so": {"lan": 2, "ban_kinh": 5, "dau_dat": 80},
+   "bao": 36,
+   "dau_hieu": "nàng vút lên cao, bóng tròn bám chân một người rồi đứng yên: vỏ sẽ úp xuống đúng chỗ ấy"
+  },
+  {
+   "ten": "Cân Thử",
+   "modun": "trong_luc",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"ban_kinh": 4, "lau": 60, "nang": 1},
+   "bao": 30,
+   "rgb": "C79BFF",
+   "dau_hieu": "ba quầng tím mở trên sàn, mũi tên bên trong chỉ lên: ai bước vào là bị hất bổng"
+  },
+  {
+   "ten": "Khép Vỏ",
+   "modun": "tra_dan",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"so": 3, "toc": 0.35, "mau_boss": 0.02},
+   "bao": 30,
+   "rgb": "FFE08A",
+   "dau_hieu": "ánh vàng tụ trước ngực nàng, ba viên ngọc vàng lần lượt trôi ra thật chậm: đánh cho chúng bay ngược về khe vỏ"
+  },
+  {
+   "ten": "Hơi Thở Ngà",
+   "modun": "hut",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"ban_kinh": 16, "lau": 60, "luc": 0.1, "tam_no": 4.5},
+   "bao": 30,
+   "dau_hieu": "vòng trận mở rộng dưới chân nàng, cả sân bị kéo về giữa rồi nổ ngay tại đó"
+  },
+  {
+   "ten": "Vương Lệnh Cân Bằng",
+   "ghep": ["vanh_khuyen", "chiu_chung"],
+   "cach_tick": 46,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 14.5,
+   "dau_hieu": "vành ngoài sập trước nên phải nép vào vòng trắng dưới chân nàng, rồi một đĩa cân trắng hiện ra đếm người bước vào"
+  },
+  {
+   "ten": "Dịch Vỏ",
+   "modun": "phan_than",
+   "gd": 3,
+   "di": false,
+   "st": 11,
+   "so": {"so": 4, "lau": 180},
+   "bao": 34,
+   "dau_hieu": "mấy bóng nữ hoàng xếp thành vòng rồi dừng lại, chỉ người thật còn mảnh vỏ quay quanh mình"
+  },
+  {
+   "ten": "Bão Vỏ",
+   "ghep": ["ban_loat", "dan_duoi"],
+   "cach_tick": 50,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 11,
+   "dau_hieu": "nhiều đường đạn kẻ sẵn xoè ra như nan quạt, đạn thẳng vừa qua thì đạn băng nhả tiếp và bám theo người"
+  }
+ ],
+ "cach_pha": [{"ma": "tra_dan_du", "so": {"so": 3, "choang": 100}, "loi": "Viên ngọc vàng trôi chậm chính là chìa khoá. Đánh cho đủ ba viên bay ngược về là vỏ bung ra!"}],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 5}}],
+ "loi": {
+  "ra_mat": [
+   "Có hạt cát lọt vào vỏ. Bổn cung sẽ bọc nó lại.",
+   "Bổn cung ở trong vỏ. Kẻ đủ nặng tay thì cứ thử mở.",
+   "Bước lên cân đi. Kẻ nhẹ thì bay, kẻ nặng thì bị vỏ úp.",
+   "Ngọc của bổn cung, đừng có đánh trả lại."
+  ],
+  "doi_pha": ["Vỏ đã nở. Lại gần đây cho bổn cung cân từng người.", "Trong đám vỏ kia chỉ một chiếc có bổn cung. Đoán sai thì chịu phạt."],
+  "thua": ["Khép vỏ lại. Bổn cung tự làm được.", "Thắng rồi thì đứng cho thẳng. Đừng làm xấu điện của bổn cung."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Trượng Ngà Song Sắc",
+ "y_tuong": "Nữ hoàng sống trong toà vỏ ngà, đem từng người ra cân: quầng thì hất bổng, vỏ thì úp xuống, đĩa cân thì đòi đủ người. Ngọc nàng thả ra vừa là đòn vừa là chìa khoá, ai dám đứng lại đánh trả thì mở được vỏ.",
+ "noi_gap": "Sân boss vùng Hư Vô trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì toà vỏ ngà hạ xuống giữa sân",
+ "meo": "Đạn băng bám theo thì núp sau tường thấp, còn ngọc vàng trôi chậm thì đứng lại đánh trả, đủ ba viên là vỏ bung. Nhiều bóng xếp vòng thì chọn bóng có mảnh vỏ quay quanh."
+}

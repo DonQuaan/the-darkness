@@ -1,0 +1,13 @@
+{
+ "ma": "ph_mau_doi_tay",
+ "ten": "Đổi Máu Lấy Tay",
+ "kieu": "phuoc",
+ "loai": "doi_chac",
+ "luat": "chi_so",
+ "mo_ta": "Mất 20 % máu tối đa tới hết trận, chiêu vai hồi nhanh hơn một phần ba. Lo giữ mạng.",
+ "so": {
+  "mau": 0.8,
+  "hoi": 0.67
+ },
+ "can_vai": true
+}

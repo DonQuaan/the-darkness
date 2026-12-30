@@ -1,0 +1,83 @@
+{
+ "ma": "nui_bang_trung_khe",
+ "ten": "Trùng Khe Vạn Trượng",
+ "danh_hieu": "Kẻ Theo Vết Nứt",
+ "hang": "B",
+ "vung": "nui_bang",
+ "he": "tich",
+ "than": "silverfish",
+ "kieu": "BO",
+ "chi_so": {"mau": 930, "giap": 6, "chem": 8, "chem_phep": false, "toc_do": 0.34, "co": 2.1, "so_gd": 2, "nghi": 44},
+ "nhip": "don_dap",
+ "rgb": "AB47BC",
+ "thanh": "PURPLE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "amethyst_cluster", "lech": 0.7, "cao": 0.3, "co": 0.45},
+  {"khoi": "purple_stained_glass", "lech": 1.1, "cao": -0.2, "co": 0.25},
+  {"khoi": "sculk", "lech": 0.9, "cao": -0.3, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Chạy Dọc Khe",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 9, "cach_tick": 3, "hang": 2, "ban_kinh": 1.5},
+   "dau_hieu": "hai khe nứt sáng dần từ chỗ nó chạy về phía người"
+  },
+  {
+   "ten": "Trồi Giữa Mảng",
+   "modun": "lan_troi",
+   "gd": 1,
+   "di": false,
+   "st": 10.5,
+   "so": {"lan": 2, "ban_kinh": 2.5, "dan": 30},
+   "dau_hieu": "nó chui xuống, vụn băng rung đuổi theo gót một người"
+  },
+  {
+   "ten": "Phun Hơi Vực",
+   "modun": "cuong_phong",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"lau": 50, "luc": 0.45},
+   "dau_hieu": "các khe cùng thở khói tím, gió rít sắp thổi, hãy ngồi thấp"
+  },
+  {
+   "ten": "Khâu Khe Lại",
+   "modun": "day_troi",
+   "gd": 2,
+   "di": false,
+   "st": 8,
+   "so": {"so": 2, "mau": 3, "lau": 70},
+   "dau_hieu": "nó nhả sợi tím quấn vào cổ chân như khâu người vào băng"
+  },
+  {
+   "ten": "Nghiêng Mảng Băng",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"trong": 3.5, "ngoai": 18},
+   "dau_hieu": "mép băng ngoài xa chìm xuống, chỉ quanh nó còn vững"
+  }
+ ],
+ "cach_pha": [{"ma": "can_du", "so": {"so": 2, "giu": 30, "choang": 90}, "loi": "Đè cùng lúc hai vòng sáng cho mảng băng sụp. Đi một mình thì đẩy đe vào một vòng!"}],
+ "luat_san": [{"ma": "lang_troi", "so": {"so": 5, "toc": 0.04}}],
+ "loi": {
+  "ra_mat": [
+   "(Một đường nứt mảnh chạy qua giữa hai bàn chân, rồi dừng lại chờ.)",
+   "(Dưới lớp băng trong, thứ gì dài và tím bò ngược chiều bước chân ngươi.)",
+   "(Mặt hồ kêu tách. Nó đã đếm xong ngươi nặng bao nhiêu.)"
+  ],
+  "doi_pha": ["(Khe nứt toả ra mọi phía. Nó thôi rình và bắt đầu khâu ngươi lại với băng.)"],
+  "thua": ["(Các khe nứt khép dần, mặt băng liền lại như chưa từng vỡ.)", "(Vỏ tím nổi lên một lần, rỗng, rồi chìm hẳn.)"]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Vỏ Trùng Khe Nứt",
+ "y_tuong": "Con trùng sống trong khe hồ băng, chui xuống rồi trồi ngay dưới gót. Trên mặt hồ có phiến trôi để đứng ké. Muốn bắt nó, cả đội đè hai vòng sáng cùng lúc cho mảng băng sụp.",
+ "noi_gap": "Sân boss vùng Núi Băng trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Băng rung đuổi theo thì chạy vòng rồi bước ra lúc vòng khoá. Đè đủ hai vòng sáng để làm sụp mảng băng."
+}

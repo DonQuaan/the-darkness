@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_ke_ru_ngu",
+ "ten": "Kẻ Ru Giấc Tuyết",
+ "loai": "thu_dich",
+ "vung": "nui_bang",
+ "he": "tich",
+ "than": "evoker",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": true, "toc": 1.11, "co": 1.14},
+ "net": [{"ma": "goi_bay", "so": {"so": 2, "nhip": 500, "mau": 0.5}}, {"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "6C5B8A"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "4A3F66"}},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Khăn Tang Đông Cứng", "Sương Hồn"],
+ "y_tuong": "Nó giữ khoảng cách, khi máu xuống dưới nửa thì đứng khựng gọi thêm đồng loại. Hạ được nó ngay lúc đang hô thì bầy không tới.",
+ "diem_yeu": "Máu không nhiều; dồn sát trước khi nó xuống dưới nửa máu thì bầy không kịp tới.",
+ "noi_gap": "Nghĩa địa vùi tuyết trên băng nguyên, lúc nửa đêm."
+}

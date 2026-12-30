@@ -1,0 +1,10 @@
+{
+ "ma": "qn_thap_no",
+ "ten": "Tháp nỏ dã chiến",
+ "kieu": "quan_nhu",
+ "nhom": "tran",
+ "tran": "thap",
+ "bieu_tuong": "minecraft:crossbow",
+ "mo_ta": "Dựng ngay trước mặt, tự bắn quái trong vòng 14 khối cho tới hết đợt, trùm thì không bắn. Đặt ở cửa bạn không giữ nổi rồi chạy sang lo cửa khác.",
+ "so": {"gia": 50, "tran_ngay": 1, "tam": 14, "nhip": 20, "st": 6, "st_tang": 1}
+}

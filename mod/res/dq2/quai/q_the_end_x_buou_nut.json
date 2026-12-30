@@ -1,0 +1,18 @@
+{
+ "ma": "q_the_end_x_buou_nut",
+ "ten": "Bướu Đá Nứt",
+ "loai": "thu_dich",
+ "vung": "the_end",
+ "he": "tro",
+ "than": "husk",
+ "chi_so": {"mau": 38, "danh": 5, "danh_phep": false, "toc": 0.85, "co": 1.25},
+ "net": [{"ma": "phan_than", "so": {"so": 2, "mau": 0.3}}, {"ma": "de_vung", "so": {"ban_kinh": 2, "st": 2, "lau": 80}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vảy Bướu Xám", "Bụi Nứt"],
+ "y_tuong": "Còn nửa máu nó vỡ thành các con nhỏ và đi đến đâu để lại vũng tro đến đấy, phải chừa sẵn chỗ rộng để lùi và quét.",
+ "diem_yeu": "Đi chậm; con nhỏ rất ít máu, một đòn quét rộng dọn được cả đám.",
+ "noi_gap": "Đồng đá vàng trống trải ở đảo ngoài."
+}

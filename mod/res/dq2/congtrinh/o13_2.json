@@ -1,0 +1,43 @@
+{
+ "ma": "o13_2",
+ "ten": "Bốn Tháp Hư Không",
+ "mat_bang": "o13",
+ "bien_the": 2,
+ "vung": "the_end",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "bon_thap",
+  "so_bac": 6,
+  "cao_bac": 3,
+  "dinh": "nhon",
+  "ban_kinh": 22,
+  "hang": 4
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_the_end_linh_gac_cong",
+  "q_the_end_khien_guong",
+  "q_the_end_cung_thu_thap_tim",
+  "q_the_end_de_suc_nang"
+ ],
+ "viec": "Thắp bốn bệ lửa trên đài giữa bốn ngọn tháp để gọi kẻ canh cõi trống ra đấu; hạ nó rồi chờ ba ngày game mới gọi lại được.",
+ "su": "Ba ngọn tháp còn nhọn, ngọn thứ tư chỉ còn nửa thân và một chiếc rương trên nóc. Ai đó đã xếp đá thành chỗ nấp quay mặt ra đài, không quay ra ngoài.",
+ "moc": {
+  "be": [
+   [18, 3, 18],
+   [26, 3, 18],
+   [18, 3, 26],
+   [26, 3, 26]
+  ],
+  "ruong": [
+   [4, 1, 4],
+   [40, 1, 4],
+   [8, 5, 4],
+   [40, 10, 40]
+  ],
+  "cua": [
+   [22, 1, 44]
+  ]
+ },
+ "kich_thuoc": [45, 25, 45]
+}

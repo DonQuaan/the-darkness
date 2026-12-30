@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hoa_khi_su_07_a",
+ "ten": "Súng Loe Hồn Hoả",
+ "loai": "cay",
+ "vai": "hoa_khi_su",
+ "bac": 7,
+ "nhanh": "a",
+ "he": "tro",
+ "nen": "crossbow",
+ "hinh": "weaponmod:blunderbuss",
+ "danh": 22.7,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "no_lan", "so": {"moi": 6, "he": 0.975, "ban_kinh": 3.307}}, {"ma": "vung_he", "so": {"ban_kinh": 3.045, "he": 0.257, "lau": 92, "hoi": 195}}],
+ "mo_ta": ["Nòng loe như miệng kèn. Phát trúng dồn đủ thì nổ lan, nên nhằm chỗ địch đứng dày."],
+ "nguon": {"lo_ren": "cay_hoa_khi_su_06"}
+}

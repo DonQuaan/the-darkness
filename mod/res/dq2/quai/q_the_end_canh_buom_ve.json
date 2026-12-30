@@ -1,0 +1,23 @@
+{
+ "ma": "q_the_end_canh_buom_ve",
+ "ten": "Cánh Rách Trời Đêm",
+ "loai": "thu_dich",
+ "vung": "the_end",
+ "he": "loi",
+ "than": "phantom",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": false, "toc": 0.9, "co": 0.98},
+ "net": [
+  {"ma": "day_lui", "so": {"luc": 0.9, "nhip": 80}},
+  {"ma": "lao_toi", "so": {"tam": 10, "luc": 1.1, "nhip": 100}},
+  {"ma": "nhay_cao", "so": {"luc": 0.8, "nhip": 100, "ban_kinh": 2.5}}
+ ],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Màng Cánh Rách"],
+ "y_tuong": "Nó khựng lại lấy đà rồi lao thẳng, cú húc đẩy người chơi lùi và nó bật cao khi đuổi theo; nên phải đứng sau vật cản rồi đánh lúc nó khựng lại.",
+ "diem_yeu": "Trước mỗi cú lao nó khựng lại một nhịp, là lúc dễ đánh trúng nhất.",
+ "noi_gap": "Khoảng trời giữa các đảo ngoài, chỉ khi người chơi đang lượn.",
+ "nhap": false
+}

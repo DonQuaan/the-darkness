@@ -1,0 +1,12 @@
+{
+ "ma": "nhieu_loai_chien_dich",
+ "cc": "CC-086",
+ "ten": "Nhiều loại chiến dịch",
+ "nhom": "Raid và phòng thủ căn cứ",
+ "loai": "luat_moi",
+ "trong_he": "raid2",
+ "tep": "mod/src/dq2raid/ChienDich.java",
+ "so": {"loai": 8, "hong": 3},
+ "mo_ta": "Mỗi trận raid mới mang một trong tám chiến dịch, và chiến dịch quyết định thế nào là thắng một đợt: giữ lõi, đưa xe, săn tướng ẩn, gom tro, qua đêm bằng đuốc, hạ hai bầy cùng nhịp, đánh khẽ hay hạ liền tay.",
+ "cach_choi": "Đọc dòng luật hiện ra lúc vào sân rồi chia việc: có chiến dịch cần người đứng giữ, có chiến dịch cần người chạy nhặt hay cầm đuốc. Hỏng một đợt thì quái đợt sau mạnh hơn, hỏng ba đợt là thua trận."
+}

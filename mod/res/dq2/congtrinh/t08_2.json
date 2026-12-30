@@ -1,0 +1,69 @@
+{
+ "ma": "t08_2",
+ "ten": "Thành Bốn Sừng Trong Cát",
+ "mat_bang": "t08",
+ "bien_the": 2,
+ "vung": "sa_mac",
+ "kieu": "o_quai",
+ "tham_so": {
+  "canh": 4,
+  "xoay": 45,
+  "ban_kinh": 23,
+  "lom": 0.56,
+  "vong": [
+   [
+    0.72,
+    "luy",
+    5
+   ],
+   [
+    0.56,
+    "san",
+    0
+   ],
+   [
+    0.3,
+    "luy",
+    13,
+    4
+   ],
+   [
+    0.0,
+    "san",
+    0
+   ]
+  ],
+  "loi": "san",
+  "cao_loi": 0,
+  "rong_loi": 0,
+  "thap_mui": 0,
+  "cat": [0, 0],
+  "sap": [315],
+  "so_be": 3,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_sa_mac_xac_cong_muoi",
+  "q_sa_mac_cho_hoang_do",
+  "q_sa_mac_noi_chop",
+  "q_sa_mac_keo_linh_xa"
+ ],
+ "viec": "Quái kéo vào ba lượt, lượt cuối có tinh anh. Rút vào hầm trong luỹ khi bị vây, rồi đánh ra qua chỗ tường đã sạt.",
+ "su": "Trong hầm luỹ còn dãy vò nước úp ngược, chiếc cuối cùng được chèn đá cho khỏi đổ. Ai đó đã đếm từng ngụm trong lúc chờ viện binh không tới.",
+ "moc": {
+  "be": [
+   [16, 1, 7],
+   [7, 1, 21],
+   [25, 1, 21]
+  ],
+  "ruong": [
+   [16, 1, 8],
+   [4, 1, 7]
+  ],
+  "cua": [
+   [16, 1, 32]
+  ]
+ },
+ "kich_thuoc": [33, 16, 33]
+}

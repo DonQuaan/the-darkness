@@ -1,0 +1,11 @@
+{
+ "ma": "cho_nguoi_choi_ky_gui",
+ "cc": "CC-129",
+ "ten": "Chợ người chơi ký gửi",
+ "nhom": "Kinh tế và giao thương",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcChoNguoiChoiKyGui",
+ "so": { "toi_da_treo": 6, "treo_gio": 12, "gia_toi_da": 640 },
+ "mo_ta": "Treo món đang cầm kèm giá ngọc lục bảo ở trang chợ trong Sổ Thắp Đêm (tối đa 6 món, 12 lượt mỗi giờ chơi). Người khác mua được cả khi chủ vắng, tiền nằm trong sổ tới khi chủ rút. Món treo không hết hạn, chủ gỡ về lúc nào cũng được.",
+ "cach_choi": "Cầm món muốn bán, mở trang chợ, chỉnh giá rồi bấm treo. Muốn mua thì mang đủ ngọc lục bảo và chừa một ô túi. Bán được thì mở trang và bấm rút tiền."
+}

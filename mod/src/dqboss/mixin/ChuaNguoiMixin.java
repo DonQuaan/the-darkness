@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /** Mọi kiểu tìm mồi (goal, não, cảm biến) đều hỏi canAttack: người vừa hồi sinh thì quái của trận coi như không thấy. Ba loài kia tự viết lại hàm này. */
 @Mixin({Mob.class, Breeze.class, AbstractIllager.class, Warden.class})
 abstract class ChuaNguoiMixin {
-	@Inject(method = "canAttack(Lnet/minecraft/world/entity/LivingEntity;)Z", at = @At("HEAD"), cancellable = true)
+	@Inject(method = "canAttack(Lnet/minecraft/world/entity/LivingEntity;)Z", at = @At("HEAD"), cancellable = true, require = 0)
 	private void dqboss$chua(LivingEntity muc, CallbackInfoReturnable<Boolean> c) {
 		if (SucBen.phaiChua((LivingEntity) (Object) this, muc)) c.setReturnValue(false);
 	}

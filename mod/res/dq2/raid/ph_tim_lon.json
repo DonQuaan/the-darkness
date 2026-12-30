@@ -1,0 +1,12 @@
+{
+ "ma": "ph_tim_lon",
+ "ten": "Tim Lớn",
+ "kieu": "phuoc",
+ "loai": "doi_chac",
+ "luat": "chi_so",
+ "mo_ta": "Thêm ba tim tối đa, vung đòn chậm đi 12 %. Canh từng nhát cho đủ lực.",
+ "so": {
+  "mau_them": 6,
+  "toc_danh": 0.88
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_nghia_dia_phat_the",
+ "ten": "Kẻ Phát Thẻ Bài",
+ "loai": "thu_dich",
+ "vung": "nghia_dia",
+ "he": "tich",
+ "than": "drowned",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": false, "toc": 0.9, "co": 1.14},
+ "net": [{"ma": "lao_toi", "so": {"tam": 10, "luc": 1.1, "nhip": 100}}, {"ma": "goi_bay", "so": {"so": 2, "nhip": 400, "mau": 0.5}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "3E6B5A"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Thẻ Tên Trống", "Thừng Ngâm Bùn"],
+ "y_tuong": "Nó khựng lại lấy đà rồi lao thẳng tới như để dúi cho bằng được tấm thẻ tên. Yếu máu thì nó gọi thêm đồng loại, nên dứt điểm trước khi bầy kịp tới.",
+ "diem_yeu": "Sau một đợt gọi thì nó chỉ còn lao đơn độc, không gọi thêm được nữa.",
+ "noi_gap": "Hào nước quanh trại quân cũ cạnh nghĩa trang, mọi giờ"
+}

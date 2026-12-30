@@ -1,0 +1,17 @@
+{
+ "ma": "q_nether_x_vac_phien",
+ "ten": "Cốt Đen Vác Phiến",
+ "loai": "thu_dich",
+ "vung": "nether",
+ "he": "tro",
+ "than": "wither_skeleton",
+ "chi_so": {"mau": 34, "danh": 6, "danh_phep": false, "toc": 0.9, "co": 1.06},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.25, "goc": 75}}, {"ma": "keo_gan", "so": {"tam": 8, "nhip": 140}}],
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mảnh Phiến Đen", "Xích Gỉ Nóng"],
+ "y_tuong": "Nó che trước mặt bằng phiến đá và giật người ở xa về sát mình, người chơi phải đi vòng ra hông rồi mới chém, đứng bắn từ chính diện chỉ phí tên.",
+ "diem_yeu": "Hông và lưng không có gì che, đòn từ đó ăn trọn.",
+ "noi_gap": "Hành lang và cầu của pháo đài địa ngục."
+}

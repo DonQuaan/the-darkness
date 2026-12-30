@@ -1,0 +1,118 @@
+{
+ "ma": "san_chuong_than_co",
+ "ten": "Thần Cơ Hoả Thú",
+ "danh_hieu": "Kho Thuốc Súng Của Vương Triều",
+ "hang": "B",
+ "vung": "san_chuong",
+ "he": "tro",
+ "than": "sniffer",
+ "kieu": "BO",
+ "chi_so": {"mau": 1370, "giap": 8, "chem": 6, "chem_phep": true, "toc_do": 0.24, "co": 3.0, "so_gd": 3, "nghi": 58},
+ "nhip": "don_dap",
+ "rgb": "FF6A2B",
+ "thanh": "YELLOW",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "tnt", "lech": 3.1, "cao": -1.2, "co": 0.9},
+  {"khoi": "barrel", "lech": 3.1, "cao": -0.8, "co": 1.0},
+  {"khoi": "tnt", "lech": 3.1, "cao": -1.2, "co": 0.9},
+  {"khoi": "barrel", "lech": 3.1, "cao": -0.8, "co": 1.0},
+  {"khoi": "tnt", "lech": 3.1, "cao": -1.2, "co": 0.9},
+  {"khoi": "barrel", "lech": 3.1, "cao": -0.8, "co": 1.0},
+  {"khoi": "waxed_cut_copper", "lech": 0.0, "cao": 0.2, "co": 1.5}
+ ],
+ "chieu": [
+  {
+   "ten": "Pháo Tam Liên",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": true,
+   "st": 5.5,
+   "so": {"ban_kinh": 2.5, "them": 2, "xa": 6},
+   "bao": 30,
+   "dau_hieu": "ba vòng cam hiện quanh từng người, khép dần theo tiếng tích rồi nổ liền một loạt"
+  },
+  {
+   "ten": "Phản Lực Đuôi Pháo",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"lan": 1, "dai": 16, "rong": 2.2, "toc": 1.3},
+   "bao": 34,
+   "dau_hieu": "một dải cam rộng kẻ thẳng tới người bị nhắm, rồi đuôi pháo nổ đẩy cả thân nó lao theo dải"
+  },
+  {
+   "ten": "Dậm Thùng Thuốc",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"tam": 14, "toc": 0.5, "so": 1},
+   "bao": 36,
+   "dau_hieu": "vòng cam thu nhỏ dần quanh chân nó, tiếng tích dồn lên, rồi một vành lửa lan sát đất"
+  },
+  {
+   "ten": "Pháo Con Cảm Tử",
+   "modun": "moc_no",
+   "gd": 1,
+   "di": true,
+   "st": 6,
+   "so": {"so": 3, "ban_kinh": 3, "han": 120},
+   "dau_hieu": "mấy quả pháo con bằng thuốc nổ hiện cạnh người, vòng ngòi khép dần, tiếng tích nhanh dần"
+  },
+  {
+   "ten": "Ngòi Chạy",
+   "ghep": ["hang_no", "moc_no"],
+   "cach_tick": 36,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {},
+   "dau_hieu": "chuỗi vòng nổ chạy dọc đường thuốc súng về phía người, rồi pháo con hiện ra đếm ngược"
+  },
+  {
+   "ten": "Pháo Thăng Thiên",
+   "modun": "doi_o",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"o": 3, "dot": 3, "sang": 0.35},
+   "bao": 40,
+   "dau_hieu": "sàn chia thành ô, ô xanh là chỗ pháo không rơi: đứng vào đó trước khi các ô khác nổ"
+  },
+  {
+   "ten": "Tổng Kích",
+   "modun": "an_toan",
+   "gd": 3,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 3, "ban_kinh": 2.2},
+   "bao": 56,
+   "dau_hieu": "chuông ngân dài, vài vòng sáng hiện trên sàn: ngoài vòng sáng cả sân sắp nổ tung"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "can_du",
+   "so": {"so": 2, "giu": 30, "choang": 100},
+   "loi": "Khi hai ngòi lộ ra thành hai vòng sáng, đứng giữ cả hai cùng lúc cho tắt thì nó khựng. Một mình thì đẩy khối đe vào một vòng."
+  }
+ ],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 4}}],
+ "loi": {
+  "ra_mat": [
+   "Khán giả ngồi hơi gần. Không sao. Màn cuối cần các ngươi cháy sáng.",
+   "Tối nay trời trống quá. Để ta treo lên đó vài tiếng nổ.",
+   "Ngòi đã khô, thùng đã đầy, chỗ ngồi hạng nhất dành cho ai chạy chậm."
+  ],
+  "doi_pha": ["Hết màn dạo đầu! Mở thùng, thả ngòi, cho cả bầu trời xem.", "Pháo rơi cũng là một nốt hay. Tắt đèn đi, tới màn cuối rồi!"],
+  "thua": ["Im lặng à. Các ngươi thắng một đêm, và không ai nhớ nổi.", "Ai dám giẫm lên ngòi của ta... Hỏng mất đoạn hay nhất rồi."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Nỏ Thần Cơ",
+ "y_tuong": "Con thú ì ạch cõng đại bác và sáu thùng thuốc, coi trận đấu là một đêm pháo hoa. Đồ nó bày ra quay lại đánh nó được: đánh pháo con cho văng về, giẫm hai ngòi cùng lúc thì nó khựng.",
+ "noi_gap": "Sân boss vùng Sân Chuông trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Pháo con hiện ra thì đánh một nhát thật lực cho nó văng ngược vào thú; hai vòng sáng mở ra thì đứng giữ cả hai cùng lúc, đừng chỉ bước qua."
+}

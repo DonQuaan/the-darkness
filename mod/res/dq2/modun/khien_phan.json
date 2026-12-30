@@ -1,0 +1,27 @@
+{
+ "ma": "khien_phan",
+ "ten": "Khiên phản đòn",
+ "lop": "dqboss.MdKhienPhan",
+ "ne": "dừng tay",
+ "vai": "khong",
+ "kieu": [
+  "BO",
+  "BOI"
+ ],
+ "bao": 24,
+ "st": 8.0,
+ "phep": true,
+ "so": {
+  "lau": {
+   "mac": 60.0,
+   "tu": 40.0,
+   "den": 100.0
+  },
+  "phan": {
+   "mac": 0.5,
+   "tu": 0.3,
+   "den": 0.8
+  }
+ },
+ "mo_ta": "Boss phủ gương: ai đánh vào là ăn lại."
+}

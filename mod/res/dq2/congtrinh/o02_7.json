@@ -1,0 +1,43 @@
+{
+ "ma": "o02_7",
+ "ten": "Chợ Kén Bãi Triều",
+ "mat_bang": "o02",
+ "bien_the": 7,
+ "vung": "bai_trieu",
+ "kieu": "san_boss",
+ "tham_so": {
+  "bo_cuc": "luoi",
+  "so_tru": 6,
+  "so_ken": 12,
+  "cao_tru": 14,
+  "ban_kinh": 16,
+  "so_be": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_bai_trieu_cam_coc",
+  "q_bai_trieu_ganh_trieu",
+  "q_bai_trieu_mot_chien_loi",
+  "q_bai_trieu_giap_ha"
+ ],
+ "viec": "Thắp đủ bốn bệ lửa dưới dàn kén để gọi chủ chợ ra đấu; hạ được thì ba ngày game sau chợ mới họp lại.",
+ "su": "Dưới sàn còn mấy đòn gánh tựa vào trụ, giỏ rỗng úp ngược. Cái cân treo vẫn nghiêng một bên vì trong đĩa còn đúng một vỏ ốc.",
+ "moc": {
+  "be": [
+   [13, 2, 18],
+   [29, 2, 18],
+   [13, 2, 24],
+   [29, 2, 24]
+  ],
+  "ruong": [
+   [7, 9, 23],
+   [13, 2, 36]
+  ],
+  "cua": [
+   [21, 2, 43]
+  ]
+ },
+ "kich_thuoc": [43, 22, 44],
+ "chim": 1
+}

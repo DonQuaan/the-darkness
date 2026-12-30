@@ -122,8 +122,8 @@ public final class DqRaid implements DedicatedServerModInitializer {
 			c.getSource().sendSuccess(() -> Component.literal(json), false);
 			return loi == null ? 1 : 0;
 		}));
-		d.register(goc);
-		d.register(Commands.literal("raid").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)).then(Commands.literal("chuong").executes(c -> {
+		// không đặt dưới nút gốc "raid": tên ấy là lệnh của người chơi trong LenhChoi, hai nút trùng tên bị gộp thì lẫn điều kiện quyền
+		goc.then(Commands.literal("chuong").executes(c -> {
 			ServerPlayer p = c.getSource().getPlayerOrException();
 			HitResult nhin = p.pick(6, 1, false);
 			if (!(nhin instanceof BlockHitResult b) || !(p.level().getBlockState(b.getBlockPos()).getBlock() instanceof BellBlock)) {
@@ -133,6 +133,7 @@ public final class DqRaid implements DedicatedServerModInitializer {
 			Chuong.dat(p.level(), b.getBlockPos());
 			c.getSource().sendSuccess(() -> Raid.hien("Đã đặt chuông raid ở " + b.getBlockPos().toShortString() + ".", net.minecraft.ChatFormatting.GREEN), false);
 			return 1;
-		})));
+		}));
+		d.register(goc);
 	}
 }

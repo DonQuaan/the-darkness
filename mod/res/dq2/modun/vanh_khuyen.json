@@ -1,0 +1,28 @@
+{
+ "ma": "vanh_khuyen",
+ "ten": "Vành khuyên",
+ "lop": "dqboss.MdVanhKhuyen",
+ "ne": "đứng sát boss",
+ "vai": "st",
+ "kieu": [
+  "BO",
+  "BAY",
+  "BOI"
+ ],
+ "bao": 28,
+ "st": 12.0,
+ "phep": true,
+ "so": {
+  "trong": {
+   "mac": 5.0,
+   "tu": 3.5,
+   "den": 7.0
+  },
+  "ngoai": {
+   "mac": 16.0,
+   "tu": 10.0,
+   "den": 22.0
+  }
+ },
+ "mo_ta": "Nổ cả sân trừ vòng sát chân boss."
+}

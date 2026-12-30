@@ -1,0 +1,22 @@
+{
+ "ma": "q_bau_troi_x_tuong_ngam_nang",
+ "ten": "Tượng Ngậm Nắng",
+ "loai": "tinh_anh",
+ "vung": "bau_troi",
+ "he": "quang",
+ "than": "iron_golem",
+ "chi_so": {"mau": 110, "danh": 11, "danh_phep": false, "toc": 0.85, "co": 1.15},
+ "net": [
+  {"ma": "giap_truoc", "so": {"chiu": 0.25, "goc": 70}},
+  {"ma": "dung_tuong", "so": {"dai": 5, "lau": 120, "nhip": 220}},
+  {"ma": "no_khi_chet", "so": {"ban_kinh": 4, "st": 10, "cho": 36}}
+ ],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "ngay",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Lõi Đá Còn Ấm", "Vảy Đồng Phơi Nắng"],
+ "y_tuong": "Mặt tượng cứng như khiên và nó dựng tường nhốt bạn trước mặt, hãy vòng ra sau mà đánh, thấy nó nhấp nháy lúc đổ thì chạy xa.",
+ "diem_yeu": "Sau lưng không có giáp, người đi cùng nhau thì một người giữ mặt trước.",
+ "noi_gap": "Đền đá lộ thiên trên đỉnh cao"
+}

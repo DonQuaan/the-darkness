@@ -1,0 +1,26 @@
+{
+ "ma": "cao_thap",
+ "ten": "Cao thấp",
+ "lop": "dqboss.MdCaoThap",
+ "ne": "đổi độ cao",
+ "vai": "giu",
+ "kieu": [
+  "BO"
+ ],
+ "bao": 36,
+ "st": 11.0,
+ "phep": true,
+ "so": {
+  "dot": {
+   "mac": 2.0,
+   "tu": 1.0,
+   "den": 4.0
+  },
+  "cao": {
+   "mac": 1.2,
+   "tu": 1.0,
+   "den": 2.0
+  }
+ },
+ "mo_ta": "Tầng trên hoặc tầng dưới nổ, nhìn màu để đứng."
+}

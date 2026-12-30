@@ -1,0 +1,17 @@
+{
+ "ma": "q_sa_mac_x_mot_tha_cua",
+ "ten": "Mọt Cát Tha Của",
+ "loai": "thu_dich",
+ "vung": "sa_mac",
+ "he": "trieu",
+ "than": "endermite",
+ "chi_so": {"mau": 20, "danh": 4, "danh_phep": false, "toc": 1.3, "co": 1.3},
+ "net": [{"ma": "cap_do", "so": {"so": 2, "toc": 0.3}}, {"ma": "don_tho", "so": {"nhip": 200, "tam": 8}}],
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vảy Mọt Bóng", "Hạt Cát Tròn"],
+ "y_tuong": "Nó chui dưới cát trồi lên cạnh người, rình túi mà cắn trúng là tha mất nguyên liệu rồi chạy, người chơi phải bỏ mọi việc mà đuổi hạ nó để lấy lại gấp đôi.",
+ "diem_yeu": "Máu mỏng, vài đòn là gục; hạ được nó thì đồ về tay gấp đôi.",
+ "noi_gap": "Triền cát mịn gần chỗ người hay dừng chân."
+}

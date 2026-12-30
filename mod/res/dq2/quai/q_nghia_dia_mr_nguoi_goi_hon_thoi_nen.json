@@ -1,0 +1,18 @@
+{
+ "ma": "q_nghia_dia_mr_nguoi_goi_hon_thoi_nen",
+ "ten": "Người Gọi Hồn Thổi Nến",
+ "loai": "thu_dich",
+ "vung": "nghia_dia",
+ "he": "quang",
+ "than": "witch",
+ "chi_so": {"mau": 34, "danh": 6, "danh_phep": false, "toc": 1.02, "co": 0.95},
+ "net": [{"ma": "tang_hinh", "so": {"lau": 90, "nhip": 160}}, {"ma": "chua_ban", "so": {"ban_kinh": 11, "hoi": 0.1, "nhip": 60}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 2, "dong_an": 1},
+ "chien_loi_pham": ["Nến Trắng Cháy Nửa", "Chuông Gọi Vía"],
+ "y_tuong": "Mụ mờ đi mà bọn quái quanh đó vẫn cứ lành lặn trở lại. Lần theo sợi hạt xanh từ con được chữa về đầu bên kia rồi chém vào đó: một nhát trúng vừa cắt phép chữa, vừa lôi mụ ra khỏi lớp mờ.",
+ "diem_yeu": "Sợi hạt chữa thương luôn xuất phát từ chỗ mụ đứng. Không có ai để chữa thì dò ngược đường bình thuốc bay tới.",
+ "noi_gap": "Đêm sương, cạnh những bàn cúng bỏ lại."
+}

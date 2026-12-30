@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_x_tien_tuyet",
+ "ten": "Tiểu Tiên Trốn Tìm",
+ "loai": "hien",
+ "vung": "nui_bang",
+ "he": "quang",
+ "than": "allay",
+ "chi_so": {"mau": 14, "danh": 0, "danh_phep": false, "toc": 0.97, "co": 0.9},
+ "net": [{"ma": "tang_hinh", "so": {"lau": 80, "nhip": 160}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Bụi Tuyết Lấp Lánh"],
+ "y_tuong": "Sinh linh bé nhỏ này thỉnh thoảng mờ đi như đang chơi trốn tìm, người chơi chỉ việc đứng ngó quanh chờ nó ló ra, đừng vung tay đánh.",
+ "diem_yeu": "Trốn không lâu, chờ một chút là hiện lại.",
+ "noi_gap": "Quanh những mỏm băng trong veo."
+}

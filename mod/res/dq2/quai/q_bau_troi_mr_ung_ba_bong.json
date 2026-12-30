@@ -1,0 +1,18 @@
+{
+ "ma": "q_bau_troi_mr_ung_ba_bong",
+ "ten": "Ưng Sấm Ba Bóng",
+ "loai": "tinh_anh",
+ "vung": "bau_troi",
+ "he": "loi",
+ "than": "phantom",
+ "chi_so": {"mau": 90, "danh": 9, "danh_phep": false, "toc": 1.05, "co": 1.7},
+ "net": [{"ma": "nem_vat", "so": {"tam": 16, "st": 5, "nhip": 100}}, {"ma": "phan_than", "so": {"so": 3, "mau": 0.25}}, {"ma": "tang_hinh", "so": {"lau": 45, "nhip": 220}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Lông Ưng Ba Sắc", "Trứng Đá Lôi"],
+ "y_tuong": "Nó ném sấm xuống đúng chỗ bạn đứng, thấy vòng tia điện thì bước ra rồi bắn trả. Còn nửa máu nó tách thêm ba bóng con cũng biết ném: hạ bóng con trước cho sấm thưa bớt.",
+ "diem_yeu": "Đứng ngay dưới bụng thì nó không ném được. Bóng con máu mỏng, đang mờ mà trúng tên là hiện nguyên hình.",
+ "noi_gap": "Lượn trên các mỏm cao của miền Bầu Trời."
+}

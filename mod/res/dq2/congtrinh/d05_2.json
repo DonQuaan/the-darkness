@@ -1,0 +1,42 @@
+{
+ "ma": "d05_2",
+ "ten": "Vương Miện Rơi Ngửa",
+ "mat_bang": "d05",
+ "bien_the": 2,
+ "vung": "the_end",
+ "kieu": "di_tich",
+ "tham_so": {
+  "huong": "ngua",
+  "con": "nguyen",
+  "mu": "gai",
+  "chim": 4,
+  "a": 11,
+  "b": 13,
+  "c": 11
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_the_end_khien_guong",
+  "q_the_end_linh_gac_cong",
+  "q_the_end_vo_ma_tach"
+ ],
+ "viec": "Thắp năm ngọn đèn dưới lớp đá mặt tượng, mở đầu bằng ngọn được gọi tên. Mỗi ngọn cháy đúng cho biết ngọn kế cách bao xa, về phía nào.",
+ "su": "Mắt tượng mở lên bầu trời trống. Bên trong, năm chiếc đèn đặt quanh một bàn cờ bỏ dở, quân cờ xếp thành hàng chỉ từ đèn này sang đèn kia.",
+ "moc": {
+  "be": [
+   [20, 1, 12],
+   [16, 1, 26],
+   [26, 1, 21],
+   [14, 1, 18],
+   [23, 1, 27]
+  ],
+  "ruong": [
+   [26, 1, 14],
+   [20, 1, 19]
+  ],
+  "cua": [
+   [20, 1, 41]
+  ]
+ },
+ "kich_thuoc": [41, 24, 42]
+}

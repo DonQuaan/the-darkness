@@ -1,0 +1,22 @@
+{
+ "ma": "cay_te_tu_12",
+ "ten": "Ngọn Đèn Đầu Tiên",
+ "loai": "cay",
+ "vai": "te_tu",
+ "bac": 12,
+ "nhanh": "hop",
+ "he": "quang",
+ "nen": "nether_star",
+ "hinh": "arcananovum:stellar_core",
+ "danh": 36.8,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [
+  {"ma": "soi_sang", "so": {"he": 0.325, "lau": 165}},
+  {"ma": "nap_song", "so": {"can": 7, "he": 2.0, "dai": 12.0, "hoi": 33}},
+  {"ma": "hut_mau", "so": {"phan": 0.095, "tran": 3.25}}
+ ],
+ "mo_ta": ["Ngọn đèn cổ nhất, sáng từ thuở trời đất mới mở. Soi địch, hút sức rồi dồn thành sóng."],
+ "nguon": {"lo_ren": "cay_te_tu_11_a"}
+}

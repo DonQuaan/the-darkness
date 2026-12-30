@@ -1,0 +1,18 @@
+{
+ "ma": "q_rung_dam_mr_xac_dia_trau",
+ "ten": "Xác Đeo Đỉa Trâu",
+ "loai": "thu_dich",
+ "vung": "rung_dam",
+ "he": "huyet",
+ "than": "drowned",
+ "chi_so": {"mau": 32, "danh": 6, "danh_phep": false, "toc": 0.95, "co": 1.04},
+ "net": [{"ma": "manh_mua", "so": {"gay": 0.5, "hoi": 0.02}}, {"ma": "hut_mau", "so": {"phan": 0.7}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "8E2430"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "8E2430"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Đỉa Trâu Phơi Khô", "Mảnh Áo Tơi"],
+ "y_tuong": "Nó cắn trúng lúc nào cũng hút máu bạn; gặp mưa hay ngâm nước còn khoẻ hẳn, đòn nặng thêm một nửa và da tự liền. Đứng trên bờ dụ nó lên chỗ khô có mái che, giơ khiên đỡ rồi chém; lội xuống đánh tay đôi là thiệt.",
+ "diem_yeu": "Khô ráo thì nó hết tự liền da; đỡ được đòn thì nó không hút được giọt nào.",
+ "noi_gap": "Lạch nước tù và mép đầm, nhất là lúc trời đổ mưa."
+}

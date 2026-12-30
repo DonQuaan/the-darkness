@@ -1,0 +1,20 @@
+{
+ "ma": "dai_ngam_mo_vung",
+ "cc": "CC-126",
+ "ten": "Đài ngắm mở vùng",
+ "nhom": "Khám phá và công trình",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcDaiNgamMoVung",
+ "so": {
+  "cao": 12,
+  "o_khoi": 384,
+  "ban_kinh_chunk": 10,
+  "tran_gio": 4,
+  "thuong": 5,
+  "toi_da": 200,
+  "moi_lan_cong_trinh": 10,
+  "moi_lan_to": 6
+ },
+ "mo_ta": "Leo lên đỉnh cao ngoài trời ở vùng chưa mở rồi giơ ống nhòm, công trình và lồng quái quanh đó được ghi lên bản đồ chung của cả nhóm, người ngắm được Tro Canh.",
+ "cach_choi": "Leo lên đỉnh cao hơn mặt đất quanh đó ít nhất 12 khối, đứng ngoài trời và bấm chuột phải bằng ống nhòm. Xem toạ độ ở trang Đài ngắm mở vùng."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thiet_ve_07_a",
+ "ten": "Chiến Chuỳ Hồn Hoả",
+ "loai": "cay",
+ "vai": "thiet_ve",
+ "bac": 7,
+ "nhanh": "a",
+ "he": "loi",
+ "nen": "mace",
+ "hinh": "weaponsexpanded:diamond_warhammer",
+ "danh": 32.4,
+ "toc": 0.7,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "hat_tung", "so": {"luc": 0.87, "moi": 5}}, {"ma": "the_thu", "so": {"cua": 13, "he": 1.689, "hoi": 103}}],
+ "mo_ta": ["Chiến chuỳ netherite vang tiếng trống trận, cầm lên thấy nặng vai.", "Cứ vài nhát hất kẻ địch lên, và đúng nhịp bị đánh thì chặn lại đánh trả."],
+ "nguon": {"lo_ren": "cay_thiet_ve_06"}
+}

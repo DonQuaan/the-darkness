@@ -1,0 +1,22 @@
+{
+ "ma": "q_sa_mac_binh_dat_nung",
+ "ten": "Lính Vò Gốm",
+ "loai": "thu_dich",
+ "vung": "sa_mac",
+ "he": "tro",
+ "than": "skeleton",
+ "chi_so": {"mau": 30, "danh": 7, "danh_phep": false, "toc": 1.18, "co": 1.06},
+ "net": [
+  {"ma": "nem_vat", "so": {"tam": 12, "st": 5, "nhip": 80}},
+  {"ma": "giu_khoang_cach", "so": {"tu": 5, "den": 12}},
+  {"ma": "no_khi_chet", "so": {"ban_kinh": 3, "st": 8, "cho": 24}}
+ ],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "B5793C"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mảnh Gốm Cổ", "Dầu Đèn Đặc"],
+ "y_tuong": "Nó giữ khoảng cách và ném vật từ xa; khi gục nó nổ tung, nên kết liễu rồi lùi ngay mới tránh được vụ nổ.",
+ "diem_yeu": "Áp sát được là nó không giữ được khoảng cách, cũng không kịp ném vật từ xa.",
+ "noi_gap": "Kho và hành lang đền cát, đi lẻ hoặc đôi."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thuong_ky_05",
+ "ten": "Giáo Lửa Rèn",
+ "loai": "cay",
+ "vai": "thuong_ky",
+ "bac": 5,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "golden_spear",
+ "hinh": "weaponmod:spear.gold",
+ "danh": 14.9,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "lao_chem", "so": {"xa": 6.159, "he": 1.118, "hoi": 171}}],
+ "mo_ta": ["Lưỡi vàng bóng ánh lửa lò, mỗi nhát đâm kéo theo tia sáng như lò vừa mở."],
+ "nguon": {"lo_ren": "cay_thuong_ky_04"}
+}

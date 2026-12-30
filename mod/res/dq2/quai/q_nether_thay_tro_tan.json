@@ -1,0 +1,22 @@
+{
+ "ma": "q_nether_thay_tro_tan",
+ "ten": "Thầy Tro Tàn",
+ "loai": "tinh_anh",
+ "vung": "nether",
+ "he": "tich",
+ "than": "evoker",
+ "chi_so": {"mau": 84, "danh": 11, "danh_phep": true, "toc": 0.9, "co": 1.25},
+ "net": [
+  {"ma": "chua_ban", "so": {"ban_kinh": 8, "hoi": 0.06, "nhip": 100}},
+  {"ma": "dung_tuong", "so": {"dai": 4, "lau": 120, "nhip": 240}},
+  {"ma": "phan_than", "so": {"so": 2, "mau": 0.4}}
+ ],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "3B2A4F"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "5A3E7A"}},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Than Linh Hồn", "Cuộn Chú Cháy Dở"],
+ "y_tuong": "Nó dựng tường tạm chắn đường và chữa cho đồng loại bị thương gần đó. Còn nửa máu nó tách thêm hai bản nhỏ; phá tường, dọn bản nhỏ rồi dồn đòn vào thân chính.",
+ "diem_yeu": "Khi không còn đồng loại gần đó thì nó không còn ai để chữa.",
+ "noi_gap": "Thung lũng linh hồn, bên tế đàn sụp chỉ sáng lên khi trời ở thế giới trên vào đêm."
+}

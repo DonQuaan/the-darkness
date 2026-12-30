@@ -1,0 +1,11 @@
+{
+ "ma": "ky_uc_tran_danh",
+ "cc": "CC-079",
+ "ten": "Ký ức trận đánh",
+ "nhom": "Boss",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcKyUcTranDanh",
+ "so": { "mau": 0.5, "st": 1, "nga": 3, "giay": 600, "tam": 48, "hoi": 600, "tranh_nha": 32 },
+ "mo_ta": "Gọi bóng một boss mình đã hạ, nửa máu nhưng đòn đau y như thật, vào thẳng giai đoạn muốn tập. Không có thưởng. Ngã thì đứng dậy ngay, ngã ba lần thì bóng tan. Sổ nhớ số đòn dính ít nhất với từng boss.",
+ "cach_choi": "Ra bãi trống xa nhà, chọn boss và giai đoạn còn hay chết rồi tập né. Muốn có kỷ lục thì đánh một mình từ giai đoạn 1 và không ngã lần nào. Chỉ trong vòng 48 khối quanh chỗ gọi mới được dựng dậy, và rơi vào hư không thì vẫn mất mạng."
+}

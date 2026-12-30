@@ -1,0 +1,17 @@
+{
+ "ma": "bia_loi_nguoi_di_truoc",
+ "cc": "CC-124",
+ "ten": "Bia lời người đi trước",
+ "nhom": "Khám phá và công trình",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcBiaLoiNguoiDiTruoc",
+ "so": {
+  "tran_gio": 3,
+  "moi_noi": 6,
+  "tong": 300,
+  "tam_doc": 6,
+  "tam_thay": 24
+ },
+ "mo_ta": "Đứng trong công trình thì dựng được bia ngắn ghép từ hai mảnh câu có sẵn. Người đến sau thấy đốm sáng, lại gần thì đọc được lời và có thể cảm ơn người dựng.",
+ "cach_choi": "Vào một công trình, mở trang Bia lời người đi trước trong Sổ Thắp Đêm, chọn hai mảnh câu rồi bấm Dựng bia. Thấy đốm sáng trắng thì lại gần để đọc."
+}

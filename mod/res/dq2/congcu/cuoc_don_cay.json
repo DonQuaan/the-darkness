@@ -1,0 +1,14 @@
+{
+ "ma": "cuoc_don_cay",
+ "ten": "Cuốc Đốn Cây",
+ "loai": "congcu",
+ "bac": 5,
+ "he": "quang",
+ "nen": "iron_pickaxe",
+ "hinh": "",
+ "toc_dao": 8,
+ "ben": 1500,
+ "dong": [{"ma": "chat_cay", "so": {}}],
+ "mo_ta": ["Chặt khúc gốc của cây còn tán lá là cả cây đổ; ngồi thì chặt một khúc.", "Cột gỗ, nhà gỗ hay thân khô trụi lá thì cuốc không đụng tới."],
+ "nguon": {"congtrinh": "o09"}
+}

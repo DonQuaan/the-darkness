@@ -1,0 +1,14 @@
+{
+ "ma": "cuocdat_do_thu",
+ "ten": "Cuốc Dỗ Thú",
+ "loai": "congcu",
+ "bac": 11,
+ "he": "loi",
+ "nen": "netherite_hoe",
+ "hinh": "",
+ "toc_dao": 12,
+ "ben": 4300,
+ "dong": [{"ma": "thuan_thu", "so": {}}, {"ma": "soi_quai", "so": {}}],
+ "mo_ta": ["Chuột phải vào khoảng trống để gọi thú của mình về và dỗ thú hoang gần đó đi theo.", "Ngồi rồi chuột phải vào khoảng trống để soi quái quanh mình, thấy cả sau tường."],
+ "nguon": {"boss": "long_dat_loi_dong"}
+}

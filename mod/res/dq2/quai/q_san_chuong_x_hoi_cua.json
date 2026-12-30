@@ -1,0 +1,18 @@
+{
+ "ma": "q_san_chuong_x_hoi_cua",
+ "ten": "Kẻ Hôi Của",
+ "loai": "thu_dich",
+ "vung": "san_chuong",
+ "he": "trieu",
+ "than": "piglin",
+ "chi_so": {"mau": 24, "danh": 4, "danh_phep": false, "toc": 1.2, "co": 0.9},
+ "net": [{"ma": "cap_do", "so": {"so": 2, "toc": 0.4}}, {"ma": "tang_hinh", "so": {"lau": 50, "nhip": 160}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "4A3B2A"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Túi Vải Thủng", "Đồng Xu Móp"],
+ "y_tuong": "Nó mờ đi để lẻn tới rồi rình túi, đòn trúng lúc đang rình là mất nguyên liệu và nó bỏ chạy. Bạn phải chọn: bỏ chỗ đang giữ để đuổi theo lấy lại gấp đôi, hay ở lại và chịu mất.",
+ "diem_yeu": "Đánh trúng là nó hiện hình ngay; hạ được nó thì đòi lại gấp đôi phần bị cướp.",
+ "noi_gap": "Rìa Sân Chuông, chỗ đồ rơi vãi sau mỗi đợt đánh."
+}

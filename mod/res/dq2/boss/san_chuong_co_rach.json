@@ -1,0 +1,88 @@
+{
+ "ma": "san_chuong_co_rach",
+ "ten": "Kẻ Vác Cờ Rách",
+ "danh_hieu": "Hồn Của Đạo Quân Bại Trận",
+ "hang": "A",
+ "vung": "san_chuong",
+ "he": "huyet",
+ "than": "wither_skeleton",
+ "kieu": "BO",
+ "chi_so": {"mau": 2470, "giap": 12, "chem": 10, "chem_phep": false, "toc_do": 0.29, "co": 2.0, "so_gd": 2, "nghi": 36},
+ "nhip": "don_dap",
+ "rgb": "D32F2F",
+ "thanh": "RED",
+ "mac": {
+  "HEAD": {"mon": "red_banner"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "8E2A2A"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "5A2020"},
+  "MAINHAND": {"mon": "golden_spear"}
+ },
+ "trang_suc": [
+  {"khoi": "red_wool", "lech": 1.05, "cao": -0.7, "co": 0.3},
+  {"khoi": "gray_wool", "lech": 1.05, "cao": -1.6, "co": 0.22},
+  {"khoi": "red_wool", "lech": 1.05, "cao": -2.5, "co": 0.18}
+ ],
+ "chieu": [
+  {"ten": "Quét Cán Cờ", "modun": "song", "gd": 1, "di": false, "st": 9.0, "so": {"tam": 14, "toc": 0.65}, "dau_hieu": "cán cờ hạ ngang đầu gối, kéo lê toé lửa sắt"},
+  {"ten": "Đâm Mũi Cờ", "modun": "do_khien", "gd": 1, "di": false, "st": 13.0, "so": {"nhat": 1, "cua": 8}, "dau_hieu": "mũi cờ chĩa thẳng, người vác khựng lại một nhịp"},
+  {
+   "ten": "Phất Cờ Gọi Hồn",
+   "modun": "moc_no",
+   "gd": 1,
+   "di": true,
+   "st": 11.5,
+   "so": {"so": 3, "ban_kinh": 3.5, "han": 110},
+   "dau_hieu": "cán cờ nện xuống đất, mồi nổ của đạo quân cũ bật lên đếm ngược"
+  },
+  {
+   "ten": "Vải Cờ Trùm Mắt",
+   "modun": "quay_mat",
+   "gd": 2,
+   "di": false,
+   "st": 11.0,
+   "so": {"goc": 55, "lau": 24},
+   "dau_hieu": "lá cờ xoè rộng, một con mắt lớn mở dần trên đầu người vác"
+  },
+  {
+   "ten": "Đoàn Quân Cũ",
+   "modun": "tia_thang",
+   "gd": 2,
+   "di": false,
+   "st": 11.0,
+   "so": {"so": 5, "dai": 22, "rong": 1, "xoe": 32},
+   "dau_hieu": "dấu chân xám hiện thành từng dải thẳng trên sân"
+  },
+  {
+   "ten": "Cờ Đòi Chủ",
+   "modun": "tia_xoay",
+   "gd": 2,
+   "di": true,
+   "st": 7.0,
+   "so": {"so": 1, "dai": 16, "lau": 90, "do": 2.6},
+   "dau_hieu": "một sợi khói đỏ dài tuột khỏi cán cờ và quét quanh sân"
+  },
+  {
+   "ten": "Cờ Rách Tả Tơi",
+   "ghep": ["vung", "ban_loat"],
+   "cach_tick": 30,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11.0,
+   "so": {},
+   "dau_hieu": "hắn giật toạc vải cờ, bụi đỏ loang dưới chân và những mảnh vải rít trong gió"
+  }
+ ],
+ "cach_pha": [{"ma": "lo_loi", "so": {"mo": 120, "st": 0.02, "choang": 80}, "loi": "Lõi buộc cờ sau lưng hắn sáng lên. Vòng ra sau mà chém cho đủ đau, hắn ngã khuỵu."}],
+ "luat_san": [{"ma": "gio_thoi", "so": {"nhip": 320, "luc": 0.03}}],
+ "loi": {
+  "ra_mat": ["Cờ rách rồi, nhưng chưa đổ.", "Anh em ta nằm đâu đó dưới sân này. Bước khẽ thôi.", "Không ai ra lệnh lui, nên ta vẫn đứng đây."],
+  "doi_pha": ["Nghe không? Đạo quân cũ đang bước theo ta.", "Tấm vải này che mắt được cả người sống đấy."],
+  "thua": ["Lui quân... cuối cùng cũng có người hô hai chữ ấy.", "Giữ hộ ta mảnh vải. Tên thêu trên đó ta không đọc nổi nữa."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Mảnh Cờ Vô Danh",
+ "y_tuong": "Người lính cuối của đạo quân bại trận vẫn vác lá cờ rách: quét cán cờ, xoè vải che mắt, gài mồi nổ cũ. Chỗ buộc cờ sau lưng là chỗ yếu của hắn.",
+ "noi_gap": "Sân boss vùng Sân Chuông trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Lúc lõi sau lưng sáng thì vòng ra sau mà chém, còn khi con mắt lớn mở trên đầu hắn thì quay mặt đi."
+}

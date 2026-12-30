@@ -1,0 +1,18 @@
+{
+ "ma": "q_nghia_dia_mr_xac_doi_mo_moi",
+ "ten": "Xác Đội Mộ Mới",
+ "loai": "thu_dich",
+ "vung": "nghia_dia",
+ "he": "gai",
+ "than": "zombie",
+ "chi_so": {"mau": 28, "danh": 5, "danh_phep": false, "toc": 0.95, "co": 1.02},
+ "net": [{"ma": "don_tho", "so": {"nhip": 170, "tam": 10}}, {"ma": "de_vung", "so": {"ban_kinh": 1.8, "st": 2, "lau": 70}}],
+ "mac": {"HEAD": {"mon": "coarse_dirt"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "C29A64"}},
+ "do_hiem": "thuong",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Nắm Đất Mộ Còn Tơi"],
+ "y_tuong": "Đất cạnh bạn bỗng tung bụi là nó đang chui tới, và nó thích trồi lên ngay sau lưng. Bước khỏi đám bụi rồi xoay người đón nó, đừng lùi vào mấy vũng độc nó rớt lại dọc đường.",
+ "diem_yeu": "Vừa ngoi lên nó đứng sững chừng nửa giây, đủ cho một nhát chắc tay.",
+ "noi_gap": "Trong nghĩa địa, giữa những nấm mộ đất còn mới, sau khi trời tối."
+}

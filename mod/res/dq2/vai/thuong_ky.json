@@ -1,0 +1,33 @@
+{
+ "ma": "thuong_ky",
+ "ten": "Thương Kỵ",
+ "nhom": "công và thủ, cơ động",
+ "lop": "dq2vai.VaiThuongKy",
+ "y": "Vào, đâm, ra. Giữ con quái ở đúng đầu mũi giáo, và lao vào cắt ngang đúng lúc boss đang niệm chiêu.",
+ "gay": 1.18,
+ "chiu": 0.92,
+ "ban_cong": 0.03,
+ "ban_song": 0.02,
+ "mot_minh": { "gay": 1.03, "chiu": 0.96 },
+ "tay_phu": "khiên hoặc để trống",
+ "nhanh": { "a": "Xung Phong", "b": "Vũ Phong" },
+ "noi_tai": { "ten": "Đúng Tầm", "mo_ta": "Tự tay đâm chém trúng ở khoảng 2,8 tới 4 khối thì mạnh thêm 12 %. Dí sát dưới 1,5 khối thì yếu đi 10 %." },
+ "chieu": [
+  { "ma": "dam_lao", "ten": "Đâm Lao", "nhanh": "a", "hoi": 240, "mo_ta": "Lao 8 khối, đâm xuyên mọi con chắn đường và làm quái thường choáng 1 giây, boss một phần tư giây. Cưỡi thú thì lao 14 khối. Trúng boss đang niệm chiêu ngắt được thì chiêu ấy đứt." },
+  { "ma": "vong_kich", "ten": "Vòng Kích", "nhanh": "b", "hoi": 220, "mo_ta": "Quét trọn một vòng 4,5 khối, đẩy quái lùi 3 khối và ghìm chân chúng 1,5 giây. Boss không bị đẩy, chỉ chậm chân trong chốc lát." }
+ ],
+ "tuyet_ky": { "ten": "Cột Sáng", "mo_ta": "Vọt lên 10 khối rồi cắm xuống, đánh 300 % vào mọi con trong 4 khối; đang bay thì không đòn nào làm bạn đau. Trước bậc VIII chỉ vọt 6 khối, đánh 200 % trong 3 khối." },
+ "vach": { "danh": 1, "bi_danh": 2 },
+ "loi_dung": [
+  { "ten": "Long Kỵ", "nhanh": "a", "do": "Ngựa hoặc thú cưỡi, phép Kỵ Sĩ và Xuyên Vân", "khi": "Sân phẳng, rộng, quái đứng thành hàng" },
+  { "ten": "Vũ Kích", "nhanh": "b", "do": "Đá rune vật lý, phép Vệt Trăng", "khi": "Quái ùa vào người bắn cung, cần giữ khoảng trống cho họ" },
+  { "ten": "Người Ngắt", "nhanh": "a", "do": "Đá rune tốc đánh, phép Xuyên Vân và Bước Hoa", "khi": "Gặp boss niệm chiêu nhiều" }
+ ],
+ "meo": [
+  "Đứng cách con quái chừng ba khối. Thấy tia sáng trắng loé ở chỗ trúng là đúng tầm, vạch tuyệt kỹ cũng đầy nhanh gấp ba. Thấy khói là đang dí quá sát.",
+  "Boss đang rảnh tay thì khoan lao. Tên chiêu hiện kèm chữ (ngắt được) thì lao ngay trước khi nó ra đòn, ngắt trúng là vạch nhảy thêm 25.",
+  "Đội có hai Thương Kỵ thì hẹn nhau chia lượt ngắt, đừng cùng lao một lúc.",
+  "Ngựa không lọt qua lối hẹp, xuống yên trước khi vào công trình.",
+  "Vạch đầy thì tìm chỗ thoáng trên đầu, ngước lên trời rồi bấm F."
+ ]
+}

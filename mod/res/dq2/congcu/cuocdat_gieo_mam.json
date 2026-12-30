@@ -1,0 +1,14 @@
+{
+ "ma": "cuocdat_gieo_mam",
+ "ten": "Cuốc Gieo Mầm",
+ "loai": "congcu",
+ "bac": 1,
+ "he": "tro",
+ "nen": "stone_hoe",
+ "hinh": "",
+ "toc_dao": 5,
+ "ben": 400,
+ "dong": [{"ma": "gat_trong", "so": {}}],
+ "mo_ta": ["Chuột phải vào cây đã chín: cuốc gặt rồi trồng lại ngay tại chỗ.", "Hợp ruộng nhỏ ở đầu game, đi một vòng là gặt xong."],
+ "nguon": {"lo_ren": ""}
+}

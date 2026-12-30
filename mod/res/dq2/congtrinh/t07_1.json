@@ -1,0 +1,40 @@
+{
+ "ma": "t07_1",
+ "ten": "Bến Rễ Đầu Đinh",
+ "mat_bang": "t07",
+ "bien_the": 1,
+ "vung": "rung_dam",
+ "kieu": "o_quai",
+ "tham_so": {
+  "so_do": "T",
+  "kho": 2,
+  "cao_san": 3,
+  "cao_thap": 13
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_rung_dam_vo_cay_muc",
+  "q_rung_dam_dia_khong_lo",
+  "q_rung_dam_tay_chim_bun",
+  "q_rung_dam_cua_gong"
+ ],
+ "viec": "Đứng trên cầu tàu đánh lui ba lượt quái đầm lầy kéo lên từ bùn, lượt cuối có một con tinh anh dẫn đầu.",
+ "su": "Trong kho đầu cầu còn treo áo tơi ướt và một nồi cơm đậy nắp cẩn thận. Sợi dây neo bị cắt ngang, đầu kia không còn thuyền nào.",
+ "moc": {
+  "be": [
+   [16, 5, 8],
+   [31, 5, 8],
+   [23, 5, 19]
+  ],
+  "ruong": [
+   [3, 5, 7],
+   [42, 5, 7],
+   [29, 5, 28]
+  ],
+  "cua": [
+   [23, 2, 45]
+  ]
+ },
+ "kich_thuoc": [46, 19, 46],
+ "chim": 1
+}

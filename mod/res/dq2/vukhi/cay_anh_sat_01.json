@@ -1,0 +1,18 @@
+{
+ "ma": "cay_anh_sat_01",
+ "ten": "Dao Tro Nguội",
+ "loai": "cay",
+ "vai": "anh_sat",
+ "bac": 1,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "stone_sword",
+ "hinh": "weaponmod:knife.stone",
+ "danh": 3.4,
+ "toc": 2.4,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dam_lung", "so": {"he": 0.475}}],
+ "mo_ta": ["Con dao đá mòn, cầm lâu thì lòng bàn tay đau, nhưng dễ giấu trong tay áo."],
+ "nguon": {"lo_ren": ""}
+}

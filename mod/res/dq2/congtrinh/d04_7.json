@@ -1,0 +1,48 @@
+{
+ "ma": "d04_7",
+ "ten": "Gò Tướng Và Lính Hầu",
+ "mat_bang": "d04",
+ "bien_the": 7,
+ "vung": "nghia_dia",
+ "kieu": "o_quai",
+ "tham_so": {
+  "hinh": "cum",
+  "me": "doc",
+  "co": 12,
+  "cao": 19,
+  "phong": [-1, -1],
+  "phong_co": 2,
+  "sap": [
+   "west",
+   1
+  ],
+  "so_be": 3,
+  "so_bia": 0,
+  "ruong": 2,
+  "hang": 2,
+  "phu": "mai"
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_nghia_dia_linh_xep_thuan",
+  "q_nghia_dia_muon_xuong",
+  "q_nghia_dia_diem_binh"
+ ],
+ "viec": "Vào mộ thất sẽ đánh thức đám lính giữ mộ: trụ qua ba đợt, đợt cuối có một kẻ tinh nhuệ dẫn đầu.",
+ "su": "Năm nấm mộ nhỏ quây quanh một gò nhọn, trên nấm nào cũng dựng đá quay mặt vào giữa. Những đôi giày lính xếp ngay ngắn trước cửa, còn ngôi mộ ở giữa không có lấy một chữ tên.",
+ "moc": {
+  "be": [
+   [19, 1, 22],
+   [21, 1, 21],
+   [17, 1, 21]
+  ],
+  "ruong": [
+   [17, 1, 19],
+   [23, 1, 13]
+  ],
+  "cua": [
+   [20, 1, 34]
+  ]
+ },
+ "kich_thuoc": [42, 27, 35]
+}

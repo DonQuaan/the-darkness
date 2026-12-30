@@ -1,0 +1,13 @@
+{
+ "ma": "san_thu_hep",
+ "ten": "Sân Thu Hẹp",
+ "lop": "dqboss.LsSanThuHep",
+ "so": {
+  "con": {
+   "mac": 0.65,
+   "tu": 0.6,
+   "den": 0.85
+  }
+ },
+ "mo_ta": "Vành đỏ khép dần theo giai đoạn, đứng ngoài thì mất máu."
+}

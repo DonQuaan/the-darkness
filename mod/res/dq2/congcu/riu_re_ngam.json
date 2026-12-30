@@ -1,0 +1,14 @@
+{
+ "ma": "riu_re_ngam",
+ "ten": "Rìu Rễ Ngầm",
+ "loai": "congcu",
+ "bac": 11,
+ "he": "huyet",
+ "nen": "netherite_axe",
+ "hinh": "",
+ "toc_dao": 12,
+ "ben": 4200,
+ "dong": [{"ma": "chat_cay", "so": {"toi_da": 80}}, {"ma": "cau_tam", "so": {"dai": 8, "lau": 240, "hoi": 200}}],
+ "mo_ta": ["Chặt gốc một cây còn tán lá là cả cây đổ xuống.", "Chuột phải vào khoảng trống để trải cầu sáng về phía trước, cầu tự tan sau một lúc."],
+ "nguon": {"congtrinh": "n05"}
+}

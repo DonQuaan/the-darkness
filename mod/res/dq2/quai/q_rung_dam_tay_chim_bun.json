@@ -1,0 +1,18 @@
+{
+ "ma": "q_rung_dam_tay_chim_bun",
+ "ten": "Thuỷ Thủ Chìm Phà",
+ "loai": "thu_dich",
+ "vung": "rung_dam",
+ "he": "trieu",
+ "than": "drowned",
+ "chi_so": {"mau": 36, "danh": 7, "danh_phep": false, "toc": 1.04, "co": 0.98},
+ "net": [{"ma": "nem_vat", "so": {"tam": 10, "st": 4, "nhip": 100}}, {"ma": "manh_mua", "so": {"gay": 0.3, "hoi": 0.02}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "3E6B63"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Neo Gỉ", "Dây Thừng Mục"],
+ "y_tuong": "Nó ném neo từ dưới nước lên theo đường cong; trời mưa hay đứng dưới nước thì nó đánh mạnh và hồi máu, nên đánh lúc trời quang sẽ dễ hơn.",
+ "diem_yeu": "Đứng sau gốc cây thì đường neo cong lệch hướng, lúc đó tiến lên đánh được ngay.",
+ "noi_gap": "Lạch nước sâu trong rừng ngập mặn."
+}

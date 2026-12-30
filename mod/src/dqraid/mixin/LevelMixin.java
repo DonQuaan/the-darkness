@@ -1,5 +1,6 @@
 package dqraid.mixin;
 
+import dq2nen.KhoiTam;
 import dqraid.Chan;
 import dqraid.DqRaid;
 import net.minecraft.core.BlockPos;
@@ -15,6 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class LevelMixin {
 	@Inject(method = "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z", at = @At("HEAD"), cancellable = true)
 	private void dqraid$dat(BlockPos p, BlockState s, int co, int sau, CallbackInfoReturnable<Boolean> c) {
+		if (KhoiTam.dangTra()) return; // trả khối tạm của 2.0 về như cũ
 		Level w = (Level) (Object) this;
 		if (!w.isClientSide() && (Chan.chanKhoi() || DqRaid.khoa(w, p))) c.setReturnValue(false);
 	}

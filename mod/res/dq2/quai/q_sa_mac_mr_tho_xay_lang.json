@@ -1,0 +1,18 @@
+{
+ "ma": "q_sa_mac_mr_tho_xay_lang",
+ "ten": "Thợ Xây Lăng Mù",
+ "loai": "thu_dich",
+ "vung": "sa_mac",
+ "he": "tro",
+ "than": "zombie_villager",
+ "chi_so": {"mau": 32, "danh": 5, "danh_phep": false, "toc": 0.9, "co": 1.08},
+ "net": [{"ma": "dung_tuong", "so": {"dai": 5, "lau": 130, "nhip": 180}}, {"ma": "nem_vat", "so": {"tam": 13, "st": 6, "nhip": 90}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "E9E4D4"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "9A4A32"}, "MAINHAND": {"mon": "brick"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Bay Xây Mẻ", "Gạch Lăng Vỡ"],
+ "y_tuong": "Thấy hàng đốm lửa hiện sau lưng thì lách ngang, tường sắp mọc đúng chỗ đó để bạn hết đường lùi mà hứng gạch. Cứ xông thẳng tới: vào sát là ông hết xây, hết ném. Lỡ bị chắn thì đục hai ô chồng nhau mà qua, đừng trèo vì tường nung bỏng chân.",
+ "diem_yeu": "Đứng cách ông dưới ba bước là ông chỉ còn đấm tay; ông gục thì tường sụp theo.",
+ "noi_gap": "Công trường bỏ dở quanh các lăng cát."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_the_end_mr_mot_da_no",
+ "ten": "Mọt Đá Ngậm Sáng",
+ "loai": "thu_dich",
+ "vung": "the_end",
+ "he": "quang",
+ "than": "silverfish",
+ "chi_so": {"mau": 24, "danh": 5, "danh_phep": false, "toc": 1.15, "co": 1.45},
+ "net": [{"ma": "don_tho", "so": {"nhip": 160, "tam": 10}}, {"ma": "no_khi_chet", "so": {"ban_kinh": 3, "st": 8, "cho": 28}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vỏ Mọt Phát Quang", "Sỏi Tím Rỗng"],
+ "y_tuong": "Nó lặn xuống đá rồi trồi lên ngay sau lưng, chết thì cái bụng sáng nổ tung. Thấy bụi bốc ở chỗ trống thì quay sang đón đầu, chém lúc nó vừa ló, xong nhát cuối là lùi quá ba khối.",
+ "diem_yeu": "Vừa trồi lên nó đứng sững chừng nửa giây. Sức nổ không xuyên qua đá, nấp sau một khối là thoát.",
+ "noi_gap": "Nền đá nhạt rải rác trên đảo ngoài."
+}

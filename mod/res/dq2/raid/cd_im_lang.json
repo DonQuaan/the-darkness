@@ -1,0 +1,8 @@
+{
+ "ma": "cd_im_lang",
+ "ten": "Đi Nhẹ Đánh Khẽ",
+ "kieu": "chien_dich",
+ "mo_ta": "Tiếng va chạm gọi thêm quái. Đánh dồn dập thì thanh ồn đầy rất nhanh; chọn đòn nặng, đánh lúc cúi người, ngừng tay cho lắng rồi đánh tiếp thì cả bầy ngủ gục.",
+ "luat": "Mỗi đòn gây ồn, đầy thanh thì quái kéo thêm; vẫn đánh mà giữ thanh thấp đủ lâu là thắng đợt.",
+ "so": {"moi_don": 5, "chia": 0.5, "cui": 0.5, "tan": 8, "tre": 1.2, "vach": 35, "giu": 40, "nhip_danh": 8, "goi": 2, "toi_da": 4, "sau_goi": 45, "hong": 3, "phat": 1.12}
+}

@@ -1,0 +1,128 @@
+{
+ "ma": "the_end_van_duc",
+ "ten": "Vạn Dực Triều",
+ "danh_hieu": "Cơn Thuỷ Triều Có Cánh",
+ "hang": "A",
+ "vung": "the_end",
+ "he": "trieu",
+ "than": "phantom",
+ "kieu": "BAY",
+ "chi_so": {"mau": 2410, "giap": 13, "chem": 11, "chem_phep": false, "toc_do": 0.32, "co": 3.4, "so_gd": 3, "nghi": 44},
+ "nhip": "du_kich",
+ "rgb": "B8C7D9",
+ "thanh": "WHITE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "gold_block", "lech": 2.7, "cao": 0.1, "co": 0.6},
+  {"khoi": "light_gray_wool", "lech": 3.3, "cao": 0.5, "co": 0.85},
+  {"khoi": "white_wool", "lech": 2.1, "cao": -0.7, "co": 0.65},
+  {"khoi": "gold_block", "lech": 2.7, "cao": 0.1, "co": 0.6},
+  {"khoi": "light_gray_wool", "lech": 3.3, "cao": 0.5, "co": 0.85},
+  {"khoi": "white_wool", "lech": 2.1, "cao": -0.7, "co": 0.65},
+  {"khoi": "gold_block", "lech": 2.7, "cao": 0.1, "co": 0.6},
+  {"khoi": "light_gray_wool", "lech": 3.3, "cao": 0.5, "co": 0.85},
+  {"khoi": "white_wool", "lech": 2.1, "cao": -0.7, "co": 0.65},
+  {"khoi": "dragon_egg", "lech": 0.1, "cao": 0.1, "co": 0.9}
+ ],
+ "chieu": [
+  {
+   "ten": "Đàn Cánh Đuổi",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"so": 5, "toc": 0.4, "song": 100},
+   "bao": 28,
+   "dau_hieu": "năm khối biếc tách khỏi bầy, xoay quanh thân nó theo tiếng tích cao dần, vòng tròn khép dưới chân người sắp bị đuổi"
+  },
+  {
+   "ten": "Long Hình Giáng",
+   "modun": "bo_nhao",
+   "gd": 1,
+   "di": false,
+   "st": 13,
+   "so": {"lan": 1, "ban_kinh": 4.5, "dau_dat": 80},
+   "bao": 34,
+   "dau_hieu": "cả bầy vút lên cao, bóng của nó đuổi theo chân một người, tới khi bóng khoá lại và hoá đỏ thì nó bổ thẳng xuống đó"
+  },
+  {
+   "ten": "Tường Cánh",
+   "modun": "ban_loat",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"so": 9, "toc": 0.6, "dot": 2, "xoe": 110},
+   "bao": 38,
+   "rgb": "B8C7D9",
+   "dau_hieu": "chín đường bay kẻ sẵn xoè rộng như bức tường, lớp thứ hai lệch nửa bước nên khe hở đổi chỗ"
+  },
+  {
+   "ten": "Nhập Bầy",
+   "modun": "guong_nguoi",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"lau": 120, "ban_kinh": 3, "keo": 0.25},
+   "bao": 36,
+   "dau_hieu": "một cái bóng mang màu riêng của bạn hiện ở phía bên kia sân, chép từng bước chân, cạnh nó là vòng tròn đang kéo nó vào"
+  },
+  {
+   "ten": "Lồng Chim",
+   "modun": "day_troi",
+   "gd": 2,
+   "di": true,
+   "st": 6,
+   "so": {"so": 2, "mau": 3, "lau": 80},
+   "bao": 30,
+   "rgb": "FF9E5E",
+   "dau_hieu": "vòng mắt xích bay quanh chân hai người rồi khép dần như cửa lồng"
+  },
+  {
+   "ten": "Tách Đàn",
+   "modun": "he_khien",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "lau": 260},
+   "bao": 46,
+   "dau_hieu": "ba trận pháp sáng lên quanh bầy, từ đó sắp bước ra những kẻ giữ đàn đội mũ vàng, thân phát sáng"
+  },
+  {
+   "ten": "Mắt Trời",
+   "ghep": ["an_toan", "quay_mat"],
+   "cach_tick": 70,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 13,
+   "rgb": "FFE9B0",
+   "dau_hieu": "vài vòng sáng hiện trên sàn, nổ xong thì một con mắt lớn hé dần phía trên bầy"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "lo_loi",
+   "so": {"mo": 120, "st": 0.02, "choang": 100},
+   "loi": "Trứng Mẹ nằm trong cái lõi sau lưng bầy. Thấy lõi mở sáng thì vòng ra phía sau mà chém hoặc bắn, đủ mức là cả bầy gãy nhịp bay!"
+  }
+ ],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 5}}],
+ "loi": {
+  "ra_mat": [
+   "Một trăm bốn mươi bốn đôi cánh. Chúng ta chỉ có một ý nghĩ.",
+   "Kẻ lẻ kia, ngươi bay một mình từ bao giờ? Nghe đã thấy mỏi.",
+   "Chúng ta không vội. Bầy nào cũng có lúc rơi lại một con."
+  ],
+  "doi_pha": ["Khép lồng lại. Những đứa đội mũ vàng, ra đứng chắn cho mẹ.", "Chúng ta thưa đi rồi. Vậy thì mở mắt ra, nhìn cho kỹ từng kẻ lẻ."],
+  "thua": [
+   "Bầy tan chứ không thua. Các ngươi thắng xong là lại đi lẻ.",
+   "Trứng Mẹ còn ấm. Thôi đánh, chúng ta đưa con út đi xem trời.",
+   "Kẻ lẻ bay cùng chúng ta được một đoạn. Vậy là đủ."
+  ]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Lông Cánh Con Út",
+ "y_tuong": "Kẻ địch là một bầy rồng non bay chung thành một thân, lúc nào cũng tìm cách tách người chơi ra mà vây. Nó luôn hướng mặt về người bị nhắm, nên người chơi phải học cách rời chỗ đẹp trước mặt nó để vòng ra phía sau, nơi Trứng Mẹ lộ ra giữa hai nhịp cánh.",
+ "noi_gap": "Sân boss vùng Hư Vô: đốt đủ bốn bệ lửa, tới lượt thì cả bầy bay về kín sân",
+ "meo": "Nấp sau tường cho đàn cánh đuổi đâm vỡ, hạ hết hộ vệ đội mũ vàng, và khi lõi sáng mở thì vòng ra sau lưng bầy mà đánh."
+}

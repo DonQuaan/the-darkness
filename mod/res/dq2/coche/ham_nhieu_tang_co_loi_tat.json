@@ -1,0 +1,19 @@
+{
+ "ma": "ham_nhieu_tang_co_loi_tat",
+ "cc": "CC-115",
+ "ten": "Hầm nhiều tầng có lối tắt",
+ "nhom": "Khám phá và công trình",
+ "loai": "du_lieu",
+ "lop": "dq2coche.CcHamNhieuTangCoLoiTat",
+ "so": {
+  "it": 6,
+  "nhieu": 24,
+  "xa": 12,
+  "cua_so": 12000,
+  "cach": 200,
+  "giu": 8,
+  "tran": 6
+ },
+ "mo_ta": "Đi hết nhiều nhánh của một công trình ngầm thì chốt tự mở ở chỗ đang đứng. Từ cửa hầm, hoặc vừa chết trong hầm ấy, bấm trong Sổ Thắp Đêm để quay lại chốt.",
+ "cach_choi": "Đi sâu và khám phá nhiều nhánh trong công trình ngầm tới khi chốt mở. Lần sau đứng ở cửa hầm, hoặc vừa chết xong, mở Sổ Thắp Đêm và bấm Đi tắt để về chốt."
+}

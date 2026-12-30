@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_khoc_muon",
+ "ten": "Người Khóc Mướn",
+ "loai": "thu_dich",
+ "vung": "phe_tich",
+ "he": "tich",
+ "than": "witch",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": true, "toc": 1.04, "co": 1.14},
+ "net": [{"ma": "chua_ban", "so": {"ban_kinh": 8, "hoi": 0.05, "nhip": 80}}, {"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "3A2D4A"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Khăn Tang Bạc", "Nến Sáp Vàng"],
+ "y_tuong": "Nó chữa cho đồng bọn bị thương gần nhất và giữ khoảng cách; người chơi phải dồn nó ra khỏi đám đang được chữa.",
+ "diem_yeu": "Khi không còn ai bị thương gần đó, nó không hồi nữa và chỉ tự giữ khoảng cách.",
+ "noi_gap": "Đám mộ quây quanh nhà nguyện đổ"
+}

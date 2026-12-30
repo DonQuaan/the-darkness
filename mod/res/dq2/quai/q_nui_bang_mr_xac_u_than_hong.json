@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_mr_xac_u_than_hong",
+ "ten": "Xác Ủ Than Hồng",
+ "loai": "thu_dich",
+ "vung": "nui_bang",
+ "he": "tro",
+ "than": "zombie",
+ "chi_so": {"mau": 28, "danh": 5, "danh_phep": false, "toc": 1.0, "co": 1.06},
+ "net": [{"ma": "manh_dem", "so": {"gay": 0.55, "toc": 0.25}}, {"ma": "no_khi_chet", "so": {"ban_kinh": 3.5, "st": 10, "cho": 26}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "4A2A1A"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "D4581A"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Than Ủ Trong Áo", "Lò Sưởi Tay Méo"],
+ "y_tuong": "Đêm xuống, cái xác áo cam này nhanh và dữ hẳn lên, hạ nó lúc trời sáng là nhàn nhất. Nhát kết liễu xong đừng đứng lại nhặt đồ: chạy khỏi vòng đỏ hoặc nấp sau tảng đá.",
+ "diem_yeu": "Ban ngày nó chậm và nhẹ tay. Xác nhấp nháy đủ lâu để kịp chạy ra.",
+ "noi_gap": "Trại đốt lửa cũ bị tuyết lấp một nửa."
+}

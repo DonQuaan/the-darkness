@@ -1,0 +1,11 @@
+{
+ "ma": "nhiem_vu_chia_phan_bat",
+ "cc": "CC-161",
+ "ten": "Nhiệm vụ chia phần bắt buộc",
+ "nhom": "Đồng đội và hội nhóm",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcNhiemVuChiaPhanBat",
+ "so": { "cach": 48, "tam": 5, "giay": 60, "tran_gio": 3, "thuong_dong_an": 3, "thuong_tro_canh": 20 },
+ "mo_ta": "Thắp hai ngọn đèn cách nhau gần trăm khối. Hai người thì mỗi người buộc lo một ngọn và thắp nhanh gấp ba; một mình thì thắp lần lượt, mỗi ngọn một phút. Xong việc được Đồng Ấn Cũ và Tro Canh, tối đa ba lần mỗi giờ chơi.",
+ "cach_choi": "Mở trang nhiệm vụ trong Sổ Thắp Đêm, bấm Nhận việc hoặc Làm cùng bạn, rồi đi tới hai cột sáng và đứng cạnh cho đến khi đèn cháy đủ. Chủ việc muốn đi riêng thì bấm Làm tiếp một mình."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_cuong_chien_12",
+ "ten": "Cơn Đói Của Tro",
+ "loai": "cay",
+ "vai": "cuong_chien",
+ "bac": 12,
+ "nhanh": "hop",
+ "he": "tro",
+ "nen": "netherite_axe",
+ "hinh": "arcananovum:nul_guardian_axe",
+ "danh": 40.1,
+ "toc": 1.1,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "cuong_mau", "so": {"he": 0.738}}, {"ma": "hut_mau", "so": {"phan": 0.095, "tran": 3.25}}, {"ma": "no_lan", "so": {"moi": 5, "he": 1.225, "ban_kinh": 3.875}}],
+ "mo_ta": ["Rìu đen rèn từ tro của những ngày đã tàn, càng đói máu càng chém đau.", "Hút máu, nổ lan và đánh đau theo máu thấp, giữ thế đến nhát cuối."],
+ "nguon": {"lo_ren": "cay_cuong_chien_11_a"}
+}

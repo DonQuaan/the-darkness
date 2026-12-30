@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_chon_cua",
+ "ten": "Kẻ Chôn Của",
+ "loai": "thu_dich",
+ "vung": "phe_tich",
+ "he": "gai",
+ "than": "husk",
+ "chi_so": {"mau": 32, "danh": 5, "danh_phep": false, "toc": 1.11, "co": 0.98},
+ "net": [{"ma": "don_tho", "so": {"nhip": 240, "tam": 6}}, {"ma": "giu_khoang_cach", "so": {"tu": 5, "den": 10}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "9C7A4E"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "8B6B3E"}},
+ "do_hiem": "thuong",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Đất Mộ", "Cán Xẻng Cũ"],
+ "y_tuong": "Nó chui xuống đất rồi trồi lên cạnh người chơi, đánh xong lại lùi ra và chui đi. Người chơi phải đứng yên chờ, rồi đánh ngay khi nó vừa trồi lên, lúc nó chưa kịp lùi.",
+ "diem_yeu": "Vừa trồi lên thì nó đứng khựng một nhịp, đánh ngay lúc đó là trúng.",
+ "noi_gap": "Nghĩa địa nền đất, ban đêm"
+}

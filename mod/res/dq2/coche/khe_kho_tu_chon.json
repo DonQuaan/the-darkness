@@ -1,0 +1,12 @@
+{
+ "ma": "khe_kho_tu_chon",
+ "cc": "CC-051",
+ "ten": "Khế khó tự chọn",
+ "nhom": "Quái và sinh thái",
+ "loai": "luat_moi",
+ "trong_he": "uyhiep",
+ "tep": "mod/src/dq2uyhiep/KheKho.java",
+ "so": {},
+ "mo_ta": "Tự đặt nấc khó từ 0 tới 5: quái đau và dai hơn với riêng bạn, đổi lại nguyên liệu rơi cho bạn nhiều hơn.",
+ "cach_choi": "Ở trang Uy Hiếp, bấm chọn nấc khi đã yên giao chiến 30 giây. Thử nấc 1 trước, thấy dễ thì nâng tiếp, gục nhiều thì hạ về 0. Đổi khế xong phải chơi thêm 10 phút mới nâng tiếp được, hạ thì lúc nào yên cũng được."
+}

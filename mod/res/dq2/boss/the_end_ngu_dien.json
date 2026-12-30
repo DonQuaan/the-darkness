@@ -1,0 +1,152 @@
+{
+ "ma": "the_end_ngu_dien",
+ "ten": "Ngũ Diện Thiên Long Mẫu",
+ "danh_hieu": "Mẹ Của Mọi Bầy Trời",
+ "hang": "S",
+ "vung": "the_end",
+ "he": "tro",
+ "than": "ghast",
+ "kieu": "BAY",
+ "chi_so": {"mau": 2460, "giap": 13, "chem": 12.5, "chem_phep": true, "toc_do": 0.22, "co": 2.4, "so_gd": 4, "nghi": 60},
+ "nhip": "doi_pha",
+ "rgb": "E6A23C",
+ "thanh": "YELLOW",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "magma_block", "lech": 4.9, "cao": 0.3, "co": 2.0},
+  {"khoi": "blue_ice", "lech": 4.9, "cao": 0.8, "co": 2.0},
+  {"khoi": "ochre_froglight", "lech": 4.9, "cao": 1.3, "co": 2.0},
+  {"khoi": "verdant_froglight", "lech": 4.9, "cao": 0.8, "co": 2.0},
+  {"khoi": "crying_obsidian", "lech": 4.9, "cao": 0.3, "co": 2.0}
+ ],
+ "chieu": [
+  {
+   "ten": "Ngũ Tức",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"so": 5, "dai": 26, "rong": 1.2, "xoe": 34},
+   "bao": 34,
+   "dau_hieu": "năm vệt lửa kẻ sẵn trên sàn xoè ra từ dưới bụng bà, vệt giữa chỉ đúng một người, giữa hai vệt có khe trống"
+  },
+  {
+   "ten": "Năm Cổ Cùng Giáng",
+   "modun": "bo_nhao",
+   "gd": 1,
+   "di": false,
+   "st": 12.5,
+   "so": {"lan": 1, "ban_kinh": 5, "dau_dat": 80},
+   "bao": 34,
+   "dau_hieu": "bà vút lên cao, bóng tròn trườn theo chân một người, bóng ngả đỏ và khựng lại là cả thân bà sắp giáng đúng chỗ ấy"
+  },
+  {
+   "ten": "Đầu Bắn Đầu",
+   "modun": "tra_dan",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"so": 2, "toc": 0.35, "mau_boss": 0.03},
+   "bao": 44,
+   "rgb": "FF7A3C",
+   "dau_hieu": "một quả cầu lửa phồng lên trước ngực bà, dây sáng nối tới người bị nhìn, rồi hai quả bay ra chậm rãi, quả trước quả sau"
+  },
+  {
+   "ten": "Mộng Vụ",
+   "modun": "vanh_khuyen",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"trong": 7, "ngoai": 20},
+   "bao": 56,
+   "rgb": "8FE3B0",
+   "dau_hieu": "vành sương xanh ngọc từ rìa sân khép dần vào, chỉ vòng trắng ngay dưới bụng bà là trong"
+  },
+  {
+   "ten": "Lôi Tử Gọi Đôi",
+   "modun": "bom_gan",
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "so": {"so": 2, "ban_kinh": 6},
+   "bao": 66,
+   "rgb": "FFE14D",
+   "dau_hieu": "khối nổ treo trên đầu người bị chọn, vòng vàng quanh chân họ kêu tích mỗi lúc một dồn, dưới bụng bà hiện một vòng xanh"
+  },
+  {
+   "ten": "Hư Vô Nuốt",
+   "ghep": ["trong_luc", "vung"],
+   "cach_tick": 80,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 13,
+   "rgb": "8E5BD6",
+   "dau_hieu": "ba ô tròn tím hiện trên sàn, mũi tên hạt trong ô chỉ xuống dưới, ô sập xong thì hai vũng tím loang ra dưới chân người"
+  },
+  {
+   "ten": "Trứng Sao Rơi",
+   "modun": "goi_linh",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 4, "song": 500},
+   "bao": 40,
+   "dau_hieu": "vài trận pháp tròn sáng lên quanh bà, mỗi trận sắp có một đứa con nuôi bước ra"
+  },
+  {
+   "ten": "Cánh Che Trời",
+   "modun": "cuong_phong",
+   "gd": 3,
+   "di": false,
+   "st": 9,
+   "so": {"lau": 90, "luc": 0.55},
+   "bao": 54,
+   "rgb": "8FD0FF",
+   "dau_hieu": "tiếng vỗ cánh dồn dập, ba dải băng kẻ dọc sân và mũi tên dưới chân chỉ hướng gió sắp thổi"
+  },
+  {
+   "ten": "Hợp Xướng",
+   "ghep": ["an_toan", "ban_loat"],
+   "cach_tick": 60,
+   "chu_ky": true,
+   "gd": 4,
+   "di": false,
+   "st": 14,
+   "rgb": "FF5C8A",
+   "dau_hieu": "vài vòng sáng hiện trên sàn, ngoài vòng sắp nổ hết, tiếng nổ vừa dứt thì đường đạn đã kẻ thành hình quạt"
+  }
+ ],
+ "cach_pha": [
+  {"ma": "tra_dan_du", "so": {"so": 3, "choang": 100}, "loi": "Đánh quả cầu lửa cho nó bay ngược về bà. Đủ ba quả là năm cái cổ rối vào nhau!"},
+  {
+   "ma": "khac_he",
+   "so": {"st": 0.04, "han": 280, "choang": 90},
+   "loi": "Bà khoác áo sáng thì đánh bằng món hệ Triều. Không có thì đợi bà nằm dưới đất, cầm món thường nhảy lên mà chém. Đủ phần trăm là áo vỡ!"
+  }
+ ],
+ "luat_san": [{"ma": "lang_troi", "so": {"so": 5, "toc": 0.03}}, {"ma": "cot_sup", "so": {"so": 5, "ben": 3}}],
+ "loi": {
+  "ra_mat": [
+   "Cúi thấp xuống, các con. Mẹ chưa cho ai đứng thẳng.",
+   "Các con thấy sao tắt dần không? Đó là mẹ vừa dang cánh.",
+   "Năm đứa của mẹ đang cãi nhau xem ai được chào khách trước.",
+   "Lại gần đây cho mẹ nhìn. Anh chị con đứa nào cũng từng nhỏ xíu như thế."
+  ],
+  "doi_pha": [
+   "Thôi cãi nhau, cả năm đứa. Để em sét với em út hư vô chào khách một lượt.",
+   "Bệ này chật quá. Mẹ quạt cánh một cái cho các con thấy trời rộng.",
+   "Dậy hết đi, cả năm đứa. Hát cho khách nghe bài mẹ dạy."
+  ],
+  "thua": [
+   "Năm đứa im cả rồi à? Thôi, chào khách đi, rồi mẹ con mình về.",
+   "Con giỏi hơn anh chị con đấy. Đừng kể lại, chúng nó buồn.",
+   "Đi đường cẩn thận. Mẹ nói câu ấy với đứa nào cũng thật lòng."
+  ]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Vảy Năm Màu",
+ "y_tuong": "Năm cái đầu chung một thân, mỗi đầu một màu hơi thở và hay ganh nhau. Người chơi phải tập làm ngược thói quen: thấy cầu lửa thì đánh trả chứ đừng chạy, thấy sương thì lao vào dưới bụng bà, tới khúc cuối thì vừa giữ vòng sáng vừa lách qua bài hát của cả năm đầu.",
+ "noi_gap": "Sân boss vùng Hư Vô: đốt đủ bốn bệ lửa, tới lượt thì bà mẹ năm đầu dang cánh hạ xuống",
+ "meo": "Đánh trả đủ ba quả cầu lửa thì bà choáng; sương phủ thì chạy vào dưới bụng bà, gió nổi thì nấp sau vách đá hoặc ngồi thấp."
+}

@@ -1,0 +1,17 @@
+{
+ "ma": "q_long_dat_x_vac_cua_ham",
+ "ten": "Phu Vác Cửa Hầm",
+ "loai": "thu_dich",
+ "vung": "long_dat",
+ "he": "gai",
+ "than": "vindicator",
+ "chi_so": {"mau": 32, "danh": 7, "danh_phep": false, "toc": 1.0, "co": 1.1},
+ "net": [{"ma": "yeu_lung", "so": {"chiu": 0.15, "lung": 1.8}}, {"ma": "lao_toi", "so": {"tam": 9, "luc": 1.2, "nhip": 90}}],
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Bản Lề Cổ", "Then Sắt Cong"],
+ "y_tuong": "Cánh cửa nó ôm trước ngực đỡ gần hết đòn, phải chờ nó lấy đà lao tới rồi né sang bên để đánh vào tấm lưng trần.",
+ "diem_yeu": "Trước khi lao nó khựng lại lấy đà; lưng hở hoàn toàn, đi hai người thì một người đứng trước cho nó để mắt.",
+ "noi_gap": "Cửa chống sập và các đường lò chính."
+}

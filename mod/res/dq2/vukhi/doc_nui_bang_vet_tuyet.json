@@ -1,0 +1,18 @@
+{
+ "ma": "doc_nui_bang_vet_tuyet",
+ "ten": "Cung Gân Tuyết",
+ "loai": "doc",
+ "vai": "tien_thu",
+ "bac": 7,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "bow",
+ "hinh": "",
+ "danh": 22.7,
+ "toc": 1.0,
+ "tam": 0.0,
+ "giap": 0,
+ "dong": [{"ma": "dau_an", "so": {"chong": 3, "he": 1.0}}, {"ma": "dam_lung", "so": {"he": 0.55}}],
+ "mo_ta": ["Ba dấu trên cùng một con thì dấu bùng.", "Vòng ra sau lưng mà bắn: con mồi không thấy dấu chân mình thì chịu đau hơn nhiều."],
+ "nguon": {"boss": "nui_bang_vet_tuyet"}
+}

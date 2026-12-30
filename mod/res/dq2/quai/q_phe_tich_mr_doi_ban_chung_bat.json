@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_mr_doi_ban_chung_bat",
+ "ten": "Đôi Bạn Chung Bát",
+ "loai": "thu_dich",
+ "vung": "phe_tich",
+ "he": "suong",
+ "than": "zombie_villager",
+ "chi_so": {"mau": 28, "danh": 4, "danh_phep": false, "toc": 0.98, "co": 1.0},
+ "net": [{"ma": "chua_ban", "so": {"ban_kinh": 8, "hoi": 0.09, "nhip": 60}}, {"ma": "goi_bay", "so": {"so": 1, "nhip": 900, "mau": 0.8}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "C4632D"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "C4632D"}, "OFFHAND": {"mon": "bowl"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Bát Mẻ Ăn Chung"],
+ "y_tuong": "Đánh nó bị thương là nó đứng khựng gọi đứa bạn chung bát tới, rồi đứa này đau thì đứa kia căng dây xanh đắp thuốc, quái khác đang đau quanh đó cũng được chữa ké. Hạ nó ngay lúc đang gọi thì khỏi phải đánh hai; lỡ bạn nó tới rồi, thấy dây xanh nối đi là quay sang chém kẻ đang chữa cho hỏng phép.",
+ "diem_yeu": "Trúng một đòn lúc đang đắp thuốc là nó bỏ dở; đứa được gọi tới chỉ có nửa máu, hạ đứa đó trước là hết cảnh chữa qua chữa lại.",
+ "noi_gap": "Cổng chợ cũ, bên bậc đá mòn."
+}

@@ -1,0 +1,37 @@
+{
+ "ma": "ky_phe_tich_thu_chuong",
+ "ten": "Ngày Không Trôi",
+ "lop": "dqboss.MdKyPheTichThuChuong",
+ "rieng": "phe_tich_thu_chuong",
+ "ne": "gõ chuông chọn canh",
+ "vai": "giu",
+ "kieu": [
+  "BO"
+ ],
+ "bao": 36,
+ "st": 13.0,
+ "phep": true,
+ "so": {
+  "so": {
+   "mac": 4.0,
+   "tu": 3.0,
+   "den": 4.0
+  },
+  "nhip": {
+   "mac": 54.0,
+   "tu": 50.0,
+   "den": 56.0
+  },
+  "den": {
+   "mac": 2.8,
+   "tu": 2.4,
+   "den": 3.4
+  },
+  "mau_boss": {
+   "mac": 0.006,
+   "tu": 0.004,
+   "den": 0.01
+  }
+ },
+ "mo_ta": "Mỗi hồi chuông ép cả làng vào một canh: bình minh đứng khe râm, hoàng hôn tránh lối đi, nửa đêm vào vòng đèn. Gõ chuông phụ để đổi canh; ba canh điểm đúng thứ tự vàng, cam, tím thì boss khuỵu. Bình minh còn lộ điểm yếu sau lưng boss."
+}

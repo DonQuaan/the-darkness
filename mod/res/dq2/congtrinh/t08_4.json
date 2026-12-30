@@ -1,0 +1,58 @@
+{
+ "ma": "t08_4",
+ "ten": "Sáu Vọng Lâu Trên Tuyết",
+ "mat_bang": "t08",
+ "bien_the": 4,
+ "vung": "nui_bang",
+ "kieu": "o_quai",
+ "tham_so": {
+  "canh": 6,
+  "xoay": 0,
+  "ban_kinh": 22,
+  "lom": 0.64,
+  "vong": [
+   [
+    0.8,
+    "luy",
+    4
+   ],
+   [
+    0.0,
+    "san",
+    0
+   ]
+  ],
+  "loi": "san",
+  "cao_loi": 0,
+  "rong_loi": 0,
+  "thap_mui": 19,
+  "cat": [0, 0],
+  "sap": [240],
+  "so_be": 3,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_nui_bang_soi_dong_tuyet",
+  "q_nui_bang_phu_cong_khach",
+  "q_nui_bang_don_bang",
+  "q_nui_bang_nhen_treo_vach"
+ ],
+ "viec": "Đẩy lui ba lượt quái giữa sân, lượt cuối có tinh anh. Nấp vào chân vọng lâu để tránh tên, đừng đứng giữa chỗ trống.",
+ "su": "Mỗi chân lâu còn một đống củi chẻ sẵn, buộc bằng dây da. Đống ở lâu phía bắc chưa ai cởi dây, còn lớp tro cạnh đó thì đã lạnh từ lâu.",
+ "moc": {
+  "be": [
+   [22, 1, 8],
+   [13, 1, 24],
+   [31, 1, 24]
+  ],
+  "ruong": [
+   [22, 1, 12],
+   [13, 1, 2]
+  ],
+  "cua": [
+   [22, 1, 38]
+  ]
+ },
+ "kich_thuoc": [45, 22, 39]
+}

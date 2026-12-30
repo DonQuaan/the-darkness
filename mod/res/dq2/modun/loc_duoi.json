@@ -1,0 +1,36 @@
+{
+ "ma": "loc_duoi",
+ "ten": "Lốc đuổi",
+ "lop": "dqboss.MdLocDuoi",
+ "ne": "núp sau vật",
+ "vai": "giu",
+ "kieu": [
+  "BO"
+ ],
+ "bao": 28,
+ "st": 6.0,
+ "phep": true,
+ "so": {
+  "so": {
+   "mac": 2.0,
+   "tu": 1.0,
+   "den": 4.0
+  },
+  "toc": {
+   "mac": 0.18,
+   "tu": 0.12,
+   "den": 0.3
+  },
+  "lau": {
+   "mac": 160.0,
+   "tu": 100.0,
+   "den": 220.0
+  },
+  "ban_kinh": {
+   "mac": 2.0,
+   "tu": 1.5,
+   "den": 3.0
+  }
+ },
+ "mo_ta": "Cột lốc bám theo người, chạm tường thì vỡ."
+}

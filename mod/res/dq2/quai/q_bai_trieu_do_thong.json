@@ -1,0 +1,22 @@
+{
+ "ma": "q_bai_trieu_do_thong",
+ "ten": "Đô Thống Giữ Ấn",
+ "loai": "tinh_anh",
+ "vung": "bai_trieu",
+ "he": "tich",
+ "than": "wither_skeleton",
+ "chi_so": {"mau": 98, "danh": 10, "danh_phep": false, "toc": 1.18, "co": 1.41},
+ "net": [
+  {"ma": "giap_truoc", "so": {"chiu": 0.35, "goc": 70}},
+  {"ma": "canh_giu", "so": {"ban_kinh": 12, "hoi": 0.02}},
+  {"ma": "goi_bay", "so": {"so": 2, "nhip": 400, "mau": 0.5}}
+ ],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "3B3A36"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Ấn Đô Thống", "Sắt Đen Trầm Triều"],
+ "y_tuong": "Nó đứng sau tấm chắn và giữ chỗ canh; khi máu xuống thấp thì gọi thêm lính ra đỡ, phải thủ chờ rồi dồn đánh lúc nó vừa gọi xong.",
+ "diem_yeu": "Tấm chắn chỉ chặn đòn từ phía trước, đánh vòng ra sau lưng thì đau. Nó không rời chỗ canh nên đứng xa là an toàn.",
+ "noi_gap": "Trong sảnh chỉ huy của thành chìm, chỉ một tên mỗi địa điểm."
+}

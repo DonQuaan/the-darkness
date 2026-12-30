@@ -1,0 +1,64 @@
+{
+ "ma": "t08_1",
+ "ten": "Luỹ Chìm Quanh Giếng Mỏ",
+ "mat_bang": "t08",
+ "bien_the": 1,
+ "vung": "long_dat",
+ "kieu": "o_quai",
+ "tham_so": {
+  "canh": 5,
+  "xoay": 90,
+  "ban_kinh": 23,
+  "lom": 0.62,
+  "vong": [
+   [
+    0.66,
+    "hao",
+    3
+   ],
+   [
+    0.38,
+    "luy",
+    4
+   ],
+   [
+    0.0,
+    "san",
+    0
+   ]
+  ],
+  "loi": "go",
+  "cao_loi": 9,
+  "rong_loi": 7,
+  "thap_mui": 0,
+  "cat": [0, 0],
+  "sap": [205],
+  "so_be": 3,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_long_dat_tho_xay_cam",
+  "q_long_dat_cai_nguc_sat",
+  "q_long_dat_xac_dung_nham",
+  "q_long_dat_chong_lo"
+ ],
+ "viec": "Ba lượt quái tràn lên từ hào. Giữ lấy gò giữa, lượt cuối có tinh anh; lỡ rơi xuống hào thì tìm bậc đá mà leo lên.",
+ "su": "Dưới đáy hào còn một chiếc xe cút lật nghiêng, đất trong thùng đã cứng lại. Người đắp luỹ đào sâu dần, rồi để cuốc lại mà không quay về lấy.",
+ "moc": {
+  "be": [
+   [20, 4, 14],
+   [17, 4, 20],
+   [25, 4, 20]
+  ],
+  "ruong": [
+   [21, 4, 14],
+   [33, 1, 5]
+  ],
+  "cua": [
+   [21, 4, 41]
+  ]
+ },
+ "kich_thuoc": [43, 45, 42],
+ "chim": 3
+}

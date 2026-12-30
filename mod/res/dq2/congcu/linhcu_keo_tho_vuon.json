@@ -1,0 +1,14 @@
+{
+ "ma": "linhcu_keo_tho_vuon",
+ "ten": "Kéo Thợ Vườn",
+ "loai": "congcu",
+ "bac": 10,
+ "he": "tro",
+ "nen": "shears",
+ "hinh": "",
+ "toc_dao": 11,
+ "ben": 3600,
+ "dong": [{"ma": "gat_trong", "so": {"ban_kinh": 4}}, {"ma": "hut_do", "so": {"ban_kinh": 6}}],
+ "mo_ta": ["Chuột phải vào cây chín: gặt cả vạt rộng quanh đó rồi trồng lại, đồ bay về túi.", "Rèn thẳng từ sắt tốt, dùng cho vườn lớn nhiều ô đất trồng."],
+ "nguon": {"lo_ren": ""}
+}

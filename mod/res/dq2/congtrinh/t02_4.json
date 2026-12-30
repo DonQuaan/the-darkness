@@ -1,0 +1,54 @@
+{
+ "ma": "t02_4",
+ "ten": "Đôi Tháp Lò Đồng",
+ "mat_bang": "t02",
+ "bien_the": 4,
+ "vung": "co_may",
+ "kieu": "o_quai",
+ "tham_so": {
+  "hinh": "tron",
+  "vat": 4,
+  "huong_gay": 240,
+  "xe": 0,
+  "loe": 0,
+  "troi": 0,
+  "quay": 0,
+  "quay_cao": 0,
+  "quay_hinh": "tron",
+  "quay_ho": 0,
+  "quay_thap": 0,
+  "nga": 0,
+  "cau": 15,
+  "thap": [
+   [-10, 0, 6, 36],
+   [11, -3, 5, 22]
+  ],
+  "so_be": 3,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_co_may_tran_mon_tuong",
+  "q_co_may_tho_han",
+  "q_co_may_luan_xa_cat",
+  "q_co_may_den_canh_dem"
+ ],
+ "viec": "Chống ba lượt quái máy quanh chân hai tháp; trên cầu chỉ đủ một người đi, hãy dùng nó để tách bầy.",
+ "su": "Hai người thợ chung một bản vẽ, mỗi người dựng một tháp rồi bắc cầu ở giữa. Một bên còn để cốc trà, bên kia còn để cờ lê.",
+ "moc": {
+  "be": [
+   [3, 1, 16],
+   [7, 1, 5],
+   [16, 1, 17]
+  ],
+  "ruong": [
+   [10, 30, 7],
+   [10, 1, 8],
+   [31, 16, 7]
+  ],
+  "cua": [
+   [10, 1, 21]
+  ]
+ },
+ "kich_thuoc": [41, 39, 23]
+}

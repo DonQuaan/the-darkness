@@ -1,0 +1,29 @@
+{
+ "ma": "nap_song",
+ "ten": "Nạp Sóng",
+ "loai": "vukhi",
+ "lop": "dq2vukhi.DongNapSong",
+ "so": {
+  "can": {
+   "mac": 8.0,
+   "tu": 5.0,
+   "den": 14.0
+  },
+  "he": {
+   "mac": 1.4,
+   "tu": 0.8,
+   "den": 2.4
+  },
+  "dai": {
+   "mac": 9.0,
+   "tu": 6.0,
+   "den": 14.0
+  },
+  "hoi": {
+   "mac": 20.0,
+   "tu": 10.0,
+   "den": 100.0
+  }
+ },
+ "mo_ta": "Nạp bằng đòn đánh, chuột phải phóng sóng."
+}

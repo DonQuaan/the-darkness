@@ -1,0 +1,18 @@
+{
+ "ma": "q_san_chuong_khieng_cong",
+ "ten": "Cặp Lính Khiêng Cổng",
+ "loai": "thu_dich",
+ "vung": "san_chuong",
+ "he": "gai",
+ "than": "vindicator",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": false, "toc": 1.11, "co": 0.98},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.35, "goc": 70}}, {"ma": "theo_dan", "so": {"ban_kinh": 10, "gay": 0.06}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "5E6B3A"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "7D8A4F"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Ván Cổng Cũ"],
+ "y_tuong": "Chúng đứng sát nhau, đòn đánh từ phía trước chỉ còn một phần, và mỗi đồng loại gần bên làm đòn mạnh thêm. Nên tách hai tên ra rồi đánh riêng từng tên.",
+ "diem_yeu": "Đánh phía trước bị giáp đỡ phần lớn, vòng sang hai bên để đòn chạm thịt.",
+ "noi_gap": "Sân Chuông, đứng chắn lối trước kẻ gõ chuông"
+}

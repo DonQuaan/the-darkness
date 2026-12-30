@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_x_chan_deo",
+ "ten": "Thợ Chắn Đèo",
+ "loai": "thu_dich",
+ "vung": "nui_bang",
+ "he": "gai",
+ "than": "pillager",
+ "chi_so": {"mau": 30, "danh": 6, "danh_phep": false, "toc": 1.0, "co": 1.0},
+ "net": [{"ma": "dung_tuong", "so": {"dai": 4, "nhip": 220}}, {"ma": "giu_khoang_cach", "so": {"tu": 7, "den": 13}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "8A9BB0"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Cọc Đèo Phủ Sương"],
+ "y_tuong": "Hắn dựng tường chắn lối rút rồi đứng xa mà bắn, nên đừng quay đầu chạy, hãy vòng qua đầu tường hoặc nấp sau nó chờ tường tan.",
+ "diem_yeu": "Tường chỉ đứng được vài giây; áp sát thì hắn lo lùi.",
+ "noi_gap": "Đường đèo hẹp và lối mòn giữa hai vách."
+}

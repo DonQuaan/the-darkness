@@ -1,0 +1,33 @@
+{
+ "ma": "tien_thu",
+ "ten": "Tiễn Thủ",
+ "nhom": "công tầm xa",
+ "lop": "dq2vai.VaiTienThu",
+ "y": "Người giữ sát thương không đứt khi cả đội phải lùi: bắn đều tay, vừa bắn vừa đổi chỗ, chỉ mặt kẻ địch cho đồng đội thấy.",
+ "gay": 1.16,
+ "chiu": 1.02,
+ "ban_cong": 0.03,
+ "ban_song": 0.01,
+ "mot_minh": { "gay": 1.0, "chiu": 0.95 },
+ "tay_phu": "tên đặc biệt, ống tên",
+ "nhanh": { "a": "Xuyên Tâm", "b": "Liên Châu" },
+ "noi_tai": { "ten": "Nhịp Thở", "mo_ta": "Mỗi phát bắn tay trúng liên tiếp làm bạn đánh đau thêm 3 %, nhiều nhất 15 %. Một phát cắm xuống đất là mất hết; đổi sang con khác thì vẫn giữ." },
+ "chieu": [
+  { "ma": "mui_xuyen", "ten": "Mũi Xuyên", "nhanh": "a", "hoi": 200, "mo_ta": "Bắn ngay một mũi xuyên mọi kẻ địch trên đường ngắm trong 16 khối, mạnh 190 % một đòn, trúng đầu thêm 40 %. Ai trúng thì sáng viền 6 giây cho cả đội thấy." },
+  { "ma": "mua_no", "ten": "Mưa Nỏ", "nhanh": "b", "hoi": 280, "mo_ta": "Trong 3 giây tên tự nhả theo hướng bạn ngắm, không phải nạp: 12 mũi, mỗi mũi 45 % một đòn, dừng ở kẻ địch đầu tiên trong 16 khối." }
+ ],
+ "tuyet_ky": { "ten": "Sao Mai Mọc", "mo_ta": "Đánh dấu vùng 8 khối quanh kẻ bạn vừa bắn trúng, không có thì quanh kẻ to nhất trong 16 khối: cả đám sáng viền 8 giây và chậm chân 3 giây, boss chỉ bị chậm một phần tư thời gian ấy. Sau 1,5 giây trút 10 mũi, tổng 350 % một đòn. Trước bậc VIII vùng 5 khối, 6 mũi, 210 %." },
+ "vach": { "danh": 2, "bi_danh": 1 },
+ "loi_dung": [
+  { "ten": "Thợ Săn Trùm", "nhanh": "a", "do": "Phép Phượng Hoàng Tiễn, phép Dấu Thợ Săn", "khi": "Boss to, đứng yên hoặc đi chậm" },
+  { "ten": "Màn Mưa", "nhanh": "b", "do": "Đá rune vật lý phẳng, phép Băng Lan", "khi": "Quái bay từng đợt, đợt kéo tới đông" },
+  { "ten": "Lãng Khách", "nhanh": "a", "do": "Giáp trung, phép Mưa Sao và Tàn Ảnh", "khi": "Đi một mình, thám hiểm xa nhà" }
+ ],
+ "meo": [
+  "Đứng xa thì ngắm cao hơn đầu một chút. Bắn tay trúng đầu được thêm 3 điểm vạch, Mũi Xuyên trúng đầu đau thêm 40 %.",
+  "Đang đầy Nhịp Thở thì đừng bắn vội: một mũi cắm xuống đất là mất cả 15 %.",
+  "Lính của boss đứng thành dãy thì bước sang đầu dãy rồi mới bấm Mũi Xuyên, một mũi ăn cả dãy.",
+  "Mưa Nỏ đi theo hướng ngắm, cứ rê tâm theo con quái bay mà không cần bấm gì thêm.",
+  "Vạch đầy, bắn trúng con cần hạ trước đã rồi mới ngước lên trời bấm F, Sao Mai sẽ rơi đúng chỗ nó."
+ ]
+}

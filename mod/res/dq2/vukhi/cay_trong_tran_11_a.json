@@ -1,0 +1,18 @@
+{
+ "ma": "cay_trong_tran_11_a",
+ "ten": "Khúc Khải Hoàn Rạng Đông",
+ "loai": "cay",
+ "vai": "trong_tran",
+ "bac": 11,
+ "nhanh": "a",
+ "he": "quang",
+ "nen": "goat_horn",
+ "hinh": "xercamusic:redstone_guitar",
+ "danh": 31.9,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dung_nhip", "so": {"nhip": 17, "cua": 5, "cong": 0.159, "toi_da": 7}}, {"ma": "nap_song", "so": {"can": 8, "he": 1.927, "dai": 11.636, "hoi": 37}}],
+ "mo_ta": ["Đàn guitar đỏ rực như bình minh sắp ló, cả đội chạy lên theo tiếng đàn. Khúc này thắp khí thế cho từng người."],
+ "nguon": {"lo_ren": "cay_trong_tran_10_a"}
+}

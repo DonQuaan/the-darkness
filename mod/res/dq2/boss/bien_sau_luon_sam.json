@@ -1,0 +1,88 @@
+{
+ "ma": "bien_sau_luon_sam",
+ "ten": "Lươn Sấm Đáy Rãnh",
+ "danh_hieu": "Sợi Roi Đáy Vực",
+ "hang": "B",
+ "vung": "bien_sau",
+ "he": "loi",
+ "than": "silverfish",
+ "kieu": "BO",
+ "chi_so": {"mau": 1120, "giap": 6, "chem": 8, "chem_phep": false, "toc_do": 0.3, "co": 2.3, "so_gd": 2, "nghi": 34},
+ "nhip": "don_dap",
+ "rgb": "FFEB3B",
+ "thanh": "YELLOW",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "lightning_rod", "lech": 0.0, "cao": 0.55, "co": 0.55},
+  {"khoi": "sea_lantern", "lech": 0.75, "cao": 0.0, "co": 0.28},
+  {"khoi": "yellow_stained_glass", "lech": 1.1, "cao": -0.1, "co": 0.32}
+ ],
+ "chieu": [
+  {
+   "ten": "Giăng Lưới Điện",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 5, "dai": 20, "rong": 0.6, "xoe": 60},
+   "dau_hieu": "các tia xanh mảnh chạy thử trên sàn, toả ra từ đầu nó"
+  },
+  {
+   "ten": "Cắm Cọc",
+   "modun": "moc_no",
+   "gd": 1,
+   "di": true,
+   "st": 6.5,
+   "so": {"so": 3, "ban_kinh": 3.5, "han": 90},
+   "dau_hieu": "đuôi nó quẫy xuống, cọc điện trồi lên và kêu tạch tạch nhanh dần"
+  },
+  {
+   "ten": "Quăng Roi",
+   "modun": "xich_keo",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"so": 1, "mau": 3, "luc": 0.4, "lau": 60},
+   "dau_hieu": "thân nó vươn dài thành sợi roi móc vào người đứng xa nhất"
+  },
+  {
+   "ten": "Phóng Thân",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"nhat": 2, "cua": 9},
+   "dau_hieu": "nó cong mình thành hình móc câu, đầu sáng một vạch"
+  },
+  {
+   "ten": "Truyền Điện",
+   "modun": "bom_gan",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 2, "ban_kinh": 5},
+   "dau_hieu": "vảy nó nhấp nháy, giáp người bị chọn kêu lách tách"
+  },
+  {
+   "ten": "Quấn Vòng",
+   "modun": "song_khep",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"tam": 14, "toc": 0.65},
+   "dau_hieu": "thân nó rải thành một vòng điện sát đáy rồi siết vào"
+  }
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 4, "mau": 12, "choang": 80}, "loi": "Đập đổ hết cọc điện quanh sân, dây buông xuống giật chính nó!"}],
+ "luat_san": [{"ma": "nuoc_dang", "so": {"cao": 1}}],
+ "loi": {
+  "ra_mat": ["Tạch. Ngươi nghe chưa? Đó là ta chào.", "Nước dẫn lời ta nhanh hơn chân ngươi.", "Đứng yên đó, để ta nối ngươi vào dây."],
+  "doi_pha": ["Tạch tạch tạch! Giờ cả người ngươi cũng dẫn điện cho ta."],
+  "thua": ["Tắt... lạnh quá.", "Ai rút dây của ta ra thế..."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Vảy Sấm",
+ "y_tuong": "Nó quật roi điện và cắm cọc khắp rãnh. Còn cọc dây thì nó chịu đòn rất lì; đập đổ hết cọc là dính điện của chính mình, đơ cứng.",
+ "noi_gap": "Sân boss vùng Biển Sâu trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đập hết cọc điện quanh sân cho nó đơ; bị móc roi thì chém đứt, bị truyền điện thì tách xa bạn."
+}

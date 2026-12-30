@@ -1,0 +1,33 @@
+{
+ "ma": "dan_duoi",
+ "ten": "Đạn đuổi",
+ "lop": "dqboss.MdDanDuoi",
+ "ne": "núp sau vật",
+ "vai": "st",
+ "kieu": [
+  "BO",
+  "BAY",
+  "BOI"
+ ],
+ "bao": 24,
+ "st": 8.0,
+ "phep": true,
+ "so": {
+  "so": {
+   "mac": 3.0,
+   "tu": 1.0,
+   "den": 6.0
+  },
+  "toc": {
+   "mac": 0.35,
+   "tu": 0.2,
+   "den": 0.55
+  },
+  "song": {
+   "mac": 120.0,
+   "tu": 60.0,
+   "den": 160.0
+  }
+ },
+ "mo_ta": "Đạn bám theo người, chạm vật cản thì tan."
+}

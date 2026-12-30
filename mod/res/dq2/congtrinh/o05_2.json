@@ -1,0 +1,40 @@
+{
+ "ma": "o05_2",
+ "ten": "Chỏm Lò Than Ngầm",
+ "mat_bang": "o05",
+ "bien_the": 2,
+ "vung": "long_dat",
+ "kieu": "san_boss",
+ "tham_so": {
+  "bo_tri": "chom",
+  "so_ong": 4,
+  "cao_ong": 19,
+  "ban_kinh": 18,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_long_dat_chong_lo",
+  "q_long_dat_xac_dung_nham",
+  "q_long_dat_hoi_tho_ham",
+  "q_long_dat_trung_giu_mach"
+ ],
+ "viec": "Vào dưới mái vòm, đốt đủ bốn bệ lửa để gọi boss của vùng ra; bốn chân ống khói là chỗ nấp khi nó lao tới.",
+ "su": "Người giữ lò dựng cái chỏm này rộng đến mức cả ca thợ ngủ lại được bên trong. Những chồng gạch mộc vẫn xếp ngay ngắn, chỉ than trong kho là vơi sạch.",
+ "moc": {
+  "be": [
+   [23, 2, 7],
+   [34, 2, 18],
+   [23, 2, 28],
+   [13, 2, 17]
+  ],
+  "ruong": [
+   [45, 1, 18],
+   [7, 1, 22]
+  ],
+  "cua": [
+   [23, 1, 40]
+  ]
+ },
+ "kich_thuoc": [47, 20, 42]
+}

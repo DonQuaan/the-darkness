@@ -1,0 +1,37 @@
+{
+ "ma": "b07_1",
+ "ten": "Lồng Than Bốn Nhánh",
+ "mat_bang": "b07",
+ "bien_the": 1,
+ "vung": "nether",
+ "kieu": "hiem",
+ "tham_so": {
+  "dang": "bon_nhanh",
+  "so_khoi": 4,
+  "so_xich": 4,
+  "cao": 30,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nether_hon_cat_xich",
+  "q_nether_cung_xuong_lam",
+  "q_nether_tro_bay_sat"
+ ],
+ "viec": "Có vòng sáng trên lồng bắc thì đứng giữ đủ chín mươi giây, bước ra thì đồng hồ dừng chờ bạn. Có ấn cũ thì cầm lấy rồi chạy ra cửa trong sáu mươi giây.",
+ "su": "Bốn chiếc lồng từng được kéo lên hạ xuống mỗi đêm cho lò nguội bớt. Sổ than ghi đến một trang dở, chiếc muỗng đong vẫn cắm trong thùng.",
+ "moc": {
+  "be": [
+   [19, 14, 6]
+  ],
+  "ruong": [
+   [19, 14, 3],
+   [3, 11, 19],
+   [35, 14, 19]
+  ],
+  "cua": [
+   [19, 1, 46]
+  ]
+ },
+ "kich_thuoc": [39, 39, 48]
+}

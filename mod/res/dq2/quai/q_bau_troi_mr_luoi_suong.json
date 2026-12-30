@@ -1,0 +1,18 @@
+{
+ "ma": "q_bau_troi_mr_luoi_suong",
+ "ten": "Nhện Thả Lưới Sương",
+ "loai": "thu_dich",
+ "vung": "bau_troi",
+ "he": "suong",
+ "than": "spider",
+ "chi_so": {"mau": 30, "danh": 6, "danh_phep": false, "toc": 1.0, "co": 1.18},
+ "net": [{"ma": "keo_gan", "so": {"tam": 11, "luc": 0.9, "nhip": 130}}, {"ma": "de_vung", "so": {"ban_kinh": 2.5, "st": 2, "lau": 100}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Kén Sương", "Sợi Tơ Đọng Nước"],
+ "y_tuong": "Nó bò tới đâu đọng lại sương buốt tới đó, rồi quăng tơ lôi bạn từ xa vào giữa những vũng ấy. Thấy sợi căng thì núp sau tảng đá, lúc áp sát nhớ chọn mảng đất còn sạch.",
+ "diem_yeu": "Khuất mắt nó là tơ đứt. Vũng mới đọng chừng một giây mới buốt, nhảy qua kịp, và hạ con nhện thì sương tan hết.",
+ "noi_gap": "Khe đá mù sương gần đỉnh núi."
+}

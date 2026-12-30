@@ -1,0 +1,52 @@
+{
+ "ma": "ky_rung_dam_chua_re_ngap",
+ "ten": "Giành Từng Góc Bãi",
+ "lop": "dqboss.MdKyRungDamChuaReNgap",
+ "rieng": "rung_dam_chua_re_ngap",
+ "ne": "cắm cây giữ đất",
+ "vai": "giu",
+ "kieu": [
+  "BO"
+ ],
+ "bao": 40,
+ "st": 13.0,
+ "phep": true,
+ "so": {
+  "nhip": {
+   "mac": 68.0,
+   "tu": 60.0,
+   "den": 76.0
+  },
+  "xa": {
+   "mac": 6.0,
+   "tu": 5.5,
+   "den": 6.5
+  },
+  "dai": {
+   "mac": 14.0,
+   "tu": 12.0,
+   "den": 16.0
+  },
+  "ben": {
+   "mac": 2.0,
+   "tu": 2.0,
+   "den": 3.0
+  },
+  "mau_boss": {
+   "mac": 0.01,
+   "tu": 0.005,
+   "den": 0.015
+  },
+  "hoi": {
+   "mac": 0.004,
+   "tu": 0.002,
+   "den": 0.006
+  },
+  "phan": {
+   "mac": 0.5,
+   "tu": 0.3,
+   "den": 0.6
+  }
+ },
+ "mo_ta": "Rễ bò phủ bãi theo ba con triều, triều lên đỉnh thì chỗ nào có rễ cũng thít. Chặt gốc rễ, cắm cây đước vào hố thì cả góc bãi thành đất của bạn: đứng đó yên, boss bước vào đó thì đau hơn. Mỗi triều sau có rễ lấn cạnh cây, chặt kịp thì giữ được. Giữ đủ góc lúc triều chót thì boss khuỵu."
+}

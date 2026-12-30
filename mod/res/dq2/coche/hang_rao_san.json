@@ -1,0 +1,12 @@
+{
+ "ma": "hang_rao_san",
+ "cc": "CC-084",
+ "ten": "Hàng rào sân",
+ "nhom": "Raid và phòng thủ căn cứ",
+ "loai": "luat_moi",
+ "trong_he": "raid2",
+ "tep": "mod/src/dq2raid/SanRaid.java",
+ "so": {},
+ "mo_ta": "Sân raid giữ cả hai phía ở trong: quái lọt ra hay đứng kẹt thì về cửa, người rơi hay bước ra mép thì được kéo vào, khối trong sân không phá, không đặt được.",
+ "cach_choi": "Đứng trong sân mà đánh. Rơi xuống vực thì về bệ gần nhất và mất một phần năm máu. Chết thì đứng dậy ở bệ xa quái nhất, được ba lần mỗi trận, hết lượt thì bay xem tới khi trận ngã ngũ."
+}

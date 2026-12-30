@@ -1,0 +1,35 @@
+{
+ "ma": "anh_sat",
+ "ten": "Ảnh Sát",
+ "nhom": "công, cơ động",
+ "lop": "dq2vai.VaiAnhSat",
+ "y": "Không đứng ở nơi đòn rơi xuống. Để người khác giữ mặt boss, còn bạn vòng ra sau lưng và lấy mạng nhanh nhất đội.",
+ "gay": 1.52,
+ "chiu": 1.08,
+ "ban_cong": 0.03,
+ "ban_song": 0.0,
+ "mot_minh": { "gay": 1.0, "chiu": 0.9 },
+ "tay_phu": "phi tiêu hoặc bùa",
+ "nhanh": { "a": "Vô Thanh", "b": "Đoạt Mệnh" },
+ "noi_tai": { "ten": "Sau Gáy", "mo_ta": "Đánh từ sau lưng mạnh thêm 22 %. Đánh trực diện thì yếu đi 8 %." },
+ "chieu": [
+  { "ma": "tan_vao_dem", "ten": "Tan Vào Đêm", "nhanh": "a", "hoi": 400, "mo_ta": "Tàng hình 3 giây, quái thường mất dấu bạn. Đòn kế trong 6 giây mạnh thêm tới 60 %, đã đánh sau lưng thì cả hai phần cộng lại cũng chỉ tới mức ấy. Boss vẫn thấy bạn." },
+  { "ma": "ket_lieu", "ten": "Kết Liễu", "nhanh": "b", "hoi": 240, "mo_ta": "Chém một mục tiêu còn dưới 20 % máu trong 5 khối với sức gấp đôi, lên boss gấp 1,4 lần. Hạ được thì không phải chờ hồi." }
+ ],
+ "tuyet_ky": { "ten": "Bảy Bước", "mo_ta": "Nhảy lần lượt ra sau lưng tối đa 7 mục tiêu trong 14 khối, mỗi mục tiêu chịu 80 % đòn. Dưới bậc VIII chỉ bước được 4 lần. Ít mục tiêu mà có boss thì vòng quanh boss chém tổng cộng 4 nhát, dưới bậc VIII là 2 nhát." },
+ "vach": { "danh": 1, "bi_danh": 2 },
+ "loi_dung": [
+  { "ten": "Bóng Ma", "nhanh": "a", "do": "Giáp nhẹ, phép Tàn Ảnh và Bước Hoa", "khi": "Đội có Thiết Vệ giữ mặt boss" },
+  { "ten": "Đao Phủ", "nhanh": "b", "do": "Đá rune vật lý cộng thẳng, phép Vệt Trăng", "khi": "Dọn quái tinh nhuệ trong raid" },
+  { "ten": "Kẻ Sống Sót", "nhanh": "a", "do": "Đồ cộng máu, phép Dịch Ảnh và Niết Bàn", "khi": "Đi một mình" }
+ ],
+ "meo": [
+  "Chờ boss quay mặt về người đỡ đòn rồi mới vào từ phía sau. Thấy nó quay sang bạn thì lùi ra.",
+  "Theo nhánh Vô Thanh mà đi một mình thì bấm Tan Vào Đêm, vòng ra sau con quái rồi mới ra tay.",
+  "Con nào bốc tim đỏ sẫm trên đầu là đã đủ thấp máu để Kết Liễu. Hạ liền mấy con như vậy thì không tốn lần hồi nào.",
+  "Đánh trúng từ sau lưng được thêm 4 điểm vạch, hạ được quái thêm 15 điểm, cộng vào ở lần đánh hoặc bị đánh kế tiếp.",
+  "Bảy Bước đưa bạn vào giữa đám quái và để bạn ở lại sau con cuối cùng. Nhìn trước đường rút.",
+  "Bảy Bước chém mỗi con một nhát, riêng boss được chém thêm khi còn thừa bước. Boss đứng một mình cũng đáng bấm, đừng chờ đủ quái.",
+  "Bạn mỏng nhất đội. Thấy báo trước đòn nặng thì bỏ nhát chém mà chạy."
+ ]
+}

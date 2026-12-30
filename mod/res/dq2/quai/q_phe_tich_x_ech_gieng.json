@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_x_ech_gieng",
+ "ten": "Ếch Hát Giếng Mưa",
+ "loai": "hien",
+ "vung": "phe_tich",
+ "he": "trieu",
+ "than": "frog",
+ "chi_so": {"mau": 10, "danh": 0, "danh_phep": false, "toc": 1.0, "co": 1.15},
+ "net": [{"ma": "manh_mua", "so": {"hoi": 0.02}}, {"ma": "giu_khoang_cach", "so": {"tu": 4, "den": 9}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Tiếng Ếch Trong Hũ"],
+ "y_tuong": "Con ếch già ngồi bên giếng kêu ộp ộp, lúc mưa thì khỏe hẳn ra, lại gần là nó nhảy lùi, ai muốn nghe cho trọn thì đứng yên cách vài bước.",
+ "diem_yeu": "Máu ít, trời tạnh thì không tự hồi.",
+ "noi_gap": "Bờ giếng cũ và vũng nước sau mưa"
+}

@@ -1,0 +1,85 @@
+{
+ "ma": "phe_tich_cung_thu",
+ "ten": "Cung Thủ Vọng Lâu",
+ "danh_hieu": "Con Mắt Cuối Của Tiền Đồn",
+ "hang": "B",
+ "vung": "phe_tich",
+ "he": "loi",
+ "than": "stray",
+ "kieu": "BO",
+ "chi_so": {"mau": 1100, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.23, "co": 1.6, "so_gd": 2, "nghi": 74},
+ "nhip": "phong_thu",
+ "rgb": "C5E1A5",
+ "thanh": "YELLOW",
+ "mac": {
+  "HEAD": {"mon": "copper_helmet"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "C5E1A5"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "5D4037"},
+  "MAINHAND": {"mon": "bow"}
+ },
+ "trang_suc": [
+  {"khoi": "lightning_rod", "lech": 0.85, "cao": 0.65, "co": 0.5},
+  {"khoi": "spruce_fence", "lech": 0.95, "cao": -0.2, "co": 0.42},
+  {"khoi": "target", "lech": 0.95, "cao": 0.15, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Tên Ngắm Xa",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 1, "toc": 0.45, "song": 90},
+   "dau_hieu": "một vệt sáng mảnh dừng trên người bị ngắm, mũi tên đuổi theo tới khi đập vào vật chắn",
+   "bao": 32
+  },
+  {
+   "ten": "Tên Rải Sàn",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 3, "dai": 22, "rong": 0.8, "xoe": 25},
+   "dau_hieu": "nó kéo ba mũi một lúc, ba vệt sáng kẻ trên đất: đứng vào kẽ giữa hai vệt"
+  },
+  {
+   "ten": "Cung Quét",
+   "modun": "cao_thap",
+   "gd": 1,
+   "di": true,
+   "st": 6,
+   "so": {"dot": 2, "cao": 1.1},
+   "dau_hieu": "nó hạ cung quét: ánh đỏ sát đất thì nhảy lên, ánh tím ngang ngực thì ngồi xuống"
+  },
+  {
+   "ten": "Tên Dây Căng",
+   "modun": "song",
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "so": {"tam": 20, "toc": 0.75},
+   "dau_hieu": "hai mũi tên cắm hai bên kéo căng sợi dây sáng, dây quét vòng ra: nhảy qua"
+  },
+  {
+   "ten": "Pháo Hiệu",
+   "modun": "tra_dan",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 2, "toc": 0.35, "mau_boss": 0.025},
+   "dau_hieu": "nó châm mũi tên bọc vải, quả pháo chậm bay tới: đánh trúng để trả về chính nó"
+  }
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 3, "mau": 12, "choang": 90}, "loi": "Đập gãy đủ ba cột chống lầu quanh sân. Còn cột nào nó còn đứng vững, gãy hết thì nó ngã choáng!"}],
+ "luat_san": [{"ma": "hai_tang", "so": {"cao": 3, "be": 4}}],
+ "loi": {
+  "ra_mat": ["Ta thấy ngươi từ lúc còn ở chân trời.", "Tiền đồn đã đóng cửa. Xưng tên, hoặc ăn tên.", "Phiên gác này ta chưa được ai thay, đừng hòng qua."],
+  "doi_pha": ["Đốt pháo hiệu! Anh em ơi, có giặc... còn ai không?"],
+  "thua": ["Hết người thay gác... ta xuống đây.", "Lầu đổ rồi. Cuối cùng cũng được ngồi."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Dây Cung Vọng Lâu",
+ "y_tuong": "Người lính gác cuối bắn từ xa trên nền tiền đồn hai tầng. Cột chống quanh sân giữ cho nó đứng vững, đập gãy hết thì nó hẫng chân. Pháo hiệu nó bắn có thể đánh trả về.",
+ "noi_gap": "Sân boss vùng Phế Tích trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Lo đập cột trước, gặp pháo hiệu bay chậm thì vung tay đánh nó ngược lại."
+}

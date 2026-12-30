@@ -1,0 +1,17 @@
+{
+ "ma": "q_long_dat_x_uong_mach",
+ "ten": "Nhện Uống Mạch",
+ "loai": "thu_dich",
+ "vung": "long_dat",
+ "he": "trieu",
+ "than": "spider",
+ "chi_so": {"mau": 30, "danh": 6, "danh_phep": false, "toc": 1.1, "co": 1.15},
+ "net": [{"ma": "manh_mua", "so": {"gay": 0.5, "hoi": 0.02}}, {"ma": "hut_mau", "so": {"phan": 0.4}}],
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Bọng Nước Đục", "Chân Nhện Trơn"],
+ "y_tuong": "Còn đứng trong nước thì nó đánh đau và liền da rất nhanh, phải dụ lên bờ khô hoặc lấp dòng chảy rồi mới giao chiến.",
+ "diem_yeu": "Ra khỏi nước thì hết tự hồi; giơ khiên chặn đòn cắn là nó không hút được máu.",
+ "noi_gap": "Mạch nước ngầm và các vũng trong hang."
+}

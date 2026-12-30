@@ -1,0 +1,50 @@
+{
+ "ma": "d02_7",
+ "ten": "Kho Văn Thư Chữ Thập",
+ "mat_bang": "d02",
+ "bien_the": 7,
+ "vung": "sa_mac",
+ "kieu": "o_quai",
+ "tham_so": {
+  "hinh": "chu_thap",
+  "so_gian": 6,
+  "phia_sap": "west",
+  "o_x": 10,
+  "o_z": 9,
+  "cao": [6, 8, 16, 5, 9, 12],
+  "mai": [2, 1, 1, 0, 2, 2],
+  "nen": 0,
+  "ham": 0,
+  "thap": -1,
+  "be": [2, 3, 4],
+  "bia": [],
+  "ruong": [
+   [5, 2],
+   [3, 1]
+  ]
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_sa_mac_doc_bia",
+  "q_sa_mac_nguoi_nam_cat",
+  "q_sa_mac_nhen_bay_cat",
+  "q_sa_mac_vong_khat"
+ ],
+ "viec": "Hạ ba lượt quái trồi lên quanh các bệ trong kho, lượt cuối có con tinh anh; nấp sau kệ sách khi bị dồn.",
+ "su": "Cát đã lấp ngang tầng kệ thấp nhất, còn mấy cuộn giấy niêm sáp vẫn chưa ai mở. Dấu chân quanh bệ đá nhiều tới mức mòn thành vệt.",
+ "moc": {
+  "be": [
+   [20, 1, 13],
+   [10, 1, 13],
+   [30, 1, 13]
+  ],
+  "ruong": [
+   [23, 1, 1],
+   [13, 1, 10]
+  ],
+  "cua": [
+   [20, 1, 36]
+  ]
+ },
+ "kich_thuoc": [36, 23, 38]
+}

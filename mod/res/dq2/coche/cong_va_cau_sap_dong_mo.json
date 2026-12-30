@@ -1,0 +1,15 @@
+{
+ "ma": "cong_va_cau_sap_dong_mo",
+ "cc": "CC-147",
+ "ten": "Cổng và cầu sập đóng mở",
+ "nhom": "Xây dựng và tự động hoá",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcCongVaCauSapDongMo",
+ "so": {
+  "o_toi_da": 30,
+  "cong_moi_nguoi": 3,
+  "cong_toi_da": 8
+ },
+ "mo_ta": "Khoanh một khoảng trống tới 30 ô làm cổng hay cầu. Khối đá sâu gia cố trượt vào khi đóng, rút ra khi mở. Nút đã gắn thì đóng mở, chuông đã gắn thì đóng ngay để báo động.",
+ "cach_choi": "Trong trang Cổng và cầu sập, nhìn vào khối sát khoảng trống để lấy hai góc rồi lập cổng. Đặt nút hay chuông gần đó và gắn vào cổng. Có người đứng trong khoảng thì cổng không đóng, còn cầu thì đứng yên; tắt server thì cổng tự mở. Bị nhốt thì cứ đào, rất lâu nhưng vỡ được từng ô."
+}

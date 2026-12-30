@@ -1,0 +1,53 @@
+{
+ "ma": "t02_3",
+ "ten": "Thân Tháp Nằm Rừng",
+ "mat_bang": "t02",
+ "bien_the": 3,
+ "vung": "rung_dam",
+ "kieu": "o_quai",
+ "tham_so": {
+  "hinh": "luc_giac",
+  "vat": 8,
+  "huong_gay": 0,
+  "xe": 0,
+  "loe": 0,
+  "troi": 0,
+  "quay": 0,
+  "quay_cao": 0,
+  "quay_hinh": "tron",
+  "quay_ho": 0,
+  "quay_thap": 0,
+  "nga": 22,
+  "cau": 0,
+  "thap": [
+   [-9, 0, 7, 19]
+  ],
+  "so_be": 3,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_rung_dam_cay_thuc_giac",
+  "q_rung_dam_nam_noi_chum",
+  "q_rung_dam_soi_tru_suong",
+  "q_rung_dam_nguoi_giu_rung"
+ ],
+ "viec": "Dọn ba lượt quái rừng đầm quanh tháp đổ; khúc thân nằm ngang đủ hẹp để chặn chúng đi từng con một.",
+ "su": "Tháp ngã một đêm không gió. Rễ đã ôm lấy khúc thân, và ai đó vẫn kê hòm đồ ở tận cuối đường ống như thể sẽ quay lại.",
+ "moc": {
+  "be": [
+   [4, 1, 15],
+   [8, 1, 3],
+   [18, 1, 17]
+  ],
+  "ruong": [
+   [11, 9, 7],
+   [11, 1, 6],
+   [40, 1, 11]
+  ],
+  "cua": [
+   [11, 1, 21]
+  ]
+ },
+ "kich_thuoc": [43, 22, 23]
+}

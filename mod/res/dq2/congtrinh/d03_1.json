@@ -1,0 +1,51 @@
+{
+ "ma": "d03_1",
+ "ten": "Máng Nước Qua Mộ Địa",
+ "mat_bang": "d03",
+ "bien_the": 1,
+ "vung": "nghia_dia",
+ "kieu": "di_tich",
+ "tham_so": {
+  "hinh": "thang",
+  "co": 27,
+  "cao": 13,
+  "ha": 0,
+  "tang": 2,
+  "so_vom": 6,
+  "dut": [
+   [
+    0,
+    0.38,
+    10,
+    "dau"
+   ]
+  ],
+  "thap": [],
+  "so_be": 5
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nghia_dia_muon_den",
+  "q_nghia_dia_linh_xep_thuan",
+  "q_nghia_dia_cung_thu_mua_ten"
+ ],
+ "viec": "Thắp các ngọn đèn trên mặt cầu và dưới chân vòm theo đúng thứ tự; mỗi ngọn cháy lên sẽ chỉ chỗ ngọn kế.",
+ "su": "Người gác nước để lại cái gáo và một chuỗi bấc đèn thắt nút. Nút nào cũng buộc sang nút kế: cứ đi theo ngọn đang cháy thì không lạc.",
+ "moc": {
+  "be": [
+   [19, 14, 5],
+   [23, 14, 5],
+   [37, 14, 5],
+   [43, 14, 5],
+   [31, 1, 8]
+  ],
+  "ruong": [
+   [41, 14, 5],
+   [42, 1, 0]
+  ],
+  "cua": [
+   [31, 1, 8]
+  ]
+ },
+ "kich_thuoc": [63, 18, 9]
+}

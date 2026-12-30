@@ -1,0 +1,22 @@
+{
+ "ma": "dung_yen",
+ "ten": "Đứng yên",
+ "lop": "dqboss.MdDungYen",
+ "ne": "đứng yên",
+ "vai": "khong",
+ "kieu": [
+  "BO",
+  "BOI"
+ ],
+ "bao": 32,
+ "st": 11.0,
+ "phep": true,
+ "so": {
+  "kiem": {
+   "mac": 40.0,
+   "tu": 30.0,
+   "den": 60.0
+  }
+ },
+ "mo_ta": "Mắt boss mở: ai còn nhúc nhích là trúng."
+}

@@ -1,0 +1,87 @@
+{
+ "ma": "the_end_san_canh",
+ "ten": "Thợ Săn Cánh Gãy",
+ "danh_hieu": "Kẻ Treo Cánh Lữ Khách",
+ "hang": "B",
+ "vung": "the_end",
+ "he": "tro",
+ "than": "pillager",
+ "kieu": "BO",
+ "chi_so": {"mau": 1100, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.27, "co": 1.6, "so_gd": 2, "nghi": 44},
+ "nhip": "du_kich",
+ "rgb": "FF7A2F",
+ "thanh": "RED",
+ "mac": {
+  "HEAD": {"mon": "leather_helmet", "nhuom": "FF7A2F"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "5D4037"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "3E2723"},
+  "MAINHAND": {"mon": "crossbow"}
+ },
+ "trang_suc": [
+  {"khoi": "white_wool", "lech": 1.0, "cao": 0.15, "co": 0.35},
+  {"khoi": "cobweb", "lech": 1.0, "cao": 0.15, "co": 0.35},
+  {"khoi": "white_wool", "lech": 1.0, "cao": 0.15, "co": 0.35},
+  {"khoi": "tripwire_hook", "lech": 1.0, "cao": 0.15, "co": 0.35}
+ ],
+ "chieu": [
+  {
+   "ten": "Tên Bẫy Cánh",
+   "modun": "cao_thap",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"dot": 2, "cao": 1.1},
+   "dau_hieu": "Vệt ngắm quét quanh hắn: đỏ sát đất thì nhảy lên, tím ngang ngực thì ngồi xuống"
+  },
+  {
+   "ten": "Lưới Quăng",
+   "modun": "vung",
+   "gd": 1,
+   "di": true,
+   "st": 2.5,
+   "so": {"ban_kinh": 2.5, "lau": 100, "nhip": 10, "so": 3},
+   "dau_hieu": "Hắn xoay chiếc lưới có chì, chỗ rơi hiện vòng tro",
+   "hieu_ung": "slowness:30:0"
+  },
+  {
+   "ten": "Loạt Nỏ Lửa",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 4, "toc": 0.45, "song": 80},
+   "dau_hieu": "Hắn châm lửa vào bó tên, khói đen bốc lên rồi tên rít theo người",
+   "bao": 28
+  },
+  {
+   "ten": "Bẫy Kẹp",
+   "modun": "moc_no",
+   "gd": 2,
+   "di": true,
+   "st": 6.5,
+   "so": {"so": 3, "ban_kinh": 3.5, "han": 80},
+   "dau_hieu": "Hàm sắt bật lên trên sàn, kêu lách cách nhanh dần: đánh sớm cho nó văng về phía hắn"
+  },
+  {
+   "ten": "Dao Gần",
+   "modun": "do_khien",
+   "gd": 2,
+   "di": false,
+   "st": 10.5,
+   "so": {"nhat": 2, "cua": 8},
+   "dau_hieu": "Hắn cất nỏ, rút dao và nghiêng vai lấy đà, một vạch sáng hiện trước mặt"
+  }
+ ],
+ "cach_pha": [{"ma": "lo_loi", "so": {"mo": 100, "st": 0.035, "choang": 90}, "loi": "Hắn cúi lên dây nỏ, ống tên sau lưng hở ra: vòng ra sau mà đánh cho rơi nỏ!"}],
+ "luat_san": [{"ma": "gio_thoi", "so": {"nhip": 340, "luc": 0.03}}],
+ "loi": {
+  "ra_mat": ["Cánh đẹp đấy. Treo lên vách ta còn đẹp hơn.", "Bay đi. Ta thích con mồi biết bay, hạ xuống mới vui.", "Gió đổi rồi. Ta đọc gió giỏi hơn ngươi đọc đường."],
+  "doi_pha": ["Được, hết trò bắn từ xa. Ra đây, ta giấu dao trong ủng cả đời rồi."],
+  "thua": ["Ta chỉ muốn... bay về.", "Bộ cánh của ta gãy từ lâu. Ta ghen, thế thôi."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Lò Xo Nỏ Săn Cánh",
+ "y_tuong": "Kẻ săn bắn hạ mọi thứ đang bay: tên nỏ đi thành từng tầng màu buộc người chơi nhảy hoặc ngồi, gió trại đẩy lệch bước, và bẫy kẹp của hắn đánh sớm thì bật ngược vào chính hắn.",
+ "noi_gap": "Sân boss vùng Hư Vô trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đỏ thì nhảy, tím thì ngồi, đánh bẫy kẹp cho nó văng về hắn, và đợi hắn lên dây nỏ mà vòng ra sau lưng."
+}

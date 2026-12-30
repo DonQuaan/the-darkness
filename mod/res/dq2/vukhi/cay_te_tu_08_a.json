@@ -1,0 +1,18 @@
+{
+ "ma": "cay_te_tu_08_a",
+ "ten": "Bùa Ấm Lửa Cổ",
+ "loai": "cay",
+ "vai": "te_tu",
+ "bac": 8,
+ "nhanh": "a",
+ "he": "tro",
+ "nen": "nether_star",
+ "hinh": "mcendgame:totem_of_recovery",
+ "danh": 21.2,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "soi_sang", "so": {"he": 0.27, "lau": 140}}, {"ma": "nap_song", "so": {"can": 9, "he": 1.709, "dai": 10.545, "hoi": 49}}],
+ "mo_ta": ["Vòng bùa đá cổ, toả ánh xanh dịu. Nạp đủ đòn rồi chuột phải, sóng quét thẳng phía trước."],
+ "nguon": {"lo_ren": "cay_te_tu_07_a"}
+}

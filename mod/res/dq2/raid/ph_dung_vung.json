@@ -1,0 +1,14 @@
+{
+ "ma": "ph_dung_vung",
+ "ten": "Đứng Vững Tụ Chắn",
+ "kieu": "phuoc",
+ "loai": "the",
+ "luat": "khien_dung",
+ "mo_ta": "Đứng yên 3 giây thì được thêm lớp tim vàng, phải 12 giây sau mới tụ lại được. Tìm chỗ mà trụ.",
+ "so": {
+  "giay": 3,
+  "bac": 1,
+  "lau": 10,
+  "hoi": 12
+ }
+}

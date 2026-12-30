@@ -1,0 +1,18 @@
+{
+ "ma": "cay_chu_su_11_b",
+ "ten": "Hàn Trượng Rạng Đông",
+ "loai": "cay",
+ "vai": "chu_su",
+ "bac": 11,
+ "nhanh": "b",
+ "he": "suong",
+ "nen": "nether_star",
+ "hinh": "new_ores_26_3_neo:star_staff",
+ "danh": 31.9,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "vung_he", "so": {"ban_kinh": 3.409, "he": 0.311, "lau": 110, "hoi": 159}}, {"ma": "nap_song", "so": {"can": 8, "he": 1.927, "dai": 11.636, "hoi": 37}}],
+ "mo_ta": ["Trượng pha sương sớm lấp lánh, nhẹ tay mà lạnh.", "Chuột phải mở vùng sương ngay chân; đủ nấc sóng thì ngồi rồi chuột phải."],
+ "nguon": {"lo_ren": "cay_chu_su_10_b"}
+}

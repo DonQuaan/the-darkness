@@ -99,11 +99,11 @@ final class MocTinh {
 		if (!ngauNhien()) return d;
 		rieng(t).vong = tam;
 		int bao = Math.max(t.baoItNhat(), 22);
-		return i -> {
+		return Mau.coDut(i -> {
 			if (i < bao && i % 6 == 0) for (Vec3 c : tam) for (int k = 0; k < 3; k++)
 				Ve.duong(t.w, vun(Blocks.ROOTED_DIRT), c.add(0, 0.1, 0), c.add(Mau.xoayNgang(new Vec3(1.4, 0, 0), k * 120)).add(0, 0.1, 0), 0.45);
 			return d.tick(i);
-		};
+		}, d::dut);
 	}
 
 	/** Người này hay né lùi/trái/phải, và boss trúng xác suất dùng điều đó; null là không. */
@@ -123,14 +123,14 @@ final class MocTinh {
 
 	/** Chiêu xong mà người bị đoán né sang hướng khác thì boss nhận đoán sai. */
 	private static Chieu.Dien chamDoan(Tran t, List<Doan> ds, Chieu.Dien d) {
-		return i -> {
+		return Mau.coDut(i -> {
 			if (d.tick(i)) return true;
 			for (Doan x : ds) {
 				Vec3 doi = x.p.position().subtract(x.cho).horizontal();
 				if (doi.length() >= 1.5 && !Tran.huongDoi(doi, x.truoc).equals(x.ne)) t.noiPhu(Tran.LoiPhu.DOAN_SAI);
 			}
 			return false;
-		};
+		}, d::dut);
 	}
 
 	/** Năm vòng quanh người, chừa một khe. */
@@ -172,21 +172,21 @@ final class MocTinh {
 		List<Chieu.Dien> ds = new ArrayList<>();
 		for (List<Vec3> tam : dot) {
 			Chieu.Dien no = Mau.vongNo(t, tam, 1.7, 22, RE, reNo(t), reTrung(t), da);
-			ds.add(i -> {
+			ds.add(Mau.coDut(i -> {
 				if (i == 0 && !tam.isEmpty()) Ve.vo(t.w, tam.getFirst(), Blocks.OAK_PLANKS, 2, 0.8);
 				return no.tick(i);
-			});
+			}, no::dut));
 		}
 		List<Vec3> tat = new ArrayList<>();
 		dot.forEach(tat::addAll);
 		rieng(t).vong = tat;
 		Chieu.Dien noi = Mau.noi(ds, 10);
 		int bao = Math.max(t.baoItNhat(), 22);
-		return chamDoan(t, doan, i -> {
+		return chamDoan(t, doan, Mau.coDut(i -> {
 			if (i < bao && i % 6 == 0) for (int k = 0; k < dot.getFirst().size(); k++)
 				Ve.duong(t.w, vun(Blocks.ROOTED_DIRT), dot.getFirst().get(k).add(0, 0.1, 0), dot.getLast().get(k).add(0, 0.1, 0), 0.4);
 			return noi.tick(i);
-		});
+		}, noi::dut));
 	}
 
 	/** Đòn giả Rễ Khô: viền đứt quãng, không nứt đất, một tiếng gỗ khô. Chỉ vẽ. */

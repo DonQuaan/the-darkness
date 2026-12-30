@@ -1,0 +1,12 @@
+{
+ "ma": "thang_muoi_hai_pham",
+ "cc": "CC-033",
+ "ten": "Thang Mười Hai Phẩm",
+ "nhom": "Vũ khí và rèn",
+ "loai": "luat_moi",
+ "trong_he": "bac",
+ "tep": "mod/src/dq2vukhi/LoRen.java",
+ "so": {},
+ "mo_ta": "Vũ khí của lò đi từ Tro Nguội tới Thần Khí qua mười hai bậc. Đủ nguyên liệu là lên, không vỡ, không tụt; bậc càng cao đánh càng đau và cầm trên tay càng đỡ mất máu.",
+ "cach_choi": "Mở trang Lò Rèn trong Sổ để nhận món bậc I, xem bậc kế còn thiếu gì rồi đi đúng nơi có thứ đó. Phép, tên bạn đặt và cấp Cường Hoá đều theo món lên bậc mới."
+}

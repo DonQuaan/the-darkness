@@ -1,0 +1,17 @@
+{
+ "ma": "q_rung_dam_x_coc_bung_hoi",
+ "ten": "Cóc Bụng Hơi",
+ "loai": "thu_dich",
+ "vung": "rung_dam",
+ "he": "huyet",
+ "than": "frog",
+ "chi_so": {"mau": 30, "danh": 5, "danh_phep": false, "toc": 1.0, "co": 1.7},
+ "net": [{"ma": "nhay_cao", "so": {"luc": 0.7, "nhip": 110, "ban_kinh": 2.5}}, {"ma": "no_khi_chet", "so": {"ban_kinh": 3, "st": 7, "cho": 32}}],
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Da Cóc Căng"],
+ "y_tuong": "Nó bật cao giậm xuống đầu người, lúc gục thì bụng phồng nhấp nháy rồi nổ, nên tránh chỗ nó sắp rơi và tung nhát cuối xong phải lùi ngay.",
+ "diem_yeu": "Bụng nhấp nháy một lúc mới nổ, bước ra vài khối là thoát.",
+ "noi_gap": "Bờ vũng nước đọng, chỗ cỏ mọc cao."
+}

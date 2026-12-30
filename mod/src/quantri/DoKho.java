@@ -74,6 +74,7 @@ final class DoKho {
 	/** Bậc áp cho người này: số nhỏ hơn giữa bậc thế giới và bậc ứng với số ngày họ có mặt. */
 	static int bacCua(Player p) {
 		if (ep >= 0) return ep;
+		if (dq2nen.Bat.co("uyhiep")) return 0; // Uy Hiếp thay bậc khó cũ, không cộng chồng
 		return CongTac.bat("g8") ? bacRieng(bac, NgayChoi.cua(p.getUUID()), seed) : bac;
 	}
 
@@ -160,7 +161,7 @@ final class DoKho {
 		baoRieng(s.getPlayerList().getPlayers());
 		TuiNhapHoi.moiGiay(s);
 		if (bac == daBao) return;
-		if (bac > daBao && !CongTac.bat("g8")) { // có g8 thì mỗi người được báo theo bậc của mình
+		if (bac > daBao && !CongTac.bat("g8") && !dq2nen.Bat.co("uyhiep")) { // có g8 thì mỗi người được báo theo bậc của mình
 			s.getPlayerList().broadcastSystemMessage(hien("☠ Độ khó lên bậc " + bac + "/" + BAC_TOI_DA + ". " + LOI[bac - 1], ChatFormatting.GOLD), false);
 		}
 		daBao = bac;
@@ -169,7 +170,7 @@ final class DoKho {
 
 	/** Báo cho từng người khi bậc của chính họ tăng; lần đầu thấy ai thì chỉ ghi nhớ. */
 	static void baoRieng(Collection<ServerPlayer> ds) {
-		if (!CongTac.bat("g8")) {
+		if (!CongTac.bat("g8") || dq2nen.Bat.co("uyhiep")) { // Uy Hiếp bật thì bậc riêng là 0; quên đi để lúc tắt không báo lên bậc giả
 			DA_BAO.clear();
 			return;
 		}
@@ -186,6 +187,7 @@ final class DoKho {
 	}
 
 	private static String tinhHinh(MinecraftServer s) {
+		if (dq2nen.Bat.co("uyhiep")) return "Độ khó đang tính theo Uy Hiếp: quái mạnh theo sức của từng người, không theo bậc ngày. Xem Uy Hiếp của bạn trong Sổ Thắp Đêm.";
 		long ngay = Math.max(0, homNay(s) - moc);
 		return (CongTac.bat("g8") ? "Bậc thế giới " : "Độ khó: bậc ") + bac + "/" + BAC_TOI_DA + ", ngày thứ " + (ngay + 1) + " kể từ mốc. "
 			+ (bac < BAC_TOI_DA ? "Còn " + conLai(homNay(s), moc, seed) + " ngày nữa lên bậc. " : "Đã là bậc cao nhất. ")
@@ -199,7 +201,7 @@ final class DoKho {
 
 	/** Độ khó của chính người này, cho /dokho. */
 	static String dongCuaToi(ServerPlayer p) {
-		if (!CongTac.bat("g8")) return tinhHinh(p.level().getServer());
+		if (!CongTac.bat("g8") || dq2nen.Bat.co("uyhiep")) return tinhHinh(p.level().getServer());
 		int b = bacCua(p);
 		long nay = Math.max(0, homNay(p.level().getServer()) - moc);
 		int coMat = NgayChoi.cua(p.getUUID());

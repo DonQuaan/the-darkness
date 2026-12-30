@@ -1,0 +1,18 @@
+{
+ "ma": "cay_ngu_linh_su_05",
+ "ten": "Hiệu Lệnh Lửa Rèn",
+ "loai": "cay",
+ "vai": "ngu_linh_su",
+ "bac": 5,
+ "nhanh": "",
+ "he": "gai",
+ "nen": "echo_shard",
+ "hinh": "weaponmod:boomerang.gold",
+ "danh": 15.0,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "goi_bong", "so": {"lau": 206, "he": 0.301, "hoi": 641}}],
+ "mo_ta": ["Boomerang vàng rít qua không khí, cả bầy nghe tiếng mà đổi hướng. Không ai lạc khi chủ còn giữ nhịp."],
+ "nguon": {"lo_ren": "cay_ngu_linh_su_04"}
+}

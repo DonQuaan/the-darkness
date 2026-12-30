@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_doi_goi_chuong",
+ "ten": "Dơi Gọi Chuông",
+ "loai": "thu_dich",
+ "vung": "phe_tich",
+ "he": "loi",
+ "than": "vex",
+ "chi_so": {"mau": 34, "danh": 6, "danh_phep": false, "toc": 0.97, "co": 1.06},
+ "net": [{"ma": "goi_bay", "so": {"so": 2, "nhip": 400, "mau": 0.5}}, {"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lưỡi Chuông Nứt", "Cánh Mỏng Đen"],
+ "y_tuong": "Máu tụt là nó khựng lại gọi viện binh, hạ được nó ngay lúc ấy thì bầy không tới. Nó cũng lùi ra khi bị áp sát.",
+ "diem_yeu": "Máu rất mỏng, vài đòn là rơi.",
+ "noi_gap": "Tháp chuông, tháp canh bỏ hoang"
+}

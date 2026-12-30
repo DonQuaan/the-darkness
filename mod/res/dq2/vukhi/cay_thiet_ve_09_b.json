@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thiet_ve_09_b",
+ "ten": "Chuỳ Gai Tinh Hoả",
+ "loai": "cay",
+ "vai": "thiet_ve",
+ "bac": 9,
+ "nhanh": "b",
+ "he": "gai",
+ "nen": "mace",
+ "hinh": "weaponsexpanded:netherite_morningstar",
+ "danh": 41.5,
+ "toc": 0.7,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "hat_tung", "so": {"luc": 0.952, "moi": 5}}, {"ma": "no_lan", "so": {"moi": 6, "he": 1.075, "ban_kinh": 3.534}}],
+ "mo_ta": ["Chuỳ gai netherite nhọn hoắt, đưa tới đâu là quái phải lùi.", "Đủ nhát rồi nổ quanh mục tiêu, bạn bè đứng gần cũng phải lùi ra."],
+ "nguon": {"lo_ren": "cay_thiet_ve_08_b"}
+}

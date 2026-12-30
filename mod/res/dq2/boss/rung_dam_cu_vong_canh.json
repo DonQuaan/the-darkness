@@ -1,0 +1,81 @@
+{
+ "ma": "rung_dam_cu_vong_canh",
+ "ten": "Cú Vọng Canh",
+ "danh_hieu": "Kẻ Ấp Mùa Đêm",
+ "hang": "B",
+ "vung": "rung_dam",
+ "he": "loi",
+ "than": "phantom",
+ "kieu": "BAY",
+ "chi_so": {"mau": 1100, "giap": 8, "chem": 9, "chem_phep": false, "toc_do": 0.27, "co": 2.0, "so_gd": 2, "nghi": 60},
+ "nhip": "phong_thu",
+ "rgb": "C5E1A5",
+ "thanh": "YELLOW",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "lightning_rod", "lech": 0.9, "cao": 0.5, "co": 0.45},
+  {"khoi": "dragon_egg", "lech": 0.9, "cao": -0.7, "co": 0.3},
+  {"khoi": "lightning_rod", "lech": 0.9, "cao": 0.5, "co": 0.45},
+  {"khoi": "ochre_froglight", "lech": 0.7, "cao": 0.2, "co": 0.25}
+ ],
+ "chieu": [
+  {
+   "ten": "Lốc Cánh",
+   "modun": "cuong_phong",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"lau": 50, "luc": 0.4},
+   "dau_hieu": "lá khô dưới tổ quay thành vòng rồi cuốn cả về một phía",
+   "bao": 44
+  },
+  {
+   "ten": "Bổ Nghiêng",
+   "modun": "bo_nhao",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"lan": 2, "ban_kinh": 3, "dau_dat": 50},
+   "dau_hieu": "nó khép một cánh, bóng tròn bám theo mồi rồi khoá lại"
+  },
+  {
+   "ten": "Lông Đinh",
+   "modun": "ban_loat",
+   "gd": 1,
+   "di": false,
+   "st": 8,
+   "so": {"so": 7, "toc": 1.0, "dot": 2, "xoe": 90},
+   "dau_hieu": "lông cổ dựng ngược, đầu lông nháy sáng vàng"
+  },
+  {
+   "ten": "Vuốt Giữ Trộm",
+   "modun": "day_troi",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"so": 2, "mau": 3, "lau": 70},
+   "dau_hieu": "nó đứng lặng giữa trời, vuốt sét quấn quanh cổ chân kẻ bị để mắt"
+  },
+  {
+   "ten": "Đàn Dơi Che Trăng",
+   "modun": "he_khien",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "lau": 400},
+   "dau_hieu": "bóng trăng trên sàn lốm đốm, đàn dơi vù qua, rồi hộ vệ cầm khiên phát sáng đứng kín quanh nó"
+  }
+ ],
+ "cach_pha": [{"ma": "du_tuong", "so": {"choang": 90}, "loi": "Đứng nép sát cột khi bóng nó khoá dưới chân rồi lách ra: nó đâm vào cột và rơi."}],
+ "luat_san": [{"ma": "troi_dem", "so": {"nhip": 800, "lau": 240}}],
+ "loi": {
+  "ra_mat": ["Đặt chân khẽ thôi. Trứng đang ngủ.", "Ta đếm rồi: ba quả đá, không thừa một kẻ lạ nào.", "Đêm này là của ta ấp. Ngươi thức làm gì?"],
+  "doi_pha": ["Ngươi làm chúng cựa mình! Giờ ta gọi cả bầy đêm."],
+  "thua": ["Trứng còn ấm... các ngươi canh thay ta.", "Cái cột ấy... đêm nào ta cũng đậu, mà hôm nay không thấy."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Vỏ Trứng Đá Đêm",
+ "y_tuong": "Cú mẹ canh ba quả trứng đá, bổ nhào rất hăng và không kịp đổi hướng. Người chơi lấy mấy cột cao quanh tổ làm mồi nhử cho nó đâm vào.",
+ "noi_gap": "Sân boss vùng Rừng Đầm trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Nép sát cột cao: vừa chắn được gió, vừa dụ cú bổ nhào đâm vào cột mà rơi."
+}

@@ -1,0 +1,42 @@
+{
+ "ma": "l02_7",
+ "ten": "Ba Tháp Khuyết Danh",
+ "mat_bang": "l02",
+ "bien_the": 7,
+ "vung": "nghia_dia",
+ "kieu": "o_quai",
+ "tham_so": {
+  "so_do": "ba_thap",
+  "nha_phu": 3,
+  "xoay": 360,
+  "cao": 27,
+  "ban_kinh": 4,
+  "vat": 6,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_nghia_dia_muon_xuong",
+  "q_nghia_dia_linh_xep_thuan",
+  "q_nghia_dia_diem_binh",
+  "q_nghia_dia_muon_den"
+ ],
+ "viec": "Trụ qua ba lượt quái trỗi dậy giữa sân mộ, lượt cuối có tinh anh; hầm mộ và chân tháp là chỗ núp.",
+ "su": "Ba ngọn tháp cao thấp đứng canh một sân mộ không khắc tên. Trên xà cầu còn treo mấy ngọn đèn của những người học trò không về dự lễ.",
+ "moc": {
+  "be": [
+   [26, 1, 23],
+   [16, 1, 23],
+   [21, 1, 14]
+  ],
+  "ruong": [
+   [21, 1, 6],
+   [7, 1, 27],
+   [7, 1, 8]
+  ],
+  "cua": [
+   [21, 1, 41]
+  ]
+ },
+ "kich_thuoc": [43, 36, 43]
+}

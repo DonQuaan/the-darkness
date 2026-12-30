@@ -1,0 +1,18 @@
+{
+ "ma": "trung_bay_va_cham_cong",
+ "cc": "CC-156",
+ "ten": "Trưng bày và chấm công trình",
+ "nhom": "Xây dựng và tự động hoá",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcTrungBayVaChamCong",
+ "so": {
+  "can": 3,
+  "tran_tham": 5,
+  "toi_da": 60,
+  "ban_kinh": 24,
+  "so_phuc": 12,
+  "phuc": "minecraft:lantern,minecraft:candle,minecraft:flower_pot"
+ },
+ "mo_ta": "Đăng công trình tại chỗ đang đứng; khách tới nơi thả dấu, dân làng ở cạnh cũng góp dấu. Đủ ba dấu thì công trình thành danh thắng, có hạt sáng, được xướng tên và chủ nhận đồ trang trí một lần.",
+ "cach_choi": "Đứng ở công trình rồi gõ /trungbay kèm tên. Rủ bạn tới xem và thả dấu trong Sổ Thắp Đêm, hoặc đưa dân làng tới ở rồi chơi quanh đó qua mỗi buổi sáng."
+}

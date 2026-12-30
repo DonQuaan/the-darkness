@@ -1,0 +1,14 @@
+{
+ "ma": "linhcu_dong_ho_dem_sao",
+ "ten": "Đồng Hồ Đếm Sao",
+ "loai": "congcu",
+ "bac": 11,
+ "he": "quang",
+ "nen": "clock",
+ "hinh": "",
+ "toc_dao": 12,
+ "ben": 4300,
+ "dong": [{"ma": "dem_roi", "so": {"hoi": 400}}, {"ma": "cau_tam", "so": {"dai": 10, "lau": 300, "hoi": 300}}],
+ "mo_ta": ["Chuột phải để trải cầu sáng về phía trước, cầu tự tan theo nhịp kim.", "Cầm đồng hồ còn đỡ được một cú ngã đau, mỗi hồi một lần."],
+ "nguon": {"congtrinh": "d07"}
+}

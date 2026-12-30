@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_canh_ret_dinh",
+ "ten": "Cánh Rét Đỉnh",
+ "loai": "thu_dich",
+ "vung": "nui_bang",
+ "he": "loi",
+ "than": "phantom",
+ "chi_so": {"mau": 32, "danh": 5, "danh_phep": false, "toc": 0.9, "co": 0.98},
+ "net": [{"ma": "day_lui", "so": {"luc": 0.9, "nhip": 80}}, {"ma": "lao_toi", "so": {"tam": 10, "luc": 1.1, "nhip": 100}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lông Gió Lạnh"],
+ "y_tuong": "Nó khựng lại lấy đà rồi lao thẳng vào người chơi, cú va đẩy người lùi xa khỏi mép núi. Đứng sát vách để khỏi bị hất ra ngoài, và né ngang khi thấy nó khựng lại.",
+ "diem_yeu": "Trước mỗi cú lao nó khựng lại một nhịp để lấy đà, lúc đó đánh trúng trước được.",
+ "noi_gap": "Đỉnh núi trên tầng mây, ban đêm và lúc bão tuyết."
+}

@@ -1,0 +1,102 @@
+{
+ "ma": "rung_dam_mau_to_rung_gia",
+ "ten": "Mẫu Tơ Rừng Già",
+ "danh_hieu": "Người Pha Ba Thứ Nọc",
+ "hang": "A",
+ "vung": "rung_dam",
+ "he": "gai",
+ "than": "spider",
+ "kieu": "BO",
+ "chi_so": {"mau": 2360, "giap": 10, "chem": 10, "chem_phep": false, "toc_do": 0.26, "co": 1.9, "so_gd": 2, "nghi": 56},
+ "nhip": "doi_pha",
+ "rgb": "9CCC65",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "verdant_froglight", "lech": 1.5, "cao": -0.2, "co": 0.45},
+  {"khoi": "cobweb", "lech": 1.5, "cao": -0.6, "co": 0.6},
+  {"khoi": "ochre_froglight", "lech": 1.5, "cao": -0.2, "co": 0.45},
+  {"khoi": "cobweb", "lech": 1.5, "cao": -0.6, "co": 0.6},
+  {"khoi": "pearlescent_froglight", "lech": 1.5, "cao": -0.2, "co": 0.45},
+  {"khoi": "cobweb", "lech": 1.5, "cao": -0.6, "co": 0.6}
+ ],
+ "chieu": [
+  {
+   "ten": "Nọc Xanh Phun Tia",
+   "modun": "tia_xoay",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 1, "dai": 14, "lau": 100, "do": 2.6},
+   "hieu_ung": "poison:60:0",
+   "dau_hieu": "một vệt nọc xanh lục kẻ ra từ người bà rồi quay quanh bãi",
+   "rgb": "43A047"
+  },
+  {
+   "ten": "Nọc Vàng Đổ Vũng",
+   "modun": "vung",
+   "gd": 1,
+   "di": true,
+   "st": 3,
+   "so": {"ban_kinh": 2.5, "lau": 140, "so": 3},
+   "hieu_ung": "slowness:40:1",
+   "dau_hieu": "vòng vàng hiện ngay dưới chân rồi đọng thành vũng",
+   "rgb": "FFD600"
+  },
+  {
+   "ten": "Nọc Tím Toả Khói",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"tam": 14, "toc": 0.55, "so": 2, "cach": 18},
+   "hieu_ung": "weakness:80:0",
+   "dau_hieu": "vành khói tím gợn quanh tám chân bà rồi bò sát đất ra xa",
+   "rgb": "AB47BC"
+  },
+  {
+   "ten": "Ổ Trứng Nổ",
+   "modun": "moc_no",
+   "gd": 2,
+   "di": true,
+   "st": 11.5,
+   "so": {"so": 3, "ban_kinh": 3.5, "han": 90},
+   "dau_hieu": "ổ trứng hiện quanh bạn, dựng cột sáng, tích tắc nhanh dần"
+  },
+  {
+   "ten": "Kìm Tơ Kẹp",
+   "modun": "do_khien",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"nhat": 2, "cua": 8},
+   "dau_hieu": "bà áp sát, vạch sáng hiện trước mõm, chuông reo là lúc giơ khiên"
+  },
+  {
+   "ten": "Ba Hũ Cùng Đổ",
+   "ghep": ["vung", "song"],
+   "cach_tick": 40,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "dau_hieu": "vũng nọc loang dưới chân, rồi một vành nọc gợn quanh người bà"
+  }
+ ],
+ "cach_pha": [{"ma": "khac_he", "so": {"st": 0.04, "han": 290}, "loi": "Bà khoác áo sáng thì đánh bằng món hệ Tro, hoặc cầm món không có hệ mà chém lúc đang rơi: áo vỡ là bà gục."}],
+ "luat_san": [{"ma": "hai_tang", "so": {"cao": 3, "be": 4}}],
+ "loi": {
+  "ra_mat": [
+   "Ba thứ nọc, ba lối về. Cháu nhớ được lối nào?",
+   "Xanh cho mắt, vàng cho chân, tím cho hơi thở. Già pha sẵn cả rồi.",
+   "Đứng yên nào, để già đo xem cái kén này cần bao nhiêu tơ."
+  ],
+  "doi_pha": ["Nọc nguội mất ngon. Già mở nắp cả ba hũ cùng lúc đây."],
+  "thua": ["Pha nhầm mất rồi... tay ta đã già.", "Thôi, cuộn tơ này cháu cầm về mà vá áo. Già đi nằm đây."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Tơ Mẫu Bạc",
+ "y_tuong": "Bà pha ba thứ nọc, mỗi thứ né một kiểu: tia xanh quay thì chạy vòng, vũng vàng thì bước ra, khói tím thì nhảy. Lúc bà khoác áo sáng, đem món hệ Tro, hoặc nhảy chém bằng món không hệ, phá cho nọc trong thân tan loạn.",
+ "noi_gap": "Sân boss vùng Rừng Đầm trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Nhảy qua khói tím, rời vũng vàng, vòng tránh tia xanh; bà khoác áo sáng thì đánh bằng hệ Tro hoặc nhảy chém bằng món không hệ."
+}

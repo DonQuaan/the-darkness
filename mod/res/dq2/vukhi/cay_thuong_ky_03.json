@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thuong_ky_03",
+ "ten": "Giáo Đốm Lửa",
+ "loai": "cay",
+ "vai": "thuong_ky",
+ "bac": 3,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "iron_spear",
+ "hinh": "weaponmod:spear.iron",
+ "danh": 10.9,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "lao_chem", "so": {"xa": 5.705, "he": 1.009, "hoi": 185}}],
+ "mo_ta": ["Mũi sắt mỏng nhưng sắc, đâm tới đâu là kẻ thù nghe rõ tiếng gió rít."],
+ "nguon": {"lo_ren": "cay_thuong_ky_02"}
+}

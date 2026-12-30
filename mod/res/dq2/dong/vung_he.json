@@ -1,0 +1,29 @@
+{
+ "ma": "vung_he",
+ "ten": "Vùng Hệ",
+ "loai": "vukhi",
+ "lop": "dq2vukhi.DongVungHe",
+ "so": {
+  "ban_kinh": {
+   "mac": 2.5,
+   "tu": 2.0,
+   "den": 4.0
+  },
+  "he": {
+   "mac": 0.2,
+   "tu": 0.1,
+   "den": 0.4
+  },
+  "lau": {
+   "mac": 80.0,
+   "tu": 40.0,
+   "den": 140.0
+  },
+  "hoi": {
+   "mac": 160.0,
+   "tu": 100.0,
+   "den": 300.0
+  }
+ },
+ "mo_ta": "Chuột phải để lại vùng gây hại theo hệ ngay dưới chân."
+}

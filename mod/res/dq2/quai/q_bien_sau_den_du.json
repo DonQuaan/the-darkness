@@ -1,0 +1,18 @@
+{
+ "ma": "q_bien_sau_den_du",
+ "ten": "Đèn Dụ Vực Tối",
+ "loai": "thu_dich",
+ "vung": "bien_sau",
+ "he": "quang",
+ "than": "glow_squid",
+ "chi_so": {"mau": 34, "danh": 6, "danh_phep": true, "toc": 0.97, "co": 1.06},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 5}}, {"ma": "keo_gan", "so": {"tam": 10, "luc": 0.9}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mực Phát Sáng Đậm"],
+ "y_tuong": "Nó giữ khoảng cách rồi căng dây sáng kéo bạn lại gần. Thấy dây là nấp sau vật cản hoặc chạy ra ngoài tầm kéo.",
+ "diem_yeu": "Nó luôn giữ khoảng cách nên khó chạm; chỉ khi bị kéo tới gần nó mới dễ bị đánh.",
+ "noi_gap": "Hẻm vực dưới đáy đại dương, nơi không có ánh trời."
+}

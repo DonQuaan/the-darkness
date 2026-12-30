@@ -1,0 +1,37 @@
+{
+ "ma": "t10_2",
+ "ten": "Vòng Cầu Than Hồng",
+ "mat_bang": "t10",
+ "bien_the": 2,
+ "vung": "nether",
+ "kieu": "o_quai",
+ "tham_so": {
+  "so_do": "vong",
+  "so_san": 5,
+  "chenh_cao": 8
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nether_hon_cat_xich",
+  "q_nether_giap_si_nung",
+  "q_nether_cung_xuong_lam",
+  "q_nether_bong_lech_pha"
+ ],
+ "viec": "Chịu ba lượt quái quanh vòng cầu, lượt cuối có tinh anh; cầu khép kín nên cứ chạy vòng khi bị dồn, hạ sạch thì nhận thưởng.",
+ "su": "Năm bát cơm đặt trên năm bệ, bát nào cũng úp xuống. Cột giữa còn vạch đếm ngày, vạch cuối kéo dài tới tận đất.",
+ "moc": {
+  "be": [
+   [4, 8, 22],
+   [10, 13, 4],
+   [28, 11, 4]
+  ],
+  "ruong": [
+   [9, 13, 2],
+   [34, 7, 24]
+  ],
+  "cua": [
+   [19, 1, 44]
+  ]
+ },
+ "kich_thuoc": [39, 46, 46]
+}

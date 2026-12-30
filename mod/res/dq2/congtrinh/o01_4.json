@@ -1,0 +1,50 @@
+{
+ "ma": "o01_4",
+ "ten": "Bát Đá Nghe Tiếng Vọng",
+ "mat_bang": "o01",
+ "bien_the": 4,
+ "vung": "long_dat",
+ "kieu": "di_tich",
+ "tham_so": {
+  "ban_kinh": 21,
+  "long_san": 6,
+  "bac_khan_dai": 7,
+  "cao_bac": 1,
+  "tuong": 0,
+  "cung_sap": 50,
+  "huong_sap": [0],
+  "hinh": "bat_giac",
+  "dai": 0,
+  "hoc": 4,
+  "thap": 0,
+  "cao_thap": 0,
+  "so_be": 5,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_long_dat_nguoi_go_vach",
+  "q_long_dat_tho_xay_cam",
+  "q_long_dat_cot_muoi",
+  "q_long_dat_xac_nuot_duoc"
+ ],
+ "viec": "Bấm sáng năm cây đèn quanh sân theo đúng thứ tự; mỗi cây bấm vào sẽ hiện một câu chỉ cây kế tiếp, sai thì đèn tắt hết và quái kéo tới.",
+ "su": "Người kể chuyện đứng ở đáy bát, nói khẽ mà hàng ghế trên cùng vẫn nghe rõ. Ông không thắp đèn theo vòng: mỗi ngọn chỉ nhớ ngọn sẽ sáng sau nó, nên hãy hỏi từng ngọn rồi mới bước tiếp.",
+ "moc": {
+  "be": [
+   [21, 2, 17],
+   [25, 2, 20],
+   [23, 2, 24],
+   [19, 2, 24],
+   [17, 2, 20]
+  ],
+  "ruong": [
+   [27, 1, 13],
+   [20, 11, 3]
+  ],
+  "cua": [
+   [21, 1, 42]
+  ]
+ },
+ "kich_thuoc": [43, 15, 43]
+}

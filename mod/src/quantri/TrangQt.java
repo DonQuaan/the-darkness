@@ -31,8 +31,8 @@ final class TrangQt {
 	private static final Pattern TEN = Pattern.compile("[A-Za-z0-9_.+-]{1,40}");
 	private static final Pattern CHIEU = Pattern.compile("[a-z0-9_.-]{1,64}:[a-z0-9_./-]{1,64}");
 	private static final Pattern MA = Pattern.compile("m\\d{1,9}");
-	private static final Pattern KHOA = Pattern.compile("[a-z0-9.]{1,40}");
-	private static final Pattern DONG_CONG_TAC = Pattern.compile("([a-z0-9.]{1,40}): (bật|tắt)");
+	private static final Pattern KHOA = Pattern.compile("[a-z0-9_.]{1,40}");
+	private static final Pattern DONG_CONG_TAC = Pattern.compile("([a-z0-9_.]{1,40}): (bật|tắt)");
 
 	private TrangQt() {}
 

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hoa_khi_su_03",
+ "ten": "Hoả Mai Đốm Lửa",
+ "loai": "cay",
+ "vai": "hoa_khi_su",
+ "bac": 3,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "crossbow",
+ "hinh": "weaponmod:flintlock",
+ "danh": 13.1,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "no_lan", "so": {"moi": 8, "he": 0.775, "ban_kinh": 2.852}}],
+ "mo_ta": ["Đầu hoả mai lấm tấm tia lửa mỗi lần nạp. Chờ kẻ địch tới gần rồi mới bóp cò, đừng vội."],
+ "nguon": {"lo_ren": "cay_hoa_khi_su_02"}
+}

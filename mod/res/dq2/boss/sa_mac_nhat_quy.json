@@ -1,0 +1,127 @@
+{
+ "ma": "sa_mac_nhat_quy",
+ "ten": "Chúa Nhật Quỹ",
+ "danh_hieu": "Kẻ Giữ Giờ Chính Ngọ",
+ "hang": "S",
+ "vung": "sa_mac",
+ "he": "quang",
+ "than": "wither_skeleton",
+ "kieu": "BO",
+ "chi_so": {"mau": 2300, "giap": 13, "chem": 13, "chem_phep": false, "toc_do": 0.25, "co": 2.2, "so_gd": 3, "nghi": 58},
+ "nhip": "doi_pha",
+ "rgb": "FFF59D",
+ "thanh": "YELLOW",
+ "mac": {
+  "HEAD": {"mon": "golden_helmet"},
+  "CHEST": {"mon": "golden_chestplate", "vien": ["quartz", "dune"]},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "FFF59D"},
+  "MAINHAND": {"mon": "golden_sword"},
+  "OFFHAND": {"mon": "clock"}
+ },
+ "trang_suc": [
+  {"khoi": "daylight_detector", "lech": 1.3, "cao": 0.3, "co": 0.6},
+  {"khoi": "gold_block", "lech": 1.3, "cao": -0.3, "co": 0.25},
+  {"khoi": "daylight_detector", "lech": 1.3, "cao": 0.3, "co": 0.6},
+  {"khoi": "gold_block", "lech": 1.3, "cao": -0.3, "co": 0.25}
+ ],
+ "chieu": [
+  {
+   "ten": "Chính Ngọ",
+   "modun": "an_toan",
+   "gd": 1,
+   "di": false,
+   "st": 12.5,
+   "so": {"so": 3, "ban_kinh": 2.4},
+   "bao": 60,
+   "dau_hieu": "nền trắng loá khắp sân, chỉ vài vòng sáng là trú được, chuông đồng ngân dài"
+  },
+  {
+   "ten": "Kim Quét",
+   "modun": "tia_xoay",
+   "gd": 1,
+   "di": false,
+   "st": 8,
+   "so": {"so": 1, "dai": 14, "lau": 120, "do": 1.6},
+   "bao": 36,
+   "dau_hieu": "một vạch nắng chói dựng lên rồi quét quanh hắn như kim đồng hồ"
+  },
+  {
+   "ten": "Khắc Giờ Phạt",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"ban_kinh": 3.2, "them": 2, "xa": 9},
+   "bao": 30,
+   "dau_hieu": "một vòng khép lại dưới chân từng người, như ô số khắc xuống cát"
+  },
+  {
+   "ten": "Lưỡi Đồng",
+   "modun": "do_khien",
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "so": {"nhat": 3, "cua": 10},
+   "dau_hieu": "hắn giơ lưỡi đồng ngang vai, ánh loá lên trước mỗi nhát"
+  },
+  {
+   "ten": "Mảnh Giờ Rơi",
+   "modun": "moc_no",
+   "gd": 2,
+   "di": true,
+   "st": 12,
+   "so": {"so": 3, "ban_kinh": 4, "han": 110},
+   "dau_hieu": "mảnh giờ rơi xuống thành mồi nổ, tiếng đếm lùi mỗi lúc một gấp"
+  },
+  {
+   "ten": "Nhật Trụ",
+   "modun": "quay_mat",
+   "gd": 3,
+   "di": false,
+   "st": 12,
+   "so": {"goc": 68, "lau": 30},
+   "dau_hieu": "con mắt mặt trời mở dần trên đỉnh đầu hắn, sáng tới chói"
+  },
+  {
+   "ten": "Tuyệt Chiêu Điểm Giờ",
+   "ghep": ["tia_thang", "song_khep"],
+   "cach_tick": 30,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "so": {},
+   "dau_hieu": "các vạch nắng toả ra như vạch giờ, rồi vành nắng ngoài rìa chụm vào giữa"
+  },
+  {
+   "ten": "Ấn Chính Ngọ",
+   "modun": "ky_sa_mac_nhat_quy",
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 10,
+   "so": {"nhip": 50, "rong": 1.3},
+   "bao": 48,
+   "dau_hieu": "cột kim đá mọc lên giữa mặt số mười hai giờ, đổ dải bóng đen, chuông điểm liên hồi"
+  }
+ ],
+ "cach_pha": [
+  {"ma": "lo_loi", "so": {"mo": 120, "st": 0.025, "choang": 80}, "loi": "Đĩa lõi sau lưng hắn mở ra. Vòng ra sau mà đánh cho đủ thì hắn choáng."},
+  {"ma": "do_khien_dung", "so": {"so": 3, "choang": 90}, "loi": "Đỡ liền đủ ba đòn, không ai ăn đòn trần thì lưỡi đồng gãy. Không khiên thì đánh lúc hắn vừa ra chiêu."}
+ ],
+ "luat_san": [{"ma": "cot_sup", "so": {"so": 4, "ben": 2}}, {"ma": "troi_dem", "so": {"nhip": 800, "lau": 220}}],
+ "loi": {
+  "ra_mat": [
+   "Giờ của ngươi đã được khắc. Ta chỉ đợi bóng chạm tới.",
+   "Gọi ta dậy là gọi giữa trưa về. Ngươi chẳng còn bóng nào để giấu mình.",
+   "Mười hai vạch quanh chân ngươi. Chọn lấy một vạch mà đứng, nếu kịp."
+  ],
+  "doi_pha": ["Kim đã qua giờ Tỵ. Từ đây bóng ngắn hơn bước chân ngươi.", "Đúng Ngọ. Trên mặt đá này không còn chỗ râm nào cho ngươi."],
+  "thua": ["Kim đã đổ. Từ nay không ai đếm được đêm dài bao lâu.", "Ta canh mãi một giờ trưa. Hoá ra chiều vẫn cứ đến."]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Kim Đồng Chính Ngọ",
+ "y_tuong": "Chúa tể của chiếc đồng hồ nắng: kim quét, ô giờ, mắt mặt trời. Ở hồi cuối cả sân thành mặt số, chỉ bóng kim đá che được nắng, người chơi đánh chốt để đẩy bóng và đưa bóng phủ lên hắn.",
+ "noi_gap": "Đốt đủ bốn bệ lửa ở sân boss vùng Sa Mạc, nơi nắng trưa đổ thẳng xuống đầu",
+ "meo": "Khi kim đá mọc lên thì đứng trong bóng nó, đánh chốt đẩy bóng tới, chuột phải kéo lui cho tới khi bóng phủ lên hắn."
+}

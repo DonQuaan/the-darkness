@@ -1,0 +1,9 @@
+{
+ "ma": "nr_lang_gio",
+ "ten": "Lặng Gió",
+ "kieu": "nga_re",
+ "mo_ta": "Đợt này dễ thở. Đừng xài hết thuốc và tuyệt kỹ, trùm sẽ đòi lại.",
+ "loi": "Quái đợt kế ít máu hơn 30% và đánh nhẹ hơn 20%.",
+ "hai": "Đợt cuối, trùm lẫn lính hầu thêm 40% máu, đánh đau hơn 15%.",
+ "so": {"mau": 0.7, "dau": 0.8, "mau_trum": 1.4, "dau_trum": 1.15}
+}

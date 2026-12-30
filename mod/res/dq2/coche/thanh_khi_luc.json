@@ -1,0 +1,22 @@
+{
+ "ma": "thanh_khi_luc",
+ "cc": "CC-007",
+ "ten": "Thanh Khí Lực",
+ "nhom": "Chiến đấu và trạng thái",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcThanhKhiLuc",
+ "so": {
+  "toiDa": 100,
+  "moiGiay": 12,
+  "tre": 20,
+  "nang": 20,
+  "them": 1.15,
+  "can": 0.8,
+  "luot": 25,
+  "luc": 1.1,
+  "do": 15,
+  "vo": 40
+ },
+ "mo_ta": "Nhảy chém, lướt và đỡ khiên cùng tiêu một thanh 100 khí, ngừng tiêu một giây là hồi 12 mỗi giây. Đủ khí thì nhảy chém đau hơn 15 %, cạn thì yếu đi 20 % và khiên bị đánh bật 2 giây.",
+ "cach_choi": "Nhìn thanh Khí Lực trên đầu màn hình: nhảy chém tốn 20, đỡ một đòn tốn 15. Đang chạy, cầm kiếm hoặc rìu (tay phụ không có khiên) rồi bấm chuột phải để lướt, tốn 25."
+}

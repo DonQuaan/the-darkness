@@ -1,0 +1,34 @@
+{
+ "ma": "goi_linh",
+ "ten": "Gọi lính",
+ "lop": "dqboss.MdGoiLinh",
+ "ne": "phá vật triệu hồi",
+ "vai": "goi",
+ "kieu": [
+  "BO",
+  "BAY",
+  "BOI"
+ ],
+ "bao": 30,
+ "ngat": true,
+ "st": 0.0,
+ "phep": false,
+ "so": {
+  "so": {
+   "mac": 3.0,
+   "tu": 1.0,
+   "den": 6.0
+  },
+  "song": {
+   "mac": 600.0,
+   "tu": 300.0,
+   "den": 900.0
+  },
+  "khien": {
+   "mac": 0.0,
+   "tu": 0.0,
+   "den": 1.0
+  }
+ },
+ "mo_ta": "Gọi lính theo dữ liệu quái; bật khien thì boss miễn đòn tới khi lính chết."
+}

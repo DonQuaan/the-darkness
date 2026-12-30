@@ -1,0 +1,41 @@
+{
+ "ma": "o10_3",
+ "ten": "Lạch Cầu Ván Gãy",
+ "mat_bang": "o10",
+ "bien_the": 3,
+ "vung": "bai_trieu",
+ "kieu": "o_quai",
+ "tham_so": {
+  "so_do": "cau_ziczac",
+  "so_nhip": 3,
+  "nhip_dut": [1],
+  "sau": 4,
+  "so_be": 3,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_bai_trieu_cam_coc",
+  "q_bai_trieu_ganh_trieu",
+  "q_bai_trieu_phu_trong",
+  "q_bai_trieu_rong_quan"
+ ],
+ "viec": "Đặt chân xuống lạch là trận nổ ra: đánh bại ba lượt quái của bãi triều, lượt cuối có tên đầu đàn.",
+ "su": "Dây neo vẫn buộc vào cọc cầu, đầu kia chìm xuống bùn không kéo lên được. Trong lòng thuyền vỡ còn một cái gàu tát nước mòn nhẵn chỗ cầm.",
+ "moc": {
+  "be": [
+   [16, 6, 6],
+   [30, 6, 14],
+   [43, 6, 3]
+  ],
+  "ruong": [
+   [44, 6, 2],
+   [11, 3, 14]
+  ],
+  "cua": [
+   [2, 6, 19]
+  ]
+ },
+ "kich_thuoc": [47, 17, 21],
+ "chim": 5
+}

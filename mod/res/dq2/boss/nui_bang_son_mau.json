@@ -1,0 +1,122 @@
+{
+ "ma": "nui_bang_son_mau",
+ "ten": "Sơn Mẫu Ru Tuyết",
+ "danh_hieu": "Lời Ru Của Tuyết Lở",
+ "hang": "S",
+ "vung": "nui_bang",
+ "he": "suong",
+ "than": "iron_golem",
+ "kieu": "BO",
+ "chi_so": {"mau": 2280, "giap": 12, "chem": 12, "chem_phep": false, "toc_do": 0.24, "co": 2.6, "so_gd": 3, "nghi": 62},
+ "nhip": "doi_pha",
+ "rgb": "ECEFF1",
+ "thanh": "BLUE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "snow_block", "lech": 1.1, "cao": 0.3, "co": 0.65},
+  {"khoi": "white_wool", "lech": 0.8, "cao": -0.4, "co": 0.55},
+  {"khoi": "spruce_log", "lech": 1.4, "cao": -0.1, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Lở Sườn",
+   "modun": "loc_duoi",
+   "gd": 1,
+   "di": true,
+   "st": 6.5,
+   "so": {"so": 2, "toc": 0.14, "lau": 180, "ban_kinh": 2.2},
+   "dau_hieu": "hai vòng sáng hiện cách xa, cột lốc trắng dựng lên rồi bò theo người gần nhất"
+  },
+  {
+   "ten": "Vỗ Nền",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 10.5,
+   "so": {"tam": 20, "toc": 0.45, "so": 2, "cach": 22},
+   "dau_hieu": "hai tay bà giơ cao, tuyết quanh chân rung thành vòng"
+  },
+  {
+   "ten": "Khe Nứt Há Miệng",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"so": 9, "cach": 2.5, "ban_kinh": 2, "cach_tick": 5, "hang": 3},
+   "dau_hieu": "ba hàng vòng xanh nhạt toả từ chân bà, một hàng đi thẳng qua chỗ đang đứng"
+  },
+  {
+   "ten": "Lời Ru Trắng",
+   "modun": "xich_keo",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"so": 1, "mau": 4, "luc": 0.2, "lau": 110},
+   "hieu_ung": "slowness:60:0",
+   "dau_hieu": "sợi sáng nhạt vươn dần từ bà tới người đứng xa nhất rồi hoá thành xích"
+  },
+  {
+   "ten": "Đá Lăn",
+   "modun": "trong_luc",
+   "gd": 2,
+   "di": false,
+   "st": 9,
+   "so": {"ban_kinh": 4.5, "lau": 60, "nang": 0},
+   "dau_hieu": "ba vòng tím hiện trên nền, mũi tên chỉ xuống như đá sắp đè"
+  },
+  {
+   "ten": "Vùi Sâu",
+   "modun": "moc_no",
+   "gd": 2,
+   "di": true,
+   "st": 12.5,
+   "so": {"so": 3, "ban_kinh": 3.5, "han": 140},
+   "dau_hieu": "khối thuốc nổ hiện quanh người, vòng sáng khép dần và tiếng tích tắc nhanh dần"
+  },
+  {
+   "ten": "Tuyệt Chiêu Núi Lở",
+   "ghep": ["song", "hang_no"],
+   "cach_tick": 35,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "dau_hieu": "bà dậm cho vành tuyết lan ra, vệt nứt đuổi theo ngay sau"
+  },
+  {
+   "ten": "Cơn Thở Của Núi",
+   "modun": "vanh_khuyen",
+   "gd": 3,
+   "di": false,
+   "st": 12.5,
+   "bao": 40,
+   "so": {"trong": 4, "ngoai": 15},
+   "dau_hieu": "vòng trắng hiện sát chân bà, vành xanh nhạt từ xa khép dần vào mép vòng đó"
+  },
+  {
+   "ten": "Ấn Núi Trở Mình",
+   "modun": "ky_nui_bang_son_mau",
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 12.5,
+   "so": {"nhip": 56, "ben": 3},
+   "dau_hieu": "đá tảng trồi lên, ba cọc neo giữ ba sườn tuyết quanh sân"
+  }
+ ],
+ "cach_pha": [
+  {"ma": "can_du", "so": {"so": 2, "giu": 50, "choang": 90}, "loi": "Đè đủ hai ô sáng cùng lúc để ghì bà lại. Thiếu người thì đi vào khối đe mà đẩy nó vào ô."},
+  {"ma": "lo_loi", "so": {"mo": 120, "st": 0.025, "choang": 90}, "loi": "Lưng bà hở một khe sáng lúc bà quay chậm. Vòng ra sau mà đánh cho đủ, bà đổ gục."}
+ ],
+ "luat_san": [{"ma": "cot_sup", "so": {"so": 5, "ben": 2}}, {"ma": "tuyet_phu", "so": {"day": 3}}],
+ "loi": {
+  "ra_mat": ["Suỵt, con. Núi vừa chợp mắt, đừng giẫm mạnh.", "Đêm nay tuyết rơi dày, để bà đắp cho con một lớp cho ấm.", "À ơi... còn đứa nào thức thì bà ru tới khi nhắm mắt."],
+  "doi_pha": ["Con vẫn chưa ngủ à? Vậy bà phải hát to hơn.", "Cả sườn núi này là cái nôi của bà. Nằm xuống!"],
+  "thua": ["Bà khản giọng rồi... con canh tuyết thay bà một đêm nhé.", "Ngủ ngoan nhé núi ơi. Lần này tới lượt bà nằm xuống."]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Tim Đá Vĩnh Đông",
+ "y_tuong": "Bà mẹ đá ru cả sườn núi ngủ, dậm nứt nền, lùa cột tuyết và níu người bằng tiếng ru. Lúc núi trở mình, ba sườn tuyết lần lượt quét sân: nép sau tảng đá trước khi đá mòn, hoặc đập cọc neo đang sáng cam để tuyết đổ về phía bà.",
+ "noi_gap": "Sân boss vùng Núi Băng trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Khe sau lưng bà sáng thì vòng ra đánh, hai ô sáng hiện thì đè cho đủ, núi trở mình thì đập cọc sáng cam hoặc nép sau đá."
+}

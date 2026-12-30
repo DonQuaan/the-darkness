@@ -1,0 +1,18 @@
+{
+ "ma": "khoi_phuc_nha_sau_ton_hai",
+ "cc": "CC-144",
+ "ten": "Khôi phục nhà sau tổn hại",
+ "nhom": "Xây dựng và tự động hoá",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcKhoiPhucNhaSauTonHai",
+ "so": {
+  "ban_kinh": 5,
+  "cao": 7,
+  "toi_da_nha": 16,
+  "moi_lan": 64,
+  "tran_gio": 600,
+  "xa": 48
+ },
+ "mo_ta": "Khai một khung nhà để sổ ghi nhớ từng khối. Sau nổ hay xâm lăng, chỗ bị khuyết được dựng lại đúng khối bằng vật liệu bạn cất sẵn trong kho của nhà. Rương và lò dựng lại thì rỗng.",
+ "cach_choi": "Đứng giữa nhà, mở trang trong Sổ và bấm Khai nhà. Khi nhà bị khuyết, về gần, bấm Nạp vật liệu từ túi rồi bấm Dựng lại. Sửa sang nhà xong nhớ khai lại để giữ bản mới."
+}

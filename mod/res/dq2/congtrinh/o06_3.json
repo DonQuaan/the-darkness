@@ -1,0 +1,45 @@
+{
+ "ma": "o06_3",
+ "ten": "Kiềng Ba Chân Gọi Lửa",
+ "mat_bang": "o06",
+ "bien_the": 3,
+ "vung": "nether",
+ "kieu": "o_quai",
+ "tham_so": {
+  "hinh": "tam_giac",
+  "r": 22,
+  "cao": 7,
+  "tang": 1,
+  "than": 0,
+  "bac": 1,
+  "so_cot": 3,
+  "cao_cot": 28,
+  "dinh": "chum",
+  "so_be": 3,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_nether_giap_si_nung",
+  "q_nether_cung_xuong_lam",
+  "q_nether_linh_canh_tro",
+  "q_nether_loi_da_nong"
+ ],
+ "viec": "Dọn sạch ba lượt quái quanh ba bệ, lượt cuối có con đầu đàn; dùng ba chân cột và vách thấp trên đài để tránh tên bắn thẳng.",
+ "su": "Ba cái chân chụm lại giữ một mũi đồng chĩa thẳng lên trần đá, nơi chẳng bao giờ có mưa. Dây xích dưới mũi đồng đã cháy đen từ phía dưới.",
+ "moc": {
+  "be": [
+   [21, 8, 15],
+   [14, 8, 29],
+   [28, 8, 29]
+  ],
+  "ruong": [
+   [18, 1, 19],
+   [21, 8, 10]
+  ],
+  "cua": [
+   [21, 1, 43]
+  ]
+ },
+ "kich_thuoc": [43, 43, 44]
+}

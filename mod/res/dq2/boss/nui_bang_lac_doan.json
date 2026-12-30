@@ -1,0 +1,79 @@
+{
+ "ma": "nui_bang_lac_doan",
+ "ten": "Lữ Trưởng Quên Nhà",
+ "danh_hieu": "Người Dẫn Đoàn Lạc Tuyết",
+ "hang": "B",
+ "vung": "nui_bang",
+ "he": "tich",
+ "than": "zombie_villager",
+ "kieu": "BO",
+ "chi_so": {"mau": 1030, "giap": 8, "chem": 9, "chem_phep": false, "toc_do": 0.22, "co": 1.6, "so_gd": 2, "nghi": 56},
+ "nhip": "phong_thu",
+ "rgb": "80DEEA",
+ "thanh": "PURPLE",
+ "mac": {
+  "HEAD": {"mon": "chainmail_helmet"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "80DEEA"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "4E6E81"},
+  "FEET": {"mon": "leather_boots", "nhuom": "4E3629"},
+  "MAINHAND": {"mon": "stick"},
+  "OFFHAND": {"mon": "lantern"}
+ },
+ "trang_suc": [
+  {"khoi": "soul_lantern", "lech": 1.0, "cao": 0.45, "co": 0.45},
+  {"khoi": "packed_ice", "lech": 0.9, "cao": -0.35, "co": 0.3},
+  {"khoi": "packed_ice", "lech": 0.9, "cao": -0.55, "co": 0.3}
+ ],
+ "chieu": [
+  {"ten": "Gậy Dẫn Đường", "modun": "do_khien", "gd": 1, "di": false, "st": 10.0, "so": {"nhat": 2, "cua": 10}, "dau_hieu": "ông giơ gậy có treo đèn tắt, gõ hai nhịp"},
+  {
+   "ten": "Đoàn Người Bước Tiếp",
+   "modun": "he_khien",
+   "gd": 1,
+   "di": true,
+   "st": 0.0,
+   "so": {"so": 2, "lau": 300},
+   "dau_hieu": "các khối băng hình người nứt ra, hộ vệ cầm khiên phát sáng lê bước che cho ông"
+  },
+  {
+   "ten": "Hút Hơi Ấm",
+   "modun": "xich_keo",
+   "gd": 1,
+   "di": false,
+   "st": 9.0,
+   "so": {"so": 1, "mau": 3, "luc": 0.3, "lau": 90},
+   "dau_hieu": "một sợi sương nối từ ông tới người tụt lại xa nhất"
+  },
+  {
+   "ten": "Dập Đèn",
+   "modun": "mat_den",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"so": 3, "ban_kinh": 3.5, "lau": 120},
+   "dau_hieu": "ông quay về phía ngọn đèn và hít sâu, bóng tối tràn ra"
+  },
+  {
+   "ten": "Hố Tuyết Lạc",
+   "modun": "vong_no",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"ban_kinh": 3, "them": 2, "xa": 6},
+   "hieu_ung": "slowness:60:1",
+   "dau_hieu": "tuyết xoáy lõm xuống dưới chân"
+  }
+ ],
+ "cach_pha": [{"ma": "nen_tat", "so": {"so": 4, "han": 260, "choang": 90}, "loi": "Ông thổi tắt nến trại. Thắp lại đủ trước khi hết giờ, ông nhớ ra mình là ai và đứng sững."}],
+ "luat_san": [{"ma": "troi_dem", "so": {"nhip": 700, "lau": 300}}],
+ "loi": {
+  "ra_mat": ["Sắp tới nơi rồi. Đừng ai dừng lại.", "Đủ người chưa? Một, hai... sao thiếu một đứa?", "Ta nhớ đường. Ta vẫn nhớ đường. Đi theo ta."],
+  "doi_pha": ["Tắt đèn đi. Nhìn đèn lâu quá là muốn ở lại."],
+  "thua": ["Nhà... hoá ra ở phía sau lưng ta.", "Các cháu nghỉ đi. Tới rồi."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Đèn Lữ Khách",
+ "y_tuong": "Ông lữ trưởng rút hơi ấm của ai đi tụt lại xa nhất và gọi đoàn người băng ra che. Ông thổi tắt nến trại; cả đội chia nhau thắp lại đủ thì ông chợt nhớ ra và đứng sững.",
+ "noi_gap": "Sân boss vùng Núi Băng trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Nến trại tắt là việc gấp: bấm chuột phải hoặc đánh một nhát để thắp đủ; đừng ai đi tụt lại một mình."
+}

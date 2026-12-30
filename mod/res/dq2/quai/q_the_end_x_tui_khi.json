@@ -1,0 +1,22 @@
+{
+ "ma": "q_the_end_x_tui_khi",
+ "ten": "Túi Khí Tím Trôi",
+ "loai": "tinh_anh",
+ "vung": "the_end",
+ "he": "huyet",
+ "than": "ghast",
+ "chi_so": {"mau": 70, "danh": 8, "danh_phep": true, "toc": 0.8, "co": 0.7},
+ "net": [
+  {"ma": "nem_vat", "so": {"tam": 14, "st": 6, "nhip": 80}},
+  {"ma": "giu_khoang_cach", "so": {"tu": 8, "den": 14}},
+  {"ma": "no_khi_chet", "so": {"ban_kinh": 4, "st": 10, "cho": 36}}
+ ],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Màng Khí Căng", "Lõi Hơi Tím"],
+ "y_tuong": "Nó trôi lơ lửng ném cục khí theo đường cong rồi phát nổ lúc chết, phải lách ngang khi nó ném và hạ nó từ xa.",
+ "diem_yeu": "Sau khi gục nó nhấp nháy một lúc mới nổ, đủ để chạy khỏi vùng nguy hiểm.",
+ "noi_gap": "Trên cao quanh các đảo ngoài rộng."
+}

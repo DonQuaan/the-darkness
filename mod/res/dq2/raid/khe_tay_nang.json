@@ -1,0 +1,15 @@
+{
+ "ma": "khe_tay_nang",
+ "ten": "Tay Nặng",
+ "kieu": "khe",
+ "mo_ta": "Đánh dồn dập thì các đòn sau nhẹ hều. Chờ gần một giây giữa hai đòn, mỗi nhát phải trúng. Lợi: đầu mỗi đợt được Kháng Cự 30 giây.",
+ "so": {
+  "nghi": 0.9,
+  "he": 0.4
+ },
+ "loi": {
+  "phuoc": "resistance",
+  "giay": 30,
+  "cap": 0
+ }
+}

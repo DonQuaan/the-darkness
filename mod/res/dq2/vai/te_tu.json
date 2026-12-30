@@ -1,0 +1,33 @@
+{
+ "ma": "te_tu",
+ "ten": "Tế Tư",
+ "nhom": "phụ trợ, hồi",
+ "lop": "dq2vai.VaiTeTu",
+ "y": "Người giữ ngọn đèn. Hồi theo phần trăm máu của người được hồi, nên bạn mới vào hay bạn mạnh nhất đội đều đáng cứu như nhau.",
+ "gay": 0.72,
+ "chiu": 0.92,
+ "ban_cong": 0.035,
+ "ban_song": 0.2,
+ "mot_minh": { "gay": 1.0, "chiu": 0.8 },
+ "tay_phu": "khiên nhẹ hoặc bùa",
+ "nhanh": { "a": "Ấm Lửa", "b": "Thanh Tẩy" },
+ "noi_tai": { "ten": "Hơi Ấm", "mo_ta": "Bạn trong 10 khối hồi 0,6 % máu mỗi giây; đứng cạnh hai Tế Tư cũng chỉ được một phần. Không có bạn nào trong 48 khối thì bạn đánh mạnh thêm 32 %." },
+ "chieu": [
+  { "ma": "chuyen_lua", "ten": "Chuyền Lửa", "nhanh": "a", "hoi": 180, "mo_ta": "Hồi 14 % máu cho bạn thấp máu nhất trong 16 khối, rồi lửa nảy sang hai người nữa, mỗi lần còn 60 %. Đi một mình thì hồi cho bạn 20 %." },
+  { "ma": "goi_suong", "ten": "Gội Sương", "nhanh": "b", "hoi": 280, "mo_ta": "Xoá hiệu ứng xấu nặng nhất của bạn và mọi đồng đội trong 10 khối, ai được xoá thì miễn hiệu ứng ấy 4 giây." }
+ ],
+ "tuyet_ky": { "ten": "Đèn Không Tắt", "mo_ta": "Đỡ dậy mọi bạn đang gục trong 20 khối với 35 % máu. Dưới bậc VIII chỉ đỡ được một người trong 12 khối, với 20 % máu. Đi một mình thì hồi ngần ấy máu cho bạn." },
+ "vach": { "danh": 1, "bi_danh": 2 },
+ "loi_dung": [
+  { "ten": "Lò Sưởi", "nhanh": "a", "do": "Đồ cộng máu và giảm hồi chiêu, phép Toạ Thiền", "khi": "Raid từ 4 tới 8 người, đội hay đứng gần nhau" },
+  { "ten": "Người Gội", "nhanh": "b", "do": "Phép Linh Giác, giáp dày", "khi": "Boss gieo nhiều hiệu ứng xấu như độc, héo, trói chân" },
+  { "ten": "Đèn Chiến", "nhanh": "a", "do": "Đá rune vật lý, phép Khiên Hồn", "khi": "Chơi một mình hoặc đội 2 người" }
+ ],
+ "meo": [
+  "Mỗi 1 % máu thật sự được bù cho một điểm vạch. Giữ cả đội đủ máu thì vạch tự đầy, rảnh tay thì đánh thêm cho nhanh.",
+  "Mỗi người chỉ nhận được 25 % máu trong 10 giây. Bạn vừa được hồi nhiều thì chờ, để dành lửa cho người khác.",
+  "Giữ Gội Sương tới lúc cả đội dính độc hoặc bị trói chân, đừng bấm ngay khi vừa hết hồi.",
+  "Vạch đầy thì giữ lại. Khi có người gục, chạy vào gần rồi ngước lên trời bấm F là cả nhóm đứng dậy.",
+  "Bạn gục trước là cả đội mất đèn. Đứng sau người giơ khiên, trong tầm 10 khối."
+ ]
+}

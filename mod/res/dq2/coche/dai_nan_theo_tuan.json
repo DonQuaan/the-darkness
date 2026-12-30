@@ -1,0 +1,11 @@
+{
+ "ma": "dai_nan_theo_tuan",
+ "cc": "CC-108",
+ "ten": "Đại nạn theo tuần",
+ "nhom": "Thế giới và thời tiết",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcDaiNanTheoTuan",
+ "so": { "can": 100, "ngay_tuan": 7, "tran_gio": 60, "cong_boss": 10, "tran_thuong": 20, "gay": 1.08, "chiu": 0.9, "ti_le_tro": 0.1, "cong_khe": 10, "khoa_khe": "cc.khe_nut_bong_toi.dong" },
+ "mo_ta": "Cả server chung 100 công trong bảy ngày có người chơi: hạ quái ban đêm, hạ quái dưới lòng đất hoặc gặt cây, đổi mỗi tuần. Đạt thì tuần sau có một luật mới: chịu đòn nhẹ đi 10 %, đánh đau hơn 8 %, hoặc quái đôi khi rơi Tro canh.",
+ "cach_choi": "Mở Sổ Thắp Đêm xem mục tiêu tuần này rồi góp sức. Hạ boss hay đóng khe nứt được cộng 10 công. Trượt tuần này thì tuần sau có mục tiêu khác."
+}

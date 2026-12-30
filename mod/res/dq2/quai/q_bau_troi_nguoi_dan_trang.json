@@ -1,0 +1,18 @@
+{
+ "ma": "q_bau_troi_nguoi_dan_trang",
+ "ten": "Kẻ Nhuốm Trăng",
+ "loai": "thu_dich",
+ "vung": "bau_troi",
+ "he": "quang",
+ "than": "zombie_villager",
+ "chi_so": {"mau": 34, "danh": 6, "danh_phep": false, "toc": 1.18, "co": 0.9},
+ "net": [{"ma": "chua_ban", "so": {"ban_kinh": 8, "hoi": 0.05, "nhip": 80}}, {"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "B8C4D6"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "B8C4D6"}},
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vải Liệm Bạc", "Sương Trăng"],
+ "y_tuong": "Hắn chữa cho đồng loại bị thương gần nhất và giữ khoảng cách khi bạn áp sát. Hãy hạ hắn trước khi đánh đám, hoặc dồn hắn vào góc để hắn không lùi được.",
+ "diem_yeu": "Khi đồng loại đã đầy máu thì hắn không có ai để chữa.",
+ "noi_gap": "Ruộng hoang vào đêm trăng sáng"
+}

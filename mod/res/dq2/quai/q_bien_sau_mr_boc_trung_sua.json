@@ -1,0 +1,18 @@
+{
+ "ma": "q_bien_sau_mr_boc_trung_sua",
+ "ten": "Bọc Trứng Sứa Lửa",
+ "loai": "thu_dich",
+ "vung": "bien_sau",
+ "he": "tro",
+ "than": "slime",
+ "chi_so": {"mau": 30, "danh": 4, "danh_phep": false, "toc": 0.9, "co": 1.25},
+ "net": [{"ma": "phan_than", "so": {"so": 3, "mau": 0.25}}, {"ma": "no_khi_chet", "so": {"ban_kinh": 2.5, "st": 6, "cho": 30}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Màng Sứa Cháy", "Hạt Trứng Đỏ"],
+ "y_tuong": "Còn nửa máu nó khựng lại rồi tách thêm ba bọc con, mẹ hay con chết đều nổ. Chém nhát cuối xong là phải lùi ngay, hoặc đứng xa dùng cung hạ từng bọc.",
+ "diem_yeu": "Dứt điểm ngay lúc nó khựng thì chỉ phải né một vụ nổ. Vòng đỏ chớp một giây rưỡi mới nổ, đủ để bước ra.",
+ "noi_gap": "Trôi lập lờ trên các bãi cạn miền Biển Sâu."
+}

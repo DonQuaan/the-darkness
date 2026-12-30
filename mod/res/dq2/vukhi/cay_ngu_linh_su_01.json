@@ -1,0 +1,18 @@
+{
+ "ma": "cay_ngu_linh_su_01",
+ "ten": "Hiệu Lệnh Tro Nguội",
+ "loai": "cay",
+ "vai": "ngu_linh_su",
+ "bac": 1,
+ "nhanh": "",
+ "he": "gai",
+ "nen": "echo_shard",
+ "hinh": "minecraft:lead",
+ "danh": 6.6,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "goi_bong", "so": {"lau": 170, "he": 0.237, "hoi": 750}}],
+ "mo_ta": ["Sợi dây dắt nhẹ, một tiếng gọi khàn gọi thú cũ về bên chủ. Chúng theo vì đã từng sống cạnh nhau."],
+ "nguon": {"lo_ren": ""}
+}

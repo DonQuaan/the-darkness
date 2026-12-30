@@ -1,0 +1,14 @@
+{
+ "ma": "cuocdat_lua_mach",
+ "ten": "Cuốc Lửa Mạch",
+ "loai": "congcu",
+ "bac": 12,
+ "he": "huyet",
+ "nen": "netherite_hoe",
+ "hinh": "",
+ "toc_dao": 13,
+ "ben": 5000,
+ "dong": [{"ma": "do_quang", "so": {"ban_kinh": 16}}, {"ma": "dem_roi"}],
+ "mo_ta": ["Cầm quặng mẫu ở tay phụ, chuột phải vào đá hoặc khoảng trống: cuốc chỉ mạch cùng loại.", "Cầm cuốc trên tay còn đỡ được một cú ngã đau khi lần xuống hang sâu."],
+ "nguon": {"boss": "nether_moc_canh"}
+}

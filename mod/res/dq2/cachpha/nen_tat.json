@@ -1,0 +1,23 @@
+{
+ "ma": "nen_tat",
+ "ten": "Thắp Nến",
+ "lop": "dqboss.CpNenTat",
+ "so": {
+  "so": {
+   "mac": 4.0,
+   "tu": 3.0,
+   "den": 6.0
+  },
+  "han": {
+   "mac": 300.0,
+   "tu": 200.0,
+   "den": 500.0
+  },
+  "choang": {
+   "mac": 80.0,
+   "tu": 60.0,
+   "den": 100.0
+  }
+ },
+ "mo_ta": "Thắp lại số nến boss vừa thổi tắt."
+}

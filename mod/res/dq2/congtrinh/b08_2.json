@@ -1,0 +1,37 @@
+{
+ "ma": "b08_2",
+ "ten": "Ải Trời Tuyết",
+ "mat_bang": "b08",
+ "bien_the": 2,
+ "vung": "nui_bang",
+ "kieu": "hiem",
+ "tham_so": {
+  "so_cong": 1,
+  "xep": "don",
+  "nua_ho": 7,
+  "cao_cong": 26,
+  "so_be": 1,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nui_bang_hiep_si_ngu_bang",
+  "q_nui_bang_cong_thap",
+  "q_nui_bang_gio_lan_tuyet"
+ ],
+ "viec": "Có vòng sáng giữa lòng vòm thì đứng giữ đủ chín mươi giây, muốn thở thì nấp vào gian trong chân cổng. Có ấn cũ trên nóc thì leo thang lên lấy rồi chạy xuống cửa trong sáu mươi giây.",
+ "su": "Cái thang trong chân cổng mòn bóng ở bậc dưới và phủ sương ở bậc trên. Chiếc rương trên nóc vẫn khoá kỹ, người cất nó chưa leo lên lần nữa.",
+ "moc": {
+  "be": [
+   [21, 1, 10]
+  ],
+  "ruong": [
+   [6, 1, 7],
+   [27, 27, 10]
+  ],
+  "cua": [
+   [21, 1, 23]
+  ]
+ },
+ "kich_thuoc": [43, 36, 24]
+}

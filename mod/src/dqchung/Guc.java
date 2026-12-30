@@ -76,7 +76,10 @@ public final class Guc {
 		return CO && p.isAlive() && HardcoreRevivalAPI.isKnockedOut(p);
 	}
 
-	/** Chỉ cho bộ tự kiểm: đánh gục (true) hoặc dựng dậy (false) bằng chính mod đó, rồi trả lời có đúng như ý không. */
+	/**
+	 * Gọi thẳng mod ấy, rồi trả lời có đúng như ý không. guc = false: dựng người đang gục dậy, dùng được trong game (Tế Tư, bùa, đưa về khi xong trận);
+	 * guc = true: chỉ cho bộ tự kiểm.
+	 */
 	public static boolean ep(ServerPlayer p, boolean guc) {
 		if (!CO) return false;
 		if (guc) HardcoreRevivalAPI.knockout(p, p.damageSources().generic());

@@ -1,0 +1,41 @@
+{
+ "ma": "o12_4",
+ "ten": "Giàn Goòng Treo Mây",
+ "mat_bang": "o12",
+ "bien_the": 4,
+ "vung": "bau_troi",
+ "kieu": "di_tich",
+ "tham_so": {
+  "dang": "cau_goong",
+  "nhanh": 2,
+  "tang": 2,
+  "gian": "cau",
+  "cao": 24
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_bau_troi_ke_giat_gio",
+  "q_bau_troi_tho_kep_may",
+  "q_bau_troi_linh_cot_thu_loi"
+ ],
+ "viec": "Tìm năm ngọn đèn đặt cạnh năm đống quặng trên giàn và thắp đúng thứ tự; thắp nhầm thì đèn tắt hết và phải làm lại từ đầu.",
+ "su": "Sổ ca gác còn kẹp trên sàn cao: đèn nào đang sáng thì ngọn ấy chỉ chỗ ngọn kế, đếm bước theo đông tây nam bắc và số bậc lên xuống. Đừng đoán, hãy đi theo.",
+ "moc": {
+  "be": [
+   [18, 1, 5],
+   [34, 1, 4],
+   [24, 8, 3],
+   [3, 8, 3],
+   [3, 14, 7]
+  ],
+  "ruong": [
+   [3, 14, 5],
+   [42, 8, 5],
+   [4, 1, 3]
+  ],
+  "cua": [
+   [44, 1, 5]
+  ]
+ },
+ "kich_thuoc": [46, 30, 11]
+}

@@ -1,0 +1,17 @@
+{
+ "ma": "khe_con_mat",
+ "ten": "Con Mắt Mở",
+ "kieu": "khe",
+ "mo_ta": "Chuông điểm thì đứng yên tại chỗ cho tới khi mắt nhắm. Ai nhúc nhích sẽ chậm chân, yếu tay một lúc. Lợi: thắng trận được thêm 1 Than Hồn.",
+ "so": {
+  "chu_ky": 17,
+  "bao": 2,
+  "mo": 2,
+  "lech": 0.6,
+  "phat": 4
+ },
+ "loi": {
+  "qua": "than_hon",
+  "so": 1
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_bai_trieu_x_thung_thuoc",
+ "ten": "Lính Cõng Thùng Thuốc",
+ "loai": "thu_dich",
+ "vung": "bai_trieu",
+ "he": "tro",
+ "than": "zombie",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 1.0, "co": 1.1},
+ "net": [{"ma": "lao_toi", "so": {"tam": 9, "luc": 1.0, "nhip": 120}}, {"ma": "no_khi_chet", "so": {"ban_kinh": 3.5, "st": 9, "cho": 30}}],
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Đai Thùng Mục", "Dúm Thuốc Ẩm"],
+ "y_tuong": "Thấy nó khựng lại là nó sắp húc cả thùng vào người, hãy né ngang, và khi nó ngã đừng đứng lại nhặt đồ vì cái thùng nhấp nháy rồi nổ.",
+ "diem_yeu": "Bước ra xa lúc thùng nhấp nháy thì không hề hấn gì.",
+ "noi_gap": "Quanh các kho quân cũ đã ngập một nửa.",
+ "mac": {"HEAD": {"mon": "chainmail_helmet"}}
+}

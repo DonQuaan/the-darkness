@@ -1,0 +1,24 @@
+{
+ "ma": "cau_tam",
+ "ten": "Cầu Tạm",
+ "loai": "congcu",
+ "lop": "dq2vukhi.DongCauTam",
+ "so": {
+  "dai": {
+   "mac": 8.0,
+   "tu": 5.0,
+   "den": 16.0
+  },
+  "lau": {
+   "mac": 200.0,
+   "tu": 120.0,
+   "den": 400.0
+  },
+  "hoi": {
+   "mac": 200.0,
+   "tu": 120.0,
+   "den": 500.0
+  }
+ },
+ "mo_ta": "Trải cầu sáng ngang chân về phía trước, sắp tan thì nhả hạt."
+}

@@ -1,0 +1,38 @@
+{
+ "ma": "d05_6",
+ "ten": "Quỷ Đầu Lún Tro",
+ "mat_bang": "d05",
+ "bien_the": 6,
+ "vung": "nether",
+ "kieu": "hiem",
+ "tham_so": {
+  "huong": "dung",
+  "con": "nguyen",
+  "mu": "sung",
+  "chim": 12,
+  "a": 12,
+  "b": 14,
+  "c": 11
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_nether_giap_si_nung",
+  "q_nether_linh_canh_tro",
+  "q_nether_tro_bay_sat"
+ ],
+ "viec": "Tuỳ nơi gặp: đứng giữ vòng sáng giữa đầu tượng đủ chín mươi giây, hoặc lấy ấn ở chỗ sâu nhất rồi chạy ra cửa trong sáu mươi giây.",
+ "su": "Đôi sừng nhô khỏi biển tro như hai cột khói hoá đá. Trong lòng sọ, một đôi ủng cháy sém vẫn đặt ngay ngắn giữa sàn.",
+ "moc": {
+  "be": [
+   [18, 1, 10]
+  ],
+  "ruong": [
+   [13, 1, 17],
+   [16, 6, 3]
+  ],
+  "cua": [
+   [18, 1, 25]
+  ]
+ },
+ "kich_thuoc": [37, 32, 26]
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_te_tu_01",
+ "ten": "Đèn Thề Tro Nguội",
+ "loai": "cay",
+ "vai": "te_tu",
+ "bac": 1,
+ "nhanh": "",
+ "he": "quang",
+ "nen": "echo_shard",
+ "hinh": "minecraft:lantern",
+ "danh": 6.7,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "soi_sang", "so": {"he": 0.175, "lau": 95}}],
+ "mo_ta": ["Chiếc đèn lồng nhỏ đốt bằng tro. Đánh trúng con nào, ánh đèn soi con ấy cho cả đội."],
+ "nguon": {"lo_ren": ""}
+}

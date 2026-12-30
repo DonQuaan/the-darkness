@@ -1,0 +1,46 @@
+{
+ "ma": "o06_2",
+ "ten": "Tám Trụ Đội Vành Đồng",
+ "mat_bang": "o06",
+ "bien_the": 2,
+ "vung": "co_may",
+ "kieu": "san_boss",
+ "tham_so": {
+  "hinh": "bat_giac",
+  "r": 16,
+  "cao": 6,
+  "tang": 1,
+  "than": 0,
+  "bac": 1,
+  "so_cot": 8,
+  "cao_cot": 11,
+  "dinh": "vanh",
+  "so_be": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_co_may_cot_thu_loi",
+  "q_co_may_tran_mon_tuong",
+  "q_co_may_lo_hoi_nut",
+  "q_co_may_dinh_oc"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa dưới vành đồng thì kẻ canh sân bước ra; hết đường lui thì xuống hầm theo thang leo sau cột đá.",
+ "su": "Vành đồng còn ấm mỗi khi trời chuyển mưa. Người thợ cuối cùng treo một chiếc đèn vào từng nhịp, cất rương dưới hầm, rồi không ai thấy ông leo lên nữa.",
+ "moc": {
+  "be": [
+   [24, 7, 24],
+   [12, 7, 24],
+   [12, 7, 12],
+   [24, 7, 12]
+  ],
+  "ruong": [
+   [15, 1, 13],
+   [15, 7, 5]
+  ],
+  "cua": [
+   [18, 1, 41]
+  ]
+ },
+ "kich_thuoc": [37, 22, 42]
+}

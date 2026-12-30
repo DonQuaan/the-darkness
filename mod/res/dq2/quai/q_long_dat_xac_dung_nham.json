@@ -1,0 +1,18 @@
+{
+ "ma": "q_long_dat_xac_dung_nham",
+ "ten": "Kẻ Đội Than",
+ "loai": "thu_dich",
+ "vung": "long_dat",
+ "he": "tro",
+ "than": "magma_cube",
+ "chi_so": {"mau": 36, "danh": 7, "danh_phep": false, "toc": 1.11, "co": 0.98},
+ "net": [{"ma": "nhay_cao", "so": {"luc": 0.8, "nhip": 100, "ban_kinh": 2.5}}, {"ma": "de_vung", "so": {"ban_kinh": 2, "st": 2, "lau": 80}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Than Sống", "Lõi Ấm"],
+ "y_tuong": "Đừng đứng dưới lúc nó nhảy; chỗ nó giậm xuống để lại vũng nóng, nên hãy đánh khi nó vừa giậm xong.",
+ "diem_yeu": "Vừa giậm xong thì còn lâu nó mới bật lại, đó là lúc đánh.",
+ "noi_gap": "Gần hồ dung nham ở đáy thế giới."
+}

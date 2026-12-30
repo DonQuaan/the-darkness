@@ -1,0 +1,41 @@
+{
+ "ma": "d08_1",
+ "ten": "Hầm Chép Sử Xoắn Ốc Hư Không",
+ "mat_bang": "d08",
+ "bien_the": 1,
+ "vung": "the_end",
+ "kieu": "di_tich",
+ "tham_so": {
+  "so_do": "xoan",
+  "khuc_gay": 7,
+  "hoc": 4,
+  "thap": 16,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_the_end_ke_go_cau",
+  "q_the_end_khien_guong",
+  "q_the_end_phu_keo_mep"
+ ],
+ "viec": "Thắp đủ năm ngọn đèn đúng thứ tự: bắt đầu từ ngọn được gọi tên, mỗi ngọn sáng sẽ chỉ số bước tới ngọn kế. Sai một ngọn là tắt hết.",
+ "su": "Người chép sử đi vòng vào giữa, mỗi khúc quanh để lại một cây đèn. Trên bàn cuối còn tờ giấy dặn: đừng đoán, cứ thắp một ngọn rồi đếm bước theo hướng nó chỉ.",
+ "moc": {
+  "be": [
+   [3, 1, 3],
+   [33, 1, 3],
+   [33, 1, 29],
+   [9, 1, 9],
+   [21, 1, 15]
+  ],
+  "ruong": [
+   [18, 1, 1],
+   [35, 1, 14]
+  ],
+  "cua": [
+   [4, 4, 36]
+  ]
+ },
+ "kich_thuoc": [37, 21, 37],
+ "chim": 3
+}

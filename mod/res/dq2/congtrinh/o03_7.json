@@ -1,0 +1,39 @@
+{
+ "ma": "o03_7",
+ "ten": "Sảnh Quạt Ngai Hư Không",
+ "mat_bang": "o03",
+ "bien_the": 7,
+ "vung": "the_end",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "quat",
+  "dai": 41,
+  "gian": 5,
+  "canh": 0
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_the_end_linh_gac_cong",
+  "q_the_end_khien_guong",
+  "q_the_end_de_suc_nang",
+  "q_the_end_tu_nhan_tru_sang"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa dọc sảnh để gọi boss của hư không; những trụ đá đứng lẻ là chỗ nấp khỏi đòn đánh thẳng.",
+ "su": "Càng đi vào, tường càng cao và lối càng rộng, để người đến chầu thấy mình nhỏ dần. Cuối sảnh chỉ còn chiếc ghế trống, và bụi trên đó có dấu một bàn tay mới đặt.",
+ "moc": {
+  "be": [
+   [16, 1, 15],
+   [16, 1, 27],
+   [24, 1, 15],
+   [24, 1, 27]
+  ],
+  "ruong": [
+   [12, 1, 1],
+   [28, 1, 1]
+  ],
+  "cua": [
+   [20, 1, 40]
+  ]
+ },
+ "kich_thuoc": [41, 34, 41]
+}

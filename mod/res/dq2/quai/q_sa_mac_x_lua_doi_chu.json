@@ -1,0 +1,16 @@
+{
+ "ma": "q_sa_mac_x_lua_doi_chu",
+ "ten": "Lừa Già Đợi Chủ",
+ "loai": "hien",
+ "vung": "sa_mac",
+ "he": "tich",
+ "than": "donkey",
+ "chi_so": {"mau": 30, "danh": 0, "danh_phep": false, "toc": 0.8, "co": 0.95},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 6, "hoi": 0.01}}],
+ "do_hiem": "hiem",
+ "gio": "ngay",
+ "chien_loi_pham": ["Lục Lạc Cũ"],
+ "y_tuong": "Con lừa già cứ quanh quẩn đúng một chỗ chờ người chủ cũ, người đi xa có thể lấy nó làm mốc để nhớ đường về qua vùng cát giống hệt nhau.",
+ "diem_yeu": "Nó hiền và chậm; đừng cố lùa đi, nó sẽ quay về chỗ cũ.",
+ "noi_gap": "Bên cột đá hoặc gốc cây khô đứng lẻ."
+}

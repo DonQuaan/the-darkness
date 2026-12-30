@@ -1,0 +1,17 @@
+{
+ "ma": "cuoc_nghe_mach",
+ "ten": "Cuốc Nghe Mạch",
+ "loai": "congcu",
+ "bac": 6,
+ "he": "gai",
+ "nen": "diamond_pickaxe",
+ "hinh": "",
+ "toc_dao": 9,
+ "ben": 2400,
+ "dong": [
+  { "ma": "do_quang", "so": { "ban_kinh": 12 } },
+  { "ma": "hut_do", "so": {} }
+ ],
+ "mo_ta": ["Chuột phải: cuốc rung về phía mạch gần nhất cùng loại quặng ở tay phụ.", "Đồ đào ra tự bay về túi."],
+ "nguon": { "congtrinh": "o12" }
+}

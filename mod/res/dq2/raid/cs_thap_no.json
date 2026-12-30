@@ -1,0 +1,19 @@
+{
+ "ma": "cs_thap_no",
+ "ten": "Tháp Nỏ",
+ "kieu": "cong_su",
+ "mo_ta": "Hai giây bắn một mũi vào con gần nhất, mạnh theo vũ khí bạn cầm. Bạn phải còn đứng trong sân và tháp cần được che.",
+ "mon": "minecraft:crossbow",
+ "khoi": [
+  "stripped_spruce_log",
+  "fletching_table"
+ ],
+ "so": {
+  "gia": 16,
+  "mau": 50,
+  "tam": 12,
+  "danh": 6,
+  "phan": 0.5,
+  "cho": 40
+ }
+}

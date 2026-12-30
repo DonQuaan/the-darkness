@@ -1,0 +1,18 @@
+{
+ "ma": "doc_san_chuong_tim_den",
+ "ten": "Tim Đèn Ám Khói",
+ "loai": "doc",
+ "vai": "anh_sat",
+ "bac": 8,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "netherite_sword",
+ "hinh": "",
+ "danh": 14.2,
+ "toc": 1.8,
+ "tam": -0.5,
+ "giap": 0,
+ "dong": [{"ma": "dam_lung", "so": {"he": 0.75}}, {"ma": "soi_sang", "so": {"he": 0.1, "lau": 80}}],
+ "mo_ta": ["Nhát đầu soi ra kẻ đang trà trộn trong bầy.", "Thấy rõ rồi thì vòng ra sau lưng nó, đâm từ đó đau hơn hẳn."],
+ "nguon": {"boss": "san_chuong_den_tat"}
+}

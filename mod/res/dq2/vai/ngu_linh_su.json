@@ -1,0 +1,31 @@
+{
+ "ma": "ngu_linh_su",
+ "ten": "Ngự Linh Sư",
+ "nhom": "phụ trợ, đồng hành",
+ "lop": "dq2vai.VaiNguLinhSu",
+ "y": "Đi đâu cũng có bầy: hồn sói ghì chân lính của boss, con thú kết ước chia đòn với bạn.",
+ "gay": 0.98,
+ "chiu": 0.92,
+ "ban_cong": 0.03,
+ "ban_song": 0.06,
+ "tay_phu": "thức ăn cho thú",
+ "nhanh": { "a": "Bầy Đàn", "b": "Cộng Sinh" },
+ "noi_tai": { "ten": "Chung Nhịp Thở", "mo_ta": "Thú của bạn trong 16 khối chia nhau 30 % sức đánh của bạn và có thêm giáp bằng bậc vũ khí. Chơi một mình thì bạn gây thêm 10 %, chịu bớt 7 %." },
+ "chieu": [
+  { "ma": "goi_bay", "ten": "Gọi Bầy", "nhanh": "a", "hoi": 500, "mo_ta": "Gọi ba hồn sói trong 20 giây, mỗi con cắn bằng 14 % sức đánh của bạn. Mỗi con ghì một quái nhỏ hoặc lính của boss, bắt nó quay sang đánh sói." },
+  { "ma": "ket_uoc", "ten": "Kết Ước", "nhanh": "b", "hoi": 200, "mo_ta": "Buộc máu với một thú trong 16 khối: nó thêm 60 % máu, gánh 20 % đòn thay bạn và cứ 5 giây lại nhường máu cho người yếu nhất đội đang dưới 60 % máu. Chưa có thú thì một hồn sói tới thay. Bấm lần nữa để thôi." }
+ ],
+ "tuyet_ky": { "ten": "Cuộc Đi Săn Cuối", "mo_ta": "Mọi thú cùng vồ một mục tiêu, tổng cộng 250 % đòn chia đều cho cả bầy. Thú không thể chết trong 6 giây. Trước bậc VIII chỉ có 150 % và 3 giây." },
+ "vach": { "danh": 2, "bi_danh": 3 },
+ "loi_dung": [
+  { "ten": "Đầu Đàn", "nhanh": "a", "do": "Đá rune cộng thẳng sức đánh, phép Linh Giác", "khi": "Quái đông, hoặc boss hay gọi lính" },
+  { "ten": "Tri Kỷ", "nhanh": "b", "do": "Giáp nhiều máu, phép Khiên Hồn", "khi": "Đánh boss với đội nhỏ, hoặc đội từ sáu người" },
+  { "ten": "Người Chăn Đêm", "nhanh": "a", "do": "Phép Linh Giác và Bước Hoa", "khi": "Đi một mình trong Màn Đêm" }
+ ],
+ "meo": [
+  "Boss vừa gọi lính thì hãy Gọi Bầy: ba con sói giữ ba con lính, cả đội rảnh tay đánh boss.",
+  "Mỗi con sói tự chọn một quái nhỏ và ghì tới khi nó chết. Hết quái nhỏ, cả bầy lao vào con bạn vừa chém.",
+  "Thú kết ước chỉ gánh đòn khi ở trong 16 khối. Bảo nó đứng dậy trước khi vào trận.",
+  "Thú không chết vì gánh đòn, nhưng còn 15 % máu là ước đứt và phải nghỉ 20 giây. Lùi lại cho nó ăn sớm hơn."
+ ]
+}

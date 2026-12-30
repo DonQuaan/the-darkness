@@ -1,0 +1,12 @@
+{
+ "ma": "dot_bien_theo_moi_truong",
+ "cc": "CC-059",
+ "ten": "Đột biến theo môi trường",
+ "nhom": "Quái và sinh thái",
+ "loai": "du_lieu",
+ "trong_he": "nd.quai",
+ "tep": "mod/src/dq2quai/DotBien.java",
+ "so": { "ti_le": 0.06, "thuong": 1 },
+ "mo_ta": "Quái sinh trong mưa, dông, tuyết hay gần dung nham đôi khi mang thêm một nết hợp cảnh. Tên nó đổi theo cảnh, hạ được thì có thêm Đồng Ấn Cũ.",
+ "cach_choi": "Đọc tên trước khi đánh. Ám Lửa: hạ xong thì lùi ra, đừng đứng lên vũng nó để lại. Nhiễm Sấm: né cú lấy đà, tránh mép vực. Phủ Tuyết: vòng ra sau, nấp đi khi nó kéo. Đẫm Mưa: dụ vào chỗ khô, giơ khiên cho nó khỏi hút máu."
+}

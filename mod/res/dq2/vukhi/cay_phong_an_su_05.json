@@ -1,0 +1,18 @@
+{
+ "ma": "cay_phong_an_su_05",
+ "ten": "Liềm Lửa Rèn",
+ "loai": "cay",
+ "vai": "phong_an_su",
+ "bac": 5,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "golden_sword",
+ "hinh": "weaponsexpanded:golden_sickle",
+ "danh": 11.2,
+ "toc": 1.6,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dong_cung", "so": {"moi": 7, "lau": 33}}],
+ "mo_ta": ["Liềm vàng ánh lên từ lò rèn, cắt xuyên lớp giáp mỏng. Mỗi nhát là một lần trói chặt hơn."],
+ "nguon": {"lo_ren": "cay_phong_an_su_04"}
+}

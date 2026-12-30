@@ -1,0 +1,18 @@
+{
+ "ma": "doc_bai_trieu_nu_tuong",
+ "ten": "Thương Bờm Sương",
+ "loai": "doc",
+ "vai": "thuong_ky",
+ "bac": 8,
+ "nhanh": "",
+ "he": "suong",
+ "nen": "netherite_spear",
+ "hinh": "",
+ "danh": 21.3,
+ "toc": 1.2,
+ "tam": 1.0,
+ "giap": 0,
+ "dong": [{"ma": "lao_chem", "so": {"xa": 8, "he": 1.1, "hoi": 140}}, {"ma": "dong_cung", "so": {"moi": 5, "lau": 40}}],
+ "mo_ta": ["Chuột phải để lao một đường thẳng như vó ngựa trên sóng, chém mọi thứ chắn lối.", "Cứ năm nhát thì sương giá khoá chân mục tiêu, boss chỉ bị chậm đi."],
+ "nguon": {"boss": "bai_trieu_nu_tuong"}
+}

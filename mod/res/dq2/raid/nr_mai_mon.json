@@ -1,0 +1,9 @@
+{
+ "ma": "nr_mai_mon",
+ "ten": "Mài Mòn Trùm",
+ "kieu": "nga_re",
+ "mo_ta": "Đánh thêm bây giờ để trùm đỡ dai. Giữ sẵn máu cho đợt đông này.",
+ "loi": "Đợt cuối, trùm lẫn lính hầu mất 25% máu.",
+ "hai": "Đợt kế đông thêm 10 quái.",
+ "so": {"them": 10, "mau_trum": 0.75}
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_phong_an_su_11_a",
+ "ten": "Xích Chuỳ Rạng Đông",
+ "loai": "cay",
+ "vai": "phong_an_su",
+ "bac": 11,
+ "nhanh": "a",
+ "he": "tich",
+ "nen": "mace",
+ "hinh": "weaponsexpanded:netherite_sickle",
+ "danh": 54.7,
+ "toc": 0.7,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dong_cung", "so": {"moi": 6, "lau": 41}}, {"ma": "ghi_no", "so": {"phan": 0.397, "lau": 130, "hoi": 275}}],
+ "mo_ta": ["Chuỳ netherite đập xuống khi trời vừa sáng, xích vang như tiếng chuông báo thức. Kẻ địch nghe mà rụng rời."],
+ "nguon": {"lo_ren": "cay_phong_an_su_10_a"}
+}

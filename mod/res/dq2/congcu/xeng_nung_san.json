@@ -1,0 +1,14 @@
+{
+ "ma": "xeng_nung_san",
+ "ten": "Xẻng Dọn Đất",
+ "loai": "congcu",
+ "bac": 4,
+ "he": "trieu",
+ "nen": "copper_shovel",
+ "hinh": "",
+ "toc_dao": 8,
+ "ben": 1000,
+ "dong": [{"ma": "dao_rong"}, {"ma": "hut_do"}],
+ "mo_ta": ["Đào một ô thì vỡ cả mặt vuông đất cát quanh đó, đồ rơi bay về túi.", "Ngồi thì chỉ đào một ô, để sửa mép cho ngay."],
+ "nguon": {"lo_ren": ""}
+}

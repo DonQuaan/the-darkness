@@ -1,0 +1,18 @@
+{
+ "ma": "cay_te_tu_10_b",
+ "ten": "Bùa Tẩy Nhật Thực",
+ "loai": "cay",
+ "vai": "te_tu",
+ "bac": 10,
+ "nhanh": "b",
+ "he": "suong",
+ "nen": "nether_star",
+ "hinh": "mcendgame:totem_of_defiance",
+ "danh": 27.8,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "soi_sang", "so": {"he": 0.298, "lau": 152}}, {"ma": "hut_mau", "so": {"phan": 0.086, "tran": 2.977}}],
+ "mo_ta": ["Bùa trắng bạc khắc hình mặt trời khuyết. Kẻ bị đánh không còn bóng tối mà nấp."],
+ "nguon": {"lo_ren": "cay_te_tu_09_b"}
+}

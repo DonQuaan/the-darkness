@@ -1,0 +1,39 @@
+{
+ "ma": "n07_3",
+ "ten": "Vũng Xoáy Tên Người",
+ "mat_bang": "n07",
+ "bien_the": 3,
+ "vung": "nghia_dia",
+ "kieu": "hiem",
+ "tham_so": {
+  "so_do": "xoan",
+  "so_dinh": 0,
+  "rong": 20,
+  "dai": 20,
+  "cao_dinh": 9,
+  "hang": 4
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_nghia_dia_muon_den",
+  "q_nghia_dia_phat_the",
+  "q_nghia_dia_trap_khoi",
+  "q_nghia_dia_linh_chet_tro_day"
+ ],
+ "viec": "Theo lối xoắn vào giữa vũng mà giữ vòng sáng đủ 90 giây. Không thấy vòng sáng thì ấn cũ nằm trên nóc rương ở bờ phía đông, nhặt lên rồi chạy ra cửa trong 60 giây.",
+ "su": "Bia đá mọc dọc lối xoắn, tấm ngoài khắc đủ họ tên, càng vào giữa chữ càng ít. Trên tấm cuối cùng chỉ có một cái đục cùn đặt ngang, mặt đá còn trơn.",
+ "moc": {
+  "be": [
+   [21, 2, 21]
+  ],
+  "ruong": [
+   [21, 2, 18],
+   [38, 2, 21]
+  ],
+  "cua": [
+   [21, 2, 44]
+  ]
+ },
+ "kich_thuoc": [43, 17, 45],
+ "chim": 1
+}

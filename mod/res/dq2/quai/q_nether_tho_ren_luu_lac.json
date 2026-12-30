@@ -1,0 +1,18 @@
+{
+ "ma": "q_nether_tho_ren_luu_lac",
+ "ten": "Thợ Rèn Lạc Đường",
+ "loai": "trung_lap",
+ "vung": "nether",
+ "he": "huyet",
+ "than": "zombified_piglin",
+ "chi_so": {"mau": 42, "danh": 6, "danh_phep": false, "toc": 1.18, "co": 1.06},
+ "net": [{"ma": "yeu_lung", "so": {"chiu": 0.2, "lung": 1.8}}, {"ma": "nem_vat", "so": {"tam": 10, "st": 5, "nhip": 100}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "6B4A2E"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "8A5A3C"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Phôi Sắt Đỏ", "Tro Rèn"],
+ "y_tuong": "Nó chịu đòn chính diện gần như không xước, nhưng đánh từ sau lưng thì đau hơn hẳn. Khi bị dồn, nó ném búa theo đường cong có thể lách.",
+ "diem_yeu": "Đòn từ sau lưng là đòn đau nhất; sau mỗi cú ném nó phải chờ một nhịp mới ném tiếp, lúc đó vòng ra sau là được.",
+ "noi_gap": "Pháo đài, ngồi cạnh các lò rèn bỏ hoang."
+}

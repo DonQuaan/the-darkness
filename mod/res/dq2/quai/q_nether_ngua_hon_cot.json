@@ -1,0 +1,18 @@
+{
+ "ma": "q_nether_ngua_hon_cot",
+ "ten": "Ngựa Hồn Cốt",
+ "loai": "hien",
+ "vung": "nether",
+ "he": "tich",
+ "than": "skeleton_horse",
+ "chi_so": {"mau": 13, "danh": 0, "danh_phep": false, "toc": 1.04, "co": 1.14},
+ "net": [{"ma": "theo_dan", "so": {"ban_kinh": 12, "gay": 0.08}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Xương Cổ", "Lông Bờm Tro"],
+ "y_tuong": "Ngựa xương sống thành đàn nhỏ quanh bãi, đi qua là nghe tiếng móng lóc cóc. Nó không húc ai, cứ dừng lại mà ngắm.",
+ "diem_yeu": "Máu ít, đừng vung kiếm quét khi cả đàn đứng quanh.",
+ "noi_gap": "Thung lũng linh hồn, lang thang gần các bộ xương lớn."
+}

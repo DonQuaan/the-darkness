@@ -1,0 +1,37 @@
+{
+ "ma": "y01_2",
+ "ten": "Quán Giếng Trời Tím",
+ "mat_bang": "y01",
+ "bien_the": 2,
+ "vung": "the_end",
+ "kieu": "lang",
+ "tham_so": {
+  "dang": "san_trong",
+  "so_do": "U",
+  "tang": 2,
+  "dai": 25,
+  "rong": 21
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_the_end_linh_gac_cong",
+  "q_the_end_ke_go_cau",
+  "q_the_end_bong_sau_lung"
+ ],
+ "viec": "Quán không thu tiền trọ. Đổi nguyên liệu ở quầy dãy sau, gõ chuông để hỏi đường tới những nơi bạn chưa thấy, rồi nghỉ cho đỡ đau.",
+ "su": "Ba dãy buồng quay mặt vào một cái sân, cửa nào cũng mở sẵn. Sổ trọ ghi tên đến mà không ghi tên đi, dòng cuối còn chừa trống một chỗ.",
+ "moc": {
+  "be": [
+   [6, 1, 3],
+   [15, 1, 6]
+  ],
+  "ruong": [
+   [23, 5, 1],
+   [23, 9, 18]
+  ],
+  "cua": [
+   [13, 1, 23]
+  ]
+ },
+ "kich_thuoc": [27, 19, 24]
+}

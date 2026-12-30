@@ -1,0 +1,18 @@
+{
+ "ma": "mach_dat_can_va_hoi",
+ "cc": "CC-104",
+ "ten": "Mạch đất cạn và hồi",
+ "nhom": "Thế giới và thời tiết",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcMachDatCanVaHoi",
+ "so": {
+  "canh": 64,
+  "chac": 8,
+  "tran": 20,
+  "hao": 6,
+  "ngay_hoi": 2,
+  "ti_le": 0.25
+ },
+ "mo_ta": "Đào kim cương, ngọc lục bảo, vàng, lưu ly có lúc được thêm một phần. Mỗi ô đất rộng 64 khối cạn dần khi bị đào, để yên thì đầy lại sau hai ngày trong game.",
+ "cach_choi": "Đào quặng quý bằng cuốc thường. Thấy mạch vùng này tụt dưới nửa thì đi sang ô khác, mở Sổ để xem bốn phía ô nào còn đầy."
+}

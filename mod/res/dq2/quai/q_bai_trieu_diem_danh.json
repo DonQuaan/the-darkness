@@ -1,0 +1,18 @@
+{
+ "ma": "q_bai_trieu_diem_danh",
+ "ten": "Hồn Điểm Danh",
+ "loai": "thu_dich",
+ "vung": "bai_trieu",
+ "he": "tich",
+ "than": "stray",
+ "chi_so": {"mau": 36, "danh": 7, "danh_phep": false, "toc": 0.9, "co": 1.14},
+ "net": [{"ma": "tang_hinh", "so": {"lau": 60, "nhip": 200}}, {"ma": "rinh_sau", "so": {"gay": 0.8, "tam": 12}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "5A5F66"}},
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Thẻ Bài Lính", "Tro Hồn Lạnh"],
+ "y_tuong": "Nó mờ đi rồi lẻn tới khi bạn quay lưng. Nhìn về phía nó thì nó thôi áp sát nhưng vẫn giương cung bắn, nghe tiếng thở sau lưng thì quay lại ngay.",
+ "diem_yeu": "Mờ đi một lúc rồi mới hiện; quay lại đúng lúc nó hiện ra thì đánh trúng.",
+ "noi_gap": "Trên bãi vắng có sương, ban đêm."
+}

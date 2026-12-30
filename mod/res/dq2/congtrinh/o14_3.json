@@ -1,0 +1,44 @@
+{
+ "ma": "o14_3",
+ "ten": "Thuyền Treo Đầu Cột Mây",
+ "mat_bang": "o14",
+ "bien_the": 3,
+ "vung": "bau_troi",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "bay",
+  "dai": 34,
+  "rong": 6,
+  "sau": 5,
+  "nghieng": 0.0,
+  "doc": 0.0,
+  "cot": 3,
+  "gay": 0,
+  "so_be": 3,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_bau_troi_ke_giat_gio",
+  "q_bau_troi_giap_mua",
+  "q_bau_troi_vong_dieu_dut_day",
+  "q_bau_troi_tho_san_bong_trang"
+ ],
+ "viec": "Trèo ruột cột đá lên khoang, ra boong và đẩy lùi ba lượt quái của vùng; lượt cuối có con tinh anh.",
+ "su": "Neo vẫn thả, nhưng bên dưới không còn nước đã lâu. Trên lan can treo một chiếc đèn gió, bấc được thay đều đặn dù chẳng ai lên tàu.",
+ "moc": {
+  "be": [
+   [5, 25, 26],
+   [11, 25, 26],
+   [8, 25, 18]
+  ],
+  "ruong": [
+   [8, 21, 37],
+   [8, 20, 12]
+  ],
+  "cua": [
+   [8, 1, 41]
+  ]
+ },
+ "kich_thuoc": [17, 52, 42]
+}

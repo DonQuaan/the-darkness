@@ -1,0 +1,18 @@
+{
+ "ma": "cay_phong_an_su_01",
+ "ten": "Liềm Tro Nguội",
+ "loai": "cay",
+ "vai": "phong_an_su",
+ "bac": 1,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "stone_sword",
+ "hinh": "weaponsexpanded:stone_sickle",
+ "danh": 5.0,
+ "toc": 1.6,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dong_cung", "so": {"moi": 9, "lau": 28}}],
+ "mo_ta": ["Lưỡi liềm đá mẻ, chỉ đủ cắt một đường trong bụi. Đè nó xuống thì kẻ địch bị giữ lại một lúc."],
+ "nguon": {"lo_ren": ""}
+}

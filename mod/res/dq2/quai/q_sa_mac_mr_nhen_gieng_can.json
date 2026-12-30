@@ -1,0 +1,18 @@
+{
+ "ma": "q_sa_mac_mr_nhen_gieng_can",
+ "ten": "Nhện Chúa Giếng Cạn",
+ "loai": "tinh_anh",
+ "vung": "sa_mac",
+ "he": "huyet",
+ "than": "spider",
+ "chi_so": {"mau": 86, "danh": 9, "danh_phep": false, "toc": 1.05, "co": 1.6},
+ "net": [{"ma": "keo_gan", "so": {"tam": 12, "luc": 1.0, "nhip": 130}}, {"ma": "hut_mau", "so": {"phan": 0.9}}, {"ma": "giap_truoc", "so": {"chiu": 0.4, "goc": 60}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Tuyến Tơ Giếng", "Mắt Kép Khô"],
+ "y_tuong": "Nó quăng tơ lôi người từ xa lại gần, cắn trúng lần nào là hồi gần bằng chỗ máu bạn vừa mất. Giơ khiên đón cú cắn rồi mới lách sang hông mà chém, vì đầu nó cứng, đánh thẳng mặt chỉ phí sức.",
+ "diem_yeu": "Cắn vào khiên thì nó không hồi được giọt nào. Khuất sau vật cản thì tơ không tới được bạn.",
+ "noi_gap": "Lòng giếng cổ đã cạn và các hố sụt giữa cát."
+}

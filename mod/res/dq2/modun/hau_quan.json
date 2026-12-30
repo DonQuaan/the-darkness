@@ -1,0 +1,26 @@
+{
+ "ma": "hau_quan",
+ "ten": "Hậu quân",
+ "lop": "dqboss.MdHauQuan",
+ "ne": "mang vật về chỗ",
+ "vai": "khong",
+ "kieu": [
+  "BO"
+ ],
+ "bao": 60,
+ "st": 12.0,
+ "phep": true,
+ "so": {
+  "so": {
+   "mac": 2.0,
+   "tu": 1.0,
+   "den": 4.0
+  },
+  "han": {
+   "mac": 200.0,
+   "tu": 140.0,
+   "den": 300.0
+  }
+ },
+ "mo_ta": "Nhặt vật sáng rồi mang về bệ trước khi hết giờ."
+}

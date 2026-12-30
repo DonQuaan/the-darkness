@@ -1,0 +1,18 @@
+{
+ "ma": "q_bau_troi_linh_duong_don_bao",
+ "ten": "Dê Đánh Hơi Bão",
+ "loai": "trung_lap",
+ "vung": "bau_troi",
+ "he": "loi",
+ "than": "goat",
+ "chi_so": {"mau": 33, "danh": 6, "danh_phep": true, "toc": 1.18, "co": 1.14},
+ "net": [{"ma": "day_lui", "so": {"luc": 0.9, "nhip": 80}}, {"ma": "theo_dan", "so": {"ban_kinh": 10, "gay": 0.06}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "ngay",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Sữa Núi", "Sừng Gió"],
+ "y_tuong": "Đàn dê hay đứng gần nhau, càng đông thì con bị chọc húc lại càng đau, nên hãy kéo nó ra xa đàn rồi hạ. Cú húc đẩy bạn lùi xa, đừng đứng sát vách đá.",
+ "diem_yeu": "Một con đứng riêng ra ngoài đàn thì không được cộng sức nữa.",
+ "noi_gap": "Sườn núi cao, ban ngày; cho ăn lúa mì để làm quen"
+}

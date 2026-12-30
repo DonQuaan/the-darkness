@@ -1,0 +1,22 @@
+{
+ "ma": "bang_thu_han",
+ "cc": "CC-010",
+ "ten": "Bảng thù hận",
+ "nhom": "Chiến đấu và trạng thái",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcBangThuHan",
+ "so": {
+  "giu": 0.97,
+  "hon": 1.1,
+  "do": 12,
+  "khieu": 20,
+  "hoiMau": 0.5,
+  "vaiDo": 1.5,
+  "mauTinh": 45,
+  "ban": 8,
+  "xa": 32,
+  "hoi": 160
+ },
+ "mo_ta": "Quái tinh nhuệ, trùm và con từ 45 máu trở lên đánh người có nhiều thù nhất. Thù đến từ sát thương, máu hồi được khi đang đánh, đòn đỡ bằng khiên và khiêu khích; Thiết Vệ, Hiệp Sĩ gây thù nhiều gấp rưỡi; quái đang đánh Thiết Vệ thì không tự bỏ đi.",
+ "cach_choi": "Đi đội thì cử một người đỡ đòn: ngồi và giơ khiên cạnh quái mạnh để khiêu khích nó về mình, 8 giây một lần. Mở trang trong Sổ để xem ai đang bị để mắt."
+}

@@ -1,0 +1,22 @@
+{
+ "ma": "cay_trong_tran_12",
+ "ten": "Hồi Tù Và Rạng Đông",
+ "loai": "cay",
+ "vai": "trong_tran",
+ "bac": 12,
+ "nhanh": "hop",
+ "he": "quang",
+ "nen": "goat_horn",
+ "hinh": "xercamusic:god",
+ "danh": 36.9,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [
+  {"ma": "dung_nhip", "so": {"nhip": 17, "cua": 5, "cong": 0.165, "toi_da": 7}},
+  {"ma": "nap_song", "so": {"can": 7, "he": 2.0, "dai": 12.0, "hoi": 33}},
+  {"ma": "soi_sang", "so": {"he": 0.325, "lau": 165}}
+ ],
+ "mo_ta": ["Tiếng tù và ngân lúc rạng đông, cả chiến trường nghe thấy và đứng thẳng lên. Giữ nhịp lâu, cả đội đi tới cùng."],
+ "nguon": {"lo_ren": "cay_trong_tran_11_a"}
+}

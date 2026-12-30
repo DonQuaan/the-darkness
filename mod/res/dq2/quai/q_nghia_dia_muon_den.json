@@ -1,0 +1,18 @@
+{
+ "ma": "q_nghia_dia_muon_den",
+ "ten": "Thầy Chú Mượn Đèn",
+ "loai": "thu_dich",
+ "vung": "nghia_dia",
+ "he": "quang",
+ "than": "illusioner",
+ "chi_so": {"mau": 32, "danh": 5, "danh_phep": true, "toc": 1.11, "co": 1.14},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 10}}, {"ma": "so_sang", "so": {"muc": 10, "chiu": 1.4}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "2E3A7A"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "2E3A7A"}, "LEGS": {"mon": "leather_leggings", "nhuom": "2E3A7A"}},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Bấc Đèn Hồn", "Mực Chú Tím"],
+ "y_tuong": "Nó đứng trong tối và giữ khoảng cách, bị áp sát là lùi. Đuốc sáng cắm quanh nó làm nó yếu đi và buộc nó lùi ra chỗ tối, nên người chơi cắm đuốc quanh chỗ nó đứng để ép nó lộ ra.",
+ "diem_yeu": "Đứng giữa ánh đuốc nó yếu hẳn và không đứng được lâu, một vòng đuốc là đủ để dồn nó.",
+ "noi_gap": "Lều chú thuật đổ nát sau trại quân, đêm không trăng"
+}

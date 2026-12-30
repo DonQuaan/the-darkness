@@ -1,0 +1,18 @@
+{
+ "ma": "don_tu",
+ "cc": "CC-008",
+ "ten": "Đòn tụ",
+ "nhom": "Chiến đấu và trạng thái",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcDonTu",
+ "so": {
+  "giu": 20,
+  "hoi": 60,
+  "gia": 30,
+  "quet": 0.8,
+  "xuyen": 1.2,
+  "nen": 1.0
+ },
+ "mo_ta": "Ngồi giữ cho tới tiếng chuông rồi đánh để tung đòn tụ: kiếm quét quanh mình, giáo và đinh ba đâm xuyên 6 khối, rìu và chùy nện làm chậm cả cụm. Cách nhau 3 giây, tốn 30 khí nếu Thanh Khí Lực đang bật.",
+ "cach_choi": "Cầm kiếm, giáo, đinh ba, rìu hoặc chùy, ngồi chừng một giây rưỡi tới khi nghe chuông, rồi đánh trong lúc vẫn ngồi. Thiếu khí thì chuông không kêu. Chọn món theo đội hình quái trước mặt."
+}

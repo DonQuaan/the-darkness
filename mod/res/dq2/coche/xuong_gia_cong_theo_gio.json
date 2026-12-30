@@ -1,0 +1,16 @@
+{
+ "ma": "xuong_gia_cong_theo_gio",
+ "cc": "CC-136",
+ "ten": "Xưởng gia công theo giờ",
+ "nhom": "Kinh tế và giao thương",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcXuongGiaCongTheoGio",
+ "so": { "lo": 3, "tran_me": 6 },
+ "me": [
+  { "ma": "dong", "ten": "Mẻ đồng ấn", "phut": 20, "gia": [{ "mon": "minecraft:copper_ingot", "so": 32, "ten": "thỏi đồng" }, { "mon": "minecraft:coal", "so": 16, "ten": "cục than" }], "duoc": { "mon": "nl:dong_an", "so": 3 } },
+  { "ma": "than", "ten": "Mẻ than hồn", "phut": 60, "gia": [{ "mon": "minecraft:gold_ingot", "so": 16, "ten": "thỏi vàng" }, { "mon": "minecraft:soul_sand", "so": 16, "ten": "khối cát linh hồn" }], "duoc": { "mon": "nl:than_hon", "so": 2 } },
+  { "ma": "thien_dang", "ten": "Mẻ thiên đăng", "phut": 180, "gia": [{ "mon": "minecraft:diamond", "so": 6, "ten": "viên kim cương" }, { "mon": "minecraft:glowstone_dust", "so": 32, "ten": "bụi đá phát sáng" }, { "mon": "nl:than_hon", "so": 2 }], "duoc": { "mon": "nl:manh_thien_dang", "so": 1 } }
+ ],
+ "mo_ta": "Ba lò lớn luyện nguyên liệu thành vật liệu phẩm theo giờ thật, thoát game lò vẫn chạy. Mẻ xong nằm chờ, không hỏng. Mỗi giờ chơi nhóm tối đa sáu mẻ.",
+ "cach_choi": "Gom đủ nguyên liệu trơn trong túi, mở trang Xưởng trong Sổ Thắp Đêm bấm Nhóm lò. Đủ giờ thì quay lại trang bấm Lấy."
+}

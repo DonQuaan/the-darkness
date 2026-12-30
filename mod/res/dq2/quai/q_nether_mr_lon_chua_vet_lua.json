@@ -1,0 +1,22 @@
+{
+ "ma": "q_nether_mr_lon_chua_vet_lua",
+ "ten": "Lợn Chúa Vệt Lửa",
+ "loai": "tinh_anh",
+ "vung": "nether",
+ "he": "tro",
+ "than": "hoglin",
+ "chi_so": {"mau": 96, "danh": 10, "danh_phep": false, "toc": 0.95, "co": 1.22},
+ "net": [
+  {"ma": "lao_toi", "so": {"tam": 13, "luc": 1.4, "nhip": 100}},
+  {"ma": "de_vung", "so": {"ban_kinh": 2.5, "st": 3, "lau": 110}},
+  {"ma": "nhay_cao", "so": {"luc": 0.7, "nhip": 160, "ban_kinh": 3.5}}
+ ],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Bờm Cháy Không Tàn", "Móng Chẻ Nung Đỏ"],
+ "y_tuong": "Con lợn khổng lồ húc theo vạch hạt, bật mình giậm xuống, đi tới đâu còn rớt lại vạt tro bỏng chân tới đó. Chỗ đứng cứ hẹp dần, nên chọn bãi rộng rồi hẵng trêu nó, né vòng quanh chứ đừng lùi thẳng.",
+ "diem_yeu": "Né ngang để nó đâm vào vách là nó chôn chân hai giây, đủ để bắn vài mũi hay lùi ra chỗ sạch tro. Đứng sát mõm lúc ấy vẫn bị nó hất. Nó gục thì vạt tro cũng tắt.",
+ "noi_gap": "Rừng đỏ thẫm, chỗ nền bị ủi nát."
+}

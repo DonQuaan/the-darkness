@@ -1,0 +1,18 @@
+{
+ "ma": "cay_chu_su_09_b",
+ "ten": "Hàn Trượng Tinh Hoả",
+ "loai": "cay",
+ "vai": "chu_su",
+ "bac": 9,
+ "nhanh": "b",
+ "he": "suong",
+ "nen": "nether_star",
+ "hinh": "new_ores_26_3_neo:star_staff",
+ "danh": 24.2,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "vung_he", "so": {"ban_kinh": 3.227, "he": 0.284, "lau": 101, "hoi": 177}}, {"ma": "nap_song", "so": {"can": 8, "he": 1.782, "dai": 10.909, "hoi": 45}}],
+ "mo_ta": ["Đầu trượng khảm tinh thể sao băng, sương quanh nó không chịu tan.", "Chuột phải để rải sương dưới chân, ngồi rồi chuột phải để đẩy sóng đã nạp đầy."],
+ "nguon": {"lo_ren": "cay_chu_su_08_b"}
+}

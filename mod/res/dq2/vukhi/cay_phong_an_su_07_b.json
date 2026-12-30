@@ -1,0 +1,18 @@
+{
+ "ma": "cay_phong_an_su_07_b",
+ "ten": "Lưỡi Hái Hồn Hoả",
+ "loai": "cay",
+ "vai": "phong_an_su",
+ "bac": 7,
+ "nhanh": "b",
+ "he": "huyet",
+ "nen": "netherite_sword",
+ "hinh": "runeforged:diamond_scythe",
+ "danh": 20.7,
+ "toc": 1.1,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dong_cung", "so": {"moi": 7, "lau": 36}}, {"ma": "vung_he", "so": {"ban_kinh": 3.045, "he": 0.257, "lau": 92, "hoi": 195}}],
+ "mo_ta": ["Lưỡi hái kim cương đẫm huyết khí, vung ra một vòng quanh thân. Ai đứng gần đều chịu vết cắt."],
+ "nguon": {"lo_ren": "cay_phong_an_su_06"}
+}

@@ -1,0 +1,105 @@
+{
+ "ma": "nether_lam_anh",
+ "ten": "Lam Ảnh Vô Diện",
+ "danh_hieu": "Kẻ Đi Tìm Khuôn Mặt",
+ "hang": "A",
+ "vung": "nether",
+ "he": "tich",
+ "than": "enderman",
+ "kieu": "BO",
+ "chi_so": {"mau": 2410, "giap": 10, "chem": 10, "chem_phep": false, "toc_do": 0.27, "co": 2.1, "so_gd": 2, "nghi": 44},
+ "nhip": "du_kich",
+ "rgb": "4FC3F7",
+ "thanh": "BLUE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "smooth_quartz", "lech": 0.8, "cao": -0.6, "co": 0.45},
+  {"khoi": "warped_wart_block", "lech": 1.0, "cao": -1.8, "co": 0.3},
+  {"khoi": "smooth_quartz", "lech": 0.8, "cao": -0.6, "co": 0.45},
+  {"khoi": "warped_wart_block", "lech": 1.0, "cao": -1.8, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Dạt Sau Gáy",
+   "modun": "hien_sau_lung",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"lan": 1, "tam": 3.5},
+   "dau_hieu": "nó tan thành khói, vệt lam kéo qua sát vai rồi hiện sau lưng một người",
+   "rgb": "4FC3F7"
+  },
+  {
+   "ten": "Cú Vả Không Mặt",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"nhat": 2, "cua": 10},
+   "dau_hieu": "nó áp sát, cánh tay dài giơ lên, một vạch sáng hiện ngay trước mặt nó"
+  },
+  {
+   "ten": "Tay Dài Quét Sương",
+   "modun": "song_khep",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"tam": 14, "toc": 0.45},
+   "dau_hieu": "hai tay thả chạm đất, một vành sương từ rìa sân khép dần vào giữa"
+  },
+  {
+   "ten": "Ánh Nhìn Ngược",
+   "modun": "quay_mat",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"goc": 60, "lau": 24},
+   "dau_hieu": "chỗ khuôn mặt trống bắt đầu có nét, một con mắt lớn từ từ mở trên đầu"
+  },
+  {
+   "ten": "Gieo Vòng Mầm",
+   "modun": "mam_hoi_mau",
+   "gd": 2,
+   "di": false,
+   "st": 0,
+   "so": {"so": 3, "mau": 8, "hoi": 0.005, "lau": 260},
+   "dau_hieu": "những mầm xương đội hoa mọc quanh nó, nối sợi sáng nuôi vết thương"
+  },
+  {
+   "ten": "Rút Chỗ Đứng",
+   "modun": "vong_no",
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "so": {"ban_kinh": 2.5, "them": 3, "xa": 6},
+   "dau_hieu": "đất dưới chân đổi sang màu lam nhạt, vòng khép dần quanh từng người",
+   "rgb": "4FC3F7"
+  },
+  {
+   "ten": "Sương Xoay Vô Diện",
+   "ghep": ["vung", "tia_xoay"],
+   "cach_tick": 30,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 8,
+   "dau_hieu": "sương lam đọng thành vũng, rồi những tia sáng quay quanh nó như kim đồng hồ"
+  }
+ ],
+ "cach_pha": [{"ma": "lo_loi", "so": {"mo": 110, "st": 0.02, "choang": 90}, "loi": "Gáy nó hở sáng là mặt thật lộ ra: vòng ra sau lưng mà đánh cho đủ, đánh trước mặt không tính."}],
+ "luat_san": [{"ma": "troi_dem", "so": {"nhip": 800, "lau": 200}}],
+ "loi": {
+  "ra_mat": [
+   "Ngươi nhìn mãi mà chẳng tìm ra mặt ta, phải không?",
+   "Ta không đứng ở chỗ ngươi thấy. Ta đứng ở chỗ ngươi vừa quên.",
+   "Đừng ngoái lại vội. Gương mặt ta còn thiếu, mà đôi mắt ngươi trông vừa vặn."
+  ],
+  "doi_pha": ["Muốn xem một nét mặt à? Được. Đừng cố nhớ."],
+  "thua": ["Có hình rồi... ta có hình rồi. Sao nó nặng thế này.", "Khuôn mặt cuối cùng ta mang... chính là của ngươi đó."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Mảnh Mặt Nạ Lam",
+ "y_tuong": "Bóng lam không mặt đánh du kích: dạt ra sau lưng, vả, quét vành sương, bắt người ta ngoảnh đi và gieo mầm nuôi mình. Mặt thật của nó lộ sau gáy, vòng ra sau đánh đủ lúc ấy thì nó quỵ.",
+ "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì bóng lam hiện ra",
+ "meo": "Mắt trên đầu nó mở thì ngoảnh đi, gáy nó hở sáng thì vòng ra sau mà đánh, mầm nối sợi thì chặt ngay."
+}

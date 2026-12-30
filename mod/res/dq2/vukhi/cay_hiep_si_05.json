@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hiep_si_05",
+ "ten": "Trường Kiếm Lửa Rèn",
+ "loai": "cay",
+ "vai": "hiep_si",
+ "bac": 5,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "golden_sword",
+ "hinh": "weaponsexpanded:golden_longsword",
+ "danh": 11.2,
+ "toc": 1.6,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "the_thu", "so": {"cua": 12, "he": 1.534, "hoi": 113}}],
+ "mo_ta": ["Vàng nung trong lò rèn, sáng lên mỗi khi có người đứng trước mặt.", "Đòn chặn đúng nhịp mở lối cho một nhát đáp trả nặng tay."],
+ "nguon": {"lo_ren": "cay_hiep_si_04"}
+}

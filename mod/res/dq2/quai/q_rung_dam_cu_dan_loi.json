@@ -1,0 +1,18 @@
+{
+ "ma": "q_rung_dam_cu_dan_loi",
+ "ten": "Vẹt Canh Đêm",
+ "loai": "hien",
+ "vung": "rung_dam",
+ "he": "tich",
+ "than": "parrot",
+ "chi_so": {"mau": 12, "danh": 0, "danh_phep": false, "toc": 1.18, "co": 0.9},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 5, "den": 10}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Lông Canh Đêm"],
+ "y_tuong": "Mời nó hạt giống rồi đi theo. Nó bay theo, lúc nào cũng giữ cách vài bước, đủ gần để bạn biết nó đang ở đâu.",
+ "diem_yeu": "Rất yếu máu, phải che chắn khi giao chiến.",
+ "noi_gap": "Cành cao rừng già, lúc hoàng hôn."
+}

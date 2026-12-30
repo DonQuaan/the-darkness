@@ -1,0 +1,18 @@
+{
+ "ma": "q_san_chuong_x_bang_bo",
+ "ten": "Kẻ Băng Bó Thuê",
+ "loai": "thu_dich",
+ "vung": "san_chuong",
+ "he": "suong",
+ "than": "zombie_villager",
+ "chi_so": {"mau": 26, "danh": 4, "danh_phep": false, "toc": 1.05, "co": 0.95},
+ "net": [{"ma": "chua_ban", "so": {"ban_kinh": 9, "hoi": 0.07, "nhip": 60}}, {"ma": "giu_khoang_cach", "so": {"tu": 7, "den": 13}}],
+ "mac": {"CHEST": {"mon": "leather_chestplate", "nhuom": "E4E0D4"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Cuộn Băng Bẩn", "Lọ Thuốc Cạn"],
+ "y_tuong": "Nó lẩn phía sau và vá lại vết thương cho đồng bọn, đánh con tiền tuyến mãi không ngã thì phải vòng ra hạ nó trước.",
+ "diem_yeu": "Máu mỏng và luôn lùi: dồn vào góc tường thì nó hết đường chạy.",
+ "noi_gap": "Sau lưng các toán quân đang giao chiến trong sân."
+}

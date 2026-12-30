@@ -1,0 +1,18 @@
+{
+ "ma": "cay_tien_thu_01",
+ "ten": "Cung Tro Nguội",
+ "loai": "cay",
+ "vai": "tien_thu",
+ "bac": 1,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "bow",
+ "hinh": "",
+ "danh": 8.0,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "phan_doi", "so": {"he": 0.425, "tam": 4.0}}],
+ "mo_ta": ["Cây cung gỗ tro, dây căng lên nghe kẽo kẹt, bắn đi tên bay hơi chệch."],
+ "nguon": {"lo_ren": ""}
+}

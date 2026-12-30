@@ -1,0 +1,39 @@
+{
+ "ma": "tia_thang",
+ "ten": "Tia thẳng",
+ "lop": "dqboss.MdTiaThang",
+ "ne": "bước ra khỏi vùng",
+ "vai": "st",
+ "kieu": [
+  "BO",
+  "BAY",
+  "BOI"
+ ],
+ "bao": 24,
+ "ngat": true,
+ "st": 11.0,
+ "phep": true,
+ "so": {
+  "so": {
+   "mac": 3.0,
+   "tu": 1.0,
+   "den": 7.0
+  },
+  "dai": {
+   "mac": 20.0,
+   "tu": 12.0,
+   "den": 28.0
+  },
+  "rong": {
+   "mac": 0.9,
+   "tu": 0.6,
+   "den": 1.5
+  },
+  "xoe": {
+   "mac": 25.0,
+   "tu": 12.0,
+   "den": 60.0
+  }
+ },
+ "mo_ta": "Các vệt thẳng toả ra, chém cùng lúc."
+}

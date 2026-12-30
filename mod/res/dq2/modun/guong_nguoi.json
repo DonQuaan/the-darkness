@@ -1,0 +1,32 @@
+{
+ "ma": "guong_nguoi",
+ "ten": "Gương người",
+ "lop": "dqboss.MdGuongNguoi",
+ "ne": "đi ngược gương",
+ "vai": "khong",
+ "kieu": [
+  "BO",
+  "BAY"
+ ],
+ "bao": 30,
+ "st": 10.0,
+ "phep": true,
+ "so": {
+  "lau": {
+   "mac": 100.0,
+   "tu": 60.0,
+   "den": 160.0
+  },
+  "ban_kinh": {
+   "mac": 2.5,
+   "tu": 2.0,
+   "den": 3.5
+  },
+  "keo": {
+   "mac": 0.35,
+   "tu": 0.0,
+   "den": 0.45
+  }
+ },
+ "mo_ta": "Bóng chép bước chân, đi sao cho bóng ra khỏi vùng nổ."
+}

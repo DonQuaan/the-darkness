@@ -1,0 +1,17 @@
+{
+ "ma": "q_rung_dam_x_ong_dat_giu_to",
+ "ten": "Ong Đất Giữ Tổ",
+ "loai": "trung_lap",
+ "vung": "rung_dam",
+ "he": "loi",
+ "than": "bee",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 1.15, "co": 1.3},
+ "net": [{"ma": "theo_dan", "so": {"ban_kinh": 10, "gay": 0.08}}, {"ma": "goi_bay", "so": {"so": 2, "nhip": 400, "mau": 0.5}}],
+ "do_hiem": "it",
+ "gio": "ngay",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Sáp Ong Đất"],
+ "y_tuong": "Để yên thì nó không gây chuyện, còn đã đánh thì phải dồn đòn hạ từng con thật nhanh, vì con bị thương sẽ gọi thêm bạn và càng đông càng đốt đau.",
+ "diem_yeu": "Tách từng con ra xa đàn thì cú đốt yếu hẳn.",
+ "noi_gap": "Gốc cây mục và bờ đất khô."
+}

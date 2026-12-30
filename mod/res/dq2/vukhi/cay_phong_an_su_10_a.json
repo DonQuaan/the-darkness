@@ -1,0 +1,18 @@
+{
+ "ma": "cay_phong_an_su_10_a",
+ "ten": "Xích Chuỳ Nhật Thực",
+ "loai": "cay",
+ "vai": "phong_an_su",
+ "bac": 10,
+ "nhanh": "a",
+ "he": "tich",
+ "nen": "mace",
+ "hinh": "weaponmod:flail.netherite",
+ "danh": 47.6,
+ "toc": 0.7,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dong_cung", "so": {"moi": 6, "lau": 40}}, {"ma": "ghi_no", "so": {"phan": 0.381, "lau": 126, "hoi": 289}}],
+ "mo_ta": ["Chuỳ đen như bóng nhật thực đè xuống, mọi tiếng động quanh đó đều tắt đi. Kẻ bị đè đứng yên trong bóng tối."],
+ "nguon": {"lo_ren": "cay_phong_an_su_09_a"}
+}

@@ -1,0 +1,11 @@
+{
+ "ma": "cay_la_theo_tho_nhuong",
+ "cc": "CC-106",
+ "ten": "Cây lạ theo thổ nhưỡng",
+ "nhom": "Thế giới và thời tiết",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcCayLaTheoThoNhuong",
+ "so": { "ti_le": 0.25, "chac": 5, "tran_gio": 8, "kinh_nghiem": 5, "qua": "minecraft:golden_carrot" },
+ "mo_ta": "Lúa mì, cà rốt, khoai tây và củ dền mỗi giống có công thức ẩn gồm lớp đất dưới ruộng, tầng cao và cây bạn. Đúng cả ba thì gặt cây chín có 25 % ra quả lạ (chắc chắn ở lần thứ 5), tối đa 8 quả mỗi giờ chơi.",
+ "cach_choi": "Đổi lớp đất dưới ruộng, độ cao và cây trồng sát bên, gặt cây chín để xem đúng mấy điều kiện rồi mở Sổ Thắp Đêm ghi công thức."
+}

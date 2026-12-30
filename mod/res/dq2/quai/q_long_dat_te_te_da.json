@@ -1,0 +1,18 @@
+{
+ "ma": "q_long_dat_te_te_da",
+ "ten": "Tê Tê Đá",
+ "loai": "trung_lap",
+ "vung": "long_dat",
+ "he": "gai",
+ "than": "armadillo",
+ "chi_so": {"mau": 42, "danh": 6, "danh_phep": true, "toc": 1.18, "co": 0.9},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.3, "goc": 70}}, {"ma": "don_tho", "so": {"nhip": 200, "tam": 8}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vảy Đá"],
+ "y_tuong": "Vảy đá của nó chắn hầu hết đòn từ phía trước. Chọc vào thì nó chui xuống đất rồi trồi lên cạnh bạn, nên đánh vào hông hoặc sau lưng.",
+ "diem_yeu": "Vừa trồi lên nó còn đứng yên một nhịp, đánh ngay lúc đó.",
+ "noi_gap": "Triền đá phiến khô gần mạch đồng."
+}

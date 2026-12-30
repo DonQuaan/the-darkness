@@ -1,0 +1,14 @@
+{
+ "ma": "cuocdat_dao_rong",
+ "ten": "Cuốc Dọn Rêu",
+ "loai": "congcu",
+ "bac": 2,
+ "he": "gai",
+ "nen": "stone_hoe",
+ "hinh": "",
+ "toc_dao": 6,
+ "ben": 600,
+ "dong": [{"ma": "dao_rong", "so": {}}],
+ "mo_ta": ["Phá lá, rêu, rơm khô hay sculk là vỡ cả mặt vuông; ngồi thì chỉ phá một ô.", "Đất và đá thì cuốc này không đào lan, hãy đem nó đi dọn tán cây, bãi rêu."],
+ "nguon": {"congtrinh": "o08"}
+}

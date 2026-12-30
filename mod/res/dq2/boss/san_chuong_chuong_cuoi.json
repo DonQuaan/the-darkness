@@ -1,0 +1,118 @@
+{
+ "ma": "san_chuong_chuong_cuoi",
+ "ten": "Lão Chuông Câm",
+ "danh_hieu": "Người Điểm Giờ Tận",
+ "hang": "S",
+ "vung": "san_chuong",
+ "he": "tich",
+ "than": "evoker",
+ "kieu": "BO",
+ "chi_so": {"mau": 2360, "giap": 12, "chem": 12, "chem_phep": true, "toc_do": 0.24, "co": 2.5, "so_gd": 3, "nghi": 60},
+ "nhip": "doi_pha",
+ "rgb": "80DEEA",
+ "thanh": "PURPLE",
+ "mac": {"HEAD": {"mon": "bell"}, "MAINHAND": {"mon": "breeze_rod"}},
+ "trang_suc": [
+  {"khoi": "gold_block", "lech": 1.35, "cao": -1.8, "co": 0.45},
+  {"khoi": "chiseled_copper", "lech": 1.35, "cao": -1.1, "co": 0.35},
+  {"khoi": "copper_bulb", "lech": 1.35, "cao": -2.6, "co": 0.35}
+ ],
+ "chieu": [
+  {
+   "ten": "Một Tiếng Gọi",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 11.0,
+   "bao": 30,
+   "so": {"ban_kinh": 3, "them": 0, "xa": 5},
+   "dau_hieu": "một tiếng chuông trầm, vòng sáng nhạt khép dần dưới chân từng người"
+  },
+  {
+   "ten": "Hai Tiếng Đuổi",
+   "modun": "tia_xoay",
+   "gd": 1,
+   "di": true,
+   "st": 7.0,
+   "so": {"so": 2, "dai": 18, "lau": 100, "do": 1.4},
+   "dau_hieu": "hai tiếng liền nhau, hai kim sáng đối đầu nhau bắt đầu quét quanh lão như một chiếc đồng hồ"
+  },
+  {
+   "ten": "Ba Tiếng Phạt",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": false,
+   "st": 8.0,
+   "so": {"so": 3, "toc": 0.28, "song": 130},
+   "dau_hieu": "ba tiếng dồn, ba đốm âm bật khỏi đầu dùi rồi lượn tìm người"
+  },
+  {
+   "ten": "Dư Âm Lan",
+   "modun": "song",
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "so": {"tam": 22, "toc": 0.55, "so": 2, "cach": 16},
+   "dau_hieu": "lão gõ mạnh xuống nền, mặt sân gợn hai vòng sóng nối đuôi nhau"
+  },
+  {
+   "ten": "Giờ Lặng",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 12.5,
+   "bao": 36,
+   "so": {"trong": 4.5, "ngoai": 18},
+   "dau_hieu": "một vòng trắng hiện sát chân lão, vành sáng từ ngoài khép dần vào mép vòng"
+  },
+  {
+   "ten": "Giờ Tận",
+   "modun": "ky_san_chuong_chuong_cuoi",
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 12.5,
+   "so": {"nhip": 28, "rong": 4},
+   "dau_hieu": "chuông lớn treo giữa sân, ba vòng sáng hiện quanh nó, lão giơ dùi gõ từng tiếng"
+  },
+  {
+   "ten": "Hồn Đếm Nhịp",
+   "modun": "moc_no",
+   "gd": 3,
+   "di": false,
+   "st": 12.5,
+   "so": {"so": 3, "ban_kinh": 4, "han": 90},
+   "dau_hieu": "mồi nổ hiện quanh người trong sân, tích tắc mỗi lúc một gấp như đếm nhịp"
+  },
+  {
+   "ten": "Chuông Dội Hai Chiều",
+   "ghep": ["song", "song_khep"],
+   "cach_tick": 34,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 12.0,
+   "so": {},
+   "dau_hieu": "một vòng sóng lan ra từ chân lão, rồi một vành khác từ rìa sân siết ngược vào"
+  }
+ ],
+ "cach_pha": [
+  {"ma": "tra_dan_du", "so": {"so": 3, "choang": 80}, "loi": "Thỉnh thoảng một quả âm chậm trôi ra. Đánh dội nó về đủ ba quả thì lão choáng."},
+  {"ma": "im_lang", "so": {"lau": 100, "choang": 90}, "loi": "Lão khum tai nghe dư âm. Cả đội dừng tay cho tới khi lão hẫng chân."}
+ ],
+ "luat_san": [{"ma": "cot_sup", "so": {"so": 5, "ben": 3}}, {"ma": "troi_dem", "so": {"nhip": 900, "lau": 220}}],
+ "loi": {
+  "ra_mat": [
+   "Suỵt. Chuông của ta câm lâu rồi, hôm nay nó muốn nói.",
+   "Ta không hỏi tên ngươi. Ta chỉ đếm xem còn mấy tiếng.",
+   "Đứng cho đúng chỗ. Tiếng chuông không gọi ai lần thứ hai."
+  ],
+  "doi_pha": ["Tai ngươi quen rồi ư? Từ giờ có những nhát dùi không kêu.", "Hai hồi gõ liền nhau. Nhớ được cả hai thì hãy ở lại."],
+  "thua": ["Hồi cuối ấy... ta chưa kịp gõ.", "Lâu lắm mới có người đếm đúng. Cầm lấy dùi của ta đi."]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Lưỡi Chuông Câm",
+ "y_tuong": "Trận đánh theo số tiếng chuông: lão gõ mấy tiếng thì vòng thứ mấy quanh chuông là yên. Đếm đúng rồi gõ trả thì cướp được lượt, lúc lão khum tai thì phải dừng tay.",
+ "noi_gap": "Sân boss vùng Sân Chuông trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Lão gõ mấy tiếng thì đứng vòng thứ mấy tính từ chuông ra, hoặc gõ trả đúng bấy nhiêu nhát; lúc lão khum tai thì dừng tay."
+}

@@ -1,0 +1,20 @@
+{
+ "ma": "loi_thanh_can_giu",
+ "cc": "CC-091",
+ "ten": "Lõi thành cần giữ",
+ "nhom": "Raid và phòng thủ căn cứ",
+ "loai": "luat_moi",
+ "trong_he": "raid2",
+ "tep": "mod/src/dq2raid/LoiThanh.java",
+ "so": {
+  "tang": 3,
+  "mau": 160,
+  "mau_them": 50,
+  "gam": 1.5,
+  "toi_da_gam": 5,
+  "tam_keo": 8,
+  "tro_canh": 4
+ },
+ "mo_ta": "Từ tầng 3 có một lõi phụ trong sân. Quái lại gần thì quay sang đập lõi; giữ được trên nửa máu tới hết trận thì có thêm quà.",
+ "cach_choi": "Chia một người ở lại giữ lõi, đứng chắn sát con quái để nó quay ra đánh mình, người còn lại đi săn. Đánh tới đợt 3, không thua và lõi còn quá nửa thì được Tro Canh."
+}

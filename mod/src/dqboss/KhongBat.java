@@ -11,7 +11,7 @@ public final class KhongBat {
 
 	/** Boss và lính của boss, quái raid, quái tinh nhuệ, hung thần, con vật dựng sẵn trong máy farm: nhận theo nhãn. */
 	public static boolean la(Entity m) {
-		for (String t : m.entityTags()) if (t.startsWith("dqboss") || t.startsWith("dqraid") || t.startsWith("dqquai.hang.tinhnhue") || t.startsWith("dqquai.hang.hungthan") || t.startsWith("dqmay.")) return true;
+		for (String t : m.entityTags()) if (t.startsWith("dqboss") || t.startsWith("dqraid") || t.startsWith("dq2raid") || t.startsWith("dq2.giu") || t.startsWith("dqquai.hang.tinhnhue") || t.startsWith("dqquai.hang.hungthan") || t.startsWith("dqmay.")) return true;
 		return false;
 	}
 

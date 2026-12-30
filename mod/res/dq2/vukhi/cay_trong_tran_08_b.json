@@ -1,0 +1,18 @@
+{
+ "ma": "cay_trong_tran_08_b",
+ "ten": "Khúc Trấn Hồn Lửa Cổ",
+ "loai": "cay",
+ "vai": "trong_tran",
+ "bac": 8,
+ "nhanh": "b",
+ "he": "tich",
+ "nen": "goat_horn",
+ "hinh": "xercamusic:bongos",
+ "danh": 21.4,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dung_nhip", "so": {"nhip": 17, "cua": 5, "cong": 0.14, "toi_da": 6}}, {"ma": "soi_sang", "so": {"he": 0.27, "lau": 140}}],
+ "mo_ta": ["Trống bongo dồn dập làm đất rung. Giữ đều tay thì nhát sau mạnh hơn nhát trước.", "Khúc trấn hồn soi rõ kẻ bị đánh cho cả đội cùng nhắm."],
+ "nguon": {"lo_ren": "cay_trong_tran_07_b"}
+}

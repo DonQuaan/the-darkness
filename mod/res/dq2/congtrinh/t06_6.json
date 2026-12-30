@@ -1,0 +1,34 @@
+{
+ "ma": "t06_6",
+ "ten": "Đàn Xoắn Hư Không",
+ "mat_bang": "t06",
+ "bien_the": 6,
+ "vung": "the_end",
+ "kieu": "hiem",
+ "tham_so": {
+  "dang": "xoan",
+  "so_ban": 6,
+  "so_vong": 1
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_the_end_bong_sau_lung",
+  "q_the_end_canh_buom_ve",
+  "q_the_end_linh_gac_cong"
+ ],
+ "viec": "Leo dốc xoắn lên đài: hoặc giữ vòng sáng đủ chín mươi giây, hoặc lấy ấn cũ rồi chạy xuống tới cửa trước khi hết giờ.",
+ "su": "Lan can đá còn hằn vết tay nắm ở phía ngoài. Trên đài cao, một chiếc rương mở hé cạnh bốn ngọn lửa tím, dưới đáy chỉ còn lại mảnh vải buộc dở.",
+ "moc": {
+  "be": [
+   [21, 17, 21]
+  ],
+  "ruong": [
+   [21, 1, 18],
+   [21, 17, 14]
+  ],
+  "cua": [
+   [21, 1, 42]
+  ]
+ },
+ "kich_thuoc": [43, 28, 43]
+}

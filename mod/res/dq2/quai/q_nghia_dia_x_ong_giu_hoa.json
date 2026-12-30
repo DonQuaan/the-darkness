@@ -1,0 +1,17 @@
+{
+ "ma": "q_nghia_dia_x_ong_giu_hoa",
+ "ten": "Ong Giữ Hoa Mộ",
+ "loai": "hien",
+ "vung": "nghia_dia",
+ "he": "quang",
+ "than": "bee",
+ "chi_so": {"mau": 10, "danh": 0, "danh_phep": false, "toc": 0.9, "co": 1.25},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 7, "hoi": 0.03}}],
+ "do_hiem": "it",
+ "gio": "ngay",
+ "thuong": {},
+ "chien_loi_pham": ["Phấn Hoa Cúc"],
+ "y_tuong": "Nó chỉ quanh quẩn một khóm hoa trên mộ rồi bay về đúng chỗ ấy, người chơi có thể lấy nó làm mốc để khỏi lạc giữa các hàng bia.",
+ "diem_yeu": "Hiền, không rời khóm hoa quá xa; đừng đánh nó.",
+ "noi_gap": "Mộ có hoa dại mọc, ban ngày"
+}

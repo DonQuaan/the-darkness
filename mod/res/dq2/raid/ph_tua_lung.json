@@ -1,0 +1,14 @@
+{
+ "ma": "ph_tua_lung",
+ "ten": "Tựa Lưng Nhau",
+ "kieu": "phuoc",
+ "loai": "doi",
+ "luat": "tua_lung",
+ "mo_ta": "Có bạn đứng trong 6 khối thì bị đánh nhẹ đi 18 %, đứng lẻ thì đau thêm 10 %.",
+ "so": {
+  "tam": 6,
+  "chiu": 0.82,
+  "le": 1.1
+ },
+ "can_doi": true
+}

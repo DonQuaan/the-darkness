@@ -1,0 +1,39 @@
+{
+ "ma": "n07_2",
+ "ten": "Hồ Cạn Soi Hai Trụ",
+ "mat_bang": "n07",
+ "bien_the": 2,
+ "vung": "sa_mac",
+ "kieu": "hiem",
+ "tham_so": {
+  "so_do": "truc",
+  "so_dinh": 1,
+  "rong": 9,
+  "dai": 22,
+  "cao_dinh": 6,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_sa_mac_anh_ao",
+  "q_sa_mac_vong_khat",
+  "q_sa_mac_nhen_bay_cat",
+  "q_sa_mac_gai_bay"
+ ],
+ "viec": "Đi dọc lối đá giữa hồ. Gặp vòng sáng thì đứng giữ đủ 90 giây; gặp ấn cũ ở cuối lối thì cầm lên và quay lại cửa trong 60 giây.",
+ "su": "Một đôi dép để ngay ngắn đầu lối đá, mũi quay về phía hai trụ. Vại nước bên bờ đã khô đến nứt, còn cái gáo thì ai đó úp lại cẩn thận.",
+ "moc": {
+  "be": [
+   [10, 2, 25]
+  ],
+  "ruong": [
+   [10, 2, 3],
+   [5, 2, 25]
+  ],
+  "cua": [
+   [10, 2, 50]
+  ]
+ },
+ "kich_thuoc": [21, 23, 51],
+ "chim": 1
+}

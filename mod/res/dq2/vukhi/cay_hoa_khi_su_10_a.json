@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hoa_khi_su_10_a",
+ "ten": "Súng Loe Nhật Thực",
+ "loai": "cay",
+ "vai": "hoa_khi_su",
+ "bac": 10,
+ "nhanh": "a",
+ "he": "tro",
+ "nen": "crossbow",
+ "hinh": "weaponmod:blunderbuss",
+ "danh": 33.3,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "no_lan", "so": {"moi": 5, "he": 1.125, "ban_kinh": 3.648}}, {"ma": "vung_he", "so": {"ban_kinh": 3.318, "he": 0.298, "lau": 106, "hoi": 168}}],
+ "mo_ta": ["Ống loe đen như bị mặt trời che khuất. Chuột phải để lại vùng hại dưới chân, chặn kẻ lao tới."],
+ "nguon": {"lo_ren": "cay_hoa_khi_su_09_a"}
+}

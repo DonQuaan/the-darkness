@@ -1,0 +1,22 @@
+{
+ "ma": "doc_nether_van_hon_chung",
+ "ten": "Lưỡi Chuông Vạn Hồn",
+ "loai": "doc",
+ "vai": "chu_su",
+ "bac": 9,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "blaze_rod",
+ "hinh": "",
+ "danh": 26.5,
+ "toc": 1.1,
+ "tam": 0,
+ "giap": 0,
+ "dong": [
+  {"ma": "nap_song", "so": {"can": 7, "he": 1.8, "dai": 12, "hoi": 40}},
+  {"ma": "soi_sang", "so": {"he": 0.15, "lau": 80}},
+  {"ma": "no_lan", "so": {"moi": 7, "he": 0.6, "ban_kinh": 3.5}}
+ ],
+ "mo_ta": ["Đánh bảy nhát cho chuông đầy hồn, chuột phải thả tiếng khóc đi xa.", "Kẻ bị chuông điểm thì lộ hình, cả đội đánh đau hơn."],
+ "nguon": {"boss": "nether_van_hon_chung"}
+}

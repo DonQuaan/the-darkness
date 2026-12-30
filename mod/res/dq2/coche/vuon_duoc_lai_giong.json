@@ -1,0 +1,18 @@
+{
+ "ma": "vuon_duoc_lai_giong",
+ "cc": "CC-190",
+ "ten": "Vườn dược lai giống",
+ "nhom": "Nghỉ ngơi và đời sống",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcVuonDuocLaiGiong",
+ "so": {
+  "ti_le": 0.25,
+  "chac": 6,
+  "tran_gio": 4,
+  "buoc": 4,
+  "toi_da": 40,
+  "tong": 60
+ },
+ "mo_ta": "Gặt cây dược chín mọc cạnh một cây dược khác loại cũng chín thì có 25 % ra giống kháng tốt hơn (chắc chắn ở lần thứ 6), tối đa 4 giống mới mỗi giờ chơi. Ba giống cộng lại không quá 60 % kháng, phả hệ được ghi lại, và trà cùng loại đỡ tốt hơn.",
+ "cach_choi": "Trồng xen củ dền, cà rốt, khoai tây. Đợi hai cây cạnh nhau cùng chín rồi gặt cây của loại kháng bạn muốn tăng. Mở Sổ Thắp Đêm xem mức kháng và phả hệ."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_nether_sen_dung_nham",
+ "ten": "Lội Lửa Cõng Đá",
+ "loai": "hien",
+ "vung": "nether",
+ "he": "tro",
+ "than": "strider",
+ "chi_so": {"mau": 12, "danh": 0, "danh_phep": false, "toc": 1.11, "co": 0.9},
+ "net": [{"ma": "theo_dan", "so": {"ban_kinh": 10, "gay": 0.04}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Đá Ấm", "Sợi Lông Chịu Nhiệt"],
+ "y_tuong": "Lội lửa đi thành đàn trên mặt dung nham, cả đàn lướt qua biển đỏ là cảnh đáng dừng lại ngắm.",
+ "diem_yeu": "Hiền và chậm, đừng đánh nó sát mép dung nham.",
+ "noi_gap": "Đồng bazan, ven các hồ dung nham rộng."
+}

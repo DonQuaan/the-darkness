@@ -1,0 +1,18 @@
+{
+ "ma": "q_the_end_x_vet_bam_duoi",
+ "ten": "Vẹt Đèn Bám Đuôi",
+ "loai": "hien",
+ "vung": "the_end",
+ "he": "quang",
+ "than": "parrot",
+ "chi_so": {"mau": 12, "danh": 0, "danh_phep": false, "toc": 1.0, "co": 1.1},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 5, "den": 9}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Lông Đuôi Sáng"],
+ "y_tuong": "Nó lẽo đẽo theo người đi đường ở một quãng vừa phải, đừng đuổi bắt mà cứ đi việc của mình, đi xa là nó tự bay theo.",
+ "diem_yeu": "Nhát người, bị áp sát là lùi ra, đuổi theo dễ hụt chân xuống vực.",
+ "noi_gap": "Các cột đá cao ở đảo ngoài."
+}

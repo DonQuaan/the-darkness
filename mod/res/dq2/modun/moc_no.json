@@ -1,0 +1,32 @@
+{
+ "ma": "moc_no",
+ "ten": "Mồi nổ",
+ "lop": "dqboss.MdMocNo",
+ "ne": "phá vật triệu hồi",
+ "vai": "goi",
+ "kieu": [
+  "BO",
+  "BOI"
+ ],
+ "bao": 40,
+ "st": 13.0,
+ "phep": true,
+ "so": {
+  "so": {
+   "mac": 3.0,
+   "tu": 1.0,
+   "den": 6.0
+  },
+  "ban_kinh": {
+   "mac": 4.0,
+   "tu": 3.0,
+   "den": 6.0
+  },
+  "han": {
+   "mac": 100.0,
+   "tu": 70.0,
+   "den": 160.0
+  }
+ },
+ "mo_ta": "Mồi đếm ngược; đánh sớm thì nổ nhỏ và trúng boss."
+}

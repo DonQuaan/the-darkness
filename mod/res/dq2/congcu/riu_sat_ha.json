@@ -1,0 +1,14 @@
+{
+ "ma": "riu_sat_ha",
+ "ten": "Rìu Sắt Hạ Mùa",
+ "loai": "congcu",
+ "bac": 7,
+ "he": "gai",
+ "nen": "iron_axe",
+ "hinh": "",
+ "toc_dao": 9,
+ "ben": 2000,
+ "dong": [{"ma": "chat_cay", "so": {"toi_da": 48}}, {"ma": "gat_trong", "so": {"ban_kinh": 2}}],
+ "mo_ta": ["Chặt gốc một cây còn tán lá là cả cây đổ, rìu sắt đủ sức cho cây lớn.", "Chuột phải vào cây trồng đã chín để gặt cả đám rồi trồng lại."],
+ "nguon": {"lo_ren": ""}
+}

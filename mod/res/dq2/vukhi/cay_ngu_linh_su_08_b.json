@@ -1,0 +1,18 @@
+{
+ "ma": "cay_ngu_linh_su_08_b",
+ "ten": "Bùa Ước Lửa Cổ",
+ "loai": "cay",
+ "vai": "ngu_linh_su",
+ "bac": 8,
+ "nhanh": "b",
+ "he": "trieu",
+ "nen": "nether_star",
+ "hinh": "arcananovum:essence_egg",
+ "danh": 21.3,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "goi_bong", "so": {"lau": 234, "he": 0.349, "hoi": 559}}, {"ma": "day_set", "so": {"so": 4, "he": 0.541, "tam": 6.841, "nhip": 46}}],
+ "mo_ta": ["Quả trứng tinh chất hé ra khi lời ước được giữ. Thú trong ước nở để cùng chủ đứng qua trận này."],
+ "nguon": {"lo_ren": "cay_ngu_linh_su_07_b"}
+}

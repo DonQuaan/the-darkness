@@ -1,0 +1,18 @@
+{
+ "ma": "rinh_sau",
+ "ten": "rình sau lưng",
+ "lop": "dq2quai.NetRinhSau",
+ "so": {
+  "gay": {
+   "mac": 0.8,
+   "tu": 0.4,
+   "den": 1.4
+  },
+  "tam": {
+   "mac": 12.0,
+   "tu": 8.0,
+   "den": 16.0
+  }
+ },
+ "mo_ta": "Chỉ áp sát khi người quay lưng; đòn sau lưng rất đau."
+}

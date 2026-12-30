@@ -1,0 +1,11 @@
+{
+ "ma": "nga_re_loi_the",
+ "cc": "CC-182",
+ "ten": "Ngã rẽ lời thề",
+ "nhom": "Tiến trình và danh hiệu",
+ "loai": "du_lieu",
+ "lop": "dq2coche.CcNgaReLoiThe",
+ "so": { "moc_cap": 15, "moc_bac": 3, "chuoc_cap": 8, "tran_gio": 30, "moc_bao_ho": "10,25,50", "moc_san_duoi": "15,40,80", "moc_tri_thuc": "3,6,9", "qua1": 12, "qua2": 3, "qua3": 4 },
+ "mo_ta": "Đạt cấp 15 hoặc cầm món lò rèn bậc III thì chọn một lời thề: bảo hộ, săn đuổi hay tri thức. Mỗi lời mở chuỗi ba bước việc riêng, thưởng nguyên liệu một lần cho mỗi bước; muốn đổi thì trả 8 cấp kinh nghiệm.",
+ "cach_choi": "Đủ phẩm thì mở trang này trong Sổ Thắp Đêm, đọc ba loại việc rồi chọn lời thề hợp lối chơi. Làm đúng việc đã thề để đi hết ba bước."
+}

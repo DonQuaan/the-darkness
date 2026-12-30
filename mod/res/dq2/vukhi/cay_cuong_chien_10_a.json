@@ -1,0 +1,18 @@
+{
+ "ma": "cay_cuong_chien_10_a",
+ "ten": "Rìu Chiến Nhật Thực",
+ "loai": "cay",
+ "vai": "cuong_chien",
+ "bac": 10,
+ "nhanh": "a",
+ "he": "huyet",
+ "nen": "netherite_axe",
+ "hinh": "new_ores_26_3_neo:onyx_axe",
+ "danh": 33.3,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "cuong_mau", "so": {"he": 0.678}}, {"ma": "hut_mau", "so": {"phan": 0.086, "tran": 2.977}}],
+ "mo_ta": ["Rìu onyx đen như bóng nhật thực, chỉ phản chiếu đỏ của máu.", "Càng liều thì càng dễ chạm đáy, hút máu chỉ là đệm cho những lúc căng."],
+ "nguon": {"lo_ren": "cay_cuong_chien_09_a"}
+}

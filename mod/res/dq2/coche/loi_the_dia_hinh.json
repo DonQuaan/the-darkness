@@ -1,0 +1,11 @@
+{
+ "ma": "loi_the_dia_hinh",
+ "cc": "CC-012",
+ "ten": "Lợi thế địa hình",
+ "nhom": "Chiến đấu và trạng thái",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcLoiTheDiaHinh",
+ "so": { "chenh": 1.5, "gay": 1.12, "chiu": 1.08 },
+ "mo_ta": "Đứng cao hơn kẻ địch từ một khối rưỡi thì đánh đau hơn 12 %; bị đánh từ trên cao thì mất thêm 8 % máu.",
+ "cach_choi": "Leo lên bậc, tường thấp hay gò đất trước khi giao chiến, và đừng đứng dưới hố."
+}

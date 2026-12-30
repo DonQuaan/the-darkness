@@ -1,0 +1,37 @@
+{
+ "ma": "y03_4",
+ "ten": "Giếng Vườn Đáy Sâu",
+ "mat_bang": "y03",
+ "bien_the": 4,
+ "vung": "long_dat",
+ "kieu": "lang",
+ "tham_so": {
+  "so_do": "gieng",
+  "so_tang": 3,
+  "lech": 0,
+  "cao_tang": 4
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_long_dat_mam_tinh_the",
+  "q_long_dat_tho_xay_cam",
+  "q_long_dat_hoi_tho_ham"
+ ],
+ "viec": "Xuống đáy giếng nghỉ cho lành vết thương, ghé quầy đổi nguyên liệu hoặc kéo chuông nghe tin đồn.",
+ "su": "Người ta trồng cây lớn nhất ở đáy, nơi nắng chỉ rọi tới lúc giữa trưa. Quanh gốc là những vòng phấn đánh dấu vệt sáng, vòng cuối cùng vẽ dở.",
+ "moc": {
+  "be": [
+   [13, 1, 20],
+   [27, 1, 20]
+  ],
+  "ruong": [
+   [20, 1, 7],
+   [3, 5, 20]
+  ],
+  "cua": [
+   [20, 9, 39]
+  ]
+ },
+ "kich_thuoc": [41, 20, 41],
+ "chim": 8
+}

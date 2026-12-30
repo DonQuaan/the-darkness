@@ -1,0 +1,12 @@
+{
+ "ma": "ph_chan_khong_nghi",
+ "ten": "Chân Không Nghỉ",
+ "kieu": "phuoc",
+ "loai": "the",
+ "luat": "chay",
+ "mo_ta": "Đang chạy nhanh thì bị đánh nhẹ đi 28 %, đi bộ hay đứng lại thì đau thêm 10 %.",
+ "so": {
+  "chiu": 0.72,
+  "dung": 1.1
+ }
+}

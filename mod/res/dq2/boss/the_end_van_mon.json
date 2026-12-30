@@ -1,0 +1,133 @@
+{
+ "ma": "the_end_van_mon",
+ "ten": "Vạn Môn Phu Nhân",
+ "danh_hieu": "Người Dệt Cổng",
+ "hang": "A",
+ "vung": "the_end",
+ "he": "huyet",
+ "than": "illusioner",
+ "kieu": "BO",
+ "chi_so": {"mau": 2410, "giap": 13, "chem": 10, "chem_phep": false, "toc_do": 0.27, "co": 3.6, "so_gd": 3, "nghi": 46},
+ "nhip": "du_kich",
+ "rgb": "E38FB4",
+ "thanh": "PINK",
+ "mac": {
+  "HEAD": {"mon": "leather_helmet", "nhuom": "F8D9E6", "vien": ["quartz", "silence"]},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "FFFFFF", "vien": ["amethyst", "flow"]},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "F8D9E6"},
+  "FEET": {"mon": "leather_boots", "nhuom": "FFFFFF"},
+  "MAINHAND": {"mon": "end_rod"}
+ },
+ "trang_suc": [
+  {"khoi": "white_stained_glass", "lech": 3.4, "cao": -1.2, "co": 1.3},
+  {"khoi": "light_blue_stained_glass", "lech": 3.4, "cao": -2.6, "co": 1.3},
+  {"khoi": "pink_stained_glass", "lech": 3.4, "cao": -1.2, "co": 1.3},
+  {"khoi": "purple_stained_glass", "lech": 3.4, "cao": -2.6, "co": 1.3},
+  {"khoi": "white_wool", "lech": 1.1, "cao": -5.2, "co": 1.1},
+  {"khoi": "pink_wool", "lech": 1.1, "cao": -5.4, "co": 1.1}
+ ],
+ "chieu": [
+  {
+   "ten": "Kim Dệt",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"so": 8, "cach": 2.5, "ban_kinh": 1.8, "cach_tick": 3, "hang": 5},
+   "bao": 26,
+   "dau_hieu": "năm đường vòng tròn nối nhau toả từ gấu váy, vòng gần bà nổ trước"
+  },
+  {
+   "ten": "Dệt Cổng",
+   "modun": "hien_sau_lung",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"lan": 2, "tam": 3.5},
+   "bao": 30,
+   "dau_hieu": "bà tan vào khói, một vệt khói lướt tới đậu ngay sau lưng một người rồi bà hiện ra ở đó"
+  },
+  {
+   "ten": "Chỉ Căng",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"so": 2, "dai": 26, "rong": 1.1, "xoe": 60},
+   "bao": 34,
+   "dau_hieu": "hai sợi sáng căng thẳng từ tay áo bà, một sợi chĩa đúng vào người bị chọn"
+  },
+  {
+   "ten": "Thu Chỉ",
+   "ghep": ["hut", "xich_keo"],
+   "cach_tick": 60,
+   "chu_ky": true,
+   "gd": 1,
+   "di": false,
+   "st": 14,
+   "dau_hieu": "một vòng hút kéo mọi người về gấu váy rồi nổ ở đó, kế đó một sợi đỏ vươn tới người đứng xa nhất, chém giữa dây là đứt"
+  },
+  {
+   "ten": "Hất Ngược",
+   "modun": "trong_luc",
+   "gd": 2,
+   "di": false,
+   "st": 9,
+   "so": {"ban_kinh": 3.5, "lau": 60, "nang": 1},
+   "bao": 34,
+   "dau_hieu": "ba vòng xanh nhạt mở gần một người, mũi tên hạt trong vòng chạy ngược lên trời"
+  },
+  {
+   "ten": "Khâu Đôi",
+   "modun": "bom_gan",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"ban_kinh": 5, "so": 2},
+   "bao": 60,
+   "dau_hieu": "một nút chỉ nổ (khối thuốc nổ) treo trên đầu người bị chọn, vòng tròn mở quanh chân và số giây đếm lùi"
+  },
+  {
+   "ten": "Rèm Nghìn Cổng",
+   "modun": "doi_o",
+   "gd": 3,
+   "di": false,
+   "st": 11,
+   "so": {"o": 5, "dot": 3, "sang": 0.3},
+   "bao": 46,
+   "dau_hieu": "sàn dệt thành lưới ô như tấm rèm, ô sáng xanh là cửa mở, ô viền đỏ sẽ sập"
+  },
+  {
+   "ten": "Một Người Nhiều Bóng",
+   "ghep": ["phan_than", "tia_thang"],
+   "cach_tick": 100,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 14.5,
+   "dau_hieu": "bà tách thành nhiều bóng xoay vòng rồi đứng lại, chỉ bà thật còn mang vầng kính; lát sau vạch sáng toả ra từ bà thật"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "dut_xich",
+   "so": {"so": 4, "mau": 4, "choang": 90},
+   "loi": "Sang giai đoạn hai, xích buộc bà vào bốn cột mờ, còn xích thì bà còn hồi. Chém mắt sáng giữa mỗi sợi!"
+  }
+ ],
+ "luat_san": [{"ma": "hai_tang", "so": {"cao": 4, "be": 5}}],
+ "loi": {
+  "ra_mat": [
+   "Vào cửa nào cũng được. Cửa nào cũng đã buộc nút.",
+   "Phu nhân đếm chỉ rồi. Mỗi sợi một người, không thừa sợi nào.",
+   "Khẽ thôi. Vội bước là rối, mà rối thì phu nhân phải cắt."
+  ],
+  "doi_pha": ["Trời cũng chỉ là tấm vải. Phu nhân cắt làm bốn, chọn lấy một mảnh.", "Các ngươi tìm phu nhân ở cửa nào? Cửa ấy vừa đóng."],
+  "thua": ["Gỡ được một nút thôi. Sợi chỉ vẫn buộc ở chân các ngươi.", "Kim gãy rồi... Khép cửa giúp phu nhân, gió lùa."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Nút Chỉ Cổng Đỏ",
+ "y_tuong": "Phu nhân lụa trắng giữa những vầng kính rỗng, đi lối tắt sau làn khói chứ không bằng chân. Người chơi học nhìn vệt khói để biết bà sẽ hiện ở đâu, mang nút chỉ đi cho đúng chỗ, và chém đứt xích thay vì đuổi theo váy bà.",
+ "noi_gap": "Sân boss vùng Hư Vô: đốt đủ bốn bệ lửa, tới lượt thì phu nhân bước ra",
+ "meo": "Khói đậu sau lưng thì chạy vòng qua bà; bị đội nút chỉ thì rời bạn hoặc tới sát bà mà trả; xích hiện ra thì dồn vào chém."
+}

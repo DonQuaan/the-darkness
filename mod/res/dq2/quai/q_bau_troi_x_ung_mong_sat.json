@@ -1,0 +1,18 @@
+{
+ "ma": "q_bau_troi_x_ung_mong_sat",
+ "ten": "Ưng Già Móng Sắt",
+ "loai": "tinh_anh",
+ "vung": "bau_troi",
+ "he": "huyet",
+ "than": "phantom",
+ "chi_so": {"mau": 90, "danh": 10, "danh_phep": false, "toc": 1.1, "co": 1.8},
+ "net": [{"ma": "lao_toi", "so": {"tam": 13, "luc": 1.3, "nhip": 100}}, {"ma": "day_lui", "so": {"luc": 1.3, "nhip": 100}}, {"ma": "hut_mau", "so": {"phan": 0.5}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Móng Ưng Gỉ", "Lông Cánh Đầu Đàn"],
+ "y_tuong": "Nó khựng lại lấy đà rồi bổ nhào, cú móng hất bạn văng xa và nuôi lại máu cho nó, nên hãy tránh xa mép vực và đỡ khiên đúng nhịp.",
+ "diem_yeu": "Lúc khựng lấy đà là lúc bắn tên trúng nhất.",
+ "noi_gap": "Đỉnh núi chót vót có nhiều xương thú"
+}

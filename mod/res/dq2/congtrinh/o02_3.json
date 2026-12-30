@@ -1,0 +1,42 @@
+{
+ "ma": "o02_3",
+ "ten": "Cổ Thụ Đeo Kén",
+ "mat_bang": "o02",
+ "bien_the": 3,
+ "vung": "rung_dam",
+ "kieu": "o_quai",
+ "tham_so": {
+  "bo_cuc": "cay",
+  "so_tru": 1,
+  "so_ken": 9,
+  "cao_tru": 36,
+  "ban_kinh": 18,
+  "so_be": 3,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_rung_dam_bong_treo_canh",
+  "q_rung_dam_cua_gong",
+  "q_rung_dam_nau_nam",
+  "q_rung_dam_re_nga_chan"
+ ],
+ "viec": "Đứng vững qua ba lượt quái từ các cành đổ xuống, lượt cuối có con đầu đàn; dọn sạch là lấy được phần thưởng dưới gốc.",
+ "su": "Người giữ rừng treo nôi lên cành cho con khỏi ngập. Nước đã rút từ lâu, nôi vẫn đung đưa và cành nào cũng nặng hơn trước.",
+ "moc": {
+  "be": [
+   [21, 2, 28],
+   [16, 2, 12],
+   [30, 2, 16]
+  ],
+  "ruong": [
+   [21, 22, 39],
+   [29, 2, 25]
+  ],
+  "cua": [
+   [21, 2, 42]
+  ]
+ },
+ "kich_thuoc": [43, 43, 43],
+ "chim": 1
+}

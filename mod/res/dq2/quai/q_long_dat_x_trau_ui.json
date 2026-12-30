@@ -1,0 +1,17 @@
+{
+ "ma": "q_long_dat_x_trau_ui",
+ "ten": "Trâu Ủi Đất Ngầm",
+ "loai": "tinh_anh",
+ "vung": "long_dat",
+ "he": "gai",
+ "than": "ravager",
+ "chi_so": {"mau": 80, "danh": 10, "danh_phep": false, "toc": 0.95, "co": 1.05},
+ "net": [{"ma": "don_tho", "so": {"nhip": 220, "tam": 9}}, {"ma": "giap_truoc", "so": {"chiu": 0.25, "goc": 60}}, {"ma": "day_lui", "so": {"luc": 1.2, "nhip": 90}}],
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Sừng Mòn Đá", "Da Lấm Đất"],
+ "y_tuong": "Nó chui xuống đất rồi trồi lên sát bên và hất người đi xa, nên đừng đứng cạnh vực hay dung nham, trồi lên thì vòng ra sau mà đánh.",
+ "diem_yeu": "Đầu cứng, hông và mông thì mềm; đứng tựa lưng vào vách xa mép vực để cú húc không đưa mình đi đâu được.",
+ "noi_gap": "Hang rộng nền đất, gần các hố sâu."
+}

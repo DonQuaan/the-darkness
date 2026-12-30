@@ -1,0 +1,18 @@
+{
+ "ma": "q_nghia_dia_trap_khoi",
+ "ten": "Lính Ôm Tráp Khói",
+ "loai": "thu_dich",
+ "vung": "nghia_dia",
+ "he": "loi",
+ "than": "creeper",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 1.18, "co": 0.9},
+ "net": [{"ma": "lao_toi", "so": {"tam": 10, "luc": 1.1, "nhip": 100}}, {"ma": "no_khi_chet", "so": {"ban_kinh": 3, "st": 8, "cho": 24}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Diêm Quân Dụng", "Mảnh Tráp Cháy"],
+ "y_tuong": "Nó lao thẳng vào người chơi, và khi chết thì nhấp nháy rồi nổ ngay tại chỗ nó ngã. Hạ nó sát đường đi là tự chịu nổ, nên hãy hạ nó từ xa hoặc để nó chết xa lối mình đi.",
+ "diem_yeu": "Chết ở xa thì không gây hại, nên hạ từ xa là an toàn.",
+ "noi_gap": "Đi kèm các toán lính đêm gần kho quân cũ"
+}

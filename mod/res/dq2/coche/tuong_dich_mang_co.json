@@ -1,0 +1,12 @@
+{
+ "ma": "tuong_dich_mang_co",
+ "cc": "CC-092",
+ "ten": "Tướng địch mang cờ",
+ "nhom": "Raid và phòng thủ căn cứ",
+ "loai": "luat_moi",
+ "trong_he": "raid2",
+ "tep": "mod/src/dq2raid/TuongDich.java",
+ "so": {},
+ "mo_ta": "Từ đợt 2, mỗi đợt có một tướng mang cờ to hơn và máu gấp ba. Tướng còn sống thì cả đợt chịu một luật riêng.",
+ "cach_choi": "Tìm con mang cờ trên đầu, đọc luật hiện trong khung chat, làm theo cách đối phó, rồi hạ tướng để cờ đổ và cả bầy khựng lại 2 giây. Riêng chiến dịch Săn Tướng Ẩn chỉ có tướng mang cờ ở đợt cuối."
+}

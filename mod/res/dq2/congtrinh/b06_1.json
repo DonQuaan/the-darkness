@@ -1,0 +1,36 @@
+{
+ "ma": "b06_1",
+ "ten": "Lò Gốm Cát Một Lối",
+ "mat_bang": "b06",
+ "bien_the": 1,
+ "vung": "sa_mac",
+ "kieu": "hiem",
+ "tham_so": {
+  "dang": "non",
+  "cau": 1,
+  "vanh": "kin",
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_sa_mac_binh_dat_nung",
+  "q_sa_mac_noi_chop",
+  "q_sa_mac_keo_linh_xa"
+ ],
+ "viec": "Vào phòng vòng cạnh lõi lò: giữ vòng sáng đủ chín mươi giây, hoặc cầm ấn cũ chạy ra cửa trong sáu mươi giây; máng rót phía tây là đường thoát hẹp nếu cầu chính bị chặn.",
+ "su": "Mẻ gốm cuối còn nguyên trên giá, chưa ai gỡ ra khỏi khuôn. Cạnh cửa lò, một đôi găng da đã cứng lại trong dáng đang nắm.",
+ "moc": {
+  "be": [
+   [25, 2, 19]
+  ],
+  "ruong": [
+   [22, 2, 14],
+   [30, 2, 22]
+  ],
+  "cua": [
+   [22, 2, 44]
+  ]
+ },
+ "kich_thuoc": [45, 36, 45],
+ "chim": 1
+}

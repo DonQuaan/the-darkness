@@ -1,0 +1,43 @@
+{
+ "ma": "n02_3",
+ "ten": "Khoé Mắt Cát Lở",
+ "mat_bang": "n02",
+ "bien_the": 3,
+ "vung": "sa_mac",
+ "kieu": "hiem",
+ "tham_so": {
+  "dang": "hanh_nhan",
+  "mi": "go",
+  "ban_kinh": 18,
+  "rong": 10,
+  "lech": 0,
+  "sau": 9,
+  "vong": 0.83,
+  "cao_mi": 9,
+  "khep": 0.45,
+  "so_be": 1,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_sa_mac_nguoi_nam_cat",
+  "q_sa_mac_nhen_bay_cat",
+  "q_sa_mac_vong_khat"
+ ],
+ "viec": "Giữ vòng sáng giữa lòng mắt đủ chín mươi giây trong lúc bầy sống dưới cát kéo tới, hoặc cầm ấn cũ chạy ra cửa trong sáu mươi giây; hốc chân vách che được lưng.",
+ "su": "Vò nước úp ngược dưới hốc vẫn còn vạch chia ngày. Vạch cuối cùng kéo dài quá tay, rạch thẳng ra mép vò.",
+ "moc": {
+  "be": [
+   [22, 1, 18]
+  ],
+  "ruong": [
+   [13, 1, 7],
+   [2, 1, 20]
+  ],
+  "cua": [
+   [22, 10, 32]
+  ]
+ },
+ "kich_thuoc": [45, 26, 33],
+ "chim": 9
+}

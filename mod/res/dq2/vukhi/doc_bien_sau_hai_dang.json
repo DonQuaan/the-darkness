@@ -1,0 +1,18 @@
+{
+ "ma": "doc_bien_sau_hai_dang",
+ "ten": "Cung Kính Hải Đăng",
+ "loai": "doc",
+ "vai": "tien_thu",
+ "bac": 8,
+ "nhanh": "",
+ "he": "quang",
+ "nen": "bow",
+ "hinh": "",
+ "danh": 25.6,
+ "toc": 1.0,
+ "tam": 0.0,
+ "giap": 0,
+ "dong": [{"ma": "soi_sang", "so": {"he": 0.25, "lau": 100}}, {"ma": "day_set", "so": {"so": 2, "he": 0.4, "tam": 7, "nhip": 30}}],
+ "mo_ta": ["Trúng tên là trúng luồng đèn: con đó lộ hình và cả đội đánh nó đau hơn.", "Ánh sáng dội qua gương, hắt sang hai con đứng quanh."],
+ "nguon": {"boss": "bien_sau_hai_dang"}
+}

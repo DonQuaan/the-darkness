@@ -1,0 +1,120 @@
+{
+ "ma": "bien_sau_ngan_dong",
+ "ten": "Mẹ Ngàn Dòng",
+ "danh_hieu": "Người Dẫn Hải Lưu",
+ "hang": "S",
+ "vung": "bien_sau",
+ "he": "trieu",
+ "than": "elder_guardian",
+ "kieu": "BOI",
+ "chi_so": {"mau": 2410, "giap": 12, "chem": 12, "chem_phep": false, "toc_do": 0.27, "co": 2.3, "so_gd": 3, "nghi": 56},
+ "nhip": "doi_pha",
+ "rgb": "1DE9B6",
+ "thanh": "BLUE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "sea_lantern", "lech": 2.6, "cao": -1.6, "co": 0.6},
+  {"khoi": "dark_prismarine", "lech": 2.6, "cao": -3.0, "co": 0.75},
+  {"khoi": "sea_lantern", "lech": 2.6, "cao": -1.6, "co": 0.6},
+  {"khoi": "prismarine_bricks", "lech": 2.6, "cao": -3.0, "co": 0.75}
+ ],
+ "chieu": [
+  {
+   "ten": "Dòng Đảo Chiều",
+   "modun": "trong_luc",
+   "gd": 1,
+   "di": true,
+   "st": 9,
+   "so": {"ban_kinh": 4.5, "lau": 70, "nang": 0},
+   "dau_hieu": "Ba vòng nước xoáy ngược hiện dưới chân, bọt khí bị hút xuống đáy"
+  },
+  {
+   "ten": "Ánh Mắt Đuổi Đáy",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": false,
+   "st": 8,
+   "so": {"so": 3, "toc": 0.3, "song": 110},
+   "dau_hieu": "Con mắt độc sáng dần rồi nhả ra mấy đốm sáng trôi bám theo người"
+  },
+  {
+   "ten": "Bọt Xoáy Quấn Người",
+   "modun": "bom_gan",
+   "gd": 1,
+   "di": false,
+   "st": 12.5,
+   "so": {"ban_kinh": 5, "so": 2},
+   "dau_hieu": "Khối bọt xoáy bám lên người bị chọn, vòng lớn và số giây đếm lùi hiện ra"
+  },
+  {
+   "ten": "Đàn Con Đáy Đền",
+   "modun": "goi_linh",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "song": 500, "khien": 0},
+   "dau_hieu": "Bọt nước sủi thành từng đám quanh bà, lính đáy biển trồi ra theo dòng"
+  },
+  {
+   "ten": "Vây Quạt Cầu Nước",
+   "modun": "tra_dan",
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "so": {"so": 2, "toc": 0.45, "mau_boss": 0.02},
+   "dau_hieu": "Thân nghiêng hẳn sang bên, vây xoè rộng quạt ra quả cầu nước sáng trôi chậm"
+  },
+  {
+   "ten": "Sóng Nén Đáy",
+   "modun": "tia_thang",
+   "gd": 2,
+   "di": true,
+   "st": 12,
+   "so": {"so": 5, "dai": 22, "rong": 1.1, "xoe": 36},
+   "dau_hieu": "Cát dưới đáy lún xuống thành mấy vệt thẳng toả ra từ bụng bà"
+  },
+  {
+   "ten": "Bọt Nổ Phụt Cát",
+   "ghep": ["vong_no", "hang_no"],
+   "cach_tick": 30,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 10,
+   "dau_hieu": "Vòng bọt khép dần dưới chân từng người, rồi cát phụt thành hàng chạy từ bà ra"
+  },
+  {
+   "ten": "Ấn Ngàn Dòng",
+   "modun": "ky_bien_sau_ngan_dong",
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 12.5,
+   "so": {"nhip": 56, "r": 6, "luc": 0.45},
+   "dau_hieu": "Ba vây đá trồi lên quanh bà, ba dòng sáng chảy cuốn người như băng chuyền"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "khac_he",
+   "so": {"st": 0.045, "han": 300, "choang": 80},
+   "loi": "Bà khoác áo sáng thì đánh bằng món hệ Lôi; không có thì cầm món không hệ, đang lặn xuống mà chém."
+  },
+  {"ma": "tra_dan_du", "so": {"so": 3, "choang": 80}, "loi": "Đánh trả đủ ba quả cầu nước về phía bà là bà loạng choạng, xông vào ngay."}
+ ],
+ "luat_san": [{"ma": "den_giu_sang", "so": {"so": 4, "ban_kinh": 3}}, {"ma": "cay_hoi", "so": {"so": 2, "hoi": 0.5}}],
+ "loi": {
+  "ra_mat": [
+   "Mọi dòng nước đều về với ta. Ngươi cũng đang trôi về đây.",
+   "Ta đã dẫn ngàn đàn cá qua đền này. Ngươi là con lạc lối nhất.",
+   "Nín thở đi, khách nhỏ. Ở dưới này lời nào nói ra cũng thành bọt."
+  ],
+  "doi_pha": ["Đàn con của ta, quẫy đuôi lên! Đuổi khách ra khỏi dòng của mẹ.", "Đến lượt biển tự chảy. Đứng đâu cũng là giữa hải lưu."],
+  "thua": ["Nước rẽ lối khác rồi. Ta theo không kịp nữa.", "Dẫn lũ cá nhỏ về giùm ta. Chúng chưa thuộc đường đâu."]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Vây Đá Hải Lưu",
+ "y_tuong": "Đáy đền có những dòng hải lưu chảy như băng chuyền; người chơi rời dòng trước lúc xiết, xoay vây đá nối các dòng thành vòng kín để cuốn chính bà.",
+ "noi_gap": "Chuỗi Liên trảm ba chúa trong Sổ Thắp Đêm, lượt nào bốc trúng nó thì nó ra",
+ "meo": "Rời vệt sáng trước khi nước xiết, đánh vây cho ba dòng nối thành vòng kín, đánh trả cầu nước; chém tay thì gai bà châm lại."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_x_tay_kiem",
+ "ten": "Tay Kiếm Quên Tên",
+ "loai": "tinh_anh",
+ "vung": "phe_tich",
+ "he": "huyet",
+ "than": "zombie",
+ "chi_so": {"mau": 70, "danh": 8, "danh_phep": false, "toc": 1.15, "co": 1.15},
+ "net": [{"ma": "tang_hinh", "so": {"lau": 60, "nhip": 200}}, {"ma": "lao_toi", "so": {"tam": 9, "luc": 1.1, "nhip": 110}}, {"ma": "hut_mau", "so": {"phan": 0.6}}],
+ "mac": {"MAINHAND": {"mon": "iron_sword"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "3B3B45"}},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Chuôi Kiếm Gãy", "Khăn Quàng Sờn"],
+ "y_tuong": "Hắn mờ đi, lao vào và hút máu từ mỗi nhát chém trúng, đổi đòn với hắn là thiệt, phải giơ khiên đỡ cú lao rồi mới phản công.",
+ "diem_yeu": "Không cắt trúng ai thì hắn không hồi được chút máu nào.",
+ "noi_gap": "Võ trường cũ cỏ mọc, ban đêm"
+}

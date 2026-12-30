@@ -1,0 +1,18 @@
+{
+ "ma": "cay_anh_sat_10_a",
+ "ten": "Liễu Kiếm Nhật Thực",
+ "loai": "cay",
+ "vai": "anh_sat",
+ "bac": 10,
+ "nhanh": "a",
+ "he": "tich",
+ "nen": "netherite_sword",
+ "hinh": "runeforged:obsidian_dagger",
+ "danh": 20.8,
+ "toc": 1.6,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dam_lung", "so": {"he": 0.761}}, {"ma": "gai_chong", "so": {"chong": 8, "he": 0.112, "lau": 126}}],
+ "mo_ta": ["Kiếm đen nhật thực hút hết ánh sáng quanh lưỡi, quái đứng gần thấy lạnh ngắt."],
+ "nguon": {"lo_ren": "cay_anh_sat_09_a"}
+}

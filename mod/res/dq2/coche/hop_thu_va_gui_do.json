@@ -1,0 +1,16 @@
+{
+ "ma": "hop_thu_va_gui_do",
+ "cc": "CC-163",
+ "ten": "Hộp thư và gửi đồ",
+ "nhom": "Đồng đội và hội nhóm",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcHopThuVaGuiDo",
+ "so": {
+  "dai_loi": 80,
+  "toi_da_thu": 20,
+  "tran_gio": 10,
+  "gan": 16
+ },
+ "mo_ta": "Gửi món đang cầm kèm lời nhắn cho người đang vắng; họ về đứng gần giường rồi mở hộp thư trong Sổ Thắp Đêm để lấy.",
+ "cach_choi": "Cầm món cần gửi, gõ /guithu Tên lời nhắn hoặc bấm tên người ấy ở trang Hộp thư. Muốn lấy thư thì về gần giường của mình rồi bấm Nhận thư."
+}

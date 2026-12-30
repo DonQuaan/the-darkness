@@ -1,0 +1,19 @@
+{
+ "ma": "thien_tai_theo_vung",
+ "cc": "CC-099",
+ "ten": "Thiên tai theo vùng",
+ "nhom": "Thế giới và thời tiết",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcThienTaiTheoVung",
+ "so": {
+  "cach_tick": 48000,
+  "bao_truoc_tick": 600,
+  "dai_tick": 2400,
+  "ban_kinh": 48,
+  "moi_mon": 3,
+  "tran_gio": 4,
+  "quai_toi_da": 6
+ },
+ "mo_ta": "Lâu lâu vùng quanh một người chơi chịu địa chấn hay mưa tro trong 2 phút, báo trước 30 giây, không sửa khối. Hạ quái tai ương được Than Hồn, tối đa 4 mỗi giờ chơi.",
+ "cach_choi": "Ở lại trong 48 khối quanh tâm nạn và hạ quái tai ương, cứ 3 con được một Than Hồn. Địa chấn thì giữ Shift khi được báo, mưa tro thì đội mũ. Rời đi cũng không mất gì."
+}

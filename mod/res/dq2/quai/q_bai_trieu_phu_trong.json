@@ -1,0 +1,18 @@
+{
+ "ma": "q_bai_trieu_phu_trong",
+ "ten": "Phu Trống Ngập",
+ "loai": "thu_dich",
+ "vung": "bai_trieu",
+ "he": "loi",
+ "than": "husk",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 0.97, "co": 0.9},
+ "net": [{"ma": "goi_bay", "so": {"so": 2, "nhip": 400, "mau": 0.5}}, {"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "B89A62"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "A38B5A"}},
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Da Trống Cũ", "Dùi Trống Đen"],
+ "y_tuong": "Khi máu xuống thấp nó gọi thêm viện binh, và luôn giữ khoảng cách để không ai áp sát được. Phải dồn nó vào góc hoặc đánh trúng nó trước khi kịp gọi bầy.",
+ "diem_yeu": "Nó lùi khi bị áp sát, nên muốn đánh trúng phải dồn nó vào góc.",
+ "noi_gap": "Trên các ụ đất cao giữa bãi, ban đêm."
+}

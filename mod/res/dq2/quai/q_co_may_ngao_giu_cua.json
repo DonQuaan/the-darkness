@@ -1,0 +1,18 @@
+{
+ "ma": "q_co_may_ngao_giu_cua",
+ "ten": "Ngao Đá Giữ Cửa",
+ "loai": "trung_lap",
+ "vung": "co_may",
+ "he": "gai",
+ "than": "wolf",
+ "chi_so": {"mau": 30, "danh": 5, "danh_phep": false, "toc": 0.97, "co": 1.06},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 10, "hoi": 0.02}}, {"ma": "day_lui", "so": {"luc": 0.9, "nhip": 80}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Nanh Đá"],
+ "y_tuong": "Nó canh đúng một chỗ trước cửa đền. Để yên thì qua được, đã đánh thì nó hất bạn lùi xa, đừng để nó dồn mình vào góc.",
+ "diem_yeu": "Lúc đổi hướng nó chậm, đánh được ngay khi nó vừa quay đầu.",
+ "noi_gap": "Trước cửa đền cổ, từng đôi một"
+}

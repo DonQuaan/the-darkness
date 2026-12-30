@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hiep_si_07_a",
+ "ten": "Thệ Kiếm Hồn Hoả",
+ "loai": "cay",
+ "vai": "hiep_si",
+ "bac": 7,
+ "nhanh": "a",
+ "he": "quang",
+ "nen": "netherite_sword",
+ "hinh": "weaponsexpanded:netherite_longsword",
+ "danh": 14.2,
+ "toc": 1.6,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "the_thu", "so": {"cua": 13, "he": 1.689, "hoi": 103}}, {"ma": "soi_sang", "so": {"he": 0.257, "lau": 133}}],
+ "mo_ta": ["Netherite cháy âm ỉ, lưỡi kiếm thề trước đồng đội rồi mới vung.", "Mục tiêu bị soi thì cả đội đánh mạnh hơn, nên dồn đòn vào nó."],
+ "nguon": {"lo_ren": "cay_hiep_si_06"}
+}

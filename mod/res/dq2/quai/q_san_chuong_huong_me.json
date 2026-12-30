@@ -1,0 +1,18 @@
+{
+ "ma": "q_san_chuong_huong_me",
+ "ten": "Kẻ Đốt Hương Mê",
+ "loai": "thu_dich",
+ "vung": "san_chuong",
+ "he": "loi",
+ "than": "witch",
+ "chi_so": {"mau": 34, "danh": 6, "danh_phep": true, "toc": 1.18, "co": 1.06},
+ "net": [{"ma": "de_vung", "so": {"ban_kinh": 2, "st": 2, "lau": 80}}, {"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "4B2E6B"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "5B3A7A"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Bột Hương Tro", "Lư Sành Nứt"],
+ "y_tuong": "Nó giữ khoảng cách và để lại vũng hại theo hệ dưới chân khi đi qua, nên người chơi đứng trong vũng phải lùi ra. Áp sát lúc nó chưa kịp để lại vũng mới là cách đánh chắc.",
+ "diem_yeu": "Vũng nó để lại tan nhanh, đứng ngoài đợi tan rồi vào đánh; nó lùi xa nên đừng đuổi sâu.",
+ "noi_gap": "Sân Chuông, đi sau thủ lĩnh quân đoàn"
+}

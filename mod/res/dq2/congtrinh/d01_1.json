@@ -1,0 +1,42 @@
+{
+ "ma": "d01_1",
+ "ten": "Vòng Cát Đếm Giờ",
+ "mat_bang": "d01",
+ "bien_the": 1,
+ "vung": "sa_mac",
+ "kieu": "di_tich",
+ "tham_so": {
+  "so_do": "tron",
+  "vong": 2,
+  "tru": 16,
+  "do": [2, 3, 9, 13],
+  "ban_kinh": 18,
+  "cao": 9,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_sa_mac_doc_bia",
+  "q_sa_mac_tu_te_mat_troi_tat",
+  "q_sa_mac_nguoi_nam_cat",
+  "q_sa_mac_noi_chop"
+ ],
+ "viec": "Thắp đúng thứ tự các ngọn đèn quanh lòng vòng. Ngọn đang sáng sẽ chỉ chỗ ngọn kế, thắp sai thì tắt cả và phải làm lại.",
+ "su": "Dưới chân móng ngựa còn bốn đế đèn đóng muội, cạnh đó là một chiếc muôi dầu đã khô. Người để lại nó chỉ châm ngọn sau khi nhìn theo ánh ngọn trước, chưa bao giờ châm theo vị trí gần nhất.",
+ "moc": {
+  "be": [
+   [26, 1, 26],
+   [18, 1, 26],
+   [18, 1, 18],
+   [26, 1, 18]
+  ],
+  "ruong": [
+   [22, 1, 8],
+   [9, 1, 25]
+  ],
+  "cua": [
+   [22, 1, 44]
+  ]
+ },
+ "kich_thuoc": [45, 20, 45]
+}

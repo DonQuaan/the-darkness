@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_lua_tuyet_cong_hang",
+ "ten": "Lừa Tuyết Cõng Hàng",
+ "loai": "hien",
+ "vung": "nui_bang",
+ "he": "gai",
+ "than": "llama",
+ "chi_so": {"mau": 14, "danh": 0, "danh_phep": false, "toc": 0.97, "co": 0.9},
+ "net": [{"ma": "theo_dan", "so": {"ban_kinh": 8, "gay": 0.03}}, {"ma": "nem_vat", "so": {"tam": 8, "st": 3, "nhip": 140}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Len Núi"],
+ "y_tuong": "Lừa tuyết hay đi thành đàn. Bị đánh thì nó nhổ đạn tuyết trả lại theo đường cong, thấy vòng đánh dấu thì bước ra.",
+ "diem_yeu": "Máu ít và chỉ đánh trả khi bị đánh, để yên thì nó vô hại.",
+ "noi_gap": "Thung lũng khuất gió dưới chân đỉnh tuyết."
+}

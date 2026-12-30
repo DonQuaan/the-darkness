@@ -1,0 +1,39 @@
+{
+ "ma": "t07_3",
+ "ten": "Cầu Tàu Than Đỏ",
+ "mat_bang": "t07",
+ "bien_the": 3,
+ "vung": "nether",
+ "kieu": "o_quai",
+ "tham_so": {
+  "so_do": "F",
+  "kho": 2,
+  "cao_san": 4,
+  "cao_thap": 22
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nether_tro_bay_sat",
+  "q_nether_linh_canh_tro",
+  "q_nether_cung_xuong_lam",
+  "q_nether_lon_an_nam"
+ ],
+ "viec": "Đánh bại ba lượt quái trên cầu than giữa dòng đá nóng, lượt cuối đi kèm một kẻ tinh anh.",
+ "su": "Dưới chòi canh có chiếc ghế kê quay về phía cửa sông lửa. Người canh để lại đôi găng cháy xém và một đống vỏ hạt còn chưa quét.",
+ "moc": {
+  "be": [
+   [7, 5, 13],
+   [24, 5, 13],
+   [20, 5, 26]
+  ],
+  "ruong": [
+   [41, 5, 12],
+   [35, 5, 26],
+   [2, 5, 2]
+  ],
+  "cua": [
+   [6, 1, 45]
+  ]
+ },
+ "kich_thuoc": [44, 34, 46]
+}

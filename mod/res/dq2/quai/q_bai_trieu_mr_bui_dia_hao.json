@@ -1,0 +1,18 @@
+{
+ "ma": "q_bai_trieu_mr_bui_dia_hao",
+ "ten": "Búi Đỉa Hào Nước",
+ "loai": "thu_dich",
+ "vung": "bai_trieu",
+ "he": "huyet",
+ "than": "slime",
+ "chi_so": {"mau": 36, "danh": 5, "danh_phep": false, "toc": 1.0, "co": 1.15},
+ "net": [{"ma": "hut_mau", "so": {"phan": 0.8}}, {"ma": "phan_than", "so": {"so": 2, "mau": 0.3}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Giác Đỉa Khô", "Nhớt Hào Đỏ"],
+ "y_tuong": "Chạm được vào bạn là nó liền máu, mất nửa máu thì phồng lên rồi tách ra hai búi con cũng biết hút. Giữ nó ngoài tầm chạm bằng khiên hay cung, để dành đòn nặng cho lúc nó phồng.",
+ "diem_yeu": "Đòn bị khiên chặn thì nó không hút được giọt nào. Kết liễu nó lúc còn đang phồng thì không có búi con biết hút, chỉ văng ra mấy cục nhầy thường.",
+ "noi_gap": "Hào nước tù dưới chân tường thành."
+}

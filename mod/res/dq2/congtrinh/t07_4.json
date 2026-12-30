@@ -1,0 +1,41 @@
+{
+ "ma": "t07_4",
+ "ten": "Bến Trống Khua",
+ "mat_bang": "t07",
+ "bien_the": 4,
+ "vung": "san_chuong",
+ "kieu": "o_quai",
+ "tham_so": {
+  "so_do": "U",
+  "kho": 4,
+  "cao_san": 3,
+  "cao_thap": 16
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_san_chuong_cam_co_tu",
+  "q_san_chuong_cao_cong_lua",
+  "q_san_chuong_vach_cua",
+  "q_san_chuong_doi_phao_hieu"
+ ],
+ "viec": "Đẩy lui ba lượt quân tràn vào vũng đậu thuyền, hạ tinh anh cầm đầu để yên bến.",
+ "su": "Trống treo trên cổng bến đã thủng một mặt. Trong khoang thuyền còn bốn chén rượu rót đầy, không chén nào bị uống.",
+ "moc": {
+  "be": [
+   [10, 5, 14],
+   [36, 5, 14],
+   [17, 5, 32]
+  ],
+  "ruong": [
+   [3, 5, 7],
+   [43, 5, 7],
+   [3, 5, 20],
+   [25, 5, 13]
+  ],
+  "cua": [
+   [23, 2, 39]
+  ]
+ },
+ "kich_thuoc": [47, 22, 40],
+ "chim": 1
+}

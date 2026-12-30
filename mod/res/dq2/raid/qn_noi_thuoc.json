@@ -1,0 +1,10 @@
+{
+ "ma": "qn_noi_thuoc",
+ "ten": "Nồi thuốc cả đội",
+ "kieu": "quan_nhu",
+ "nhom": "tran",
+ "tran": "thuoc",
+ "bieu_tuong": "minecraft:cauldron",
+ "mo_ta": "Mở giữa trận là ai trong sân cũng hồi 6 tim và tự lành thêm 8 giây. Để dành cho lúc cả đội cùng đuối, khỏi phải lùi ra ăn giữa đợt.",
+ "so": {"gia": 45, "tran_ngay": 2, "mau": 12, "giay": 8}
+}

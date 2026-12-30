@@ -1,0 +1,40 @@
+{
+ "ma": "t07_2",
+ "ten": "Bến Cần Trục Gỉ",
+ "mat_bang": "t07",
+ "bien_the": 2,
+ "vung": "co_may",
+ "kieu": "o_quai",
+ "tham_so": {
+  "so_do": "L",
+  "kho": 3,
+  "cao_san": 3,
+  "cao_thap": 25
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_co_may_moc_xich",
+  "q_co_may_dinh_oc",
+  "q_co_may_tho_han",
+  "q_co_may_nhen_thoi"
+ ],
+ "viec": "Giữ cầu cảng dưới cần trục qua ba lượt máy lính tràn tới, hạ con tinh anh ở lượt sau cùng.",
+ "su": "Kiện hàng vẫn đung đưa trên sợi xích, chưa ai kịp hạ xuống. Sổ kho bỏ ngỏ giữa chừng một con số, cạnh đó là chiếc móc sắt mòn tay cầm.",
+ "moc": {
+  "be": [
+   [6, 5, 27],
+   [8, 5, 7],
+   [31, 5, 5]
+  ],
+  "ruong": [
+   [16, 5, 15],
+   [26, 5, 15],
+   [38, 5, 15]
+  ],
+  "cua": [
+   [6, 2, 41]
+  ]
+ },
+ "kich_thuoc": [46, 30, 42],
+ "chim": 1
+}

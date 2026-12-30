@@ -1,0 +1,64 @@
+{
+ "ma": "long_dat_tuong_phien",
+ "ten": "Tượng Phiến Canh Cửa",
+ "danh_hieu": "Kẻ Giữ Cán Cân Đá",
+ "hang": "B",
+ "vung": "long_dat",
+ "he": "gai",
+ "than": "bogged",
+ "kieu": "BO",
+ "chi_so": {"mau": 1180, "giap": 10, "chem": 9, "chem_phep": false, "toc_do": 0.22, "co": 2, "so_gd": 2, "nghi": 72},
+ "nhip": "phong_thu",
+ "rgb": "A1887F",
+ "thanh": "GREEN",
+ "mac": {
+  "HEAD": {"mon": "chiseled_deepslate"},
+  "CHEST": {"mon": "netherite_chestplate"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "5E5A55"},
+  "MAINHAND": {"mon": "iron_spear"}
+ },
+ "trang_suc": [{"khoi": "polished_deepslate", "lech": 1.15, "cao": 0.2, "co": 0.55}, {"khoi": "polished_deepslate", "lech": 1.15, "cao": -0.35, "co": 0.55}],
+ "chieu": [
+  {
+   "ten": "Dậm Lệch Cân",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"tam": 20, "toc": 0.42, "so": 1},
+   "dau_hieu": "cả sàn khựng lại, bụi rơi từ một phía trần"
+  },
+  {"ten": "Tay Phiến Chém", "modun": "do_khien", "gd": 1, "di": false, "st": 14, "so": {"nhat": 1, "cua": 13}, "dau_hieu": "cánh tay đá kéo lê trên sàn toé bụi"},
+  {"ten": "Bụi Mù Đá", "modun": "vung", "gd": 1, "di": true, "st": 3, "so": {"ban_kinh": 3.5, "lau": 140, "so": 3}, "dau_hieu": "kẽ nứt trên thân phì ra khói xám"},
+  {
+   "ten": "Đá Lăn Về Chỗ Thấp",
+   "modun": "cao_thap",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"dot": 3, "cao": 1.1},
+   "dau_hieu": "đá tảng sát sàn bắt đầu nhích, hoặc trần rung ngang ngực"
+  },
+  {
+   "ten": "Bia Đá Thế Thân",
+   "modun": "phan_than",
+   "gd": 2,
+   "di": false,
+   "st": 8,
+   "so": {"so": 3, "lau": 180},
+   "dau_hieu": "ba phiến giống hệt nó trồi lên, chỉ một phiến còn đá quay quanh mình"
+  }
+ ],
+ "cach_pha": [{"ma": "can_du", "so": {"so": 2, "giu": 40, "choang": 95}, "loi": "Hai đĩa cân đang sáng: đứng lên hoặc đẩy khối đe vào cho đủ cả hai cùng lúc!"}],
+ "luat_san": [{"ma": "hai_tang", "so": {"cao": 2, "be": 4}}],
+ "loi": {
+  "ra_mat": ["Cửa này cân mọi thứ đi qua. Ngươi nhẹ quá.", "Đặt lên đĩa: một người, một lá gan, một lời hứa. Vẫn thiếu.", "Ta đứng đây từ khi cái cửa còn là một vách đá."],
+  "doi_pha": ["Cân lệch rồi. Vậy thì ta thêm người của ta lên đĩa bên kia."],
+  "thua": ["Cân bằng rồi. Cửa mở.", "Lạ thật. Ngươi không nặng hơn, chỉ là đứng đúng chỗ hơn."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Phiến Mắt Gác Cửa",
+ "y_tuong": "Tượng gác cổng cân mọi thứ đi qua. Sân có bốn mảng sàn cao, mỗi mảng một bệ nhảy để lên. Hai đĩa cân sáng lên quanh tượng: đè cả hai cùng lúc, thiếu người thì đẩy khối đe vào một đĩa, đủ nặng thì tượng choáng.",
+ "noi_gap": "Sân boss vùng Lòng Đất trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Một mình vẫn cân được: đẩy khối đe vào đĩa bên này rồi chạy sang đứng đĩa bên kia."
+}

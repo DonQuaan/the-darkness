@@ -1,0 +1,14 @@
+{
+ "ma": "cuocdat_do_via",
+ "ten": "Cuốc Dò Vỉa",
+ "loai": "congcu",
+ "bac": 3,
+ "he": "loi",
+ "nen": "copper_hoe",
+ "hinh": "",
+ "toc_dao": 7,
+ "ben": 800,
+ "dong": [{"ma": "do_quang", "so": {"ban_kinh": 6}}],
+ "mo_ta": ["Cầm quặng mẫu ở tay phụ, chuột phải vào đá hoặc khoảng trống: cuốc chỉ vỉa cùng loại.", "Đi theo hướng chỉ rồi đào, đỡ phải dò từng khối."],
+ "nguon": {"congtrinh": "n02"}
+}

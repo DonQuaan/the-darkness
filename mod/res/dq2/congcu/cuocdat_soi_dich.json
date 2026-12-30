@@ -1,0 +1,14 @@
+{
+ "ma": "cuocdat_soi_dich",
+ "ten": "Cuốc Soi Địch",
+ "loai": "congcu",
+ "bac": 7,
+ "he": "quang",
+ "nen": "diamond_hoe",
+ "hinh": "",
+ "toc_dao": 10,
+ "ben": 2000,
+ "dong": [{"ma": "soi_quai", "so": {}}, {"ma": "doc_ke", "so": {}}],
+ "mo_ta": ["Chuột phải vào khoảng trống để quái quanh mình lộ viền sáng qua tường một lúc.", "Ngồi, nhìn một con rồi chuột phải để biết hệ, nết và điểm yếu của nó."],
+ "nguon": {"boss": "bai_trieu_phao_dai"}
+}

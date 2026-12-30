@@ -1,0 +1,20 @@
+{
+ "ma": "cong_truong_gop_khoi_theo",
+ "cc": "CC-142",
+ "ten": "Công trường góp khối theo bản vẽ",
+ "nhom": "Xây dựng và tự động hoá",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcCongTruongGopKhoiTheo",
+ "so": {
+  "ban_kinh": 4,
+  "cao": 7,
+  "toi_da_khoi": 300,
+  "toi_da_ct": 8,
+  "cach_mau": 12,
+  "xa": 48,
+  "moi_khoi": 8,
+  "tran_gio": 32
+ },
+ "mo_ta": "Chụp một mẫu đã dựng làm bản vẽ rồi mở công trường ở chỗ khác. Sổ tính số vật liệu còn thiếu, đốm sáng chỉ ô chưa đặt, cả nhóm nạp vào kho chung và thấy ai góp gì. Xây đủ thì người góp được Tro Canh, có trần mỗi giờ chơi.",
+ "cach_choi": "Dựng mẫu nhỏ, đứng giữa mà chụp bản vẽ, đi xa rồi đứng vào chỗ tương ứng để đăng. Tới gần công trường thì nạp vật liệu; chủ lấy ra đặt theo đốm sáng, người góp rút lại được phần mình. Xong thì đồ thừa về lại người góp."
+}

@@ -1,0 +1,86 @@
+{
+ "ma": "bai_trieu_ket_nghia",
+ "ten": "Thuẫn Binh Kết Nghĩa",
+ "danh_hieu": "Sống Chết Cùng Một Dây",
+ "hang": "B",
+ "vung": "bai_trieu",
+ "he": "gai",
+ "than": "husk",
+ "kieu": "BO",
+ "chi_so": {"mau": 940, "giap": 10, "chem": 8, "chem_phep": false, "toc_do": 0.29, "co": 1.55, "so_gd": 2, "nghi": 44},
+ "nhip": "doi_pha",
+ "rgb": "A1887F",
+ "thanh": "GREEN",
+ "mac": {
+  "HEAD": {"mon": "copper_helmet"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "A1887F"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "5D4037"},
+  "MAINHAND": {"mon": "iron_sword"},
+  "OFFHAND": {"mon": "shield"}
+ },
+ "trang_suc": [
+  {"khoi": "iron_chain", "lech": 0.8, "cao": 0.1, "co": 0.55},
+  {"khoi": "target", "lech": 1.0, "cao": 0.4, "co": 0.3},
+  {"khoi": "moss_block", "lech": 0.9, "cao": -0.35, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Khiên Húc",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"lan": 2, "dai": 12, "rong": 2, "toc": 1},
+   "dau_hieu": "hắn gõ mặt khiên hai lần rồi hạ thấp vai"
+  },
+  {
+   "ten": "Tên Qua Vai",
+   "modun": "ban_loat",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 3, "toc": 1.1, "dot": 3, "xoe": 30},
+   "dau_hieu": "mũi tên gác lên vành khiên, loé nâu"
+  },
+  {
+   "ten": "Dây Linh Căng",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 8.5,
+   "so": {"tam": 14, "toc": 0.5, "so": 2, "cach": 14},
+   "dau_hieu": "sợi dây sáng chùng sát đất quanh hắn rồi quét ra"
+  },
+  {
+   "ten": "Quay Lưng Đỡ Nhau",
+   "modun": "xich_keo",
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "so": {"so": 2, "mau": 3, "luc": 0.3, "lau": 80},
+   "dau_hieu": "hắn tựa lưng vào bóng em, một đầu dây sáng văng tới người đứng xa"
+  },
+  {
+   "ten": "Gò Đất Trồi",
+   "modun": "lan_troi",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"lan": 2, "ban_kinh": 3, "dan": 30},
+   "dau_hieu": "hắn thụp xuống bùn, một ụ đất đội lên bám theo chân người",
+   "hieu_ung": "slowness:30:0"
+  }
+ ],
+ "cach_pha": [{"ma": "du_tuong", "so": {"choang": 100}, "loi": "Đứng nép sau cột đá cho hắn húc trúng cột: dây kết nghĩa vướng lại, hắn choáng!"}],
+ "luat_san": [{"ma": "gio_thoi", "so": {"nhip": 400, "luc": 0.025}}],
+ "loi": {
+  "ra_mat": ["Anh giơ khiên, chú cứ bắn. Như mọi lần, nhé.", "Một sợi dây buộc hai đứa. Đứa này ngã, đứa kia không chịu đứng.", "Chú nó đâu rồi? À, vẫn ở sau vai anh đây."],
+  "doi_pha": ["Dây còn là anh em còn. Chú, tựa lưng vào anh!"],
+  "thua": ["Dây đứt rồi... chú đi trước đi, anh theo ngay.", "Lần này anh không che kịp cho chú nữa."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Sợi Dây Kết Nghĩa",
+ "y_tuong": "Người khiên che cho người cung bằng một sợi dây linh: đứng gần nhau thì không đánh được, người chơi phải tách đôi họ rồi chọn hạ ai trước, mỗi lựa chọn ra một pha cuối khác.",
+ "noi_gap": "Sân boss vùng Bãi Triều trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Lúc hắn hạ vai, đứng sao cho cột đá nằm giữa hai bên rồi né ngang: hắn húc vào cột. Bị dây quấn thì chém dây."
+}

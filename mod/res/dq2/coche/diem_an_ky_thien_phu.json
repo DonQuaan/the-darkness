@@ -1,0 +1,11 @@
+{
+ "ma": "diem_an_ky_thien_phu",
+ "cc": "CC-174",
+ "ten": "Điểm Ấn Ký thiên phú",
+ "nhom": "Tiến trình và danh hiệu",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcDiemAnKyThienPhu",
+ "so": { "bac_toi_da": 4, "ha_gio": 120, "tro_gio": 20, "gay": 0.02, "chiu": 0.02, "moc_ha": [20, 60, 140, 260, 420, 620, 900], "moc_boss": [1, 3, 6, 10, 15] },
+ "mo_ta": "Qua mỗi mốc hạ quái hay hạ boss được một điểm, tối đa 12, đặt vào bốn nội tại: đánh đau hơn, chịu đòn nhẹ đi, hồi máu khi hạ quái, nhặt thêm Tro Canh.",
+ "cach_choi": "Đánh quái và góp công hạ boss để kiếm điểm, rồi mở Sổ Thắp Đêm đặt vào ô hợp lối đánh. Bốn ô cần 16 điểm mà chỉ có 12, hãy chọn. Ngừng giao chiến 30 giây thì tẩy lại miễn phí."
+}

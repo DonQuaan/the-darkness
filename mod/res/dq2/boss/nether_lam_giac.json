@@ -1,0 +1,117 @@
+{
+ "ma": "nether_lam_giac",
+ "ten": "Lam Giác Tiên Lộc",
+ "danh_hieu": "Hươu Dẫn Lối Rừng Xanh",
+ "hang": "B",
+ "vung": "nether",
+ "he": "gai",
+ "than": "horse",
+ "kieu": "BO",
+ "chi_so": {"mau": 1150, "giap": 7, "chem": 6, "chem_phep": true, "toc_do": 0.32, "co": 2.4, "so_gd": 3, "nghi": 42},
+ "nhip": "du_kich",
+ "rgb": "35C9B0",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "warped_stem", "lech": 1.3, "cao": 1.3, "co": 0.7},
+  {"khoi": "soul_lantern", "lech": 2.1, "cao": 1.4, "co": 1.8},
+  {"khoi": "warped_wart_block", "lech": 1.7, "cao": 2.2, "co": 0.6},
+  {"khoi": "warped_stem", "lech": 1.3, "cao": 1.3, "co": 0.7},
+  {"khoi": "soul_lantern", "lech": 2.1, "cao": 1.4, "co": 1.8},
+  {"khoi": "warped_wart_block", "lech": 1.7, "cao": 2.2, "co": 0.6}
+ ],
+ "chieu": [
+  {
+   "ten": "Gạc Quét",
+   "modun": "vanh_khuyen",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"trong": 4.5, "ngoai": 11},
+   "rgb": "35C9B0",
+   "dau_hieu": "gạc rực lên, vành sáng khép dần về phía nó, chỉ vòng trắng dưới bụng hươu là yên"
+  },
+  {
+   "ten": "Lao Rừng",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"lan": 3, "dai": 20, "rong": 2, "toc": 1.2},
+   "rgb": "35C9B0",
+   "dau_hieu": "một dải lam kẻ thẳng xuyên sân, xong dải này nó quay đầu kẻ dải khác, đủ ba lần"
+  },
+  {
+   "ten": "Mưa Đèn",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": true,
+   "st": 6,
+   "so": {"ban_kinh": 2, "them": 4, "xa": 10},
+   "bao": 28,
+   "rgb": "7FE7FF",
+   "dau_hieu": "đèn trên gạc lắc mạnh, vòng sáng nhỏ của từng chiếc rải xuống đất trước khi rơi"
+  },
+  {
+   "ten": "Dây Xoắn",
+   "modun": "day_troi",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"so": 1, "mau": 3, "lau": 56},
+   "dau_hieu": "mầm dây xoắn nhú lên thành vòng quanh chân một người rồi siết vào cổ chân"
+  },
+  {
+   "ten": "Lối Sương",
+   "modun": "phan_than",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"so": 2, "lau": 160},
+   "bao": 38,
+   "dau_hieu": "hươu chạy một vòng tròn cùng mấy cái bóng cùng dáng rồi tất cả dừng lại, chỉ con thật còn đèn xoay quanh gạc"
+  },
+  {
+   "ten": "Trăng Gạc",
+   "modun": "dan_duoi",
+   "gd": 3,
+   "di": false,
+   "st": 6,
+   "so": {"so": 3, "toc": 0.32, "song": 110},
+   "bao": 36,
+   "dau_hieu": "gạc khép lại, ba mảnh sáng lục treo quanh thân nó rồi rời ra tìm người"
+  },
+  {
+   "ten": "Đàn Bóng",
+   "ghep": ["lao", "ban_loat"],
+   "cach_tick": 42,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 7.5,
+   "dau_hieu": "hươu kẻ một dải thẳng rồi phóng qua, vừa dừng vó thì bầy đốm lục xoè ra thành nhiều làn, giữa hai làn có khe lách"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "nen_tat",
+   "so": {"so": 4, "han": 260, "choang": 100},
+   "loi": "Khi nó thổi tắt bốn ngọn nến quanh sân, chạy đi bấm hoặc đánh từng cây cho sáng lại đủ trước khi hết giờ."
+  }
+ ],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 7}}],
+ "loi": {
+  "ra_mat": [
+   "Khách lạc theo đèn vào tận đây ư? Ai bảo đèn dẫn ra?",
+   "Bạn đi cùng ngươi có thật biết đường không? Hay cũng đang đi theo ngươi?",
+   "Nghe thấy tiếng vó phía sau chứ? Vậy phía trước là ai?"
+  ],
+  "doi_pha": ["Con nào cũng giống ta cả. Khách lạc nhìn mãi vào gạc làm gì?", "Trăng ta mang theo trên đầu, khách lạc còn định nấp vào đâu?"],
+  "thua": ["Khách lạc thắng rồi. Vậy bây giờ ai dẫn các ngươi ra?", "Đèn này trao lại nhé? Biết đâu mai có kẻ khác lạc vào?"]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Nhánh Gạc Nguyệt",
+ "y_tuong": "Con hươu lớn gạc treo đèn linh hồn, chỉ biết hỏi chứ không trả lời. Nó nhanh và hay đổi chỗ, nên trận này dạy nhìn cho kỹ trước khi đánh: tìm con thật còn đèn xoay quanh gạc giữa mấy cái bóng, nấp sau tường thấp khi trăng gạc đuổi, và bỏ đánh chạy đi thắp nến khi nó thổi tắt.",
+ "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì sương lam kéo tới và một bộ gạc treo đèn hiện ra trước",
+ "meo": "Khi có nhiều con hươu thì đứng yên nhìn đã, chỉ con thật có đèn xoay quanh gạc; nến quanh sân tắt là lúc chạy đi thắp."
+}

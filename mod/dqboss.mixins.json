@@ -2,7 +2,8 @@
   "required": true,
   "package": "dqboss.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": ["SaoChepMixin", "UongMixin"],
-  "server": ["ChuaNguoiMixin", "ContainmentCircletDispenseMixin", "ContainmentCircletMixin", "EndermanMixin", "LassoTypeMixin", "LivingEntityMixin", "NhamMixin", "PickupHandlerMixin", "PlayerListMixin", "RuneforgedDaMixin", "RuneforgedEliteMixin", "WardenMixin", "ZombieMixin"],
+  "mixins": ["SaoChepMixin", "UongMixin", "CanCauMixin", "DiCanMixin", "DoiLoaiMixin", "EndermanNangMixin", "RavagerMixin", "RuaMixin", "StriderMixin", "WitchMixin",
+    "ChuaNguoiMixin", "ContainmentCircletDispenseMixin", "ContainmentCircletMixin", "EndermanMixin", "LassoTypeMixin", "LivingEntityMixin", "NhamMixin", "PickupHandlerMixin", "RuneforgedCapMixin", "RuneforgedDaMixin", "RuneforgedEliteMixin", "WardenMixin", "ZombieMixin"],
+  "server": ["PlayerListMixin"],
   "injectors": { "defaultRequire": 1 }
 }

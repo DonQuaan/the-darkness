@@ -1,0 +1,18 @@
+{
+ "ma": "troi_dem",
+ "ten": "Trôi Đêm",
+ "lop": "dqboss.LsTroiDem",
+ "so": {
+  "nhip": {
+   "mac": 900.0,
+   "tu": 700.0,
+   "den": 1400.0
+  },
+  "lau": {
+   "mac": 240.0,
+   "tu": 160.0,
+   "den": 400.0
+  }
+ },
+ "mo_ta": "Sân sang đêm theo nhịp, boss nhanh hơn, đứng cạnh đèn thì thấy viền boss."
+}

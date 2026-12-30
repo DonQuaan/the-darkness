@@ -1,0 +1,75 @@
+{
+ "ma": "bai_trieu_quan_luong",
+ "ten": "Thủ Kho Tàn Quân",
+ "danh_hieu": "Giữ Lương Cho Kẻ Đã Khuất",
+ "hang": "B",
+ "vung": "bai_trieu",
+ "he": "tro",
+ "than": "witch",
+ "kieu": "BO",
+ "chi_so": {"mau": 930, "giap": 8, "chem": 5.5, "chem_phep": true, "toc_do": 0.28, "co": 1.5, "so_gd": 2, "nghi": 58},
+ "nhip": "phong_thu",
+ "rgb": "FF7A2F",
+ "thanh": "RED",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "hay_block", "lech": 0.9, "cao": -0.25, "co": 0.5},
+  {"khoi": "barrel", "lech": 0.95, "cao": 0.15, "co": 0.4},
+  {"khoi": "cauldron", "lech": 1.0, "cao": -0.45, "co": 0.35}
+ ],
+ "chieu": [
+  {
+   "ten": "Ném Bình Lửa",
+   "modun": "vung",
+   "gd": 1,
+   "di": false,
+   "st": 3.5,
+   "so": {"ban_kinh": 2.5, "lau": 100, "so": 2},
+   "dau_hieu": "bình đất bốc khói bay vòng cung, bóng in xuống đất"
+  },
+  {"ten": "Khói Thóc", "modun": "bom_gan", "gd": 1, "di": false, "st": 6.5, "so": {"so": 2, "ban_kinh": 4.5}, "dau_hieu": "bụi cám vàng tụ thành đám bám quanh người"},
+  {
+   "ten": "Lửa Liếm Kho",
+   "modun": "cao_thap",
+   "gd": 1,
+   "di": true,
+   "st": 6,
+   "so": {"dot": 2, "cao": 1},
+   "dau_hieu": "đỏ sát đất thì nhảy lên, tím ngang ngực thì ngồi xuống"
+  },
+  {
+   "ten": "Sắc Thuốc Vội",
+   "modun": "mam_hoi_mau",
+   "gd": 2,
+   "di": false,
+   "st": 0,
+   "so": {"so": 2, "mau": 8, "hoi": 0.008, "lau": 240},
+   "dau_hieu": "hắn bắc nồi thuốc quanh kho, mầm đội hoa nhú lên rồi nối tia hồi máu vào người hắn"
+  },
+  {
+   "ten": "Đổ Bồ Chắn Lối",
+   "modun": "dan_duoi",
+   "gd": 2,
+   "di": false,
+   "st": 5.5,
+   "so": {"so": 4, "toc": 0.25, "song": 120},
+   "dau_hieu": "bồ thóc chao rồi đổ, hạt trào ra thành nhiều luồng đuổi theo"
+  }
+ ],
+ "cach_pha": [{"ma": "can_du", "so": {"so": 2, "giu": 40, "choang": 100}, "loi": "Đứng đủ lên hai ô cân cùng lúc (một mình thì đẩy khối đe vào ô): hắn mải dò sổ, choáng!"}],
+ "luat_san": [{"ma": "cay_hoi", "so": {"so": 3, "hoi": 0.5}}],
+ "loi": {
+  "ra_mat": [
+   "Khoan đã. Có thẻ lĩnh lương không? Không thẻ, một hạt cũng không.",
+   "Ba trăm suất cơm chiều, ta đong đủ. Chỉ là chưa đứa nào về ăn.",
+   "Sổ ghi thiếu một đấu là ta mất đầu. Ngươi đừng hòng làm lệch cân."
+  ],
+  "doi_pha": ["Cháy đến bồ cuối rồi! Sắc thuốc, giữ kho, không ai được nghỉ!"],
+  "thua": ["Cân lệch mất rồi... sổ này ta không khoá được nữa.", "Thôi, chia đi. Họ không về ăn nữa đâu."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Túi Thóc Ngàn Năm",
+ "y_tuong": "Thủ kho vẫn đong suất cơm cho đạo quân không trở về. Đống lương quanh kho hồi sức cho cả hai phía, giữ hay chém là tuỳ đội; đặt đủ nặng lên hai bàn cân thì hắn mải dò sổ quên đánh.",
+ "noi_gap": "Sân boss vùng Bãi Triều trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Hắn chỉ tin cái cân: đủ người đứng lên hai ô sáng cùng lúc, đi một mình thì đẩy khối đe vào. Đống lương hồi máu cho cả hai bên, cần thì chém đổ."
+}

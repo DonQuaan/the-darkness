@@ -1,0 +1,88 @@
+{
+ "ma": "bai_trieu_mo_neo",
+ "ten": "Lực Sĩ Kéo Neo",
+ "danh_hieu": "Kẻ Lôi Cả Bến Ra Khơi",
+ "hang": "B",
+ "vung": "bai_trieu",
+ "he": "huyet",
+ "than": "piglin_brute",
+ "kieu": "BO",
+ "chi_so": {"mau": 1190, "giap": 8, "chem": 9, "chem_phep": false, "toc_do": 0.23, "co": 1.85, "so_gd": 2, "nghi": 76},
+ "nhip": "cham_nang",
+ "rgb": "D32F2F",
+ "thanh": "RED",
+ "mac": {
+  "HEAD": {"mon": "chainmail_helmet"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "8E1B1B"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "3E2723"},
+  "MAINHAND": {"mon": "iron_pickaxe"}
+ },
+ "trang_suc": [
+  {"khoi": "anvil", "lech": 1.05, "cao": -0.2, "co": 0.6},
+  {"khoi": "iron_chain", "lech": 0.8, "cao": 0.2, "co": 0.6},
+  {"khoi": "iron_chain", "lech": 0.8, "cao": -0.3, "co": 0.6}
+ ],
+ "chieu": [
+  {
+   "ten": "Giật Dây Neo",
+   "modun": "hut",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"ban_kinh": 14, "lau": 70, "luc": 0.08, "tam_no": 4},
+   "dau_hieu": "dây neo chùng xuống, hắn xuống tấn rồi kéo cả bến về phía mình"
+  },
+  {
+   "ten": "Neo Bổ",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"so": 2, "dai": 16, "rong": 1.5, "xoe": 45},
+   "dau_hieu": "neo quay một vòng trên đầu, gió rít"
+  },
+  {
+   "ten": "Dây Quét Chân",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 7.5,
+   "so": {"tam": 18, "toc": 0.45, "so": 3, "cach": 18},
+   "dau_hieu": "dây nằm sát ván bật lên thành từng đợt"
+  },
+  {
+   "ten": "Húc Vai",
+   "modun": "do_khien",
+   "gd": 2,
+   "di": false,
+   "st": 13,
+   "so": {"nhat": 2, "cua": 11},
+   "dau_hieu": "hắn quấn dây quanh cổ tay, cúi thấp vai, vạch sáng hiện trước mặt"
+  },
+  {
+   "ten": "Lính Nhổ Chốt",
+   "modun": "moc_no",
+   "gd": 2,
+   "di": true,
+   "st": 6,
+   "so": {"so": 4, "ban_kinh": 3.5, "han": 90},
+   "dau_hieu": "những cọc chốt giữ bến bật lên, đếm nhịp nhanh dần"
+  }
+ ],
+ "cach_pha": [{"ma": "dut_xich", "so": {"so": 3, "mau": 4, "choang": 100}, "loi": "Dây neo căng ra ba cọc! Chém đứt hết thì hắn mất đà ngã ngửa, còn dây thì hắn lại hồi sức."}],
+ "luat_san": [{"ma": "nuoc_dang", "so": {"cao": 2}}],
+ "loi": {
+  "ra_mat": [
+   "Hò dô... Bến này theo ta ra khơi, ai đứng trên ván thì đi cùng!",
+   "Con tàu cuối đã nhổ neo mà quên ta. Vậy ta kéo cả bến đuổi theo.",
+   "Bám cho chắc. Ta chỉ đếm tới ba."
+  ],
+  "doi_pha": ["Triều lên rồi! Căng dây, buộc cọc, kéo cho bằng được!"],
+  "thua": ["Nặng quá... thôi, ta buông.", "Neo chìm rồi. Để bến ở lại với các ngươi vậy."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Mắt Xích Trầm Thiết",
+ "y_tuong": "Lực sĩ bị con tàu cuối bỏ lại, quyết kéo cả bến ra khơi. Hắn giật dây neo lôi mọi người về phía mình, nước dâng dần; chém đứt các sợi neo căng ra cọc thì hắn mất đà ngã ngửa.",
+ "noi_gap": "Sân boss vùng Bãi Triều trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Bị kéo thì chạy ngược ra cho xa tâm trước khi dây giật nổ; khi ba sợi neo giăng ra cọc, chém đứt từng sợi."
+}

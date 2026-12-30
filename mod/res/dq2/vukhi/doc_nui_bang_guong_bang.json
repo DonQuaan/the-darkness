@@ -1,0 +1,18 @@
+{
+ "ma": "doc_nui_bang_guong_bang",
+ "ten": "Gươm Gương Không Tan",
+ "loai": "doc",
+ "vai": "chu_su",
+ "bac": 8,
+ "nhanh": "",
+ "he": "quang",
+ "nen": "diamond_sword",
+ "hinh": "",
+ "danh": 16,
+ "toc": 1.6,
+ "tam": 0.0,
+ "giap": 1,
+ "dong": [{"ma": "goi_bong", "so": {"lau": 160, "he": 0.25, "hoi": 440}}, {"ma": "soi_sang", "so": {"he": 0.15, "lau": 80}}],
+ "mo_ta": ["Gọi bóng trong gương ra đánh cùng bạn một lúc.", "Kẻ bị lưỡi gươm soi phải lộ hình, cả đội đánh nó đau hơn."],
+ "nguon": {"boss": "nui_bang_guong_bang"}
+}

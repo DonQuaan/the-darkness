@@ -1,0 +1,18 @@
+{
+ "ma": "q_the_end_mr_linh_da_tim",
+ "ten": "Lính Đá Tím Ném Tảng",
+ "loai": "thu_dich",
+ "vung": "the_end",
+ "he": "tro",
+ "than": "wither_skeleton",
+ "chi_so": {"mau": 36, "danh": 6, "danh_phep": false, "toc": 0.85, "co": 1.05},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.2, "goc": 75}}, {"ma": "nem_vat", "so": {"tam": 14, "st": 7, "nhip": 100}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "8A6BB5"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "5B4480"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Tảng Ném Dở", "Đai Đá Tím"],
+ "y_tuong": "Chém thẳng mặt thì mười phần chỉ lọt hai, đứng xa lại bị hắn ném đá trúng người. Thấy đốm bốc trên đầu hắn là sắp ném: vòng hạt vừa hiện thì chạy chéo ra khỏi vòng, rồi luồn vào sát hông mà đánh.",
+ "diem_yeu": "Đứng sát chân thì hắn không ném được. Hắn đi chậm, chạy vòng quanh là ra được sau lưng.",
+ "noi_gap": "Cầu đá và sân trước các tháp."
+}

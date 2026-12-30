@@ -1,0 +1,18 @@
+{
+ "ma": "cay_tien_thu_08_a",
+ "ten": "Trường Cung Lửa Cổ",
+ "loai": "cay",
+ "vai": "tien_thu",
+ "bac": 8,
+ "nhanh": "a",
+ "he": "quang",
+ "nen": "bow",
+ "hinh": "xercatools:ender_bow",
+ "danh": 25.6,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "phan_doi", "so": {"he": 0.584, "tam": 5.273}}, {"ma": "mua_ten", "so": {"so": 10, "he": 0.307, "hoi": 252}}],
+ "mo_ta": ["Trường cung lửa cổ khắc hình chim lửa, tên đi tới đâu là tiếng vỗ cánh vang theo."],
+ "nguon": {"lo_ren": "cay_tien_thu_07_a"}
+}

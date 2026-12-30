@@ -58,7 +58,7 @@ final class Viec {
 	/** Lời chào đang đợi: tick sẽ gửi, lần trước thấy người này (0 = sổ chưa có). */
 	private record Hen(int tick, long truoc) {}
 
-	/** Nút Hành trình DQ làm được trong 10 phút, theo thứ tự (res/viec10phut.json). */
+	/** Nút Đường Xuyên Đêm làm được trong 10 phút, theo thứ tự (res/viec10phut.json). */
 	static final List<String> NHANH = new ArrayList<>();
 	private static final Map<UUID, Hen> HEN = new HashMap<>();
 	private static final Map<UUID, Long> LAN_RU = new HashMap<>();
@@ -87,11 +87,14 @@ final class Viec {
 		return s.getAdvancements().get(Identifier.fromNamespaceAndPath("dqhd", ten));
 	}
 
-	/** Tên boss lấy từ nút "boss_<mã>" trong cây Hành trình DQ. */
+	/** Tên boss lấy từ nút "boss_<mã>" trong cây Đường Xuyên Đêm; boss dữ liệu không có nút thì hỏi mod boss. */
 	static String tenBoss(String ma) {
 		if (DqDuan.may == null) return ma;
 		var a = nutHd(DqDuan.may, "boss_" + ma);
-		return a == null ? ma : a.value().display().map(x -> x.title().getString()).orElse(ma);
+		String ten = a == null ? null : a.value().display().map(x -> x.title().getString()).orElse(null);
+		if (ten != null) return ten;
+		var tt = dqboss.BossApi.thongTin(ma);
+		return tt == null ? ma : tt.ten();
 	}
 
 	static boolean daHa(String ma, ServerPlayer p) {
@@ -193,7 +196,7 @@ final class Viec {
 		return p.getAdvancements().getOrStartProgress(a).isDone();
 	}
 
-	/** Nút Hành trình DQ đầu tiên chưa xong, nút cha đã xong, và làm được trong 10 phút. */
+	/** Nút Đường Xuyên Đêm đầu tiên chưa xong, nút cha đã xong, và làm được trong 10 phút. */
 	static The motMinh(ServerPlayer p) {
 		MinecraftServer s = p.level().getServer();
 		for (String ten : NHANH) {
@@ -265,6 +268,7 @@ final class Viec {
 		if (dqcosu.DqCoSu.coMan(p)) m.nut("cosu", "Cổ Sử");
 		if (dqcuudao.DqCuuDao.coMan(p)) m.nut("tuvi", "Tu Vi");
 		if (dqdathat.DqDatHat.coMan(p)) m.nut("dathat", "Đất Biết Hát");
+		if (dq2nen.So2.coMan()) m.nut("so2", "Sổ Thắp Đêm");
 		return m;
 	}
 
@@ -341,6 +345,7 @@ final class Viec {
 			case "cosu" -> lenh(p, "cosu");
 			case "tuvi" -> lenh(p, "tuvi");
 			case "dathat" -> lenh(p, "dathat");
+			case "so2" -> dq2nen.So2.mo(p);
 			case "quaylai" -> lenh(p, "dq quaylai");
 			case "sach" -> lenh(p, "dq sach");
 			case "giap" -> lenh(p, "dq giap");

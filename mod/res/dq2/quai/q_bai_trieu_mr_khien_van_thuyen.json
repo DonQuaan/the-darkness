@@ -1,0 +1,18 @@
+{
+ "ma": "q_bai_trieu_mr_khien_van_thuyen",
+ "ten": "Lính Khiên Ván Thuyền",
+ "loai": "thu_dich",
+ "vung": "bai_trieu",
+ "he": "gai",
+ "than": "zombie",
+ "chi_so": {"mau": 32, "danh": 6, "danh_phep": false, "toc": 0.96, "co": 1.12},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.25, "goc": 75}}, {"ma": "lao_toi", "so": {"tam": 11, "luc": 1.2, "nhip": 110}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "B03A2E"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "8A5A2B"}, "OFFHAND": {"mon": "shield"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Ván Thuyền Đóng Đinh", "Quai Khiên Bện Cói"],
+ "y_tuong": "Tấm ván chặn gần hết mọi đòn từ phía trước. Lùi ra vài bước cho nó lấy đà, né ngang khi vạch hạt hiện trên đất rồi chém vào hông.",
+ "diem_yeu": "Húc trượt thì đứng trơ một giây, húc vào tường hay gốc cây thì trơ hai giây. Hai bên hông và sau lưng không có gì che.",
+ "noi_gap": "Trên con đê đất dẫn vào thành luỹ."
+}

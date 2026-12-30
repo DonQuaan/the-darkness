@@ -1,0 +1,17 @@
+{
+ "ma": "q_bien_sau_x_san_ca",
+ "ten": "Thợ Săn Răng Cá",
+ "loai": "thu_dich",
+ "vung": "bien_sau",
+ "he": "huyet",
+ "than": "zombie_nautilus",
+ "chi_so": {"mau": 36, "danh": 6, "danh_phep": false, "toc": 1.2, "co": 1.0},
+ "net": [{"ma": "lao_toi", "so": {"tam": 12, "luc": 1.3, "nhip": 100}}, {"ma": "hut_mau", "so": {"phan": 0.8}}],
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 2},
+ "chien_loi_pham": ["Răng Cá Đeo Cổ", "Vỏ Xoắn Nứt"],
+ "y_tuong": "Cú húc trúng giúp nó hồi lại gần hết sức, đỡ đòn bằng thân mình là nuôi nó, nên phải lách ngang cú lao rồi mới đánh trả.",
+ "diem_yeu": "Khựng lấy đà rõ ràng trước khi lao thẳng; lao hụt thì không hút được gì.",
+ "noi_gap": "Vùng nước trống giữa các khe sâu."
+}

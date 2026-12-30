@@ -1,0 +1,112 @@
+{
+ "ma": "rung_dam_ngac_cong",
+ "ten": "Ngạc Công Cõng Đầm",
+ "danh_hieu": "Gò Đất Biết Mở Mắt",
+ "hang": "B",
+ "vung": "rung_dam",
+ "he": "gai",
+ "than": "sniffer",
+ "kieu": "BO",
+ "chi_so": {"mau": 1300, "giap": 10, "chem": 5, "chem_phep": true, "toc_do": 0.22, "co": 3.2, "so_gd": 3, "nghi": 66},
+ "nhip": "cham_nang",
+ "rgb": "9AA83C",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "mangrove_roots", "lech": 2.4, "cao": 0.1, "co": 1.1},
+  {"khoi": "lantern", "lech": 1.6, "cao": 0.6, "co": 0.9},
+  {"khoi": "moss_block", "lech": 1.2, "cao": 0.2, "co": 1.4},
+  {"khoi": "lantern", "lech": 1.6, "cao": 0.6, "co": 0.9},
+  {"khoi": "flowering_azalea", "lech": 1.4, "cao": 0.4, "co": 1.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Gò Trồi",
+   "modun": "lan_troi",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"lan": 1, "ban_kinh": 4.5, "dan": 45},
+   "dau_hieu": "Cả cái gò lún xuống bùn, ụ đất bò đuổi theo một người rồi khựng lại thành vòng tròn"
+  },
+  {
+   "ten": "Chống Hàm",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"nhat": 2, "cua": 14},
+   "bao": 50,
+   "dau_hieu": "Hàm há ra thật chậm, vạch xanh rêu chỉ trước mõm, chuông reo thì vạch hoá trắng rồi hàm sập, ngoạm liền hai nhát"
+  },
+  {
+   "ten": "Quật Đuôi",
+   "modun": "vanh_khuyen",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"trong": 6, "ngoai": 13},
+   "dau_hieu": "Đuôi cong lên khỏi bùn, một vành nước rộng sủi quanh lão, còn sát thân thì phẳng lặng"
+  },
+  {
+   "ten": "Bắn Bùn",
+   "modun": "vung",
+   "gd": 1,
+   "di": true,
+   "st": 3,
+   "so": {"ban_kinh": 3, "lau": 120, "nhip": 20, "so": 3},
+   "hieu_ung": "slowness:40:0",
+   "dau_hieu": "Lão phồng má, ba vòng xanh rêu in xuống mặt đầm rồi bùn rơi vào đó thành vũng đặc"
+  },
+  {
+   "ten": "Lăn Đầm",
+   "modun": "lao",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"lan": 2, "dai": 18, "rong": 2.5, "toc": 1.0},
+   "bao": 32,
+   "dau_hieu": "Cả cái gò nghiêng hẳn sang một bên, một dải xanh rêu rộng kẻ ra trước mõm, lăn xong lại lăn lượt nữa"
+  },
+  {
+   "ten": "Mắt Trong Sương",
+   "modun": "phan_than",
+   "gd": 2,
+   "di": false,
+   "st": 5,
+   "so": {"so": 2, "lau": 160},
+   "dau_hieu": "Sương xanh tràn ra, thêm những cái gò giống hệt cùng quay một vòng, chỉ gò thật còn đèn lồng lượn quanh"
+  },
+  {
+   "ten": "Rễ Nuôi Gò",
+   "modun": "mam_hoi_mau",
+   "gd": 3,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "mau": 10, "hoi": 0.0075, "lau": 260},
+   "dau_hieu": "Dây leo trên lưng rực sáng, ba nút rễ mọc quanh gò và nối tia xanh vào lão để nuôi máu"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "do_khien_dung",
+   "so": {"so": 2, "choang": 100},
+   "loi": "Chống Hàm ngoạm hai nhát: chuông reo mới giơ khiên, đỡ đủ cả hai mà không ai dính đòn xen giữa là nanh lão gãy. Không khiên thì chém trúng ngay đầu hai chiêu liền."
+  }
+ ],
+ "luat_san": [{"ma": "cay_hoi", "so": {"so": 3, "hoi": 0.5}}],
+ "loi": {
+  "ra_mat": [
+   "Bậu đậu xuồng nhầm gò rồi. Gò này biết đói.",
+   "Nước đầm mát lắm, bậu lội vô thêm chút nữa cho qua coi mặt.",
+   "Đi đứng khẽ thôi bậu. Qua mới chợp mắt được có một mùa nước."
+  ],
+  "doi_pha": ["Bậu cạo rêu trên lưng qua rồi. Thôi, để qua trở mình một cái cho giãn lưng.", "Đất trên lưng qua đâm rễ rồi đó bậu. Để rễ nuôi qua thì bậu đánh tới sang năm."],
+  "thua": ["Qua chìm xuống thôi. Cái đầm này, bậu còn phải lội về.", "Đất trên lưng qua, bậu cứ lấy mà trồng. Nhớ đừng cắm cọc."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Xẻng Phù Sa",
+ "y_tuong": "Một gò đất đầy rễ đước giữa đầm bỗng mở mắt. Người chơi học chờ cái hàm há chậm rồi chống nó lại, thay vì lùi mãi; bùn và sương ép đổi chỗ, còn ba gốc cây hoa trên sân hồi máu cho cả hai phe.",
+ "noi_gap": "Sân boss vùng Rừng Đầm trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Khiên chỉ chắn được hàm ngoạm của Chống Hàm: chờ chuông mới giơ, đỡ đủ hai nhát là nanh lão gãy. Đuôi quét thì chui vào sát thân, và đừng để lão đứng cạnh cây hoa mà hồi máu."
+}

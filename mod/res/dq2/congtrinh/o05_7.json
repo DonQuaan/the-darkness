@@ -1,0 +1,40 @@
+{
+ "ma": "o05_7",
+ "ten": "Xưởng Nung Đắm Triều",
+ "mat_bang": "o05",
+ "bien_the": 7,
+ "vung": "bien_sau",
+ "kieu": "san_boss",
+ "tham_so": {
+  "bo_tri": "xuong",
+  "so_ong": 5,
+  "cao_ong": 28,
+  "ban_kinh": 22,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_bien_sau_phu_neo",
+  "q_bien_sau_cua_rong",
+  "q_bien_sau_rac_rong",
+  "q_bien_sau_thuyen_truong"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa trên sân nung để boss của vùng trồi lên; ống khói đổ giữa sân che được đòn bắn từ xa.",
+ "su": "Xưởng này từng nung ngói cho cả một bến cảng. Ngói xếp sẵn theo chuyến vẫn còn đó, còn chiếc ống thứ sáu thì nằm ngang giữa sân từ đêm nước lên.",
+ "moc": {
+  "be": [
+   [12, 2, 21],
+   [30, 2, 21],
+   [12, 2, 35],
+   [29, 2, 35]
+  ],
+  "ruong": [
+   [2, 1, 9],
+   [42, 1, 9]
+  ],
+  "cua": [
+   [22, 1, 44]
+  ]
+ },
+ "kich_thuoc": [45, 29, 47]
+}

@@ -1,0 +1,22 @@
+{
+ "ma": "q_san_chuong_mr_quan_su_co_lenh",
+ "ten": "Quân Sư Cờ Lệnh",
+ "loai": "tinh_anh",
+ "vung": "san_chuong",
+ "he": "quang",
+ "than": "evoker",
+ "chi_so": {"mau": 82, "danh": 8, "danh_phep": false, "toc": 1.0, "co": 1.15},
+ "net": [
+  {"ma": "goi_bay", "so": {"so": 2, "nhip": 600, "mau": 0.75}},
+  {"ma": "chua_ban", "so": {"ban_kinh": 12, "hoi": 0.06, "nhip": 80}},
+  {"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}
+ ],
+ "mac": {"HEAD": {"mon": "red_banner"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Cờ Lệnh Rách", "Quạt Mo Của Quân Sư"],
+ "y_tuong": "Hắn lùi sau hàng lính, kéo dây xanh vá lại từng đứa, mất một phần tư máu thì gọi thêm hai kẻ giống hệt mình. Đừng sa vào đám ngoài: xông thẳng tới hắn, thấy dây xanh vừa hiện là đánh trúng một đòn cho đứt phép. Coi chừng hàm răng đất và đám tiểu quỷ bay, hắn vẫn gọi được cả hai.",
+ "diem_yeu": "Mũi tên trúng lúc đang kéo dây cũng ngắt được phép chữa. Dồn vào góc tường thì hắn hết đường nhảy lùi.",
+ "noi_gap": "Giữa đám lính ở Sân Chuông, hiếm khi lộ mặt."
+}

@@ -1,0 +1,23 @@
+{
+ "ma": "khac_he",
+ "ten": "Nghịch Hệ",
+ "lop": "dqboss.CpKhacHe",
+ "so": {
+  "st": {
+   "mac": 0.06,
+   "tu": 0.03,
+   "den": 0.1
+  },
+  "han": {
+   "mac": 200.0,
+   "tu": 140.0,
+   "den": 300.0
+  },
+  "choang": {
+   "mac": 80.0,
+   "tu": 60.0,
+   "den": 100.0
+  }
+ },
+ "mo_ta": "Gây đủ sát thương hệ khắc trong thời hạn."
+}

@@ -1,0 +1,23 @@
+{
+ "ma": "su_do",
+ "cc": "CC-162",
+ "ten": "Sư đồ",
+ "nhom": "Đồng đội và hội nhóm",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcSuDo",
+ "so": {
+  "bac_moi": 4,
+  "gio_moi": 20,
+  "chenh_bac": 3,
+  "chenh_gio": 15,
+  "tam": 16,
+  "he_xp": 0.5,
+  "xp_toi_da": 20,
+  "tran_gio_tro": 60,
+  "tran_gio_thay": 30,
+  "moc_diem": 25,
+  "qua": 3
+ },
+ "mo_ta": "Người dày dạn đi cạnh người mới mà cùng hạ quái dữ thì người mới được thêm kinh nghiệm, người dẫn đường được điểm hội và quà theo mốc điểm.",
+ "cach_choi": "Rủ người mới đi săn và đứng cách nhau không quá 16 khối. Ai ra đòn kết liễu cũng được, cứ hạ quái dữ khi đang ở gần nhau là cả hai có phần."
+}

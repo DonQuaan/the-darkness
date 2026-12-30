@@ -1,0 +1,42 @@
+{
+ "ma": "d01_3",
+ "ten": "Nửa Vành Kim Tuyết",
+ "mat_bang": "d01",
+ "bien_the": 3,
+ "vung": "nui_bang",
+ "kieu": "di_tich",
+ "tham_so": {
+  "so_do": "khuyet",
+  "vong": 2,
+  "tru": 9,
+  "do": [1],
+  "ban_kinh": 22,
+  "cao": 22,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nui_bang_giu_lua_lanh",
+  "q_nui_bang_ke_ru_ngu",
+  "q_nui_bang_den_gia",
+  "q_nui_bang_hiep_si_ngu_bang"
+ ],
+ "viec": "Thắp bốn ngọn đèn trên thềm và dưới sân đúng thứ tự. Ngọn sáng chỉ khoảng cách và hướng tới ngọn kế, thắp nhầm thì làm lại từ đầu.",
+ "su": "Hai đế đèn nằm trên thềm, hai đế nằm dưới sân, giữa chúng là một cuộn dây leo núi cột dở. Người buộc dây không đoán đường: cứ tới một đèn, họ đọc xem đèn kế ở đâu rồi mới leo.",
+ "moc": {
+  "be": [
+   [11, 3, 13],
+   [35, 3, 13],
+   [16, 1, 20],
+   [30, 1, 20]
+  ],
+  "ruong": [
+   [23, 3, 7],
+   [5, 1, 23]
+  ],
+  "cua": [
+   [23, 1, 27]
+  ]
+ },
+ "kich_thuoc": [47, 31, 28]
+}

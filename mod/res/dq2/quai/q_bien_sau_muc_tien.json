@@ -1,0 +1,18 @@
+{
+ "ma": "q_bien_sau_muc_tien",
+ "ten": "Mực Khói Hiền",
+ "loai": "trung_lap",
+ "vung": "bien_sau",
+ "he": "tich",
+ "than": "squid",
+ "chi_so": {"mau": 30, "danh": 5, "danh_phep": true, "toc": 0.9, "co": 0.9},
+ "net": [{"ma": "de_vung", "so": {"ban_kinh": 2, "st": 2, "lau": 60}}, {"ma": "giu_khoang_cach", "so": {"tu": 5, "den": 10}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Túi Mực Khói"],
+ "y_tuong": "Nó lang thang dưới nước, hễ có người áp sát là lùi ra. Lỡ đánh nó thì chỗ nó bơi qua đọng vũng mực hại, nên đứng ngoài vũng mà đánh.",
+ "diem_yeu": "Vũng mực tan sau một lúc, và chỉ hại người đứng trong vũng.",
+ "noi_gap": "Vùng nước sâu vừa quanh rạn, cả ngày lẫn đêm."
+}

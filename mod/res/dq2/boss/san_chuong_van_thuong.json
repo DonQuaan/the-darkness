@@ -1,0 +1,112 @@
+{
+ "ma": "san_chuong_van_thuong",
+ "ten": "Vân Thương Long Kỵ",
+ "danh_hieu": "Người Lính Cuối Của Long Đoàn",
+ "hang": "B",
+ "vung": "san_chuong",
+ "he": "loi",
+ "than": "phantom",
+ "kieu": "BAY",
+ "chi_so": {"mau": 1350, "giap": 9, "chem": 10, "chem_phep": false, "toc_do": 0.33, "co": 3.0, "so_gd": 3, "nghi": 46},
+ "nhip": "don_dap",
+ "rgb": "9A86F2",
+ "thanh": "PURPLE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "polished_andesite", "lech": 0.0, "cao": 0.0, "co": 0.8},
+  {"khoi": "lightning_rod", "lech": 1.3, "cao": 0.2, "co": 2.6},
+  {"khoi": "iron_block", "lech": 0.0, "cao": 0.8, "co": 1.0},
+  {"khoi": "purple_wool", "lech": 2.3, "cao": 0.6, "co": 0.75},
+  {"khoi": "chiseled_quartz_block", "lech": 0.0, "cao": 1.8, "co": 0.7},
+  {"khoi": "purple_wool", "lech": 2.3, "cao": 0.0, "co": 0.55}
+ ],
+ "chieu": [
+  {
+   "ten": "Thương Xuyên Mây",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"lan": 2, "dai": 20, "rong": 2, "toc": 1.3},
+   "bao": 26,
+   "rgb": "9A86F2",
+   "dau_hieu": "rồng chúc mũi, một đường sáng tím kẻ thẳng từ ngọn thương tới người bị nhắm, lao xong lượt đầu thì kẻ lại lượt nữa"
+  },
+  {
+   "ten": "Cắm Thương",
+   "modun": "bo_nhao",
+   "gd": 1,
+   "di": false,
+   "st": 13,
+   "so": {"lan": 1, "ban_kinh": 4, "dau_dat": 75},
+   "bao": 30,
+   "rgb": "9A86F2",
+   "dau_hieu": "người và rồng vút thẳng lên cao, vòng bóng bám chân một người, chuông ngân và vòng đỏ nằm im là mũi thương sắp cắm xuống giữa vòng"
+  },
+  {
+   "ten": "Đấu Thương",
+   "modun": "tra_dan",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 1, "toc": 0.6, "mau_boss": 0.04},
+   "bao": 40,
+   "dau_hieu": "một đốm sáng tụ trước ngực rồng, dây sáng nối thẳng tới người bị thách, rồi đốm sáng rời ra bay đuổi theo người ấy"
+  },
+  {
+   "ten": "Sấm Cánh",
+   "modun": "cuong_phong",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"lau": 60, "luc": 0.65},
+   "bao": 42,
+   "rgb": "9A86F2",
+   "dau_hieu": "tiếng rồng vỗ cánh mỗi lúc một gắt, mũi tên dưới chân chỉ hướng gió sắp quét qua sân"
+  },
+  {
+   "ten": "Thương Treo",
+   "modun": "bom_gan",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 3, "ban_kinh": 5},
+   "bao": 60,
+   "dau_hieu": "khối nổ treo trên đầu mỗi người bị chọn, vòng sét quanh chân họ kêu tích mỗi lúc một dồn"
+  },
+  {
+   "ten": "Vụt Sau Lưng",
+   "modun": "hien_sau_lung",
+   "gd": 3,
+   "di": false,
+   "st": 12,
+   "so": {"lan": 3, "tam": 4.5},
+   "bao": 26,
+   "rgb": "9A86F2",
+   "dau_hieu": "người và rồng tan vào khói, một cụm khói khác nổi lên ngay sau lưng người bị nhắm kèm ba vạch sáng xoè quạt"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "do_khien_dung",
+   "so": {"so": 2, "choang": 100},
+   "loi": "Giương khiên đỡ trọn hai cú lao hay cú giáng liền nhau là thương hắn gãy. Không mang khiên thì đánh trúng hắn ngay lúc hắn vừa ra chiêu, hai lần liền!"
+  },
+  {"ma": "du_tuong", "so": {"choang": 80}, "loi": "Đứng trước cột đá, chờ rồng lao tới rồi bước sang bên cho nó đâm sầm vào cột!"}
+ ],
+ "luat_san": [{"ma": "cot_sup", "so": {"so": 4, "ben": 4}}],
+ "loi": {
+  "ra_mat": [
+   "Bản tướng nhìn khắp sân rồi. Chưa ai đáng để bản tướng xuống yên.",
+   "Thương đã hạ ngang. Kẻ đi bộ nào dám đứng giữa làn đấu?",
+   "Long Đoàn chào trước khi đánh. Các ngươi có biết chào không?"
+  ],
+  "doi_pha": ["Khá lắm. Từ giờ rồng và người cùng đánh, các ngươi giữ lấy chân mình.", "Rồng mệt, thương chưa mệt. Kẻ nào dám bước vào làn cuối?"],
+  "thua": ["Long Đoàn không còn ai. Đừng tự nhận các ngươi đã thắng cả đoàn.", "Bản tướng dựng thương chào. Rồng ơi, bay về trước đi."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Dải Cờ Long Đoàn",
+ "y_tuong": "Viên tướng cuối cùng của một đoàn quân đã tan, cưỡi rồng lao từng làn thẳng tắp như đấu thương. Né mãi thì hắn cứ ngồi trên cao mà chê; dám đứng lại đỡ hai đòn liền, hoặc dụ hắn húc vào cột đá, mới hất được hắn khỏi yên.",
+ "noi_gap": "Sân boss vùng Sân Chuông trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì người và rồng cùng hạ xuống",
+ "meo": "Giơ khiên đỡ hai cú lao hay giáng liền nhau là thương hắn gãy; không có khiên thì đứng trước cột đá, chờ rồng lao tới rồi bước sang bên."
+}

@@ -1,0 +1,17 @@
+{
+ "ma": "q_bien_sau_x_cua_khien",
+ "ten": "Cua Khiên Đá",
+ "loai": "thu_dich",
+ "vung": "bien_sau",
+ "he": "gai",
+ "than": "spider",
+ "chi_so": {"mau": 32, "danh": 5, "danh_phep": false, "toc": 0.95, "co": 1.2},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.25, "goc": 80}}, {"ma": "nhay_cao", "so": {"luc": 0.7, "nhip": 140, "ban_kinh": 2.5}}],
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mảnh Mai Đá", "Càng Cua Mòn"],
+ "y_tuong": "Mai trước của nó đỡ gần hết đòn đánh thẳng mặt, người chơi phải vòng sang hông hoặc đợi nó nhảy lên rồi đánh lúc vừa đáp xuống.",
+ "diem_yeu": "Hông và lưng không có mai; vừa giậm xuống xong là lúc dễ vòng ra sau nhất.",
+ "noi_gap": "Bãi đá ngầm và chân các tháp chìm."
+}

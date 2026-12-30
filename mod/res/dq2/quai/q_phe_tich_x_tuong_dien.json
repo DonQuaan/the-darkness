@@ -1,0 +1,22 @@
+{
+ "ma": "q_phe_tich_x_tuong_dien",
+ "ten": "Ông Tượng Trước Điện",
+ "loai": "tinh_anh",
+ "vung": "phe_tich",
+ "he": "quang",
+ "than": "iron_golem",
+ "chi_so": {"mau": 110, "danh": 9, "danh_phep": false, "toc": 0.8, "co": 1.25},
+ "net": [
+  {"ma": "giap_truoc", "so": {"chiu": 0.25, "goc": 75}},
+  {"ma": "keo_gan", "so": {"tam": 12, "luc": 1.0, "nhip": 140}},
+  {"ma": "canh_giu", "so": {"ban_kinh": 10, "hoi": 0.03}}
+ ],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Ngọc Mắt Tượng", "Mảnh Đá Khắc Chữ"],
+ "y_tuong": "Tượng kéo kẻ đứng xa lại, giáp trước rất dày và hễ về được bệ là hồi máu, người chơi phải đánh bên hông, bám đánh liên tục chứ đừng bỏ chạy giữa chừng cho nó nghỉ.",
+ "diem_yeu": "Hông và lưng không có giáp, nó xoay chậm nên đi vòng là trúng.",
+ "noi_gap": "Trước cửa đại điện đổ"
+}

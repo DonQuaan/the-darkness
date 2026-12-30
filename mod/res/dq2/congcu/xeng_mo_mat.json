@@ -1,0 +1,14 @@
+{
+ "ma": "xeng_mo_mat",
+ "ten": "Xẻng Mở Mặt",
+ "loai": "congcu",
+ "bac": 1,
+ "he": "tro",
+ "nen": "stone_shovel",
+ "hinh": "",
+ "toc_dao": 5,
+ "ben": 400,
+ "dong": [{"ma": "dao_rong", "so": {}}],
+ "mo_ta": ["Đào cả một mặt vuông quanh ô đang trỏ, ngồi xuống thì chỉ đào đúng một ô."],
+ "nguon": {"lo_ren": ""}
+}

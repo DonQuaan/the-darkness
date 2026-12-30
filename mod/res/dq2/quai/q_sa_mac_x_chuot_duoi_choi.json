@@ -1,0 +1,16 @@
+{
+ "ma": "q_sa_mac_x_chuot_duoi_choi",
+ "ten": "Chuột Nhảy Đuôi Chổi",
+ "loai": "hien",
+ "vung": "sa_mac",
+ "he": "gai",
+ "than": "rabbit",
+ "chi_so": {"mau": 6, "danh": 0, "danh_phep": false, "toc": 1.25, "co": 0.8},
+ "net": [{"ma": "nhay_cao", "so": {"luc": 0.7, "nhip": 80}}, {"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 10}}],
+ "do_hiem": "it",
+ "gio": "dem",
+ "chien_loi_pham": ["Sợi Đuôi Mềm"],
+ "y_tuong": "Chú chuột nhảy tưng tưng và luôn giữ một quãng với người, muốn ngắm lâu thì đứng lại từ xa, càng sấn tới nó càng lùi.",
+ "diem_yeu": "Nó hiền, không đánh ai; đứng yên cách vài bước là ngắm được.",
+ "noi_gap": "Mặt cát mát sau khi mặt trời lặn."
+}

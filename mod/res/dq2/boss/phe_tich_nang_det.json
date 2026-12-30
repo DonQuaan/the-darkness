@@ -1,0 +1,99 @@
+{
+ "ma": "phe_tich_nang_det",
+ "ten": "Nàng Dệt Tro",
+ "danh_hieu": "Người May Áo Cho Kẻ Đã Khuất",
+ "hang": "A",
+ "vung": "phe_tich",
+ "he": "gai",
+ "than": "spider",
+ "kieu": "BO",
+ "chi_so": {"mau": 2390, "giap": 8, "chem": 10, "chem_phep": false, "toc_do": 0.3, "co": 2.1, "so_gd": 2, "nghi": 46},
+ "nhip": "du_kich",
+ "rgb": "B0BEC5",
+ "thanh": "WHITE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "cobweb", "lech": 0.85, "cao": 0.25, "co": 0.55},
+  {"khoi": "loom", "lech": 0.95, "cao": -0.1, "co": 0.34},
+  {"khoi": "cobweb", "lech": 0.85, "cao": 0.25, "co": 0.55},
+  {"khoi": "white_wool", "lech": 0.95, "cao": -0.1, "co": 0.28}
+ ],
+ "chieu": [
+  {
+   "ten": "Tơ Căng Ngang",
+   "modun": "song_khep",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"tam": 14, "toc": 0.45},
+   "dau_hieu": "một vòng tơ bạc căng quanh rìa sân, ngân như dây đàn rồi siết dần vào"
+  },
+  {
+   "ten": "Kim Thêu",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": false,
+   "st": 7,
+   "so": {"so": 4, "toc": 0.3, "song": 120},
+   "dau_hieu": "nó rụt chân trước, mấy đầu kim sáng hiện quanh mình rồi đuổi theo người"
+  },
+  {
+   "ten": "Buông Mình",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": true,
+   "st": 11.5,
+   "so": {"ban_kinh": 3, "them": 2, "xa": 6},
+   "dau_hieu": "bóng tròn lớn dần dưới chân bạn và quanh chỗ bạn đứng"
+  },
+  {
+   "ten": "Áo Liệm",
+   "modun": "day_troi",
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "so": {"so": 2, "mau": 4, "lau": 80},
+   "dau_hieu": "nó cuộn tơ thật nhanh giữa các chân, chỉ trườn thành vòng quanh chân bạn"
+  },
+  {
+   "ten": "Sương Thuốc Nhuộm",
+   "modun": "cao_thap",
+   "gd": 2,
+   "di": true,
+   "st": 11,
+   "so": {"dot": 3, "cao": 1.1},
+   "dau_hieu": "hơi nhuộm dâng lên: đỏ là là mặt đất, tím lơ lửng ngang ngực"
+  },
+  {
+   "ten": "Kén Con",
+   "modun": "moc_no",
+   "gd": 2,
+   "di": true,
+   "st": 11.5,
+   "so": {"so": 3, "ban_kinh": 4, "han": 90},
+   "dau_hieu": "mấy kén liệm cài thuốc nổ hiện quanh người, tích tắc mỗi lúc một gấp"
+  },
+  {
+   "ten": "Thu Hết Sợi Chỉ",
+   "ghep": ["hut", "tia_thang"],
+   "cach_tick": 30,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "dau_hieu": "chỉ dưới chân kéo mọi người về phía nàng, rồi những đường thẳng kẻ toả ra"
+  }
+ ],
+ "cach_pha": [{"ma": "dut_xich", "so": {"so": 3, "mau": 4, "choang": 90}, "loi": "Nửa sau nó nối chỉ vào cột mà hút lại máu. Chém mắt xích sáng giữa mỗi sợi, đứt hết là nó ngã."}],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 6}}],
+ "loi": {
+  "ra_mat": ["Vai áo ngươi sứt chỉ kìa. Đứng yên, ta vá cho.", "Làng này ai đi xa, ta cũng may cho một tấm áo.", "Khung cửi còn dở một tấm, vừa hay có khách tới đo."],
+  "doi_pha": ["Hết chỉ trắng rồi. Thôi thì đem nhuộm, nhuộm cho khách khỏi chê."],
+  "thua": ["Đường kim cuối... tuột mất rồi.", "Gấp giúp ta tấm áo còn dở. Nó không phải may cho ngươi đâu."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Tơ Liệm Bạc",
+ "y_tuong": "Người thợ may của làng nay dệt áo liệm bằng tro: tơ siết từ rìa vào, kim đuổi theo người, chỉ quấn chân. Nửa sau nàng nối chỉ vào cột để giữ mạng, cắt hết chỉ là nàng ngã.",
+ "noi_gap": "Sân boss vùng Phế Tích trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Nửa sau bỏ nó đó mà chém đứt ba sợi chỉ nối vào cột; vòng tơ siết vào thì nhảy qua."
+}

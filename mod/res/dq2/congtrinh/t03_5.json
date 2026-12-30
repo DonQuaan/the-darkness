@@ -1,0 +1,41 @@
+{
+ "ma": "t03_5",
+ "ten": "Ải Tử Thủ Gò Hoang",
+ "mat_bang": "t03",
+ "bien_the": 5,
+ "vung": "nghia_dia",
+ "kieu": "san_boss",
+ "tham_so": {
+  "so_do": "tu_thu",
+  "thap": 6,
+  "lop": 2,
+  "rong": 31,
+  "cao": 30,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nghia_dia_diem_binh",
+  "q_nghia_dia_linh_xep_thuan",
+  "q_nghia_dia_than_tien_canh_ai",
+  "q_nghia_dia_cung_thu_mua_ten"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa trong sân trước thành lâu thì kẻ canh sân ra trận; hạ xong ba ngày game sau mới gọi lại được.",
+ "su": "Cổng ngoài đã đóng từ bên trong, then cài còn nguyên trên giá. Đội giữ ải chọn đứng lại, mộ của họ xếp dọc theo tường sân.",
+ "moc": {
+  "be": [
+   [8, 1, 15],
+   [24, 1, 15],
+   [8, 1, 31],
+   [24, 1, 31]
+  ],
+  "ruong": [
+   [4, 1, 6],
+   [28, 1, 6]
+  ],
+  "cua": [
+   [16, 1, 43]
+  ]
+ },
+ "kich_thuoc": [33, 38, 44]
+}

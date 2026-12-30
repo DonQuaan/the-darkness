@@ -1,0 +1,33 @@
+{
+ "ma": "hiep_si",
+ "ten": "Hiệp Sĩ",
+ "nhom": "công và thủ",
+ "lop": "dq2vai.VaiHiepSi",
+ "y": "Đứng giữa đội và cái chết, chọn một người để thề bảo vệ và trả đũa kẻ đụng tới người đó.",
+ "gay": 1.02,
+ "chiu": 0.88,
+ "ban_cong": 0.025,
+ "ban_song": 0.065,
+ "mot_minh": { "gay": 1.08, "chiu": 0.95 },
+ "tay_phu": "khiên",
+ "nhanh": { "a": "Lời Thề", "b": "Phán Xét" },
+ "noi_tai": { "ten": "Dấu Thề", "mo_ta": "Giơ khiên ngay trước khi đòn tới thì được một dấu, tối đa ba. Mỗi dấu tăng 4 % sát thương, dấu mới nhất giữ cả chồng thêm 8 giây." },
+ "chieu": [
+  { "ma": "ganh_the", "ten": "Gánh Thề", "nhanh": "a", "hoi": 480, "mo_ta": "Nối một bạn trong 12 khối (người đang ngắm, không thì người yếu máu nhất), nhận thay 35 % đòn của bạn trong 6 giây. Không có ai thì dựng khiên bằng 12 % máu cho mình." },
+  { "ma": "tuyen_an", "ten": "Tuyên Án", "nhanh": "b", "hoi": 280, "mo_ta": "Tiêu hết dấu, chém một nhát mạnh thêm 25 % mỗi dấu vào con đang ngắm; cả đội đánh nó đau hơn 5 % trong 5 giây." }
+ ],
+ "tuyet_ky": { "ten": "Thành Luỹ Bình Minh", "mo_ta": "Trong 6 giây, bạn và đồng đội trong 7 khối được giữ lại ở 1 máu khi trúng đòn chí mạng, mỗi người một lần. Dưới bậc VIII chỉ 4 giây trong 5 khối." },
+ "vach": { "danh": 2, "bi_danh": 4 },
+ "loi_dung": [
+  { "ten": "Thề Vệ", "nhanh": "a", "do": "Giáp Bảo Vệ IV, đá rune máu, phép Khiên Hồn và Vững Chãi", "khi": "Đi với người mới hoặc Tế Tư" },
+  { "ten": "Án Quan", "nhanh": "b", "do": "Đá rune vật lý, phép Lôi Ấn và Vệt Trăng", "khi": "Đội ba người đang thiếu sức đánh" },
+  { "ten": "Độc Hành", "nhanh": "a", "do": "Nửa máu nửa công, phép Huyết Khế và Khiên Hồn", "khi": "Chơi một mình" }
+ ],
+ "meo": [
+  "Đợi đòn sắp chạm mới giơ khiên, đừng giơ suốt. Giơ sẵn từ lâu thì vẫn chặn được nhưng không có dấu.",
+  "Đỡ đúng nhịp cho 12 điểm vạch. Gánh đòn thay bạn thì mỗi 1 % máu mất đi cho thêm một điểm.",
+  "Bấm Gánh Thề lúc boss quay sang người yếu nhất, và ngắm đúng người ấy nếu có nhiều bạn đứng gần.",
+  "Gom đủ ba dấu rồi mới Tuyên Án, gọi cả đội dồn vào con đang có vòng vàng trên đầu.",
+  "Giữ Thành Luỹ cho đòn lớn nhất của boss. Thấy vùng báo trước phủ cả đội thì chạy vào giữa, ngước lên trời và bấm F."
+ ]
+}

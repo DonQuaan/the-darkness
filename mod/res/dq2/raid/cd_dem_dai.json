@@ -1,0 +1,8 @@
+{
+ "ma": "cd_dem_dai",
+ "ten": "Đêm Dài Một Ngọn Đuốc",
+ "kieu": "chien_dich",
+ "mo_ta": "Trời tối hẳn, chỉ quanh đuốc là đứng được. Cả đội phải đi theo người cầm đuốc; cầm lâu bỏng tay nên phải đặt xuống cho người khác, mà đuốc nằm đất thì vòng sáng co dần.",
+ "luat": "Ở trong vòng sáng của đuốc tới khi trời sáng, thay nhau cầm đuốc và không cần hạ hết quái.",
+ "so": {"giay": 90, "nhanh": 3, "sang": 7, "sang_it": 3.5, "lui": 15, "tay": 20, "nghi": 5, "chiu": 2, "dau": 10, "tam_nhat": 1.8, "ve_tam": 25, "hong": 3, "phat": 1.12}
+}

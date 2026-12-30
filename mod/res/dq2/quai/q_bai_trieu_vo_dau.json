@@ -1,0 +1,18 @@
+{
+ "ma": "q_bai_trieu_vo_dau",
+ "ten": "Vò Dầu Trôi",
+ "loai": "thu_dich",
+ "vung": "bai_trieu",
+ "he": "tro",
+ "than": "creeper",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": false, "toc": 0.97, "co": 1.14},
+ "net": [{"ma": "no_khi_chet", "so": {"ban_kinh": 3, "st": 8, "cho": 24}}, {"ma": "de_vung", "so": {"ban_kinh": 2, "st": 2, "lau": 80}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Dầu Hoả Cổ", "Mảnh Vò Sành"],
+ "y_tuong": "Nó đi tới đâu để lại vũng hại tới đó, chết thì nhấp nháy rồi nổ. Dụ nó ra xa lối mình đi rồi hạ, đừng để nó nổ sát người.",
+ "diem_yeu": "Nổ chỉ trúng người đứng gần chỗ nó chết, nên đứng xa là an toàn.",
+ "noi_gap": "Quanh xác chiến thuyền mắc cạn."
+}

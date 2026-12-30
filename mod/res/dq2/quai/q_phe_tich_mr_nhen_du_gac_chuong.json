@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_mr_nhen_du_gac_chuong",
+ "ten": "Nhện Đu Gác Chuông",
+ "loai": "thu_dich",
+ "vung": "phe_tich",
+ "he": "trieu",
+ "than": "spider",
+ "chi_so": {"mau": 24, "danh": 5, "danh_phep": false, "toc": 1.1, "co": 1.08},
+ "net": [{"ma": "nhay_cao", "so": {"luc": 1.15, "nhip": 90, "ban_kinh": 3}}, {"ma": "de_vung", "so": {"ban_kinh": 2.5, "st": 2, "lau": 100}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Nọc Đọng Đáy Chuông"],
+ "y_tuong": "Nó khựng lại vẽ vòng đỏ dưới chân bạn rồi đu mình giậm xuống, bò tới đâu rỉ nọc thành vũng tới đó. Bước ra ngoài vòng, men theo khoảng sân còn sạch vũng, đợi nó vừa đáp đất thì áp vào chém.",
+ "diem_yeu": "Đáp đất xong chừng ba giây nó mới lấy đà lại được, quãng đó cứ chém thoải mái, chỉ coi chừng vũng nọc.",
+ "noi_gap": "Chân gác chuông nghiêng giữa đồng."
+}

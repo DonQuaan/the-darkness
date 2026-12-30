@@ -1,0 +1,67 @@
+{
+ "ma": "nui_bang_son_duong",
+ "ten": "Sơn Dương Vỡ Đỉnh",
+ "danh_hieu": "Vó Gõ Trên Bậc Vực",
+ "hang": "B",
+ "vung": "nui_bang",
+ "he": "loi",
+ "than": "goat",
+ "kieu": "BO",
+ "chi_so": {"mau": 1050, "giap": 8, "chem": 5, "chem_phep": true, "toc_do": 0.31, "co": 1.7, "so_gd": 2, "nghi": 30},
+ "nhip": "don_dap",
+ "rgb": "C5E1A5",
+ "thanh": "YELLOW",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "lightning_rod", "lech": 0.55, "cao": 0.55, "co": 0.5},
+  {"khoi": "calcite", "lech": 0.85, "cao": -0.1, "co": 0.35},
+  {"khoi": "pointed_dripstone", "lech": 0.9, "cao": -0.3, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Húc Xuống Bậc",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"lan": 1, "dai": 16, "rong": 1.3, "toc": 1.3},
+   "dau_hieu": "nó lùi ba bước, đầu cúi sát đá, một vệt kẻ thẳng tới bạn"
+  },
+  {"ten": "Nhảy Theo", "modun": "vong_no", "gd": 1, "di": false, "st": 5.5, "so": {"ban_kinh": 2.5, "them": 0}, "dau_hieu": "bóng nó phủ tròn lên đúng chỗ bạn đang đứng"},
+  {
+   "ten": "Đá Hậu Sạt Bậc",
+   "modun": "cao_thap",
+   "gd": 1,
+   "di": false,
+   "st": 5,
+   "so": {"dot": 2, "cao": 1.2},
+   "dau_hieu": "vó sau hất đá, bụi đỏ sát đất hay bụi tím ngang ngực"
+  },
+  {
+   "ten": "Lắc Sừng Quét",
+   "modun": "song",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 3, "toc": 0.75, "cach": 12},
+   "dau_hieu": "sừng hạ ngang quét đất, tuyết dạt ra từng vành"
+  },
+  {"ten": "Hí Gọi Bầy Dê", "modun": "he_khien", "gd": 2, "di": false, "st": 0, "so": {"so": 2, "lau": 300}, "dau_hieu": "nó ngửa cổ hí dài, hai vách vọng tiếng dê, rồi hộ vệ cầm khiên phát sáng chạy ra đứng quanh nó"}
+ ],
+ "cach_pha": [{"ma": "du_tuong", "so": {"choang": 100}, "loi": "Đứng trước cột đá, đợi nó cúi đầu húc rồi tránh ra. Sừng đập vào đá là nó choáng!"}],
+ "luat_san": [{"ma": "hai_tang", "so": {"cao": 3, "be": 5}}],
+ "loi": {
+  "ra_mat": [
+   "(Tiếng vó gõ từ mỏm đá cao nhất, chậm rãi, rồi dồn lại.)",
+   "(Một con dê xám đứng cheo leo trên mép vực, nghiêng đầu đo khoảng cách tới ngực ngươi.)",
+   "(Nó cạo sừng vào đá. Tia lửa nhỏ bắn ra, rơi xuống rất lâu mà chưa thấy đáy.)"
+  ],
+  "doi_pha": ["(Sừng nó nứt một đường sáng. Nó hí lên, và cả sườn núi có tiếng đáp.)"],
+  "thua": ["(Nó đứng ở bậc cuối, ngước nhìn đỉnh núi rồi quỳ hai chân trước xuống.)", "(Tiếng vó gõ thêm một nhịp, lạc đi trong gió, rồi im.)"]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Sừng Đá Núi",
+ "y_tuong": "Trận trên sườn nhiều bậc có bệ bật lên tầng cao. Con dê húc thẳng rất nhanh, người chơi mượn chính cú húc ấy để dụ nó đâm sừng vào cột đá, và dùng bệ để đổi độ cao khi đá sạt.",
+ "noi_gap": "Sân boss vùng Núi Băng trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Để cột đá ở sau lưng rồi né ngang lúc nó húc. Bụi đỏ sát đất thì nhảy, bụi tím ngang ngực thì ngồi xuống."
+}

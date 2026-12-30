@@ -1,0 +1,24 @@
+{
+ "ma": "do_quang",
+ "ten": "Dò Quặng",
+ "loai": "congcu",
+ "lop": "dq2vukhi.DongDoQuang",
+ "so": {
+  "ban_kinh": {
+   "mac": 10.0,
+   "tu": 6.0,
+   "den": 16.0
+  },
+  "lau": {
+   "mac": 100.0,
+   "tu": 60.0,
+   "den": 200.0
+  },
+  "hoi": {
+   "mac": 300.0,
+   "tu": 200.0,
+   "den": 900.0
+  }
+ },
+ "mo_ta": "Chỉ hướng quặng gần nhất cùng loại đang cầm ở tay phụ."
+}

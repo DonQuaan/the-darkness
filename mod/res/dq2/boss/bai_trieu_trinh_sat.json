@@ -1,0 +1,85 @@
+{
+ "ma": "bai_trieu_trinh_sat",
+ "ten": "Bóng Lau Sậy",
+ "danh_hieu": "Tai Mắt Đạo Quân Mất",
+ "hang": "B",
+ "vung": "bai_trieu",
+ "he": "gai",
+ "than": "bogged",
+ "kieu": "BO",
+ "chi_so": {"mau": 1100, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.33, "co": 1.5, "so_gd": 2, "nghi": 48},
+ "nhip": "du_kich",
+ "rgb": "9CCC65",
+ "thanh": "GREEN",
+ "mac": {
+  "HEAD": {"mon": "leather_helmet", "nhuom": "6D8B3A"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "9CCC65"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "4E5B31"},
+  "FEET": {"mon": "leather_boots", "nhuom": "4E342E"},
+  "MAINHAND": {"mon": "bow"}
+ },
+ "trang_suc": [
+  {"khoi": "sugar_cane", "lech": 0.75, "cao": 0.55, "co": 0.55},
+  {"khoi": "sugar_cane", "lech": 0.9, "cao": 0.2, "co": 0.4},
+  {"khoi": "moss_block", "lech": 0.6, "cao": 0.85, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Tên Tẩm Bùn",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": true,
+   "st": 6,
+   "so": {"so": 2, "toc": 0.42, "song": 100},
+   "dau_hieu": "một đốm xanh loé trong bụi lau rồi mũi tên lượn theo người"
+  },
+  {
+   "ten": "Bẫy Cọc Ngầm",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 9, "cach": 2, "ban_kinh": 1.5, "cach_tick": 3, "hang": 1},
+   "dau_hieu": "bong bóng xếp thành đường thẳng chạy về phía chân ngươi"
+  },
+  {
+   "ten": "Khói Đầm",
+   "modun": "cao_thap",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"dot": 2, "cao": 1.2},
+   "dau_hieu": "hơi đỏ là là mặt bùn thì nhảy, hơi tím ngang ngực thì ngồi"
+  },
+  {
+   "ten": "Hình Nộm Rơm",
+   "modun": "phan_than",
+   "gd": 2,
+   "di": false,
+   "st": 8,
+   "so": {"so": 4, "lau": 160},
+   "dau_hieu": "nhiều bóng quay một vòng rồi đứng im, chỉ bóng thật còn cành lau trên mình"
+  },
+  {
+   "ten": "Đánh Lén",
+   "modun": "hien_sau_lung",
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "so": {"lan": 3, "tam": 3},
+   "dau_hieu": "nó biến vào sương, tiếng lội nước vòng ra sau lưng"
+  }
+ ],
+ "cach_pha": [{"ma": "im_lang", "so": {"lau": 80, "choang": 90}, "loi": "Nó khum tay nghe ngóng. Đừng ai đánh cho tới khi nó bỏ tay xuống."}],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 8}}],
+ "loi": {
+  "ra_mat": ["Suỵt. Ta đếm xong các ngươi từ lúc còn ở ngoài bờ.", "Đừng tìm ta. Lau nghiêng về đâu cũng là tai của ta.", "Đạo quân mất rồi, nhưng lệnh canh chưa ai rút."],
+  "doi_pha": ["Ngươi nhìn thấy ta à? Vậy thì không được về."],
+  "thua": ["Báo về... không còn ai nhận tin.", "Lau đừng rì rào nữa. Ta muốn nghe tiếng gọi thu quân."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Ống Tiêu Lau Đen",
+ "y_tuong": "Tên trinh sát không đánh chính diện: tên bám người, hàng cọc nổ, bóng rơm giả rồi hiện ra sau lưng. Người chơi nấp sau bờ lau và biết dừng tay khi nó nghe ngóng.",
+ "noi_gap": "Sân boss vùng Bãi Triều trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Lúc nó khum tay nghe thì thu vũ khí lại. Tên bay theo thì nấp sau bờ lau."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_bai_trieu_mr_mot_day_hao",
+ "ten": "Ma Mót Đáy Hào",
+ "loai": "thu_dich",
+ "vung": "bai_trieu",
+ "he": "huyet",
+ "than": "drowned",
+ "chi_so": {"mau": 34, "danh": 5, "danh_phep": false, "toc": 1.1, "co": 0.92},
+ "net": [{"ma": "rinh_sau", "so": {"gay": 0.5, "tam": 12}}, {"ma": "cap_do", "so": {"so": 3, "toc": 0.3}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "C0392B"}, "FEET": {"mon": "leather_boots", "nhuom": "3A2E1E"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 2},
+ "chien_loi_pham": ["Đãy Tiền Chìm", "Móc Mò Xác"],
+ "y_tuong": "Kẻ đội mũ đỏ chỉ lẻn tới khi bạn quay lưng, và nó thèm cái túi của bạn. Bị móc mất đồ thì đuổi trong nửa phút, tự tay hạ nó được gấp đôi; để sổng thì đồ vẫn về, chỉ mất phần lời.",
+ "diem_yeu": "Bị nhìn từ xa hơn bốn khối là nó đứng chết trân, bắn cung lúc đó ăn chắc. Khiên đỡ được cú chạm thì không mất món nào.",
+ "noi_gap": "Đáy hào ngập nước, đồ rơi của hai đạo quân còn nằm đầy."
+}

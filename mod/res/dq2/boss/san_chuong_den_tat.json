@@ -1,0 +1,101 @@
+{
+ "ma": "san_chuong_den_tat",
+ "ten": "Kẻ Đoạt Đèn",
+ "danh_hieu": "Bóng Đi Giữa Hàng Quân",
+ "hang": "A",
+ "vung": "san_chuong",
+ "he": "tich",
+ "than": "illusioner",
+ "kieu": "BO",
+ "chi_so": {"mau": 2430, "giap": 10, "chem": 10, "chem_phep": true, "toc_do": 0.27, "co": 2.0, "so_gd": 2, "nghi": 44},
+ "nhip": "du_kich",
+ "rgb": "5E35B1",
+ "thanh": "PURPLE",
+ "mac": {"MAINHAND": {"mon": "soul_lantern"}},
+ "trang_suc": [
+  {"khoi": "lantern", "lech": 1.1, "cao": -0.7, "co": 0.6},
+  {"khoi": "soul_lantern", "lech": 1.1, "cao": -1.7, "co": 0.6},
+  {"khoi": "lantern", "lech": 1.1, "cao": -2.7, "co": 0.6},
+  {"khoi": "soul_lantern", "lech": 1.1, "cao": -1.2, "co": 0.5},
+  {"khoi": "lantern", "lech": 1.1, "cao": -2.2, "co": 0.5}
+ ],
+ "chieu": [
+  {
+   "ten": "Dao Từ Hàng Sau",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"nhat": 2, "cua": 8},
+   "dau_hieu": "bóng đen lẻn sát sau hàng quân, ánh dao loé lên hai lần"
+  },
+  {
+   "ten": "Móc Vào Bóng Tối",
+   "modun": "xich_keo",
+   "gd": 1,
+   "di": false,
+   "st": 10.0,
+   "so": {"so": 1, "mau": 2, "luc": 0.3, "lau": 60},
+   "dau_hieu": "một sợi xích mờ vươn dần tới người đứng xa nhất, vòng dưới chân người ấy khép lại"
+  },
+  {
+   "ten": "Màn Khói Xám",
+   "modun": "vung",
+   "gd": 1,
+   "di": true,
+   "st": 3.0,
+   "so": {"so": 2, "ban_kinh": 3, "lau": 100},
+   "dau_hieu": "khói cuộn thấp từ tay áo hắn rồi đọng lại trên sàn"
+  },
+  {
+   "ten": "Ảnh Quân Giả",
+   "modun": "phan_than",
+   "gd": 2,
+   "di": false,
+   "st": 9.0,
+   "so": {"so": 4, "lau": 200},
+   "dau_hieu": "hàng quân tách ra thành vòng, mấy kẻ giống hệt nhau quay một lượt rồi đứng im"
+  },
+  {
+   "ten": "Mắt Đêm",
+   "modun": "hien_sau_lung",
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "so": {"lan": 3, "tam": 2.5},
+   "dau_hieu": "hắn tan vào khói, đám khói hiện lại ngay sau lưng người bị nhắm"
+  },
+  {
+   "ten": "Đêm Sập",
+   "modun": "mat_den",
+   "gd": 2,
+   "di": false,
+   "st": 8.0,
+   "so": {"so": 3, "ban_kinh": 3.5, "lau": 140},
+   "dau_hieu": "mọi ngọn đèn chao cùng lúc, bóng tối đổ xuống cả sân"
+  },
+  {
+   "ten": "Hút Cạn Ánh Đèn",
+   "ghep": ["hut", "hien_sau_lung"],
+   "cach_tick": 80,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 10.0,
+   "so": {},
+   "dau_hieu": "ánh đèn quanh sân bị hút dồn về phía hắn, rồi hắn tắt hẳn khỏi chỗ đứng"
+  }
+ ],
+ "cach_pha": [{"ma": "nen_tat", "so": {"so": 4, "han": 300, "choang": 80}, "loi": "Hắn thổi tắt nến quanh sân. Bấm hoặc đánh từng cây, thắp đủ bốn cây kịp giờ thì hắn choáng."}],
+ "luat_san": [{"ma": "troi_dem", "so": {"nhip": 800, "lau": 260}}],
+ "loi": {
+  "ra_mat": ["Ngươi đếm kỹ chưa? Hàng quân vừa dôi ra một người.", "Đèn của ngươi đẹp đấy. Cho ta mượn vài ngọn.", "Cứ nhìn quanh đi. Ta đứng ngay chỗ ngươi vừa nhìn qua."],
+  "doi_pha": ["Giờ thì mấy khuôn mặt đều giống ta. Chọn một đi.", "Tắt dần nhé. Từng ngọn một, cho ngươi kịp sợ."],
+  "thua": ["Sáng quá... ta chẳng còn chỗ nào để lẫn vào.", "Thôi được, trả đèn lại cho ngươi. Trả cả bóng nữa."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Tim Đèn Ám Khói",
+ "y_tuong": "Kẻ cướp đèn đánh lén trong bóng tối rồi lẫn giữa những bản sao. Người chơi thắp lại nến, bám lấy vùng đèn sáng và nhận ra kẻ thật nhờ chùm đèn quay quanh hắn.",
+ "noi_gap": "Sân boss vùng Sân Chuông trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Nến tắt thì thắp lại cho đủ bốn cây; giữa đám giống hệt nhau, chỉ kẻ có chùm đèn quay quanh mới là thật."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_te_tu_02",
+ "ten": "Đèn Thề Than Hồng",
+ "loai": "cay",
+ "vai": "te_tu",
+ "bac": 2,
+ "nhanh": "",
+ "he": "quang",
+ "nen": "echo_shard",
+ "hinh": "minecraft:soul_lantern",
+ "danh": 8.6,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "soi_sang", "so": {"he": 0.189, "lau": 101}}],
+ "mo_ta": ["Đèn đỏ ánh than hồng ấm áp. Ánh đèn bám lên kẻ bị đánh để cả đội nhìn ra."],
+ "nguon": {"lo_ren": "cay_te_tu_01"}
+}

@@ -1,0 +1,104 @@
+{
+ "ma": "the_end_mau_trung",
+ "ten": "Mẫu Trùng Đục Đảo",
+ "danh_hieu": "Thứ Ăn Mặt Đất",
+ "hang": "A",
+ "vung": "the_end",
+ "he": "gai",
+ "than": "silverfish",
+ "kieu": "BO",
+ "chi_so": {"mau": 2380, "giap": 10, "chem": 10, "chem_phep": false, "toc_do": 0.25, "co": 3.6, "so_gd": 2, "nghi": 44},
+ "nhip": "du_kich",
+ "rgb": "A1887F",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "end_stone", "lech": 1.2, "cao": -0.55, "co": 0.6},
+  {"khoi": "pointed_dripstone", "lech": 1.1, "cao": -0.2, "co": 0.7},
+  {"khoi": "gravel", "lech": 1.2, "cao": -0.65, "co": 0.45},
+  {"khoi": "pointed_dripstone", "lech": 1.1, "cao": -0.2, "co": 0.7}
+ ],
+ "chieu": [
+  {
+   "ten": "Trồi Ngoạm",
+   "modun": "lan_troi",
+   "gd": 1,
+   "di": false,
+   "st": 12.0,
+   "so": {"lan": 1, "ban_kinh": 3.6, "dan": 42},
+   "dau_hieu": "nó chui xuống, một ụ đất bò theo chân người rồi khựng lại thành vòng"
+  },
+  {
+   "ten": "Lưng Cày Sàn",
+   "modun": "song_khep",
+   "gd": 1,
+   "di": false,
+   "st": 11.0,
+   "so": {"tam": 18, "toc": 0.4},
+   "dau_hieu": "đất gồ thành một vòng ở xa rồi dồn dần vào giữa"
+  },
+  {
+   "ten": "Phun Sỏi",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": false,
+   "st": 7.0,
+   "so": {"so": 5, "toc": 0.28, "song": 90},
+   "dau_hieu": "mấy cục đá rêu xoay quanh mình nó rồi đuổi theo người"
+  },
+  {
+   "ten": "Trứng Kén",
+   "modun": "mam_hoi_mau",
+   "gd": 2,
+   "di": false,
+   "st": 0.0,
+   "so": {"so": 3, "mau": 8, "hoi": 0.005, "lau": 260},
+   "dau_hieu": "cột hạt xanh báo chỗ mầm sắp nhú, mầm mọc rồi thì có tia nối về nó"
+  },
+  {
+   "ten": "Cuộn Thân",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "so": {"trong": 4, "ngoai": 15},
+   "dau_hieu": "một vòng trắng hiện sát bụng nó, vành xanh từ ngoài khép vào"
+  },
+  {
+   "ten": "Rỗng Ruột Đảo",
+   "modun": "cao_thap",
+   "gd": 2,
+   "di": false,
+   "st": 10.0,
+   "so": {"dot": 2, "cao": 1.1},
+   "bao": 42,
+   "dau_hieu": "tiếng trống kèm vòng đỏ sát đất, hoặc tiếng chuông kèm vòng tím ngang ngực"
+  },
+  {
+   "ten": "Đục Xuyên Đảo",
+   "ghep": ["hang_no", "ban_loat"],
+   "cach_tick": 24,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 10.0,
+   "dau_hieu": "một dãy vòng nổ chạy thẳng tới người, rồi đường đạn toả hình quạt"
+  }
+ ],
+ "cach_pha": [{"ma": "lo_loi", "so": {"mo": 110, "st": 0.02, "choang": 80}, "loi": "Khe vỏ sau lưng nó hở sáng. Vòng ra sau đục thẳng vào đó!"}],
+ "luat_san": [{"ma": "san_thu_hep", "so": {"con": 0.72}}],
+ "loi": {
+  "ra_mat": [
+   "(Cả đảo rùng lên, tiếng nghiến đá dội ngược từ dưới chân.)",
+   "(Một lỗ tròn mở ra, rồi một lỗ nữa. Có thứ đang ăn vòng quanh ngươi.)",
+   "(Cái đầu đầy vụn đá ngoi lên, hàm còn nhai dở một mảng nền.)"
+  ],
+  "doi_pha": ["(Nó nuốt trọn một góc đảo. Mép vực nhích lại gần thêm.)"],
+  "thua": ["(Tiếng nghiến ngừng hẳn. Đảo thôi rung.)", "(Từ miệng nó rơi ra bộ hàm mòn nhẵn, còn dính đầy bụi đá.)"]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Hàm Đục Đá",
+ "y_tuong": "Con trùng chui dưới sàn và ăn dần mặt đảo: nó trồi lên ngay dưới chân, vòng đất an toàn hẹp lại, và chỗ yếu chỉ hở ở phía sau tấm vỏ.",
+ "noi_gap": "Sân boss vùng Hư Vô: đốt đủ bốn bệ lửa, tới lượt thì nó đội đất chui lên",
+ "meo": "Chạy vòng khi ụ đất đuổi theo, đánh gãy Mầm Hồi Máu kẻo mẹ nó lại sức, rồi đục vào khe sáng sau lưng."
+}

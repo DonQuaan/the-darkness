@@ -1,0 +1,128 @@
+{
+ "ma": "the_end_song_mon",
+ "ten": "Song Môn Thần",
+ "danh_hieu": "Hai Kẻ Gác Cánh Cổng Không Tường",
+ "hang": "A",
+ "vung": "the_end",
+ "he": "quang",
+ "than": "wither_skeleton",
+ "kieu": "BO",
+ "chi_so": {"mau": 2430, "giap": 13, "chem": 11, "chem_phep": false, "toc_do": 0.25, "co": 4, "so_gd": 3, "nghi": 62},
+ "nhip": "phong_thu",
+ "rgb": "A99BC9",
+ "thanh": "WHITE",
+ "mac": {
+  "HEAD": {"mon": "netherite_helmet", "vien": ["quartz", "eye"]},
+  "CHEST": {"mon": "netherite_chestplate", "vien": ["amethyst", "eye"]},
+  "LEGS": {"mon": "netherite_leggings", "vien": ["quartz", "eye"]},
+  "FEET": {"mon": "netherite_boots", "vien": ["amethyst", "eye"]},
+  "MAINHAND": {"mon": "ominous_trial_key"}
+ },
+ "trang_suc": [
+  {"khoi": "purpur_pillar", "lech": 2.2, "cao": -1.0, "co": 0.9},
+  {"khoi": "end_portal_frame", "lech": 1.3, "cao": 0.4, "co": 0.7},
+  {"khoi": "quartz_pillar", "lech": 2.2, "cao": -1.0, "co": 0.9},
+  {"khoi": "purpur_pillar", "lech": 2.2, "cao": -3.0, "co": 0.9},
+  {"khoi": "sea_lantern", "lech": 1.3, "cao": 0.5, "co": 0.5},
+  {"khoi": "quartz_pillar", "lech": 2.2, "cao": -3.0, "co": 0.9}
+ ],
+ "chieu": [
+  {
+   "ten": "Khoá Trảm",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"so": 1, "dai": 12, "rong": 1.5},
+   "bao": 28,
+   "dau_hieu": "chìa khoá giơ ngang vai, một dải sáng rộng kẻ thẳng từ chân nó tới người bị nhắm"
+  },
+  {
+   "ten": "Bước Không Tiếng",
+   "modun": "hien_sau_lung",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"lan": 2, "tam": 4},
+   "bao": 28,
+   "dau_hieu": "thần gác tan vào khói, một lát sau khói hiện ngay sau lưng người bị nhắm"
+  },
+  {
+   "ten": "Hợp Môn",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 14,
+   "so": {"lan": 2, "dai": 22, "rong": 2.4, "toc": 1.0},
+   "bao": 32,
+   "dau_hieu": "thần gác cúi đầu, một làn rộng sáng lên từ chân nó xuyên qua người bị nhắm rồi nó lao dọc làn ấy; xong lượt đầu, làn thứ hai kẻ lại theo chỗ mới"
+  },
+  {
+   "ten": "Thước Trời",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"tam": 20, "toc": 0.55, "so": 2, "cach": 24},
+   "bao": 28,
+   "dau_hieu": "chìa khoá chống xuống sàn, hai vành sóng sát đất lần lượt lan ra từ chân nó"
+  },
+  {
+   "ten": "Hoá Đá",
+   "modun": "khien_phan",
+   "gd": 2,
+   "di": false,
+   "st": 8,
+   "so": {"lau": 60, "phan": 0.5},
+   "bao": 28,
+   "dau_hieu": "vỏ kính đỏ khép dần quanh thân từ chân lên đầu: khép kín rồi thì đánh vào là đòn dội lại"
+  },
+  {
+   "ten": "Đòn Qua Cửa",
+   "ghep": ["doi_o", "hien_sau_lung"],
+   "cach_tick": 120,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 13,
+   "dau_hieu": "sàn hoá thành những khung cửa, chỉ ô xanh là yên, đổi ba lượt; xong lượt cuối thì khói hiện sau lưng một người"
+  },
+  {
+   "ten": "Mắt Nghịch",
+   "modun": "quay_mat",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"goc": 60, "lau": 30},
+   "bao": 40,
+   "rgb": "7DFFB2",
+   "dau_hieu": "một con mắt lớn màu lục mở dần trên mũ trụ: lúc nó mở hẳn thì đừng hướng mặt về phía nó"
+  },
+  {
+   "ten": "Cổng Mở",
+   "ghep": ["hut", "song_khep"],
+   "cach_tick": 70,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 14,
+   "dau_hieu": "cả sân bị hút về chân cổng rồi nổ ở giữa, liền sau đó một vành sóng từ rìa sân khép vào"
+  }
+ ],
+ "cach_pha": [{"ma": "du_tuong", "so": {"choang": 100}, "loi": "Đứng trước cột đá hay bức tường, đợi nó lao tới rồi bước sang bên. Đâm sầm vào đá là nó choáng!"}],
+ "luat_san": [{"ma": "o_co", "so": {"o": 6, "nhip": 320}}],
+ "loi": {
+  "ra_mat": [
+   "Tả: Ai gõ cửa? Hữu: Không ai đáng kể.",
+   "Tả: Chúng đông hơn ta. Hữu: Nhưng cửa thì chỉ có một.",
+   "Tả: Mở cho chúng chứ? Hữu: Cổng này chưa từng mở cho ai đứng ngoài."
+  ],
+  "doi_pha": ["Tả: Đổi gác. Hữu: Tới lượt ta. Ta đứng yên thì chớ có động vào.", "Hữu: Bản lề long rồi. Tả: Vậy thì mở toang ra, cho chúng thấy bên kia."],
+  "thua": ["Tả: Cửa mở rồi. Hữu: Chúng sẽ ước gì nó còn đóng.", "Tả: Còn gác nữa không? Hữu: Gác gì. Cửa có còn đâu."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Chìa Môn Thần",
+ "y_tuong": "Hai vị thần gác một cánh cổng giữa trời, thay phiên nhau bước ra trong cùng một bộ giáp. Vị Tả lao đi như cánh cửa sập, vị Hữu khép vỏ đá bắt người ta dừng tay. Biết lúc này là phiên ai thì biết nên né, nên dừng hay nên dụ nó đâm vào cột.",
+ "noi_gap": "Sân boss vùng Hư Vô trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì hai thần gác cổng hiện ra",
+ "meo": "Thấy làn sáng rộng thì đứng trước cột đá rồi bước sang bên cho nó đâm vào. Vỏ kính khép thì dừng tay, mắt lục mở thì quay lưng."
+}

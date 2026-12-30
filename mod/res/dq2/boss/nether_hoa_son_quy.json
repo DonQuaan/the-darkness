@@ -1,0 +1,124 @@
+{
+ "ma": "nether_hoa_son_quy",
+ "ten": "Hoả Sơn Quy",
+ "danh_hieu": "Kẻ Bị Bắt Cõng Núi Lửa",
+ "hang": "B",
+ "vung": "nether",
+ "he": "tro",
+ "than": "turtle",
+ "kieu": "BO",
+ "chi_so": {"mau": 1120, "giap": 12, "chem": 5, "chem_phep": true, "toc_do": 0.2, "co": 4, "so_gd": 3, "nghi": 76},
+ "nhip": "cham_nang",
+ "rgb": "D9381E",
+ "thanh": "RED",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "basalt", "lech": 0.9, "cao": 0.9, "co": 1.7},
+  {"khoi": "polished_basalt", "lech": 0.5, "cao": 2.0, "co": 1.4},
+  {"khoi": "magma_block", "lech": 0, "cao": 2.9, "co": 1.1},
+  {"khoi": "campfire", "lech": 0, "cao": 3.8, "co": 1.0},
+  {"khoi": "basalt", "lech": 0.9, "cao": 0.9, "co": 1.7},
+  {"khoi": "iron_chain", "lech": 2.6, "cao": 0.3, "co": 1.2}
+ ],
+ "chieu": [
+  {
+   "ten": "Giậm Núi",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"tam": 15, "toc": 0.45, "so": 1},
+   "dau_hieu": "con rùa nhấc hai chân trước thật chậm, đá bazan rơi lả tả từ sườn núi rồi một vành sóng chạy ra",
+   "bao": 34
+  },
+  {
+   "ten": "Roi Xích",
+   "modun": "vanh_khuyen",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"trong": 4, "ngoai": 12},
+   "bao": 32,
+   "dau_hieu": "xích kéo lê sáng đỏ một vành rộng quanh rùa, chỉ khoảng sát dưới bụng nó là tối"
+  },
+  {
+   "ten": "Phun Trào",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 5,
+   "so": {"ban_kinh": 2.5, "them": 4, "xa": 8},
+   "bao": 30,
+   "dau_hieu": "miệng núi đỏ rực, đá nóng bắn vọt lên và nhiều vòng tròn hiện dưới đất"
+  },
+  {
+   "ten": "Xả Áp",
+   "modun": "tia_xoay",
+   "gd": 1,
+   "di": false,
+   "st": 5,
+   "so": {"so": 4, "dai": 14, "lau": 100, "do": 1.2},
+   "bao": 40,
+   "dau_hieu": "bốn khe mai rít lên rồi bốn luồng hơi bắt đầu quay quanh nó như kim đồng hồ"
+  },
+  {
+   "ten": "Triệu Lửa",
+   "modun": "goi_linh",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 2, "song": 600, "khien": 0},
+   "dau_hieu": "khói xoáy dựng quanh chân rùa, quái Hoả Ngục bước ra từ trong khói"
+  },
+  {
+   "ten": "Ba Miệng Phun",
+   "modun": "trong_luc",
+   "gd": 2,
+   "di": true,
+   "st": 5,
+   "so": {"ban_kinh": 3.5, "lau": 60, "nang": 1},
+   "dau_hieu": "ba miệng phun nứt trên sân, mũi tên sáng chỉ ngược lên trời, bước vào là bị hất bổng"
+  },
+  {
+   "ten": "Giật Cương",
+   "ghep": ["day_troi", "lao"],
+   "cach_tick": 50,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 7.5,
+   "dau_hieu": "sợi cương sáng quấn chân một người, rồi vệt húc dài kẻ thẳng trước mũi rùa"
+  },
+  {
+   "ten": "Rùa Trả Thù",
+   "modun": "lao",
+   "gd": 3,
+   "di": false,
+   "st": 6.5,
+   "so": {"lan": 2, "dai": 18, "rong": 2.3, "toc": 1.2},
+   "bao": 40,
+   "dau_hieu": "vệt đỏ dài kẻ trước đầu rùa, nó húc một lượt rồi quay đầu húc thêm lượt nữa"
+  }
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 4, "mau": 12, "choang": 100}, "loi": "Giám Hoả ghim cương vào bốn tế đàn, còn cái nào thì rùa đỡ bớt đòn. Đập vỡ hết là nó choáng!"}],
+ "luat_san": [{"ma": "hai_tang", "so": {"cao": 4, "be": 4}}],
+ "loi": {
+  "ra_mat": [
+   "Giám Hoả: Con này từng tự do. Chủ nhân dạy núi cúi đầu.",
+   "Giám Hoả: Nghe xích kêu là nó quỳ. Thú hoang các ngươi học chậm hơn một chút thôi.",
+   "(Con rùa thở ra một hơi khói dài. Sợi xích trên cổ nó kéo căng.)"
+  ],
+  "doi_pha": [
+   "Giám Hoả: Mở miệng núi ra! Đứa nào đứng trên đó thì bay cho ta xem.",
+   "(Sân nứt toác. Ba miệng phun cùng rít lên, khói cuộn quanh chân rùa.)",
+   "Giám Hoả: Quay lại! Chủ nhân chưa cho ngươi bỏ cương!",
+   "(Con rùa gầm lần đầu tiên. Nó không còn nghe tiếng xích nữa, chỉ cắm đầu mà húc.)"
+  ],
+  "thua": ["Giám Hoả: Các ngươi thả nó ư? Rồi nó sẽ tìm một cái cương khác.", "(Sợi cương đứt. Con rùa thở ra một hơi thật dài, khói trên lưng tắt dần.)"]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Tù Và Gọi Quy",
+ "y_tuong": "Con rùa cõng núi lửa chỉ là kẻ bị bắt, Giám Hoả ghim cương nó vào bốn tế đàn quanh sân. Còn tế đàn thì đòn đánh rùa bị đỡ bớt, đập vỡ hết thì nó choáng; bệ sáng dưới đất hất người lên tầng cao để tạm tách khỏi con rùa.",
+ "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì mặt đất rung từng bước và một ngọn núi đi tới",
+ "meo": "Đập đủ bốn tế đàn ghim cương cho rùa choáng, xích quét thì chui sát bụng nó, hơi quay thì chạy vòng theo chiều quay."
+}

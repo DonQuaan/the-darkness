@@ -1,0 +1,18 @@
+{
+ "ma": "cay_anh_sat_04",
+ "ten": "Dao Đuốc Canh",
+ "loai": "cay",
+ "vai": "anh_sat",
+ "bac": 4,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "diamond_sword",
+ "hinh": "nycto:vampiric_dagger",
+ "danh": 6.6,
+ "toc": 2.4,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dam_lung", "so": {"he": 0.57}}],
+ "mo_ta": ["Lưỡi hút sức có khắc vân đỏ, mỗi vết cắt như rút một chút sức sống khỏi địch."],
+ "nguon": {"lo_ren": "cay_anh_sat_03"}
+}

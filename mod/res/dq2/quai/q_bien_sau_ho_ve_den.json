@@ -1,0 +1,18 @@
+{
+ "ma": "q_bien_sau_ho_ve_den",
+ "ten": "Mắt Tháp Chìm",
+ "loai": "tinh_anh",
+ "vung": "bien_sau",
+ "he": "quang",
+ "than": "elder_guardian",
+ "chi_so": {"mau": 70, "danh": 9, "danh_phep": false, "toc": 1.18, "co": 1.25},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 10, "hoi": 0.03}}, {"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}, {"ma": "yeu_lung", "so": {"chiu": 0.2, "lung": 1.6}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Ngọc Tháp Chìm", "Lăng Kính Cổ"],
+ "y_tuong": "Nó canh gần một chỗ trên đỉnh rạn và giữ người chơi ở xa. Đánh từ trước mặt thì gần như không xước, phải vòng ra sau lưng nó mới hạ được. Nên nhử nó quay mặt về một người rồi người khác vòng ra sau mà đánh.",
+ "diem_yeu": "Đòn sau lưng đau nhất; đánh từ trước mặt thì gần như không xước.",
+ "noi_gap": "Đỉnh tháp đèn đã chìm giữa rạn san hô, chỉ có một con mỗi tàn tích."
+}

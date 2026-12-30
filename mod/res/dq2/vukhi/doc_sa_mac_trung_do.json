@@ -1,0 +1,18 @@
+{
+ "ma": "doc_sa_mac_trung_do",
+ "ten": "Chốt Vỏ Trùng Đỏ",
+ "loai": "doc",
+ "vai": "phong_an_su",
+ "bac": 7,
+ "nhanh": "",
+ "he": "gai",
+ "nen": "breeze_rod",
+ "hinh": "",
+ "danh": 18.9,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "pha_giap", "so": {"he": 0.45}}, {"ma": "dau_an", "so": {"chong": 6, "he": 1.8}}],
+ "mo_ta": ["Tìm con vỏ dày nhất, đóng đủ sáu chốt lên nó rồi để chốt bung.", "Đánh lũ mình trần thì phí, hãy để cho đồng đội lo."],
+ "nguon": {"boss": "sa_mac_trung_do"}
+}

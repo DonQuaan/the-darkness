@@ -1,0 +1,22 @@
+{
+ "ma": "cuong_doat_tin_vat",
+ "cc": "CC-072",
+ "ten": "Cưỡng đoạt tín vật",
+ "nhom": "Boss",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcCuongDoatTinVat",
+ "so": {
+  "quang": 60,
+  "can": 12,
+  "choang": 80,
+  "xa_be": 24,
+  "han": 400,
+  "cho": 20,
+  "toc_bong": 0.3,
+  "nghi": 600,
+  "thuong": 2,
+  "tran_gio": 6
+ },
+ "mo_ta": "Đánh dồn đủ mười hai đòn thì boss lảo đảo, đánh thêm một đòn là giật được tín vật. Người cầm phải chạy tới cột sáng trước khi bóng đuổi chạm vào lưng.",
+ "cach_choi": "Giữa trận boss, đánh liền tay không ngơi cho nó choáng rồi giật tín vật. Chạy nước rút tới cột sáng, đi bộ là bị đuổi kịp. Đưa về được thì người đứng gần bệ nhận than hồn."
+}

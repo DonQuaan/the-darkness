@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hiep_si_02",
+ "ten": "Trường Kiếm Than Hồng",
+ "loai": "cay",
+ "vai": "hiep_si",
+ "bac": 2,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "copper_sword",
+ "hinh": "weaponsexpanded:copper_longsword",
+ "danh": 6.5,
+ "toc": 1.6,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "the_thu", "so": {"cua": 11, "he": 1.302, "hoi": 128}}],
+ "mo_ta": ["Lưỡi đồng ánh đỏ, đủ sắc để đứng chắn trước người bạn yếu hơn.", "Chặn đúng nhịp đòn thì nhát đáp trả đến nhanh hơn kiếm thường."],
+ "nguon": {"lo_ren": "cay_hiep_si_01"}
+}

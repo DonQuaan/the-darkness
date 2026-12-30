@@ -355,8 +355,11 @@ final class LoiMoi {
 		for (LoaiBoss l : LoaiBoss.values()) KHO.put(l.ma, tao(l.ma));
 	}
 
+	/** Boss từ dữ liệu: không có câu riêng cho các lúc này, chỉ nói câu trong tệp của nó. */
+	private static final Kho RONG = new Kho(List.of(), List.of(), List.of(), List.of(), List.of());
+
 	static Kho cua(LoaiBoss l) {
-		return KHO.get(l.ma);
+		return KHO.getOrDefault(l.ma, RONG);
 	}
 
 	/** Câu rời sân: nhóm bỏ chạy của LoiBoss; sáu boss đầu tách riêng câu cuối cho lúc đặt lại. */

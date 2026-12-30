@@ -1,0 +1,43 @@
+{
+ "ma": "o07_7",
+ "ten": "Cửa Cống Bờ Xoắn",
+ "mat_bang": "o07",
+ "bien_the": 7,
+ "vung": "rung_dam",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "tuong_xoan",
+  "ban_kinh": 20,
+  "so_ngan": 3,
+  "dao": 8,
+  "sau": 3,
+  "cao_vanh": 16,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_rung_dam_chua_dam_lay",
+  "q_rung_dam_cua_gong",
+  "q_rung_dam_tay_chim_bun",
+  "q_rung_dam_nau_nam"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa trên đảo để gọi boss của đầm rừng; hạ xong thì ba ngày game sau cửa cống mới mở lại.",
+ "su": "Bờ đá cuốn cao dần một vòng, vạch đo lũ khắc dày tới tận đỉnh. Cái vô lăng cửa cống nằm dưới bùn, ai đó đã tháo ra chứ không phải nó tự rơi.",
+ "moc": {
+  "be": [
+   [23, 4, 23],
+   [17, 4, 23],
+   [17, 4, 17],
+   [23, 4, 17]
+  ],
+  "ruong": [
+   [34, 4, 32],
+   [25, 18, 37]
+  ],
+  "cua": [
+   [20, 4, 40]
+  ]
+ },
+ "kich_thuoc": [41, 25, 41],
+ "chim": 3
+}

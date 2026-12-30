@@ -1,0 +1,18 @@
+{
+ "ma": "q_bien_sau_ca_dan_duong",
+ "ten": "Cá Heo Bạc",
+ "loai": "hien",
+ "vung": "bien_sau",
+ "he": "quang",
+ "than": "dolphin",
+ "chi_so": {"mau": 16, "danh": 0, "danh_phep": false, "toc": 1.18, "co": 1.06},
+ "net": [{"ma": "theo_dan", "so": {"ban_kinh": 8}}, {"ma": "nhay_cao", "so": {"luc": 0.7}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Vảy Bạc Rụng"],
+ "y_tuong": "Cá heo bạc hay bơi tụ lại thành đàn. Lỡ đánh trúng thì nó bật cao rồi giậm xuống, đứng sát là bị hất lên.",
+ "diem_yeu": "Không gây đau cho ai, chỉ hất người khi bị đánh.",
+ "noi_gap": "Biển khơi ấm, hay hiện trước khi trời nổi giông."
+}

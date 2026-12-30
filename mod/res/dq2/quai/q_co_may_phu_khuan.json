@@ -1,0 +1,18 @@
+{
+ "ma": "q_co_may_phu_khuan",
+ "ten": "Lão Phu Khuân",
+ "loai": "hien",
+ "vung": "co_may",
+ "he": "huyet",
+ "than": "iron_golem",
+ "chi_so": {"mau": 12, "danh": 0, "danh_phep": false, "toc": 0.8, "co": 1.06},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.03}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Lá Sắt Cổ"],
+ "y_tuong": "Nó đứng gác bên cửa kho như người gác đêm và hồi máu khi về đúng chỗ đứng. Nó không biết đánh, nên đặt nó đúng chỗ rồi tự lo phần đánh.",
+ "diem_yeu": "Đi rất chậm nên dễ bị bỏ lại phía sau.",
+ "noi_gap": "Nằm sập trong kho cổ, đánh thức bằng dầu và bánh răng"
+}

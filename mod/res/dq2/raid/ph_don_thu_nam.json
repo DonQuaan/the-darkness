@@ -1,0 +1,13 @@
+{
+ "ma": "ph_don_thu_nam",
+ "ten": "Đòn Thứ Năm Nổ",
+ "kieu": "phuoc",
+ "loai": "don",
+ "luat": "no_lan",
+ "mo_ta": "Cứ đòn đánh thường thứ năm thì nổ lan sang quái đứng gần. Nhắm vào giữa đám.",
+ "so": {
+  "moi": 5,
+  "he": 0.8,
+  "ban_kinh": 3.5
+ }
+}

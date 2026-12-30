@@ -1,0 +1,18 @@
+{
+ "ma": "q_san_chuong_ngua_day_lua",
+ "ten": "Ngựa Kéo Dây Lửa",
+ "loai": "thu_dich",
+ "vung": "san_chuong",
+ "he": "tro",
+ "than": "skeleton_horse",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": true, "toc": 0.9, "co": 1.06},
+ "net": [{"ma": "lao_toi", "so": {"tam": 10, "luc": 1.1, "nhip": 140}}, {"ma": "de_vung", "so": {"st": 3, "lau": 60}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Móng Sắt Mòn"],
+ "y_tuong": "Nó lao thẳng vào người gần nhất, vó đi tới đâu để lại vũng lửa tới đó. Lách ngang khi nó khựng lại lấy đà, rồi nhảy qua vũng lửa.",
+ "diem_yeu": "Lao xong nó đứng trơ một nhịp, đánh vào lúc đó.",
+ "noi_gap": "Sân Chuông, mở màn đợt có kỵ binh"
+}

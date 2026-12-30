@@ -1,0 +1,109 @@
+{
+ "ma": "nui_bang_vet_tuyet",
+ "ten": "Kẻ Đọc Vết Tuyết",
+ "danh_hieu": "Thợ Săn Không Để Dấu",
+ "hang": "A",
+ "vung": "nui_bang",
+ "he": "tich",
+ "than": "stray",
+ "kieu": "BO",
+ "chi_so": {"mau": 2380, "giap": 10, "chem": 10, "chem_phep": false, "toc_do": 0.3, "co": 1.6, "so_gd": 2, "nghi": 40},
+ "nhip": "du_kich",
+ "rgb": "5E35B1",
+ "thanh": "PURPLE",
+ "mac": {
+  "HEAD": {"mon": "leather_helmet", "nhuom": "EDEFF2"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "5E35B1"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "EDEFF2"},
+  "FEET": {"mon": "leather_boots", "nhuom": "3E2723"},
+  "MAINHAND": {"mon": "bow"}
+ },
+ "trang_suc": [{"khoi": "soul_lantern", "lech": 0.75, "cao": -0.35, "co": 0.35}, {"khoi": "sculk", "lech": 1.0, "cao": 0.3, "co": 0.22}],
+ "chieu": [
+  {
+   "ten": "Lần Theo Dấu",
+   "modun": "lan_troi",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"lan": 3, "ban_kinh": 2.5, "dan": 30},
+   "dau_hieu": "hắn tan vào tuyết, ụ đất vụn bò theo người bị nhắm rồi khựng thành vòng"
+  },
+  {
+   "ten": "Phát Tên Xuyên Bão",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": true,
+   "st": 9,
+   "so": {"so": 1, "toc": 0.5, "song": 140},
+   "dau_hieu": "một khối tối quay quanh hắn, vòng khép dưới chân rồi nó đuổi theo"
+  },
+  {
+   "ten": "Vòng Bẫy Khép",
+   "modun": "song_khep",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"tam": 14, "toc": 0.55},
+   "dau_hieu": "vành đá đen hiện quanh sân rồi siết dần vào giữa, nhảy khi nó tới chân"
+  },
+  {
+   "ten": "Lướt Tuyết Chém",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"lan": 2, "dai": 16, "rong": 1.2, "toc": 1.3},
+   "dau_hieu": "hắn hạ thấp người, một vệt kẻ thẳng in trên tuyết"
+  },
+  {
+   "ten": "Huýt Gọi Bầy",
+   "modun": "goi_linh",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 2, "song": 400, "khien": 0},
+   "dau_hieu": "vài vòng sáng hiện quanh hắn, bầy săn sắp lao ra từ đó"
+  },
+  {
+   "ten": "Dao Cận Thân",
+   "modun": "do_khien",
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "so": {"nhat": 2, "cua": 8},
+   "dau_hieu": "hắn lướt tới gần, một vạch sáng chỉ đường dao, nghe leng keng thì giơ khiên"
+  },
+  {
+   "ten": "Đêm Trắng",
+   "modun": "chiu_chung",
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "so": {"ban_kinh": 3, "nguoi": 2},
+   "dau_hieu": "một vòng trắng đếm người hiện gần hắn, cả đội phải chụm vào đó"
+  },
+  {
+   "ten": "Tuyệt Chiêu Vết Giả",
+   "ghep": ["hien_sau_lung", "song_khep"],
+   "cach_tick": 34,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "dau_hieu": "khói nổi sau lưng người bị nhắm, rồi vành đá siết dần vào giữa sân"
+  }
+ ],
+ "cach_pha": [{"ma": "du_tuong", "so": {"choang": 100}, "loi": "Đứng trước cột hay vách đá, đợi hắn lao tới rồi né sang bên cho hắn đâm sầm vào."}],
+ "luat_san": [{"ma": "troi_dem", "so": {"nhip": 700, "lau": 320}}],
+ "loi": {
+  "ra_mat": ["Chân trái lún sâu hơn chân phải. Túi đồ của ngươi nặng đấy.", "Tuyết chẳng giấu ai bao giờ. Nó kể cho ta hết.", "Đi tiếp đi. Cứ đi nữa. Ta đang đếm."],
+  "doi_pha": ["Vết chân rối thế này là biết sợ rồi. Giờ ta mới săn thật."],
+  "thua": ["Lạ thật, vết cuối cùng trên tuyết lại là của ta.", "Gió sẽ xoá dấu này. Đừng kể cho ai ta đã ngã ở đâu."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Dây Cung Gân Tuyết",
+ "y_tuong": "Thợ săn đọc dấu chân: hắn lặn dưới tuyết bám theo vết, giăng vành bẫy, bắn tên đuổi và chờ đêm bão để áp sát. Cách trị hắn là dụ cú lướt chém đâm thẳng vào cột hay vách đá.",
+ "noi_gap": "Sân boss vùng Núi Băng trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đứng trước cột hay vách, chờ hắn lao theo vệt kẻ rồi né sang bên cho hắn đâm đầu vào."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hiep_si_01",
+ "ten": "Trường Kiếm Tro Nguội",
+ "loai": "cay",
+ "vai": "hiep_si",
+ "bac": 1,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "stone_sword",
+ "hinh": "",
+ "danh": 5.0,
+ "toc": 1.6,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "the_thu", "so": {"cua": 11, "he": 1.225, "hoi": 133}}],
+ "mo_ta": ["Thanh kiếm cũ từ tro bếp, lưỡi mòn nhưng cầm vẫn chắc tay.", "Canh đúng khoảnh khắc bị đánh để chặn, rồi đáp trả ngay."],
+ "nguon": {"lo_ren": ""}
+}

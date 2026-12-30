@@ -1,0 +1,11 @@
+{
+ "ma": "don_hop_kich_theo_vai",
+ "cc": "CC-160",
+ "ten": "Đòn hợp kích theo vai",
+ "nhom": "Đồng đội và hội nhóm",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcDonHopKichTheoVai",
+ "so": { "cua": 40, "hoi": 200, "hoi_mot_minh": 600, "lan_mot_minh": 4, "tran_gio": 60, "pha_the": 0.8, "day": 1.1, "kep_gong": 1.6, "no_chu": 0.7, "thuong_lan_dau": 1 },
+ "mo_ta": "Hai người thuộc hai vai khác nhau cùng ra chiêu trúng một con trong hai giây thì nổ một trong sáu hợp kích, tuỳ cặp lối thủ, công, phép. Đi một mình thì đánh trúng cùng một con bốn nhịp. Lần đầu nổ mỗi kiểu được một Trang Sử Rách.",
+ "cach_choi": "Rủ bạn chơi vai khác, hẹn nhau ra chiêu lên cùng một con trong hai giây. Trang hợp kích trong Sổ Thắp Đêm ghi kiểu nào đã nổ, kiểu nào chưa."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_long_dat_mr_nhen_deo_gay",
+ "ten": "Nhện Đeo Gáy",
+ "loai": "thu_dich",
+ "vung": "long_dat",
+ "he": "huyet",
+ "than": "spider",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 1.12, "co": 0.92},
+ "net": [{"ma": "rinh_sau", "so": {"gay": 1.0, "tam": 11}}, {"ma": "hut_mau", "so": {"phan": 0.6}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Râu Nhện Dính Máu"],
+ "y_tuong": "Nó đợi bạn mải đào hay mải đánh con khác rồi bò tới sau gáy, vồ một cú đau gấp đôi và hút máu bù cho mình. Đào một quãng phải ngoái lại, đánh nhau thì tựa lưng vào vách.",
+ "diem_yeu": "Nhìn thẳng từ xa là nó đứng im cho bạn bắn; quay kịp lúc nó lấy đà thì cú vồ trượt và nó khựng lại.",
+ "noi_gap": "Hầm đào dở còn nhiều hốc hở sau lưng."
+}

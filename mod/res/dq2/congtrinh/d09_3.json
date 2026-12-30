@@ -1,0 +1,44 @@
+{
+ "ma": "d09_3",
+ "ten": "Vòm Nguyện Dưới Đá",
+ "mat_bang": "d09",
+ "bien_the": 3,
+ "vung": "long_dat",
+ "kieu": "di_tich",
+ "tham_so": {
+  "so_do": "tron",
+  "do_chim": 8,
+  "so_gian": 8,
+  "thap": 1,
+  "cao_thap": 24,
+  "rong": 13,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_long_dat_bong_khi_mo",
+  "q_long_dat_nhen_to_quang",
+  "q_long_dat_mam_tinh_the",
+  "q_long_dat_phu_da_phien"
+ ],
+ "viec": "Đi vòng quanh cột chuông giữa nhà, thắp năm ngọn đèn đúng thứ tự; mỗi ngọn sáng nói cho bạn đường tới ngọn kế.",
+ "su": "Năm cái mồi lửa nằm quanh chân tháp, mỗi cái quấn một mảnh vải ghi bước chân đến chỗ đèn sau. Thợ mỏ bỏ lại đèn lồng cạnh đó, bấc còn nguyên, không ai dám thắp bừa.",
+ "moc": {
+  "be": [
+   [16, 1, 6],
+   [26, 1, 13],
+   [22, 1, 24],
+   [10, 1, 24],
+   [6, 1, 13]
+  ],
+  "ruong": [
+   [5, 1, 16],
+   [18, 29, 18]
+  ],
+  "cua": [
+   [16, 9, 38]
+  ]
+ },
+ "kich_thuoc": [33, 45, 39],
+ "chim": 8
+}

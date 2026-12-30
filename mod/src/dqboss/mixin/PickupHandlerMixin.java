@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Pseudo
 @Mixin(targets = "tschipp.carryon.common.carry.PickupHandler")
 abstract class PickupHandlerMixin {
-	@Inject(method = "tryPickupEntity", at = @At("HEAD"), cancellable = true)
+	@Inject(method = "tryPickupEntity", at = @At("HEAD"), cancellable = true, require = 0)
 	private static void dqboss$khongBe(ServerPlayer ai, Entity m, Function<Entity, Boolean> hoi, CallbackInfoReturnable<Boolean> c) {
 		if (KhongBat.la(m)) c.setReturnValue(false);
 	}

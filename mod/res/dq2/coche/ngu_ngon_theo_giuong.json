@@ -1,0 +1,18 @@
+{
+ "ma": "ngu_ngon_theo_giuong",
+ "cc": "CC-187",
+ "ten": "Ngủ ngon theo giường",
+ "nhom": "Nghỉ ngơi và đời sống",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcNguNgonTheoGiuong",
+ "so": {
+  "do_moi_bac": 2,
+  "bac_toi_da": 3,
+  "mau_moi_bac": 2,
+  "lau_tick": 24000,
+  "tran_gio": 2,
+  "ban_kinh": 3
+ },
+ "mo_ta": "Ngủ trọn đêm trong phòng có mái che, dậy được thêm từ 1 tới 3 tim tối đa trong 20 phút chơi. Cứ 2 món trong số đèn, cửa, thảm, chậu hoa, tủ đồ, kệ sách quanh giường là thêm một tim, tính tối đa 2 giấc mỗi giờ chơi.",
+ "cach_choi": "Xây mái che trên giường rồi đặt quanh giường trong 3 khối: đèn đủ sáng, cửa, thảm, chậu hoa, rương hoặc thùng, kệ sách. Ngủ cho tới sáng. Trang trong Sổ Thắp Đêm chỉ ra phòng còn thiếu gì."
+}

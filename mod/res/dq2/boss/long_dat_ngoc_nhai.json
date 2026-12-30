@@ -1,0 +1,110 @@
+{
+ "ma": "long_dat_ngoc_nhai",
+ "ten": "Ngọc Nhai Thạch Long",
+ "danh_hieu": "Kẻ Gác Mạch Ngọc",
+ "hang": "B",
+ "vung": "long_dat",
+ "he": "quang",
+ "than": "polar_bear",
+ "kieu": "BO",
+ "chi_so": {"mau": 1200, "giap": 11, "chem": 10, "chem_phep": false, "toc_do": 0.27, "co": 2.6, "so_gd": 3, "nghi": 52},
+ "nhip": "phong_thu",
+ "rgb": "19C28E",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "emerald_block", "lech": 0.8, "cao": -0.5, "co": 1.2},
+  {"khoi": "lime_stained_glass", "lech": 1.3, "cao": -0.2, "co": 0.9},
+  {"khoi": "amethyst_cluster", "lech": 0.6, "cao": 0.5, "co": 1.3},
+  {"khoi": "green_stained_glass", "lech": 0.8, "cao": -0.4, "co": 1.4},
+  {"khoi": "deepslate_emerald_ore", "lech": 2.1, "cao": -1.9, "co": 0.8},
+  {"khoi": "emerald_block", "lech": 1.4, "cao": -0.4, "co": 0.8}
+ ],
+ "chieu": [
+  {
+   "ten": "Vuốt Phạt",
+   "modun": "vanh_khuyen",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"trong": 4, "ngoai": 11},
+   "dau_hieu": "nó dựng người giơ vuốt, vành sáng rộng khép dần quanh thân, riêng vòng sát ngực nó là yên"
+  },
+  {
+   "ten": "Đục Vách",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"lan": 1, "dai": 22, "rong": 2, "toc": 1.2},
+   "bao": 28,
+   "dau_hieu": "đầu nó cúi sát đất, một vệt sáng rộng kẻ thẳng từ mũi tới người rồi nó lao dọc theo"
+  },
+  {
+   "ten": "Độn Thổ",
+   "modun": "lan_troi",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"lan": 2, "ban_kinh": 4, "dan": 38},
+   "dau_hieu": "nó chìm xuống nền, ụ đất chạy bám theo một người rồi khựng lại thành vòng, hai lần liền"
+  },
+  {
+   "ten": "Nghe Đất",
+   "modun": "dung_yen",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"kiem": 40},
+   "bao": 36,
+   "dau_hieu": "nó áp tai xuống nền nghe tiếng chân, một con mắt hé dần trên đầu; mắt mở hẳn thì đừng nhúc nhích"
+  },
+  {
+   "ten": "Khúc Xạ",
+   "modun": "tra_dan",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"so": 2, "toc": 0.38, "mau_boss": 0.02},
+   "bao": 40,
+   "rgb": "B5F2DD",
+   "dau_hieu": "ánh ngọc tụ thành quả cầu trước ngực nó, hai quả lần lượt trôi chậm về phía người; đánh trúng thì cầu bay ngược về nó"
+  },
+  {
+   "ten": "Mưa Ngọc",
+   "modun": "vong_no",
+   "gd": 2,
+   "di": true,
+   "st": 5,
+   "so": {"ban_kinh": 2.5, "them": 4, "xa": 10},
+   "bao": 30,
+   "dau_hieu": "ngọc trên trần rung leng keng, vòng tròn nhỏ hiện dưới chân từng người và rải dày xung quanh"
+  },
+  {
+   "ten": "Địa Mạch",
+   "ghep": ["hang_no", "tra_dan"],
+   "cach_tick": 45,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 7,
+   "dau_hieu": "một hàng vòng sáng nổ dần theo mạch ngọc chạy về phía người, dứt hàng thì một quả cầu ngọc trôi tới"
+  }
+ ],
+ "cach_pha": [{"ma": "tra_dan_du", "so": {"so": 4, "choang": 100}, "loi": "Trả ánh sáng cho nó: đánh đủ bốn quả cầu ngọc bay ngược về là nó loá mắt, loạng choạng."}],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 6}}],
+ "loi": {
+  "ra_mat": [
+   "Bản chủ đếm đủ từng viên trước khi ngủ. Kẻ nào vừa chạm vào ngọc?",
+   "Lại một bàn tay. Tay nào vào hang cũng bảo chỉ xem thôi.",
+   "Bước khẽ cũng vô ích. Bản chủ thuộc tiếng của từng viên đá."
+  ],
+  "doi_pha": ["Thích sáng thì cho sáng. Bản chủ gom cả hang vào một quả cho ngươi.", "Mạch ngọc này dẫn thẳng tới chân ngươi. Trả lại đây, từng viên một!"],
+  "thua": ["Lấy đi. Rồi đêm nào các ngươi cũng phải thức mà đếm.", "Một, hai... thiếu mất một viên. Thôi, để mai đếm lại."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Gương Ngọc Nhai",
+ "y_tuong": "Rồng đào đất cõng rặng ngọc xanh, đa nghi tới mức đêm nào cũng đếm từng viên và sợ chính ánh sáng mình canh giữ. Nó nghe tiếng chân nên có lúc phải đứng im; khi nó gom sáng ném ra thì đánh quả cầu dội ngược về cho nó loá mắt.",
+ "noi_gap": "Sân boss vùng Lòng Đất: đốt đủ bốn bệ lửa, tới lượt thì kẻ gác ngọc chui lên đếm người",
+ "meo": "Nó áp tai nghe thì đứng im, ụ đất đuổi thì chạy vòng; quả cầu ngọc trôi tới thì đánh cho bay ngược về, đủ bốn quả là nó choáng."
+}

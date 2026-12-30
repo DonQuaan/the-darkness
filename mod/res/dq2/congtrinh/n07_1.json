@@ -1,0 +1,39 @@
+{
+ "ma": "n07_1",
+ "ten": "Ao Gương Lòng Hang",
+ "mat_bang": "n07",
+ "bien_the": 1,
+ "vung": "long_dat",
+ "kieu": "hiem",
+ "tham_so": {
+  "so_do": "vong",
+  "so_dinh": 1,
+  "rong": 17,
+  "dai": 17,
+  "cao_dinh": 15,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_long_dat_mat_soi_long_dat",
+  "q_long_dat_nhen_to_quang",
+  "q_long_dat_hoi_tho_ham",
+  "q_long_dat_cot_muoi"
+ ],
+ "viec": "Ra đình giữa ao, có vòng sáng thì đứng giữ đủ 90 giây. Không có thì tìm ấn cũ trên nóc rương ở bờ phía tây bắc, cầm lấy rồi chạy ra cửa trong 60 giây.",
+ "su": "Chiếc gàu buộc dây vẫn nằm trên bậc đình, đầy nước mà không ai uống. Dưới đáy ao, mấy cây đèn mỏ còn cắm thành hàng hướng ra cửa.",
+ "moc": {
+  "be": [
+   [18, 2, 21]
+  ],
+  "ruong": [
+   [18, 2, 15],
+   [5, 2, 10]
+  ],
+  "cua": [
+   [18, 2, 38]
+  ]
+ },
+ "kich_thuoc": [37, 21, 39],
+ "chim": 1
+}

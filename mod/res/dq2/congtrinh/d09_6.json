@@ -1,0 +1,41 @@
+{
+ "ma": "d09_6",
+ "ten": "Gác Chuông Hai Đầu Tuyết",
+ "mat_bang": "d09",
+ "bien_the": 6,
+ "vung": "nui_bang",
+ "kieu": "hiem",
+ "tham_so": {
+  "so_do": "hai_dau",
+  "do_chim": 5,
+  "so_gian": 6,
+  "thap": 2,
+  "cao_thap": 29,
+  "rong": 3,
+  "hang": 4
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_nui_bang_canh_ret_dinh",
+  "q_nui_bang_gio_lan_tuyet",
+  "q_nui_bang_giu_lua_lanh",
+  "q_nui_bang_cong_thap"
+ ],
+ "viec": "Xuống qua tháp nam, giữ chỗ trước bàn thờ đủ giờ, hoặc lấy ấn ở nơi xa cửa nhất rồi chạy ra cửa trước khi hết giờ.",
+ "su": "Ở gác chuông phía bắc còn một tấm chăn và ba khúc củi chưa đốt. Người trực đêm đã kéo chuông đến khi dây đứt, rồi không xuống nữa.",
+ "moc": {
+  "be": [
+   [6, 1, 10]
+  ],
+  "ruong": [
+   [4, 1, 4],
+   [8, 31, 6],
+   [4, 19, 36]
+  ],
+  "cua": [
+   [6, 6, 39]
+  ]
+ },
+ "kich_thuoc": [13, 47, 40],
+ "chim": 5
+}

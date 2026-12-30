@@ -1,0 +1,17 @@
+{
+ "ma": "q_rung_dam_x_nghe_nam_giu_go",
+ "ten": "Nghé Nấm Giữ Gò",
+ "loai": "hien",
+ "vung": "rung_dam",
+ "he": "gai",
+ "than": "mooshroom",
+ "chi_so": {"mau": 16, "danh": 0, "danh_phep": false, "toc": 0.8, "co": 0.7},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 7, "hoi": 0.02}}],
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Mũ Nấm Non"],
+ "y_tuong": "Nó chỉ quanh quẩn một gò đất, người chơi có thể nhớ lấy nó làm mốc để tìm lại đường giữa đầm thay vì dắt nó đi theo.",
+ "diem_yeu": "Không chịu rời chỗ của mình quá xa.",
+ "noi_gap": "Gò nấm nổi giữa đầm."
+}

@@ -1,0 +1,176 @@
+{
+ "ma": "san_chuong_canh_khanh",
+ "ten": "Lão Canh Khánh",
+ "danh_hieu": "Người Giữ Phiến Đá Ngân",
+ "hang": "B",
+ "vung": "san_chuong",
+ "he": "loi",
+ "than": "husk",
+ "kieu": "BO",
+ "chi_so": {
+  "mau": 1050,
+  "giap": 8,
+  "chem": 8,
+  "chem_phep": false,
+  "toc_do": 0.24,
+  "co": 1.45,
+  "so_gd": 2,
+  "nghi": 70
+ },
+ "nhip": "cham_nang",
+ "rgb": "C5E1A5",
+ "thanh": "YELLOW",
+ "mac": {
+  "HEAD": {
+   "mon": "golden_helmet"
+  },
+  "CHEST": {
+   "mon": "leather_chestplate",
+   "nhuom": "C5E1A5"
+  },
+  "LEGS": {
+   "mon": "leather_leggings",
+   "nhuom": "5D6B45"
+  },
+  "MAINHAND": {
+   "mon": "mace"
+  }
+ },
+ "trang_suc": [
+  {
+   "khoi": "bell",
+   "lech": 1.0,
+   "cao": 0.5,
+   "co": 0.55
+  },
+  {
+   "khoi": "chiseled_copper",
+   "lech": 0.95,
+   "cao": -0.15,
+   "co": 0.3
+  },
+  {
+   "khoi": "chiseled_copper",
+   "lech": 0.95,
+   "cao": -0.15,
+   "co": 0.3
+  }
+ ],
+ "chieu": [
+  {
+   "ten": "Ngân Một Nhịp",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 8.0,
+   "so": {
+    "tam": 14,
+    "toc": 0.45,
+    "so": 1
+   },
+   "dau_hieu": "lão gõ nhẹ, một vành bụi trắng nổi sát đất",
+   "bao": 32
+  },
+  {
+   "ten": "Ngân Ba Nhịp",
+   "modun": "cao_thap",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {
+    "dot": 3,
+    "cao": 1.0
+   },
+   "dau_hieu": "lão gõ mạnh, vành đỏ sát đất hoặc vành tím ngang ngực hiện lên"
+  },
+  {
+   "ten": "Gõ Sát Tai",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 10.0,
+   "so": {
+    "nhat": 1,
+    "cua": 10
+   },
+   "dau_hieu": "lão kéo dùi về phía người gần nhất, một vạch sáng hiện trước mặt"
+  },
+  {
+   "ten": "Đá Vỡ Tiếng",
+   "modun": "vong_no",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {
+    "ban_kinh": 2.5,
+    "them": 2,
+    "xa": 6
+   },
+   "dau_hieu": "vết rạn chạy dưới chân, phát tiếng lách tách"
+  },
+  {
+   "ten": "Dư Âm Quét Vòng",
+   "modun": "tia_xoay",
+   "gd": 2,
+   "di": false,
+   "st": 6.0,
+   "so": {
+    "so": 2,
+    "dai": 14,
+    "lau": 120,
+    "do": 1.8
+   },
+   "dau_hieu": "bụi quanh phiến khánh xoáy thành hai vệt âm rồi bắt đầu quay"
+  },
+  {
+   "ten": "Phách Dồn Canh Khuya",
+   "modun": "theo_nhip",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {
+    "nhip": 14,
+    "so": 6
+   },
+   "dau_hieu": "lão gõ chuông trong rồi trống đục, vòng vàng và vòng lam thay nhau dưới chân"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "im_lang",
+   "so": {
+    "lau": 80,
+    "choang": 90
+   },
+   "loi": "Lão ghé tai nghe khánh. Buông tay, đợi tiếng ngân tắt hẳn!"
+  }
+ ],
+ "luat_san": [
+  {
+   "ma": "khong_luat",
+   "so": {}
+  }
+ ],
+ "loi": {
+  "ra_mat": [
+   "Suỵt. Phiến đá này ngân từ trước khi ngươi biết đi.",
+   "Một tiếng là chào. Ba tiếng là đuổi khách.",
+   "Chân nghe cho kỹ, đừng chỉ dùng tai."
+  ],
+  "doi_pha": [
+   "Khá lắm. Vậy thử hồi chuông dồn của đêm vây thành."
+  ],
+  "thua": [
+   "Khánh còn ngân... mà tay lão hết nhịp rồi.",
+   "Lâu lắm mới có kẻ nhảy đúng phách."
+  ]
+ },
+ "thuong": {
+  "than_hon": 3,
+  "tro_canh": 22
+ },
+ "ky_vat": "Mảnh Khánh Cổ",
+ "y_tuong": "Âm khánh đi thành vành nối nhau, người chơi nhảy đúng nhịp như nhảy dây, chen đòn vào giữa hai nhịp và biết nín tay khi lão lắng nghe tiếng ngân.",
+ "noi_gap": "Sân boss vùng Sân Chuông trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Nhảy qua từng vành bụi, và khi lão ghé tai nghe khánh thì cả đội ngừng đánh cho tới lúc lão choáng."
+}

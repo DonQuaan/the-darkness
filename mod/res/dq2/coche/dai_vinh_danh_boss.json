@@ -1,0 +1,11 @@
+{
+ "ma": "dai_vinh_danh_boss",
+ "cc": "CC-078",
+ "ten": "Đài vinh danh boss",
+ "nhom": "Boss",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcDaiVinhDanhBoss",
+ "so": { "goc": 0.04, "them": 0.005, "tran": 0.09, "hoi": 15, "doi": 6000 },
+ "mo_ta": "Mỗi boss hạ được để lại một ấn. Treo ấn lên đài khối vàng ở căn cứ rồi thắp một ấn: cả nhóm có phúc theo hệ của boss ấy, mạnh từ 4 % tới 9 % tuỳ số ấn đã treo; phúc hồi máu thì mỗi lần từ 0,6 tới 1,35 máu. Mỗi người đổi ấn đang thắp được năm phút một lần.",
+ "cach_choi": "Đặt một khối vàng ở căn cứ, cúi người bấm chuột phải bằng tay không. Đứng cạnh đài, mở trang này để treo ấn và thắp ấn hợp với việc sắp làm: trời mưa thì ấn hệ Triều, có vũ khí gây cháy thì ấn hệ Tro."
+}

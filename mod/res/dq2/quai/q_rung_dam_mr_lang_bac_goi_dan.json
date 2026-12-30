@@ -1,0 +1,18 @@
+{
+ "ma": "q_rung_dam_mr_lang_bac_goi_dan",
+ "ten": "Lang Bạc Gọi Đàn",
+ "loai": "thu_dich",
+ "vung": "rung_dam",
+ "he": "suong",
+ "than": "wolf",
+ "chi_so": {"mau": 44, "danh": 7, "danh_phep": false, "toc": 1.15, "co": 1.3},
+ "net": [{"ma": "goi_bay", "so": {"so": 3, "nhip": 600, "mau": 0.5}}, {"ma": "nhay_cao", "so": {"luc": 0.8, "nhip": 120, "ban_kinh": 2.5}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 2, "dong_an": 1},
+ "chien_loi_pham": ["Nanh Bạc Đầu Đàn", "Chùm Bờm Sương"],
+ "y_tuong": "Còn nửa máu là nó đứng khựng lại gọi đàn, ba con sói kéo tới vây. Để dành đòn nặng nhất cho đúng lúc ấy mà kết liễu. Lúc nào thấy vòng đỏ dưới chân cũng phải bước ra, nó sắp chồm xuống đấy.",
+ "diem_yeu": "Vòng bông tuyết loe rộng dưới chân là nó đang gọi, đứng yên hơn một giây; hạ được giữa chừng thì không con nào tới.",
+ "noi_gap": "Gò cao phủ sương giữa rừng, hiếm khi gặp."
+}

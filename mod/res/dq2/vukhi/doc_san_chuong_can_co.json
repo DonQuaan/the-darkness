@@ -1,0 +1,18 @@
+{
+ "ma": "doc_san_chuong_can_co",
+ "ten": "Cán Cờ Vô Danh",
+ "loai": "doc",
+ "vai": "thuong_ky",
+ "bac": 8,
+ "nhanh": "",
+ "he": "huyet",
+ "nen": "netherite_spear",
+ "hinh": "",
+ "danh": 23.3,
+ "toc": 1.1,
+ "tam": 1.0,
+ "giap": 1,
+ "dong": [{"ma": "lao_chem", "so": {"xa": 8, "he": 1.1, "hoi": 160}}, {"ma": "vung_he", "so": {"ban_kinh": 3.5, "he": 0.15, "lau": 120, "hoi": 240}}],
+ "mo_ta": ["Đứng bấm chuột phải để vác cờ xông qua hàng địch.", "Ngồi bấm để cắm cờ xuống, giữ kẻ đuổi theo phải đi qua vùng máu."],
+ "nguon": {"boss": "san_chuong_co_rach"}
+}

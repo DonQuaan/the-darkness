@@ -1,0 +1,22 @@
+{
+ "ma": "q_rung_dam_nguoi_giu_rung",
+ "ten": "Lão Thụ Ấn",
+ "loai": "tinh_anh",
+ "vung": "rung_dam",
+ "he": "loi",
+ "than": "evoker",
+ "chi_so": {"mau": 84, "danh": 11, "danh_phep": true, "toc": 0.9, "co": 1.25},
+ "net": [
+  {"ma": "dung_tuong", "so": {"dai": 3, "lau": 100, "nhip": 200}},
+  {"ma": "goi_bay", "so": {"so": 2, "nhip": 400, "mau": 0.5}},
+  {"ma": "yeu_lung", "so": {"chiu": 0.2, "lung": 1.6}}
+ ],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "6E5A3A"}},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Ấn Gỗ Cổ", "Hạt Cổ Thụ"],
+ "y_tuong": "Lão dựng tường chắn đường lui và gọi thêm đồng loại khi máu xuống thấp; đánh từ phía trước gần như không xước, phải vòng ra sau lưng lão mới gây đau.",
+ "diem_yeu": "Vòng ra sau lưng lão là chỗ đau nhất, nên hai người thì một người giữ trước, một người vòng sau.",
+ "noi_gap": "Vòng đá rêu sâu trong rừng tối, đêm trăng khuất."
+}

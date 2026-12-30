@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_gio_lan_tuyet",
+ "ten": "Gió Lăn Tuyết",
+ "loai": "thu_dich",
+ "vung": "nui_bang",
+ "he": "loi",
+ "than": "breeze",
+ "chi_so": {"mau": 30, "danh": 7, "danh_phep": true, "toc": 0.97, "co": 0.9},
+ "net": [{"ma": "nem_vat", "so": {"tam": 14, "st": 4, "nhip": 90}}, {"ma": "day_lui", "so": {"luc": 0.8, "nhip": 100}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lõi Gió Rét"],
+ "y_tuong": "Nó ném nắm tuyết theo đường cong xuống chỗ bạn đứng, lại gần thì bị hất lùi. Nhìn tuyết bay và bước khỏi vòng đánh dấu.",
+ "diem_yeu": "Tới sát thân nó thì không còn chỗ để ném, lúc đó chỉ cần vài đòn là xong.",
+ "noi_gap": "Khe núi và cầu đá tự nhiên ở độ cao lớn."
+}

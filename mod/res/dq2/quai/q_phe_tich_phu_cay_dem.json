@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_phu_cay_dem",
+ "ten": "Phu Cày Đêm",
+ "loai": "thu_dich",
+ "vung": "phe_tich",
+ "he": "gai",
+ "than": "zombie_villager",
+ "chi_so": {"mau": 34, "danh": 6, "danh_phep": false, "toc": 1.04, "co": 0.9},
+ "net": [{"ma": "theo_dan", "so": {"ban_kinh": 10, "gay": 0.05}}, {"ma": "manh_dem", "so": {"gay": 0.3, "toc": 0.15}}],
+ "mac": {"CHEST": {"mon": "leather_chestplate", "nhuom": "6B7F3A"}},
+ "do_hiem": "thuong",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lúa Tro", "Lưỡi Cày Gỉ"],
+ "y_tuong": "Chúng hay đi gần nhau qua ruộng hoang, con nào có bạn bên cạnh thì đánh mạnh hơn, trời tối lại nhanh và đau hơn. Đừng để bị vây giữa đám.",
+ "diem_yeu": "Khi bạn bè gần đó ngã hết, nó chỉ còn sức của một con cày.",
+ "noi_gap": "Ruộng hoang ven làng bỏ, ban đêm"
+}

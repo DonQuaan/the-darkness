@@ -1,0 +1,80 @@
+{
+ "ma": "long_dat_lanh_mach",
+ "ten": "Hàn Mạch Lão Nhân",
+ "danh_hieu": "Người Đẽo Khối Lạnh",
+ "hang": "B",
+ "vung": "long_dat",
+ "he": "suong",
+ "than": "snow_golem",
+ "kieu": "BO",
+ "chi_so": {"mau": 1110, "giap": 9, "chem": 6.5, "chem_phep": true, "toc_do": 0.23, "co": 1.6, "so_gd": 2, "nghi": 66},
+ "nhip": "phong_thu",
+ "rgb": "B3E5FC",
+ "thanh": "WHITE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "blue_ice", "lech": 0.9, "cao": 0.25, "co": 0.42},
+  {"khoi": "packed_ice", "lech": 0.95, "cao": -0.25, "co": 0.5},
+  {"khoi": "snow_block", "lech": 0.75, "cao": -0.55, "co": 0.34}
+ ],
+ "chieu": [
+  {
+   "ten": "Đẩy Khối Trượt",
+   "modun": "tra_dan",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 1, "toc": 0.35, "mau_boss": 0.02},
+   "dau_hieu": "Lão tì hai tay lên khối băng, khối trượt chậm tới: đánh cho nó quay về"
+  },
+  {
+   "ten": "Dựng Hàng Khối",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": true,
+   "st": 6.5,
+   "so": {"so": 7, "cach": 2.5, "cach_tick": 5, "hang": 1},
+   "dau_hieu": "Vệt sương vuông nối nhau chạy từ chân lão về phía người"
+  },
+  {
+   "ten": "Đinh Băng Neo",
+   "modun": "ban_loat",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 5, "toc": 0.7, "dot": 2, "xoe": 60},
+   "dau_hieu": "Lão ngậm hơi, râu băng dài ra: lách giữa hai cái đinh",
+   "hieu_ung": "slowness:40:0"
+  },
+  {
+   "ten": "Mài Nhẵn Sàn",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"trong": 4.5, "ngoai": 16},
+   "dau_hieu": "Sàn ngoài tầm tay lão sáng bóng như gương: áp sát vào lão"
+  },
+  {
+   "ten": "Thợ Tuyết Đẽo Đá",
+   "modun": "moc_no",
+   "gd": 2,
+   "di": true,
+   "st": 6.5,
+   "so": {"so": 2, "ban_kinh": 4, "han": 100},
+   "dau_hieu": "Hai đống tuyết khẽ động rồi đếm ngược: đánh sớm cho văng về lão"
+  }
+ ],
+ "cach_pha": [{"ma": "tra_dan_du", "so": {"so": 3, "choang": 90}, "loi": "Đánh trả đủ ba khối băng về phía lão, lớp vỏ lạnh quanh người lão nứt toác!"}],
+ "luat_san": [{"ma": "tuyet_phu", "so": {"day": 4}}],
+ "loi": {
+  "ra_mat": ["Lạnh không? Ở lâu rồi sẽ quen.", "Ta đẽo một khối từ hồi mạch này còn chảy. Đừng làm mẻ nó.", "Ngồi xuống đi, cháu. Người đứng yên thì băng đẽo mới đẹp."],
+  "doi_pha": ["Tay ta run rồi à? Vậy để ta mài cả cái sàn này cho phẳng."],
+  "thua": ["Tan rồi... hoá ra bên trong ta vẫn là nước.", "Khối cuối cùng còn dang dở. Thôi, để suối đẽo nốt."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Than Lạnh Ngàn Năm",
+ "y_tuong": "Lão đẽo khối băng rồi đẩy trượt về phía người. Khối ấy đánh trúng là quay đầu, nên người chơi biến đồ của lão thành vũ khí; trả đủ ba khối thì lớp vỏ lạnh vỡ. Tuyết dày dần ép đội phải dứt điểm.",
+ "noi_gap": "Sân boss vùng Lòng Đất trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Thấy khối băng trượt tới thì đừng né: đánh cho nó quay về, đủ ba khối là lão choáng."
+}

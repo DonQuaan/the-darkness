@@ -1,0 +1,37 @@
+{
+ "ma": "b07_2",
+ "ten": "Giá Chuông Câm",
+ "mat_bang": "b07",
+ "bien_the": 2,
+ "vung": "san_chuong",
+ "kieu": "hiem",
+ "tham_so": {
+  "dang": "gia_chuong",
+  "so_khoi": 3,
+  "so_xich": 2,
+  "cao": 30,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_san_chuong_chuong_dong_song",
+  "q_san_chuong_vac_chuong",
+  "q_san_chuong_trong_quan_giuc_tran"
+ ],
+ "viec": "Có vòng sáng dưới quả chuông lớn thì đứng giữ đủ chín mươi giây, bước ra thì đồng hồ dừng chờ bạn. Có ấn cũ trong tháp thì cầm lấy rồi chạy ra cửa trong sáu mươi giây.",
+ "su": "Ba quả chuông bị tháo mất quả lắc, và sợi thừng được cuộn gọn để trên sàn. Người thủ từ giữ lại đúng một đôi nút bịt tai cũ.",
+ "moc": {
+  "be": [
+   [23, 11, 6]
+  ],
+  "ruong": [
+   [44, 11, 6],
+   [2, 11, 7],
+   [11, 11, 4]
+  ],
+  "cua": [
+   [23, 1, 23]
+  ]
+ },
+ "kich_thuoc": [47, 37, 24]
+}

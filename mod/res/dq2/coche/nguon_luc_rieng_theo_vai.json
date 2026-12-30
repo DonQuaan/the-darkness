@@ -1,0 +1,12 @@
+{
+ "ma": "nguon_luc_rieng_theo_vai",
+ "cc": "CC-021",
+ "ten": "Nguồn lực riêng theo vai",
+ "nhom": "Vai trò và kỹ năng",
+ "loai": "luat_moi",
+ "trong_he": "vai",
+ "tep": "mod/src/dq2vai/SoVai.java",
+ "so": {},
+ "mo_ta": "Mỗi vai có một vạch tuyệt kỹ riêng, nạp theo cách đánh của chính vai đó: đánh trúng, chịu đòn và những việc chỉ vai ấy làm được, mỗi vai được số điểm khác nhau.",
+ "cach_choi": "Cầm vũ khí của vai và chơi đúng kiểu của vai cho vạch đầy, rồi đứng thẳng (không ngồi), ngước lên trời quá 60 độ và bấm F để tung tuyệt kỹ. Vũ khí phải từ bậc V."
+}

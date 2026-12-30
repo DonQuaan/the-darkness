@@ -88,14 +88,14 @@ final class HaiVuong {
 
 	/** Chiêu xong mà người bị đoán né sang hướng khác thì boss nhận đoán sai. */
 	private static Chieu.Dien chamDoan(Tran t, List<Doan> ds, Chieu.Dien d) {
-		return i -> {
+		return Mau.coDut(i -> {
 			if (d.tick(i)) return true;
 			for (Doan x : ds) {
 				Vec3 doi = x.p.position().subtract(x.cho).horizontal();
 				if (doi.length() >= 1.5 && !Tran.huongDoi(doi, x.truoc).equals(x.ne)) t.noiPhu(Tran.LoiPhu.DOAN_SAI);
 			}
 			return false;
-		};
+		}, d::dut);
 	}
 
 	/** Để Xoáy Nước lúc người hay uống ở một mốc sắp chạm mốc ấy, tối đa 1 lần mỗi 4 chiêu. */
@@ -270,10 +270,11 @@ final class HaiVuong {
 		int ngung = doiDong ? 12 : 0;
 		int chieu = t.rnd.nextBoolean() ? 1 : -1;
 		Vec3[] c = new Vec3[1];
-		return i -> {
+		List<Entity> vet = new ArrayList<>();
+		return Mau.coVet(t, vet, i -> {
 			if (i == 0) {
 				c[0] = t.bung();
-				Ve.tranPhap(t, c[0], 4.2, XOAY, bao + 55 + ngung);
+				vet.addAll(Ve.phapGiu(t, c[0], 4.2, XOAY, bao + 55 + ngung));
 			}
 			if (i < bao) {
 				if (i % 4 == 0) Ve.vong(t.w, Ve.bui(XOAY, 1.6), c[0], 13);
@@ -313,7 +314,7 @@ final class HaiVuong {
 				Tran.day(p, p.position().subtract(t.boss.position()).normalize().scale(1.1));
 			}
 			return false;
-		};
+		});
 	}
 
 	// ---------- Thuỷ Áp ----------
@@ -364,7 +365,8 @@ final class HaiVuong {
 		List<Entity> ca = new ArrayList<>();
 		java.util.Map<UUID, Vec3> gan = new java.util.HashMap<>();
 		Vec3[] rong = new Vec3[1];
-		return i -> {
+		List<Entity> vet = new ArrayList<>();
+		return Mau.coVet(t, vet, i -> {
 			if (i == 0) {
 				for (int k = 0; k < so; k++) {
 					ServerPlayer p = t.gan.get(k % t.gan.size());
@@ -374,12 +376,12 @@ final class HaiVuong {
 				if (dang == 2) {
 					ServerPlayer p = bi != null ? bi : t.gan.get(t.rnd.nextInt(t.gan.size()));
 					rong[0] = choRong(t, p.position(), c);
-					Ve.tranPhap(t, rong[0], 2.8, XAM, bao + 1);
+					vet.addAll(Ve.phapGiu(t, rong[0], 2.8, XAM, bao + 1));
 					for (Vec3 v : c) for (int k = 0; k < 3; k++) ca.add(t.vat(Ve.mon(t.w, "cod", v, 0, 0.6), bao + 2));
 				}
 				rieng(t).vong = c;
 				rieng(t).rong = rong[0];
-				for (Vec3 v : c) Ve.tranPhap(t, v, 2.8, BONG, bao + 1);
+				for (Vec3 v : c) vet.addAll(Ve.phapGiu(t, v, 2.8, BONG, bao + 1));
 				for (ServerPlayer p : t.gan) p.sendOverlayMessage(Component.literal("Áp suất đang dồn lại! Chui vào bong bóng khí!").withStyle(ChatFormatting.BOLD, ChatFormatting.RED));
 				Ve.am(t.w, t.boss.position(), SoundEvents.BELL_RESONATE, 3, 0.6);
 			}
@@ -414,7 +416,7 @@ final class HaiVuong {
 				}
 			}
 			return i < bao + 1;
-		};
+		});
 	}
 
 	private static void nhoBong(Tran t, Vec3 v) {

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_anh_sat_05",
+ "ten": "Dao Lửa Rèn",
+ "loai": "cay",
+ "vai": "anh_sat",
+ "bac": 5,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "golden_sword",
+ "hinh": "runeforged:golden_dagger",
+ "danh": 7.4,
+ "toc": 2.4,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dam_lung", "so": {"he": 0.602}}],
+ "mo_ta": ["Dao vàng lò rèn nóng rực, quét qua đâu là để lại vệt sáng trong không khí."],
+ "nguon": {"lo_ren": "cay_anh_sat_04"}
+}

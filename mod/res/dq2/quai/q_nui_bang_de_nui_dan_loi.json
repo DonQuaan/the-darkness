@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_de_nui_dan_loi",
+ "ten": "Dê Chuông Sương",
+ "loai": "hien",
+ "vung": "nui_bang",
+ "he": "loi",
+ "than": "goat",
+ "chi_so": {"mau": 14, "danh": 0, "danh_phep": false, "toc": 0.9, "co": 1.06},
+ "net": [{"ma": "nhay_cao", "so": {"luc": 0.5, "nhip": 180, "ban_kinh": 2}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "ngay",
+ "thuong": {},
+ "chien_loi_pham": ["Sừng Chuông", "Sữa Núi"],
+ "y_tuong": "Dê chuông hiền, không gây đau, nhưng đứng im gần nó có thể bị húc đẩy. Lỡ đánh trúng thì nó bật cao rồi giậm xuống, thấy vòng đỏ thì bước ra.",
+ "diem_yeu": "Máu ít và chỉ có một đòn nhảy, cú đáp chỉ tới quanh chân nó nên đứng ngoài vòng đó là an toàn.",
+ "noi_gap": "Sườn núi đá có tuyết, ban ngày trời quang."
+}

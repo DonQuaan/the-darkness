@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Pseudo
 @Mixin(targets = "net.borisshoes.arcananovum.items.ContainmentCirclet")
 abstract class ContainmentCircletMixin {
-	@Inject(method = "useOnEntity", at = @At("HEAD"), cancellable = true)
+	@Inject(method = "useOnEntity", at = @At("HEAD"), cancellable = true, require = 0)
 	private void dqboss$khongNhotQuaiLon(Player ai, LivingEntity m, InteractionHand tay, CallbackInfoReturnable<InteractionResult> c) {
 		if (!KhongBat.la(m)) return;
 		KhongBat.bao(ai, m, "Con này mạnh quá, vòng không nhốt được.");

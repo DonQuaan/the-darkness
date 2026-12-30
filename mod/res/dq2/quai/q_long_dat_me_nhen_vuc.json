@@ -1,0 +1,22 @@
+{
+ "ma": "q_long_dat_me_nhen_vuc",
+ "ten": "Nhện Mẹ Vực Sâu",
+ "loai": "tinh_anh",
+ "vung": "long_dat",
+ "he": "gai",
+ "than": "spider",
+ "chi_so": {"mau": 70, "danh": 9, "danh_phep": false, "toc": 1.11, "co": 1.25},
+ "net": [
+  {"ma": "goi_bay", "so": {"so": 2, "nhip": 400, "mau": 0.5}},
+  {"ma": "rinh_sau", "so": {"gay": 0.8, "tam": 12}},
+  {"ma": "nhay_cao", "so": {"luc": 0.8, "nhip": 100, "ban_kinh": 2.5}}
+ ],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Kén Cổ", "Nọc Chúa"],
+ "y_tuong": "Khi còn nửa máu nó gọi thêm bầy con tới; nó chỉ rình sau lưng khi bạn quay đi, nên giữ mặt đối diện và tránh đứng gần chỗ nó nhảy xuống.",
+ "diem_yeu": "Khi bạn luôn đối diện nó thì nó khó áp sát sau lưng.",
+ "noi_gap": "Vực giăng tơ kín, chỉ khi xuống rất sâu."
+}

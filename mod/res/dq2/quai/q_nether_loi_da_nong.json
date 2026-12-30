@@ -1,0 +1,18 @@
+{
+ "ma": "q_nether_loi_da_nong",
+ "ten": "Lõi Bazan Sôi",
+ "loai": "thu_dich",
+ "vung": "nether",
+ "he": "tro",
+ "than": "magma_cube",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": false, "toc": 0.9, "co": 1.14},
+ "net": [{"ma": "nhay_cao", "so": {"luc": 0.8, "nhip": 100, "ban_kinh": 2.5}}, {"ma": "theo_dan", "so": {"ban_kinh": 10, "gay": 0.06}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Kem Dung Nham", "Hạt Bazan"],
+ "y_tuong": "Nó nhảy thành đàn, con nào đứng gần con khác thì đánh mạnh hơn, nên hãy kéo từng con ra mép dung nham mà hạ.",
+ "diem_yeu": "Một mình nó đánh yếu hơn hẳn, nên tách nó khỏi bầy trước khi đánh.",
+ "noi_gap": "Đồng bazan, quanh các vũng dung nham nứt nẻ."
+}

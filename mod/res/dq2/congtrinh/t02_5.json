@@ -1,0 +1,53 @@
+{
+ "ma": "t02_5",
+ "ten": "Đài Lửa Tường Vòng",
+ "mat_bang": "t02",
+ "bien_the": 5,
+ "vung": "nether",
+ "kieu": "san_boss",
+ "tham_so": {
+  "hinh": "tron",
+  "vat": 12,
+  "huong_gay": 180,
+  "xe": 0,
+  "loe": 0,
+  "troi": 0,
+  "quay": 21,
+  "quay_cao": 6,
+  "quay_hinh": "tron",
+  "quay_ho": 50,
+  "quay_thap": 11,
+  "nga": 0,
+  "cau": 0,
+  "thap": [
+   [0, -17, 6, 38]
+  ],
+  "so_be": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nether_giap_si_nung",
+  "q_nether_quan_thu_ma_nan",
+  "q_nether_thu_san_tan_do",
+  "q_nether_cung_xuong_lam"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa trong sân thì chủ tướng vùng Nether bước ra; hạ nó rồi sân mới mở lại sau ba ngày game.",
+ "su": "Ngọn tháp đứng sát vách bắc như người gác đã quay mặt đi. Trong sân còn vết bốn đống lửa, tàn vẫn giữ nguyên hình dấu giày.",
+ "moc": {
+  "be": [
+   [29, 2, 34],
+   [13, 2, 34],
+   [13, 2, 18],
+   [29, 2, 18]
+  ],
+  "ruong": [
+   [21, 24, 1],
+   [21, 1, 2]
+  ],
+  "cua": [
+   [21, 1, 44]
+  ]
+ },
+ "kich_thuoc": [43, 41, 45]
+}

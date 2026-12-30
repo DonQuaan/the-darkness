@@ -1,0 +1,16 @@
+{
+ "ma": "so_cong_trinh_da_pha",
+ "cc": "CC-121",
+ "ten": "Sổ công trình đã phá",
+ "nhom": "Khám phá và công trình",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcSoCongTrinhDaPha",
+ "so": {
+  "can_ha": 4,
+  "o_lai_giay": 30,
+  "du_bo": 5,
+  "tran_gio": 256
+ },
+ "mo_ta": "Dọn công trình thì được ghi vào sổ; đủ 5 công trình khác nhau của một vùng (vùng ít hơn thì đủ hết) là chế được vật liệu trang trí và phẩm màu của vùng ấy, tối đa 256 món mỗi giờ chơi.",
+ "cach_choi": "Ở ổ quái và sân boss, hạ 4 con bên trong hoặc góp công hạ boss ở đó; công trình khác thì ở lại 30 giây. Mở trang trong Sổ Thắp Đêm để xem tiến độ từng vùng và đổi đồ trong túi lấy vật liệu."
+}

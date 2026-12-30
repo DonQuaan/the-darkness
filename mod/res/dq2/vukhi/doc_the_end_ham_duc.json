@@ -1,0 +1,18 @@
+{
+ "ma": "doc_the_end_ham_duc",
+ "ten": "Nỏ Hàm Đục Đá",
+ "loai": "doc",
+ "vai": "hoa_khi_su",
+ "bac": 8,
+ "nhanh": "",
+ "he": "gai",
+ "nen": "crossbow",
+ "hinh": "",
+ "danh": 32,
+ "toc": 0.8,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "pha_giap", "so": {"he": 0.35}}, {"ma": "gai_chong", "so": {"chong": 7, "he": 0.07, "lau": 80}}],
+ "mo_ta": ["Đục thủng vỏ cứng: kẻ càng nhiều giáp càng đau.", "Mỗi phát găm thêm mảnh đá. Bám một con mà bắn để mảnh chồng lên nhau."],
+ "nguon": {"boss": "the_end_mau_trung"}
+}

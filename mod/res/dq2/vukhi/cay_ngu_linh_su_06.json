@@ -1,0 +1,18 @@
+{
+ "ma": "cay_ngu_linh_su_06",
+ "ten": "Hiệu Lệnh Hoả Ấn",
+ "loai": "cay",
+ "vai": "ngu_linh_su",
+ "bac": 6,
+ "nhanh": "",
+ "he": "gai",
+ "nen": "echo_shard",
+ "hinh": "weaponmod:boomerang.diamond",
+ "danh": 16.8,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "goi_bong", "so": {"lau": 215, "he": 0.317, "hoi": 614}}],
+ "mo_ta": ["Boomerang kim cương bay như ấn lệnh đóng xuống mặt đất. Bầy thú dạt ra rồi dồn về một điểm."],
+ "nguon": {"lo_ren": "cay_ngu_linh_su_05"}
+}

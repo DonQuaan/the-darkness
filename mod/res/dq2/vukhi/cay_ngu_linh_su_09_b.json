@@ -1,0 +1,18 @@
+{
+ "ma": "cay_ngu_linh_su_09_b",
+ "ten": "Bùa Ước Tinh Hoả",
+ "loai": "cay",
+ "vai": "ngu_linh_su",
+ "bac": 9,
+ "nhanh": "b",
+ "he": "trieu",
+ "nen": "nether_star",
+ "hinh": "arcananovum:soulstone",
+ "danh": 24.3,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "goi_bong", "so": {"lau": 243, "he": 0.365, "hoi": 532}}, {"ma": "day_set", "so": {"so": 4, "he": 0.568, "tam": 7.068, "nhip": 43}}],
+ "mo_ta": ["Viên đá hồn sáng mờ nằm giữa lời ước, thú trong đó không chịu rời chủ. Giữ viên đá là giữ được bạn đồng hành."],
+ "nguon": {"lo_ren": "cay_ngu_linh_su_08_b"}
+}

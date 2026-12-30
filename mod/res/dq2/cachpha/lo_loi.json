@@ -1,0 +1,23 @@
+{
+ "ma": "lo_loi",
+ "ten": "Lộ Lõi",
+ "lop": "dqboss.CpLoLoi",
+ "so": {
+  "mo": {
+   "mac": 80.0,
+   "tu": 60.0,
+   "den": 120.0
+  },
+  "st": {
+   "mac": 0.04,
+   "tu": 0.02,
+   "den": 0.08
+  },
+  "choang": {
+   "mac": 80.0,
+   "tu": 60.0,
+   "den": 100.0
+  }
+ },
+ "mo_ta": "Đánh vào lõi mở phía sau lưng boss trong lúc nó mở."
+}

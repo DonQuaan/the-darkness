@@ -1,0 +1,14 @@
+{
+ "ma": "cuoc_la_ban",
+ "ten": "Cuốc La Bàn",
+ "loai": "congcu",
+ "bac": 9,
+ "he": "tich",
+ "nen": "netherite_pickaxe",
+ "hinh": "",
+ "toc_dao": 11,
+ "ben": 3800,
+ "dong": [{"ma": "la_ban", "so": {}}],
+ "mo_ta": ["Chuột phải ở Miền Thắp Đêm để dò hướng công trình gần nhất bạn chưa tìm ra.", "Cứ lần theo vệt sáng là tìm nốt được những nơi còn thiếu."],
+ "nguon": {"congtrinh": "o11"}
+}

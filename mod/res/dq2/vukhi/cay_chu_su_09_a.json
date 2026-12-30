@@ -1,0 +1,18 @@
+{
+ "ma": "cay_chu_su_09_a",
+ "ten": "Hoả Trượng Tinh Hoả",
+ "loai": "cay",
+ "vai": "chu_su",
+ "bac": 9,
+ "nhanh": "a",
+ "he": "tro",
+ "nen": "nether_star",
+ "hinh": "enchantable_staffs:netherite_staff",
+ "danh": 24.2,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "vung_he", "so": {"ban_kinh": 3.227, "he": 0.284, "lau": 101, "hoi": 177}}, {"ma": "day_set", "so": {"so": 4, "he": 0.568, "tam": 7.068, "nhip": 43}}],
+ "mo_ta": ["Trên đầu trượng có hạt sáng như sao. Phép lửa thành chuỗi quay quanh bạn."],
+ "nguon": {"lo_ren": "cay_chu_su_08_a"}
+}

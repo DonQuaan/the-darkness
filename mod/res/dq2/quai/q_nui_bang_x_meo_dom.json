@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_x_meo_dom",
+ "ten": "Mèo Rừng Đốm Trắng",
+ "loai": "thu_dich",
+ "vung": "nui_bang",
+ "he": "quang",
+ "than": "ocelot",
+ "chi_so": {"mau": 26, "danh": 6, "danh_phep": false, "toc": 1.18, "co": 1.14},
+ "net": [{"ma": "rinh_sau", "so": {"gay": 0.7, "tam": 12}}, {"ma": "tang_hinh", "so": {"lau": 60, "nhip": 220}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "ngay",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Ria Mèo Trắng"],
+ "y_tuong": "Nó mờ vào nền tuyết và chỉ mò tới khi người chơi quay lưng, phải tựa lưng vào vách hoặc ngoái nhìn luôn để nó không áp sát được.",
+ "diem_yeu": "Nhìn thẳng về phía nó thì nó không dám tới; đánh trúng là hiện nguyên hình.",
+ "noi_gap": "Rìa rừng thông phủ tuyết."
+}

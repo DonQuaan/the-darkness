@@ -1,0 +1,14 @@
+{
+ "ma": "xeng_thu_do",
+ "ten": "Xẻng Thu Đồ",
+ "loai": "congcu",
+ "bac": 3,
+ "he": "loi",
+ "nen": "copper_shovel",
+ "hinh": "",
+ "toc_dao": 7,
+ "ben": 800,
+ "dong": [{"ma": "hut_do", "so": {}}],
+ "mo_ta": ["Đồ rơi do mình đào sẽ bay về túi, không cần đi nhặt từng món."],
+ "nguon": {"congtrinh": "b04"}
+}

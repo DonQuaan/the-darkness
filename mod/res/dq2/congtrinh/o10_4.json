@@ -1,0 +1,42 @@
+{
+ "ma": "o10_4",
+ "ten": "Cầu Máng Sập Vòm",
+ "mat_bang": "o10",
+ "bien_the": 4,
+ "vung": "phe_tich",
+ "kieu": "di_tich",
+ "tham_so": {
+  "so_do": "cau_vom",
+  "so_nhip": 5,
+  "nhip_dut": [2],
+  "sau": 4,
+  "so_be": 4,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_phe_tich_cam_co",
+  "q_phe_tich_ganh_nuoc",
+  "q_phe_tich_rut_gach",
+  "q_phe_tich_linh_khien_muc"
+ ],
+ "viec": "Thắp đủ bốn ngọn đèn đúng thứ tự: hai ngọn trên mặt máng, hai ngọn dưới đáy hẻm. Sai một ngọn thì tắt hết.",
+ "su": "Sổ người gác máng ghi: thắp ngọn được gọi tên trước, ngọn sáng sẽ chỉ bước chân tới ngọn kế, trên máng hay dưới đáy cũng thế. Trang cuối còn kẹp một mẩu sáp cháy dở.",
+ "moc": {
+  "be": [
+   [15, 17, 7],
+   [31, 17, 7],
+   [15, 1, 11],
+   [31, 1, 3]
+  ],
+  "ruong": [
+   [42, 17, 7],
+   [23, 1, 2]
+  ],
+  "cua": [
+   [3, 5, 14]
+  ]
+ },
+ "kich_thuoc": [47, 21, 15],
+ "chim": 4
+}

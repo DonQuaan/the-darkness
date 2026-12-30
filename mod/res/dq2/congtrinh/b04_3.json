@@ -1,0 +1,53 @@
+{
+ "ma": "b04_3",
+ "ten": "Kho Lương Bốn Ụ",
+ "mat_bang": "b04",
+ "bien_the": 3,
+ "vung": "san_chuong",
+ "kieu": "san_boss",
+ "tham_so": {
+  "loi": "vanh",
+  "nua": 17,
+  "cao": 5,
+  "dinh": "bang",
+  "do_vui": 2,
+  "so_canh": 4,
+  "san": 10,
+  "so_be": 4,
+  "hang": 3,
+  "canh": [
+   [45, 21, 3, 5, 5, 12, 0],
+   [135, 21, 3, 5, 5, 12, 0],
+   [225, 21, 3, 5, 5, 16, 0],
+   [315, 21, 3, 5, 5, 16, 0]
+  ]
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_san_chuong_khieng_cong",
+  "q_san_chuong_vach_cua",
+  "q_san_chuong_linh_mo_neo",
+  "q_san_chuong_trong_quan_giuc_tran"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa trong sân giữa để gọi chủ tướng của sân chuông, hạ nó thì rương trong vành kho thuộc về mình.",
+ "su": "Bốn ụ canh quay mặt vào sân chứ không quay ra ngoài. Then sắt cài từ phía lính gác, và chìa vẫn treo trên cột.",
+ "moc": {
+  "be": [
+   [24, 1, 24],
+   [16, 1, 24],
+   [16, 1, 16],
+   [24, 1, 16]
+  ],
+  "ruong": [
+   [7, 1, 7],
+   [33, 1, 7],
+   [33, 1, 33],
+   [7, 1, 33]
+  ],
+  "cua": [
+   [20, 3, 42]
+  ]
+ },
+ "kich_thuoc": [41, 26, 45],
+ "chim": 2
+}

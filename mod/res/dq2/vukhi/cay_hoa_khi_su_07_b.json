@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hoa_khi_su_07_b",
+ "ten": "Trường Hoả Thương Hồn Hoả",
+ "loai": "cay",
+ "vai": "hoa_khi_su",
+ "bac": 7,
+ "nhanh": "b",
+ "he": "loi",
+ "nen": "crossbow",
+ "hinh": "weaponmod:musketbayonet.gold",
+ "danh": 22.7,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "no_lan", "so": {"moi": 6, "he": 0.975, "ban_kinh": 3.307}}, {"ma": "phan_doi", "so": {"he": 0.561, "tam": 5.091}}],
+ "mo_ta": ["Mũi thương lắp vào nòng súng. Đâm một nhát rồi bắn một tiếng, đẩy kẻ địch lùi về sau."],
+ "nguon": {"lo_ren": "cay_hoa_khi_su_06"}
+}

@@ -1,0 +1,16 @@
+{
+ "ma": "khe_nut_bong_toi",
+ "cc": "CC-100",
+ "ten": "Khe nứt bóng tối",
+ "nhom": "Thế giới và thời tiết",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcKheNutBongToi",
+ "so": {
+  "cach_tick": 36000,
+  "lan_tick": 2400,
+  "quai_goc": 4,
+  "tran_gio": 9
+ },
+ "mo_ta": "Khe nứt mở gần một người đang chơi ở thế giới chính và thả một đợt quái. Diệt hết trong 2 phút thì khe đóng, để lâu nó lan thêm 2 mức rồi tự khép, không phá khối.",
+ "cach_choi": "Theo hướng ghi trong chat tới khe nứt và diệt hết đợt quái trước khi nó lan. Đóng ở mức đầu được 3 Đồng Ấn Cũ, mỗi khe thứ 5 bạn đóng cho thêm một Than Hồn."
+}

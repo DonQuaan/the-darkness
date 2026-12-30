@@ -1,0 +1,38 @@
+{
+ "ma": "o09_3",
+ "ten": "Khúc Gỗ Đổ Đèo Tuyết",
+ "mat_bang": "o09",
+ "bien_the": 3,
+ "vung": "nui_bang",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "do",
+  "cao": 13,
+  "so_canh": 5,
+  "gay": 4
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_nui_bang_soi_dong_tuyet",
+  "q_nui_bang_phu_thu_tuyet",
+  "q_nui_bang_tho_no_suong",
+  "q_nui_bang_canh_ret_dinh"
+ ],
+ "viec": "Dọn sạch ba lượt quái trên khoảng tuyết cạnh thân cây đổ, lượt cuối có tinh anh; luồn vào ruột gỗ qua các lỗ mục khi cần lấy hơi.",
+ "su": "Trong ruột cây có một bếp tro đã nguội và ba chiếc bát úp ngược. Đôi giày để ngay miệng gỗ quay mũi ra ngoài, tuyết lấp tới gót.",
+ "moc": {
+  "be": [
+   [17, 1, 20],
+   [9, 1, 21],
+   [26, 1, 20]
+  ],
+  "ruong": [
+   [17, 1, 2],
+   [24, 10, 11]
+  ],
+  "cua": [
+   [17, 1, 28]
+  ]
+ },
+ "kich_thuoc": [39, 15, 29]
+}

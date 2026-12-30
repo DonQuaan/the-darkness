@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hiep_si_11_a",
+ "ten": "Thệ Kiếm Rạng Đông",
+ "loai": "cay",
+ "vai": "hiep_si",
+ "bac": 11,
+ "nhanh": "a",
+ "he": "quang",
+ "nen": "netherite_sword",
+ "hinh": "sharpened_swords:guardian_sword",
+ "danh": 23.9,
+ "toc": 1.6,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "the_thu", "so": {"cua": 15, "he": 1.998, "hoi": 83}}, {"ma": "soi_sang", "so": {"he": 0.311, "lau": 159}}],
+ "mo_ta": ["Lưỡi kiếm của vệ binh dưới biển, sáng dần như ban mai.", "Mục tiêu bị soi thì cả đội cùng dồn lực, đừng để nó thoát tầm nhìn."],
+ "nguon": {"lo_ren": "cay_hiep_si_10_a"}
+}

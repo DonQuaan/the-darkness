@@ -1,0 +1,18 @@
+{
+ "ma": "q_co_may_mr_nhen_do_nhua",
+ "ten": "Nhện Đổ Nhựa Thông",
+ "loai": "thu_dich",
+ "vung": "co_may",
+ "he": "tro",
+ "than": "spider",
+ "chi_so": {"mau": 30, "danh": 6, "danh_phep": false, "toc": 1.04, "co": 1.16},
+ "net": [{"ma": "de_vung", "so": {"ban_kinh": 2.5, "st": 2, "lau": 120}}, {"ma": "dung_tuong", "so": {"dai": 3, "lau": 90, "nhip": 180}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Thùng Nhựa Móp", "Vòi Rót Đồng"],
+ "y_tuong": "Đi vài bước nó lại rớt một vũng nhựa nóng, lâu lâu còn dựng vách chặn sau lưng bạn, chỗ đặt chân cứ hẹp dần. Kéo nó ra khoảng rộng rồi vừa đánh vừa đi vòng, đừng đứng một góc mà chờ.",
+ "diem_yeu": "Vũng mới hiện chưa bỏng trong một giây đầu, kịp bước qua. Hạ nó là vũng và vách tan hết.",
+ "noi_gap": "Xưởng nấu nhựa của miền Cỗ Máy."
+}

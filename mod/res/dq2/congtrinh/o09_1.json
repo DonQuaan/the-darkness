@@ -1,0 +1,39 @@
+{
+ "ma": "o09_1",
+ "ten": "Gốc Cây Mẹ Trơ Xương",
+ "mat_bang": "o09",
+ "bien_the": 1,
+ "vung": "sa_mac",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "goc",
+  "cao": 14,
+  "so_canh": 7,
+  "gay": 7
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_sa_mac_nguoi_nam_cat",
+  "q_sa_mac_thay_cau_nang",
+  "q_sa_mac_cho_hoang_do",
+  "q_sa_mac_vong_khat"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa trong lòng gốc cây thì chủ tướng vùng cát ra đấu; mảnh vỏ đổ và gác gỗ là chỗ tránh đòn, ba ngày game sau mới đốt lại được.",
+ "su": "Quanh vành gỗ còn những sợi dây gàu mục, đầu nào cũng buông vào trong. Chiếc gáo cuối cùng nằm úp giữa sân, đáy đầy cát khô.",
+ "moc": {
+  "be": [
+   [28, 1, 26],
+   [18, 1, 26],
+   [18, 1, 16],
+   [28, 1, 16]
+  ],
+  "ruong": [
+   [33, 8, 21],
+   [11, 1, 38]
+  ],
+  "cua": [
+   [23, 1, 43]
+  ]
+ },
+ "kich_thuoc": [43, 24, 44]
+}

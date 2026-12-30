@@ -1,0 +1,116 @@
+{
+ "ma": "nether_hac_ky",
+ "ten": "Hắc Kỳ Thiên Tướng",
+ "danh_hieu": "Kẻ Không Cho Ai Lùi",
+ "hang": "A",
+ "vung": "nether",
+ "he": "suong",
+ "than": "wither_skeleton",
+ "kieu": "BO",
+ "chi_so": {"mau": 2410, "giap": 11, "chem": 11, "chem_phep": false, "toc_do": 0.27, "co": 3.8, "so_gd": 3, "nghi": 38},
+ "nhip": "don_dap",
+ "rgb": "6F8FB5",
+ "thanh": "BLUE",
+ "mac": {
+  "HEAD": {"mon": "netherite_helmet", "vien": ["diamond", "eye"]},
+  "CHEST": {"mon": "netherite_chestplate", "vien": ["diamond", "rib"]},
+  "LEGS": {"mon": "netherite_leggings", "vien": ["diamond", "silence"]},
+  "FEET": {"mon": "netherite_boots"},
+  "MAINHAND": {"mon": "netherite_sword"},
+  "OFFHAND": {"mon": "black_banner"}
+ },
+ "trang_suc": [
+  {"khoi": "black_banner", "lech": 2.1, "cao": -2.0, "co": 2.2},
+  {"khoi": "soul_lantern", "lech": 2.2, "cao": -4.2, "co": 1.0},
+  {"khoi": "black_banner", "lech": 2.1, "cao": -2.0, "co": 2.2},
+  {"khoi": "soul_lantern", "lech": 2.2, "cao": -4.2, "co": 1.0}
+ ],
+ "chieu": [
+  {
+   "ten": "Trảm Kỳ",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"nhat": 1, "cua": 10},
+   "dau_hieu": "hắn áp sát, kéo đao ngang hông, vệt lam kẻ trước mặt; chuông reo là lưỡi đao tới"
+  },
+  {
+   "ten": "Xuyên Trận",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"so": 1, "dai": 28, "rong": 1.5},
+   "bao": 28,
+   "dau_hieu": "một dải sáng rộng kẻ suốt sân, mũi đao hạ thấp nhắm thẳng theo dải"
+  },
+  {
+   "ten": "Dậm Lệnh",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"tam": 18, "toc": 0.65, "so": 1},
+   "bao": 28,
+   "dau_hieu": "hắn nhấc đao bằng hai tay, nền đá kêu răng rắc rồi sóng đất chạy ra"
+  },
+  {
+   "ten": "Cắm Cờ Đen",
+   "modun": "vung",
+   "gd": 1,
+   "di": true,
+   "st": 2.5,
+   "so": {"ban_kinh": 4.5, "lau": 200, "nhip": 20, "so": 1},
+   "bao": 30,
+   "hieu_ung": "wither:60:0",
+   "dau_hieu": "một vòng lam nhạt hiện dưới chân bạn, tiếng gõ cao dần rồi sương lạnh phủ kín vòng, nằm lại đó mười giây"
+  },
+  {
+   "ten": "Lấn Trận",
+   "modun": "goi_linh",
+   "gd": 1,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "song": 500, "khien": 0},
+   "bao": 40,
+   "dau_hieu": "tù và rúc dài, mấy vòng lam hiện quanh hắn rồi lính bước ra lấn tới"
+  },
+  {
+   "ten": "Lệnh Không Lùi",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"trong": 5.5, "ngoai": 20},
+   "bao": 36,
+   "dau_hieu": "một vành lam nhạt khép từ rìa sân vào, chỉ vòng trắng sát chân hắn là yên"
+  },
+  {
+   "ten": "Thiên Kỳ Giáng",
+   "ghep": ["moc_no", "an_toan"],
+   "cach_tick": 30,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 14.5,
+   "dau_hieu": "lá cờ phất lên, một khối nổ rơi cạnh bạn rồi đếm ngược, ngay sau đó vài vòng sáng hiện ra là chỗ trú khi cả sân nổ"
+  }
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 3, "mau": 14, "choang": 100}, "loi": "Ba tế đàn cắm cờ đen đang đỡ đòn cho hắn. Đập vỡ đủ ba là hắn mất chỗ dựa, phải quỳ!"}],
+ "luat_san": [{"ma": "san_thu_hep", "so": {"con": 0.75}}],
+ "loi": {
+  "ra_mat": [
+   "Dưới cờ này, không ai được lùi. Kẻ chưa thề, quỳ xuống mà thề.",
+   "Bản tướng cắm cờ ở đâu, mặt đất chỗ ấy hết đường về.",
+   "Đi tới thì có tên trên cán cờ. Lùi lại thì đến cái bóng cũng không ai nhớ."
+  ],
+  "doi_pha": ["Đất sau lưng các ngươi cháy rồi. Giờ thì giữ lời thề cho giống quân của bản tướng.", "Đất hết, cờ chưa ngã. Kẻ chưa thề, ngẩng đầu lên mà đọc luật."],
+  "thua": ["Bản tướng ngã về phía trước. Các ngươi nhớ cho đúng mà kể.", "Cờ đổi màu rồi... Vậy là các ngươi đã thề, chỉ là không thề với bản tướng."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Cờ Lệnh Hắc Kỳ",
+ "y_tuong": "Trận giành từng tấc đất với viên tướng cấm lùi. Vành sương nổ từ rìa sân vào tận gần chân hắn nên phải dám bước tới, cờ đen cắm xuống đâu thì chỗ ấy mười giây không đứng được, còn sân cứ mỗi giai đoạn lại hẹp đi. Chỗ đứng là thứ quý nhất; ba tế đàn vỡ là lúc hắn phải quỳ.",
+ "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì một lá cờ đen phủ xuống giữa sân",
+ "meo": "Vành lam khép từ rìa sân vào thì chạy tới sát chân hắn, đừng chạy ra. Đập vỡ ba tế đàn quanh hắn trước, đủ ba là hắn choáng."
+}

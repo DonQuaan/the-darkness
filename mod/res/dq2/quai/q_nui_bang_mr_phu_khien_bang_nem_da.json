@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_mr_phu_khien_bang_nem_da",
+ "ten": "Phu Khiên Băng Ném Đá",
+ "loai": "thu_dich",
+ "vung": "nui_bang",
+ "he": "gai",
+ "than": "zombie",
+ "chi_so": {"mau": 30, "danh": 5, "danh_phep": false, "toc": 0.92, "co": 1.12},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.3, "goc": 70}}, {"ma": "nem_vat", "so": {"tam": 13, "st": 5, "nhip": 90}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "24557A"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "3A8FD0"}, "OFFHAND": {"mon": "shield"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Quai Khiên Đóng Băng"],
+ "y_tuong": "Đứng xa bắn nhau với nó là thiệt: tên đâm vào khiên mất gần hết sức, còn đá của nó cứ rơi xuống đầu. Thấy vòng đánh dấu thì bước lệch, áp vào sát chân nó rồi lách ra sau.",
+ "diem_yeu": "Đứng sát thì nó không ném được nữa. Hông và lưng không có khiên che.",
+ "noi_gap": "Đèo hẹp có những đống đá xếp sẵn."
+}

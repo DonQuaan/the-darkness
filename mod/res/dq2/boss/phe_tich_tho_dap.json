@@ -1,0 +1,100 @@
+{
+ "ma": "phe_tich_tho_dap",
+ "ten": "Thợ Đắp Phế Thành",
+ "danh_hieu": "Kẻ Xây Mãi Không Xong",
+ "hang": "A",
+ "vung": "phe_tich",
+ "he": "gai",
+ "than": "iron_golem",
+ "kieu": "BO",
+ "chi_so": {"mau": 2300, "giap": 13, "chem": 11, "chem_phep": false, "toc_do": 0.25, "co": 2.2, "so_gd": 2, "nghi": 76},
+ "nhip": "cham_nang",
+ "rgb": "C8704A",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "scaffolding", "lech": 0.95, "cao": 0.45, "co": 0.5},
+  {"khoi": "bricks", "lech": 1.0, "cao": -0.25, "co": 0.38},
+  {"khoi": "mossy_stone_bricks", "lech": 1.0, "cao": 0.05, "co": 0.42},
+  {"khoi": "bricks", "lech": 1.0, "cao": -0.25, "co": 0.38}
+ ],
+ "chieu": [
+  {
+   "ten": "Dựng Vách",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"so": 10, "cach": 2, "ban_kinh": 1.5, "cach_tick": 4, "hang": 1},
+   "dau_hieu": "vạch vữa trắng chạy thẳng trên mặt đất từ chân nó tới chỗ bạn"
+  },
+  {
+   "ten": "Búa Sập Thành",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"so": 2, "toc": 0.22, "song": 150},
+   "dau_hieu": "nó nhấc đá quá đầu và xoay hông, từng tảng lượn theo người"
+  },
+  {
+   "ten": "Nện Nền",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "bao": 32,
+   "so": {"so": 1, "toc": 0.5, "tam": 16},
+   "dau_hieu": "hai tay nắm lại giơ thật cao, gạch vụn quanh chân nảy lên"
+  },
+  {
+   "ten": "Trát Vữa Ghì Chân",
+   "modun": "trong_luc",
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "so": {"ban_kinh": 4, "lau": 70, "nang": 0},
+   "dau_hieu": "nó vẩy vữa thành ba ô tròn, một ô ngay dưới chân bạn"
+  },
+  {
+   "ten": "Vữa Sống",
+   "modun": "mam_hoi_mau",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 2, "mau": 12, "hoi": 0.005, "lau": 260},
+   "dau_hieu": "gạch vỡ đắp thành mấy mầm vữa đội hoa, nối tia hồi máu vào lưng nó"
+  },
+  {
+   "ten": "Vòng Tay Gạch",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "so": {"trong": 4.5, "ngoai": 14},
+   "dau_hieu": "gạch bay thành vòng ngoài xa rồi khựng lại lơ lửng"
+  },
+  {
+   "ten": "Đắp Vội Tường Thành",
+   "ghep": ["vanh_khuyen", "hang_no"],
+   "cach_tick": 36,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "dau_hieu": "gạch xếp vòng phía ngoài, ngay sau đó một hàng nữa đội lên từ chân nó"
+  }
+ ],
+ "cach_pha": [{"ma": "du_tuong", "so": {"choang": 100}, "loi": "Lâu lâu nó húc thẳng một mạch. Để cột đá sau lưng, cách vài bước, rồi né cho nó đâm sầm vào."}],
+ "luat_san": [{"ma": "cot_sup", "so": {"so": 6, "ben": 3}}],
+ "loi": {
+  "ra_mat": ["Đừng giẫm lên vữa ướt!", "Vá xong tường đông thì tường tây đổ. Vá xong tường tây thì tường đông đổ.", "Còn thiếu đúng một viên. Ngươi có đem gạch theo không?"],
+  "doi_pha": ["Hỏng bét! Trộn mẻ vữa mới, đắp lại từ móng."],
+  "thua": ["Đổ cả rồi... mai ta đắp lại.", "Viên cuối ngươi cứ đặt đi. Đặt cho ngay hàng vào."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Vữa Cổ Phế Thành",
+ "y_tuong": "Người thợ xây không chịu nghỉ tay: kẻ vạch, nện nền, trát vữa, đắp cả mầm vữa để tự nuôi mình. Cột đá quanh công trường là chỗ núp, cũng là thứ để dụ nó đâm đầu vào.",
+ "noi_gap": "Sân boss vùng Phế Tích trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đứng cách cột đá vài bước, để cột sau lưng rồi né lúc nó húc; thấy mầm vữa nối tia vào lưng nó thì đập mầm trước."
+}

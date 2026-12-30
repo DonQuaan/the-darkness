@@ -1,0 +1,47 @@
+{
+ "ma": "o06_4",
+ "ten": "Sân Sáu Trụ Treo Chuông",
+ "mat_bang": "o06",
+ "bien_the": 4,
+ "vung": "san_chuong",
+ "kieu": "di_tich",
+ "tham_so": {
+  "hinh": "chu_nhat",
+  "r": 17,
+  "cao": 5,
+  "tang": 1,
+  "than": 0,
+  "bac": 4,
+  "so_cot": 6,
+  "cao_cot": 9,
+  "dinh": "xa",
+  "so_be": 5,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_san_chuong_chuong_dong_song",
+  "q_san_chuong_den_hon_tu_tran",
+  "q_san_chuong_nguoi_go_hoi_cuoi",
+  "q_san_chuong_vac_chuong"
+ ],
+ "viec": "Bấm sáng năm ngọn đèn trên sân theo đúng thứ tự; mỗi ngọn sáng sẽ chỉ đường tới ngọn kế, bấm sai thì đèn tắt hết và quái kéo tới.",
+ "su": "Người đánh chuông ghét kẻ gõ bừa, nhưng gõ sai một lần thì ông bực mình nói ngay phải bắt đầu từ ngọn nào. Từ đó mỗi ngọn đèn sáng sẽ chỉ đường tới ngọn kế, cứ đếm đúng bước mà đi.",
+ "moc": {
+  "be": [
+   [12, 6, 14],
+   [17, 6, 17],
+   [23, 6, 11],
+   [29, 6, 17],
+   [34, 6, 14]
+  ],
+  "ruong": [
+   [20, 1, 9],
+   [9, 6, 14]
+  ],
+  "cua": [
+   [23, 1, 28]
+  ]
+ },
+ "kich_thuoc": [47, 17, 29]
+}

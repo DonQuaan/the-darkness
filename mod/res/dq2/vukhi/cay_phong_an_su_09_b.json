@@ -1,0 +1,18 @@
+{
+ "ma": "cay_phong_an_su_09_b",
+ "ten": "Lưỡi Hái Tinh Hoả",
+ "loai": "cay",
+ "vai": "phong_an_su",
+ "bac": 9,
+ "nhanh": "b",
+ "he": "huyet",
+ "nen": "netherite_sword",
+ "hinh": "weaponsexpanded:netherite_scythe",
+ "danh": 26.5,
+ "toc": 1.1,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dong_cung", "so": {"moi": 6, "lau": 38}}, {"ma": "vung_he", "so": {"ban_kinh": 3.227, "he": 0.284, "lau": 101, "hoi": 177}}],
+ "mo_ta": ["Lưỡi hái netherite rạch qua vùng sáng, để lại vệt sao đỏ trên nền đất. Đường cắt ấy còn lâu mới tắt."],
+ "nguon": {"lo_ren": "cay_phong_an_su_08_b"}
+}

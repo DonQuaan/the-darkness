@@ -1,0 +1,48 @@
+{
+ "ma": "b04_5",
+ "ten": "Kho Gãy Góc Làng Cũ",
+ "mat_bang": "b04",
+ "bien_the": 5,
+ "vung": "phe_tich",
+ "kieu": "o_quai",
+ "tham_so": {
+  "loi": "vuong",
+  "nua": 9,
+  "cao": 15,
+  "dinh": "gay",
+  "do_vui": 5,
+  "so_canh": 2,
+  "san": 0,
+  "so_be": 3,
+  "hang": 2,
+  "canh": [
+   [180, 27, 4, 5, 0, 0, -3],
+   [270, 26, 4, 7, 4, 11, -3]
+  ]
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_phe_tich_rut_gach",
+  "q_phe_tich_ke_canh_suong",
+  "q_phe_tich_linh_khien_muc",
+  "q_phe_tich_phu_cay_dem"
+ ],
+ "viec": "Đánh lui ba lượt quái trong gian giữa, lượt cuối có con đầu đàn; thùng gạch và trụ đá là chỗ núp.",
+ "su": "Góc đông bắc sụp từ lâu mà hai cánh còn lại vẫn chất đầy thùng. Trên bậc cửa có đôi dép trẻ con xếp ngay ngắn, mũi hướng ra ngoài.",
+ "moc": {
+  "be": [
+   [27, 1, 25],
+   [31, 1, 32],
+   [23, 1, 32]
+  ],
+  "ruong": [
+   [24, 1, 6],
+   [2, 1, 33]
+  ],
+  "cua": [
+   [27, 6, 47]
+  ]
+ },
+ "kich_thuoc": [37, 23, 50],
+ "chim": 5
+}

@@ -1,0 +1,113 @@
+{
+ "ma": "nui_bang_con_bang",
+ "ten": "Côn Bằng",
+ "danh_hieu": "Cánh Che Chín Tầng Mây",
+ "hang": "A",
+ "vung": "nui_bang",
+ "he": "loi",
+ "than": "phantom",
+ "kieu": "BAY",
+ "chi_so": {"mau": 2430, "giap": 14, "chem": 11, "chem_phep": false, "toc_do": 0.28, "co": 4.0, "so_gd": 3, "nghi": 76},
+ "nhip": "phong_thu",
+ "rgb": "C8F7E4",
+ "thanh": "BLUE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "moss_block", "lech": 0.0, "cao": -0.4, "co": 1.8},
+  {"khoi": "white_wool", "lech": 2.4, "cao": -0.5, "co": 0.9},
+  {"khoi": "mossy_stone_bricks", "lech": 1.3, "cao": -0.1, "co": 0.65},
+  {"khoi": "white_wool", "lech": 2.4, "cao": -0.5, "co": 0.9},
+  {"khoi": "azalea", "lech": 0.1, "cao": 1.4, "co": 1.0},
+  {"khoi": "white_wool", "lech": 2.4, "cao": -0.5, "co": 0.9},
+  {"khoi": "mossy_stone_bricks", "lech": 1.3, "cao": -0.1, "co": 0.65},
+  {"khoi": "white_wool", "lech": 2.4, "cao": -0.5, "co": 0.9}
+ ],
+ "chieu": [
+  {
+   "ten": "Hớp Mây",
+   "modun": "hut",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"ban_kinh": 15, "lau": 60, "luc": 0.1, "tam_no": 5},
+   "bao": 40,
+   "dau_hieu": "nó há miệng rộng, mây quanh sân chảy ngược về vòng tròn ngay dưới bụng nó, kéo người theo"
+  },
+  {
+   "ten": "Phá Biển Mây",
+   "modun": "bo_nhao",
+   "gd": 1,
+   "di": false,
+   "st": 14,
+   "so": {"lan": 1, "ban_kinh": 5, "dau_dat": 90},
+   "bao": 40,
+   "dau_hieu": "nó vút lên mất hút, bóng cá khổng lồ bám dưới chân một người rồi đứng khựng, hoá đỏ"
+  },
+  {
+   "ten": "Hai Tầng Cánh",
+   "modun": "vanh_khuyen",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"trong": 5, "ngoai": 20},
+   "bao": 40,
+   "dau_hieu": "vành gió khép dần từ rìa sân vào, chỉ vòng trắng ngay dưới bụng nó là lặng"
+  },
+  {
+   "ten": "Mưa Lông Vũ",
+   "modun": "tra_dan",
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "so": {"so": 3, "toc": 0.4, "mau_boss": 0.015},
+   "bao": 28,
+   "dau_hieu": "lông cánh cuộn thành quả cầu sáng trước ngực nó, rồi ba quả nối nhau trôi về phía một người"
+  },
+  {
+   "ten": "Phù Dao",
+   "modun": "cuong_phong",
+   "gd": 2,
+   "di": false,
+   "st": 9,
+   "so": {"lau": 100, "luc": 0.6},
+   "bao": 44,
+   "dau_hieu": "cánh giơ cao, vài dải sáng kẻ dọc sân, mũi tên hạt dưới chân từng người chỉ hướng gió sắp thổi"
+  },
+  {
+   "ten": "Bám Đuôi Gió",
+   "ghep": ["an_toan", "lao"],
+   "cach_tick": 52,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "dau_hieu": "vài vòng khí sáng hiện trên sân cho người trú, vừa nổ xong thì một vệt dài báo đường nó lướt qua"
+  },
+  {
+   "ten": "Lật Mình",
+   "modun": "trong_luc",
+   "gd": 3,
+   "di": false,
+   "st": 10,
+   "so": {"nang": 1, "ban_kinh": 5, "lau": 60},
+   "bao": 70,
+   "dau_hieu": "cả sân như nghiêng đi, ba vòng có mũi tên hạt bay lên là chỗ sắp hất người khỏi mặt đất"
+  }
+ ],
+ "cach_pha": [{"ma": "du_tuong", "so": {"choang": 110}, "loi": "Bóng nó bám theo ai thì người ấy dẫn bóng tới sát cột, bóng khựng lại thì bước ra. Nó đâm vào cột là choáng!"}],
+ "luat_san": [{"ma": "gio_thoi", "so": {"nhip": 360, "luc": 0.03}}],
+ "loi": {
+  "ra_mat": [
+   "Các ngươi vẫn gọi chỗ này là trời. Với ta, đây là đáy biển.",
+   "Chim sẻ leo cao thế này, chắc phải vỗ cánh nhiều lắm.",
+   "Một vòng lượn của ta dài hơn cả con đường ngươi từng đi."
+  ],
+  "doi_pha": ["Biển hết chỗ rồi. Ta đổi vây lấy cánh.", "Cao thêm chút nữa. Ở đây ban ngày cũng thấy sao."],
+  "thua": ["Ta chỉ hạ cánh. Chín tầng mây trên kia, các ngươi chưa thấy tầng nào.", "Gió này trả cho chim sẻ. Ta về với biển."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Lông Vũ Tầng Thứ Chín",
+ "y_tuong": "Nhìn dưới chân là bóng cá khổng lồ, ngẩng lên là con chim che kín trời. Cứ cách một chiêu nó lại bổ xuống đúng cái bóng ấy, nên người chơi học đọc bóng và chiều gió để dẫn nó đâm vào cột.",
+ "noi_gap": "Sân boss vùng Núi Băng trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì một đôi cánh lớn che kín khoảng trời trên sân",
+ "meo": "Bóng cá bám dưới chân thì đi tới sát cột, bóng khựng lại hoá đỏ hãy bước ra; nó đâm cột hoặc mắc dưới đất là lúc đánh."
+}

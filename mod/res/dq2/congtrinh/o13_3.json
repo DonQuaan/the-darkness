@@ -1,0 +1,41 @@
+{
+ "ma": "o13_3",
+ "ten": "Đền Sống Thuyền",
+ "mat_bang": "o13",
+ "bien_the": 3,
+ "vung": "bien_sau",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "dai",
+  "so_bac": 5,
+  "cao_bac": 2,
+  "dinh": "cut",
+  "ban_kinh": 23,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_bien_sau_cua_rong",
+  "q_bien_sau_ca_phong",
+  "q_bien_sau_bun_nuot",
+  "q_bien_sau_thuyen_truong"
+ ],
+ "viec": "Trụ qua ba lượt quái biển tràn vào đền; lượt cuối có con đầu đàn, hạ hết thì lấy được thưởng.",
+ "su": "Đền nằm dài như con thuyền úp, hai cột đá còn đứng thay cột buồm. Trong điện, những vỏ sò xếp thành hàng dừng lại ở bậc thang, hàng cuối cùng đặt vội.",
+ "moc": {
+  "be": [
+   [14, 1, 11],
+   [20, 11, 10]
+  ],
+  "ruong": [
+   [6, 1, 7],
+   [9, 5, 11],
+   [31, 7, 14]
+  ],
+  "cua": [
+   [11, 1, 22],
+   [23, 1, 22]
+  ]
+ },
+ "kich_thuoc": [47, 24, 23]
+}

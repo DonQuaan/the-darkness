@@ -1,0 +1,39 @@
+{
+ "ma": "d01_6",
+ "ten": "Bông Đá Ngã Rừng",
+ "mat_bang": "d01",
+ "bien_the": 6,
+ "vung": "rung_dam",
+ "kieu": "hiem",
+ "tham_so": {
+  "so_do": "toa",
+  "vong": 1,
+  "tru": 8,
+  "do": [0, 1, 3, 4, 5, 7],
+  "ban_kinh": 22,
+  "cao": 17,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_rung_dam_cay_thuc_giac",
+  "q_rung_dam_re_nga_chan",
+  "q_rung_dam_ke_nhai_tieng",
+  "q_rung_dam_dom_ma_troi"
+ ],
+ "viec": "Vào giữa bông đá, rồi giữ vòng sáng cho đủ chín mươi giây hoặc cầm ấn chạy ra cửa phía nam trước khi hết giờ.",
+ "su": "Những thân trụ đổ toả ra như cánh hoa, rễ đã luồn qua từng khúc gãy. Ở tâm còn một vòng tro và chiếc đồng hồ cát nứt, người canh chỉ kịp lật nó một lần.",
+ "moc": {
+  "be": [
+   [23, 1, 23]
+  ],
+  "ruong": [
+   [23, 1, 19],
+   [14, 1, 19]
+  ],
+  "cua": [
+   [23, 1, 45]
+  ]
+ },
+ "kich_thuoc": [47, 23, 48]
+}

@@ -234,6 +234,7 @@ final class TuongQuan {
 			private Vec3 h = Vec3.ZERO;
 			private final Set<UUID> da = new HashSet<>();
 			private @Nullable ServerPlayer nham;
+			private @Nullable Entity vetBao;
 			private boolean dung;
 			private int lan;
 			private int dau;
@@ -259,14 +260,14 @@ final class TuongQuan {
 					if (dang == 1 && lan > 0) buocNgang(tr, h, lan % 2 == 0 ? 1 : -1);
 					Vec3 a = tr.boss.position();
 					h = Mau.huong(a, tr.muc.position());
-					tr.vatBao(Ve.dai(tr.w, a, Ve.yaw(h), dai, rong * 2, XANH), baoLan + di);
+					vetBao = Mau.vetLao(tr, a, h, di, toc, rong, XANH, baoLan + di);
 					Ve.am(tr.w, a, SoundEvents.WARDEN_ANGRY, 1.2, 1.4);
 					if (phaDuoc) Ve.am(tr.w, a, SoundEvents.BELL_BLOCK, 2, 1.8);
 				}
 				Vec3 a = tr.boss.position();
 				tr.nhinVe(a.add(h));
 				if (k < baoLan) {
-					if (k % 4 == 0) Ve.duong(tr.w, Ve.bui(XANH, dang == 2 && cuoi ? 3 : 1.5), a.add(0, 0.6, 0), a.add(h.scale(dai)).add(0, 0.6, 0), 1);
+					if (k % 4 == 0) Ve.duong(tr.w, Ve.bui(XANH, dang == 2 && cuoi ? 3 : 1.5), a.add(0, 0.6, 0), a.add(h.scale(Mau.daiLao(di, toc, rong))).add(0, 0.6, 0), 1);
 					if (phaDuoc && k % 3 == 0) Ve.hat(tr.w, Ve.bui(CAM, 1.8), tr.bung().add(h.scale(0.8)), 5, 0.25, 0);
 					// trống đều; lao nén: trống ngừng hẳn trong 16 tick giữ thêm
 					if (k < bao && k % 5 == 0) Ve.am(tr.w, a, trong ? SoundEvents.NOTE_BLOCK_BASEDRUM : SoundEvents.NOTE_BLOCK_BIT, trong ? 2 : 0.9, trong ? 0.8 : 0.6 + 1.1 * k / bao);
@@ -286,6 +287,7 @@ final class TuongQuan {
 					if (p.position().subtract(b).horizontal().length() >= rong + 0.5 || cao <= -2.5 || cao >= tr.boss.getBbHeight() + 0.5 || !da.add(p.getUUID())) continue;
 					if (phaDuoc && p == nham && tr.trongTran(p) && p.isBlocking() && p.getLookAngle().horizontal().normalize().dot(h.scale(-1)) > 0.5) {
 						if (p.getTicksUsingItem() <= KHIEN_SOM) {
+							dq2vai.VaiHiepSi.doSach(p);
 							phaThe(tr, p);
 							return false;
 						}
@@ -296,6 +298,11 @@ final class TuongQuan {
 				}
 				if (b.subtract(a).horizontal().length() < toc * 0.35 && k > baoLan + 1) dung = true;
 				return true;
+			}
+
+			@Override
+			public void dut() {
+				if (vetBao != null) tr.boVat(vetBao);
 			}
 		};
 	}
@@ -427,7 +434,7 @@ final class TuongQuan {
 			Ve.am(t.w, x, SoundEvents.ANVIL_LAND, 1.6, 0.5);
 		}, p -> t.danh(p, 17, false));
 		Chieu.Dien de = BoChieu.vatRoi(t, c, "damaged_anvil", 2.6, 30);
-		return i -> {
+		return Mau.coDut(i -> {
 			if (i == 0) t.nen(de);
 			if (no.tick(i)) return true;
 			for (Object[] x : doan) {
@@ -435,7 +442,7 @@ final class TuongQuan {
 				if (doi.length() >= 1.5 && !Tran.huongDoi(doi, (Vec3) x[2]).equals(x[3])) t.noiPhu(Tran.LoiPhu.DOAN_SAI);
 			}
 			return false;
-		};
+		}, no::dut);
 	}
 
 	// ---------- Khoảng thở ----------

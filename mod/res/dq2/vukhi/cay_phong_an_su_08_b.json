@@ -1,0 +1,18 @@
+{
+ "ma": "cay_phong_an_su_08_b",
+ "ten": "Lưỡi Hái Lửa Cổ",
+ "loai": "cay",
+ "vai": "phong_an_su",
+ "bac": 8,
+ "nhanh": "b",
+ "he": "huyet",
+ "nen": "netherite_sword",
+ "hinh": "xercatools:netherite_scythe",
+ "danh": 23.3,
+ "toc": 1.1,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dong_cung", "so": {"moi": 7, "lau": 37}}, {"ma": "vung_he", "so": {"ban_kinh": 3.136, "he": 0.27, "lau": 97, "hoi": 186}}],
+ "mo_ta": ["Lưỡi hái đen như than cổ, cuốn theo làn huyết khí chung quanh.", "Chuột phải để mở vòng cuốn dưới chân, ai đứng trong đó bị cắt liên tục."],
+ "nguon": {"lo_ren": "cay_phong_an_su_07_b"}
+}

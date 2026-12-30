@@ -1,0 +1,22 @@
+{
+ "ma": "q_phe_tich_mr_dai_tuong_cot_dong",
+ "ten": "Đại Tướng Cột Đồng",
+ "loai": "tinh_anh",
+ "vung": "phe_tich",
+ "he": "huyet",
+ "than": "zombie",
+ "chi_so": {"mau": 94, "danh": 11, "danh_phep": false, "toc": 0.95, "co": 1.4},
+ "net": [
+  {"ma": "keo_gan", "so": {"tam": 13, "luc": 1.1, "nhip": 130}},
+  {"ma": "nhay_cao", "so": {"luc": 0.8, "nhip": 130, "ban_kinh": 4}},
+  {"ma": "day_lui", "so": {"luc": 1.4, "nhip": 100}}
+ ],
+ "mac": {"HEAD": {"mon": "copper_helmet"}, "CHEST": {"mon": "copper_chestplate"}, "LEGS": {"mon": "copper_leggings"}, "MAINHAND": {"mon": "copper_sword"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Mảnh Cột Đồng Khắc Chữ", "Tua Mũ Tướng"],
+ "y_tuong": "Ở xa thì ông ta căng dây lôi bạn lại, rồi nhảy giậm xuống một vòng đỏ rộng, vào sát thì gồng tay quật văng ra để lôi tiếp. Nấp sau cột đá khi dây đang căng, rời khỏi vòng đỏ, quay mặt giơ khiên lúc ông ta lấy đà quật rồi mới trả đòn.",
+ "diem_yeu": "Khuất sau vật cản là dây vô dụng; khiên giơ đúng hướng thì cú quật không hất được bạn.",
+ "noi_gap": "Sân điện cũ còn hàng cột đứng chơ vơ."
+}

@@ -1,0 +1,103 @@
+{
+ "ma": "bien_sau_hai_dang",
+ "ten": "Lão Giữ Đăng",
+ "danh_hieu": "Mắt Không Bao Giờ Khép",
+ "hang": "A",
+ "vung": "bien_sau",
+ "he": "quang",
+ "than": "illusioner",
+ "kieu": "BO",
+ "chi_so": {"mau": 2360, "giap": 10, "chem": 10, "chem_phep": true, "toc_do": 0.27, "co": 1.9, "so_gd": 2, "nghi": 64},
+ "nhip": "phong_thu",
+ "rgb": "FFF59D",
+ "thanh": "WHITE",
+ "mac": {"MAINHAND": {"mon": "lantern"}},
+ "trang_suc": [
+  {"khoi": "lantern", "lech": 1.0, "cao": -0.6, "co": 0.55},
+  {"khoi": "sea_lantern", "lech": 1.0, "cao": -1.8, "co": 0.35},
+  {"khoi": "lantern", "lech": 1.0, "cao": -0.6, "co": 0.55},
+  {"khoi": "sea_lantern", "lech": 1.0, "cao": -1.8, "co": 0.35}
+ ],
+ "chieu": [
+  {
+   "ten": "Đèn Quét",
+   "modun": "tia_xoay",
+   "gd": 1,
+   "di": false,
+   "st": 7,
+   "so": {"so": 1, "dai": 22, "lau": 110, "do": 1.8},
+   "dau_hieu": "Chóp đèn kêu ken két, chấm trắng chạy quanh chân lão báo hướng quay"
+  },
+  {
+   "ten": "Loé Trắng",
+   "modun": "quay_mat",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"goc": 55, "lau": 16},
+   "dau_hieu": "Lão đưa đèn lồng ngang mặt, một con mắt sáng mở dần trên đầu lão"
+  },
+  {
+   "ten": "Đốm Sáng Hội Tụ",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"ban_kinh": 2.5, "them": 3, "xa": 9},
+   "dau_hieu": "Đốm sáng tròn đậu dưới chân từng người rồi co nhỏ dần"
+  },
+  {
+   "ten": "Bầy Thiêu Thân",
+   "modun": "moc_no",
+   "gd": 2,
+   "di": true,
+   "st": 11.5,
+   "so": {"so": 3, "ban_kinh": 3.5, "han": 100},
+   "dau_hieu": "Đốm sáng bay ra từ đèn, rơi xuống quanh người thành mồi nổ đếm ngược"
+  },
+  {
+   "ten": "Gậy Canh Đêm",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"trong": 4, "ngoai": 20},
+   "dau_hieu": "Lão giơ gậy, một vành sáng mở thật rộng nhưng chừa khoảng sát chân lão"
+  },
+  {
+   "ten": "Ghi Vào Sổ Trực",
+   "modun": "day_troi",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"so": 1, "mau": 3, "lau": 90},
+   "dau_hieu": "Lão lật sổ trực, một vòng xích sáng khép vào quanh chân người bị ghi tên"
+  },
+  {
+   "ten": "Soi Rồi Loé",
+   "ghep": ["vong_no", "quay_mat"],
+   "cach_tick": 30,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "dau_hieu": "Đốm sáng đậu dưới chân, rồi con mắt trên đầu lão mở bừng ra"
+  }
+ ],
+ "cach_pha": [{"ma": "nen_tat", "so": {"so": 4, "han": 300, "choang": 80}, "loi": "Lão thổi tắt nến gác thì bấm hoặc đánh từng cây, thắp lại đủ trước giờ là lão chói mắt."}],
+ "luat_san": [{"ma": "cot_sup", "so": {"so": 4, "ben": 2}}],
+ "loi": {
+  "ra_mat": [
+   "Kẻ nào đi trong đêm, ta đều ghi lại.",
+   "Bốn mươi năm canh biển, ta chưa chợp mắt lần nào. Đừng làm ta phân tâm.",
+   "Cất ngọn đuốc của ngươi đi. Trên tháp này chỉ một ngọn được sáng."
+  ],
+  "doi_pha": ["Trang sổ đã kín. Ta sẽ đọc tên ngươi cho cả bầy thiêu thân nghe."],
+  "thua": ["Đèn tắt rồi. Lần đầu ta được chợp mắt.", "Sổ trực đêm nay còn bỏ trống... thay ta canh cho tới sáng."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Kính Hải Đăng",
+ "y_tuong": "Đèn của lão quét vòng quanh đỉnh tháp; người chơi chạy theo chiều đèn quay, quay mặt hoặc nấp cột tránh loé sáng và thắp lại nến gác để làm lão chói mắt.",
+ "noi_gap": "Sân boss vùng Biển Sâu trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đèn quét thì chạy cùng chiều quay hoặc nấp sau cột; con mắt sáng mở thì quay mặt đi hay nép vào cột, nến tắt thì thắp lại cho đủ."
+}

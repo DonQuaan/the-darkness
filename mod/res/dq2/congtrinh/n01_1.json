@@ -1,0 +1,38 @@
+{
+ "ma": "n01_1",
+ "ten": "Cầu Gai Đáy Vịnh",
+ "mat_bang": "n01",
+ "bien_the": 1,
+ "vung": "bien_sau",
+ "kieu": "hiem",
+ "tham_so": {
+  "dang": "toa",
+  "so_gai": 7,
+  "xa": 22,
+  "cao": 15,
+  "loi": 9,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_bien_sau_ca_phong",
+  "q_bien_sau_cua_rong",
+  "q_bien_sau_den_du",
+  "q_bien_sau_phu_neo"
+ ],
+ "viec": "Tuỳ nơi gặp: giữ vòng sáng đủ chín mươi giây, hoặc lấy ấn cũ ở chỗ sâu nhất rồi mang ra cửa trong sáu mươi giây. Lõi vòm có hai cửa, xem đường lui trước.",
+ "su": "Một chiếc đèn thợ lặn còn treo trong lõi, dây buộc thắt ba nút. Ngoài cửa là đôi dép chì xếp ngay ngắn, mũi quay ra biển.",
+ "moc": {
+  "be": [
+   [18, 2, 18]
+  ],
+  "ruong": [
+   [18, 1, 12],
+   [29, 1, 9]
+  ],
+  "cua": [
+   [18, 1, 38]
+  ]
+ },
+ "kich_thuoc": [37, 24, 39]
+}

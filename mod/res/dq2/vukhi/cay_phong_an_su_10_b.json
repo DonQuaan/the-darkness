@@ -1,0 +1,18 @@
+{
+ "ma": "cay_phong_an_su_10_b",
+ "ten": "Lưỡi Hái Nhật Thực",
+ "loai": "cay",
+ "vai": "phong_an_su",
+ "bac": 10,
+ "nhanh": "b",
+ "he": "huyet",
+ "nen": "netherite_sword",
+ "hinh": "runeforged:obsidian_scythe",
+ "danh": 30.2,
+ "toc": 1.1,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dong_cung", "so": {"moi": 6, "lau": 40}}, {"ma": "vung_he", "so": {"ban_kinh": 3.318, "he": 0.298, "lau": 106, "hoi": 168}}],
+ "mo_ta": ["Lưỡi hái obsidian mài trong bóng tối, cắt đi sức mạnh của kẻ đối diện. Đường cắt ấy không ai nhìn thấy trước."],
+ "nguon": {"lo_ren": "cay_phong_an_su_09_b"}
+}

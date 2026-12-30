@@ -1,0 +1,12 @@
+{
+ "ma": "tang_do_sau_nguy_hiem",
+ "cc": "CC-110",
+ "ten": "Tầng độ sâu nguy hiểm",
+ "nhom": "Thế giới và thời tiết",
+ "loai": "luat_moi",
+ "trong_he": "uyhiep",
+ "tep": "mod/src/dq2uyhiep/KheKho.java",
+ "so": {},
+ "mo_ta": "Dưới y = 0, cứ sâu thêm 16 khối thì quái đánh đau hơn và nguyên liệu rơi cho bạn nhiều hơn.",
+ "cach_choi": "Muốn gom nguyên liệu nhanh thì xuống sâu, mang theo đồ ăn và thuốc vì quái đau hơn. Muốn đánh nhẹ tay thì lên trên y = 0."
+}

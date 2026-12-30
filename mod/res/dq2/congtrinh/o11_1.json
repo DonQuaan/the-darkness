@@ -1,0 +1,41 @@
+{
+ "ma": "o11_1",
+ "ten": "Vòm Nứt Trên Gò Mộ",
+ "mat_bang": "o11",
+ "bien_the": 1,
+ "vung": "nghia_dia",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "nguyen",
+  "ban_kinh": 18,
+  "cao": 18,
+  "so_cua": 4,
+  "manh_vo": 6,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_nghia_dia_co_thuc_quan",
+  "q_nghia_dia_dai_ky_thong_linh",
+  "q_nghia_dia_linh_xep_thuan",
+  "q_nghia_dia_muon_den"
+ ],
+ "viec": "Thắp đủ bốn bệ lửa quanh lõi vòm để gọi kẻ canh sân ra đấu; khi nó gục, ba ngày game sau vòm mới nhận thách đấu lại.",
+ "su": "Bia mộ xếp vòng ngoài chân vòm, cái nào cũng quay mặt vào trong. Vết nứt phía tây nam rộng vừa một người, mép gạch đã nhẵn vì có ai đó chui qua nhiều lần.",
+ "moc": {
+  "be": [
+   [26, 1, 26],
+   [14, 1, 26],
+   [14, 1, 14],
+   [26, 1, 14]
+  ],
+  "ruong": [
+   [8, 1, 13],
+   [33, 1, 16]
+  ],
+  "cua": [
+   [20, 1, 40]
+  ]
+ },
+ "kich_thuoc": [41, 19, 41]
+}

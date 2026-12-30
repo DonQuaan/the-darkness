@@ -1,0 +1,18 @@
+{
+ "ma": "q_bien_sau_mr_thuy_binh_loi_hang",
+ "ten": "Thuỷ Binh Lội Hàng",
+ "loai": "thu_dich",
+ "vung": "bien_sau",
+ "he": "trieu",
+ "than": "drowned",
+ "chi_so": {"mau": 30, "danh": 6, "danh_phep": false, "toc": 1.06, "co": 1.04},
+ "net": [{"ma": "manh_mua", "so": {"gay": 0.5, "hoi": 0.02}}, {"ma": "theo_dan", "so": {"ban_kinh": 11, "gay": 0.07}}],
+ "mac": {"HEAD": {"mon": "chainmail_helmet"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "1B4F72"}, "LEGS": {"mon": "leather_leggings", "nhuom": "B03A2E"}},
+ "do_hiem": "thuong",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Thẻ Thuỷ Binh", "Xà Cạp Ngâm Nước"],
+ "y_tuong": "Cả toán đi cùng nhau thì đánh đau hơn, ngâm nước hay dầm mưa thì vết thương tự liền. Đừng nhảy xuống giữa đội hình: đứng chỗ khô, nhử từng tên rời nước, lạc toán rồi mới đánh.",
+ "diem_yeu": "Lên chỗ khô, khuất mưa và tách khỏi toán thì nó chỉ còn là một tên lính thường.",
+ "noi_gap": "Vùng nước ngập quanh miền Biển Sâu, ban đêm."
+}

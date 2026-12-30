@@ -1,0 +1,42 @@
+{
+ "ma": "o13_7",
+ "ten": "Sân Chuông Bậc Đá",
+ "mat_bang": "o13",
+ "bien_the": 7,
+ "vung": "san_chuong",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "san_kin",
+  "so_bac": 3,
+  "cao_bac": 3,
+  "dinh": "cut",
+  "ban_kinh": 22,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_san_chuong_thong_linh_giap_den",
+  "q_san_chuong_trong_quan_giuc_tran",
+  "q_san_chuong_cam_co_tu",
+  "q_san_chuong_vac_chuong"
+ ],
+ "viec": "Thắp bốn bệ lửa trong sân để gọi chủ tướng sân chuông ra đấu; thắng rồi ba ngày game sau sân mới mở lại.",
+ "su": "Chuông trên đỉnh tháp không còn dây kéo. Mấy trụ gãy giữa sân in vết đao ngang tầm ngực, cái nào cũng ở phía quay lưng về tháp.",
+ "moc": {
+  "be": [
+   [15, 1, 20],
+   [29, 1, 19],
+   [15, 1, 30],
+   [29, 1, 30]
+  ],
+  "ruong": [
+   [25, 1, 6],
+   [22, 5, 6],
+   [35, 10, 31]
+  ],
+  "cua": [
+   [22, 1, 46]
+  ]
+ },
+ "kich_thuoc": [45, 25, 47]
+}

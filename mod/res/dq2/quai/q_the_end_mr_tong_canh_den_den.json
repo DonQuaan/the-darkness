@@ -1,0 +1,18 @@
+{
+ "ma": "q_the_end_mr_tong_canh_den_den",
+ "ten": "Tổng Canh Đèn Đen",
+ "loai": "tinh_anh",
+ "vung": "the_end",
+ "he": "tich",
+ "than": "wither_skeleton",
+ "chi_so": {"mau": 92, "danh": 10, "danh_phep": false, "toc": 0.95, "co": 1.4},
+ "net": [{"ma": "so_sang", "so": {"muc": 8, "chiu": 1.5}}, {"ma": "giap_truoc", "so": {"chiu": 0.3, "goc": 60}}, {"ma": "goi_bay", "so": {"so": 2, "nhip": 500, "mau": 0.5}}],
+ "mac": {"HEAD": {"mon": "netherite_helmet"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "3A1F5C"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Lồng Đèn Đen", "Chùm Khóa Canh Ngục"],
+ "y_tuong": "Mặt trước hắn cứng, bóng tối giữ hắn lì đòn, còn nửa máu thì hô thêm hai phó canh. Trước khi gây sự, cắm đuốc khắp khoảng sân định đánh rồi dụ hắn vào đó, lúc hắn quay đi tìm chỗ tối thì vòng hông mà bổ.",
+ "diem_yeu": "Chỗ sáng hắn ăn đòn nặng gấp rưỡi. Lúc khựng lại hô lính hắn không đuổi được, tranh thủ dồn đòn.",
+ "noi_gap": "Gian ngục không đèn sâu trong thành."
+}

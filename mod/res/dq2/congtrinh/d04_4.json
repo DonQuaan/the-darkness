@@ -1,0 +1,48 @@
+{
+ "ma": "d04_4",
+ "ten": "Vành Mộ Trông Trời",
+ "mat_bang": "d04",
+ "bien_the": 4,
+ "vung": "bau_troi",
+ "kieu": "bia",
+ "tham_so": {
+  "hinh": "vong",
+  "me": "vong",
+  "co": 21,
+  "cao": 9,
+  "phong": [-1, -6],
+  "phong_co": 2,
+  "sap": [
+   "west",
+   0
+  ],
+  "so_be": 0,
+  "so_bia": 3,
+  "ruong": 2,
+  "hang": 2,
+  "phu": "mai"
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_bau_troi_vong_dieu_dut_day",
+  "q_bau_troi_den_troi_oan",
+  "q_bau_troi_nguoi_dan_trang"
+ ],
+ "viec": "Đi hết hành lang trong vành gò và đọc đủ ba tấm bia để biết ai được chôn dưới cây cột đá.",
+ "su": "Chân cột đá giữa vành đất có đặt một con diều gãy khung. Người thả diều đi đón cơn giông rồi không về, chỉ sợi dây còn sót lại. Mẹ anh đắp đất thành vòng tròn để đứng chỗ nào cũng trông được lên trời.",
+ "moc": {
+  "ruong": [
+   [17, 1, 2],
+   [5, 1, 30]
+  ],
+  "cua": [
+   [20, 1, 41]
+  ],
+  "bia": [
+   [38, 1, 26],
+   [2, 1, 14],
+   [26, 1, 2]
+  ]
+ },
+ "kich_thuoc": [42, 28, 42]
+}

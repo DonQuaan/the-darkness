@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_x_vet_nhai",
+ "ten": "Vẹt Nhại Chợ Xưa",
+ "loai": "hien",
+ "vung": "phe_tich",
+ "he": "loi",
+ "than": "parrot",
+ "chi_so": {"mau": 12, "danh": 0, "danh_phep": false, "toc": 1.1, "co": 1.0},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 4, "den": 8}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "ngay",
+ "thuong": {},
+ "chien_loi_pham": ["Lông Vẹt Bạc Màu"],
+ "y_tuong": "Nó còn nhớ tiếng ồn của phiên chợ cũ, lảnh lót bay theo người đi dạo, đến gần quá thì nó lánh ra, cứ đi chậm là nó lại sà tới làm bạn đường.",
+ "diem_yeu": "Rất yếu, đừng để đòn đánh lạc trúng nó.",
+ "noi_gap": "Sạp chợ đổ, ban ngày"
+}

@@ -1,0 +1,22 @@
+{
+ "ma": "q_bien_sau_thuyen_truong",
+ "ten": "Lái Trưởng Tàu Ma",
+ "loai": "tinh_anh",
+ "vung": "bien_sau",
+ "he": "tich",
+ "than": "wither_skeleton",
+ "chi_so": {"mau": 98, "danh": 10, "danh_phep": false, "toc": 1.18, "co": 1.41},
+ "net": [
+  {"ma": "goi_bay", "so": {"so": 2, "nhip": 500, "mau": 0.5}},
+  {"ma": "manh_mua", "so": {"gay": 0.4, "hoi": 0.01}},
+  {"ma": "keo_gan", "so": {"tam": 10, "luc": 1.0, "nhip": 140}}
+ ],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "2B2B2B"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "3A2E22"}},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["La Bàn Hoen Rỉ", "Gỗ Bánh Lái Cổ"],
+ "y_tuong": "Hắn kéo người đứng xa về phía mình bằng móc. Khi máu xuống còn một nửa, hắn gọi thêm thuỷ thủ đoàn lên boong; dưới mưa hắn đánh mạnh và hồi máu hơn. Nên dọn đám vừa gọi trước khi dồn đánh hắn.",
+ "diem_yeu": "Hắn chỉ gọi thêm một lần mỗi đợt, nên dọn sạch đám vừa gọi rồi mới đánh tiếp.",
+ "noi_gap": "Tàu đắm lớn trồi lên khi có bão đêm ngoài khơi."
+}

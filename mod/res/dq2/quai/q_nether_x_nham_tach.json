@@ -1,0 +1,17 @@
+{
+ "ma": "q_nether_x_nham_tach",
+ "ten": "Cục Nham Sinh Sôi",
+ "loai": "thu_dich",
+ "vung": "nether",
+ "he": "tro",
+ "than": "magma_cube",
+ "chi_so": {"mau": 30, "danh": 5, "danh_phep": false, "toc": 0.9, "co": 1.25},
+ "net": [{"ma": "phan_than", "so": {"so": 2, "mau": 0.3}}, {"ma": "de_vung", "so": {"ban_kinh": 2, "lau": 80}}],
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vỏ Nham Nguội", "Lõi Dẻo Còn Ấm"],
+ "y_tuong": "Còn nửa máu là nó tách thành đám con và đi tới đâu cũng để lại vũng nóng, người chơi phải dụ nó ra chỗ rộng, đánh vừa lùi và đừng giao chiến trên cầu hẹp.",
+ "diem_yeu": "Con tách ra máu rất ít; một nhát quét trúng được cả đám.",
+ "noi_gap": "Đồng bazan và bờ biển dung nham."
+}

@@ -1,0 +1,25 @@
+{
+ "ma": "uy_tin_voi_phe",
+ "cc": "CC-137",
+ "ten": "Uy tín với phe",
+ "nhom": "Kinh tế và giao thương",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcUyTinVoiPhe",
+ "so": { "moc1": 40, "moc2": 120, "moc3": 300, "phu_thu": 0.25, "tran_diem": 30, "tran_mua": 6, "tran_nop": 3, "diem_sach": 10, "sach": 4 },
+ "phe": [
+  { "ma": "san", "ten": "Thợ săn", "viec": "Hạ quái thù địch.", "quay": [
+   { "bac": 1, "gia": 3, "duoc": { "mon": "minecraft:arrow", "so": 24, "ten": "mũi tên" } },
+   { "bac": 2, "gia": 6, "duoc": { "mon": "minecraft:spectral_arrow", "so": 16, "ten": "mũi tên phát sáng" } },
+   { "bac": 3, "gia": 16, "duoc": { "mon": "nl:than_hon", "so": 1 } } ] },
+  { "ma": "ren", "ten": "Thợ rèn", "viec": "Đào quặng, không dùng Lụa Chạm.", "quay": [
+   { "bac": 1, "gia": 5, "duoc": { "mon": "minecraft:iron_ingot", "so": 8, "ten": "thỏi sắt" } },
+   { "bac": 2, "gia": 10, "duoc": { "mon": "nl:dong_an", "so": 2 } },
+   { "bac": 3, "gia": 12, "duoc": { "mon": "minecraft:diamond", "so": 1, "ten": "viên kim cương" } } ] },
+  { "ma": "hoc", "ten": "Học giả", "viec": "Nộp sách.", "quay": [
+   { "bac": 1, "gia": 4, "duoc": { "mon": "minecraft:experience_bottle", "so": 6, "ten": "bình kinh nghiệm" } },
+   { "bac": 2, "gia": 12, "duoc": { "mon": "nl:trang_su", "so": 1 } },
+   { "bac": 3, "gia": 10, "duoc": { "mon": "minecraft:name_tag", "so": 1, "ten": "thẻ tên" } } ] }
+ ],
+ "mo_ta": "Làm việc cho thợ săn, thợ rèn, học giả để lên bậc và mở quầy riêng bán lấy ngọc lục bảo. Thân một phe hơn thì quầy hai phe kia bán đắt hơn.",
+ "cach_choi": "Mở trang trong Sổ Thắp Đêm bấm Ghi danh. Hạ quái, đập quặng hoặc nộp sách để lên bậc, rồi mang ngọc lục bảo tới quầy đã mở."
+}

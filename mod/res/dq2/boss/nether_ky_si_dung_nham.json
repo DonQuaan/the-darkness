@@ -1,0 +1,85 @@
+{
+ "ma": "nether_ky_si_dung_nham",
+ "ten": "Kỵ Sĩ Biển Lửa",
+ "danh_hieu": "Người Cưỡi Chân Đỏ",
+ "hang": "B",
+ "vung": "nether",
+ "he": "tro",
+ "than": "zombified_piglin",
+ "kieu": "BO",
+ "chi_so": {"mau": 1000, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.28, "co": 1.7, "so_gd": 2, "nghi": 46},
+ "nhip": "du_kich",
+ "rgb": "FF7A2F",
+ "thanh": "RED",
+ "mac": {
+  "HEAD": {"mon": "copper_helmet"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "B23A1E", "vien": ["copper", "rib"]},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "FF7A2F"},
+  "MAINHAND": {"mon": "trident"}
+ },
+ "trang_suc": [
+  {"khoi": "magma_block", "lech": 0.9, "cao": -0.55, "co": 0.45},
+  {"khoi": "warped_fungus", "lech": 0.95, "cao": 0.3, "co": 0.5},
+  {"khoi": "shroomlight", "lech": 0.6, "cao": -0.55, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Lao Thương Qua Sóng",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"lan": 1, "dai": 20, "rong": 1.8, "toc": 1.2},
+   "dau_hieu": "thương hạ ngang, một vệt lửa kẻ sẵn trên đường lao",
+   "bao": 28
+  },
+  {
+   "ten": "Phóng Giáo",
+   "modun": "tra_dan",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 2, "toc": 0.45, "mau_boss": 0.02},
+   "dau_hieu": "cánh tay ngả ra sau, mũi giáo loé cam rồi bay chầm chậm"
+  },
+  {
+   "ten": "Hắt Dung Nham",
+   "modun": "cuong_phong",
+   "gd": 1,
+   "di": false,
+   "st": 5,
+   "so": {"lau": 60, "luc": 0.45},
+   "dau_hieu": "thú giậm mạnh, hơi lửa dựng lên rồi tạt ngang cả sân"
+  },
+  {
+   "ten": "Vòng Ngựa Lửa",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"trong": 4.5, "ngoai": 15},
+   "dau_hieu": "kỵ sĩ lượn tròn, để lại vệt cháy rộng phía ngoài"
+  },
+  {
+   "ten": "Nền Nung",
+   "modun": "lua_nuoc",
+   "gd": 2,
+   "di": true,
+   "st": 5.5,
+   "so": {"dot": 2, "so": 3},
+   "dau_hieu": "đá dưới chân đỏ rực hoặc phủ sương giá, hai loại bệ hiện ra"
+  }
+ ],
+ "cach_pha": [{"ma": "tra_dan_du", "so": {"so": 3, "choang": 90}, "loi": "Đánh trả ba ngọn giáo lửa đang bay về phía hắn: hắn chao yên và hở người."}],
+ "luat_san": [{"ma": "lang_troi", "so": {"so": 4, "toc": 0.045}}],
+ "loi": {
+  "ra_mat": ["Biển này là đường của ta. Ngươi chỉ có bờ.", "Con thú dưới yên ta chưa từng ướt chân, cũng chưa từng quay đầu.", "Rút khiên ra đi, kẻ đi bộ. Giáo ta không đợi ai."],
+  "doi_pha": ["Ngươi làm nó sợ rồi đấy. Giờ cả biển cùng phi với ta!"],
+  "thua": ["Đưa nó về... chỗ nước còn ấm...", "Yên cương đó ta buộc tay. Đừng siết chặt quá, nó đau."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Yên Cương Chịu Lửa",
+ "y_tuong": "Kỵ sĩ phóng giáo lửa từ trên yên, giáo bay đủ chậm để đánh bật ngược lại. Trả đủ ba ngọn thì hắn chao yên. Sân là biển đá nung với những phiến trôi để đứng cho đỡ đau.",
+ "noi_gap": "Sân boss vùng Hoả Ngục trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Giáo bay chậm thì đừng chạy, chờ nó tới tầm rồi đánh trả; đủ ba ngọn là hắn chao yên."
+}

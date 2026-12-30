@@ -1,0 +1,28 @@
+{
+ "ma": "ky_bai_trieu_trieu_de",
+ "ten": "Ba con triều",
+ "lop": "dqboss.MdKyBaiTrieuTrieuDe",
+ "rieng": "bai_trieu_trieu_de",
+ "ne": "quay cống đổi mực",
+ "vai": "giu",
+ "kieu": [
+  "BOI",
+  "BO"
+ ],
+ "bao": 60,
+ "st": 13.0,
+ "phep": true,
+ "so": {
+  "rong": {
+   "mac": 4.0,
+   "tu": 3.0,
+   "den": 4.5
+  },
+  "nhip": {
+   "mac": 64.0,
+   "tu": 56.0,
+   "den": 76.0
+  }
+ },
+ "mo_ta": "Ba con triều nối nhau, mỗi mực nước mở một vành và khoá một vành. Gõ cống để đổi mực; xả cạn đúng con triều cuối thì boss mắc cạn."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_x_rua_bia",
+ "ten": "Rùa Đội Bia Đá",
+ "loai": "trung_lap",
+ "vung": "phe_tich",
+ "he": "quang",
+ "than": "turtle",
+ "chi_so": {"mau": 50, "danh": 4, "danh_phep": true, "toc": 0.8, "co": 1.3},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.2, "goc": 90}}, {"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.02}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "ngay",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mảnh Bia Mòn"],
+ "y_tuong": "Nó chậm rãi bò quanh chỗ canh và không gây sự, ai muốn lấy mảnh bia thì phải vòng ra sau mà đánh, đánh vào đầu chỉ tốn sức.",
+ "diem_yeu": "Phía sau mai không che chắn, và nó đi rất chậm.",
+ "noi_gap": "Sân bia cũ cạnh ao cạn"
+}

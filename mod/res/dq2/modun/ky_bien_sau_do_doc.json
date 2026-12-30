@@ -1,0 +1,47 @@
+{
+ "ma": "ky_bien_sau_do_doc",
+ "ten": "Boong nghiêng",
+ "lop": "dqboss.MdKyBienSauDoDoc",
+ "ne": "giữ mạn cao",
+ "vai": "st",
+ "kieu": [
+  "BO"
+ ],
+ "bao": 40,
+ "st": 13.0,
+ "phep": true,
+ "rieng": "bien_sau_do_doc",
+ "so": {
+  "dot": {
+   "mac": 4,
+   "tu": 3,
+   "den": 4
+  },
+  "nhip": {
+   "mac": 58,
+   "tu": 54,
+   "den": 60
+  },
+  "ban": {
+   "mac": 20,
+   "tu": 16,
+   "den": 24
+  },
+  "luc": {
+   "mac": 0.1,
+   "tu": 0.06,
+   "den": 0.14
+  },
+  "nhat": {
+   "mac": 1,
+   "tu": 1,
+   "den": 3
+  },
+  "mau_boss": {
+   "mac": 0.04,
+   "tu": 0.02,
+   "den": 0.06
+  }
+ },
+ "mo_ta": "Sàn đấu thành boong tàu, mỗi đợt một mạn chúc xuống nước và đại pháo trượt một nấc theo rồi bắn dọc boong. Đứng ở mạn cao, ngoài vệt đỏ. Đánh bánh lái để đổi mạn nghiêng, đưa pháo về giữa thì đạn trúng chính boss."
+}

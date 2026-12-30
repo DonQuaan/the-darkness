@@ -1,0 +1,16 @@
+{
+ "ma": "hop_dong_tham_hiem",
+ "cc": "CC-120",
+ "ten": "Hợp đồng thám hiểm",
+ "nhom": "Khám phá và công trình",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcHopDongThamHiem",
+ "so": {
+  "thuong_goc": 2,
+  "thuong_toi_da": 10,
+  "khoi_moi_nac": 300,
+  "tran_gio": 20
+ },
+ "mo_ta": "Nhận đơn ở bàn vẽ bản đồ tại căn cứ để tới một công trình chưa vào trong Miền Thắp Đêm; lấy tín vật ở đó, mang về đúng bàn ấy đổi Đồng Ấn Cũ, nơi càng xa càng được nhiều, tối đa 20 mỗi giờ chơi.",
+ "cach_choi": "Cúi bấm tay không vào bàn vẽ bản đồ để mở bảng và nhận đơn. Đi vào công trình ghi trong đơn để lấy tín vật, quay về, cầm tín vật rồi cúi bấm vào đúng bàn đã nhận."
+}

@@ -1,0 +1,74 @@
+{
+ "ma": "nether_vuong_tham_kim",
+ "ten": "Vương Tham Kim",
+ "danh_hieu": "Chủ Sạp Rừng Đỏ",
+ "hang": "B",
+ "vung": "nether",
+ "he": "quang",
+ "than": "piglin",
+ "kieu": "BO",
+ "chi_so": {"mau": 1090, "giap": 9, "chem": 8, "chem_phep": false, "toc_do": 0.3, "co": 1.55, "so_gd": 2, "nghi": 50},
+ "nhip": "phong_thu",
+ "rgb": "FFF59D",
+ "thanh": "YELLOW",
+ "mac": {
+  "HEAD": {"mon": "golden_helmet"},
+  "CHEST": {"mon": "golden_chestplate"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "8E1B1B"},
+  "FEET": {"mon": "golden_boots"},
+  "MAINHAND": {"mon": "golden_sword"},
+  "OFFHAND": {"mon": "clock"}
+ },
+ "trang_suc": [
+  {"khoi": "gold_block", "lech": 1.0, "cao": 0.1, "co": 0.42},
+  {"khoi": "raw_gold_block", "lech": 0.7, "cao": 0.65, "co": 0.36},
+  {"khoi": "barrel", "lech": 0.85, "cao": -0.3, "co": 0.4}
+ ],
+ "chieu": [
+  {
+   "ten": "Cân Vàng Giáng",
+   "modun": "song_khep",
+   "gd": 1,
+   "di": false,
+   "st": 9.0,
+   "so": {"tam": 14, "toc": 0.45},
+   "dau_hieu": "cán cân giơ cao quá đầu, vành vàng hiện ở rìa sạp"
+  },
+  {
+   "ten": "Mưa Đồng Tiền",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 4, "toc": 0.28, "song": 110},
+   "dau_hieu": "túi tiền rung và leng keng liên hồi"
+  },
+  {
+   "ten": "Gửi Túi Nợ",
+   "modun": "bom_gan",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"ban_kinh": 4.5, "so": 1},
+   "dau_hieu": "nó tung một túi vàng nặng trịch về phía khách"
+  },
+  {"ten": "Loá Mắt", "modun": "quay_mat", "gd": 2, "di": false, "st": 6.5, "so": {"goc": 60, "lau": 24}, "dau_hieu": "đống vàng trên lưng bừng sáng như mở mắt"},
+  {"ten": "Đòi Nợ", "modun": "do_khien", "gd": 2, "di": false, "st": 11.5, "so": {"nhat": 3, "cua": 9}, "dau_hieu": "nó chỉ tay vào con nợ rồi lấy đà"}
+ ],
+ "cach_pha": [{"ma": "can_du", "so": {"so": 2, "giu": 30, "choang": 90}, "loi": "Cho đủ nặng hai đĩa cân: đứng vào cả hai ô sáng cùng lúc, thiếu người thì đẩy đe vào!"}],
+ "luat_san": [{"ma": "o_co", "so": {"o": 3, "nhip": 240}}],
+ "loi": {
+  "ra_mat": [
+   "Khách quý! Vào sạp ta thì không ai về tay không, chỉ về túi rỗng.",
+   "Cái giáp kia đáng ba đồng. Cái mạng trong giáp, để ta cân.",
+   "Cân của ta không lệch bao giờ. Lệch là do khách."
+  ],
+  "doi_pha": ["Quá hạn trả rồi! Lãi tính từ lúc ngươi bước qua cửa."],
+  "thua": ["Khoan, khoan! Cân nghiêng về phía ngươi thật rồi...", "Vàng của ta, đếm lại đi, thiếu một đồng!"]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Đồng Tiền Lệch Cân",
+ "y_tuong": "Chủ sạp mê cân đến mức hai đĩa cân vừa đủ nặng là đứng ngẩn ra ngắm. Người chơi dồn người hoặc đẩy đe vào ô cân, trong lúc né nợ bám theo người và ngoảnh mặt khỏi đống vàng loá mắt.",
+ "noi_gap": "Sân boss vùng Hoả Ngục trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Lấp đủ hai ô cân cùng lúc, đi một mình thì đẩy đe vào một ô rồi tự đứng ô còn lại."
+}

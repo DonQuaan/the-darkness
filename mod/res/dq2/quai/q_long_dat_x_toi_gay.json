@@ -1,0 +1,18 @@
+{
+ "ma": "q_long_dat_x_toi_gay",
+ "ten": "Phu Tời Gãy",
+ "loai": "thu_dich",
+ "vung": "long_dat",
+ "he": "loi",
+ "than": "zombie",
+ "chi_so": {"mau": 34, "danh": 6, "danh_phep": false, "toc": 0.95, "co": 1.1},
+ "net": [{"ma": "keo_gan", "so": {"tam": 11, "luc": 0.9, "nhip": 110}}, {"ma": "giap_truoc", "so": {"chiu": 0.3, "goc": 60}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "7A6A4F"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Móc Tời Gỉ", "Khúc Cáp Đứt"],
+ "y_tuong": "Nó lôi người đứng xa tới ngay trước tấm chắn ngực, chém chính diện gần như phí sức nên bị kéo tới thì bước chéo ra sau lưng.",
+ "diem_yeu": "Lưng và hai sườn không có giáp; chủ động đứng gần thì nó chẳng còn gì để kéo.",
+ "noi_gap": "Giếng tời và sàn gỗ quanh hố sâu."
+}

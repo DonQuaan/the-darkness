@@ -1,0 +1,18 @@
+{
+ "ma": "day_lui",
+ "ten": "đẩy lùi",
+ "lop": "dq2quai.NetDayLui",
+ "so": {
+  "luc": {
+   "mac": 0.9,
+   "tu": 0.4,
+   "den": 1.6
+  },
+  "nhip": {
+   "mac": 80.0,
+   "tu": 40.0,
+   "den": 160.0
+  }
+ },
+ "mo_ta": "Cú đánh hất người lùi xa."
+}

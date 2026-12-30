@@ -1,0 +1,18 @@
+{
+ "ma": "q_nghia_dia_linh_chet_tro_day",
+ "ten": "Binh Sĩ Kết Đội",
+ "loai": "thu_dich",
+ "vung": "nghia_dia",
+ "he": "tich",
+ "than": "husk",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 1.04, "co": 0.9},
+ "net": [{"ma": "manh_dem", "so": {"gay": 0.35, "toc": 0.15}}, {"ma": "theo_dan", "so": {"ban_kinh": 10, "gay": 0.06}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "6B5B3A"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "6B5B3A"}},
+ "do_hiem": "thuong",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Thẻ Bài Lính", "Vải Quân Phục Mục"],
+ "y_tuong": "Ban đêm nó đánh mạnh và nhanh hơn, và chỉ mạnh thêm khi có đồng loại đi gần. Người chơi nên tách từng con ra khỏi đàn rồi hạ, và đánh vào ban ngày khi nó yếu đi.",
+ "diem_yeu": "Đứng xa đàn thì nó chỉ còn sức đánh gốc, nên lôi từng con ra là hết lợi thế.",
+ "noi_gap": "Khắp bãi mộ lính, ban đêm"
+}

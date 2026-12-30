@@ -1,0 +1,11 @@
+{
+ "ma": "tiep_suc_nguoi_vang",
+ "cc": "CC-169",
+ "ten": "Tiếp sức người vắng",
+ "nhom": "Đồng đội và hội nhóm",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcTiepSucNguoiVang",
+ "so": { "vat_lieu": 16, "cong_su": 12, "chia": 3, "toi_da": 3, "nhan_gio": 2, "chia_gio": 12, "giay": 180 },
+ "mo_ta": "Gửi lại gói Tro Canh hay gói công sự cho đội dùng lúc bạn đã thoát. Mỗi gói được dùng thì bạn được chia 3 Tro Canh. Gói chưa ai dùng rút lại được đủ.",
+ "cach_choi": "Trước khi thoát, mở Sổ Thắp Đêm và gửi tối đa 3 gói. Đồng đội chỉ dùng được khi bạn vắng, mỗi người 2 gói một giờ chơi. Lần sau vào, mở trang này để nhận phần chia."
+}

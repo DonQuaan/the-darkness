@@ -1,0 +1,19 @@
+{
+ "ma": "ket_lieu",
+ "ten": "Kết Liễu",
+ "loai": "vukhi",
+ "lop": "dq2vukhi.DongKetLieu",
+ "so": {
+  "nguong": {
+   "mac": 0.25,
+   "tu": 0.15,
+   "den": 0.35
+  },
+  "he": {
+   "mac": 0.5,
+   "tu": 0.2,
+   "den": 0.9
+  }
+ },
+ "mo_ta": "Kẻ còn ít máu chịu đòn nặng hơn. Thấy hạt bùng trên đầu nó thì dồn đòn."
+}

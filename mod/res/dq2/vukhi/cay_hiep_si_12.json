@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hiep_si_12",
+ "ten": "Thệ Ước Bình Minh",
+ "loai": "cay",
+ "vai": "hiep_si",
+ "bac": 12,
+ "nhanh": "hop",
+ "he": "quang",
+ "nen": "netherite_sword",
+ "hinh": "elementalswords:fusion_sword",
+ "danh": 31.5,
+ "toc": 1.4,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "the_thu", "so": {"cua": 16, "he": 2.075, "hoi": 78}}, {"ma": "soi_sang", "so": {"he": 0.325, "lau": 165}}, {"ma": "dau_an", "so": {"chong": 4, "he": 1.8}}],
+ "mo_ta": ["Hai lưỡi hợp thành một, ánh sáng đầu tiên của ngày mới đọng trên thân kiếm.", "Vừa soi mục tiêu cho cả đội, vừa gom dấu để chém một nhát đúng lúc."],
+ "nguon": {"lo_ren": "cay_hiep_si_11_a"}
+}

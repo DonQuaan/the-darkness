@@ -1,0 +1,18 @@
+{
+ "ma": "q_san_chuong_mr_thich_khach_day_chuong",
+ "ten": "Thích Khách Dây Chuông",
+ "loai": "thu_dich",
+ "vung": "san_chuong",
+ "he": "huyet",
+ "than": "vindicator",
+ "chi_so": {"mau": 26, "danh": 7, "danh_phep": false, "toc": 1.2, "co": 0.95},
+ "net": [{"ma": "tang_hinh", "so": {"lau": 80, "nhip": 180}}, {"ma": "lao_toi", "so": {"tam": 12, "luc": 1.4, "nhip": 100}}],
+ "mac": {"HEAD": {"mon": "red_carpet"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Dây Chuông Cắt Vụn", "Mặt Nạ Vải Đen"],
+ "y_tuong": "Hắn khựng một nhịp rồi tan mất thân, sau đó phóng thẳng một đường vào bạn. Đừng chạy lùi: nghe tiếng báo thì dõi theo làn khói dưới chân, thấy vạch hạt là bước ngang, rồi chém lúc hắn đang đứng trơ.",
+ "diem_yeu": "Quét trúng một nhát là hắn hiện nguyên hình. Đứng trước cột rồi né, hắn đâm vào sẽ đứng trơ lâu gấp đôi.",
+ "noi_gap": "Lối đi dưới các giá treo chuông."
+}

@@ -1,0 +1,41 @@
+{
+ "ma": "t05_5",
+ "ten": "Trường Thuần Thú Chuông Đồng",
+ "mat_bang": "t05",
+ "bien_the": 5,
+ "vung": "san_chuong",
+ "kieu": "san_boss",
+ "tham_so": {
+  "so_do": "dau",
+  "so_o": 12,
+  "mai": "ho",
+  "ban_kinh": 22,
+  "cao_tuong": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_san_chuong_ngua_day_lua",
+  "q_san_chuong_cao_cong_lua",
+  "q_san_chuong_thong_linh_giap_den"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa giữa trường thì chúa vùng ra sân; hạ được thì ba ngày game sau trường mới mở lại.",
+ "su": "Quả chuông trên giá phía bắc đã đứt một đầu xích, người huấn thú không kịp gõ hồi cuối. Rơm trong hai hàng ô vẫn được trải ngay ngắn chờ bầy về.",
+ "moc": {
+  "be": [
+   [15, 1, 15],
+   [29, 1, 15],
+   [15, 1, 29],
+   [29, 1, 29]
+  ],
+  "ruong": [
+   [18, 1, 4],
+   [4, 1, 24],
+   [40, 1, 24]
+  ],
+  "cua": [
+   [22, 1, 44]
+  ]
+ },
+ "kich_thuoc": [45, 22, 45]
+}

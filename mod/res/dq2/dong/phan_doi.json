@@ -1,0 +1,19 @@
+{
+ "ma": "phan_doi",
+ "ten": "Phân Đôi",
+ "loai": "vukhi",
+ "lop": "dq2vukhi.DongPhanDoi",
+ "so": {
+  "he": {
+   "mac": 0.5,
+   "tu": 0.3,
+   "den": 0.8
+  },
+  "tam": {
+   "mac": 5.0,
+   "tu": 3.0,
+   "den": 7.0
+  }
+ },
+ "mo_ta": "Đánh trúng một con thì con đứng gần nó nhất cũng ăn một phần đòn."
+}

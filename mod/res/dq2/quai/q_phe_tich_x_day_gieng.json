@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_x_day_gieng",
+ "ten": "Kẻ Nằm Đáy Giếng",
+ "loai": "thu_dich",
+ "vung": "phe_tich",
+ "he": "trieu",
+ "than": "drowned",
+ "chi_so": {"mau": 30, "danh": 5, "danh_phep": false, "toc": 1.0, "co": 1.1},
+ "net": [{"ma": "manh_mua", "so": {"gay": 0.5, "hoi": 0.015}}, {"ma": "keo_gan", "so": {"tam": 9, "luc": 0.7, "nhip": 160}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Gàu Gỗ Mục", "Rong Đáy Giếng"],
+ "y_tuong": "Gặp mưa hay ngập nước thì nó vừa hồi máu vừa đánh đau, lại còn lôi người xuống chỗ nó, nên dụ nó lên nền khô hoặc hoãn trận cho tới lúc tạnh.",
+ "diem_yeu": "Lên cạn lúc trời tạnh thì chỉ là một xác chậm chạp.",
+ "noi_gap": "Giếng ngập và hầm chứa nước cũ"
+}

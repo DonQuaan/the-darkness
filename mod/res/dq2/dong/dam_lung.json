@@ -1,0 +1,14 @@
+{
+ "ma": "dam_lung",
+ "ten": "Đâm Lưng",
+ "loai": "vukhi",
+ "lop": "dq2vukhi.DongDamLung",
+ "so": {
+  "he": {
+   "mac": 0.6,
+   "tu": 0.3,
+   "den": 1.0
+  }
+ },
+ "mo_ta": "Mạnh hơn khi đánh từ phía sau."
+}

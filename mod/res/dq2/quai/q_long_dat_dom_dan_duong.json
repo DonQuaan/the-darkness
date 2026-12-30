@@ -1,0 +1,18 @@
+{
+ "ma": "q_long_dat_dom_dan_duong",
+ "ten": "Đom Đóm Mạch",
+ "loai": "hien",
+ "vung": "long_dat",
+ "he": "quang",
+ "than": "allay",
+ "chi_so": {"mau": 12, "danh": 0, "danh_phep": false, "toc": 1.11, "co": 0.9},
+ "net": [{"ma": "so_sang", "so": {"muc": 9, "chiu": 1.5}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Bụi Sáng"],
+ "y_tuong": "Nó lập loè trong hang tối. Đặt đuốc gần thì nó lùi ra xa, nên muốn ngắm lâu thì cắm đuốc cách chỗ nó bay một quãng.",
+ "diem_yeu": "Chỗ sáng làm nó yếu đi và lùi xa bạn.",
+ "noi_gap": "Hang tối hoàn toàn, lập loè cạnh mạch quặng."
+}

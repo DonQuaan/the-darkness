@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thiet_ve_04",
+ "ten": "Búa Tay Đuốc Canh",
+ "loai": "cay",
+ "vai": "thiet_ve",
+ "bac": 4,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "mace",
+ "hinh": "vikingarmorweapons:viking_hammer",
+ "danh": 22.8,
+ "toc": 0.7,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "hat_tung", "so": {"luc": 0.748, "moi": 6}}],
+ "mo_ta": ["Búa của người gác đuốc, vừa tay mà chắc, không rung khi nện.", "Giữ đều nhịp thì không lúc nào bị hụt đà, kẻ địch khó đứng vững."],
+ "nguon": {"lo_ren": "cay_thiet_ve_03"}
+}

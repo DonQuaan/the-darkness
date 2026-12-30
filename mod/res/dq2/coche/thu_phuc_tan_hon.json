@@ -1,0 +1,18 @@
+{
+ "ma": "thu_phuc_tan_hon",
+ "cc": "CC-064",
+ "ten": "Thu phục tàn hồn",
+ "nhom": "Quái và sinh thái",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcThuPhucTanHon",
+ "so": {
+  "mau": 30,
+  "tran": 12,
+  "gia_an": 3,
+  "duoc_an": 2,
+  "gia_than": 5,
+  "duoc_than": 1
+ },
+ "mo_ta": "Quái tinh nhuệ và quái từ 30 máu trở lên đều có một điểm yếu. Kết liễu đúng điểm yếu thì giữ được tàn hồn, đổi ra Đồng Ấn Cũ hoặc Than Hồn.",
+ "cach_choi": "Đánh quái khoẻ một đòn để đọc điểm yếu trên thanh đồ, rồi kết liễu đúng cách: chém lúc đang rơi, hạ bằng tên hoặc đinh ba ném, hoặc ra đòn cuối lúc nó đang cháy. Đổi tàn hồn trong Sổ Thắp Đêm."
+}

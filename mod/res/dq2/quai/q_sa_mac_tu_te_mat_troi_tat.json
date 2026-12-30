@@ -1,0 +1,18 @@
+{
+ "ma": "q_sa_mac_tu_te_mat_troi_tat",
+ "ten": "Chủ Tế Nhật Tàn",
+ "loai": "tinh_anh",
+ "vung": "sa_mac",
+ "he": "quang",
+ "than": "evoker",
+ "chi_so": {"mau": 91, "danh": 9, "danh_phep": true, "toc": 0.97, "co": 1.33},
+ "net": [{"ma": "goi_bay", "so": {"so": 2, "nhip": 400, "mau": 0.5}}, {"ma": "tang_hinh", "so": {"lau": 60, "nhip": 200}}, {"ma": "manh_dem", "so": {"gay": 0.35, "toc": 0.15}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Đĩa Nhật Tàn", "Trang Sử Rách"],
+ "y_tuong": "Nó ẩn mình một lúc rồi hiện lại, đánh trúng thì lộ ra ngay. Máu xuống thấp nó gọi thêm đồng loại, trời tối đòn càng mạnh. Dồn đòn lúc nó hiện hình.",
+ "diem_yeu": "Nó lộ hình ngay khi trúng đòn, nên đứng chờ rồi dồn đòn lúc nó hiện là đủ.",
+ "noi_gap": "Bàn tế ngoài trời giữa hoang mạc, chỉ xuất hiện sau khi mặt trời lặn."
+}

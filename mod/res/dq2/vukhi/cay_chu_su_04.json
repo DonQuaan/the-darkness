@@ -1,0 +1,18 @@
+{
+ "ma": "cay_chu_su_04",
+ "ten": "Quyền Trượng Đuốc Canh",
+ "loai": "cay",
+ "vai": "chu_su",
+ "bac": 4,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "echo_shard",
+ "hinh": "magicalscepter:magical_scepter",
+ "danh": 13.3,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "vung_he", "so": {"ban_kinh": 2.773, "he": 0.216, "lau": 79, "hoi": 223}}],
+ "mo_ta": ["Trượng đúc như ngọn đuốc canh gác. Phép tụ ở đầu cây, đợi đồng đội đứng đúng chỗ rồi mới phóng."],
+ "nguon": {"lo_ren": "cay_chu_su_03"}
+}

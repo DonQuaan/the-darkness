@@ -1,0 +1,31 @@
+{
+ "ma": "bo_nhao",
+ "ten": "Bổ nhào",
+ "lop": "dqboss.MdBoNhao",
+ "ne": "bước ra khỏi vùng",
+ "vai": "st",
+ "kieu": [
+  "BAY"
+ ],
+ "bao": 26,
+ "st": 13.0,
+ "phep": false,
+ "so": {
+  "lan": {
+   "mac": 1.0,
+   "tu": 1.0,
+   "den": 3.0
+  },
+  "ban_kinh": {
+   "mac": 3.5,
+   "tu": 2.5,
+   "den": 5.0
+  },
+  "dau_dat": {
+   "mac": 50.0,
+   "tu": 30.0,
+   "den": 90.0
+  }
+ },
+ "mo_ta": "Bay cao, bóng in dưới đất, lao xuống và mắc lại một lúc."
+}

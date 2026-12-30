@@ -1,0 +1,18 @@
+{
+ "ma": "q_san_chuong_vong_chuyen_than",
+ "ten": "Vong Chuyền Thân",
+ "loai": "thu_dich",
+ "vung": "san_chuong",
+ "he": "tich",
+ "than": "vex",
+ "chi_so": {"mau": 30, "danh": 7, "danh_phep": false, "toc": 1.18, "co": 1.06},
+ "net": [{"ma": "tang_hinh", "so": {"lau": 50, "nhip": 160}}, {"ma": "rinh_sau", "so": {"gay": 0.8, "tam": 12}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Sương Đen Đọng"],
+ "y_tuong": "Nó mờ đi một lúc rồi lượn ra sau người chơi, chỉ áp sát khi người ấy quay lưng, và đòn sau lưng rất đau. Quay đầu đúng lúc nó hiện ra thì đòn lén của nó mất tác dụng.",
+ "diem_yeu": "Đánh trúng một đòn là nó lộ hình, nên đòn tiếp theo nhắm được ngay.",
+ "noi_gap": "Vết Nứt bậc khó, khi đèn quanh khe đã tắt"
+}

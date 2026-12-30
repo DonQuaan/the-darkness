@@ -1,0 +1,22 @@
+{
+ "ma": "q_co_may_nhac_cong",
+ "ten": "Nhạc Công Rối",
+ "loai": "tinh_anh",
+ "vung": "co_may",
+ "he": "tich",
+ "than": "evoker",
+ "chi_so": {"mau": 98, "danh": 10, "danh_phep": true, "toc": 1.18, "co": 1.25},
+ "net": [
+  {"ma": "goi_bay", "so": {"so": 2, "nhip": 400, "mau": 0.5}},
+  {"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}},
+  {"ma": "keo_gan", "so": {"tam": 9, "luc": 0.8, "nhip": 120}}
+ ],
+ "mac": {"CHEST": {"mon": "leather_chestplate", "nhuom": "4B2E5E"}, "HEAD": {"mon": "leather_helmet", "nhuom": "4B2E5E"}},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Dây Đàn Hồn", "Mặt Nạ Gỗ Trầm"],
+ "y_tuong": "Nó giữ khoảng cách, kéo người đứng xa về gần, và khi máu xuống thấp thì gọi thêm đồng loại tới. Phải dồn đánh để nó không kịp gọi viện, và đừng để bị kéo vào giữa đám đông.",
+ "diem_yeu": "Lúc đang gọi bầy nó đứng yên một nhịp, đánh dồn trong nhịp đó.",
+ "noi_gap": "Sân khấu đổ trong phế tích lớn, đêm không trăng"
+}

@@ -1,0 +1,36 @@
+{
+ "ma": "t07_6",
+ "ten": "Cầu Gãy Đèn Tắt",
+ "mat_bang": "t07",
+ "bien_the": 6,
+ "vung": "phe_tich",
+ "kieu": "hiem",
+ "tham_so": {
+  "so_do": "Z",
+  "kho": 1,
+  "cao_san": 3,
+  "cao_thap": 19
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_phe_tich_den_ma_troi",
+  "q_phe_tich_chon_cua",
+  "q_phe_tich_linh_khien_muc"
+ ],
+ "viec": "Giữ vòng sáng ở sàn trong cùng đủ chín mươi giây, có nơi lại phải cầm ấn cũ chạy ra cửa trước khi hết giờ.",
+ "su": "Đèn biển mất nửa mái, bấc đèn khô cứng như que củi. Bên lan can còn đôi giày xếp ngay ngắn, mũi quay ra phía nước.",
+ "moc": {
+  "be": [
+   [8, 5, 8]
+  ],
+  "ruong": [
+   [15, 5, 37],
+   [42, 5, 8]
+  ],
+  "cua": [
+   [7, 2, 45]
+  ]
+ },
+ "kich_thuoc": [47, 24, 46],
+ "chim": 1
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_nghia_dia_x_chim_ho_ngap",
+ "ten": "Lính Chìm Hố Đạn",
+ "loai": "thu_dich",
+ "vung": "nghia_dia",
+ "he": "suong",
+ "than": "drowned",
+ "chi_so": {"mau": 30, "danh": 6, "danh_phep": false, "toc": 0.95, "co": 1.04},
+ "net": [{"ma": "keo_gan", "so": {"tam": 12, "luc": 0.9, "nhip": 140}}, {"ma": "manh_mua", "so": {"gay": 0.5, "hoi": 0.02}}],
+ "mac": {"HEAD": {"mon": "chainmail_helmet"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mũ Trận Đọng Bùn", "Khuy Đồng Xanh"],
+ "y_tuong": "Nó nằm dưới hố nước rồi kéo người qua đường xuống, người chơi phải dụ nó lên chỗ khô và chờ tạnh mưa mới đánh cho dứt.",
+ "diem_yeu": "Lên cạn lúc trời tạnh thì không hồi máu và đánh yếu hẳn.",
+ "noi_gap": "Hố đạn đọng nước giữa bãi tha ma, mọi giờ"
+}

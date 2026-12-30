@@ -1,0 +1,13 @@
+{
+ "ma": "hut_mau",
+ "ten": "hút máu",
+ "lop": "dq2quai.NetHutMau",
+ "so": {
+  "phan": {
+   "mac": 0.5,
+   "tu": 0.2,
+   "den": 1.0
+  }
+ },
+ "mo_ta": "Hồi máu theo sát thương gây ra."
+}

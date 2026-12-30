@@ -1,0 +1,86 @@
+{
+ "ma": "rung_dam_bong_duoi_nuoc",
+ "ten": "Bóng Gương Đầm Lặng",
+ "danh_hieu": "Thân Thật Nằm Dưới Nước",
+ "hang": "B",
+ "vung": "rung_dam",
+ "he": "trieu",
+ "than": "drowned",
+ "kieu": "BO",
+ "chi_so": {"mau": 940, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.29, "co": 1.6, "so_gd": 2, "nghi": 54},
+ "nhip": "doi_pha",
+ "rgb": "29B6F6",
+ "thanh": "BLUE",
+ "mac": {
+  "HEAD": {"mon": "chainmail_helmet"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "29B6F6"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "0D47A1"},
+  "MAINHAND": {"mon": "trident"}
+ },
+ "trang_suc": [
+  {"khoi": "light_blue_stained_glass", "lech": 1.0, "cao": 0.1, "co": 0.5},
+  {"khoi": "prismarine", "lech": 0.9, "cao": -0.3, "co": 0.35},
+  {"khoi": "light_blue_stained_glass", "lech": 1.0, "cao": 0.1, "co": 0.5},
+  {"khoi": "sea_lantern", "lech": 0.9, "cao": 0.5, "co": 0.25}
+ ],
+ "chieu": [
+  {
+   "ten": "Giáo Gương",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"so": 2, "dai": 16, "rong": 0.9, "xoe": 25},
+   "dau_hieu": "bóng dưới nước giơ giáo trước thân thật một nhịp, hai vệt xanh kẻ sẵn",
+   "bao": 30
+  },
+  {
+   "ten": "Bóng Kéo Chân",
+   "modun": "guong_nguoi",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"lau": 100, "ban_kinh": 2.5},
+   "dau_hieu": "bóng của ngươi nổi lên bên kia đầm và bước theo, cạnh nó là một vòng nước xoáy"
+  },
+  {
+   "ten": "Lật Mặt Nước",
+   "modun": "cao_thap",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"dot": 2, "cao": 1.2},
+   "dau_hieu": "mặt đầm lật ngược: đỏ sát đất thì phải rời sàn, tím ngang ngực thì phải cúi"
+  },
+  {
+   "ten": "Ánh Mực Loá",
+   "modun": "quay_mat",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"goc": 60, "lau": 30},
+   "dau_hieu": "mực sáng dồn lại thành một con mắt tròn mở dần trên đầu nó"
+  },
+  {
+   "ten": "Đâm Sau Lưng",
+   "modun": "hien_sau_lung",
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "so": {"lan": 3, "tam": 3},
+   "dau_hieu": "thân trên bờ tan mất, một vệt khói nước hiện ra sau lưng người nó chọn"
+  }
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 3, "mau": 12}, "loi": "Đập vỡ hết bia đá quanh đầm: bóng mất chỗ soi, thân trên bờ gục xuống."}],
+ "luat_san": [{"ma": "lang_troi", "so": {"so": 5, "toc": 0.04}}],
+ "loi": {
+  "ra_mat": ["Ngươi nhìn ta làm gì? Ta đâu có đứng ở đó.", "Cúi xuống đi. Trong nước có người đang chờ ngươi.", "Bia của ta chìm lâu rồi, nhưng mặt đầm vẫn nhớ mặt ta."],
+  "doi_pha": ["Hết soi gương rồi. Giờ cái bóng đi sau lưng ngươi."],
+  "thua": ["Mặt nước lặng rồi... ta không còn hình.", "Lạ thật, lần này ta thấy mình ở trên bờ."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Mảnh Gương Đầm",
+ "y_tuong": "Thân trên bờ chỉ là cái vỏ, hình dưới nước mới là thật. Nó bắt bóng người chơi đi ngược gương, và chỉ gục khi các bia đá soi bóng bị đập vỡ.",
+ "noi_gap": "Sân boss vùng Rừng Đầm trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đập hết bia đá quanh đầm; khi bóng mình hiện ra thì bước sao cho cái bóng rời khỏi vòng xoáy."
+}

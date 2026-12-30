@@ -1,0 +1,18 @@
+{
+ "ma": "doc_bien_sau_chua_bao",
+ "ten": "Lõi Gió Khơi",
+ "loai": "doc",
+ "vai": "anh_sat",
+ "bac": 8,
+ "nhanh": "",
+ "he": "loi",
+ "nen": "netherite_sword",
+ "hinh": "",
+ "danh": 14.2,
+ "toc": 1.8,
+ "tam": -0.5,
+ "giap": 0,
+ "dong": [{"ma": "lao_chem", "so": {"xa": 6, "he": 0.8, "hoi": 90}}, {"ma": "hat_tung", "so": {"luc": 1.0, "moi": 4}}],
+ "mo_ta": ["Chuột phải để cưỡi một cơn gió giật, lướt xuyên qua địch và chém cả đường đi.", "Cứ bốn nhát thì gió khơi cuộn lên, hất mục tiêu khỏi mặt đất."],
+ "nguon": {"boss": "bien_sau_chua_bao"}
+}

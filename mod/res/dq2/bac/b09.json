@@ -1,0 +1,21 @@
+{
+ "ma": "b09",
+ "so": 9,
+ "ten": "Tinh Hoả",
+ "gay": 1.82,
+ "thu": 1.51,
+ "mo": "đánh mạnh hơn, chịu đòn tốt hơn",
+ "gia": {
+  "tro_canh": 1270,
+  "dong_an": 42,
+  "than_hon": 42,
+  "trang_su": 56,
+  "manh_thien_dang": 28,
+  "dau_dia_chi": 6
+ },
+ "dieu_kien": {
+  "vat_chung": 9,
+  "boss_hang": "A"
+ },
+ "mo_ta": "Tìm thêm công trình mới để ghi vào địa chí, tinh hoả chỉ nhận tay người đã đi nhiều."
+}

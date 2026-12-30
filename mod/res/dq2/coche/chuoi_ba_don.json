@@ -1,0 +1,14 @@
+{
+ "ma": "chuoi_ba_don",
+ "cc": "CC-009",
+ "ten": "Chuỗi ba đòn",
+ "nhom": "Chiến đấu và trạng thái",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcChuoiBaDon",
+ "so": {
+  "du": 10,
+  "them": 1.25
+ },
+ "mo_ta": "Ba nhát liên tiếp đúng nhịp hồi đòn thì nhát thứ ba đau hơn 25 % và mang hiệu ứng của món: theo hệ của vũ khí, đồ thường thì theo loại. Đánh vội hoặc chậm quá nửa giây thì đếm lại.",
+ "cach_choi": "Đừng bấm liên tục: chờ thanh đòn hồi đầy rồi đánh, ba nhát liền. Tiếng chuông cao dần báo đang đúng nhịp, nhát thứ ba sẽ tung hiệu ứng."
+}

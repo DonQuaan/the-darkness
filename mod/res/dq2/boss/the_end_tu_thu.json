@@ -1,0 +1,99 @@
+{
+ "ma": "the_end_tu_thu",
+ "ten": "Tứ Thủ Di Sơn",
+ "danh_hieu": "Kẻ Vác Bốn Hòn Đảo",
+ "hang": "B",
+ "vung": "the_end",
+ "he": "gai",
+ "than": "enderman",
+ "kieu": "BO",
+ "chi_so": {"mau": 1240, "giap": 11, "chem": 10, "chem_phep": false, "toc_do": 0.2, "co": 3.7, "so_gd": 3, "nghi": 76},
+ "nhip": "cham_nang",
+ "rgb": "9CAD62",
+ "thanh": "PURPLE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "end_stone_bricks", "lech": 4.2, "cao": -1.8, "co": 2.0},
+  {"khoi": "chorus_flower", "lech": 4.2, "cao": -1.4, "co": 1.8},
+  {"khoi": "white_stained_glass", "lech": 4.2, "cao": -1.8, "co": 1.9},
+  {"khoi": "purpur_block", "lech": 4.2, "cao": -1.4, "co": 1.7}
+ ],
+ "chieu": [
+  {
+   "ten": "Quật Bốn Nhịp",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"so": 4, "cach": 4, "ban_kinh": 3, "cach_tick": 8, "hang": 1},
+   "bao": 26,
+   "dau_hieu": "bốn vòng trên sàn lần lượt hiện thành một hàng từ chân lão về phía bạn, rồi nổ theo đúng thứ tự ấy"
+  },
+  {
+   "ten": "Chắp Tay",
+   "modun": "song_khep",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"tam": 18, "toc": 0.45},
+   "bao": 32,
+   "dau_hieu": "một vành hiện quanh khoảng giữa sân rồi khép dần vào tâm, tiếng gõ cao dần, vành tới chân thì nhảy"
+  },
+  {
+   "ten": "Nhổ Đảo",
+   "modun": "trong_luc",
+   "gd": 1,
+   "di": false,
+   "st": 4.5,
+   "so": {"ban_kinh": 5, "lau": 60, "nang": 1},
+   "bao": 50,
+   "dau_hieu": "ba vòng xanh nhạt mở quanh một người, mũi tên trong vòng chỉ thẳng lên trời"
+  },
+  {
+   "ten": "Ánh Nhìn",
+   "modun": "quay_mat",
+   "gd": 2,
+   "di": false,
+   "st": 5,
+   "so": {"goc": 45, "lau": 20},
+   "bao": 34,
+   "dau_hieu": "một con mắt lớn hé dần trên đỉnh đầu lão, tiếng gõ dồn lên tới lúc mắt mở hẳn"
+  },
+  {
+   "ten": "Thả Đảo",
+   "modun": "vong_no",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"ban_kinh": 5, "them": 1, "xa": 9},
+   "bao": 56,
+   "dau_hieu": "vòng rộng khép chậm dưới chân từng người và thêm một chỗ gần đó, đảo sắp rơi xuống đấy"
+  },
+  {
+   "ten": "Bốn Phương Rơi",
+   "modun": "doi_o",
+   "gd": 3,
+   "di": false,
+   "st": 6,
+   "so": {"o": 6, "dot": 4, "sang": 0.3},
+   "bao": 42,
+   "dau_hieu": "sàn quanh một người chia ô lớn, vài ô sáng xanh, còn lại viền đỏ, sập bốn lượt liền"
+  }
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 2, "mau": 16, "choang": 100}, "loi": "Lão cắm hai ngón tay đá xuống sân làm tế đàn. Đập vỡ cả hai, lão hụt tay là khuỵu xuống!"}],
+ "luat_san": [{"ma": "lang_troi", "so": {"so": 6, "toc": 0.04}}],
+ "loi": {
+  "ra_mat": [
+   "Bốn tay lão vác bốn đảo. Các ngươi chưa vác nổi thân mình.",
+   "Một đảo cho đất, một đảo cho cây, một đảo cho gió. Đảo thứ tư lão chưa biết để làm gì.",
+   "Lũ tay không lại tới. Đứng cho vững, lão sắp đặt xuống đây."
+  ],
+  "doi_pha": ["Đảo giữa nứt rồi. Càng nhiều mảnh, lão càng dễ cầm.", "Xếp lại nào. Một, hai, ba, bốn. Lần này lão xếp lên đầu các ngươi."],
+  "thua": ["Lão đặt xuống đây. Các ngươi nhìn cho kỹ, rồi thử nhấc lên.", "Nhẹ quá... Lâu lắm rồi tay lão mới nhẹ thế này."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Đốt Ngón Di Sơn",
+ "y_tuong": "Gã khổng lồ gầy đen đánh theo nhịp đếm và coi cả mặt đất là đồ cầm tay. Người chơi học đếm bốn nhịp để tránh hàng vòng, nhảy qua đôi tay chắp, rời chỗ trước khi đảo rơi, và đập hai ngón tay đá đang đỡ đòn cho lão.",
+ "noi_gap": "Sân boss vùng Hư Vô trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì lão bước ra",
+ "meo": "Đập vỡ hai ngón tay đá cho lão hết được đỡ đòn, rồi đếm đủ bốn nhịp mới đứng lại."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thuong_ky_07_a",
+ "ten": "Trường Thương Hồn Hoả",
+ "loai": "cay",
+ "vai": "thuong_ky",
+ "bac": 7,
+ "nhanh": "a",
+ "he": "loi",
+ "nen": "netherite_spear",
+ "hinh": "weaponmod:spear.netherite",
+ "danh": 18.9,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "lao_chem", "so": {"xa": 6.614, "he": 1.227, "hoi": 156}}, {"ma": "moc_keo", "so": {"tam": 12.182, "he": 0.514, "hoi": 156}}],
+ "mo_ta": ["Trường thương nung trong lửa hồn, mũi đỏ rực.", "Chuột phải để lướt tới chém; ngồi rồi chuột phải để móc kẻ địch lại gần."],
+ "nguon": {"lo_ren": "cay_thuong_ky_06"}
+}

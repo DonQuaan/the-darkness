@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thuong_ky_12",
+ "ten": "Cột Sáng Phá Đêm",
+ "loai": "cay",
+ "vai": "thuong_ky",
+ "bac": 12,
+ "nhanh": "hop",
+ "he": "quang",
+ "nen": "netherite_spear",
+ "hinh": "arcananovum:spear_of_tenbrous",
+ "danh": 36.8,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "lao_chem", "so": {"xa": 7.75, "he": 1.5, "hoi": 120}}, {"ma": "moc_keo", "so": {"tam": 14.0, "he": 0.65, "hoi": 120}}, {"ma": "pha_giap", "so": {"he": 0.4}}],
+ "mo_ta": ["Thương dài mang ánh sao cuối trời, đâm một cái là đêm như bị xé đôi.", "Chuột phải để lao chém; ngồi rồi chuột phải để móc kẻ địch về trước mũi thương."],
+ "nguon": {"lo_ren": "cay_thuong_ky_11_a"}
+}

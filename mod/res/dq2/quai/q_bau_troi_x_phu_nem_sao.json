@@ -1,0 +1,18 @@
+{
+ "ma": "q_bau_troi_x_phu_nem_sao",
+ "ten": "Phu Ném Sao Rụng",
+ "loai": "thu_dich",
+ "vung": "bau_troi",
+ "he": "tro",
+ "than": "pillager",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": true, "toc": 1.0, "co": 1.0},
+ "net": [{"ma": "nem_vat", "so": {"tam": 14, "st": 5, "nhip": 70}}, {"ma": "giu_khoang_cach", "so": {"tu": 7, "den": 13}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "4A3B66"}},
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mảnh Sao Nguội", "Túi Đá Trời"],
+ "y_tuong": "Hắn lùi mãi và ném đá sao theo đường cong, người chơi phải nhìn đường bay mà lách ngang rồi ép hắn vào vách để hết chỗ lùi.",
+ "diem_yeu": "Đá bay cong nên chậm, lưng chạm vách là hắn chịu trận.",
+ "noi_gap": "Sườn núi trọc, đêm quang mây"
+}

@@ -1,0 +1,93 @@
+{
+ "ma": "rung_dam_co_dang_dam_lac",
+ "ten": "Cô Đăng Đầm Lạc",
+ "danh_hieu": "Ngọn Lửa Dẫn Sai",
+ "hang": "A",
+ "vung": "rung_dam",
+ "he": "tich",
+ "than": "witch",
+ "kieu": "BO",
+ "chi_so": {"mau": 2490, "giap": 11, "chem": 10, "chem_phep": true, "toc_do": 0.29, "co": 1.9, "so_gd": 2, "nghi": 44},
+ "nhip": "du_kich",
+ "rgb": "80DEEA",
+ "thanh": "BLUE",
+ "mac": {"MAINHAND": {"mon": "soul_lantern"}},
+ "trang_suc": [
+  {"khoi": "soul_lantern", "lech": 1.0, "cao": -0.4, "co": 0.55},
+  {"khoi": "soul_lantern", "lech": 1.0, "cao": -1.4, "co": 0.45},
+  {"khoi": "soul_lantern", "lech": 1.0, "cao": -0.4, "co": 0.55},
+  {"khoi": "soul_lantern", "lech": 1.0, "cao": -1.4, "co": 0.45}
+ ],
+ "chieu": [
+  {
+   "ten": "Rút Quầng Đèn",
+   "modun": "mat_den",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 3, "ban_kinh": 3.5, "lau": 130},
+   "dau_hieu": "cọc đèn mọc quanh đầm rồi trời tối sầm, từng ngọn chớp chậm trước khi tắt"
+  },
+  {
+   "ten": "Ba Lưỡi Lửa Ma",
+   "modun": "tia_xoay",
+   "gd": 1,
+   "di": false,
+   "st": 7,
+   "so": {"so": 3, "dai": 12, "lau": 100, "do": 1.8},
+   "dau_hieu": "ba vệt lửa xanh kẻ từ người cô ra rồi quay quanh như kim đồng hồ",
+   "rgb": "4DD0E1"
+  },
+  {
+   "ten": "Tay Bùn Níu",
+   "modun": "day_troi",
+   "gd": 1,
+   "di": true,
+   "st": 6,
+   "so": {"so": 2, "mau": 3, "lau": 70},
+   "dau_hieu": "vòng xích bùn hiện dưới chân người bị nhắm rồi quấn chặt",
+   "rgb": "8D6E63"
+  },
+  {
+   "ten": "Bùng Tim Đèn",
+   "modun": "tia_thang",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"so": 5, "dai": 16, "rong": 0.8, "xoe": 45},
+   "dau_hieu": "đèn cô loé xanh, các vệt sáng kẻ sẵn ra khắp phía",
+   "rgb": "4DD0E1"
+  },
+  {
+   "ten": "Vòng Đèn Nổ",
+   "modun": "moc_no",
+   "gd": 2,
+   "di": true,
+   "st": 11.5,
+   "so": {"so": 4, "ban_kinh": 3, "han": 120},
+   "dau_hieu": "khối nổ dựng cột sáng quanh bạn, tích tắc nhanh dần"
+  },
+  {
+   "ten": "Trăm Đèn Một Bóng",
+   "ghep": ["phan_than", "vong_no"],
+   "cach_tick": 60,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "dau_hieu": "cô tách thành nhiều bóng xếp vòng, chỉ một bóng có đèn quay quanh, đó là cô thật"
+  }
+ ],
+ "cach_pha": [{"ma": "tra_dan_du", "so": {"so": 3, "choang": 80}, "loi": "Cô thả quả cầu chậm: đánh cho nó bay ngược về cô, đủ ba lần thì cô choáng."}],
+ "luat_san": [{"ma": "lang_troi", "so": {"so": 5, "toc": 0.03}}],
+ "loi": {
+  "ra_mat": ["Đi theo ta. Chỗ có đèn thì có đất.", "Sương dày thế này, một mình thì biết về lối nào?", "Lại đây, gần thêm chút nữa. Bấc còn dài, đêm còn dài."],
+  "doi_pha": ["Không theo ta nữa à? Vậy ta khêu bấc sáng tới mức ngươi phải nhìn."],
+  "thua": ["Đèn tắt rồi... ai dẫn ta về?", "Thì ra người lạc bấy lâu nay là ta."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Tim Đèn Ma",
+ "y_tuong": "Ngọn đèn của cô là thứ duy nhất soi được đường, mà cô rút nó đi lúc nào cũng được. Khi đèn tắt dần người chơi phải bám quầng còn sáng, đứng lên phiến trôi cho đỡ đau, tìm đúng cô giữa những bóng giả và đánh trả quả cầu cô thả ra.",
+ "noi_gap": "Sân boss vùng Rừng Đầm trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đèn tắt dần thì chạy sang quầng còn sáng, còn quả cầu chậm cô thả ra thì đánh cho bay ngược về."
+}

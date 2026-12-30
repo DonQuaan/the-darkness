@@ -1,0 +1,79 @@
+{
+ "ma": "nui_bang_kho_tu",
+ "ten": "Khổ Tăng Gió Bấc",
+ "danh_hieu": "Người Ngồi Giữa Bốn Hướng",
+ "hang": "B",
+ "vung": "nui_bang",
+ "he": "loi",
+ "than": "skeleton",
+ "kieu": "BO",
+ "chi_so": {"mau": 1150, "giap": 10, "chem": 8, "chem_phep": false, "toc_do": 0.18, "co": 1.6, "so_gd": 2, "nghi": 70},
+ "nhip": "phong_thu",
+ "rgb": "E8A33D",
+ "thanh": "YELLOW",
+ "mac": {
+  "HEAD": {"mon": "leather_helmet", "nhuom": "E8A33D"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "E8A33D"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "8B4513"},
+  "MAINHAND": {"mon": "breeze_rod"}
+ },
+ "trang_suc": [
+  {"khoi": "bone_block", "lech": 1.0, "cao": 0.1, "co": 0.22},
+  {"khoi": "bone_block", "lech": 1.0, "cao": -0.15, "co": 0.22},
+  {"khoi": "bone_block", "lech": 1.0, "cao": -0.4, "co": 0.22},
+  {"khoi": "white_wool", "lech": 1.3, "cao": 0.5, "co": 0.5}
+ ],
+ "chieu": [
+  {
+   "ten": "Gió Bấc",
+   "modun": "cuong_phong",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "bao": 46,
+   "so": {"lau": 60, "luc": 0.5},
+   "dau_hieu": "dãy cờ cầu nguyện phía bắc căng thẳng"
+  },
+  {
+   "ten": "Hạt Chuỗi Bay",
+   "modun": "tra_dan",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 2, "toc": 0.32, "mau_boss": 0.025},
+   "dau_hieu": "chuỗi hạt xương rời tay, xoay chậm trên không"
+  },
+  {
+   "ten": "Gió Xoáy",
+   "modun": "tia_xoay",
+   "gd": 1,
+   "di": false,
+   "st": 6.0,
+   "so": {"so": 2, "dai": 14, "lau": 100, "do": 1.4},
+   "dau_hieu": "tuyết cuộn thành hai dải dài quanh chỗ ông đứng"
+  },
+  {"ten": "Tịnh Khẩu", "modun": "quay_mat", "gd": 2, "di": false, "st": 6.5, "bao": 44, "so": {"goc": 60, "lau": 30}, "dau_hieu": "ông mở hàm, hốc mắt sáng rực"},
+  {
+   "ten": "Cột Gió Nâng",
+   "modun": "vong_no",
+   "gd": 2,
+   "di": true,
+   "st": 6,
+   "so": {"ban_kinh": 2.5, "them": 3, "xa": 8},
+   "hieu_ung": "levitation:20:1",
+   "dau_hieu": "vòng tuyết tròn nhấc khỏi mặt đất ngay dưới chân"
+  }
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 4, "mau": 12, "choang": 80}, "loi": "Đốn hạ các cột cờ quanh am: gió mất chỗ bám, ông loạng choạng ngã khỏi thế đứng."}],
+ "luat_san": [{"ma": "gio_thoi", "so": {"nhip": 320, "luc": 0.035}}],
+ "loi": {
+  "ra_mat": ["Gió qua ta đã ngàn lần. Ngươi cũng sẽ qua.", "Bốn hướng ta đều ngồi. Ngươi định đến từ hướng nào?", "Đừng vội. Trên đỉnh này, kẻ vội rơi trước."],
+  "doi_pha": ["Thôi tụng. Nghe cho kỹ tiếng của cơn gió bấc."],
+  "thua": ["Cuối cùng... ta cũng đứng dậy được.", "Gió lặng rồi. Lạ, ta quên mất im lặng nghe thế nào."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Chuỗi Hạt Xương Lạnh",
+ "y_tuong": "Ông gần như không rời chỗ, chỉ đổi hướng gió để đẩy người chơi và cuộn tuyết quanh mình. Còn cột cờ thì ông đỡ đòn rất dai; đốn hết cột cờ thì ông mất thế.",
+ "noi_gap": "Sân boss vùng Núi Băng trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đốn hết bốn cột cờ quanh am thì ông mới hết dai; gió thổi ngang thì ngồi thấp hoặc nấp sau vật."
+}

@@ -1,0 +1,40 @@
+{
+ "ma": "y01_7",
+ "ten": "Nền Quán Trống Trận",
+ "mat_bang": "y01",
+ "bien_the": 7,
+ "vung": "san_chuong",
+ "kieu": "di_tich",
+ "tham_so": {
+  "dang": "nen_do",
+  "so_do": "U",
+  "tang": 2,
+  "dai": 27,
+  "rong": 23
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_san_chuong_huong_me",
+  "q_san_chuong_vac_chuong",
+  "q_san_chuong_trong_quan_giuc_tran"
+ ],
+ "viec": "Thắp năm ngọn đèn đúng thứ tự: bắt đầu từ ngọn được báo tên, mỗi ngọn sáng sẽ chỉ chỗ ngọn kế tiếp.",
+ "su": "Người trông quán dặn đứa ở: thắp một ngọn rồi nhìn theo ánh nó mà tìm ngọn sau, có ngọn nằm tận trên gác. Thắp lầm thì cả dãy tắt, phải đi lại từ ngọn đầu.",
+ "moc": {
+  "be": [
+   [4, 1, 4],
+   [17, 1, 6],
+   [3, 1, 19],
+   [16, 1, 21],
+   [23, 5, 4]
+  ],
+  "ruong": [
+   [25, 5, 7],
+   [1, 1, 22]
+  ],
+  "cua": [
+   [13, 1, 26]
+  ]
+ },
+ "kich_thuoc": [27, 19, 27]
+}

@@ -1,0 +1,46 @@
+{
+ "ma": "n02_7",
+ "ten": "Mắt Chìm Tám Gai",
+ "mat_bang": "n02",
+ "bien_the": 7,
+ "vung": "bien_sau",
+ "kieu": "di_tich",
+ "tham_so": {
+  "dang": "bat_giac",
+  "mi": "gai",
+  "ban_kinh": 13,
+  "rong": 0,
+  "lech": 0,
+  "sau": 5,
+  "vong": 0.83,
+  "cao_mi": 24,
+  "khep": 0.6,
+  "so_be": 4,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_bien_sau_cua_rong",
+  "q_bien_sau_phu_neo",
+  "q_bien_sau_tha_den"
+ ],
+ "viec": "Thắp bốn ngọn đèn quanh con ngươi theo đúng thứ tự: bắt đầu từ ngọn được xướng tên, rồi đi theo chỉ dẫn mà mỗi ngọn sáng lên đưa ra.",
+ "su": "Trên bảng gỗ mục còn đọc được: đừng đi vòng quanh, mỗi ngọn chỉ nhớ ngọn đứng sau nó. Hỏi ngọn vừa sáng, đếm bước theo hướng nó chỉ, sai một ngọn là thắp lại từ đầu.",
+ "moc": {
+  "be": [
+   [22, 1, 22],
+   [12, 1, 22],
+   [12, 1, 12],
+   [22, 1, 12]
+  ],
+  "ruong": [
+   [33, 1, 23],
+   [10, 1, 32]
+  ],
+  "cua": [
+   [17, 6, 34]
+  ]
+ },
+ "kich_thuoc": [35, 31, 35],
+ "chim": 5
+}

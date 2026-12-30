@@ -1,0 +1,18 @@
+{
+ "ma": "doc_phe_tich_do_uy",
+ "ten": "Kiếm Lệnh Tàn Đồn",
+ "loai": "doc",
+ "vai": "hiep_si",
+ "bac": 8,
+ "nhanh": "",
+ "he": "huyet",
+ "nen": "netherite_sword",
+ "hinh": "",
+ "danh": 16,
+ "toc": 1.6,
+ "tam": 0.0,
+ "giap": 3,
+ "dong": [{"ma": "the_thu", "so": {"cua": 11, "he": 1.4, "hoi": 60}}, {"ma": "phan_doi", "so": {"he": 0.4, "tam": 4}}],
+ "mo_ta": ["Lệnh giữ: đỡ đúng lúc bị đánh thì chặn đòn và phản công.", "Lệnh tiến: mỗi nhát chém lan sang một con đứng sát bên."],
+ "nguon": {"boss": "phe_tich_do_uy"}
+}

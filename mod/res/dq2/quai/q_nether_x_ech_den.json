@@ -1,0 +1,17 @@
+{
+ "ma": "q_nether_x_ech_den",
+ "ten": "Ếch Đèn Da Đỏ",
+ "loai": "hien",
+ "vung": "nether",
+ "he": "tro",
+ "than": "frog",
+ "chi_so": {"mau": 12, "danh": 0, "danh_phep": false, "toc": 1.0, "co": 1.14},
+ "net": [{"ma": "nhay_cao", "so": {"luc": 0.6, "nhip": 150, "ban_kinh": 2}}],
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Da Lột Ấm Tay", "Trứng Ếch Sậm"],
+ "y_tuong": "Cầm bóng nhớt dụ nó tới bãi quái nham, nó đớp những cục nham bé tí và nhả ra đèn ếch để bạn thắp sáng đường về.",
+ "diem_yeu": "Nó không đánh trả; hãy che cho nó khỏi quái lớn và dung nham.",
+ "noi_gap": "Vũng ấm ven đồng bazan."
+}

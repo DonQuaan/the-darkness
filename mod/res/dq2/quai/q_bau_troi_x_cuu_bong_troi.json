@@ -1,0 +1,18 @@
+{
+ "ma": "q_bau_troi_x_cuu_bong_troi",
+ "ten": "Cừu Bông Trời",
+ "loai": "hien",
+ "vung": "bau_troi",
+ "he": "suong",
+ "than": "sheep",
+ "chi_so": {"mau": 14, "danh": 0, "danh_phep": false, "toc": 0.9, "co": 1.15},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.03}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Nắm Len Trắng Xốp", "Dấu Móng Tròn"],
+ "y_tuong": "Nó chỉ quanh quẩn một mỏm cỏ quen, người chơi mang kéo theo để xén len lúc cần dựng chỗ nghỉ trên núi, cắt xong để nó ở lại mà lần sau còn lấy.",
+ "diem_yeu": "Hiền và chậm, chỉ cần che cho nó khỏi quái.",
+ "noi_gap": "Mỏm cỏ cạnh lối lên núi"
+}

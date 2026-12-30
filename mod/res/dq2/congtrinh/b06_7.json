@@ -1,0 +1,35 @@
+{
+ "ma": "b06_7",
+ "ten": "Ống Khói Đúc Chiếu Vương",
+ "mat_bang": "b06",
+ "bien_the": 7,
+ "vung": "co_may",
+ "kieu": "bia",
+ "tham_so": {
+  "dang": "ong",
+  "cau": 1,
+  "vanh": "kin",
+  "hang": 1
+ },
+ "hang_ruong": 1,
+ "quai": [
+  "q_co_may_lo_hoi_nut",
+  "q_co_may_tho_han",
+  "q_co_may_day_khoi"
+ ],
+ "viec": "Đi hết cây cầu dài vào lòng lò và đọc tấm bia khắc trong phòng vòng để biết mẻ đúc theo tờ chiếu đã dở dang ra sao.",
+ "su": "Tờ chiếu đóng ấn đỏ sai người thợ nung đủ bảy ngày không tắt lửa. Đến ngày thứ tám, bếp nguội mà chiếc khuôn vẫn trống.",
+ "moc": {
+  "ruong": [
+   [12, 2, 17]
+  ],
+  "cua": [
+   [17, 2, 41]
+  ],
+  "bia": [
+   [17, 2, 12]
+  ]
+ },
+ "kich_thuoc": [35, 44, 42],
+ "chim": 1
+}

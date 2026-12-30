@@ -1,0 +1,18 @@
+{
+ "ma": "q_long_dat_tac_ke_reu",
+ "ten": "Kỳ Giông Mù",
+ "loai": "hien",
+ "vung": "long_dat",
+ "he": "trieu",
+ "than": "axolotl",
+ "chi_so": {"mau": 14, "danh": 0, "danh_phep": false, "toc": 1.04, "co": 1.06},
+ "net": [{"ma": "theo_dan", "so": {"ban_kinh": 8, "gay": 0.08}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Nhớt Rêu"],
+ "y_tuong": "Nó bơi cùng đàn dưới ao ngầm. Muốn mang theo thì múc vào xô, hoặc buộc dây mà dắt.",
+ "diem_yeu": "Máu ít, rời nước lâu là lả đi.",
+ "noi_gap": "Ao ngầm trong vắt có rêu phát sáng."
+}

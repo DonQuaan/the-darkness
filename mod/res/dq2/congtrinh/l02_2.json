@@ -1,0 +1,36 @@
+{
+ "ma": "l02_2",
+ "ten": "Bến Học Đèn Nước",
+ "mat_bang": "l02",
+ "bien_the": 2,
+ "vung": "bai_trieu",
+ "kieu": "lang",
+ "tham_so": {
+  "so_do": "ben",
+  "nha_phu": 4,
+  "xoay": 300,
+  "cao": 17,
+  "ban_kinh": 6,
+  "vat": 4,
+  "hang": 1
+ },
+ "hang_ruong": 1,
+ "quai": [
+  "q_bai_trieu_cam_coc",
+  "q_bai_trieu_ganh_trieu",
+  "q_bai_trieu_co_thu"
+ ],
+ "viec": "Ghé bến để nghỉ chân, đổi nguyên liệu và nghe người qua bến mách chỗ có công trình gần đây.",
+ "su": "Mỗi gian nhà sàn còn một chiếc ghế kê quay mặt ra biển. Ở gian cuối bến, cuốn sổ con nước chép dở đến đúng ngày triều cường.",
+ "moc": {
+  "ruong": [
+   [13, 10, 8],
+   [33, 1, 20],
+   [49, 1, 20]
+  ],
+  "cua": [
+   [52, 1, 11]
+  ]
+ },
+ "kich_thuoc": [54, 23, 23]
+}

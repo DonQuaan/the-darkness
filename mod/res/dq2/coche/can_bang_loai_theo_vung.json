@@ -1,0 +1,20 @@
+{
+ "ma": "can_bang_loai_theo_vung",
+ "cc": "CC-056",
+ "ten": "Cân bằng loài theo vùng",
+ "nhom": "Quái và sinh thái",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcCanBangLoaiTheoVung",
+ "so": {
+  "o": 128,
+  "nguong": 12,
+  "hoi": 3,
+  "thua": 0.6,
+  "thay": 0.4,
+  "dich_toi": 3,
+  "tran_gio": 6,
+  "tro": 3
+ },
+ "mo_ta": "Hạ 12 con cùng một loài quái ở một bãi thì loài đó thưa dần quanh bạn và thiên địch của nó kéo tới. Hạ thiên địch được thêm Tro Canh, tối đa 6 lần mỗi giờ chơi. Bãi hồi một con sau mỗi 3 phút chơi.",
+ "cach_choi": "Xem trang trong Sổ để biết bãi đang đứng đã săn bao nhiêu. Muốn gặp lại loài cũ thì đổi bãi hoặc để bãi nghỉ, muốn săn thiên địch thì cứ ở lại."
+}

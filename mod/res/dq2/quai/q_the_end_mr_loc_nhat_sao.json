@@ -1,0 +1,18 @@
+{
+ "ma": "q_the_end_mr_loc_nhat_sao",
+ "ten": "Lốc Nhỏ Nhặt Sao",
+ "loai": "thu_dich",
+ "vung": "the_end",
+ "he": "quang",
+ "than": "breeze",
+ "chi_so": {"mau": 42, "danh": 6, "danh_phep": false, "toc": 1.15, "co": 0.9},
+ "net": [{"ma": "cap_do", "so": {"so": 3, "toc": 0.4}}, {"ma": "tang_hinh", "so": {"lau": 40, "nhip": 160}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 2, "dong_an": 1},
+ "chien_loi_pham": ["Bụi Sao Cuốn Theo", "Hạt Gió Tím"],
+ "y_tuong": "Cơn lốc này khoái Tro Canh và Đồng Ấn Cũ trong túi bạn: đứng gần là nó hít một hơi, trong mấy giây sau đó trúng đòn gió là mất tới ba món. Nghe tiếng hít thì giơ khiên đỡ hoặc nấp sau vật cản. Lỡ mất thì đuổi theo quầng sáng, hạ nó trong ba mươi giây được trả gấp đôi, nhớ ngó chân kẻo theo nó ra mép đảo.",
+ "diem_yeu": "Túi không có hai thứ ấy thì nó chẳng rình. Lúc nó mờ đi, đánh trúng là lộ nguyên hình. Áp sát mà đánh, tên bắn tới hay bị nó gạt đi.",
+ "noi_gap": "Quanh các đống đồ rơi trên đảo xa, rất hiếm."
+}

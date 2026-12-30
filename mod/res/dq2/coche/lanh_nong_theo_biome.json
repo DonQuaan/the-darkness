@@ -1,0 +1,19 @@
+{
+ "ma": "lanh_nong_theo_biome",
+ "cc": "CC-101",
+ "ten": "Lạnh nóng theo biome",
+ "nhom": "Thế giới và thời tiết",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcLanhNongTheoBiome",
+ "so": {
+  "cho_tick": 200,
+  "no_tick": 3600,
+  "ti_le": 0.25,
+  "chac": 6,
+  "tran_gio": 16,
+  "mon_lanh": "minecraft:blue_ice",
+  "mon_nong": "minecraft:gold_nugget"
+ },
+ "mo_ta": "Núi Băng làm người thiếu đồ ấm bị chậm, Sa Mạc giữa trưa làm người thiếu đồ che nắng bị yếu. Chuẩn bị đúng thì hạ quái ở đó có thể rơi Băng Xanh hoặc Hạt Vàng.",
+ "cach_choi": "Vào Núi Băng thì mặc từ 2 món giáp da hoặc ăn súp nấm, súp thỏ, súp củ dền. Vào Sa Mạc lúc trưa thì đội mũ da, ăn dưa hấu, táo hay quả mọng, hoặc ngâm nước. Sau đó hạ quái để nhặt vật liệu riêng."
+}

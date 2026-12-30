@@ -1,0 +1,14 @@
+{
+ "ma": "linhcu_can_cau_dam",
+ "ten": "Cần Câu Đầm Sâu",
+ "loai": "congcu",
+ "bac": 7,
+ "he": "trieu",
+ "nen": "fishing_rod",
+ "hinh": "",
+ "toc_dao": 9,
+ "ben": 2000,
+ "dong": [{"ma": "cau_ca", "so": {"nhanh": 0.4}}, {"ma": "goi_ban", "so": {"hoi": 1200}}],
+ "mo_ta": ["Chuột phải thả cần: cá cắn nhanh hơn, có lúc câu thêm được quà riêng.", "Thả cần cũng đánh dấu chỗ bạn đứng cho cả đội, nhiều nhất mỗi phút một lần."],
+ "nguon": {"lo_ren": ""}
+}

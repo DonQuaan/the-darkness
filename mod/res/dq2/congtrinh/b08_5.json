@@ -1,0 +1,40 @@
+{
+ "ma": "b08_5",
+ "ten": "Cổng Gãy Rễ Ôm",
+ "mat_bang": "b08",
+ "bien_the": 5,
+ "vung": "rung_dam",
+ "kieu": "o_quai",
+ "tham_so": {
+  "so_cong": 2,
+  "xep": "goc",
+  "nua_ho": 5,
+  "cao_cong": 22,
+  "so_be": 3,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_rung_dam_re_nga_chan",
+  "q_rung_dam_cua_gong",
+  "q_rung_dam_nau_nam",
+  "q_rung_dam_nguoi_giu_rung"
+ ],
+ "viec": "Dọn đủ ba lượt quái quanh ba bệ trong sân, lượt cuối có một con tinh anh. Gian thờ góc tây nam có lỗ tường phía sau để lùi khi bị vây.",
+ "su": "Nửa cổng phía đông nằm thành đống, rêu đã kịp mọc kín mặt gãy. Trong gian thờ, bát hương vẫn đặt ngay chỗ mái còn che được.",
+ "moc": {
+  "be": [
+   [21, 2, 22],
+   [11, 2, 13],
+   [27, 2, 13]
+  ],
+  "ruong": [
+   [3, 1, 32],
+   [3, 1, 20]
+  ],
+  "cua": [
+   [19, 1, 37]
+  ]
+ },
+ "kich_thuoc": [39, 23, 38]
+}

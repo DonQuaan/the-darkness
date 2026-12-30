@@ -1,0 +1,18 @@
+{
+ "ma": "cay_anh_sat_02",
+ "ten": "Dao Than Hồng",
+ "loai": "cay",
+ "vai": "anh_sat",
+ "bac": 2,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "copper_sword",
+ "hinh": "runeforged:copper_dagger",
+ "danh": 4.3,
+ "toc": 2.4,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dam_lung", "so": {"he": 0.507}}],
+ "mo_ta": ["Lưỡi đồng đỏ đen, lóe lên một tia khi lướt qua bóng cây."],
+ "nguon": {"lo_ren": "cay_anh_sat_01"}
+}

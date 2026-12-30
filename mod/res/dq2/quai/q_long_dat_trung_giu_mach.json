@@ -1,0 +1,18 @@
+{
+ "ma": "q_long_dat_trung_giu_mach",
+ "ten": "Trùng Giữ Mạch",
+ "loai": "thu_dich",
+ "vung": "long_dat",
+ "he": "gai",
+ "than": "silverfish",
+ "chi_so": {"mau": 34, "danh": 6, "danh_phep": false, "toc": 0.9, "co": 1.06},
+ "net": [{"ma": "don_tho", "so": {"nhip": 200, "tam": 8}}, {"ma": "theo_dan", "so": {"ban_kinh": 10, "gay": 0.06}}, {"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.02}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vỏ Mạch", "Bụi Quặng"],
+ "y_tuong": "Nó canh quanh mạch quặng, chui xuống đất rồi trồi ngay cạnh bạn, cả ổ đứng sát nhau thì đánh mạnh hơn. Đánh từng con khi chúng còn tản ra.",
+ "diem_yeu": "Nó chỉ canh quanh chỗ quặng, nên lùi ra khỏi vùng quặng là nó không theo.",
+ "noi_gap": "Trong mạch quặng khi người chơi phá khối quặng, tầng sâu."
+}

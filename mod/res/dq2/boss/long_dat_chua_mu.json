@@ -1,0 +1,99 @@
+{
+ "ma": "long_dat_chua_mu",
+ "ten": "Chúa Mù Hang Vọng",
+ "danh_hieu": "Kẻ Nghe Mọi Bước Chân",
+ "hang": "A",
+ "vung": "long_dat",
+ "he": "loi",
+ "than": "ravager",
+ "kieu": "BO",
+ "chi_so": {"mau": 2410, "giap": 10, "chem": 10, "chem_phep": false, "toc_do": 0.32, "co": 1.8, "so_gd": 2, "nghi": 44},
+ "nhip": "du_kich",
+ "rgb": "C5E1A5",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "pointed_dripstone", "lech": 1.1, "cao": 0.2, "co": 0.7},
+  {"khoi": "bell", "lech": 1.1, "cao": -0.1, "co": 0.55},
+  {"khoi": "pointed_dripstone", "lech": 1.1, "cao": 0.2, "co": 0.7},
+  {"khoi": "bell", "lech": 1.1, "cao": -0.1, "co": 0.55}
+ ],
+ "chieu": [
+  {
+   "ten": "Húc Theo Tiếng",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"lan": 2, "dai": 14, "rong": 1.7, "toc": 1.25},
+   "dau_hieu": "Đầu ngoảnh phắt về phía một người, chân cào đá, một vệt thẳng hiện dưới đất"
+  },
+  {
+   "ten": "Rống Dò Đường",
+   "modun": "cuong_phong",
+   "gd": 1,
+   "di": false,
+   "st": 8,
+   "so": {"lau": 40, "luc": 0.55},
+   "dau_hieu": "Nó ngẩng cổ hít dài, bụi lơ lửng rồi trôi ngang theo hướng sắp rống"
+  },
+  {
+   "ten": "Vuốt Quét Gần",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"nhat": 3, "cua": 8},
+   "dau_hieu": "Một chân trước nhấc lên, móng cọ đá toé ra vạch sáng"
+  },
+  {
+   "ten": "Tiếng Rít Trần Hang",
+   "modun": "chiu_chung",
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "so": {"ban_kinh": 3, "nguoi": 2},
+   "dau_hieu": "Trần hang rít lên, một vòng trắng hiện cách nó vài bước, trên vòng đếm số người cần dồn vào"
+  },
+  {
+   "ten": "Đá Nhũ Rơi",
+   "modun": "hang_no",
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "so": {"so": 8, "cach": 2.5, "ban_kinh": 1.8, "cach_tick": 3, "hang": 3},
+   "dau_hieu": "Nó nện đầu xuống nền, bóng nhũ đá in thành ba hàng chạy về phía người"
+  },
+  {
+   "ten": "Giậm Loạn",
+   "modun": "song",
+   "gd": 2,
+   "di": false,
+   "st": 10.5,
+   "so": {"tam": 14, "toc": 0.7, "so": 2, "cach": 12},
+   "dau_hieu": "Nó lắc đầu liên hồi, hai chân sau chụm lại rồi giậm cho nền dợn sóng"
+  },
+  {
+   "ten": "Rống Hai Tầng",
+   "ghep": ["ban_loat", "cao_thap"],
+   "cach_tick": 20,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 10.5,
+   "dau_hieu": "Nó phun một chùm âm ra trước mặt, dư âm liền đổi thành hạt đỏ thấp hoặc tím cao"
+  }
+ ],
+ "cach_pha": [{"ma": "im_lang", "so": {"lau": 80, "choang": 90}, "loi": "Khi nó khum tai nghe ngóng, cả đội ngừng đánh cho tới lúc nó hẫng chân choáng váng."}],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 7}}],
+ "loi": {
+  "ra_mat": ["Suỵt... tim ngươi đang đập ở bên trái ta.", "Ta chưa từng thấy mặt ai. Ta cũng chẳng cần thấy.", "Nhón chân vô ích thôi. Hơi thở ngươi còn to hơn tiếng chuông."],
+  "doi_pha": ["Ồn quá! Ồn quá! Ta bắt cả cái hang này phải câm!", "Lại gần nữa đi. Ta đếm được từng bước của ngươi rồi."],
+  "thua": ["Im quá... Lần đầu tiên ta nghe thấy chính mình.", "Đừng nói gì nữa. Để ta ngủ trong yên lặng."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Màng Tai Hang Vọng",
+ "y_tuong": "Con thú mù của hang sâu, săn bằng tai: húc nhanh, rống quét, đánh liên hồi. Lúc nó dừng lại khum tai nghe, ai vung tay là hỏng; cả đội nín được thì chính sự im lặng làm nó choáng.",
+ "noi_gap": "Sân đấu vùng lòng đất, đốt đủ bốn bệ lửa thì tiếng lửa lách tách có thể gọi nó tới",
+ "meo": "Thấy nó khum tai thì ngừng tay và cho thú nuôi ngồi yên tới khi nó choáng."
+}

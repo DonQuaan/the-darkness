@@ -1,0 +1,18 @@
+{
+ "ma": "q_bau_troi_x_may_ngam_nuoc",
+ "ten": "Khối Mây Ngậm Nước",
+ "loai": "thu_dich",
+ "vung": "bau_troi",
+ "he": "suong",
+ "than": "slime",
+ "chi_so": {"mau": 34, "danh": 5, "danh_phep": false, "toc": 0.9, "co": 1.3},
+ "net": [{"ma": "phan_than", "so": {"so": 2, "mau": 0.3}}, {"ma": "de_vung", "so": {"ban_kinh": 2, "st": 2, "lau": 60}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Giọt Mây Đặc", "Nước Đọng Trời"],
+ "y_tuong": "Còn nửa máu là nó tách thành các khối nhỏ, mỗi khối bò tới đâu để vũng tới đó, nên hãy dụ nó ra bãi rộng trước rồi mới ra đòn mạnh.",
+ "diem_yeu": "Lúc mới tách mỗi khối nhỏ rất ít máu, quét một vòng là gọn.",
+ "noi_gap": "Trũng đất đọng sương trên cao nguyên"
+}

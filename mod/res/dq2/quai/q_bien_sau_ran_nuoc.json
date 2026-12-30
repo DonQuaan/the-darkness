@@ -1,0 +1,18 @@
+{
+ "ma": "q_bien_sau_ran_nuoc",
+ "ten": "Bầy Đỉa Đá Ngầm",
+ "loai": "thu_dich",
+ "vung": "bien_sau",
+ "he": "trieu",
+ "than": "silverfish",
+ "chi_so": {"mau": 30, "danh": 7, "danh_phep": false, "toc": 0.97, "co": 0.9},
+ "net": [{"ma": "theo_dan", "so": {"ban_kinh": 10, "gay": 0.06}}, {"ma": "hut_mau", "so": {"phan": 0.4}}, {"ma": "don_tho", "so": {"nhip": 200, "tam": 6}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Nhớt Đá Ngầm"],
+ "y_tuong": "Cả đàn chui ra từ kẽ đá, trồi lên cạnh người rồi hút máu. Con nào đứng cạnh con khác cũng đánh mạnh hơn, nên phải tách chúng ra và đánh từng con một.",
+ "diem_yeu": "Đứng xa đàn thì mỗi con yếu hơn hẳn, vì chúng mạnh lên nhờ nhau.",
+ "noi_gap": "Bãi đá ngầm sát bờ, khi người chơi đào hoặc dẫm vỡ đá."
+}

@@ -1,0 +1,89 @@
+{
+ "ma": "sa_mac_tho_nan_tuong",
+ "ten": "Thợ Nặn Tượng Lăng",
+ "danh_hieu": "Người Gọi Cát Đứng Dậy",
+ "hang": "B",
+ "vung": "sa_mac",
+ "he": "gai",
+ "than": "husk",
+ "kieu": "BO",
+ "chi_so": {"mau": 970, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.22, "co": 1.45, "so_gd": 2, "nghi": 58},
+ "nhip": "trieu_hoi",
+ "rgb": "D7B98E",
+ "thanh": "WHITE",
+ "mac": {
+  "HEAD": {"mon": "leather_helmet", "nhuom": "D7B98E"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "B08D5F"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "6D5638"},
+  "MAINHAND": {"mon": "iron_pickaxe"},
+  "OFFHAND": {"mon": "brush"}
+ },
+ "trang_suc": [
+  {"khoi": "chiseled_sandstone", "lech": 1.4, "cao": 0.45, "co": 0.5},
+  {"khoi": "smooth_sandstone", "lech": 1.4, "cao": -0.05, "co": 0.4},
+  {"khoi": "sand", "lech": 1.4, "cao": -0.45, "co": 0.35}
+ ],
+ "chieu": [
+  {
+   "ten": "Tay Tượng Đấm",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"ban_kinh": 2.8, "them": 1, "xa": 6},
+   "dau_hieu": "cánh tay cát khô lại, đổi sang màu sẫm"
+  },
+  {
+   "ten": "Chân Tượng Giẫm",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 8.5,
+   "so": {"tam": 14, "toc": 0.45, "so": 2, "cach": 18},
+   "dau_hieu": "bệ đá rung hai nhịp ngắn"
+  },
+  {
+   "ten": "Đầu Tượng Phun Cát",
+   "modun": "cuong_phong",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"lau": 50, "luc": 0.45},
+   "dau_hieu": "miệng tượng há ra, cát chảy ngược vào trong"
+  },
+  {
+   "ten": "Đắp Thêm Cát",
+   "modun": "xich_keo",
+   "gd": 2,
+   "di": false,
+   "st": 9.0,
+   "so": {"so": 1, "mau": 3, "luc": 0.3, "lau": 90},
+   "dau_hieu": "hắn quay lưng, hai tay sáng màu cát ướt"
+  },
+  {
+   "ten": "Đục Đồng Phóng",
+   "modun": "tra_dan",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 2, "toc": 0.4, "mau_boss": 0.025},
+   "dau_hieu": "hắn kéo chiếc đục ra sau tai"
+  }
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 3, "mau": 10, "choang": 80}, "loi": "Ba khối tượng ướt đang đỡ đòn cho hắn: đập vỡ hết trước khi quay sang đánh hắn!"}],
+ "luat_san": [{"ma": "cot_sup", "so": {"so": 4, "ben": 2}}],
+ "loi": {
+  "ra_mat": [
+   "Còn thiếu khuôn mặt. Đứng yên cho ta xem mặt ngươi.",
+   "Đừng giẫm lên đống cát đó, ấy là bàn tay trái của ta.",
+   "Vua đặt một pho tượng. Vua chết rồi, đơn hàng thì chưa ai huỷ."
+  ],
+  "doi_pha": ["Cát khô mất! Thôi, đục đâu ta phóng đó, mặt mũi tính sau."],
+  "thua": ["Giống lắm... giống ta lúc còn sống.", "Thì ra bấy lâu nay ta nặn chính mình."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Dao Khắc Lăng Cổ",
+ "y_tuong": "Người thợ lăng nặn mãi một pho tượng khổng lồ: tay đấm, chân giẫm, đầu phun cát. Những khối tượng còn ướt che đỡ cho hắn, đập vỡ hết thì hắn trơ ra; chiếc đục hắn phóng đánh trả được.",
+ "noi_gap": "Sân boss vùng Sa Mạc trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đập ba khối tượng ướt trước, và khi chiếc đục bay tới thì đánh trả cho nó quay về hắn."
+}

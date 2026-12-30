@@ -1,0 +1,32 @@
+{
+ "ma": "ky_san_chuong_chuong_cuoi",
+ "ten": "Giờ Tận",
+ "lop": "dqboss.MdKySanChuongChuongCuoi",
+ "rieng": "san_chuong_chuong_cuoi",
+ "ne": "đếm tiếng chuông",
+ "vai": "khong",
+ "kieu": [
+  "BO"
+ ],
+ "bao": 30,
+ "st": 13.0,
+ "phep": true,
+ "so": {
+  "nhip": {
+   "mac": 28.0,
+   "tu": 26.0,
+   "den": 30.0
+  },
+  "rong": {
+   "mac": 4.0,
+   "tu": 3.5,
+   "den": 4.5
+  },
+  "mau_boss": {
+   "mac": 0.015,
+   "tu": 0.01,
+   "den": 0.025
+  }
+ },
+ "mo_ta": "Lão gõ mấy tiếng thì chỉ vòng thứ mấy quanh chuông là yên. Gõ trả chuông đúng số tiếng thì cướp được lượt của lão."
+}

@@ -1,0 +1,14 @@
+{
+ "ma": "ph_bat_vong_vay",
+ "ten": "Bật Tung Vòng Vây",
+ "kieu": "phuoc",
+ "loai": "thu",
+ "luat": "day_lui",
+ "mo_ta": "Trúng một đòn mất từ hai tim trở lên thì quái quanh bạn bị hất ra và chậm lại. Cách nhau 6 giây.",
+ "so": {
+  "nguong": 4,
+  "ban_kinh": 4,
+  "cham": 3,
+  "hoi": 6
+ }
+}

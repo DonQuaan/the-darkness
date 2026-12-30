@@ -1,0 +1,79 @@
+{
+ "ma": "nether_moc_canh",
+ "ten": "Mộc Canh Giấc",
+ "danh_hieu": "Thân Cây Bốn Cành",
+ "hang": "B",
+ "vung": "nether",
+ "he": "tro",
+ "than": "bogged",
+ "kieu": "BO",
+ "chi_so": {"mau": 1090, "giap": 10, "chem": 9, "chem_phep": false, "toc_do": 0.2, "co": 1.8, "so_gd": 2, "nghi": 72},
+ "nhip": "cham_nang",
+ "rgb": "1DE9B6",
+ "thanh": "BLUE",
+ "mac": {
+  "HEAD": {"mon": "leather_helmet", "nhuom": "14706A"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "3B2A4A"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "3B2A4A"},
+  "MAINHAND": {"mon": "stick"}
+ },
+ "trang_suc": [
+  {"khoi": "stripped_warped_stem", "lech": 1.0, "cao": 0.3, "co": 0.38},
+  {"khoi": "stripped_warped_stem", "lech": 1.0, "cao": -0.05, "co": 0.38},
+  {"khoi": "warped_wart_block", "lech": 1.1, "cao": 0.5, "co": 0.42},
+  {"khoi": "shroomlight", "lech": 0.7, "cao": 0.75, "co": 0.3}
+ ],
+ "chieu": [
+  {"ten": "Cành Quật Ngang", "modun": "song", "gd": 1, "di": false, "st": 9.5, "so": {"tam": 12, "toc": 0.4}, "dau_hieu": "cành thấp cong ngược như cánh cung", "bao": 32},
+  {
+   "ten": "Cành Bổ Đứng",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 4, "dai": 16, "rong": 1.2, "xoe": 60},
+   "dau_hieu": "bóng bốn cành đổ dài trên đất rồi co lại",
+   "bao": 30
+  },
+  {
+   "ten": "Cành Ném Nấm",
+   "modun": "loc_duoi",
+   "gd": 1,
+   "di": true,
+   "st": 6,
+   "so": {"so": 2, "toc": 0.14, "lau": 140},
+   "dau_hieu": "đầu cành phình to, rũ ra những cột bào tử lốm đốm"
+  },
+  {
+   "ten": "Cành Ôm Siết",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"trong": 4, "ngoai": 12},
+   "dau_hieu": "hai cành vươn rộng rồi khép dần từ ngoài vào",
+   "bao": 34
+  },
+  {
+   "ten": "Nhựa Nảy Mầm",
+   "modun": "day_troi",
+   "gd": 2,
+   "di": true,
+   "st": 6,
+   "so": {"so": 2, "mau": 4, "lau": 90},
+   "dau_hieu": "vết cắt sủi nhựa sáng, rễ non ngoi quanh chân"
+  }
+ ],
+ "cach_pha": [{"ma": "dut_xich", "so": {"so": 4, "mau": 3, "choang": 90}, "loi": "Đợt hai nó cắm bốn cành nuôi thân: chém đứt cả bốn mắt nối thì thân ngừng liền da và ngã ngủ."}],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 7}}],
+ "loi": {
+  "ra_mat": ["Cành này gãy, cành khác canh.", "Rừng ngủ được là nhờ ta chưa từng chợp mắt.", "Bước khẽ, hoặc làm gỗ mục cho rễ ta."],
+  "doi_pha": ["Rễ ơi, giữ lấy ta. Bốn cành cùng thức!"],
+  "thua": ["Hết cành rồi... giờ ta ngủ được.", "Ai canh rừng đêm nay? Thôi, cầm lấy lõi của ta mà canh."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Lõi Gỗ Lam",
+ "y_tuong": "Cây canh giấc đánh bằng bốn cành, chiêu nào cũng nặng và chậm. Sang đợt hai nó cắm cả bốn cành xuống sân để hút nhựa nuôi thân; đội phải chia nhau chặt đứt từng mắt nối, nấp sau gốc khô khi bào tử đuổi.",
+ "noi_gap": "Sân boss vùng Hoả Ngục trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đợt hai đừng cố đánh thân: đi chém đủ bốn mắt nối quanh sân, còn một cái là nó còn hồi máu."
+}

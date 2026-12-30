@@ -1,0 +1,13 @@
+{
+ "ma": "du_tuong",
+ "ten": "Mời Vào Tường",
+ "lop": "dqboss.CpDuTuong",
+ "so": {
+  "choang": {
+   "mac": 90.0,
+   "tu": 60.0,
+   "den": 110.0
+  }
+ },
+ "mo_ta": "Dụ boss lao vào cột hay tường."
+}

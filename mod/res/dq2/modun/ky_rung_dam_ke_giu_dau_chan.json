@@ -1,0 +1,47 @@
+{
+ "ma": "ky_rung_dam_ke_giu_dau_chan",
+ "ten": "Lối Cũ Tìm Về",
+ "lop": "dqboss.MdKyRungDamKeGiuDauChan",
+ "rieng": "rung_dam_ke_giu_dau_chan",
+ "ne": "tránh dấu chân cũ",
+ "vai": "st",
+ "kieu": [
+  "BO"
+ ],
+ "bao": 40,
+ "st": 13.0,
+ "phep": true,
+ "so": {
+  "tre": {
+   "mac": 50.0,
+   "tu": 44.0,
+   "den": 56.0
+  },
+  "lau": {
+   "mac": 120.0,
+   "tu": 100.0,
+   "den": 130.0
+  },
+  "chot": {
+   "mac": 44.0,
+   "tu": 40.0,
+   "den": 48.0
+  },
+  "vong": {
+   "mac": 10.0,
+   "tu": 9.0,
+   "den": 12.0
+  },
+  "rong": {
+   "mac": 1.2,
+   "tu": 1.0,
+   "den": 1.4
+  },
+  "mau_boss": {
+   "mac": 0.01,
+   "tu": 0.005,
+   "den": 0.015
+  }
+ },
+ "mo_ta": "Rừng nhớ đường bạn đi rồi thả hai cái bóng đi lại đúng đường ấy, đứng lì hay vòng về là đâm vào chính mình. Cuối cùng cả con đường cũ nổ tung, chỉ chỗ bạn chưa từng giẫm là yên. Dắt từng bóng và cả con đường ấy xuyên qua thân boss đủ số lần thì nó đứng sững."
+}

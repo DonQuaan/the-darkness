@@ -1,0 +1,14 @@
+{
+ "ma": "cuoc_soi_quai",
+ "ten": "Cuốc Soi Quái",
+ "loai": "congcu",
+ "bac": 8,
+ "he": "suong",
+ "nen": "diamond_pickaxe",
+ "hinh": "",
+ "toc_dao": 10,
+ "ben": 3300,
+ "dong": [{"ma": "soi_quai", "so": {}}, {"ma": "doc_ke", "so": {}}],
+ "mo_ta": ["Chuột phải để quái quanh mình lộ viền sáng, thấy được cả sau tường.", "Ngồi, nhìn thẳng một con rồi chuột phải để đọc hệ, nết và điểm yếu của nó."],
+ "nguon": {"boss": "bien_sau_ca_nu"}
+}

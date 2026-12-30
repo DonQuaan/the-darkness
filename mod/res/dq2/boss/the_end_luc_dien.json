@@ -1,0 +1,111 @@
+{
+ "ma": "the_end_luc_dien",
+ "ten": "Lục Diện Thiên Cơ",
+ "danh_hieu": "Khối Cơ Quan Gấp Trời",
+ "hang": "A",
+ "vung": "the_end",
+ "he": "suong",
+ "than": "iron_golem",
+ "kieu": "BO",
+ "chi_so": {"mau": 2480, "giap": 13, "chem": 11, "chem_phep": false, "toc_do": 0.18, "co": 3.4, "so_gd": 3, "nghi": 68},
+ "nhip": "phong_thu",
+ "rgb": "6FA8FF",
+ "thanh": "BLUE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "red_glazed_terracotta", "lech": 2.9, "cao": -2.4, "co": 1.5},
+  {"khoi": "light_blue_glazed_terracotta", "lech": 2.9, "cao": -5.0, "co": 1.5},
+  {"khoi": "lime_glazed_terracotta", "lech": 2.9, "cao": -2.4, "co": 1.5},
+  {"khoi": "yellow_glazed_terracotta", "lech": 2.9, "cao": -5.0, "co": 1.5},
+  {"khoi": "purple_glazed_terracotta", "lech": 2.9, "cao": -2.4, "co": 1.5},
+  {"khoi": "white_glazed_terracotta", "lech": 2.9, "cao": -5.0, "co": 1.5}
+ ],
+ "chieu": [
+  {
+   "ten": "Lam, Lưới Cắt",
+   "modun": "doi_o",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"o": 4, "dot": 2, "sang": 0.35},
+   "bao": 40,
+   "dau_hieu": "sàn kẻ lưới vuông, vài ô sáng xanh, các ô viền đỏ sẽ bị cắt, hai lượt"
+  },
+  {
+   "ten": "Lục, Mảnh Rời",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"so": 9, "cach": 2.5, "ban_kinh": 1.5, "cach_tick": 3, "hang": 5},
+   "bao": 30,
+   "dau_hieu": "năm hàng vòng tròn chạy từ nó về phía người bị chọn, vòng gần nó nổ trước",
+   "rgb": "43A047"
+  },
+  {
+   "ten": "Đỏ, Ép Khuôn",
+   "ghep": ["trong_luc", "vong_no"],
+   "cach_tick": 56,
+   "chu_ky": true,
+   "gd": 1,
+   "di": false,
+   "st": 14,
+   "dau_hieu": "những ô nặng ghì chân mở ra, rồi thêm một vòng khép ngay dưới chân từng người",
+   "rgb": "E53935"
+  },
+  {
+   "ten": "Vàng, Mặt Gương",
+   "modun": "khien_phan",
+   "gd": 2,
+   "di": false,
+   "st": 8,
+   "so": {"lau": 80, "phan": 0.5},
+   "bao": 30,
+   "dau_hieu": "lớp kính phủ dần quanh nó, tiếng pha lê ngân một nốt, ai đánh vào là bị dội lại",
+   "rgb": "FFD54F"
+  },
+  {
+   "ten": "Tím, Gấp Sân",
+   "modun": "cao_thap",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"dot": 2, "cao": 1.2},
+   "bao": 46,
+   "dau_hieu": "hạt đỏ sát đất hoặc hạt tím ngang ngực cho biết tầng nào sắp gấp vào, hai lượt"
+  },
+  {
+   "ten": "Giải Khối",
+   "modun": "moc_no",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"so": 4, "ban_kinh": 4, "han": 160},
+   "bao": 50,
+   "dau_hieu": "vài khối mồi hiện gần người chơi (đi một mình thì một khối), vòng quanh khối khép dần, đánh sớm thì nó văng về phía boss"
+  },
+  {
+   "ten": "Trắng, Ô Trống",
+   "modun": "an_toan",
+   "gd": 3,
+   "di": false,
+   "st": 11.5,
+   "so": {"so": 3, "ban_kinh": 2.5},
+   "bao": 52,
+   "dau_hieu": "cả sân sắp nổ trắng, chỉ vài vòng sáng còn đứng được",
+   "rgb": "FFFFFF"
+  }
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 4, "mau": 12, "choang": 100}, "loi": "Bốn tế đàn quanh sân đang đỡ đòn cho khối. Đánh mỗi cái ba nhát, vỡ đủ là nó đứng sững!"}],
+ "luat_san": [{"ma": "o_co", "so": {"o": 5, "nhip": 320}}],
+ "loi": {
+  "ra_mat": ["Sáu mặt, sáu câu hỏi. Ta chưa chấm ai đậu.", "Thí sinh vào chỗ. Đề phát một lần, không giảng lại.", "Đọc kỹ rồi hãy động tay. Đó là gợi ý duy nhất."],
+  "doi_pha": ["Bài dễ hết rồi. Ta đảo đề.", "Câu cuối không còn chỗ cho các ngươi viết bừa."],
+  "thua": ["Các ngươi giải được đề. Chưa ai hỏi ai là người ra đề.", "Đậu. Ta viết chữ ấy lần đầu, nét còn run."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Mảnh Hình Gấp",
+ "y_tuong": "Khối lập phương hai mươi bảy mảnh đứng bốn chân, ra đề bằng sáu màu. Mỗi màu là một câu hỏi có một lời đáp riêng: tìm ô, né hàng, dừng tay, chọn tầng, tìm vòng sáng. Muốn nhanh thì phá tế đàn đang đỡ đòn cho nó.",
+ "noi_gap": "Sân boss vùng Hư Vô: đốt đủ bốn bệ lửa, tới lượt thì khối sáu màu ra sân",
+ "meo": "Thấy kính phủ thì dừng tay, hạt đỏ thì nhảy, hạt tím thì ngồi; rảnh tay thì đi phá bốn tế đàn."
+}

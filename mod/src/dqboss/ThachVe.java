@@ -170,10 +170,10 @@ final class ThachVe {
 	private static Chieu.Dien dot(Tran t, List<Vec3> c, Set<UUID> da) {
 		Chieu.Dien no = Mau.vongNo(t, c, 1.9, 24, TIM, x -> roi(t, x), p -> t.danh(p, 12, true), da);
 		Chieu.Dien bong = BoChieu.vatRoi(t, c, "amethyst_cluster", 1.9, Math.max(t.baoItNhat(), 24));
-		return i -> {
+		return Mau.coDut(i -> {
 			if (i == 0) t.nen(bong);
 			return no.tick(i);
-		};
+		}, no::dut);
 	}
 
 	/** Bốn chỗ rơi thành một hàng chắn trước mặt. */
@@ -190,11 +190,11 @@ final class ThachVe {
 		}
 		Chieu.Dien d = dot(t, c, new HashSet<>());
 		int bao = Math.max(t.baoItNhat(), 24);
-		return i -> {
+		return Mau.coDut(i -> {
 			if (i < bao && i % 5 == 0) for (int k = 0; k + 1 < dau.size(); k += 2)
 				Ve.duong(t.w, Ve.bui(TIM, 1.5), dau.get(k).add(0, 0.2, 0), dau.get(k + 1).add(0, 0.2, 0), 0.6);
 			return d.tick(i);
-		};
+		}, d::dut);
 	}
 
 	/** Rơi từ ngoài vào trong, cách nhau 6 tick; chỗ dưới chân rơi cuối. */
@@ -213,13 +213,13 @@ final class ThachVe {
 		List<Chieu.Dien> ds = new ArrayList<>();
 		for (List<Vec3> c : dot) {
 			Chieu.Dien d = dot(t, c, da);
-			ds.add(i -> {
+			ds.add(Mau.coDut(i -> {
 				if (i == 0) {
 					for (Vec3 v : c) Ve.vong(t.w, Ve.bui(0x7E57C2, 2), v, 1.9);
 					Ve.am(t.w, t.boss.position(), SoundEvents.AMETHYST_BLOCK_CHIME, 2, 0.8);
 				}
 				return d.tick(i);
-			});
+			}, d::dut));
 		}
 		return Mau.noi(ds, 6);
 	}

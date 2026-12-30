@@ -1,0 +1,13 @@
+{
+ "ma": "khe_nhin_mieng",
+ "ten": "Nhịn Miệng",
+ "kieu": "khe",
+ "mo_ta": "Giữa đợt không ăn uống được, trừ khi máu gần cạn. Ăn no và uống thuốc trong giờ nghỉ. Lợi: thắng trận được thêm 3 Đồng Ấn Cũ.",
+ "so": {
+  "duoi": 0.3
+ },
+ "loi": {
+  "qua": "dong_an",
+  "so": 3
+ }
+}

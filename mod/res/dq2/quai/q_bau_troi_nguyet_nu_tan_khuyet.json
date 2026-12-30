@@ -1,0 +1,18 @@
+{
+ "ma": "q_bau_troi_nguyet_nu_tan_khuyet",
+ "ten": "Người Canh Trăng Khuyết",
+ "loai": "tinh_anh",
+ "vung": "bau_troi",
+ "he": "quang",
+ "than": "illusioner",
+ "chi_so": {"mau": 77, "danh": 10, "danh_phep": true, "toc": 1.04, "co": 1.33},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 12, "hoi": 0.02}}, {"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}, {"ma": "manh_dem", "so": {"gay": 0.35, "toc": 0.15}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "2A3F66"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "3E5C8A"}},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Lưỡi Liềm Bạc", "Mảnh Nguyệt Thạch"],
+ "y_tuong": "Ban đêm nó đánh mạnh và nhanh hơn, và luôn giữ khoảng cách khi bạn áp sát. Nó không rời chỗ canh quá xa, nên hãy kéo nó ra khỏi chỗ đứng hoặc đánh vào lúc nó lùi.",
+ "diem_yeu": "Ban ngày nó không được tăng sức, nên đánh nó lúc trời sáng.",
+ "noi_gap": "Đài đá trên núi cao, đêm trăng khuyết"
+}

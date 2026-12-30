@@ -1,0 +1,39 @@
+{
+ "ma": "o03_6",
+ "ten": "Nhà Dài Ngai Tuyết",
+ "mat_bang": "o03",
+ "bien_the": 6,
+ "vung": "nui_bang",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "nha_dai",
+  "dai": 41,
+  "gian": 8,
+  "canh": 2
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nui_bang_soi_dong_tuyet",
+  "q_nui_bang_hiep_si_ngu_bang",
+  "q_nui_bang_tho_no_suong",
+  "q_nui_bang_don_bang"
+ ],
+ "viec": "Đánh lui đủ ba lượt quái đổ vào nhà dài, lượt cuối có con đầu đàn; hai cánh ngang có cửa để rút ra rồi quay vòng lại.",
+ "su": "Bàn tiệc dài còn nguyên đĩa thìa, một chiếc ghế bị xô đổ rồi để đó. Bếp giữa nhà nguội từ đêm người ta rót chén cuối mà vua không trở ra.",
+ "moc": {
+  "be": [
+   [19, 1, 17],
+   [19, 1, 30],
+   [19, 1, 10]
+  ],
+  "ruong": [
+   [19, 1, 1],
+   [2, 1, 22],
+   [36, 1, 16]
+  ],
+  "cua": [
+   [19, 1, 40]
+  ]
+ },
+ "kich_thuoc": [39, 21, 41]
+}

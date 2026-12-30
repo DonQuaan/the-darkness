@@ -1,0 +1,18 @@
+{
+ "ma": "q_nether_trung_hut_dem",
+ "ten": "Sâu Rỗng Lõi",
+ "loai": "thu_dich",
+ "vung": "nether",
+ "he": "tich",
+ "than": "endermite",
+ "chi_so": {"mau": 34, "danh": 6, "danh_phep": false, "toc": 1.04, "co": 0.9},
+ "net": [{"ma": "don_tho", "so": {"nhip": 180, "tam": 7}}, {"ma": "theo_dan", "so": {"ban_kinh": 8, "gay": 0.05}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vỏ Lõi", "Mùn Nấm"],
+ "y_tuong": "Sâu chui xuống đất rồi trồi lên cạnh người. Chúng đi thành đàn, con nào đứng gần nhau thì đánh thêm mạnh, nên đừng để cả đàn dồn về một chỗ.",
+ "diem_yeu": "Đàn tách xa nhau thì sức đánh tụt; đánh riêng từng con là dễ.",
+ "noi_gap": "Rừng xanh lệch, chỗ thảm rêu phập phồng."
+}

@@ -1,0 +1,16 @@
+{
+ "ma": "cong_thuc_ren_phai_tim_moi",
+ "cc": "CC-178",
+ "ten": "Công thức rèn phải tìm mới biết",
+ "nhom": "Tiến trình và danh hiệu",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcCongThucRenPhaiTimMoi",
+ "so": {
+  "ti_le": 0.25,
+  "chac": 4,
+  "tran_tim": 2,
+  "tran_ren": 3
+ },
+ "mo_ta": "Sáu công thức đồ phẩm cao giấu trong rương kho báu, mỗi công thức thuộc vài vùng. Ai tìm ra thì rèn được và truyền cho cả hội bằng một nút; trượt ba rương thì rương thứ tư chắc chắn có. Mỗi giờ chơi tìm tối đa hai công thức và rèn tối đa ba món.",
+ "cach_choi": "Mở rương kho báu chưa ai mở ở đúng vùng để lục công thức, xem trang trong Sổ Thắp Đêm để biết vùng nào còn thiếu, gom nguyên liệu rồi đứng cạnh bàn rèn bấm Rèn."
+}

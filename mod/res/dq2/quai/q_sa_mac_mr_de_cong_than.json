@@ -1,0 +1,18 @@
+{
+ "ma": "q_sa_mac_mr_de_cong_than",
+ "ten": "Dê Cõng Than Hồng",
+ "loai": "thu_dich",
+ "vung": "sa_mac",
+ "he": "tro",
+ "than": "goat",
+ "chi_so": {"mau": 30, "danh": 5, "danh_phep": false, "toc": 1.1, "co": 1.05},
+ "net": [{"ma": "lao_toi", "so": {"tam": 11, "luc": 1.3, "nhip": 110}}, {"ma": "de_vung", "so": {"ban_kinh": 1.6, "st": 3, "lau": 90}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Gùi Than Cháy Dở", "Móng Dê Sém"],
+ "y_tuong": "Than hồng rớt khỏi gùi thành từng đốm dọc đường nó đi. Vạch hạt chĩa vào mình thì bước ngang, húc hụt là nó đứng trơ. Áp vào đánh lúc ấy, nhưng ngó xuống chân kẻo đạp trúng than.",
+ "diem_yeu": "Đứng trước vách đá rồi né đi cho nó tông vào tường thì nó đứng trơ lâu gấp đôi.",
+ "noi_gap": "Sườn đồi đất đỏ lởm chởm đá."
+}

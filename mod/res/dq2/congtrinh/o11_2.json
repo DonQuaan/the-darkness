@@ -1,0 +1,41 @@
+{
+ "ma": "o11_2",
+ "ten": "Vòm Băng Bửa Đôi",
+ "mat_bang": "o11",
+ "bien_the": 2,
+ "vung": "nui_bang",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "tach",
+  "ban_kinh": 15,
+  "cao": 17,
+  "so_cua": 1,
+  "manh_vo": 8,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nui_bang_hiep_si_ngu_bang",
+  "q_nui_bang_cong_thap",
+  "q_nui_bang_soi_dong_tuyet",
+  "q_nui_bang_ke_ru_ngu"
+ ],
+ "viec": "Thắp đủ bốn bệ lửa trong khe giữa hai nửa vòm để gọi chủ tướng núi băng; nấp sau cột băng khi nó ra đòn xa.",
+ "su": "Hai nửa mái trượt lệch nhau, không còn khớp được nữa. Một nửa vẫn giữ chiếc rương của người thợ, nửa kia giữ ngọn đèn ông để lại trước khi đi tìm vữa.",
+ "moc": {
+  "be": [
+   [19, 1, 28],
+   [19, 1, 12],
+   [27, 1, 15],
+   [11, 1, 24]
+  ],
+  "ruong": [
+   [4, 1, 23],
+   [34, 1, 14]
+  ],
+  "cua": [
+   [19, 1, 39]
+  ]
+ },
+ "kich_thuoc": [39, 18, 40]
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_chu_su_06",
+ "ten": "Quyền Trượng Hoả Ấn",
+ "loai": "cay",
+ "vai": "chu_su",
+ "bac": 6,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "echo_shard",
+ "hinh": "enchantable_staffs:reinforced_gold_staff",
+ "danh": 16.8,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "vung_he", "so": {"ban_kinh": 2.955, "he": 0.243, "lau": 88, "hoi": 205}}],
+ "mo_ta": ["Trượng mang ấn lửa đỏ rực trên đầu. Đừng ngại niệm lâu; phép càng chín càng sâu."],
+ "nguon": {"lo_ren": "cay_chu_su_05"}
+}

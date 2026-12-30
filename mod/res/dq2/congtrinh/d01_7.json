@@ -1,0 +1,41 @@
+{
+ "ma": "d01_7",
+ "ten": "Ổ Bánh Răng Đá",
+ "mat_bang": "d01",
+ "bien_the": 7,
+ "vung": "co_may",
+ "kieu": "o_quai",
+ "tham_so": {
+  "so_do": "banh",
+  "vong": 3,
+  "tru": 12,
+  "do": [5],
+  "ban_kinh": 21,
+  "cao": 12,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_co_may_dinh_oc",
+  "q_co_may_nhen_thoi",
+  "q_co_may_moc_xich",
+  "q_co_may_tho_han"
+ ],
+ "viec": "Vượt ba vòng tường vào lõi, rồi dọn sạch ba lượt quái của cỗ máy; lượt cuối có con đầu đàn.",
+ "su": "Vòng ngoài còn nguyên răng, vòng trong đã mòn tới lõi. Một chiếc cờ lê bị kẹt ở khe tường và không ai quay lại lấy, từ đó trong lõi cứ có tiếng lạch cạch.",
+ "moc": {
+  "be": [
+   [23, 1, 27],
+   [20, 1, 21],
+   [26, 1, 21]
+  ],
+  "ruong": [
+   [5, 1, 23],
+   [23, 1, 5]
+  ],
+  "cua": [
+   [23, 1, 46]
+  ]
+ },
+ "kich_thuoc": [47, 20, 49]
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hoa_khi_su_11_a",
+ "ten": "Súng Loe Rạng Đông",
+ "loai": "cay",
+ "vai": "hoa_khi_su",
+ "bac": 11,
+ "nhanh": "a",
+ "he": "tro",
+ "nen": "crossbow",
+ "hinh": "weaponmod:blunderbuss",
+ "danh": 38.3,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "no_lan", "so": {"moi": 5, "he": 1.175, "ban_kinh": 3.761}}, {"ma": "vung_he", "so": {"ban_kinh": 3.409, "he": 0.311, "lau": 110, "hoi": 159}}],
+ "mo_ta": ["Miệng loe loé ánh bình minh. Trời sáng dần thì nhịp bắn nên chậm lại để nhắm kỹ."],
+ "nguon": {"lo_ren": "cay_hoa_khi_su_10_a"}
+}

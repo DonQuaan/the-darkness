@@ -1,0 +1,126 @@
+{
+ "ma": "nether_kim_lang",
+ "ten": "Kim Lăng Đại Soái",
+ "danh_hieu": "Kẻ Mua Cả Chiến Trường",
+ "hang": "A",
+ "vung": "nether",
+ "he": "quang",
+ "than": "piglin_brute",
+ "kieu": "BO",
+ "chi_so": {"mau": 2440, "giap": 12, "chem": 11, "chem_phep": false, "toc_do": 0.25, "co": 3.6, "so_gd": 3, "nghi": 58},
+ "nhip": "doi_pha",
+ "rgb": "FFC928",
+ "thanh": "YELLOW",
+ "mac": {
+  "HEAD": {"mon": "golden_helmet", "vien": ["redstone", "eye"]},
+  "CHEST": {"mon": "golden_chestplate", "vien": ["netherite", "silence"]},
+  "LEGS": {"mon": "golden_leggings", "vien": ["netherite", "rib"]},
+  "FEET": {"mon": "golden_boots"},
+  "MAINHAND": {"mon": "golden_sword"},
+  "OFFHAND": {"mon": "bell"}
+ },
+ "trang_suc": [
+  {"khoi": "gold_block", "lech": 2.4, "cao": -2.2, "co": 1.0},
+  {"khoi": "raw_gold_block", "lech": 2.4, "cao": -4.0, "co": 0.9},
+  {"khoi": "gilded_blackstone", "lech": 2.4, "cao": -2.2, "co": 1.0},
+  {"khoi": "gold_block", "lech": 2.4, "cao": -4.0, "co": 0.9},
+  {"khoi": "raw_gold_block", "lech": 2.4, "cao": -2.2, "co": 1.0},
+  {"khoi": "gilded_blackstone", "lech": 2.4, "cao": -4.0, "co": 0.9}
+ ],
+ "chieu": [
+  {
+   "ten": "Kim Đao Bổ",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"nhat": 1, "cua": 9},
+   "dau_hieu": "hắn bước sát tới, đao vàng giơ cao, vạch sáng dựng trước mặt; chuông reo là đao bổ xuống"
+  },
+  {
+   "ten": "Vãi Vàng",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"ban_kinh": 2.5, "them": 4, "xa": 11},
+   "bao": 28,
+   "dau_hieu": "hắn hất tay áo, vàng nóng rơi vào những vòng nhỏ rải khắp quanh chân bạn"
+  },
+  {
+   "ten": "Trả Giá",
+   "modun": "hau_quan",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"so": 2, "han": 160},
+   "dau_hieu": "hắn gõ búa đấu giá, món hàng sáng rơi xuống sân và một cái bệ sáng lên chờ người mang tới nộp"
+  },
+  {
+   "ten": "Húc Sập Sàn",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 14,
+   "so": {"lan": 1, "dai": 22, "rong": 2, "toc": 1.15},
+   "bao": 30,
+   "dau_hieu": "hắn hạ vai, gót giày vàng cào đất, một vệt sáng rộng kẻ sẵn đường hắn sắp húc"
+  },
+  {
+   "ten": "Thu Thuế",
+   "modun": "mam_hoi_mau",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 2, "mau": 12, "hoi": 0.005, "lau": 300},
+   "bao": 40,
+   "dau_hieu": "hắn xoè tay, mấy mầm thu thuế bé xíu mọc quanh hắn, đứng yên mà rút vàng theo tia sáng về túi hắn"
+  },
+  {
+   "ten": "Cân Công Tội",
+   "modun": "chiu_chung",
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "so": {"ban_kinh": 3.5, "nguoi": 2},
+   "bao": 60,
+   "dau_hieu": "một vòng trắng như đĩa cân hiện cách hắn vài bước, con số phía trên đếm người đã bước vào"
+  },
+  {
+   "ten": "Phá Giá",
+   "ghep": ["vong_no", "do_khien"],
+   "cach_tick": 24,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 13,
+   "dau_hieu": "vòng vàng nóng hiện dưới chân, vàng chưa nguội hắn đã áp sát giơ đao"
+  },
+  {
+   "ten": "Kim Tuyền",
+   "modun": "doi_o",
+   "gd": 3,
+   "di": false,
+   "st": 11,
+   "so": {"o": 4, "dot": 3, "sang": 0.3},
+   "bao": 40,
+   "dau_hieu": "vàng lỏng tràn ra sân thành từng ô, chỉ mấy ô xanh còn đứng được"
+  }
+ ],
+ "cach_pha": [{"ma": "du_tuong", "so": {"choang": 100}, "loi": "Đứng trước cột hay tường, đợi hắn húc rồi lách ngang. Hắn đâm sầm vào đó là choáng váng, tha hồ mà đánh!"}],
+ "luat_san": [{"ma": "xac_linh", "so": {"st": 0.012}}],
+ "loi": {
+  "ra_mat": [
+   "Bản soái định giá cả chiến trường. Các ngươi là phần cho không.",
+   "Đứng cho ngay để bản soái xem hàng. Ừ, rẻ hơn lời đồn.",
+   "Ai cũng có giá. Bản soái chỉ thích xem các ngươi tự hạ xuống bao nhiêu."
+  ],
+  "doi_pha": ["Lỗ rồi. Vậy thì thu thuế! Món nào còn đứng trên sàn, bản soái đánh thuế món ấy.", "Bản soái đổ cả kho xuống sân đây. Món hàng nào biết bơi trong vàng thì bơi đi."],
+  "thua": ["Quân bỏ bản soái vì hết vàng. Còn các ngươi ở lại vì chưa ai trả giá.", "Búa gõ rồi à? Lần đầu bản soái đứng ở phía bị bán."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Nỏ Kim Lăng",
+ "y_tuong": "Lãnh chúa piglin đánh trận bằng tiền, trông tiền mà đánh: vàng nóng thì tránh, hàng sáng thì mang đi nộp, mầm thu thuế thì đánh gãy, đĩa cân thì bước vào. Mảnh sáng rơi trên sàn nhặt được để đánh đau hơn, và cách làm hắn vỡ nợ là dụ hắn húc vào cột.",
+ "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì búa đấu giá gõ ba tiếng",
+ "meo": "Đứng trước cột hay tường mà đợi hắn húc rồi lách ngang, hắn đâm vào là choáng. Mảnh sáng trên sàn thì bước qua mà nhặt, đòn kế tiếp đau hơn."
+}

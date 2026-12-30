@@ -1,0 +1,18 @@
+{
+ "ma": "q_sa_mac_mr_bo_cap_mai_muoi",
+ "ten": "Bọ Cạp Mai Muối",
+ "loai": "thu_dich",
+ "vung": "sa_mac",
+ "he": "gai",
+ "than": "cave_spider",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": false, "toc": 0.95, "co": 1.35},
+ "net": [{"ma": "yeu_lung", "so": {"chiu": 0.1, "lung": 1.9}}, {"ma": "de_vung", "so": {"ban_kinh": 1.8, "st": 2, "lau": 70}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Ngòi Bọ Cạp", "Vảy Muối Kết"],
+ "y_tuong": "Mai trước cứng như đá muối, chém vào chỉ nghe chan chát. Chờ nó cắn trúng hoặc tự khựng lại rồi lách ra sau lưng; chưa kịp vòng thì chém ngang hông. Đừng đứng lên vũng nọc nó rải quanh chân.",
+ "diem_yeu": "Lúc khựng nó không xoay mình được, đòn vào lưng đau gần gấp đôi.",
+ "noi_gap": "Bãi muối nứt nẻ và chân các cồn cát."
+}

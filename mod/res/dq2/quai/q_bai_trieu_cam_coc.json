@@ -1,0 +1,18 @@
+{
+ "ma": "q_bai_trieu_cam_coc",
+ "ten": "Phu Cắm Cọc",
+ "loai": "thu_dich",
+ "vung": "bai_trieu",
+ "he": "gai",
+ "than": "zombie_villager",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": false, "toc": 1.04, "co": 1.14},
+ "net": [{"ma": "dung_tuong", "so": {"dai": 3, "lau": 100, "nhip": 200}}, {"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}],
+ "mac": {"CHEST": {"mon": "leather_chestplate", "nhuom": "8A6A3F"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Cọc Gỗ Lim", "Đinh Thuyền Rỉ"],
+ "y_tuong": "Nó cắm cọc nhọn bịt đường lui rồi mới cho đồng bọn ập vào, phải phá cọc mở lối hoặc hạ nó trước khi bị vây.",
+ "diem_yeu": "Không có vũ khí cận chiến, bị áp sát chỉ biết lùi.",
+ "noi_gap": "Ở các lối hẹp dẫn vào thành luỹ."
+}

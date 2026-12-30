@@ -1,0 +1,18 @@
+{
+ "ma": "q_bien_sau_mr_vong_niu_chan",
+ "ten": "Vong Đắm Níu Chân",
+ "loai": "thu_dich",
+ "vung": "bien_sau",
+ "he": "suong",
+ "than": "stray",
+ "chi_so": {"mau": 30, "danh": 6, "danh_phep": false, "toc": 0.98, "co": 1.06},
+ "net": [{"ma": "keo_gan", "so": {"tam": 13, "luc": 1.1, "nhip": 120}}, {"ma": "so_sang", "so": {"muc": 11, "chiu": 1.5}}],
+ "mac": {"CHEST": {"mon": "leather_chestplate", "nhuom": "2E3A87"}, "LEGS": {"mon": "leather_leggings", "nhuom": "1C2254"}, "MAINHAND": {"mon": "lead"}},
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Neo Con", "Vạt Áo Đóng Muối"],
+ "y_tuong": "Nó quăng dây lôi người đứng xa vào tận tay mình. Dây vừa căng thì nấp sau cột đá hoặc chạy khỏi tầm. Trước khi đánh, đặt đèn lồng quanh chỗ giao chiến: gặp sáng là nó yếu đi và lùi tìm bóng tối.",
+ "diem_yeu": "Sợ ánh đèn, đứng chỗ sáng thì chịu đòn nặng gấp rưỡi.",
+ "noi_gap": "Gờ đá tối sát vùng nước đen, ban đêm."
+}

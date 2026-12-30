@@ -1,0 +1,106 @@
+{
+ "ma": "sa_mac_mat_bao",
+ "ten": "Mắt Bão Đỏ",
+ "danh_hieu": "Cơn Gió Không Chịu Tắt",
+ "hang": "A",
+ "vung": "sa_mac",
+ "he": "loi",
+ "than": "breeze",
+ "kieu": "BO",
+ "chi_so": {"mau": 2470, "giap": 9, "chem": 10, "chem_phep": true, "toc_do": 0.32, "co": 2.2, "so_gd": 2, "nghi": 34},
+ "nhip": "don_dap",
+ "rgb": "E53935",
+ "thanh": "RED",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "red_sandstone", "lech": 1.5, "cao": -1.4, "co": 0.4},
+  {"khoi": "red_stained_glass", "lech": 1.5, "cao": -0.7, "co": 0.55},
+  {"khoi": "lightning_rod", "lech": 1.5, "cao": 0.1, "co": 0.8},
+  {"khoi": "red_sand", "lech": 1.5, "cao": -1.4, "co": 0.4},
+  {"khoi": "red_stained_glass", "lech": 1.5, "cao": -0.7, "co": 0.55},
+  {"khoi": "lightning_rod", "lech": 1.5, "cao": 0.1, "co": 0.8}
+ ],
+ "chieu": [
+  {
+   "ten": "Tường Gió",
+   "modun": "vanh_khuyen",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"trong": 4, "ngoai": 15},
+   "dau_hieu": "vành cát ngoài đặc lại, chỉ sát chân mắt bão là còn lặng"
+  },
+  {
+   "ten": "Lưỡi Gió",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 8,
+   "so": {"tam": 16, "toc": 0.75, "so": 2, "cach": 13},
+   "dau_hieu": "những vệt đỏ mỏng rít lên ngang tầm gối quanh nó"
+  },
+  {
+   "ten": "Cuốn Bổng",
+   "modun": "lan_troi",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"lan": 2, "ban_kinh": 2.8, "dan": 24},
+   "dau_hieu": "mắt bão tan vào cát, một xoáy vụn chạy đuổi theo dưới chân"
+  },
+  {
+   "ten": "Đá Cuốn",
+   "modun": "dan_duoi",
+   "gd": 2,
+   "di": true,
+   "st": 8,
+   "so": {"so": 3, "toc": 0.3, "song": 100},
+   "dau_hieu": "đá vụn bị nhấc khỏi nền, bay quanh một vòng rồi lao theo người"
+  },
+  {
+   "ten": "Bụi Mù",
+   "modun": "quay_mat",
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "so": {"goc": 55, "lau": 20},
+   "dau_hieu": "nó co mình lại, cát trắng loá dồn thành con mắt trên đầu"
+  },
+  {
+   "ten": "Đổi Tâm",
+   "modun": "xich_keo",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"so": 2, "mau": 2, "luc": 0.4, "lau": 60},
+   "dau_hieu": "mắt bão chớp sáng, kéo vệt gió nối tới những người đứng xa nhất"
+  },
+  {
+   "ten": "Tuyệt Chiêu Cát Xé",
+   "ghep": ["tia_thang", "lao"],
+   "cach_tick": 22,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "so": {},
+   "dau_hieu": "cát đỏ chẻ ra thành nhiều vệt, rồi cả cơn bão dồn mình về phía một người"
+  }
+ ],
+ "cach_pha": [{"ma": "du_tuong", "so": {"choang": 80}, "loi": "Đứng trước cột đá hay bức tường, đợi nó lao tới rồi né. Đâm vào đá thì gió đứt, nó choáng."}],
+ "luat_san": [{"ma": "gio_thoi", "so": {"nhip": 300, "luc": 0.03}}],
+ "loi": {
+  "ra_mat": [
+   "Đừng tìm ta trong gió. Gió chính là ta.",
+   "Ngươi đốt lửa để tìm ta à? Nhìn cho kỹ, trước khi cát vào mắt.",
+   "Cả hoang mạc đang xoay. Chỉ chỗ sát bên ta là yên, thử tới xem."
+  ],
+  "doi_pha": ["Cát đỏ đã bốc tới trời. Giờ ngươi còn thấy bàn chân mình không?"],
+  "thua": ["Lặng rồi. Cát sẽ nằm yên chỗ nó rơi.", "Ta thổi lâu quá. Không ngờ đứng yên lại nhẹ đến thế."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Lõi Gió Đỏ",
+ "y_tuong": "Cơn bão cát đỏ có mắt: gió đổi hướng đẩy người, tường gió bắt áp sát, lưỡi gió bắt nhảy, rồi nó tan xuống cát mà trồi lên. Dụ cho nó đâm vào cột đá thì cơn bão đứt hơi.",
+ "noi_gap": "Đốt đủ bốn bệ lửa ở sân boss vùng Sa Mạc; cơn gió đỏ thường cuộn về quanh cột đá",
+ "meo": "Tên bắn vào nó bị gió hất ngược, nên đứng trước cột đá chờ nó lao rồi né sát giây cuối; thấy tường gió thì chạy tới sát chân nó."
+}

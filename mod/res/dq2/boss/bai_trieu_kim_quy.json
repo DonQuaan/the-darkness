@@ -1,0 +1,124 @@
+{
+ "ma": "bai_trieu_kim_quy",
+ "ten": "Kim Quy Lão Tổ",
+ "danh_hieu": "Hòn Đảo Biết Đi",
+ "hang": "A",
+ "vung": "bai_trieu",
+ "he": "quang",
+ "than": "turtle",
+ "kieu": "BO",
+ "chi_so": {"mau": 2370, "giap": 14, "chem": 11, "chem_phep": true, "toc_do": 0.2, "co": 4.0, "so_gd": 3, "nghi": 72},
+ "nhip": "phong_thu",
+ "rgb": "D4B03A",
+ "thanh": "YELLOW",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "gold_block", "lech": 1.6, "cao": 0.3, "co": 1.1},
+  {"khoi": "oxidized_cut_copper", "lech": 1.0, "cao": 0.9, "co": 1.2},
+  {"khoi": "bell", "lech": 0.7, "cao": 1.6, "co": 1.0},
+  {"khoi": "oxidized_cut_copper", "lech": 1.0, "cao": 0.9, "co": 1.2},
+  {"khoi": "moss_block", "lech": 1.8, "cao": 0.1, "co": 1.2}
+ ],
+ "chieu": [
+  {
+   "ten": "Đầu Đảo Giáng",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"so": 8, "cach": 2.5, "ban_kinh": 2.5, "cach_tick": 2, "hang": 1},
+   "bao": 30,
+   "dau_hieu": "Lão rụt cổ rồi vươn ra, một chuỗi vòng vàng nối nhau chạy từ mai tới chỗ người bị nhắm"
+  },
+  {
+   "ten": "Vỗ Sóng",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"tam": 18, "toc": 0.6, "so": 1},
+   "bao": 40,
+   "dau_hieu": "Vòng sáng dưới chân lão khép dần rồi một vành sóng sát đất lan ra, nhảy là qua"
+  },
+  {
+   "ten": "Mai Khai Trận",
+   "modun": "doi_o",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"o": 5, "dot": 2, "sang": 0.5},
+   "dau_hieu": "Nền chia ô như mai rùa, vài ô sáng viền xanh, những ô còn lại ửng đỏ"
+  },
+  {
+   "ten": "Quy Tướng",
+   "modun": "he_khien",
+   "gd": 1,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "lau": 400},
+   "dau_hieu": "Mấy vòng trận mở quanh lão, hộ vệ cầm khiên hiện lên và che cho lão khỏi đòn đánh"
+  },
+  {
+   "ten": "Đảo Nghiêng",
+   "ghep": ["cuong_phong", "cao_thap"],
+   "cach_tick": 90,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "dau_hieu": "Gió ù lên lùa mây bụi về một phía, rồi vòng đỏ sát đất hay vòng tím ngang ngực hiện quanh lão"
+  },
+  {
+   "ten": "Đảo Lặn",
+   "modun": "mat_den",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"so": 4, "ban_kinh": 3.5, "lau": 160},
+   "bao": 70,
+   "dau_hieu": "Chuông đền ngân một hồi, mấy ngọn đèn bật lên quanh lão còn cả sân tối dần như đang chìm"
+  },
+  {
+   "ten": "Trăm Tên",
+   "modun": "ban_loat",
+   "gd": 2,
+   "di": false,
+   "st": 8,
+   "so": {"so": 9, "toc": 0.9, "dot": 3, "xoe": 90},
+   "bao": 36,
+   "dau_hieu": "Dây nỏ rít căng trên mai, ba loạt tên sáng nối nhau xoè rẻ quạt về phía người"
+  },
+  {
+   "ten": "Ngậm Gươm",
+   "modun": "vanh_khuyen",
+   "gd": 3,
+   "di": false,
+   "st": 11.5,
+   "so": {"trong": 6, "ngoai": 22},
+   "bao": 36,
+   "dau_hieu": "Lão há miệng nhả ánh gươm, một vành sáng rộng khắp sân hiện lên, chỉ sát dưới cằm là trống"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "can_du",
+   "so": {"so": 2, "giu": 40, "choang": 100},
+   "loi": "Khi hai ô cân hiện ra, đè cả hai cùng lúc thì đảo ghì lão lại. Thiếu người thì đi vào khối đe mà đẩy nó vào ô."
+  }
+ ],
+ "luat_san": [{"ma": "nuoc_dang", "so": {"cao": 2}}],
+ "loi": {
+  "ra_mat": [
+   "Lão phu từng cho vua mượn gươm. Các trò chỉ đáng một cái lắc đầu.",
+   "Vào lớp mà không lau chân. Lão phu ghi lỗi thứ nhất.",
+   "Giáo án này lão phu dùng ba nghìn năm, chưa trò nào chép hết trang đầu."
+  ],
+  "doi_pha": ["Bài dễ hết rồi. Mở cửa đền, sang phần khó: đứng cho vững khi đất không đứng yên.", "Tới câu cuối. Lão phu rút gươm, trò nào đứng xa thì tự chấm điểm cho mình."],
+  "thua": ["Nỏ đây, cầm lấy. Vua trước cũng cầm, rồi cũng đánh mất.", "Đỗ, nhưng đỗ vớt. Về ôn lại, lão phu lặn đây."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Nỏ Thần Kim Quy",
+ "y_tuong": "Con rùa già đội cả ngôi đền trên mai, đánh như một ông thầy khó tính ra đề: vỗ sóng, bày ô mai, tắt đèn, gọi hộ vệ. Cả đội phải chia nhau đè hai ô cân cho đảo ghì lão lại, thay vì chỉ dồn vào chém.",
+ "noi_gap": "Sân boss ở Bãi Triều thắp đủ bốn bệ lửa, hoặc lần manh mối boss ẩn Bãi Triều rồi mang lễ vật tới chỗ hẹn",
+ "meo": "Hai ô cân hiện ra thì chia nhau đè cho đủ (một mình thì đẩy khối đe vào một ô), và giữ sẵn một gò đá vì nước càng về sau càng sâu."
+}

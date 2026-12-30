@@ -1,0 +1,11 @@
+{
+ "ma": "huy_hoi",
+ "cc": "CC-158",
+ "ten": "Huy hội",
+ "nhom": "Đồng đội và hội nhóm",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcHuyHoi",
+ "so": { "moc": 100, "cap_toi_da": 8, "toi_da": 12, "suc_chua": 100, "moi_lan": 10, "tran_rut": 50, "tran_ha": 120, "tran_boss": 200, "diem_boss": 20, "diem_raid": 40 },
+ "mo_ta": "Lập hội có tên, màu, cờ và kho nguyên liệu chung (mỗi giờ chơi rút tối đa 50). Hạ quái, hạ boss và thắng raid đưa hội lên cấp, đứng gần đồng hội được nhiều điểm hơn; cấp càng cao kho chứa càng nhiều.",
+ "cach_choi": "Gõ /huyhoi <tên hội> để lập, mở trang Huy hội trong Sổ Thắp Đêm để mời bạn, gửi rút nguyên liệu, chọn màu và cờ. Đi săn cùng nhau để hội lên cấp."
+}

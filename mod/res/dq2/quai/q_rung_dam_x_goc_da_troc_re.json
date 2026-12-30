@@ -1,0 +1,21 @@
+{
+ "ma": "q_rung_dam_x_goc_da_troc_re",
+ "ten": "Gốc Đa Trốc Rễ",
+ "loai": "tinh_anh",
+ "vung": "rung_dam",
+ "he": "gai",
+ "than": "iron_golem",
+ "chi_so": {"mau": 96, "danh": 10, "danh_phep": false, "toc": 0.85, "co": 1.05},
+ "net": [
+  {"ma": "yeu_lung", "so": {"chiu": 0.2, "lung": 1.7}},
+  {"ma": "lao_toi", "so": {"tam": 10, "luc": 1.0, "nhip": 130}},
+  {"ma": "de_vung", "so": {"ban_kinh": 2.5, "st": 2, "lau": 80}}
+ ],
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Lõi Đa Già", "Chùm Rễ Phụ"],
+ "y_tuong": "Mặt trước là gỗ đặc gần như không xước, người chơi phải né ngang cho nó lao qua rồi đánh vào lưng, đồng thời tránh giẫm vệt bùn nó cày lên.",
+ "diem_yeu": "Lưng rỗng ăn đòn rất đau; đi hai người thì một người giữ mặt trước.",
+ "noi_gap": "Gò đất cao có cây cổ thụ."
+}

@@ -1,0 +1,77 @@
+{
+ "ma": "nui_bang_tim_lanh",
+ "ten": "Hộ Pháp Tim Lạnh",
+ "danh_hieu": "Kẻ Đứng Gác Cổng Đền",
+ "hang": "B",
+ "vung": "nui_bang",
+ "he": "suong",
+ "than": "iron_golem",
+ "kieu": "BO",
+ "chi_so": {"mau": 1000, "giap": 14, "chem": 10, "chem_phep": false, "toc_do": 0.22, "co": 1.8, "so_gd": 2, "nghi": 74},
+ "nhip": "cham_nang",
+ "rgb": "B3E5FC",
+ "thanh": "WHITE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "blue_ice", "lech": 0.95, "cao": 0.35, "co": 0.45},
+  {"khoi": "soul_lantern", "lech": 0.75, "cao": -0.05, "co": 0.5},
+  {"khoi": "snow_block", "lech": 1.0, "cao": 0.55, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Quả Đấm Băng",
+   "modun": "song_khep",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"tam": 14, "toc": 0.4},
+   "bao": 36,
+   "dau_hieu": "Cánh tay kéo lê đóng băng nhọn, vành băng hiện ở rìa sân"
+  },
+  {
+   "ten": "Xích Đóng Lò",
+   "modun": "xich_keo",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"so": 1, "mau": 3, "luc": 0.3, "lau": 90},
+   "dau_hieu": "Nó rít khí lạnh từ lồng ngực, sợi xích băng vươn về người đứng xa"
+  },
+  {
+   "ten": "Vòng Sương Giáp",
+   "modun": "vung",
+   "gd": 1,
+   "di": true,
+   "st": 3,
+   "so": {"ban_kinh": 3, "lau": 140, "so": 2},
+   "dau_hieu": "Sương trắng xoay quanh thân ngày một đặc rồi đọng xuống sàn"
+  },
+  {"ten": "Gọi Lính Giá Băng", "modun": "goi_linh", "gd": 2, "di": false, "st": 0, "so": {"so": 2, "song": 600}, "dau_hieu": "Vài vòng sáng hiện trên tuyết quanh nó, quái núi băng sắp trồi lên từ đó"},
+  {
+   "ten": "Ép Ngực",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"trong": 4, "ngoai": 16},
+   "bao": 40,
+   "dau_hieu": "Nó dang tay, gai băng chĩa ra phía xa, quanh chân vẫn trống"
+  }
+ ],
+ "cach_pha": [{"ma": "nen_tat", "so": {"so": 4, "han": 260, "choang": 90}, "loi": "Nó thổi tắt nến sưởi. Đánh hay bấm vào nến, thắp đủ bốn ngọn trước khi hết giờ!"}],
+ "luat_san": [{"ma": "den_giu_sang", "so": {"so": 4, "ban_kinh": 3}}],
+ "loi": {
+  "ra_mat": [
+   "Kẻ mang lửa không được qua cổng này.",
+   "Ta đứng đây từ khi ngôi đền còn tiếng chuông. Chưa ai bảo ta được nghỉ.",
+   "Lùi lại. Trong ngực ta không còn gì ấm để thương xót ngươi."
+  ],
+  "doi_pha": ["Lớp băng thứ nhất đã nứt. Cổng vẫn đóng."],
+  "thua": ["Ấm... đã lâu lắm ta mới lại thấy ấm.", "Cổng này... giao cho ngươi. Nhớ giữ cho đèn đừng tắt."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Lõi Tim Băng",
+ "y_tuong": "Người gác cổng bằng băng đứng giữa những ngọn đèn giữ ấm. Mỗi lần sang giai đoạn mất một đèn, còn nến sưởi thì bị nó thổi tắt và phải thắp lại đủ để giáp băng nứt ra.",
+ "noi_gap": "Sân boss vùng Núi Băng trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đứng cạnh đèn cho đỡ đau. Khi nó dang tay thì chạy sát vào chân, khi nến tắt thì chia nhau thắp lại."
+}

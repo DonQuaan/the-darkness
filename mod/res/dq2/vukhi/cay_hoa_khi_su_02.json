@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hoa_khi_su_02",
+ "ten": "Hoả Mai Than Hồng",
+ "loai": "cay",
+ "vai": "hoa_khi_su",
+ "bac": 2,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "crossbow",
+ "hinh": "weaponmod:flintlock",
+ "danh": 10.4,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "no_lan", "so": {"moi": 8, "he": 0.725, "ban_kinh": 2.739}}],
+ "mo_ta": ["Nòng còn đỏ hơi than. Nạp đạn đều tay, nhịp bắn đều thì tiếng nổ đuổi theo nhau."],
+ "nguon": {"lo_ren": "cay_hoa_khi_su_01"}
+}

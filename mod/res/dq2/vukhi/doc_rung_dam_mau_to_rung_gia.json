@@ -1,0 +1,18 @@
+{
+ "ma": "doc_rung_dam_mau_to_rung_gia",
+ "ten": "Trâm Tơ Ba Nọc",
+ "loai": "doc",
+ "vai": "te_tu",
+ "bac": 7,
+ "nhanh": "",
+ "he": "gai",
+ "nen": "golden_sword",
+ "hinh": "",
+ "danh": 16.2,
+ "toc": 1.4,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "gai_chong", "so": {"chong": 4, "he": 0.1, "lau": 80}}, {"ma": "dau_an", "so": {"chong": 3, "he": 0.9}}],
+ "mo_ta": ["Ba nhát thì nọc bùng, nên chọn đúng một con mà chích cho đủ.", "Bỏ dở giữa chừng là tơ độc nhạt dần và phải chích lại."],
+ "nguon": {"boss": "rung_dam_mau_to_rung_gia"}
+}

@@ -1,0 +1,68 @@
+{
+ "ma": "nether_tuong_bazan",
+ "ten": "Cự Tượng Bazan",
+ "danh_hieu": "Kẻ Ấn Phím Đá",
+ "hang": "B",
+ "vung": "nether",
+ "he": "gai",
+ "than": "iron_golem",
+ "kieu": "BO",
+ "chi_so": {"mau": 1160, "giap": 11, "chem": 10, "chem_phep": false, "toc_do": 0.22, "co": 1.9, "so_gd": 2, "nghi": 76},
+ "nhip": "cham_nang",
+ "rgb": "A1887F",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "polished_basalt", "lech": 0.95, "cao": 0.55, "co": 0.55},
+  {"khoi": "basalt", "lech": 0.95, "cao": 0.1, "co": 0.45},
+  {"khoi": "magma_block", "lech": 0.7, "cao": -0.3, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Dậm Phím",
+   "modun": "cao_thap",
+   "gd": 1,
+   "di": true,
+   "st": 5.5,
+   "bao": 40,
+   "so": {"dot": 2, "cao": 1.2},
+   "dau_hieu": "bàn chân đá nhấc lên, hạt đỏ sát đất hoặc tím ngang ngực"
+  },
+  {"ten": "Đấm Nghiêng", "modun": "do_khien", "gd": 1, "di": false, "st": 12.5, "so": {"nhat": 1, "cua": 12}, "dau_hieu": "vai phải hạ xuống, đá vụn rơi theo"},
+  {"ten": "Quét Tay Đá", "modun": "song", "gd": 1, "di": false, "st": 9.0, "so": {"tam": 15, "toc": 0.45}, "dau_hieu": "cả cánh tay áp sát mặt sàn"},
+  {
+   "ten": "Dung Nham Trào Kẽ",
+   "modun": "hang_no",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"so": 8, "cach": 2.5, "hang": 3, "cach_tick": 5},
+   "dau_hieu": "những kẽ nứt đỏ dần chạy từ chân nó ra"
+  },
+  {
+   "ten": "Đá Nặn Đốm Lửa",
+   "modun": "moc_no",
+   "gd": 2,
+   "di": true,
+   "st": 6.5,
+   "so": {"so": 3, "ban_kinh": 4, "han": 90},
+   "dau_hieu": "nó bóp nắm tay, than rơi qua kẽ ngón"
+  }
+ ],
+ "cach_pha": [{"ma": "du_tuong", "so": {"choang": 100}, "loi": "Đứng trước cột đá và dụ cú húc của nó đâm vào cột. Mặt nó nứt là đánh dồn!"}],
+ "luat_san": [{"ma": "hai_tang", "so": {"cao": 3, "be": 4}}],
+ "loi": {
+  "ra_mat": [
+   "(Một cột bazan lún xuống. Ở phía bên kia, một cái bóng khổng lồ trồi lên.)",
+   "Đá lún thì đá trồi. Ta đếm nhịp ấy đã lâu lắm rồi.",
+   "Kẻ nhỏ bé, muốn nhìn vào mặt ta thì phải leo lên."
+  ],
+  "doi_pha": ["Vết nứt này mở đường cho dung nham. Đừng đứng trên kẽ của ta."],
+  "thua": ["Ta đã ấn sai phím... chính mặt ta lún xuống.", "Cột cuối cùng bằng phẳng rồi. Hết nhịp để đếm."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Khối Bazan Khắc Chữ",
+ "y_tuong": "Tượng đá dậm xuống như ấn phím, sàn có hai tầng nối nhau bằng bệ phóng. Người chơi phóng lên mảng đá ngang mặt nó để tránh cú dậm, rồi xuống dụ nó húc vào cột cho nứt mặt.",
+ "noi_gap": "Sân boss vùng Hoả Ngục trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Bước vào vòng hạt dưới đất để phóng lên tầng trên; nứt mặt nó bằng cách dụ cú húc vào cột đá."
+}

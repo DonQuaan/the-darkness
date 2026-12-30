@@ -1,0 +1,41 @@
+{
+ "ma": "o11_6",
+ "ten": "Vòm Lò Năm Buồng",
+ "mat_bang": "o11",
+ "bien_the": 6,
+ "vung": "co_may",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "chum",
+  "ban_kinh": 11,
+  "cao": 14,
+  "so_cua": 3,
+  "manh_vo": 4,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_co_may_tho_han",
+  "q_co_may_khoan_ngam",
+  "q_co_may_nhen_thoi",
+  "q_co_may_den_canh_dem"
+ ],
+ "viec": "Chặn ba lượt quái ở lõi lò; quái tràn từ bốn buồng phụ nên quay lưng vào tường đổ, lượt cuối có tinh anh.",
+ "su": "Bốn buồng con còn nguyên ống khói, chỉ buồng giữa sạt một góc. Lưới đồng dưới chân vẫn ấm, hẳn mẻ cuối cùng chưa ai kịp lấy ra.",
+ "moc": {
+  "be": [
+   [23, 1, 17],
+   [28, 1, 25],
+   [18, 1, 25]
+  ],
+  "ruong": [
+   [22, 1, 3],
+   [4, 1, 21],
+   [42, 1, 23]
+  ],
+  "cua": [
+   [23, 1, 45]
+  ]
+ },
+ "kich_thuoc": [47, 18, 46]
+}

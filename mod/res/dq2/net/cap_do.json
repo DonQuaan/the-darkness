@@ -1,0 +1,18 @@
+{
+ "ma": "cap_do",
+ "ten": "cắp đồ rồi chạy",
+ "lop": "dq2quai.NetCapDo",
+ "so": {
+  "so": {
+   "mac": 2.0,
+   "tu": 1.0,
+   "den": 5.0
+  },
+  "toc": {
+   "mac": 0.35,
+   "tu": 0.2,
+   "den": 0.5
+  }
+ },
+ "mo_ta": "Đánh trúng thì lấy nguyên liệu 2.0 rồi chạy; hạ nó trả lại gấp đôi."
+}

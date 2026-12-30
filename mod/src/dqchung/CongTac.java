@@ -8,6 +8,9 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -21,7 +24,8 @@ import net.minecraft.world.level.storage.LevelResource;
 
 /** Công tắc từng mục, lưu world/quantri/congtac.json. Tắt là trở về hành vi cũ, không xoá dữ liệu. */
 public final class CongTac {
-	static final List<String> KHOA = List.of("g1.the", "g1.ru", "g2", "g2.bay", "g3", "g3.danhtiep", "g3.bosssang", "g4.nha", "g4.quaylai", "g4.naptruoc",
+	/** Khoá khai sẵn trong mã. */
+	private static final List<String> KHOA_GOC = List.of("g1.the", "g1.ru", "g2", "g2.bay", "g3", "g3.danhtiep", "g3.bosssang", "g4.nha", "g4.quaylai", "g4.naptruoc",
 		"g5.veinminer", "g5.may", "g5.van", "g5.itquai", "g7", "g8", "g8.tui", "g9", "g10", "g10.gopchung",
 		"g11.loc", "g12", "discord", "toiuu", "toiuu.nhipchunk", "toiuu.khuon", "toiuu.phong", "sodo", "khoaten", "tencongtrinh", "skin", "rune", "bandomo", "napthem", "suattai", "thoiquen", "anhdem", "boss15", "boss15.vang", "boss15.khung", "boss15.loi", "boss15.choang", "boss15.ngaunhien", "boss15.pha",
 		"khu", "khu.quai", "khu.phuc", "linh", "linh.satthuong", "linh.chieu",
@@ -39,11 +43,34 @@ public final class CongTac {
 	private static final Set<String> BAT_SAN = Set.of("g1.the", "g1.ru", "g2", "g2.bay", "g3", "g3.danhtiep", "g3.bosssang", "g4.nha", "g4.quaylai", "g4.naptruoc",
 		"g5.veinminer", "g5.may", "g5.van", "g5.itquai", "g7", "g8", "g8.tui", "g9", "g10", "g10.gopchung",
 		"g11.loc", "g12", "discord", "toiuu", "sodo", "tencongtrinh", "skin", "rune", "congthuc", "gioihanlenh");
+	/** Khoá khai sẵn cộng khoá do dữ liệu 2.0 khai (khai); thay cả tập mỗi lần thêm. */
+	static volatile Set<String> KHOA = Collections.unmodifiableSet(new LinkedHashSet<>(KHOA_GOC));
+
 	/** Thay cả bảng mỗi lần đổi nên đọc được từ mọi luồng. */
 	private static volatile Map<String, Boolean> so = Map.of();
 	private static Path tep;
 
 	private CongTac() {}
+
+	/** Khai thêm khoá (mặc định TẮT). Chỉ gọi lúc khởi động, trước khi dựng cây lệnh; ngoài dq2nen.Khoi2 không ai gọi. */
+	public static synchronized void khai(Collection<String> them) {
+		Set<String> m = new LinkedHashSet<>(KHOA);
+		for (String k : them) {
+			if (!k.matches("[a-z0-9_]+(\\.[a-z0-9_]+)*")) throw new IllegalArgumentException("khoa cong tac sai dang: " + k);
+			m.add(k);
+		}
+		KHOA = Collections.unmodifiableSet(m);
+	}
+
+	/** Khoá này có được khai không. */
+	public static boolean coKhoa(String k) {
+		return KHOA.contains(k);
+	}
+
+	/** Số khoá đang khai, để trang quản trị so xem có sót mục nào. */
+	public static int soKhoa() {
+		return KHOA.size();
+	}
 
 	/** Trạng thái khi chưa ai đặt. Khoá không khai trong KHOA (khoá con chưa khai, khoá của bài thử) giữ cách cũ: bật. */
 	static boolean macDinh(String k) {

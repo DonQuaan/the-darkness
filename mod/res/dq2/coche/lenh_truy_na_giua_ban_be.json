@@ -1,0 +1,18 @@
+{
+ "ma": "lenh_truy_na_giua_ban_be",
+ "cc": "CC-140",
+ "ten": "Lệnh truy nã giữa bạn bè",
+ "nhom": "Kinh tế và giao thương",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcLenhTruyNaGiuaBanBe",
+ "so": {
+  "muc1": 16,
+  "muc2": 48,
+  "muc3": 96,
+  "toi_da": 3,
+  "treo_gio": 4,
+  "san_gio": 5
+ },
+ "mo_ta": "Quái hạ bạn thì bạn treo Tro Canh lên đầu chính con đó. Người khác hạ hộ sẽ nhận thù lao, bạn tự hạ hoặc rút lệnh thì được hoàn đủ.",
+ "cach_choi": "Có từ 16 Tro Canh mà bị quái hạ thì mở trang Lệnh truy nã trong Sổ và chọn mức treo. Bạn bè xem khoảng cách, hướng đi trên cùng trang rồi tìm con mang tên để hạ. Muốn thôi thì bấm Rút lại. Con nào treo được thì có tin nhắn ngay lúc bạn chết. Creeper, boss, quái từ lồng sinh, quái được gọi ra, quái trong công trình hay trận raid thì không treo được."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_sa_mac_x_tuong_cuop",
+ "ten": "Tướng Cướp Cồn Đỏ",
+ "loai": "tinh_anh",
+ "vung": "sa_mac",
+ "he": "huyet",
+ "than": "vindicator",
+ "chi_so": {"mau": 80, "danh": 9, "danh_phep": false, "toc": 1.1, "co": 1.2},
+ "net": [{"ma": "lao_toi", "so": {"tam": 11, "luc": 1.3, "nhip": 100}}, {"ma": "day_lui", "so": {"luc": 1.2, "nhip": 100}}, {"ma": "manh_dem", "so": {"gay": 0.3, "toc": 0.1}}],
+ "mac": {"CHEST": {"mon": "leather_chestplate", "nhuom": "A83A24"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "trang_su": 1},
+ "chien_loi_pham": ["Khăn Đỏ Bạc Màu", "Còi Cướp"],
+ "y_tuong": "Hắn khựng lại lấy đà rồi lao tới hất người văng đi, người chơi phải né sang ngang, tránh mép vực và nên đấu lúc trời còn sáng.",
+ "diem_yeu": "Cú lao đi thẳng nên bước ngang là trượt; ban ngày hắn đánh nhẹ và chậm hơn.",
+ "noi_gap": "Trại cướp cũ sau các gò đất đỏ."
+}

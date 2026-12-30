@@ -1,0 +1,18 @@
+{
+ "ma": "q_san_chuong_x_cau_liem",
+ "ten": "Lính Quăng Câu Liêm",
+ "loai": "thu_dich",
+ "vung": "san_chuong",
+ "he": "trieu",
+ "than": "drowned",
+ "chi_so": {"mau": 30, "danh": 6, "danh_phep": false, "toc": 0.95, "co": 1.02},
+ "net": [{"ma": "keo_gan", "so": {"tam": 11, "luc": 0.9, "nhip": 130}}, {"ma": "giap_truoc", "so": {"chiu": 0.3, "goc": 60}}],
+ "mac": {"HEAD": {"mon": "chainmail_helmet"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Câu Liêm Gỉ", "Vảy Giáp Mục"],
+ "y_tuong": "Đứng xa bắn nó sẽ bị móc kéo tuột về trước mặt giáp, hãy để nó kéo rồi lách ngay sang hông mà chém thay vì đứng đối đầu.",
+ "diem_yeu": "Giáp chỉ dày phía trước; hai bên hông và sau lưng chịu đủ đòn.",
+ "noi_gap": "Hàng quân phía sau cổng Sân Chuông."
+}

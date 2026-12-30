@@ -1,0 +1,18 @@
+{
+ "ma": "q_bien_sau_gau_troi_bang",
+ "ten": "Gấu Trắng Trôi Băng",
+ "loai": "thu_dich",
+ "vung": "bien_sau",
+ "he": "suong",
+ "than": "polar_bear",
+ "chi_so": {"mau": 34, "danh": 6, "danh_phep": false, "toc": 1.04, "co": 0.9},
+ "net": [{"ma": "nhay_cao", "so": {}}, {"ma": "day_lui", "so": {"luc": 1.2}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Da Dày Chống Lạnh", "Mỡ Đèn"],
+ "y_tuong": "Nó nhảy cao rồi giậm xuống mép băng, cú đánh hất người lùi về phía sau và dễ đẩy người xuống nước. Hãy đứng lùi vào giữa băng, xa mép.",
+ "diem_yeu": "Lúc khựng lấy đà trước cú hất nó đứng yên, lùi ra hoặc giơ khiên là thoát.",
+ "noi_gap": "Bãi đá và băng trôi ven biển lạnh."
+}

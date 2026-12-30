@@ -1,0 +1,85 @@
+{
+ "ma": "phe_tich_phu_huyet",
+ "ten": "Phu Đào Huyệt",
+ "danh_hieu": "Kẻ Đo Đất Cho Người Sống",
+ "hang": "B",
+ "vung": "phe_tich",
+ "he": "gai",
+ "than": "husk",
+ "kieu": "BO",
+ "chi_so": {"mau": 1190, "giap": 8, "chem": 9, "chem_phep": false, "toc_do": 0.27, "co": 1.55, "so_gd": 2, "nghi": 78},
+ "nhip": "cham_nang",
+ "rgb": "A1887F",
+ "thanh": "GREEN",
+ "mac": {
+  "HEAD": {"mon": "leather_helmet", "nhuom": "5D4037"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "A1887F"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "4E342E"},
+  "MAINHAND": {"mon": "iron_shovel"}
+ },
+ "trang_suc": [
+  {"khoi": "coarse_dirt", "lech": 1.0, "cao": -0.4, "co": 0.42},
+  {"khoi": "mossy_cobblestone", "lech": 1.0, "cao": 0.1, "co": 0.36},
+  {"khoi": "lantern", "lech": 0.8, "cao": -0.2, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Xẻng Bổ Huyệt",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 13,
+   "so": {"nhat": 2, "cua": 8},
+   "dau_hieu": "xẻng giơ qua vai, lưỡi sắt kêu keng hai lần",
+   "bao": 34
+  },
+  {
+   "ten": "Hất Đất",
+   "modun": "an_toan",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 2, "ban_kinh": 2.3},
+   "dau_hieu": "nó cắm xẻng sâu, chùng gối, chỉ vài vòng sáng tránh được đất vùi"
+  },
+  {
+   "ten": "Sụt Nền",
+   "modun": "vung",
+   "gd": 1,
+   "di": true,
+   "st": 3,
+   "so": {"ban_kinh": 3, "lau": 160, "nhip": 10, "so": 1},
+   "dau_hieu": "mặt đất dưới chân rạn ra, lún xuống và ở lại đó"
+  },
+  {
+   "ten": "Lấp Huyệt",
+   "modun": "trong_luc",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"ban_kinh": 4.5, "lau": 70, "nang": 0},
+   "dau_hieu": "đất trên các ụ chảy về, ô dưới chân sẫm lại nặng trĩu"
+  },
+  {
+   "ten": "Đo Thân",
+   "modun": "lan_troi",
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "so": {"lan": 2, "ban_kinh": 2.8, "dan": 36},
+   "dau_hieu": "sợi dây đo chui xuống đất, vệt vụn bò theo chân một người"
+  }
+ ],
+ "cach_pha": [{"ma": "du_tuong", "so": {"choang": 100}, "loi": "Đứng sau cột đá hay vách cao, né khi nó húc thẳng theo vệt sáng cho nó đâm sầm vào đá."}],
+ "luat_san": [{"ma": "o_co", "so": {"o": 4, "nhip": 260}}],
+ "loi": {
+  "ra_mat": ["Đứng yên để ta đo. Sai một gang là chật.", "Người sống hay quên đặt chỗ trước. Ta lo giúp.", "Vai rộng gang rưỡi, cao chừng tám gang. Đất chỗ này mềm, được."],
+  "doi_pha": ["Huyệt đào xong rồi mà khách cứ chạy. Để ta lấp dần vậy."],
+  "thua": ["Huyệt này... hoá ra vừa ta.", "Đắp cho ta nắm đất thôi, đừng đo, ta biết cỡ mình rồi."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Xẻng Gỗ Mun",
+ "y_tuong": "Ông đào huyệt cẩn thận: đo, đào, vùi. Sân chia ô đã đo, đất lún ở lại, và ông hay cắm đầu húc nên cột đá, vách cao thành cái bẫy cho chính ông.",
+ "noi_gap": "Sân boss vùng Phế Tích trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đứng sau cột đá hay vách cao rồi bước tránh khi nó húc thẳng: nó đâm vào đá và choáng."
+}

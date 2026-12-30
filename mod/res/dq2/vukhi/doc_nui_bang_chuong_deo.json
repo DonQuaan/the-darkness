@@ -1,0 +1,18 @@
+{
+ "ma": "doc_nui_bang_chuong_deo",
+ "ten": "Chuỳ Lưỡi Chuông Đồng Lạnh",
+ "loai": "doc",
+ "vai": "trong_tran",
+ "bac": 8,
+ "nhanh": "",
+ "he": "loi",
+ "nen": "mace",
+ "hinh": "",
+ "danh": 25.6,
+ "toc": 1.0,
+ "tam": 0.0,
+ "giap": 2,
+ "dong": [{"ma": "dung_nhip", "so": {"nhip": 20, "cua": 4, "cong": 0.1, "toi_da": 5}}, {"ma": "no_lan", "so": {"moi": 8, "he": 0.9, "ban_kinh": 3.5}}],
+ "mo_ta": ["Gõ đều mỗi giây một tiếng thì chuông càng ngân, nhát sau mạnh hơn nhát trước.", "Tiếng thứ tám làm tuyết trên vách dội xuống quanh mục tiêu. Đánh vội là mất nhịp."],
+ "nguon": {"boss": "nui_bang_chuong_deo"}
+}

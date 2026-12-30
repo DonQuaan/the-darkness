@@ -1,0 +1,18 @@
+{
+ "ma": "q_rung_dam_bong_treo_canh",
+ "ten": "Bóng Treo Cành",
+ "loai": "thu_dich",
+ "vung": "rung_dam",
+ "he": "tich",
+ "than": "cave_spider",
+ "chi_so": {"mau": 34, "danh": 6, "danh_phep": false, "toc": 1.11, "co": 1.06},
+ "net": [{"ma": "rinh_sau", "so": {"gay": 0.8, "tam": 12}}, {"ma": "tang_hinh", "so": {"lau": 60, "nhip": 200}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Tơ Bóng Đêm"],
+ "y_tuong": "Nghe tiếng lá xào xạc sau lưng thì quay lại ngay hoặc đứng tựa thân cây, đừng để nó kịp chọn chỗ nhảy xuống.",
+ "diem_yeu": "Đánh trúng là nó hiện hình, còn bạn nhìn về phía nó thì nó không áp tới.",
+ "noi_gap": "Dưới tán kín của rừng tối, ban đêm."
+}

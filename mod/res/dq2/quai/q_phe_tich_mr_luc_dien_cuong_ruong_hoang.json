@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_mr_luc_dien_cuong_ruong_hoang",
+ "ten": "Lực Điền Cuồng Ruộng Hoang",
+ "loai": "thu_dich",
+ "vung": "phe_tich",
+ "he": "tro",
+ "than": "zombie",
+ "chi_so": {"mau": 34, "danh": 6, "danh_phep": false, "toc": 0.94, "co": 1.15},
+ "net": [{"ma": "manh_dem", "so": {"gay": 0.5, "toc": 0.3}}, {"ma": "lao_toi", "so": {"tam": 12, "luc": 1.25, "nhip": 80}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "D9B44A"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "8C3B2A"}, "MAINHAND": {"mon": "iron_hoe"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lưỡi Cuốc Quằn", "Nón Lá Rách"],
+ "y_tuong": "Hắn gầm lấy đà, vạch một đường hạt trên đất rồi húc thẳng theo đúng đường ấy, trời tối thì vừa nhanh vừa đau hơn hẳn. Chờ đường vạch hiện ra rồi bước sang ngang; khéo hơn thì đứng trước mảng tường đổ cho hắn lao đầu vào.",
+ "diem_yeu": "Lao hụt xong hắn đứng trơ một giây, còn đâm vào tường thì trơ tới hai giây.",
+ "noi_gap": "Thửa ruộng bỏ hoang cạnh tường đổ."
+}

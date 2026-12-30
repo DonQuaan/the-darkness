@@ -1,0 +1,18 @@
+{
+ "ma": "cay_phong_an_su_09_a",
+ "ten": "Xích Chuỳ Tinh Hoả",
+ "loai": "cay",
+ "vai": "phong_an_su",
+ "bac": 9,
+ "nhanh": "a",
+ "he": "tich",
+ "nen": "mace",
+ "hinh": "weaponmod:flail.diamond",
+ "danh": 41.6,
+ "toc": 0.7,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dong_cung", "so": {"moi": 6, "lau": 38}}, {"ma": "ghi_no", "so": {"phan": 0.365, "lau": 121, "hoi": 304}}],
+ "mo_ta": ["Chuỳ kim cương đập xuống như sao rơi, xích rít theo sau. Nện đủ nhát vào một con thì nó đứng sững."],
+ "nguon": {"lo_ren": "cay_phong_an_su_08_a"}
+}

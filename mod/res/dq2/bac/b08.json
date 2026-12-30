@@ -1,0 +1,20 @@
+{
+ "ma": "b08",
+ "so": 8,
+ "ten": "Lửa Cổ",
+ "gay": 1.6,
+ "thu": 1.38,
+ "mo": "tuyệt kỹ đủ sức",
+ "gia": {
+  "tro_canh": 870,
+  "dong_an": 38,
+  "than_hon": 29,
+  "trang_su": 48,
+  "manh_thien_dang": 15
+ },
+ "dieu_kien": {
+  "vat_chung": 7,
+  "boss_hang": "A"
+ },
+ "mo_ta": "Lửa cổ thức dậy khi bạn đã đi đủ xa: tuyệt kỹ giờ đánh trọn vẹn."
+}

@@ -1,0 +1,17 @@
+{
+ "ma": "phong_kho_niem_phong",
+ "cc": "CC-123",
+ "ten": "Phòng kho niêm phong",
+ "nhom": "Khám phá và công trình",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcPhongKhoNiemPhong",
+ "so": {
+  "giay": 25,
+  "roi_xa": 12,
+  "tran_gio": 2,
+  "quai": 3,
+  "chac_hiem": 4
+ },
+ "mo_ta": "Phá niêm phong ở một rương chưa ai mở thì quái tỉnh hai đợt, đồ trong kho trào ra suốt 25 giây; nhặt kịp là của mình, cửa sập thì phần còn lại mất. Rương gốc giữ nguyên, tối đa 2 kho mỗi giờ chơi.",
+ "cach_choi": "Cúi, tay không, bấm hai lần vào rương chưa mở để phá niêm phong. Vừa đánh quái vừa nhặt đồ; đi xa quá 12 khối hay bị gục là cửa sập sớm."
+}

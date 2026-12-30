@@ -1,0 +1,18 @@
+{
+ "ma": "q_nether_mr_ke_moc_den_hoa_nguc",
+ "ten": "Kẻ Móc Đèn Hỏa Ngục",
+ "loai": "thu_dich",
+ "vung": "nether",
+ "he": "tich",
+ "than": "enderman",
+ "chi_so": {"mau": 44, "danh": 6, "danh_phep": false, "toc": 1.0, "co": 1.02},
+ "net": [{"ma": "keo_gan", "so": {"tam": 12, "luc": 1.0, "nhip": 130}}, {"ma": "so_sang", "so": {"muc": 9, "chiu": 1.7}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Móc Sắt Ám Khói", "Bấc Đèn Đen"],
+ "y_tuong": "Đứng cách nó chừng năm tới mười hai khối là bị nó móc về. Dây hạt vừa căng thì nấp sau cột đá, hoặc lao thẳng vào sát người nó. Muốn hạ cho nhanh thì thắp sáng chỗ nó đứng, nó vừa ăn đòn đau vừa tìm đường lùi vào tối.",
+ "diem_yeu": "Đã đứng cách nó dưới bốn khối thì nó không kéo được. Đuốc phải đặt sát chỗ nó đứng hoặc gắn cao trên vách thì người nó mới đủ sáng.",
+ "noi_gap": "Thung lũng cát linh hồn và các khe đá tối, xa dung nham."
+}

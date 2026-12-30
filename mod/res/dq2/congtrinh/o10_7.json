@@ -1,0 +1,43 @@
+{
+ "ma": "o10_7",
+ "ten": "Giếng Cát Bốn Cột",
+ "mat_bang": "o10",
+ "bien_the": 7,
+ "vung": "sa_mac",
+ "kieu": "san_boss",
+ "tham_so": {
+  "so_do": "gieng_tron",
+  "so_nhip": 4,
+  "nhip_dut": [2],
+  "sau": 8,
+  "so_be": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_sa_mac_nguoi_nam_cat",
+  "q_sa_mac_keo_linh_xa",
+  "q_sa_mac_doc_bia",
+  "q_sa_mac_vong_khat"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa trên sân giữa giếng cát thì boss của vùng ra; sân chỉ mở lại sau ba ngày game.",
+ "su": "Bốn cột nhọn đổ bóng vào đúng giữa sân lúc trưa. Quanh miệng giếng khô còn những vò nước nằm nghiêng, miệng quay cả về phía cầu gãy.",
+ "moc": {
+  "be": [
+   [26, 9, 26],
+   [18, 9, 26],
+   [18, 9, 18],
+   [26, 9, 18]
+  ],
+  "ruong": [
+   [22, 9, 22],
+   [22, 1, 7],
+   [35, 1, 28]
+  ],
+  "cua": [
+   [22, 9, 43]
+  ]
+ },
+ "kich_thuoc": [45, 30, 45],
+ "chim": 8
+}

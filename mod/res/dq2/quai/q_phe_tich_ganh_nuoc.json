@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_ganh_nuoc",
+ "ten": "Phu Gánh Nước Đêm",
+ "loai": "thu_dich",
+ "vung": "phe_tich",
+ "he": "trieu",
+ "than": "drowned",
+ "chi_so": {"mau": 32, "danh": 5, "danh_phep": false, "toc": 0.9, "co": 1.14},
+ "net": [{"ma": "so_sang", "so": {"muc": 10, "chiu": 1.4}}, {"ma": "theo_dan", "so": {"ban_kinh": 10, "gay": 0.06}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "4F7F8F"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Gáo Dừa Cổ", "Nước Giếng Cổ"],
+ "y_tuong": "Nó sợ ánh sáng nên lùi khỏi những ngọn đèn quanh chỗ nghỉ, cả bầy kéo theo nó; người chơi phải giữ đèn sáng để chặn đường bầy vào.",
+ "diem_yeu": "Bầy càng đông càng mạnh; tách nó ra khỏi bầy là nó yếu hẳn.",
+ "noi_gap": "Giếng làng bỏ hoang, nhất là khi trời mưa"
+}

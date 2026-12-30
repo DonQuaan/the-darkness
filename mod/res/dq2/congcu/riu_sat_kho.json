@@ -1,0 +1,14 @@
+{
+ "ma": "riu_sat_kho",
+ "ten": "Rìu Sắt Dò Kho",
+ "loai": "congcu",
+ "bac": 5,
+ "he": "tich",
+ "nen": "iron_axe",
+ "hinh": "",
+ "toc_dao": 8,
+ "ben": 1300,
+ "dong": [{"ma": "do_quang", "so": {"ban_kinh": 10}}, {"ma": "hut_do"}],
+ "mo_ta": ["Cầm quặng mẫu ở tay phụ, chuột phải vào đá hoặc khoảng trống: rìu chỉ mạch cùng loại.", "Đào khối nào bằng rìu này thì đồ rơi bay thẳng về túi."],
+ "nguon": {"congtrinh": "b04"}
+}

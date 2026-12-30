@@ -1,0 +1,18 @@
+{
+ "ma": "q_bien_sau_bun_nuot",
+ "ten": "Khối Bùn Nuốt Đồ",
+ "loai": "thu_dich",
+ "vung": "bien_sau",
+ "he": "gai",
+ "than": "slime",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 0.97, "co": 0.9},
+ "net": [{"ma": "lao_toi", "so": {}}, {"ma": "nhay_cao", "so": {"luc": 0.9}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Bùn Đáy Biển", "Sỏi Trong Bụng"],
+ "y_tuong": "Nó lao thẳng tới rồi bật cao giậm xuống đất. Đứng ngoài chỗ cú giậm rơi xuống thì không bị trúng, và chỉ tiến lại gần sau khi nó đã đáp đất.",
+ "diem_yeu": "Trước khi lao nó khựng lại lấy đà; vừa giậm xong thì còn lâu nó mới bật lại.",
+ "noi_gap": "Đáy bùn nông và cửa sông đổ ra biển."
+}

@@ -1,0 +1,19 @@
+{
+ "ma": "den_tam",
+ "ten": "Đèn Tạm",
+ "loai": "congcu",
+ "lop": "dq2vukhi.DongDenTam",
+ "so": {
+  "lau": {
+   "mac": 1200.0,
+   "tu": 600.0,
+   "den": 2400.0
+  },
+  "hoi": {
+   "mac": 20.0,
+   "tu": 10.0,
+   "den": 60.0
+  }
+ },
+ "mo_ta": "Đặt đốm sáng tự tan, không tốn đuốc."
+}

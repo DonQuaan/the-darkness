@@ -1,0 +1,12 @@
+{
+ "ma": "rut_lui_giu_phan",
+ "cc": "CC-095",
+ "ten": "Rút lui giữ phần",
+ "nhom": "Raid và phòng thủ căn cứ",
+ "loai": "luat_moi",
+ "trong_he": "raid2",
+ "tep": "mod/src/dq2raid/RuongRaid.java",
+ "so": { "tu_dot": 3, "rut": 0.6, "thua": 0.25 },
+ "mo_ta": "Từ sau đợt thứ ba, cả đội được dừng giữa trận để mang một phần thưởng về, hoặc ở lại đánh tiếp lấy trọn.",
+ "cach_choi": "Trong giờ nghỉ sau đợt 3 trở đi, bấm Rút lui ở khung chat hoặc gõ /rutraid. Quá nửa đội đang đứng trong sân đồng ý thì cả đội về, giữ 60 % phần đã có. Đánh tiếp mà thắng thì được trọn, thua chỉ còn 25 %."
+}

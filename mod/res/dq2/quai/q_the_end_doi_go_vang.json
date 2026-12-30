@@ -1,0 +1,19 @@
+{
+ "ma": "q_the_end_doi_go_vang",
+ "ten": "Dơi Báo Vực",
+ "loai": "hien",
+ "vung": "the_end",
+ "he": "tich",
+ "than": "bat",
+ "chi_so": {"mau": 16, "danh": 0, "danh_phep": false, "toc": 1.04, "co": 1.06},
+ "net": [{"ma": "so_sang", "so": {"muc": 10, "chiu": 1.4}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Cánh Mỏng Vực"],
+ "y_tuong": "Dơi nhỏ bay lượn trong chỗ tối. Gặp chỗ có đuốc thì nó yếu đi và tìm về bóng tối, muốn ngắm thì đừng cắm đuốc gần.",
+ "diem_yeu": "Trong chỗ sáng nó nhận đòn nặng hơn và lùi ra, nên đuổi nó đi chỉ cần một ngọn đuốc.",
+ "noi_gap": "Gầm cầu và vòm tối quanh thành End.",
+ "nhap": false
+}

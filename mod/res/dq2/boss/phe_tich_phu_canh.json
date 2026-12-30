@@ -1,0 +1,72 @@
+{
+ "ma": "phe_tich_phu_canh",
+ "ten": "Phu Canh Gõ Mõ",
+ "danh_hieu": "Người Đi Tuần Không Nghỉ",
+ "hang": "B",
+ "vung": "phe_tich",
+ "he": "loi",
+ "than": "zombie_villager",
+ "kieu": "BO",
+ "chi_so": {"mau": 1100, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.28, "co": 1.45, "so_gd": 2, "nghi": 34},
+ "nhip": "don_dap",
+ "rgb": "FFEB3B",
+ "thanh": "YELLOW",
+ "mac": {
+  "HEAD": {"mon": "leather_helmet", "nhuom": "FFEB3B"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "3E2723"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "3E2723"},
+  "MAINHAND": {"mon": "stick"}
+ },
+ "trang_suc": [{"khoi": "note_block", "lech": 0.9, "cao": -0.2, "co": 0.38}, {"khoi": "lantern", "lech": 0.95, "cao": 0.3, "co": 0.45}],
+ "chieu": [
+  {"ten": "Nhịp Một", "modun": "do_khien", "gd": 1, "di": false, "st": 10, "so": {"nhat": 1, "cua": 10}, "dau_hieu": "một tiếng mõ khô, dùi giơ cao loé tia điện"},
+  {
+   "ten": "Nhịp Đôi",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 8,
+   "so": {"so": 2, "cach": 16, "toc": 0.55, "tam": 16},
+   "dau_hieu": "hai tiếng mõ liền, hai vành điện bò sát đất"
+  },
+  {
+   "ten": "Nhịp Ba",
+   "modun": "ban_loat",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 3, "dot": 3, "xoe": 40, "toc": 0.85},
+   "dau_hieu": "ba tiếng mõ đều, mỗi tiếng bắn ra một loạt tia chớp"
+  },
+  {
+   "ten": "Hồi Mõ Giục",
+   "modun": "theo_nhip",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"nhip": 13, "so": 6},
+   "dau_hieu": "mõ dồn thành hồi, vòng dưới chân đổi vàng rồi lam"
+  },
+  {
+   "ten": "Đèn Lồng Quét",
+   "modun": "tia_xoay",
+   "gd": 2,
+   "di": true,
+   "st": 6,
+   "so": {"so": 2, "dai": 16, "lau": 110, "do": 2.2},
+   "dau_hieu": "nó giơ đèn lồng, ánh đèn kéo dài thành tia quét quanh"
+  }
+ ],
+ "cach_pha": [{"ma": "im_lang", "so": {"lau": 80, "choang": 90}, "loi": "Khi mõ lặng và nó khum tay nghe, đừng đánh. Giữ tay cho tới khi nó rối nhịp."}],
+ "luat_san": [{"ma": "troi_dem", "so": {"nhip": 800, "lau": 220}}],
+ "loi": {
+  "ra_mat": ["Canh một! Cửa nẻo cài then chưa?", "Canh ba rồi. Sao còn ở ngoài đường?", "Cốc... cốc. Nghe mõ mà không thưa là kẻ lạ."],
+  "doi_pha": ["Gõ một hồi không chịu về thì ta gõ cả đêm!"],
+  "thua": ["Hết phiên rồi... ai thay ta đây?", "Canh năm... gà sắp gáy, ta được đi ngủ."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Dùi Mõ Sấm",
+ "y_tuong": "Người đi tuần đánh theo mõ: một tiếng thì giơ khiên, hai tiếng thì nhảy, hồi giục thì bước và đứng theo phách. Mõ lặng là lúc phải ngừng tay.",
+ "noi_gap": "Sân boss vùng Phế Tích trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đếm tiếng mõ: một thì giơ khiên, hai thì nhảy. Mõ lặng, nó khum tay nghe thì dừng đánh cho nó rối nhịp."
+}

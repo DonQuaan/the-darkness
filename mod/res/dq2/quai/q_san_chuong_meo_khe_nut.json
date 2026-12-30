@@ -1,0 +1,18 @@
+{
+ "ma": "q_san_chuong_meo_khe_nut",
+ "ten": "Mèo Ngửi Khe",
+ "loai": "trung_lap",
+ "vung": "san_chuong",
+ "he": "tich",
+ "than": "cat",
+ "chi_so": {"mau": 30, "danh": 5, "danh_phep": true, "toc": 1.04, "co": 1.06},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 5, "den": 10}}, {"ma": "manh_dem", "so": {"gay": 0.45, "toc": 0.2}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Ria Bạc"],
+ "y_tuong": "Nó lùi khi bị áp sát và chỉ đánh mạnh khi trời tối, nên hãy đánh lúc trời sáng. Đêm đến thì tính đường lui trước khi lao vào.",
+ "diem_yeu": "Bị dồn vào góc hẹp thì không còn chỗ lùi và phải đánh lại gần người.",
+ "noi_gap": "Quanh các Vết Nứt mới mở, lúc chạng vạng"
+}

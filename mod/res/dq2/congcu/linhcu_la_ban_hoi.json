@@ -1,0 +1,14 @@
+{
+ "ma": "linhcu_la_ban_hoi",
+ "ten": "La Bàn Hồi Mạng",
+ "loai": "congcu",
+ "bac": 9,
+ "he": "tich",
+ "nen": "recovery_compass",
+ "hinh": "",
+ "toc_dao": 11,
+ "ben": 3000,
+ "dong": [{"ma": "goi_ban", "so": {"hoi": 1800}}, {"ma": "hut_do", "so": {"ban_kinh": 8}}],
+ "mo_ta": ["Chuột phải để đánh dấu chỗ đang đứng cho cả đội, tiện hẹn nhau quay lại.", "Kim vẫn chỉ nơi bạn gục gần nhất. Cầm la bàn mà đào gì thì đồ bay về túi."],
+ "nguon": {"congtrinh": "o11"}
+}

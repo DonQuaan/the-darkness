@@ -1,0 +1,18 @@
+{
+ "ma": "doc_long_dat_ba_det",
+ "ten": "Thoi Tơ Mạch Bạc",
+ "loai": "doc",
+ "vai": "phong_an_su",
+ "bac": 8,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "breeze_rod",
+ "hinh": "",
+ "danh": 21.5,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "phan_doi", "so": {"he": 0.6, "tam": 6}}, {"ma": "ghi_no", "so": {"phan": 0.35, "lau": 120, "hoi": 300}}],
+ "mo_ta": ["Đánh một con, sợi bạc kéo đau sang con đứng cạnh.", "Đau đã gieo được ghi nợ, hết hạn thì đòi thêm một lần."],
+ "nguon": {"boss": "long_dat_ba_det"}
+}

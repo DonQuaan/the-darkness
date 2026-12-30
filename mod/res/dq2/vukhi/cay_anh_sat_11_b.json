@@ -1,0 +1,18 @@
+{
+ "ma": "cay_anh_sat_11_b",
+ "ten": "Đao Rạng Đông",
+ "loai": "cay",
+ "vai": "anh_sat",
+ "bac": 11,
+ "nhanh": "b",
+ "he": "huyet",
+ "nen": "netherite_sword",
+ "hinh": "svm_ep:katana_murasama",
+ "danh": 27.3,
+ "toc": 1.4,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dam_lung", "so": {"he": 0.793}}, {"ma": "ket_lieu", "so": {"nguong": 0.291, "he": 0.693}}],
+ "mo_ta": ["Đao rạng đông lạnh như gió sớm, một đường cắt là kẻ thù mất hết nhịp thở."],
+ "nguon": {"lo_ren": "cay_anh_sat_10_b"}
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_cuong_chien_05",
+ "ten": "Rìu Chặt Lửa Rèn",
+ "loai": "cay",
+ "vai": "cuong_chien",
+ "bac": 5,
+ "nhanh": "",
+ "he": "huyet",
+ "nen": "golden_axe",
+ "hinh": "weaponsexpanded:golden_battleaxe",
+ "danh": 17.9,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "cuong_mau", "so": {"he": 0.531}}],
+ "mo_ta": ["Rìu vàng nung đỏ, mỗi nhát chém kêu vang như chuông rèn.", "Máu thấp thì đòn mạnh, giữ được máu cao thì an toàn hơn."],
+ "nguon": {"lo_ren": "cay_cuong_chien_04"}
+}

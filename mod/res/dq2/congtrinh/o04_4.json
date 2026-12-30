@@ -1,0 +1,45 @@
+{
+ "ma": "o04_4",
+ "ten": "Ống Đèn Tro Dựng Ngược",
+ "mat_bang": "o04",
+ "bien_the": 4,
+ "vung": "nether",
+ "kieu": "di_tich",
+ "tham_so": {
+  "ban_kinh": 13,
+  "ngang": 13,
+  "dinh": 17,
+  "day": 0,
+  "so_vong": 2.0,
+  "so_cau": 1,
+  "dao": 3,
+  "cao_dao": 9,
+  "mieng": "than_noi",
+  "so_be": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nether_linh_canh_tro",
+  "q_nether_thay_tro_tan",
+  "q_nether_tro_bay_sat"
+ ],
+ "viec": "Thắp bốn ngọn đèn theo thứ tự: ngọn đang sáng cho biết ngọn kế cách nó mấy bước, cao hơn hay thấp hơn mấy bậc.",
+ "su": "Người thợ xây giếng lên trời thay vì xuống đất, rồi đặt đèn ở bốn tầng khác nhau. Trên vách ông chỉ để lại một lời: hỏi ngọn đang cháy, đừng đoán ngọn đang tắt.",
+ "moc": {
+  "be": [
+   [20, 1, 9],
+   [20, 10, 15],
+   [32, 3, 15],
+   [20, 14, 3]
+  ],
+  "ruong": [
+   [20, 1, 3],
+   [8, 15, 11]
+  ],
+  "cua": [
+   [20, 1, 31]
+  ]
+ },
+ "kich_thuoc": [41, 21, 32]
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_nether_bao_tu_huyet",
+ "ten": "Bọc Huyết Nấm",
+ "loai": "thu_dich",
+ "vung": "nether",
+ "he": "gai",
+ "than": "slime",
+ "chi_so": {"mau": 32, "danh": 5, "danh_phep": false, "toc": 1.18, "co": 1.14},
+ "net": [{"ma": "no_khi_chet", "so": {"ban_kinh": 3, "st": 8, "cho": 24}}, {"ma": "de_vung", "so": {"ban_kinh": 2, "st": 2, "lau": 80}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Bào Tử Đỏ", "Nhựa Nấm"],
+ "y_tuong": "Nó để lại vũng độc dưới đường nó đi và nổ khi chết, nên phải dụ nó ra khỏi lối đi và cầu hẹp trước khi kết liễu.",
+ "diem_yeu": "Nó nổ sau khi chết nhưng có một nhịp đếm ngược, lùi xa đúng lúc là thoát.",
+ "noi_gap": "Rừng đỏ thẫm, chỗ nấm mọc dày và đất ẩm."
+}

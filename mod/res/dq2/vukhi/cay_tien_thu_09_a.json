@@ -1,0 +1,18 @@
+{
+ "ma": "cay_tien_thu_09_a",
+ "ten": "Trường Cung Tinh Hoả",
+ "loai": "cay",
+ "vai": "tien_thu",
+ "bac": 9,
+ "nhanh": "a",
+ "he": "quang",
+ "nen": "bow",
+ "hinh": "xercatools:ender_bow",
+ "danh": 29.1,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "phan_doi", "so": {"he": 0.607, "tam": 5.455}}, {"ma": "mua_ten", "so": {"so": 11, "he": 0.323, "hoi": 240}}],
+ "mo_ta": ["Trường cung tinh hoả, tên xanh ánh trời, bay thẳng mà không rơi quá sớm."],
+ "nguon": {"lo_ren": "cay_tien_thu_08_a"}
+}

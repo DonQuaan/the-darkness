@@ -1,0 +1,18 @@
+{
+ "ma": "q_nether_tro_bay_sat",
+ "ten": "Tàn Tro Châm Lửa",
+ "loai": "thu_dich",
+ "vung": "nether",
+ "he": "loi",
+ "than": "blaze",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": false, "toc": 0.97, "co": 0.98},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}, {"ma": "day_lui", "so": {"luc": 1.0, "nhip": 90}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Tro Ấm", "Que Lửa Sạm"],
+ "y_tuong": "Nó giữ khoảng cách và quạt luồng gió nóng hất người lùi xa. Đứng sát mép hố khi nó đang tiến là dễ bị hất xuống, nên lùi cách mép một bước khi nó xoay về phía bạn.",
+ "diem_yeu": "Sau mỗi cú hất nó phải chờ một nhịp mới hất lại; đó là lúc tiến lên hoặc bắn.",
+ "noi_gap": "Đồng bazan, nơi tro bay dày và địa hình chênh cao thấp."
+}

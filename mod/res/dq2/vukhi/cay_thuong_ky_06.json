@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thuong_ky_06",
+ "ten": "Giáo Hoả Ấn",
+ "loai": "cay",
+ "vai": "thuong_ky",
+ "bac": 6,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "diamond_spear",
+ "hinh": "weaponmod:spear.diamond",
+ "danh": 16.8,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "lao_chem", "so": {"xa": 6.386, "he": 1.173, "hoi": 164}}],
+ "mo_ta": ["Mũi kim cương cắt không khí thành vệt sáng, trúng đích là chói như sao rơi."],
+ "nguon": {"lo_ren": "cay_thuong_ky_05"}
+}

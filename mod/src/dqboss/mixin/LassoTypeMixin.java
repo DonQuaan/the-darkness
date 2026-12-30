@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(targets = "fuzs.moblassos.common.world.item.LassoType")
 abstract class LassoTypeMixin {
 	/** Chỗ duy nhất mọi loại dây hỏi "bắt được không" (hàm final, chỉ gọi ở server). */
-	@Inject(method = "canPlayerPickUp", at = @At("HEAD"), cancellable = true)
+	@Inject(method = "canPlayerPickUp", at = @At("HEAD"), cancellable = true, require = 0)
 	private void dqboss$khongBatQuaiLon(Player ai, Mob m, CallbackInfoReturnable<Boolean> c) {
 		if (!KhongBat.la(m)) return;
 		KhongBat.bao(ai, m, "Con này mạnh quá, dây không trói được.");

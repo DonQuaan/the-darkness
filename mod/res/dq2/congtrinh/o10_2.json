@@ -1,0 +1,43 @@
+{
+ "ma": "o10_2",
+ "ten": "Ngã Tư Trống Trận",
+ "mat_bang": "o10",
+ "bien_the": 2,
+ "vung": "san_chuong",
+ "kieu": "san_boss",
+ "tham_so": {
+  "so_do": "nga_tu",
+  "so_nhip": 4,
+  "nhip_dut": [1],
+  "sau": 12,
+  "so_be": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_san_chuong_cam_co_tu",
+  "q_san_chuong_trong_quan_giuc_tran",
+  "q_san_chuong_khieng_cong",
+  "q_san_chuong_vach_cua"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa trên đảo giữa ngã tư thì boss của vùng ra; một cầu đã gãy, đi vòng qua đáy vực.",
+ "su": "Bốn tháp trống còn đứng, mặt trống rách cả bốn. Trên nhịp cầu đông, dùi trống gãy nằm đúng chỗ người đánh trống dừng tay giữa hồi.",
+ "moc": {
+  "be": [
+   [26, 13, 26],
+   [18, 13, 26],
+   [18, 13, 18],
+   [26, 13, 18]
+  ],
+  "ruong": [
+   [4, 13, 4],
+   [40, 13, 40],
+   [25, 1, 6]
+  ],
+  "cua": [
+   [22, 13, 44]
+  ]
+ },
+ "kich_thuoc": [45, 33, 45],
+ "chim": 12
+}

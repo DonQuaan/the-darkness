@@ -1,0 +1,60 @@
+{
+ "ma": "d03_3",
+ "ten": "Vòng Máng Treo Sao",
+ "mat_bang": "d03",
+ "bien_the": 3,
+ "vung": "the_end",
+ "kieu": "di_tich",
+ "tham_so": {
+  "hinh": "vong",
+  "co": 18,
+  "cao": 9,
+  "ha": 0,
+  "tang": 1,
+  "so_vom": 12,
+  "dut": [
+   [
+    0,
+    0.02,
+    12,
+    "cuoi"
+   ],
+   [
+    0,
+    0.56,
+    11,
+    "cuoi"
+   ]
+  ],
+  "thap": [
+   [0, 0, 2, 26]
+  ],
+  "so_be": 5
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_the_end_linh_gac_cong",
+  "q_the_end_khien_guong",
+  "q_the_end_dan_mot_nho",
+  "q_the_end_bong_sau_lung"
+ ],
+ "viec": "Thắp các đèn quanh vòng cầu và dưới chân cột giữa theo đúng thứ tự, sai một ngọn là phải bắt đầu lại.",
+ "su": "Ai đó từng đi quanh vòng máng này với một túi phấn, vạch mũi tên trên đá từ đèn nọ sang đèn kia. Mưa không tới đây, chỉ cần theo đèn mà đi.",
+ "moc": {
+  "be": [
+   [6, 10, 27],
+   [9, 10, 11],
+   [39, 10, 19],
+   [34, 10, 34],
+   [22, 1, 28]
+  ],
+  "ruong": [
+   [18, 10, 6],
+   [22, 1, 21]
+  ],
+  "cua": [
+   [22, 1, 44]
+  ]
+ },
+ "kich_thuoc": [45, 33, 45]
+}

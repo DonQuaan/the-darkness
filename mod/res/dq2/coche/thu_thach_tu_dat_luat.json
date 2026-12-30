@@ -1,0 +1,16 @@
+{
+ "ma": "thu_thach_tu_dat_luat",
+ "cc": "CC-176",
+ "ten": "Thử thách tự đặt luật",
+ "nhom": "Tiến trình và danh hiệu",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcThuThachTuDatLuat",
+ "so": {
+  "toi_thieu": 600,
+  "han": 36000,
+  "gan": 32,
+  "nghi_boss": 6000
+ },
+ "mo_ta": "Người chơi tự bật thử thách: hạ boss không mặc giáp, không hồi máu kể từ đòn đầu tiên, không có người giúp. Đạt thì nhận ấn trang trí của boss đó, mỗi boss một lần.",
+ "cach_choi": "Cởi hết giáp, nghỉ đánh 30 giây, bấm Bật thử thách trong Sổ Thắp Đêm rồi đi một mình tới hạ boss. Mặc giáp, gục, ngã hay có người ở gần lúc đánh thì mất lượt. Lượt dài tối đa 30 phút; vừa đánh boss thì chờ 5 phút mới bật được."
+}

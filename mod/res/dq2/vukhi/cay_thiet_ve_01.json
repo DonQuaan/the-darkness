@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thiet_ve_01",
+ "ten": "Búa Tay Tro Nguội",
+ "loai": "cay",
+ "vai": "thiet_ve",
+ "bac": 1,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "mace",
+ "hinh": "weaponsexpanded:stone_hammer",
+ "danh": 11.4,
+ "toc": 0.7,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "hat_tung", "so": {"luc": 0.625, "moi": 7}}],
+ "mo_ta": ["Chiếc búa đá thô, nện xuống là đất dội lên tung toé.", "Cứ vài nhát thì hất kẻ địch lên khỏi mặt đất, rồi mới đánh tiếp."],
+ "nguon": {"lo_ren": ""}
+}

@@ -1,0 +1,172 @@
+{
+ "ma": "san_chuong_lang_y_dao",
+ "ten": "Lang Y Phản Đạo",
+ "danh_hieu": "Người Cho Thuốc Ngược",
+ "hang": "B",
+ "vung": "san_chuong",
+ "he": "gai",
+ "than": "witch",
+ "kieu": "BO",
+ "chi_so": {
+  "mau": 970,
+  "giap": 8,
+  "chem": 6,
+  "chem_phep": true,
+  "toc_do": 0.29,
+  "co": 1.35,
+  "so_gd": 2,
+  "nghi": 52
+ },
+ "nhip": "doi_pha",
+ "rgb": "9CCC65",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {
+   "khoi": "brewing_stand",
+   "lech": 1.0,
+   "cao": 0.35,
+   "co": 0.45
+  },
+  {
+   "khoi": "red_mushroom",
+   "lech": 0.95,
+   "cao": -0.2,
+   "co": 0.4
+  },
+  {
+   "khoi": "brown_mushroom",
+   "lech": 0.95,
+   "cao": -0.2,
+   "co": 0.4
+  },
+  {
+   "khoi": "cauldron",
+   "lech": 1.0,
+   "cao": -0.45,
+   "co": 0.35
+  }
+ ],
+ "chieu": [
+  {
+   "ten": "Khói Đảo Thuốc",
+   "modun": "cao_thap",
+   "gd": 1,
+   "di": true,
+   "st": 6,
+   "so": {
+    "dot": 2,
+    "cao": 1.2
+   },
+   "dau_hieu": "khói đỏ là sà sát đất, khói tím là dâng ngang ngực"
+  },
+  {
+   "ten": "Ném Bình Đục",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {
+    "so": 6,
+    "cach": 2.5,
+    "ban_kinh": 1.5,
+    "cach_tick": 3,
+    "hang": 2
+   },
+   "dau_hieu": "bà lắc bình ba lần trước khi vung tay",
+   "bao": 28
+  },
+  {
+   "ten": "Châm Huyệt",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {
+    "nhat": 3,
+    "cua": 8
+   },
+   "dau_hieu": "ba cây kim sáng kẹp giữa kẽ ngón tay"
+  },
+  {
+   "ten": "Nồi Thuốc Sôi",
+   "modun": "moc_no",
+   "gd": 2,
+   "di": true,
+   "st": 6.5,
+   "so": {
+    "so": 3,
+    "ban_kinh": 4,
+    "han": 100
+   },
+   "dau_hieu": "mấy nồi thuốc bật nắp lạch cạch, vòng sôi khép dần quanh chúng"
+  },
+  {
+   "ten": "Rễ Thuốc Quấn Chân",
+   "modun": "day_troi",
+   "gd": 2,
+   "di": false,
+   "st": 5.0,
+   "so": {
+    "so": 2,
+    "mau": 3,
+    "lau": 80
+   },
+   "dau_hieu": "bà cúi xuống tráp rắc nắm rễ, vòng rễ hiện dưới chân"
+  },
+  {
+   "ten": "Đổ Thang Thuốc Ngược",
+   "modun": "vung",
+   "gd": 2,
+   "di": true,
+   "st": 3.0,
+   "so": {
+    "ban_kinh": 2.5,
+    "lau": 140,
+    "so": 3
+   },
+   "dau_hieu": "bà hắt ba bát thuốc đen, chỗ sắp đọng sủi bọt trước"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "tra_dan_du",
+   "so": {
+    "so": 3,
+    "choang": 90
+   },
+   "loi": "Đánh bật quả thuốc bà ném cho nó bay về. Để bà tự uống ba lần!"
+  }
+ ],
+ "luat_san": [
+  {
+   "ma": "cay_hoi",
+   "so": {
+    "so": 3,
+    "hoi": 0.5
+   }
+  }
+ ],
+ "loi": {
+  "ra_mat": [
+   "Sắc mặt ngươi kém lắm. Ngồi xuống, ta bốc cho một thang.",
+   "Đơn của ta chữa đâu đau đó. Đau thêm ấy.",
+   "Vườn thuốc này nuôi cả người bệnh lẫn thầy lang."
+  ],
+  "doi_pha": [
+   "Bệnh nhân không nghe lời thì phải đổi đơn, liều nặng."
+  ],
+  "thua": [
+   "Thuốc ta bốc... đắng thật, ngần ấy năm mới nếm.",
+   "Trong tráp còn một thang tử tế. Cầm về cho người ốm."
+  ]
+ },
+ "thuong": {
+  "than_hon": 3,
+  "tro_canh": 22
+ },
+ "ky_vat": "Rễ Thuốc Đắng",
+ "y_tuong": "Thầy lang cho thuốc ngược: khói đổi màu đảo chỗ đứng an toàn, quả thuốc bà ném phải đánh trả cho bà tự uống, cây thuốc trong vườn hồi cả hai bên.",
+ "noi_gap": "Sân boss vùng Sân Chuông trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đánh trúng quả thuốc đang bay cho nó quay về bà đủ ba lần, và nhớ cây thuốc hồi cho cả bà, chém bốn nhát là héo."
+}

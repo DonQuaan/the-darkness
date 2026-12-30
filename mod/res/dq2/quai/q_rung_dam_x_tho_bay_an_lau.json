@@ -1,0 +1,17 @@
+{
+ "ma": "q_rung_dam_x_tho_bay_an_lau",
+ "ten": "Thợ Bẫy Ẩn Lau",
+ "loai": "thu_dich",
+ "vung": "rung_dam",
+ "he": "suong",
+ "than": "bogged",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": false, "toc": 1.0, "co": 1.0},
+ "net": [{"ma": "tang_hinh", "so": {"lau": 80, "nhip": 180}}, {"ma": "nem_vat", "so": {"tam": 14, "st": 5, "nhip": 80}}],
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Bẫy Sậy", "Mũi Tre Vót"],
+ "y_tuong": "Nó mờ đi giữa bãi lau mà vẫn ném được, người chơi phải nhìn đường bay của vật ném để lần ra chỗ đứng rồi áp tới đánh cho hiện hình.",
+ "diem_yeu": "Đánh trúng một nhát là nó hiện ra; áp sát thì nó khó xoay xở.",
+ "noi_gap": "Bãi lau sậy ven đầm, sương dày."
+}

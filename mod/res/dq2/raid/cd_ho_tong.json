@@ -1,0 +1,8 @@
+{
+ "ma": "cd_ho_tong",
+ "ten": "Đưa Xe Qua Sân",
+ "kieu": "chien_dich",
+ "mo_ta": "Xe chở lửa đi từ cửa này sang cửa đối diện. Có người đi sát thì xe lăn, có quái đứng chắn thì xe dừng, nên phải dọn lối phía trước thay vì đứng một chỗ mà đánh.",
+ "luat": "Đi sát bên cho xe lăn, dọn quái chắn đường, đưa xe tới cửa bên kia trước khi hết giờ.",
+ "so": {"giay_di": 70, "han": 240, "tam_kem": 5, "tam_chan": 3, "them": 0.2, "hong": 3, "phat": 1.12}
+}

@@ -1,0 +1,42 @@
+{
+ "ma": "o07_4",
+ "ten": "Kim Đo Mực Tuyết",
+ "mat_bang": "o07",
+ "bien_the": 4,
+ "vung": "nui_bang",
+ "kieu": "di_tich",
+ "tham_so": {
+  "dang": "thap_kim",
+  "ban_kinh": 17,
+  "so_ngan": 4,
+  "dao": 6,
+  "sau": 3,
+  "cao_vanh": 27,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_nui_bang_giu_lua_lanh",
+  "q_nui_bang_den_gia",
+  "q_nui_bang_khoi_bang_soi"
+ ],
+ "viec": "Thắp bốn ngọn đèn trên bốn bệ theo đúng thứ tự, bắt đầu từ ngọn được gọi tên; thắp sai một ngọn thì cả bốn tắt.",
+ "su": "Chiếc gáo đồng treo ở chân kim khắc một dòng: thắp ngọn được gọi trước, rồi đi theo lời nó chỉ tới ngọn kế. Bốn cọc đèn còn vết muội, có cọc đã bị thắp vội mà tắt.",
+ "moc": {
+  "be": [
+   [27, 5, 27],
+   [7, 5, 27],
+   [7, 5, 7],
+   [27, 5, 7]
+  ],
+  "ruong": [
+   [17, 4, 14],
+   [6, 5, 8]
+  ],
+  "cua": [
+   [17, 4, 34]
+  ]
+ },
+ "kich_thuoc": [35, 33, 35],
+ "chim": 3
+}

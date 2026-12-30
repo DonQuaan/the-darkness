@@ -1,0 +1,84 @@
+{
+ "ma": "nether_ba_det_dang",
+ "ten": "Bà Ươm Đằng Đỏ",
+ "danh_hieu": "Người Dạy Dây Leo Đi",
+ "hang": "B",
+ "vung": "nether",
+ "he": "gai",
+ "than": "cave_spider",
+ "kieu": "BO",
+ "chi_so": {"mau": 920, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.26, "co": 1.5, "so_gd": 2, "nghi": 64},
+ "nhip": "phong_thu",
+ "rgb": "9CCC65",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "weeping_vines", "lech": 0.9, "cao": 0.35, "co": 0.55},
+  {"khoi": "shroomlight", "lech": 0.8, "cao": -0.1, "co": 0.3},
+  {"khoi": "crimson_roots", "lech": 0.5, "cao": 0.55, "co": 0.45}
+ ],
+ "chieu": [
+  {
+   "ten": "Đằng Quấn Lửa",
+   "modun": "cao_thap",
+   "gd": 1,
+   "di": true,
+   "st": 5.5,
+   "so": {"dot": 2, "cao": 1.1},
+   "dau_hieu": "ngọn dây ngóc lên, ánh đỏ sát đất thì nhảy lên, ánh tím ngang ngực thì ngồi"
+  },
+  {
+   "ten": "Mồi Đèn Của Bà",
+   "modun": "moc_no",
+   "gd": 1,
+   "di": true,
+   "st": 6.5,
+   "so": {"so": 2, "ban_kinh": 3.5, "han": 110},
+   "dau_hieu": "bà treo những đốm lửa nhỏ lên tơ, tiếng tích tắc nhanh dần"
+  },
+  {
+   "ten": "Roi Đằng",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 8,
+   "so": {"tam": 14, "toc": 0.45, "so": 2, "cach": 14},
+   "dau_hieu": "một dây dài nằm sát đất khẽ rút lại"
+  },
+  {
+   "ten": "Nọc Nhỏ Tán",
+   "modun": "vong_no",
+   "gd": 2,
+   "di": true,
+   "st": 6,
+   "so": {"ban_kinh": 2.5, "them": 3, "xa": 6},
+   "dau_hieu": "tán nấm phía trên sẫm thành đốm tròn dưới chân"
+  },
+  {
+   "ten": "Thu Dây",
+   "modun": "xich_keo",
+   "gd": 2,
+   "di": false,
+   "st": 10.5,
+   "so": {"so": 2, "mau": 3, "luc": 0.3, "lau": 90},
+   "dau_hieu": "mọi ngọn đằng cùng run và rút về phía bà",
+   "hieu_ung": "poison:60:0"
+  }
+ ],
+ "cach_pha": [{"ma": "nen_tat", "so": {"so": 3, "han": 300, "choang": 80}, "loi": "Bà thổi tắt đèn mồi: bấm vào từng đèn cho sáng lại đủ ba cái, đằng quay ra quấn chính bà."}],
+ "luat_san": [{"ma": "hai_tang", "so": {"cao": 3, "be": 4}}],
+ "loi": {
+  "ra_mat": [
+   "Khẽ thôi, cháu. Mầm non nghe được hơi nóng của cháu.",
+   "Vườn này bà ươm ba trăm mùa, chưa dây nào biết bò lùi.",
+   "Đứng yên cho bà xem, người cháu đủ làm mấy cái giàn."
+  ],
+  "doi_pha": ["Đằng con dậy hết rồi à? Thế thì bà thả cả dây mẹ."],
+  "thua": ["Dây nào rồi cũng quay về gốc... quấn lấy bà.", "Cầm cuộn tơ đi. Đừng để mầm của bà bị lạnh."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Cuộn Tơ Đằng Đỏ",
+ "y_tuong": "Bà ươm đằng quanh những ngọn đèn mồi. Thỉnh thoảng bà thổi tắt đèn để dây ngủ đông bên mình; thắp lại kịp thì dây bừng dậy quay ra quấn chính bà, trong khi người chơi trèo giàn và chặt dây đang kéo đồng đội.",
+ "noi_gap": "Sân boss vùng Hoả Ngục trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đèn tắt thì bỏ bà đó, chạy đi bấm cho đủ ba đèn sáng lại; ánh đỏ sát đất thì nhảy, ánh tím ngang ngực thì ngồi."
+}

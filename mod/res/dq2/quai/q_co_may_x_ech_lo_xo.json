@@ -1,0 +1,17 @@
+{
+ "ma": "q_co_may_x_ech_lo_xo",
+ "ten": "Ếch Lò Xo",
+ "loai": "hien",
+ "vung": "co_may",
+ "he": "tich",
+ "than": "frog",
+ "chi_so": {"mau": 12, "danh": 0, "danh_phep": false, "toc": 1.1, "co": 1.2},
+ "net": [{"ma": "nhay_cao", "so": {"luc": 1.1, "nhip": 70}}, {"ma": "tang_hinh", "so": {"lau": 40, "nhip": 160}}],
+ "do_hiem": "it",
+ "gio": "ngay",
+ "thuong": {},
+ "chien_loi_pham": ["Lò Xo Xanh"],
+ "y_tuong": "Nó bật cao tanh tách rồi mờ mất một lúc như chơi trốn tìm, người chơi cứ đứng xem và đoán chỗ nó sắp hiện ra, đừng vung gươm.",
+ "diem_yeu": "Hiền và yếu, một đòn lỡ tay là mất bạn chơi.",
+ "noi_gap": "Bể nước làm mát bên cỗ máy cũ, ban ngày"
+}

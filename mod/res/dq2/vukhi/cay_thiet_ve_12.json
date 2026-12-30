@@ -1,0 +1,22 @@
+{
+ "ma": "cay_thiet_ve_12",
+ "ten": "Cổng Không Đổ",
+ "loai": "cay",
+ "vai": "thiet_ve",
+ "bac": 12,
+ "nhanh": "hop",
+ "he": "quang",
+ "nen": "mace",
+ "hinh": "arcananovum:graviton_maul",
+ "danh": 60.0,
+ "toc": 0.74,
+ "tam": 0,
+ "giap": 0,
+ "dong": [
+  {"ma": "hat_tung", "so": {"luc": 1.075, "moi": 4}},
+  {"ma": "the_thu", "so": {"cua": 16, "he": 2.075, "hoi": 78}},
+  {"ma": "no_lan", "so": {"moi": 5, "he": 1.225, "ban_kinh": 3.875}}
+ ],
+ "mo_ta": ["Búa trọng lực của pháp sư xưa, đập xuống cả khoảng sân cũng rung.", "Hất tung kẻ địch, chặn đòn đúng nhịp và nổ quanh mục tiêu khi đủ nhát."],
+ "nguon": {"lo_ren": "cay_thiet_ve_11_a"}
+}

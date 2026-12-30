@@ -1,0 +1,22 @@
+{
+ "ma": "q_sa_mac_x_cai_phu_lang",
+ "ten": "Cai Phu Đắp Lăng",
+ "loai": "tinh_anh",
+ "vung": "sa_mac",
+ "he": "tro",
+ "than": "husk",
+ "chi_so": {"mau": 90, "danh": 8, "danh_phep": false, "toc": 0.95, "co": 1.35},
+ "net": [
+  {"ma": "giap_truoc", "so": {"chiu": 0.3, "goc": 70}},
+  {"ma": "nhay_cao", "so": {"luc": 0.8, "nhip": 120, "ban_kinh": 3}},
+  {"ma": "goi_bay", "so": {"so": 2, "nhip": 500, "mau": 0.45}}
+ ],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "7A4E2A"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "8C5A30"}, "MAINHAND": {"mon": "iron_shovel"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "than_hon": 1},
+ "chien_loi_pham": ["Thẻ Gỗ Đốc Công", "Dây Thước Bện"],
+ "y_tuong": "Ông che kín phía trước, nhảy lên giậm xuống và gọi phu khi yếu máu, người chơi phải rời chỗ ông sắp rơi rồi vòng ra sau lưng mà đánh.",
+ "diem_yeu": "Lưng không có giáp; vừa đáp xuống là lúc dễ vòng ra sau nhất.",
+ "noi_gap": "Nền lăng đắp dở giữa vùng cát rộng."
+}

@@ -1,0 +1,22 @@
+{
+ "ma": "q_nui_bang_cong_thap",
+ "ten": "Cự Thú Cõng Tháp",
+ "loai": "tinh_anh",
+ "vung": "nui_bang",
+ "he": "gai",
+ "than": "ravager",
+ "chi_so": {"mau": 84, "danh": 11, "danh_phep": false, "toc": 1.18, "co": 1.25},
+ "net": [
+  {"ma": "canh_giu", "so": {"ban_kinh": 14, "hoi": 0.03}},
+  {"ma": "day_lui", "so": {"luc": 1.4, "nhip": 120}},
+  {"ma": "goi_bay", "so": {"so": 2, "nhip": 600, "mau": 0.5}}
+ ],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Đai Tháp Da Dày", "Da Cự Thú"],
+ "y_tuong": "Nó canh đúng một vùng quanh tháp đá, người đứng gần bị hất văng. Khi máu xuống dưới nửa nó gọi thêm đồng loại, nên đánh gọn trước khi bầy kịp tới.",
+ "diem_yeu": "Nó không rời vùng canh quá xa, nên đứng ngoài tầm hất mà đánh thì nó không đuổi theo được.",
+ "noi_gap": "Băng nguyên rộng có cột đá, chỉ ra khi bão tuyết nổi."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_rung_dam_cay_thuc_giac",
+ "ten": "Cổ Mộc Trở Mình",
+ "loai": "thu_dich",
+ "vung": "rung_dam",
+ "he": "gai",
+ "than": "creaking",
+ "chi_so": {"mau": 32, "danh": 5, "danh_phep": false, "toc": 0.9, "co": 1.14},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.02}}, {"ma": "manh_dem", "so": {"gay": 0.35, "toc": 0.15}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lõi Gỗ Thức", "Nhựa Hổ Phách"],
+ "y_tuong": "Nó canh quanh một chỗ, không đi xa. Bạn nhìn thì nó đứng im, nên một người giữ mắt, một người vòng tới đánh; trời tối nó đánh mạnh và nhanh hơn.",
+ "diem_yeu": "Kéo nó ra khỏi chỗ canh là nó quay về, đánh vào lưng lúc đó.",
+ "noi_gap": "Khoảng rừng tối cổ thụ mọc khít, chỉ ban đêm."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_co_may_mr_chuot_cot_ngam_kip",
+ "ten": "Chuột Cót Ngậm Kíp",
+ "loai": "thu_dich",
+ "vung": "co_may",
+ "he": "tro",
+ "than": "endermite",
+ "chi_so": {"mau": 22, "danh": 5, "danh_phep": false, "toc": 1.2, "co": 1.7},
+ "net": [{"ma": "rinh_sau", "so": {"gay": 0.6, "tam": 10}}, {"ma": "no_khi_chet", "so": {"ban_kinh": 3, "st": 10, "cho": 24}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 2},
+ "chien_loi_pham": ["Chìa Lên Cót", "Kíp Đồng Xịt"],
+ "y_tuong": "Con chuột cót bé tí chỉ mò tới khi bạn quay lưng, ngoảnh lại từ xa là nó đứng im. Kíp trong mồm nổ sau khi nó gục, nên bắn từ xa hoặc chém nhát cuối xong thì lùi ngay.",
+ "diem_yeu": "Quay mặt lại đúng lúc nó lấy đà thì nó vồ hụt; nấp sau vách thì vụ nổ không tới.",
+ "noi_gap": "Gầm băng chuyền chất đầy phế liệu."
+}

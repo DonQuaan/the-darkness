@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_mr_ong_do_giu_so_lang",
+ "ten": "Ông Đồ Giữ Sổ Làng",
+ "loai": "thu_dich",
+ "vung": "phe_tich",
+ "he": "quang",
+ "than": "zombie_villager",
+ "chi_so": {"mau": 38, "danh": 6, "danh_phep": false, "toc": 1.0, "co": 0.98},
+ "net": [{"ma": "tang_hinh", "so": {"lau": 100, "nhip": 150}}, {"ma": "goi_bay", "so": {"so": 2, "nhip": 600, "mau": 0.6}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "C62828"}, "MAINHAND": {"mon": "writable_book"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 2, "dong_an": 1},
+ "chien_loi_pham": ["Trang Sổ Đinh Ố Vàng", "Bút Lông Cùn"],
+ "y_tuong": "Cụ mờ đi rồi lại hiện, máu tụt còn chừng sáu phần thì khựng lại đọc sổ, gọi thêm hai ông đồ nữa dậy. Nhắm theo cái khăn đỏ và cuốn sổ lơ lửng, dồn đòn thật nặng để cụ gục trước khi đọc xong; lỡ cụ gọi được thì hai ông mới chỉ có nửa máu, dọn họ trước cho đỡ rối.",
+ "diem_yeu": "Người mờ đi nhưng khăn đỏ với cuốn sổ vẫn thấy rõ; trúng một nhát là cụ hiện nguyên hình.",
+ "noi_gap": "Hiếm, bên bia đá ghi tên người trong làng."
+}

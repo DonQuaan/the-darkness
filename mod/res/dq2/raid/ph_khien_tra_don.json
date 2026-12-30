@@ -1,0 +1,12 @@
+{
+ "ma": "ph_khien_tra_don",
+ "ten": "Khiên Trả Đòn",
+ "kieu": "phuoc",
+ "loai": "thu",
+ "luat": "tra_khien",
+ "mo_ta": "Đỡ được đòn bằng khiên thì kẻ đánh lãnh gấp rưỡi sức món bạn cầm. Giơ khiên đúng lúc.",
+ "so": {
+  "he": 1.5,
+  "nhip": 1
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "replace": false,
+ "values": [
+  "thapdem:bai_trieu",
+  "thapdem:bau_troi",
+  "thapdem:long_dat",
+  "thapdem:nether",
+  "thapdem:nghia_dia",
+  "thapdem:nui_bang",
+  "thapdem:rung_dam"
+ ]
+}

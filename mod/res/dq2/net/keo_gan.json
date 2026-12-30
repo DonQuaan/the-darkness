@@ -1,0 +1,23 @@
+{
+ "ma": "keo_gan",
+ "ten": "kéo lại gần",
+ "lop": "dq2quai.NetKeoGan",
+ "so": {
+  "tam": {
+   "mac": 9.0,
+   "tu": 6.0,
+   "den": 14.0
+  },
+  "luc": {
+   "mac": 0.8,
+   "tu": 0.5,
+   "den": 1.3
+  },
+  "nhip": {
+   "mac": 120.0,
+   "tu": 80.0,
+   "den": 200.0
+  }
+ },
+ "mo_ta": "Kéo người ở xa về phía mình."
+}

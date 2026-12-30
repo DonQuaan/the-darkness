@@ -1,0 +1,29 @@
+{
+ "ma": "nhay_dap",
+ "ten": "Nhảy Đập",
+ "loai": "vukhi",
+ "lop": "dq2vukhi.DongNhayDap",
+ "so": {
+  "cao": {
+   "mac": 0.9,
+   "tu": 0.6,
+   "den": 1.3
+  },
+  "ban_kinh": {
+   "mac": 4.0,
+   "tu": 3.0,
+   "den": 6.0
+  },
+  "he": {
+   "mac": 1.2,
+   "tu": 0.7,
+   "den": 2.0
+  },
+  "hoi": {
+   "mac": 160.0,
+   "tu": 100.0,
+   "den": 300.0
+  }
+ },
+ "mo_ta": "Bật lên rồi nện xuống."
+}

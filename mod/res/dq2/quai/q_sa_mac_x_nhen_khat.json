@@ -1,0 +1,17 @@
+{
+ "ma": "q_sa_mac_x_nhen_khat",
+ "ten": "Nhện Khát Nước",
+ "loai": "thu_dich",
+ "vung": "sa_mac",
+ "he": "huyet",
+ "than": "cave_spider",
+ "chi_so": {"mau": 20, "danh": 4, "danh_phep": false, "toc": 1.1, "co": 1.25},
+ "net": [{"ma": "hut_mau", "so": {"phan": 0.6}}, {"ma": "phan_than", "so": {"so": 2, "mau": 0.3}}],
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Bọc Trứng Khô", "Nanh Cong"],
+ "y_tuong": "Cắn trúng là nó hồi máu, còn nửa máu thì tách ra mấy con nhỏ, người chơi phải giơ khiên đỡ và giữ đất rộng để dọn lũ con.",
+ "diem_yeu": "Không cắn trúng thì không hồi được; lũ con rất yếu, quét một nhát là xong.",
+ "noi_gap": "Giếng cạn và kẽ đá ẩm hiếm hoi giữa cồn."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_ngu_linh_su_03",
+ "ten": "Hiệu Lệnh Đốm Lửa",
+ "loai": "cay",
+ "vai": "ngu_linh_su",
+ "bac": 3,
+ "nhanh": "",
+ "he": "gai",
+ "nen": "echo_shard",
+ "hinh": "weaponmod:boomerang.copper",
+ "danh": 11.0,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "goi_bong", "so": {"lau": 188, "he": 0.269, "hoi": 695}}],
+ "mo_ta": ["Chiếc boomerang đồng bay vòng quanh, kéo thú về đúng hướng. Hồn thú đi theo lệnh rõ ràng hơn trước."],
+ "nguon": {"lo_ren": "cay_ngu_linh_su_02"}
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "pha_bo_phan",
+ "cc": "CC-071",
+ "ten": "Phá bộ phận",
+ "nhom": "Boss",
+ "loai": "luat_moi",
+ "trong_he": "nd.boss",
+ "tep": "mod/src/dqboss/DlBoPhan.java",
+ "so": {
+  "phan_mau": 0.06,
+  "cua": 50,
+  "giam": 0.3,
+  "than_hon": 1,
+  "tro_canh": 8
+ },
+ "mo_ta": "Boss hạng A và S mang hai hoặc ba mảnh quanh người. Đánh từ đúng phía một mảnh cho đủ sức thì nó vỡ, boss yếu đi một chiêu và mảnh vỡ rơi nguyên liệu, trừ trận thử lửa, raid và các trận do cơ chế gọi.",
+ "cach_choi": "Nhìn các mảnh viền sáng quay quanh boss, đứng về phía một mảnh rồi đánh boss từ phía đó tới khi mảnh vỡ. Mảnh đầu tiên vỡ thì chiêu đánh chính của boss nhẹ hẳn, ai góp đòn vào mảnh được than hồn và tro canh. Riêng trận thử lửa, raid và các trận do cơ chế gọi thì mảnh vỡ chỉ làm boss yếu đi, không rơi nguyên liệu."
+}

@@ -1,0 +1,126 @@
+{
+ "ma": "rung_dam_chua_re_ngap",
+ "ten": "Chúa Rễ Ngập Mặn",
+ "danh_hieu": "Kẻ Lấn Từng Tấc Đất",
+ "hang": "S",
+ "vung": "rung_dam",
+ "he": "trieu",
+ "than": "iron_golem",
+ "kieu": "BO",
+ "chi_so": {"mau": 2210, "giap": 12, "chem": 12, "chem_phep": false, "toc_do": 0.24, "co": 2.2, "so_gd": 3, "nghi": 64},
+ "nhip": "phong_thu",
+ "rgb": "2E8B74",
+ "thanh": "BLUE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "muddy_mangrove_roots", "lech": 1.7, "cao": -1.6, "co": 0.8},
+  {"khoi": "mangrove_leaves", "lech": 1.7, "cao": -0.7, "co": 0.9},
+  {"khoi": "mangrove_roots", "lech": 1.7, "cao": -3.2, "co": 0.7},
+  {"khoi": "mangrove_propagule", "lech": 1.7, "cao": -1.2, "co": 0.8},
+  {"khoi": "muddy_mangrove_roots", "lech": 1.7, "cao": -1.6, "co": 0.8},
+  {"khoi": "mangrove_leaves", "lech": 1.7, "cao": -0.7, "co": 0.9}
+ ],
+ "chieu": [
+  {
+   "ten": "Rễ Lấn Bờ",
+   "modun": "mam_hoi_mau",
+   "gd": 1,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "mau": 10, "hoi": 0.006, "lau": 300},
+   "dau_hieu": "cột đốm xanh mọc quanh bãi, mầm đước nhú lên rồi nối tia về ngực nó"
+  },
+  {
+   "ten": "Rễ Quét Ngang",
+   "modun": "song_khep",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "bao": 36,
+   "so": {"tam": 18, "toc": 0.4},
+   "dau_hieu": "một vành đá xanh nhô lên ở rìa bãi, nện xuống rồi chạy dồn vào giữa"
+  },
+  {
+   "ten": "Vùng Lún Gốc",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": true,
+   "st": 10,
+   "bao": 30,
+   "so": {"ban_kinh": 3.5, "them": 2, "xa": 5},
+   "hieu_ung": "slowness:60:1",
+   "dau_hieu": "dưới chân từng người hiện một vòng bùn nâu khép dần",
+   "rgb": "8D5A2B"
+  },
+  {
+   "ten": "Tay Gỗ Đập",
+   "modun": "do_khien",
+   "gd": 2,
+   "di": false,
+   "st": 13,
+   "bao": 36,
+   "so": {"nhat": 2, "cua": 9},
+   "dau_hieu": "vạch sáng chỉ hướng nó sắp đập, chuông reo là lúc giơ khiên, hai nhát liền"
+  },
+  {
+   "ten": "Nhựa Bít Lối",
+   "modun": "tia_xoay",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "bao": 34,
+   "so": {"so": 2, "dai": 16, "lau": 140, "do": 1.6},
+   "hieu_ung": "slowness:30:0",
+   "dau_hieu": "hai dòng nhựa hổ phách kéo ra hai bên gốc rồi quay quanh bãi",
+   "rgb": "C77C2E"
+  },
+  {
+   "ten": "Lấy Hơi Từ Đất",
+   "modun": "xich_keo",
+   "gd": 3,
+   "di": false,
+   "st": 13,
+   "so": {"so": 2, "mau": 4, "luc": 0.22, "lau": 80},
+   "dau_hieu": "sợi xích sáng nối từ ngực nó tới người đứng xa rồi kéo dần vào"
+  },
+  {
+   "ten": "Nước Lớn Chia Bãi",
+   "ghep": ["doi_o", "song"],
+   "cach_tick": 60,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "dau_hieu": "bãi bùn chia ô, vài ô sáng xanh, nước quanh gốc dồn lại thành vành"
+  },
+  {
+   "ten": "Ba Con Triều Giành Bãi",
+   "modun": "ky_rung_dam_chua_re_ngap",
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 12.5,
+   "so": {"nhip": 72, "dai": 15},
+   "dau_hieu": "bãi chia bốn góc, mỗi góc nhú một gốc rễ, rễ bò xa dần theo từng con triều"
+  }
+ ],
+ "cach_pha": [
+  {"ma": "dut_xich", "so": {"so": 3, "mau": 4}, "loi": "Sang giai đoạn hai, xích rễ nối vào nó: chém mắt sáng giữa từng sợi, đứt hết thì nó khuỵu."},
+  {"ma": "can_du", "so": {"so": 3, "giu": 40}, "loi": "Giữ đủ các ô đất sáng cùng lúc, thiếu người thì đi vào khối đe đẩy nó vào ô: nó chôn chân."}
+ ],
+ "luat_san": [{"ma": "nuoc_dang", "so": {"cao": 1}}, {"ma": "cay_hoi", "so": {"so": 3}}],
+ "loi": {
+  "ra_mat": [
+   "Bãi này ta lấn đã nghìn năm. Ngươi xin được mấy bước chân?",
+   "Mỗi con nước ta thêm một gang bùn. Đất dưới gót ngươi cũng đã ghi tên ta.",
+   "Đước không hỏi ai trước khi bén rễ. Ta cũng thế."
+  ],
+  "doi_pha": ["Nước lớn rồi. Chỗ khô của ngươi hẹp đi từng gang.", "Rễ cái đã thức. Con triều này ta lấy cả bãi, không chừa một góc."],
+  "thua": ["Rễ rút rồi... đất này trả lại cho nước.", "Ngươi giữ được đất. Thôi, trồng cho nó xanh, đừng bỏ bãi trơ."]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Hạt Đước Đen",
+ "y_tuong": "Trận giành đất: mầm rễ nối tia nuôi nó, nước dâng ở hai chặng đầu rồi rút cho cây hồi mọc lên, cuối trận rễ phủ bãi theo ba con triều. Người chơi chém mầm, chặt gốc rễ rồi cắm cây đước để giữ lấy góc đất của mình.",
+ "noi_gap": "Sân boss vùng Rừng Đầm trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Chém mầm nối tia xanh trước; khi bãi chia bốn góc thì chặt gốc rễ, cắm đước vào hố rồi đứng trên đất của mình."
+}

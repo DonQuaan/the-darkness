@@ -1,0 +1,18 @@
+{
+ "ma": "cay_ngu_linh_su_02",
+ "ten": "Hiệu Lệnh Than Hồng",
+ "loai": "cay",
+ "vai": "ngu_linh_su",
+ "bac": 2,
+ "nhanh": "",
+ "he": "gai",
+ "nen": "echo_shard",
+ "hinh": "minecraft:bone",
+ "danh": 8.7,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "goi_bong", "so": {"lau": 179, "he": 0.253, "hoi": 723}}],
+ "mo_ta": ["Khúc xương đưa lên, thú nhớ mùi nhà mà lao tới. Chủ gọi tiếp thì chúng vẫn không quên đường về."],
+ "nguon": {"lo_ren": "cay_ngu_linh_su_01"}
+}

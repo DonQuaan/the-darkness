@@ -1,0 +1,18 @@
+{
+ "ma": "q_sa_mac_tuot_vai",
+ "ten": "Xác Tuột Vải",
+ "loai": "thu_dich",
+ "vung": "sa_mac",
+ "he": "tich",
+ "than": "bogged",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": false, "toc": 1.04, "co": 1.14},
+ "net": [{"ma": "lao_toi", "so": {"tam": 10, "luc": 1.1, "nhip": 100}}, {"ma": "manh_dem", "so": {"gay": 0.35, "toc": 0.15}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "6B7A4B"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vải Liệm Dày", "Nhựa Ướp Đen"],
+ "y_tuong": "Nó khựng lại lấy đà rồi lao thẳng vào người gần nhất, ban đêm lao nhanh và đánh nặng hơn. Đứng xa rồi lùi một bước thì cú lao hụt, lúc đó nó khựng lại để người chơi đánh.",
+ "diem_yeu": "Nó chỉ lao khi người chơi ở trong tầm; đứng ngoài tầm rồi lùi thì cú lao hụt và nó mất đà.",
+ "noi_gap": "Hầm mộ dưới đền cát, nơi tối."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "doc_rung_dam_tho_san_ngui_gio",
+ "ten": "Cung Dây Tẩm Khói",
+ "loai": "doc",
+ "vai": "tien_thu",
+ "bac": 8,
+ "nhanh": "",
+ "he": "loi",
+ "nen": "bow",
+ "hinh": "",
+ "danh": 25.6,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dam_lung", "so": {"he": 0.45}}, {"ma": "day_set", "so": {"so": 2, "he": 0.35, "tam": 5, "nhip": 45}}],
+ "mo_ta": ["Phục cuối gió, bắn vào lưng con mồi trước khi nó kịp quay lại.", "Khói theo mũi tên lan sang hai con đứng sát bên."],
+ "nguon": {"boss": "rung_dam_tho_san_ngui_gio"}
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "doc_bai_trieu_do_doc",
+ "ten": "Hải Đồ Ố Vàng",
+ "loai": "doc",
+ "vai": "hoa_khi_su",
+ "bac": 8,
+ "nhanh": "",
+ "he": "loi",
+ "nen": "crossbow",
+ "hinh": "",
+ "danh": 32,
+ "toc": 0.8,
+ "tam": 0.0,
+ "giap": 0,
+ "dong": [{"ma": "mua_ten", "so": {"so": 10, "he": 0.25, "hoi": 220}}, {"ma": "no_lan", "so": {"moi": 4, "he": 0.6, "ban_kinh": 3.5}}],
+ "mo_ta": ["Chuột phải để chấm một điểm trên hải đồ, mưa đạn trút xuống đúng chỗ đó.", "Cứ bốn phát trúng thì nổ lan sang những con đứng sát."],
+ "nguon": {"boss": "bai_trieu_do_doc"}
+}

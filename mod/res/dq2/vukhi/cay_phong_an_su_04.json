@@ -1,0 +1,18 @@
+{
+ "ma": "cay_phong_an_su_04",
+ "ten": "Liềm Đuốc Canh",
+ "loai": "cay",
+ "vai": "phong_an_su",
+ "bac": 4,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "diamond_sword",
+ "hinh": "knightarmorweapons:knight_war_sickle",
+ "danh": 10.0,
+ "toc": 1.6,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dong_cung", "so": {"moi": 8, "lau": 32}}],
+ "mo_ta": ["Liềm chiến của hiệp sĩ canh gác, lưỡi sáng dưới đuốc. Đòn của nó làm kẻ thù cứng lại một nhịp."],
+ "nguon": {"lo_ren": "cay_phong_an_su_03"}
+}

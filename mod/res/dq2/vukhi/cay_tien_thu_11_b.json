@@ -1,0 +1,18 @@
+{
+ "ma": "cay_tien_thu_11_b",
+ "ten": "Liên Nỏ Rạng Đông",
+ "loai": "cay",
+ "vai": "tien_thu",
+ "bac": 11,
+ "nhanh": "b",
+ "he": "suong",
+ "nen": "crossbow",
+ "hinh": "arcananovum:alchemical_arbalest",
+ "danh": 38.3,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "phan_doi", "so": {"he": 0.652, "tam": 5.818}}, {"ma": "ket_lieu", "so": {"nguong": 0.291, "he": 0.693}}],
+ "mo_ta": ["Liên nỏ rạng đông sáng màu bình minh, đòn vào một con còn dội sang con đứng sát bên."],
+ "nguon": {"lo_ren": "cay_tien_thu_10_b"}
+}

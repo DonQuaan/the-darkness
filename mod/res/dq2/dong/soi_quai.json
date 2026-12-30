@@ -1,0 +1,24 @@
+{
+ "ma": "soi_quai",
+ "ten": "Soi Quái",
+ "loai": "congcu",
+ "lop": "dq2vukhi.DongSoiQuai",
+ "so": {
+  "ban_kinh": {
+   "mac": 16.0,
+   "tu": 8.0,
+   "den": 16.0
+  },
+  "lau": {
+   "mac": 100.0,
+   "tu": 60.0,
+   "den": 200.0
+  },
+  "hoi": {
+   "mac": 400.0,
+   "tu": 200.0,
+   "den": 900.0
+  }
+ },
+ "mo_ta": "Chuột phải để quái quanh mình sáng viền, thấy được cả sau tường."
+}

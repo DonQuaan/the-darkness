@@ -1,0 +1,23 @@
+{
+ "ma": "chua_vung_song_ngoai_san",
+ "cc": "CC-068",
+ "ten": "Chúa vùng sống ngoài sân",
+ "nhom": "Boss",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcChuaVungSongNgoaiSan",
+ "so": {
+  "ti_le": 0.2,
+  "o_lau": 72000,
+  "mau": 150,
+  "chem": 8,
+  "tuan": 24,
+  "tam_thu": 10,
+  "thuoc_ha": 4,
+  "moi_con": 2,
+  "kho_tran": 30,
+  "tran_gio": 2,
+  "nghi_tick": 24000
+ },
+ "mo_ta": "Thỉnh thoảng một chúa vùng tự ra đồng ở Thế giới thường, đi tuần quanh chỗ nó hiện. Quái thường lại gần bị nó thu làm thuộc hạ, chạy nhanh và lì đòn hơn, và kho của nó đầy thêm.",
+ "cach_choi": "Mở trang trong Sổ Thắp Đêm để xem hướng và kho, rồi tìm mà hạ. Để càng lâu kho càng đầy (có trần) nhưng thuộc hạ quanh nó cũng đông hơn. Mỗi giờ chơi nhận thưởng tối đa hai lần."
+}

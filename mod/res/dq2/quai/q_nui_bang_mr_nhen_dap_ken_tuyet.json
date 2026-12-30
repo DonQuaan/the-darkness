@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_mr_nhen_dap_ken_tuyet",
+ "ten": "Nhện Đắp Kén Tuyết",
+ "loai": "thu_dich",
+ "vung": "nui_bang",
+ "he": "suong",
+ "than": "spider",
+ "chi_so": {"mau": 26, "danh": 6, "danh_phep": false, "toc": 1.08, "co": 1.02},
+ "net": [{"ma": "dung_tuong", "so": {"dai": 4, "lau": 110, "nhip": 200}}, {"ma": "hut_mau", "so": {"phan": 0.7}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Kén Tuyết Đặc"],
+ "y_tuong": "Nó đắp vách băng ngay sau lưng bạn để cắt đường lùi, rồi cắn trúng nhát nào hồi máu nhát ấy. Thấy nó đứng khựng và nghe tiếng tuyết lạo xạo thì tạt ngang ra chỗ trống ngay; lỡ bị chặn thì giơ khiên, đừng cho nó nếm máu.",
+ "diem_yeu": "Đỡ được bằng khiên thì nó không hồi gì. Hạ nó là vách đổ theo.",
+ "noi_gap": "Khe đá khuất gió, tơ nhện phủ sương."
+}

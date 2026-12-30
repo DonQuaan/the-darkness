@@ -1,0 +1,18 @@
+{
+ "ma": "q_long_dat_bong_khi_mo",
+ "ten": "Bọc Khí Mỏ",
+ "loai": "thu_dich",
+ "vung": "long_dat",
+ "he": "loi",
+ "than": "slime",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 0.97, "co": 1.06},
+ "net": [{"ma": "no_khi_chet", "so": {"ban_kinh": 3, "st": 8, "cho": 24}}, {"ma": "de_vung", "so": {"ban_kinh": 2, "st": 2, "lau": 80}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Nhựa Khí", "Diêm Sinh"],
+ "y_tuong": "Nó bò tới đâu để lại vũng nhựa khí hại tới đó, chết thì còn nổ. Đừng đứng sát lúc hạ nó, đánh từ xa là an toàn nhất.",
+ "diem_yeu": "Nổ xong vũng nhựa còn đọng lại một lúc, đứng vào là dính.",
+ "noi_gap": "Túi hang kín vừa bị đào thủng."
+}

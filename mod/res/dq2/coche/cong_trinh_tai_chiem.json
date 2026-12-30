@@ -1,0 +1,15 @@
+{
+ "ma": "cong_trinh_tai_chiem",
+ "cc": "CC-118",
+ "ten": "Công trình tái chiếm",
+ "nhom": "Khám phá và công trình",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcCongTrinhTaiChiem",
+ "so": {
+  "can_ha": 12,
+  "tran_gio": 2,
+  "ngay_bo": 3
+ },
+ "mo_ta": "Công trình lớn đã dọn mà bỏ quá ba ngày trong game, lần quay lại sẽ thấy quái chiếm lại, đông và trâu hơn lần trước, tối đa cấp năm. Dẹp hết thì được Than Hồn theo cấp.",
+ "cach_choi": "Mở trang Công trình tái chiếm để biết chỗ nào đang chờ, quay lại đó và hạ hết đợt quái. Đi quá xa giữa chừng thì đợt tan, vào lại đánh từ đầu. Không quay lại cũng không mất trạm hay đồ."
+}

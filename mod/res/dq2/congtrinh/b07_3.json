@@ -1,0 +1,39 @@
+{
+ "ma": "b07_3",
+ "ten": "Boong Treo Bãi Cạn",
+ "mat_bang": "b07",
+ "bien_the": 3,
+ "vung": "bai_trieu",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "boong_treo",
+  "so_khoi": 1,
+  "so_xich": 4,
+  "cao": 27,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_bai_trieu_cam_coc",
+  "q_bai_trieu_co_thu",
+  "q_bai_trieu_ganh_trieu"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa trên boong thì chủ tướng bãi triều ra đấu; thùng hàng là chỗ nấp, hai dốc bậc là đường lui.",
+ "su": "Con thuyền chở đồ cúng không kịp về bến, dân chài kéo luôn cả boong lên cột cho khỏi ngập. Dây thừng mục đã thay bằng xích, còn hũ muối vẫn buộc chặt.",
+ "moc": {
+  "be": [
+   [17, 9, 14],
+   [29, 9, 26],
+   [29, 9, 14],
+   [17, 9, 26]
+  ],
+  "ruong": [
+   [31, 1, 28],
+   [23, 9, 9]
+  ],
+  "cua": [
+   [23, 1, 42]
+  ]
+ },
+ "kich_thuoc": [44, 30, 44]
+}

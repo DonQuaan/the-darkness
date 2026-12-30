@@ -1,0 +1,31 @@
+{
+ "ma": "phong_an_su",
+ "ten": "Phong Ấn Sư",
+ "nhom": "phụ trợ, khống chế",
+ "lop": "dq2vai.VaiPhongAnSu",
+ "y": "Trói đêm lại đủ lâu để người khác kết thúc nó: khắc ấn làm con quái mềm đi, rồi chọn lúc giữ chân hay gặt hết.",
+ "gay": 0.88,
+ "chiu": 0.94,
+ "ban_cong": 0.075,
+ "ban_song": 0.09,
+ "tay_phu": "ống thổi, phi tiêu",
+ "nhanh": { "a": "Trói", "b": "Gặt Ấn" },
+ "noi_tai": { "ten": "Khắc Ấn", "mo_ta": "Mỗi nhát khắc 1 ấn, tối đa 5, giữ được 8 giây. Mỗi ấn làm con quái đánh nhẹ đi 1,5 % và ăn đòn của cả đội đau thêm 1,5 %. Đi một mình thì bạn gây thêm 22 %, chịu bớt 12 %." },
+ "chieu": [
+  { "ma": "xich_troi", "ten": "Xích Trói", "nhanh": "a", "hoi": 280, "mo_ta": "Kéo con quái đang nhìn trong 10 khối lại gần, giữ chân 3 giây và khắc 2 ấn. Boss không bị kéo, chỉ khựng chân và đánh nhẹ đi trong 0,75 giây." },
+  { "ma": "gat", "ten": "Gặt", "nhanh": "b", "hoi": 240, "mo_ta": "Nổ mọi ấn của bạn trong 8 khối: mỗi ấn gây 18 % một nhát chém và trả bạn 1 % máu, nhiều nhất 25 % máu mỗi 10 giây." }
+ ],
+ "tuyet_ky": { "ten": "Khoá Hư Không", "mo_ta": "Quái thường trong 9 khối đứng im 4 giây, không làm ai đau. Boss khựng chân và đánh nhẹ hẳn trong 1 giây, rồi mang đủ 5 ấn. Trước bậc VIII chỉ rộng 6 khối, bằng nửa thời gian và khắc 3 ấn." },
+ "vach": { "danh": 2, "bi_danh": 3 },
+ "loi_dung": [
+  { "ten": "Cai Ngục", "nhanh": "a", "do": "Giáp trung, phép Vững Chãi", "khi": "Có con quái cứ đòi chạy tới người đứng sau, cần giữ nó lại" },
+  { "ten": "Thợ Gặt", "nhanh": "b", "do": "Đá rune tốc đánh, phép Vệt Trăng", "khi": "Quái kéo tới từng đợt đông, khắc lan ra rồi gặt một lượt" },
+  { "ten": "Săn Tướng", "nhanh": "a", "do": "Phép Lôi Ấn, phép Huyết Khế", "khi": "Đi một mình tìm quái tinh nhuệ, trói rồi đánh lúc nó chưa với tới" }
+ ],
+ "meo": [
+  "Đánh boss thì giữ đủ 5 chấm sáng trên đầu nó. Ngừng chém 8 giây là ấn tan hết, cả đội mất phần đau thêm.",
+  "Ném xích đúng lúc boss vung đòn nặng: cả đội ăn đòn ấy nhẹ đi gần một phần ba.",
+  "Gặt là tiêu sạch ấn. Đang cần đội đánh mạnh thì khoan gặt, để dành lúc bạn sắp hết máu hoặc boss sắp gục.",
+  "Hai Phong Ấn Sư cùng khắc một con thì chỉ tính bộ ấn nhiều hơn, nên mỗi người giữ một con."
+ ]
+}

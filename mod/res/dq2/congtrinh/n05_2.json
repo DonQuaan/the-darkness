@@ -1,0 +1,40 @@
+{
+ "ma": "n05_2",
+ "ten": "Lồng Sườn Đồng Rễ",
+ "mat_bang": "n05",
+ "bien_the": 2,
+ "vung": "co_may",
+ "kieu": "hiem",
+ "tham_so": {
+  "dang": "suon_dai",
+  "so_re": 10,
+  "noi_vom": true,
+  "ban_kinh": 22,
+  "cao": 11,
+  "so_be": 1,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_co_may_day_khoi",
+  "q_co_may_nhen_thoi",
+  "q_co_may_moc_xich",
+  "q_co_may_tho_han"
+ ],
+ "viec": "Giữ vòng sáng dưới sống rễ đủ chín mươi giây giữa các đợt quái. Nếu thấy ấn cũ thì lấy rồi chạy dọc lối giữa ra cửa tây trong sáu mươi giây.",
+ "su": "Đồng chảy vào đất rồi mọc lại thành rễ, kẹp nguyên một dãy bàn thợ. Trên bàn cuối, chiếc cờ lê vẫn nằm cạnh bánh răng mới lắp được một nửa.",
+ "moc": {
+  "be": [
+   [24, 1, 11]
+  ],
+  "ruong": [
+   [40, 1, 11],
+   [19, 1, 19],
+   [30, 1, 3]
+  ],
+  "cua": [
+   [2, 1, 11]
+  ]
+ },
+ "kich_thuoc": [48, 14, 23]
+}

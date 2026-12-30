@@ -1,0 +1,18 @@
+{
+ "ma": "cay_phong_an_su_07_a",
+ "ten": "Xích Chuỳ Hồn Hoả",
+ "loai": "cay",
+ "vai": "phong_an_su",
+ "bac": 7,
+ "nhanh": "a",
+ "he": "tich",
+ "nen": "mace",
+ "hinh": "weaponmod:flail.iron",
+ "danh": 32.5,
+ "toc": 0.7,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dong_cung", "so": {"moi": 7, "lau": 36}}, {"ma": "ghi_no", "so": {"phan": 0.333, "lau": 112, "hoi": 333}}],
+ "mo_ta": ["Xích sắt quấn lấy chuỳ lửa, quật xuống nặng như núi.", "Chuột phải rồi đánh để ghi nợ, hết giờ kẻ đó phải trả thêm."],
+ "nguon": {"lo_ren": "cay_phong_an_su_06"}
+}

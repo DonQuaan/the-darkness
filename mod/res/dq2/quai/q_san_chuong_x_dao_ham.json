@@ -1,0 +1,22 @@
+{
+ "ma": "q_san_chuong_x_dao_ham",
+ "ten": "Toán Trưởng Đào Hầm",
+ "loai": "tinh_anh",
+ "vung": "san_chuong",
+ "he": "suong",
+ "than": "vindicator",
+ "chi_so": {"mau": 80, "danh": 9, "danh_phep": false, "toc": 1.05, "co": 1.18},
+ "net": [
+  {"ma": "don_tho", "so": {"nhip": 170, "tam": 10}},
+  {"ma": "goi_bay", "so": {"so": 2, "nhip": 500, "mau": 0.4}},
+  {"ma": "de_vung", "so": {"ban_kinh": 2, "st": 2, "lau": 70}}
+ ],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "55524A"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Xẻng Lệnh Cùn", "Bản Đồ Hầm"],
+ "y_tuong": "Nó chui đất trồi lên ngay cạnh người, để lại vũng hại trên đường đi và gọi thêm quân khi yếu máu, hãy để dành đòn mạnh cho lúc đó mà kết liễu nhanh.",
+ "diem_yeu": "Nó chỉ gọi quân một lần mỗi đợt; lên bậc đá cao hoặc đi vòng thì khỏi dính vũng.",
+ "noi_gap": "Những mảng đất bị xới tung quanh chân tháp chuông."
+}

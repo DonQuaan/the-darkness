@@ -1,0 +1,20 @@
+{
+ "ma": "b07",
+ "so": 7,
+ "ten": "Hồn Hoả",
+ "gay": 1.42,
+ "thu": 1.27,
+ "mo": "chọn nhánh, dùng trọn chiêu nhánh",
+ "gia": {
+  "tro_canh": 480,
+  "than_hon": 22,
+  "trang_su": 27,
+  "manh_thien_dang": 7,
+  "dau_dia_chi": 3
+ },
+ "dieu_kien": {
+  "vat_chung": 5,
+  "boss_hang": "A"
+ },
+ "mo_ta": "Chọn một trong hai nhánh của vai, việc này cần Mảnh Thiên Đăng từ boss hạng A."
+}

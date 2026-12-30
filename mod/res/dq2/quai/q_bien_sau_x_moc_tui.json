@@ -1,0 +1,18 @@
+{
+ "ma": "q_bien_sau_x_moc_tui",
+ "ten": "Gã Hôi Của Xác Tàu",
+ "loai": "thu_dich",
+ "vung": "bien_sau",
+ "he": "huyet",
+ "than": "vindicator",
+ "chi_so": {"mau": 30, "danh": 5, "danh_phep": false, "toc": 1.15, "co": 0.95},
+ "net": [{"ma": "cap_do", "so": {"so": 2, "toc": 0.3}}, {"ma": "lao_toi", "so": {"tam": 9, "nhip": 120}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "3A5A6A"}, "MAINHAND": {"mon": "iron_axe"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Túi Vải Ướt", "Đồng Xu Gỉ"],
+ "y_tuong": "Hắn lao tới chộp một ít nguyên liệu trong người bạn rồi ôm của bỏ chạy, nên đừng lùi về mà phải đuổi theo hạ hắn để đòi lại gấp đôi.",
+ "diem_yeu": "Hắn khựng lại lấy đà trước khi lao; né ngang đúng lúc đó thì không mất gì và chém được sau lưng.",
+ "noi_gap": "Boong và khoang tàu đắm còn sót hàng."
+}

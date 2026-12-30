@@ -1,0 +1,14 @@
+{
+ "ma": "xeng_moc_vach",
+ "ten": "Xẻng Móc Vách",
+ "loai": "congcu",
+ "bac": 6,
+ "he": "tich",
+ "nen": "iron_shovel",
+ "hinh": "",
+ "toc_dao": 10,
+ "ben": 1600,
+ "dong": [{"ma": "moc_minh", "so": {}}, {"ma": "hut_do", "so": {}}],
+ "mo_ta": ["Chuột phải vào vách đá ở xa để móc vào rồi kéo mình tới đó.", "Đào khối nào bằng xẻng này thì đồ rơi bay thẳng về túi."],
+ "nguon": {"boss": "bai_trieu_mo_neo"}
+}

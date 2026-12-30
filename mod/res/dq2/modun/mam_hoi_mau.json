@@ -1,0 +1,38 @@
+{
+ "ma": "mam_hoi_mau",
+ "ten": "Mầm hồi máu",
+ "lop": "dqboss.MdMamHoiMau",
+ "ne": "phá vật triệu hồi",
+ "vai": "goi",
+ "kieu": [
+  "BO",
+  "BOI"
+ ],
+ "bao": 24,
+ "ngat": true,
+ "st": 0.0,
+ "phep": false,
+ "so": {
+  "so": {
+   "mac": 2.0,
+   "tu": 1.0,
+   "den": 3.0
+  },
+  "mau": {
+   "mac": 10.0,
+   "tu": 5.0,
+   "den": 30.0
+  },
+  "hoi": {
+   "mac": 0.01,
+   "tu": 0.004,
+   "den": 0.02
+  },
+  "lau": {
+   "mac": 240.0,
+   "tu": 160.0,
+   "den": 400.0
+  }
+ },
+ "mo_ta": "Mầm nối tia vào boss và hồi máu cho nó."
+}

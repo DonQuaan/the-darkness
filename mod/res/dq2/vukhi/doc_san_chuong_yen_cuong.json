@@ -1,0 +1,18 @@
+{
+ "ma": "doc_san_chuong_yen_cuong",
+ "ten": "Rìu Yên Cương",
+ "loai": "doc",
+ "vai": "cuong_chien",
+ "bac": 8,
+ "nhanh": "",
+ "he": "gai",
+ "nen": "netherite_axe",
+ "hinh": "",
+ "danh": 28.4,
+ "toc": 0.9,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "hat_tung", "so": {"luc": 1.1, "moi": 4}}, {"ma": "cuong_mau", "so": {"he": 0.7}}],
+ "mo_ta": ["Cứ bốn nhát thì hất văng kẻ trước mặt, tách nó khỏi bầy.", "Máu càng vơi, lưỡi rìu càng hung. Đừng hồi máu vội nếu còn đứng vững."],
+ "nguon": {"boss": "san_chuong_ky_thu"}
+}

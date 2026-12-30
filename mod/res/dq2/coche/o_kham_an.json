@@ -1,0 +1,20 @@
+{
+ "ma": "o_kham_an",
+ "cc": "CC-035",
+ "ten": "Ô khảm ấn",
+ "nhom": "Vũ khí và rèn",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcOKhamAn",
+ "so": {
+  "ti_le": 0.15,
+  "chac": 10,
+  "tran_gio": 4,
+  "phi_cap": 3,
+  "nay": 0.4,
+  "xuyen": 0.5,
+  "hut": 0.08,
+  "hut_toi_da": 2
+ },
+ "mo_ta": "Hạ quái tinh nhuệ có cơ hội nhặt ấn. Khảm ấn vào ô của vũ khí để đòn đánh nảy, xuyên hoặc hút máu, tháo ra tốn cấp kinh nghiệm.",
+ "cach_choi": "Săn quái tinh nhuệ và hung thần để nhặt ấn, rồi cầm vũ khí cận chiến mở trang Ô khảm ấn trong Sổ Thắp Đêm để khảm. Muốn đổi ấn thì tháo, tốn ba cấp kinh nghiệm."
+}

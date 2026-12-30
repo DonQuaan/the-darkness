@@ -1,0 +1,17 @@
+{
+ "ma": "cs_den_soi",
+ "ten": "Đèn Soi",
+ "kieu": "cong_su",
+ "mo_ta": "Quái trong 8 khối hiện viền sáng và ăn đòn đau thêm 15 %. Kéo chúng vào vùng đèn rồi mới dồn sức.",
+ "mon": "minecraft:sea_lantern",
+ "khoi": [
+  "stripped_oak_log",
+  "sea_lantern"
+ ],
+ "so": {
+  "gia": 8,
+  "mau": 30,
+  "tam": 8,
+  "them": 0.15
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "ma": "phe_tich_chep_so",
+ "ten": "Kẻ Chép Sổ Tên",
+ "danh_hieu": "Người Ghi Trước Ngày Tàn",
+ "hang": "B",
+ "vung": "phe_tich",
+ "he": "tich",
+ "than": "illusioner",
+ "kieu": "BO",
+ "chi_so": {"mau": 970, "giap": 8, "chem": 5, "chem_phep": true, "toc_do": 0.29, "co": 1.5, "so_gd": 2, "nghi": 58},
+ "nhip": "trieu_hoi",
+ "rgb": "AB47BC",
+ "thanh": "PURPLE",
+ "mac": {"MAINHAND": {"mon": "feather"}, "OFFHAND": {"mon": "writable_book"}},
+ "trang_suc": [
+  {"khoi": "bookshelf", "lech": 0.95, "cao": 0.45, "co": 0.36},
+  {"khoi": "lectern", "lech": 0.95, "cao": -0.3, "co": 0.4},
+  {"khoi": "black_wool", "lech": 1.0, "cao": 0.1, "co": 0.24}
+ ],
+ "chieu": [
+  {
+   "ten": "Nét Bút Gọi Tên",
+   "modun": "bom_gan",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"ban_kinh": 4.5, "so": 1},
+   "dau_hieu": "tên một người hiện thành chữ sáng trên đầu: viết xong thì nổ, mang ra xa bạn hoặc tới sát nó"
+  },
+  {
+   "ten": "Trang Bay",
+   "modun": "moc_no",
+   "gd": 1,
+   "di": true,
+   "st": 6,
+   "so": {"so": 3, "han": 110, "ban_kinh": 4},
+   "dau_hieu": "ba tờ giấy rời sổ, chữ đếm ngược; chém sớm thì tờ giấy bay ngược vào nó"
+  },
+  {
+   "ten": "Giọt Mực Rơi",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 5,
+   "so": {"ban_kinh": 2.5, "them": 1, "xa": 6},
+   "dau_hieu": "chấm mực đen loang rộng dưới chân từng người"
+  },
+  {
+   "ten": "Gạch Tên",
+   "modun": "do_khien",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"nhat": 2, "cua": 10},
+   "dau_hieu": "nó vạch một nét bút ngang không trung: giơ khiên đúng lúc nét vạch xuống, hai nhát liền"
+  },
+  {
+   "ten": "Bản Sao Chép",
+   "modun": "phan_than",
+   "gd": 2,
+   "di": false,
+   "st": 5.5,
+   "so": {"so": 4, "lau": 180},
+   "dau_hieu": "nó gấp sổ, bốn bản chép giống hệt xếp quanh sân; chỉ bản thật còn đeo sách"
+  }
+ ],
+ "cach_pha": [{"ma": "im_lang", "so": {"lau": 80, "choang": 90}, "loi": "Khi nó ngưng bút để nghe tên, cả đội dừng tay. Im đủ lâu thì ngòi bút gãy!"}],
+ "luat_san": [{"ma": "lang_troi", "so": {"so": 5, "toc": 0.03}}],
+ "loi": {
+  "ra_mat": ["Tên ngươi ta chép sẵn rồi, chỉ còn thiếu ngày.", "Đứng yên nào, chữ cuối ta viết hay bị lem.", "Cả làng này đều nằm trong sổ. Trang của ngươi ở ngay sau."],
+  "doi_pha": ["Hết mực đen. Ta chép ngươi bằng chính cái bóng của ngươi."],
+  "thua": ["Trang này... để trống.", "Ngòi gãy rồi. Ai sẽ nhớ tên họ đây?"]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Ngòi Bút Hư Vô",
+ "y_tuong": "Kẻ giữ sổ viết tên người sống: viết xong một cái tên là nổ, các trang rời bay đi đếm ngược. Thỉnh thoảng nó ngưng bút lắng nghe, lúc ấy cả đội phải nhịn đánh thì ngòi bút mới gãy.",
+ "noi_gap": "Sân boss vùng Phế Tích trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Thấy nó khum tay nghe thì thu vũ khí lại, còn tên mình sáng lên thì tránh xa đồng đội."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_ngu_linh_su_10_b",
+ "ten": "Bùa Ước Nhật Thực",
+ "loai": "cay",
+ "vai": "ngu_linh_su",
+ "bac": 10,
+ "nhanh": "b",
+ "he": "trieu",
+ "nen": "nether_star",
+ "hinh": "arcananovum:spawner_harness",
+ "danh": 27.8,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "goi_bong", "so": {"lau": 252, "he": 0.381, "hoi": 505}}, {"ma": "day_set", "so": {"so": 5, "he": 0.595, "tam": 7.295, "nhip": 40}}],
+ "mo_ta": ["Chiếc lồng sinh vật giữ thú bên chủ, không để chúng lạc khỏi tầm mắt. Lời ước còn nguyên thì thú còn ở lại."],
+ "nguon": {"lo_ren": "cay_ngu_linh_su_09_b"}
+}

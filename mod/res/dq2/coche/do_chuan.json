@@ -1,0 +1,22 @@
+{
+ "ma": "do_chuan",
+ "cc": "CC-005",
+ "ten": "Đỡ chuẩn",
+ "nhom": "Chiến đấu và trạng thái",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcDoChuan",
+ "so": {
+  "cua": 6,
+  "nghi": 15,
+  "phan": 0.5,
+  "tran_phan": 3,
+  "day": 0.9,
+  "moi_the": 0.1,
+  "giu": 160,
+  "tran_gio": 40,
+  "moi_qua": 10,
+  "qua": 2
+ },
+ "mo_ta": "Giơ khiên trong 0,3 giây trước khi đòn tới thì không mất máu, phản lại một nửa sức đánh của kẻ địch, đẩy lùi nó và được một nấc Thế. Mỗi nấc cộng 10% cho đòn trúng kế tiếp, tối đa 3 nấc, giữ 8 giây. Quái tinh nhuệ còn bị bào một nấc thế thủ.",
+ "cach_choi": "Hạ khiên và nhìn thẳng vào con quái, thấy nó vung tay mới giơ khiên. Bấm khiên liên tục thì không tính, chờ gần một giây giữa hai lần giơ. Đỡ chuẩn vài lần liền để dồn Thế rồi đánh trả."
+}

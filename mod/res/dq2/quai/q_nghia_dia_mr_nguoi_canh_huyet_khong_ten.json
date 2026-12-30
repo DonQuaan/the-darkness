@@ -1,0 +1,22 @@
+{
+ "ma": "q_nghia_dia_mr_nguoi_canh_huyet_khong_ten",
+ "ten": "Người Canh Huyệt Không Tên",
+ "loai": "tinh_anh",
+ "vung": "nghia_dia",
+ "he": "suong",
+ "than": "enderman",
+ "chi_so": {"mau": 90, "danh": 10, "danh_phep": false, "toc": 0.95, "co": 1.25},
+ "net": [
+  {"ma": "canh_giu", "so": {"ban_kinh": 10, "hoi": 0.04}},
+  {"ma": "keo_gan", "so": {"tam": 13, "luc": 1.0, "nhip": 140}},
+  {"ma": "manh_dem", "so": {"gay": 0.35, "toc": 0.1}}
+ ],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Bài Vị Để Trống", "Sợi Xích Huyệt"],
+ "y_tuong": "Lùi xa thì dây của nó lôi bạn về, còn dụ nó đi xa thì nó bỏ về huyệt mà lành lại. Hãy đánh liền tay ngay quanh huyệt; cần thở thì nấp sau bia đá thật nhanh, để nó yên quá ba giây là công cốc.",
+ "diem_yeu": "Đi quá mười khối là nó tự quay về huyệt, nên bạn chọn trước được chỗ đứng đánh. Trời sáng thì nó chậm và nhẹ tay hơn.",
+ "noi_gap": "Huyệt đào sẵn chưa có bia, giữa nghĩa địa."
+}

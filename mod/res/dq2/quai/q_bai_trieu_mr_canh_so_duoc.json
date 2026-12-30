@@ -1,0 +1,18 @@
+{
+ "ma": "q_bai_trieu_mr_canh_so_duoc",
+ "ten": "Lính Canh Sợ Đuốc",
+ "loai": "thu_dich",
+ "vung": "bai_trieu",
+ "he": "tich",
+ "than": "stray",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": false, "toc": 1.02, "co": 1.05},
+ "net": [{"ma": "so_sang", "so": {"muc": 9, "chiu": 1.6}}, {"ma": "tang_hinh", "so": {"lau": 60, "nhip": 180}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "5DADE2"}},
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Bấc Đuốc Tắt", "Mũ Lính Phủ Muối"],
+ "y_tuong": "Nó bắn vài mũi rồi mờ vào đêm. Cắm đuốc quanh chỗ mình đứng: gặp sáng nó phải lùi ra, còn đòn của bạn thì đau hơn hẳn.",
+ "diem_yeu": "Lúc mờ đi, cái mũ xanh và cây cung vẫn lơ lửng, dưới chân còn vệt khói. Cứ nhắm ngay dưới mũ mà đánh.",
+ "noi_gap": "Chòi canh mất đèn ngoài bãi lầy, ban đêm."
+}

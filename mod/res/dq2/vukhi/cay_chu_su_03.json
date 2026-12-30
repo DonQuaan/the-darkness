@@ -1,0 +1,18 @@
+{
+ "ma": "cay_chu_su_03",
+ "ten": "Quyền Trượng Đốm Lửa",
+ "loai": "cay",
+ "vai": "chu_su",
+ "bac": 3,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "echo_shard",
+ "hinh": "enchantable_staffs:reinforced_iron_staff",
+ "danh": 10.9,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "vung_he", "so": {"ban_kinh": 2.682, "he": 0.202, "lau": 74, "hoi": 232}}],
+ "mo_ta": ["Trượng sắt gia cố, khắc dấu lửa nhỏ. Giữ khoảng cách, đừng để kẻ địch áp sát lúc đang niệm."],
+ "nguon": {"lo_ren": "cay_chu_su_02"}
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_nether_lon_an_nam",
+ "ten": "Lợn Rễ Đỏ",
+ "loai": "thu_dich",
+ "vung": "nether",
+ "he": "gai",
+ "than": "hoglin",
+ "chi_so": {"mau": 36, "danh": 7, "danh_phep": false, "toc": 1.11, "co": 1.14},
+ "net": [{"ma": "lao_toi", "so": {"tam": 10, "luc": 1.1, "nhip": 140}}, {"ma": "chua_ban", "so": {"ban_kinh": 8, "hoi": 0.05, "nhip": 80}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Ngà Rễ", "Da Dày Đỏ"],
+ "y_tuong": "Nó lao thẳng như xe húc, có đà thì đòn rất đau. Đồng loại bị thương gần nó được chữa lại, nên hạ con đang chữa trước khi dồn đòn.",
+ "diem_yeu": "Lúc khựng lấy đà nó không đổi hướng, bạn né sang ngang là nó lao trượt qua.",
+ "noi_gap": "Rừng đỏ thẫm, bãi đất trống giữa các gốc nấm lớn."
+}

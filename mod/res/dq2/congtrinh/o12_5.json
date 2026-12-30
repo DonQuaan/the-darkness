@@ -1,0 +1,39 @@
+{
+ "ma": "o12_5",
+ "ten": "Miệng Vực Thở Lạnh",
+ "mat_bang": "o12",
+ "bien_the": 5,
+ "vung": "long_dat",
+ "kieu": "hiem",
+ "tham_so": {
+  "dang": "mieng_vuc",
+  "nhanh": 4,
+  "tang": 1,
+  "gian": "xich",
+  "cao": 11
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_long_dat_hoi_tho_ham",
+  "q_long_dat_chong_lo",
+  "q_long_dat_phu_da_phien",
+  "q_long_dat_doi_rut_mau"
+ ],
+ "viec": "Xuống đáy giếng rồi giữ vòng sáng cho đủ chín mươi giây, hoặc cầm được ấn cũ thì chạy lên khỏi miệng vực trước khi hết giờ.",
+ "su": "Thợ mỏ buộc đèn vào cáp thả xuống để xem đáy còn thở không. Hai sợi vẫn chăng đó, còn người cầm đầu dây thì đã xuống theo.",
+ "moc": {
+  "be": [
+   [19, 1, 19]
+  ],
+  "ruong": [
+   [0, 1, 19],
+   [38, 1, 19],
+   [19, 1, 0]
+  ],
+  "cua": [
+   [19, 11, 38]
+  ]
+ },
+ "kich_thuoc": [39, 37, 39],
+ "chim": 10
+}

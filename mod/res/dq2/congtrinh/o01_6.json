@@ -1,0 +1,47 @@
+{
+ "ma": "o01_6",
+ "ten": "Giếng Đấu Không Tên",
+ "mat_bang": "o01",
+ "bien_the": 6,
+ "vung": "nghia_dia",
+ "kieu": "o_quai",
+ "tham_so": {
+  "ban_kinh": 14,
+  "long_san": 8,
+  "bac_khan_dai": 2,
+  "cao_bac": 1,
+  "tuong": 13,
+  "cung_sap": 60,
+  "huong_sap": [300],
+  "hinh": "bat_giac",
+  "dai": 0,
+  "hoc": 5,
+  "thap": 0,
+  "cao_thap": 0,
+  "so_be": 3,
+  "hang": 1
+ },
+ "hang_ruong": 1,
+ "quai": [
+  "q_nghia_dia_linh_chet_tro_day",
+  "q_nghia_dia_linh_xep_thuan",
+  "q_nghia_dia_muon_den",
+  "q_nghia_dia_dai_ky_thong_linh"
+ ],
+ "viec": "Trụ qua ba lượt lính gượng dậy trong vòng tường cao, lượt cuối có một con tinh anh; mép tường sập là đường lui duy nhất ngoài cửa chính.",
+ "su": "Tường xây cao thế này không phải để che mưa cho người xem. Phía trong, cách mặt đất một tầm với, có hàng trăm vết móng khắc thành hàng.",
+ "moc": {
+  "be": [
+   [14, 2, 9],
+   [19, 2, 17],
+   [9, 2, 17]
+  ],
+  "ruong": [
+   [8, 1, 3]
+  ],
+  "cua": [
+   [14, 1, 28]
+  ]
+ },
+ "kich_thuoc": [29, 20, 29]
+}

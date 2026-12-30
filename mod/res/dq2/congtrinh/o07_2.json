@@ -1,0 +1,44 @@
+{
+ "ma": "o07_2",
+ "ten": "Giếng Bậc Bốn Lầu",
+ "mat_bang": "o07",
+ "bien_the": 2,
+ "vung": "sa_mac",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "gieng_bac",
+  "ban_kinh": 21,
+  "so_ngan": 4,
+  "dao": 2,
+  "sau": 2,
+  "cao_vanh": 9,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_sa_mac_nguoi_nam_cat",
+  "q_sa_mac_noi_chop",
+  "q_sa_mac_keo_linh_xa",
+  "q_sa_mac_tu_te_mat_troi_tat"
+ ],
+ "viec": "Xuống hết các bậc, đốt bốn bệ lửa quanh lòng giếng để gọi boss sa mạc; xong việc thì chờ ba ngày game giếng mới mở lại.",
+ "su": "Bình gốm xếp thành hàng trên từng bậc, cái nào cũng ngửa miệng lên trời. Ở bậc thấp nhất, dây gàu đứt còn buộc vào một chiếc dép trẻ con.",
+ "moc": {
+  "be": [
+   [21, 3, 28],
+   [28, 3, 21],
+   [21, 3, 14],
+   [14, 3, 21]
+  ],
+  "ruong": [
+   [36, 3, 12],
+   [5, 3, 30],
+   [2, 12, 2]
+  ],
+  "cua": [
+   [21, 3, 42]
+  ]
+ },
+ "kich_thuoc": [43, 24, 43],
+ "chim": 2
+}

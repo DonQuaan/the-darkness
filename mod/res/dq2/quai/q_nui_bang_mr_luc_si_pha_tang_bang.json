@@ -1,0 +1,22 @@
+{
+ "ma": "q_nui_bang_mr_luc_si_pha_tang_bang",
+ "ten": "Lực Sĩ Phá Tảng Băng",
+ "loai": "tinh_anh",
+ "vung": "nui_bang",
+ "he": "gai",
+ "than": "zombie",
+ "chi_so": {"mau": 96, "danh": 11, "danh_phep": false, "toc": 0.86, "co": 1.45},
+ "net": [
+  {"ma": "nhay_cao", "so": {"luc": 1.0, "nhip": 110, "ban_kinh": 4}},
+  {"ma": "yeu_lung", "so": {"chiu": 0.15, "lung": 1.7}},
+  {"ma": "nem_vat", "so": {"tam": 15, "st": 8, "nhip": 120}}
+ ],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "B02E26"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "6B4226"}, "MAINHAND": {"mon": "mace"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Lõi Băng Nghìn Đông", "Quấn Tay Da Gấu"],
+ "y_tuong": "Ở xa hắn liệng tảng băng, lại gần hắn nhảy bổ xuống, còn chém trước ngực chỉ như chém vách núi. Bước khỏi vòng giậm thật rộng, và hễ hắn khựng lại không xoay người là vòng ngay ra sau.",
+ "diem_yeu": "Đòn sau lưng đau hơn hẳn. Đánh trúng bạn xong hắn hay đứng khựng, một mình cũng vòng kịp.",
+ "noi_gap": "Bãi tảng băng vỡ dưới chân dốc lớn."
+}

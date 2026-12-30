@@ -1,0 +1,18 @@
+{
+ "ma": "cay_tien_thu_06",
+ "ten": "Cung Hoả Ấn",
+ "loai": "cay",
+ "vai": "tien_thu",
+ "bac": 6,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "bow",
+ "hinh": "weaponsexpanded:longbow",
+ "danh": 20.2,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "phan_doi", "so": {"he": 0.539, "tam": 4.909}}],
+ "mo_ta": ["Cây cung hoả ấn, bắn một phát là dấu lửa in lại trên không trung."],
+ "nguon": {"lo_ren": "cay_tien_thu_05"}
+}

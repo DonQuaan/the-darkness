@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_mr_boc_bang_niu_chan",
+ "ten": "Bọc Băng Níu Chân",
+ "loai": "thu_dich",
+ "vung": "nui_bang",
+ "he": "trieu",
+ "than": "creeper",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 0.95, "co": 0.95},
+ "net": [{"ma": "de_vung", "so": {"ban_kinh": 2.5, "st": 2, "lau": 100}}, {"ma": "keo_gan", "so": {"tam": 9, "luc": 0.75, "nhip": 160}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Giọt Băng Đục"],
+ "y_tuong": "Nó lê vệt nước buốt trên băng rồi giật người ở xa lại sát cái bụng chực nổ. Dây hạt vừa căng thì nấp ngay sau tảng đá hoặc chạy hẳn khỏi tầm, rồi chọn lối khô mà tiến vào.",
+ "diem_yeu": "Khuất sau vật cản thì dây không giật tới được. Nó chết là vũng cũng tan.",
+ "noi_gap": "Sườn băng trơn, dưới các mỏm đá nhô."
+}

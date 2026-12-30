@@ -1,0 +1,22 @@
+{
+ "ma": "q_rung_dam_mr_me_boc_bun",
+ "ten": "Mẫu Bọc Bùn Đầm",
+ "loai": "tinh_anh",
+ "vung": "rung_dam",
+ "he": "trieu",
+ "than": "slime",
+ "chi_so": {"mau": 88, "danh": 9, "danh_phep": false, "toc": 0.9, "co": 1.9},
+ "net": [
+  {"ma": "phan_than", "so": {"so": 3, "mau": 0.25}},
+  {"ma": "de_vung", "so": {"ban_kinh": 2.2, "st": 2, "lau": 100}},
+  {"ma": "nhay_cao", "so": {"luc": 0.7, "nhip": 130, "ban_kinh": 3}}
+ ],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Màng Bọc Đầm", "Nhân Bùn Đông"],
+ "y_tuong": "Còn nửa máu nó khựng lại phồng lên rồi đẻ ra ba cục con, con nào cũng biết giậm và rớt vũng như mẹ. Thấy vòng đỏ thì rời ngay; nó đẻ rồi thì tỉa đám con mỏng máu trước cho vũng của chúng tan, sau đó mới quay lại dứt con mẹ.",
+ "diem_yeu": "Hạ được ngay lúc nó đang phồng thì chẳng đẻ con nào, chỉ vỡ ra vài cục nhầy thường như mọi con nhầy.",
+ "noi_gap": "Hố bùn sâu ở lòng đầm lầy."
+}

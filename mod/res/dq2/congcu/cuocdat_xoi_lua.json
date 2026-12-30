@@ -1,0 +1,14 @@
+{
+ "ma": "cuocdat_xoi_lua",
+ "ten": "Cuốc Xới Lửa",
+ "loai": "congcu",
+ "bac": 4,
+ "he": "trieu",
+ "nen": "copper_hoe",
+ "hinh": "",
+ "toc_dao": 7,
+ "ben": 1000,
+ "dong": [{"ma": "dao_rong"}, {"ma": "den_tam"}],
+ "mo_ta": ["Xới một ô lá, rêu hay sculk là bật cả mặt vuông; ngồi thì chỉ một ô.", "Chuột phải vào vách đá để đặt đốm sáng tự tan, không tốn đuốc."],
+ "nguon": {"lo_ren": ""}
+}

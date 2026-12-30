@@ -1,0 +1,16 @@
+{
+ "ma": "khe_xac_nuoi_trum",
+ "ten": "Xác Nuôi Trùm",
+ "kieu": "khe",
+ "mo_ta": "Quái chết truyền máu cho trùm và đồng bọn đứng gần. Nhử chúng ra xa rồi mới hạ. Lợi: đầu mỗi đợt được Sức Mạnh 30 giây.",
+ "so": {
+  "ban_kinh": 10,
+  "quai": 0.25,
+  "trum": 0.02
+ },
+ "loi": {
+  "phuoc": "strength",
+  "giay": 30,
+  "cap": 0
+ }
+}

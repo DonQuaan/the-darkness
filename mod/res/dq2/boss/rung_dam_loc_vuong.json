@@ -1,0 +1,122 @@
+{
+ "ma": "rung_dam_loc_vuong",
+ "ten": "Đại Ngàn Lộc Vương",
+ "danh_hieu": "Bốn Mùa Trên Đôi Gạc",
+ "hang": "A",
+ "vung": "rung_dam",
+ "he": "quang",
+ "than": "goat",
+ "kieu": "BO",
+ "chi_so": {"mau": 2380, "giap": 13, "chem": 11, "chem_phep": false, "toc_do": 0.3, "co": 3.4, "so_gd": 4, "nghi": 54},
+ "nhip": "doi_pha",
+ "rgb": "D6336C",
+ "thanh": "PINK",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "cherry_leaves", "lech": 1.7, "cao": 0.5, "co": 1.4},
+  {"khoi": "dark_oak_log", "lech": 0.9, "cao": -0.2, "co": 0.7},
+  {"khoi": "azalea_leaves", "lech": 1.7, "cao": 0.5, "co": 1.4},
+  {"khoi": "dark_oak_log", "lech": 0.9, "cao": -0.2, "co": 0.7},
+  {"khoi": "red_poplar_leaves", "lech": 1.7, "cao": 0.5, "co": 1.4},
+  {"khoi": "dark_oak_log", "lech": 0.9, "cao": -0.2, "co": 0.7},
+  {"khoi": "snow_block", "lech": 1.7, "cao": 0.5, "co": 1.2},
+  {"khoi": "dark_oak_log", "lech": 0.9, "cao": -0.2, "co": 0.7}
+ ],
+ "chieu": [
+  {
+   "ten": "Húc Ngàn Cành",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 13,
+   "so": {"lan": 1, "dai": 22, "rong": 2.5, "toc": 1.2},
+   "bao": 30,
+   "dau_hieu": "đôi gạc hạ thấp, một vệt hồng rộng kẻ thẳng từ ngực hươu tới người rồi nó lao dọc vệt ấy"
+  },
+  {
+   "ten": "Vó Nở Hoa",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"so": 4, "cach": 4, "ban_kinh": 3, "cach_tick": 8, "hang": 1},
+   "bao": 28,
+   "dau_hieu": "bốn vòng hoa lớn nở nối nhau từ chân hươu về phía người, vòng nào nở trước nổ trước"
+  },
+  {
+   "ten": "Nắng Đứng Bóng",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "so": {"trong": 6.5, "ngoai": 22},
+   "bao": 60,
+   "rgb": "FFF3B0",
+   "dau_hieu": "nắng trắng loá dồn từ rìa trảng vào, chỉ vòng bóng mát sát chân hươu là yên; phải chạy lại gần nó"
+  },
+  {
+   "ten": "Mưa Hạt",
+   "modun": "moc_no",
+   "gd": 2,
+   "di": true,
+   "st": 11,
+   "so": {"so": 5, "ban_kinh": 3, "han": 110},
+   "rgb": "B9E65A",
+   "dau_hieu": "hạt lớn như khối thuốc nổ rơi quanh người (đi một mình thì một hạt), trên hạt có cột sáng và tiếng tích tắc dồn dần; đánh một nhát thật mạnh thì nó văng về phía hươu"
+  },
+  {
+   "ten": "Gió Heo May",
+   "modun": "cuong_phong",
+   "gd": 3,
+   "di": false,
+   "st": 8,
+   "so": {"lau": 90, "luc": 0.55},
+   "rgb": "E8792B",
+   "dau_hieu": "hạt mây và mũi tên dưới chân cuốn hết về một phía, tiếng gió rít lên; nép sau vật chắn hoặc ngồi thấp"
+  },
+  {
+   "ten": "Dấu Chân Trên Tuyết",
+   "modun": "lan_troi",
+   "gd": 4,
+   "di": false,
+   "st": 13,
+   "so": {"lan": 3, "ban_kinh": 3.2, "dan": 46},
+   "bao": 36,
+   "rgb": "E8F4FF",
+   "dau_hieu": "hươu chìm mất khỏi mắt, ụ đất như dấu vó bám sau chân một người, khựng lại thành vòng là lúc hươu trồi lên; ba lần liền"
+  },
+  {
+   "ten": "Rụng Gạc",
+   "ghep": ["tia_thang", "vong_no"],
+   "cach_tick": 40,
+   "chu_ky": true,
+   "gd": 4,
+   "di": false,
+   "st": 13,
+   "dau_hieu": "bóng ba nhánh gạc đổ dài về phía sân, chém xong thì mảnh gạc rơi thành vòng tròn dưới chân từng người",
+   "bao": 28
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "do_khien_dung",
+   "so": {"so": 3, "choang": 100},
+   "loi": "Giơ khiên đón vó, đỡ liền ba cú là gạc nó gãy. Không có khiên thì chém trúng lúc nó vừa mở chiêu. Dính đòn là đếm lại."
+  }
+ ],
+ "luat_san": [{"ma": "cay_hoi", "so": {"so": 3, "hoi": 0.5}}],
+ "loi": {
+  "ra_mat": ["Rừng đã dọn sẵn chỗ nằm cho khách. Mời vào xuân.", "Khách tới sớm quá. Hoa còn chưa nở kín lối về.", "Quả nhân đãi khách đủ bốn mùa. Chưa ai ở lại tới mùa đông."],
+  "doi_pha": [
+   "Xuân tàn rồi. Nắng hạ gắt lắm, khách lại gần quả nhân mà nép bóng.",
+   "Lá đỏ rồi đấy. Khách nhẹ chân, kẻo gió cuốn mất.",
+   "Mời khách nghe tuyết rơi. Khách sẽ không thấy quả nhân đâu."
+  ],
+  "thua": ["Khách thắng chủ, rừng sẽ ghi nhớ. Quả nhân ngủ một giấc rồi ra tiễn.", "Mầm đã bật trên gạc gãy. Mùa sau, mời khách trở lại."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Trượng Tứ Quý",
+ "y_tuong": "Hươu chúa đội cả tán rừng trên gạc, mỗi giai đoạn là một mùa bắt đổi một thói quen: xuân thì tránh xa vó, hạ lại phải chạy vào sát bóng hươu, thu nép gió, đông thì canh dấu đất. Cây trong trảng hồi máu cho cả đôi bên nên phải chọn giữ hay chặt.",
+ "noi_gap": "Sân boss vùng Rừng Đầm: đốt đủ bốn bệ lửa, tới lượt thì chủ rừng bước ra tiếp khách",
+ "meo": "Nắng trắng trời thì chạy vào sát hươu, hạt kêu tích tắc thì đánh văng về phía nó; dụ nó ra xa cây hồi máu rồi đỡ khiên liền ba cú."
+}

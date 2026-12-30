@@ -1,0 +1,72 @@
+{
+ "ma": "bai_trieu_trong_thu",
+ "ten": "Trống Thủ Cuồng Nhịp",
+ "danh_hieu": "Nhịp Trống Cuối Cùng",
+ "hang": "B",
+ "vung": "bai_trieu",
+ "he": "loi",
+ "than": "vindicator",
+ "kieu": "BO",
+ "chi_so": {"mau": 1230, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.25, "co": 1.7, "so_gd": 2, "nghi": 32},
+ "nhip": "don_dap",
+ "rgb": "FFEB3B",
+ "thanh": "YELLOW",
+ "mac": {"CHEST": {"mon": "leather_chestplate", "nhuom": "FFEB3B"}, "LEGS": {"mon": "leather_leggings", "nhuom": "8D2B1F"}, "MAINHAND": {"mon": "mace"}},
+ "trang_suc": [
+  {"khoi": "note_block", "lech": 0.95, "cao": -0.3, "co": 0.55},
+  {"khoi": "lightning_rod", "lech": 0.7, "cao": 0.7, "co": 0.45},
+  {"khoi": "copper_bulb", "lech": 0.9, "cao": 0.3, "co": 0.3}
+ ],
+ "chieu": [
+  {"ten": "Ba Hồi Dồn", "modun": "do_khien", "gd": 1, "di": false, "st": 8, "so": {"nhat": 3, "cua": 10}, "dau_hieu": "ba tiếng trống ngắn, dùi loé điện trước mỗi nhát"},
+  {
+   "ten": "Sấm Mặt Trống",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"ban_kinh": 3, "them": 1, "xa": 6},
+   "dau_hieu": "tia điện chạy thành vòng trên đất dưới chân từng người"
+  },
+  {"ten": "Dùi Xoay", "modun": "tia_xoay", "gd": 1, "di": false, "st": 6, "so": {"so": 2, "lau": 100, "do": 2.4}, "dau_hieu": "nó dang hai dùi, gió rít quanh người"},
+  {
+   "ten": "Trống Phụ Nổi",
+   "modun": "he_khien",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 2, "lau": 260},
+   "dau_hieu": "hai tay trống cầm khiên phát sáng trồi lên, đứng vòng quanh che đòn cho nó"
+  },
+  {
+   "ten": "Đổi Phách",
+   "modun": "theo_nhip",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"nhip": 12, "so": 6},
+   "dau_hieu": "nó gõ vào tang trống: chuông cao thì bước, trống trầm thì đứng im"
+  },
+  {
+   "ten": "Sóng Rền",
+   "modun": "song",
+   "gd": 2,
+   "di": false,
+   "st": 9,
+   "so": {"tam": 16, "toc": 0.7, "so": 3, "cach": 14},
+   "dau_hieu": "nước rung thành ba gợn thấp nối nhau lan sát đất"
+  }
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 3, "mau": 12, "choang": 80}, "loi": "Đập vỡ hết các giá trống quanh sân: còn trống thì nó lì đòn, hết trống nó choáng."}],
+ "luat_san": [{"ma": "gio_thoi", "so": {"nhip": 360, "luc": 0.03}}],
+ "loi": {
+  "ra_mat": ["Trống còn kêu thì quân còn tiến!", "Một, hai, ba. Lệch phách là ăn dùi.", "Giông kéo tới rồi. Hợp nhịp của ta lắm."],
+  "doi_pha": ["Nhanh lên! Hồi trống giục, không ai được đứng nghỉ!"],
+  "thua": ["Lỡ nhịp... rồi.", "Gõ giúp ta một hồi thu quân. Chậm thôi, cho họ kịp nghe."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Da Trống Lôi",
+ "y_tuong": "Tay trống đánh theo phách: ba nhát dồn phải đỡ đúng nhịp, chuông thì bước, trống thì đứng. Sang hồi sau phách dày hơn; đập hết giá trống để nó mất chỗ dựa.",
+ "noi_gap": "Sân boss vùng Bãi Triều trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Ưu tiên đập giá trống. Khi đổi phách, nghe chuông thì đi, nghe trống thì đứng yên."
+}

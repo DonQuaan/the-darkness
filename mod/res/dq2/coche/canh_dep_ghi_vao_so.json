@@ -1,0 +1,16 @@
+{
+ "ma": "canh_dep_ghi_vao_so",
+ "cc": "CC-195",
+ "ten": "Cảnh đẹp ghi vào sổ",
+ "nhom": "Nghỉ ngơi và đời sống",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcCanhDepGhiVaoSo",
+ "so": {
+  "giay": 20,
+  "bo": 5,
+  "thuong": 8,
+  "tran_gio": 40
+ },
+ "mo_ta": "Đứng yên trong công trình đã tìm ra cho đủ lâu để ghi nó vào sổ cảnh đẹp, được Tro Canh. Đủ cảnh của một vùng thì mở màu hạt bay quanh người và khung tên mang màu vùng ấy.",
+ "cach_choi": "Tìm ra công trình trước, rồi đứng yên bên trong 20 giây lúc không giao chiến. Đủ 5 cảnh cùng vùng (vùng ít nơi thì đủ hết) thì vào trang trong Sổ Thắp Đêm chọn màu hạt và khung tên."
+}

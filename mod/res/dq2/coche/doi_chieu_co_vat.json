@@ -1,0 +1,131 @@
+{
+ "ma": "doi_chieu_co_vat",
+ "cc": "CC-127",
+ "ten": "Đối chiếu cổ vật",
+ "nhom": "Khám phá và công trình",
+ "loai": "du_lieu",
+ "lop": "dq2coche.CcDoiChieuCoVat",
+ "so": {
+  "ti_le_that": 0.75,
+  "chac_that": 3,
+  "thuong_moi": 12,
+  "thuong_cu": 2,
+  "tran_gio": 10,
+  "co_vat": {
+   "angler_pottery_sherd": [
+    "Người vẽ hoạ tiết cần câu ngồi đợi con nước đến tắt cả đèn.",
+    "Ghép 4 mảnh gốm (hoặc gạch) thành bình trang trí mang hoạ tiết này."
+   ],
+   "archer_pottery_sherd": [
+    "Cung thủ trên mảnh này chỉ bắn khi trăng lên, để khỏi lầm người nhà.",
+    "Ghép 4 mảnh gốm (hoặc gạch) thành bình trang trí mang hoạ tiết này."
+   ],
+   "arms_up_pottery_sherd": [
+    "Hai tay giơ cao là lời chào người thắp đèn đi tuần đêm.",
+    "Ghép 4 mảnh gốm (hoặc gạch) thành bình trang trí mang hoạ tiết này."
+   ],
+   "blade_pottery_sherd": [
+    "Lưỡi gươm được vẽ lên bình để nhắc rằng nó đã được cất đi.",
+    "Ghép 4 mảnh gốm (hoặc gạch) thành bình trang trí mang hoạ tiết này."
+   ],
+   "brewer_pottery_sherd": [
+    "Người nấu thuốc ghi công thức lên bình vì không tin vào trí nhớ.",
+    "Ghép 4 mảnh gốm (hoặc gạch) thành bình trang trí mang hoạ tiết này."
+   ],
+   "burn_pottery_sherd": [
+    "Ngọn lửa này từng cháy suốt một mùa đông dài không ai dám để tắt.",
+    "Ghép 4 mảnh gốm (hoặc gạch) thành bình trang trí mang hoạ tiết này."
+   ],
+   "danger_pottery_sherd": [
+    "Dấu hiệu nguy hiểm được nặn trước khi người ta rời làng.",
+    "Ghép 4 mảnh gốm (hoặc gạch) thành bình trang trí mang hoạ tiết này."
+   ],
+   "explorer_pottery_sherd": [
+    "Kẻ đi xa vẽ tấm bản đồ lên bình, phòng khi giấy rách.",
+    "Ghép 4 mảnh gốm (hoặc gạch) thành bình trang trí mang hoạ tiết này."
+   ],
+   "flow_pottery_sherd": [
+    "Vòng xoáy kể về cơn gió bị nhốt trong phòng thử thách.",
+    "Ghép 4 mảnh gốm (hoặc gạch) thành bình trang trí mang hoạ tiết này."
+   ],
+   "friend_pottery_sherd": [
+    "Khuôn mặt cười là quà của một người bạn không kịp quay lại.",
+    "Ghép 4 mảnh gốm (hoặc gạch) thành bình trang trí mang hoạ tiết này."
+   ],
+   "guster_pottery_sherd": [
+    "Cơn lốc nhỏ trên mảnh này từng làm trò cho trẻ trong xóm.",
+    "Ghép 4 mảnh gốm (hoặc gạch) thành bình trang trí mang hoạ tiết này."
+   ],
+   "heart_pottery_sherd": [
+    "Trái tim được nặn lên chiếc bình đựng hạt giống cưới.",
+    "Ghép 4 mảnh gốm (hoặc gạch) thành bình trang trí mang hoạ tiết này."
+   ],
+   "heartbreak_pottery_sherd": [
+    "Trái tim nứt ghi lại ngày con thuyền không trở về.",
+    "Ghép 4 mảnh gốm (hoặc gạch) thành bình trang trí mang hoạ tiết này."
+   ],
+   "howl_pottery_sherd": [
+    "Tiếng sói tru được vẽ lại để nhớ con thú đã canh trại.",
+    "Ghép 4 mảnh gốm (hoặc gạch) thành bình trang trí mang hoạ tiết này."
+   ],
+   "miner_pottery_sherd": [
+    "Thợ mỏ vẽ cuốc của mình để người sau biết hầm đã đào tới đâu.",
+    "Ghép 4 mảnh gốm (hoặc gạch) thành bình trang trí mang hoạ tiết này."
+   ],
+   "mourner_pottery_sherd": [
+    "Người đưa tang cúi đầu, mỗi bình là một cái tên không khắc.",
+    "Ghép 4 mảnh gốm (hoặc gạch) thành bình trang trí mang hoạ tiết này."
+   ],
+   "plenty_pottery_sherd": [
+    "Chiếc rương đầy ghi lại vụ mùa cả làng ăn không hết.",
+    "Ghép 4 mảnh gốm (hoặc gạch) thành bình trang trí mang hoạ tiết này."
+   ],
+   "prize_pottery_sherd": [
+    "Viên ngọc trên mảnh này là giải thưởng của hội đua đèn.",
+    "Ghép 4 mảnh gốm (hoặc gạch) thành bình trang trí mang hoạ tiết này."
+   ],
+   "scrape_pottery_sherd": [
+    "Người cạo đồng xanh vẽ chiếc rìu như một lời khoe nghề.",
+    "Ghép 4 mảnh gốm (hoặc gạch) thành bình trang trí mang hoạ tiết này."
+   ],
+   "sheaf_pottery_sherd": [
+    "Bó lúa đánh dấu kho thóc được giấu khi giặc tới.",
+    "Ghép 4 mảnh gốm (hoặc gạch) thành bình trang trí mang hoạ tiết này."
+   ],
+   "shelter_pottery_sherd": [
+    "Cái cây che đầu là nơi lũ trẻ trú trận mưa đêm ấy.",
+    "Ghép 4 mảnh gốm (hoặc gạch) thành bình trang trí mang hoạ tiết này."
+   ],
+   "skull_pottery_sherd": [
+    "Đầu lâu đặt ở cửa hầm để khuyên người lạ đi đường khác.",
+    "Ghép 4 mảnh gốm (hoặc gạch) thành bình trang trí mang hoạ tiết này."
+   ],
+   "snort_pottery_sherd": [
+    "Con thú đánh hơi ấy từng tìm ra hạt giống cổ giúp dân làng.",
+    "Ghép 4 mảnh gốm (hoặc gạch) thành bình trang trí mang hoạ tiết này."
+   ],
+   "disc_fragment_5": [
+    "Mảnh đĩa giữ lại mấy nốt cuối của một người đi vào thành cổ.",
+    "Ghép 9 mảnh thành đĩa nhạc số 5."
+   ],
+   "echo_shard": [
+    "Mảnh vọng vẫn còn rung theo tiếng gọi từ lòng đất sâu.",
+    "Ghép 8 mảnh quanh la bàn thành la bàn tìm lại chỗ đã ngã."
+   ],
+   "nautilus_shell": [
+    "Vỏ ốc này từng được áp vào tai để nghe con nước lớn.",
+    "Ghép 8 vỏ quanh Trái Tim Biển thành Ống Dẫn Khí."
+   ],
+   "heart_of_the_sea": [
+    "Người giữ đền biển chôn nó cùng tấm bản đồ rồi không bao giờ quay lại.",
+    "Ghép với 8 vỏ ốc anh vũ thành Ống Dẫn Khí."
+   ],
+   "goat_horn": [
+    "Chiếc sừng từng gọi đàn và gọi người làng về trước khi trời tối.",
+    "Thổi lên để báo cho bạn bè quanh đó."
+   ]
+  }
+ },
+ "mo_ta": "Đem cổ vật nhặt được tới bàn làm cung để biết thật hay bản phỏng, nghe một dòng chuyện của nó và biết dùng vào đâu. Đồ thật cho Tro Canh.",
+ "cach_choi": "Cầm mảnh gốm cổ, mảnh đĩa nhạc, mảnh vọng, vỏ ốc anh vũ, Trái Tim Biển hoặc sừng dê rồi bấm chuột phải vào bàn làm cung."
+}

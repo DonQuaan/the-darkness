@@ -1,0 +1,18 @@
+{
+ "ma": "q_bau_troi_giap_mua",
+ "ten": "Giáp Sĩ Hứng Mưa",
+ "loai": "thu_dich",
+ "vung": "bau_troi",
+ "he": "trieu",
+ "than": "vindicator",
+ "chi_so": {"mau": 32, "danh": 5, "danh_phep": false, "toc": 0.9, "co": 1.14},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.35, "goc": 70}}, {"ma": "manh_mua", "so": {"gay": 0.4, "hoi": 0.01}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "6B7A52"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "5E6B4A"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Sắt Gỉ Mưa", "Quai Khiên Cũ"],
+ "y_tuong": "Khiên đọng nước chắn phía trước, đòn từ phía trước chỉ còn một phần, nên phải vòng sườn để đánh trúng. Trong mưa nó đánh mạnh và tự hồi máu, nên đợi trời tạnh rồi đánh dồn.",
+ "diem_yeu": "Trời tạnh thì nó không tự hồi máu nữa, lúc đó đánh dồn mới có ích.",
+ "noi_gap": "Đường núi trong những ngày mưa dài"
+}

@@ -13,6 +13,7 @@ import java.util.function.Consumer;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -187,21 +188,22 @@ final class HuKhong {
 		int dang = t.bienThe(3);
 		if (dang == 0) {
 			Chieu.Dien d = BoChieu.hoDenGoc(t);
-			return that(t, 26, i -> {
+			return that(t, 26, Mau.coDut(i -> {
 				if (i > 0 && i % 4 == 0 && rieng(t).den != null) loiDen(t, rieng(t).den);
 				return d.tick(i);
-			});
+			}, d::dut));
 		}
 		int bao = Mau.bao(t, 26);
 		Consumer<Vec3> no = BoChieu.denNo(t);
 		List<Doan> doan = new ArrayList<>();
 		Vec3[] buoc = {Vec3.ZERO};
 		int[] con = {0};
-		return that(t, 26, i -> {
+		List<Entity> vet = new ArrayList<>();
+		return that(t, 26, Mau.coVet(t, vet, i -> {
 			Rieng r = rieng(t);
 			if (i == 0) {
 				tamDen(t);
-				if (dang == 2) Ve.tranPhap(t, r.den, 4.4, TIM, bao + 60);
+				if (dang == 2) vet.addAll(Ve.phapGiu(t, r.den, 4.4, TIM, bao + 60));
 			}
 			Vec3 c = r.den;
 			boolean lan = dang == 1;
@@ -223,7 +225,10 @@ final class HuKhong {
 				// đuôi chỉ hướng trôi
 				if (i % 3 == 0 && buoc[0].lengthSqr() > 1e-6) Ve.duong(t.w, Ve.bui(VET, 1.4), c.add(0, 0.6, 0), c.add(buoc[0].normalize().scale(-2.5)).add(0, 0.6, 0), 0.4);
 			}
-			if (lan && i % 10 == 0 && i < bao + 60) Ve.tranPhap(t, c, 4.4, TIM, 11);
+			if (lan && i % 10 == 0 && i < bao + 60) {
+				vet.removeIf(Entity::isRemoved);
+				vet.addAll(Ve.phapGiu(t, c, 4.4, TIM, 11));
+			}
 			if (i % 4 == 0) loiDen(t, c);
 			if (i < bao) {
 				if (i % 4 == 0) Ve.vong(t.w, Ve.bui(TIM, 1.6), c, 13);
@@ -258,7 +263,7 @@ final class HuKhong {
 			for (ServerPlayer p : t.trong(c, 4.4)) t.danh(p, 18, true);
 			chamDoan(t, doan);
 			return false;
-		});
+		}));
 	}
 
 	// ---------- Xé Không Gian ----------
@@ -289,14 +294,14 @@ final class HuKhong {
 			ds.add(tia);
 		}
 		Chieu.Dien noi = Mau.noi(ds, 24);
-		return that(t, 22, i -> {
+		return that(t, 22, Mau.coDut(i -> {
 			// lật trang: các đợt đã qua để lại vệt mờ
 			if (dang == 2 && i >= 24 && i % 6 == 0) for (int k = 0; k < truoc.size() - 2; k++) {
 				Vec3[] x = truoc.get(k);
 				Ve.duong(t.w, Ve.bui(0x555566, 0.7), x[0].add(0, 0.2, 0), x[0].add(x[1].scale(20)).add(0, 0.2, 0), 2);
 			}
 			return noi.tick(i);
-		});
+		}, noi::dut));
 	}
 
 	// ---------- Đảo Trọng Lực ----------
@@ -333,7 +338,7 @@ final class HuKhong {
 		Set<UUID> da = new HashSet<>();
 		Chieu.Dien no1 = Mau.vongNo(t, dot, 2.8, 26, DAO, no, trung, da);
 		int bao = Math.max(t.baoItNhat(), 26);
-		return that(t, 26, i -> {
+		return that(t, 26, Mau.coDut(i -> {
 			if (dang == 1 && i < bao && i % 4 == 0) for (int k = 0; k < chan.size(); k++)
 				Ve.duong(t.w, Ve.bui(0xFFFFFF, 1.1), chan.get(k).add(0, 0.2, 0), them.get(k).add(0, 0.2, 0), 0.5);
 			if (dang == 2 && i < bao + 14 && i % 4 == 0) for (Vec3 c : them) Ve.vong(t.w, Ve.bui(DAO, 1.3), c, 2.8);
@@ -348,7 +353,7 @@ final class HuKhong {
 			}
 			chamDoan(t, doan);
 			return false;
-		});
+		}, no1::dut));
 	}
 
 	/** Lúc vòng dưới chân mục tiêu nổ: mục tiêu đã ra mà thân boss còn ở trong thì boss bị nhấc. */

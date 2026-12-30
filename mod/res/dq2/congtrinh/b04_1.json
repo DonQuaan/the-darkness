@@ -1,0 +1,46 @@
+{
+ "ma": "b04_1",
+ "ten": "Két Cân Hai Tháp",
+ "mat_bang": "b04",
+ "bien_the": 1,
+ "vung": "co_may",
+ "kieu": "hiem",
+ "tham_so": {
+  "loi": "bat_giac",
+  "nua": 8,
+  "cao": 7,
+  "dinh": "bang",
+  "do_vui": 3,
+  "so_canh": 2,
+  "san": 0,
+  "so_be": 1,
+  "hang": 4,
+  "canh": [
+   [0, 19, 3, 4, 4, 15, 0],
+   [180, 19, 3, 4, 4, 15, 0]
+  ]
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_co_may_den_canh_dem",
+  "q_co_may_moc_xich",
+  "q_co_may_lo_hoi_nut",
+  "q_co_may_tran_mon_tuong"
+ ],
+ "viec": "Có vòng sáng giữa két thì đứng giữ đủ chín mươi giây trong lúc máy gác tỉnh dậy. Có ấn cũ cuối cánh kho thì cầm lấy rồi chạy lên dốc ra cửa trong sáu mươi giây.",
+ "su": "Hai quả cân ở hai đầu vẫn ngang nhau tuyệt đối. Trên sàn còn cây bút chì gãy và cuốn sổ ghi dở đến dòng thứ chín mươi.",
+ "moc": {
+  "be": [
+   [23, 1, 10]
+  ],
+  "ruong": [
+   [40, 1, 10],
+   [6, 1, 10]
+  ],
+  "cua": [
+   [23, 4, 24]
+  ]
+ },
+ "kich_thuoc": [47, 22, 27],
+ "chim": 3
+}

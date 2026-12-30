@@ -1,0 +1,17 @@
+{
+ "ma": "q_bai_trieu_x_cong_gio",
+ "ten": "Còng Gió Cắp Đồ",
+ "loai": "thu_dich",
+ "vung": "bai_trieu",
+ "he": "tich",
+ "than": "cave_spider",
+ "chi_so": {"mau": 20, "danh": 4, "danh_phep": false, "toc": 1.3, "co": 0.95},
+ "net": [{"ma": "cap_do", "so": {"so": 2, "toc": 0.4}}, {"ma": "don_tho", "so": {"nhip": 220, "tam": 6}}],
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Càng Còng Gió", "Vỏ Ốc Cũ"],
+ "y_tuong": "Nó chui cát trồi lên sát bạn rồi rình túi. Thấy bụi thì bước ra, đừng để nó chạm lúc đang rình. Lỡ bị cắp thì đuổi ngay, lúc ôm đồ nó chỉ chạy; hạ được là lấy lại gấp đôi.",
+ "diem_yeu": "Thân mỏng, chỉ vài nhát là hết máu.",
+ "noi_gap": "Dải cát ướt có nhiều lỗ tròn nhỏ."
+}

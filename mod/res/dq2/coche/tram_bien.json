@@ -1,0 +1,15 @@
+{
+ "ma": "tram_bien",
+ "cc": "CC-117",
+ "ten": "Trạm biên",
+ "nhom": "Khám phá và công trình",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcTramBien",
+ "so": {
+  "can_ha": 12,
+  "tram_toi_da": 8,
+  "nghi_di": 2400
+ },
+ "mo_ta": "Công trình lớn đã dọn được cả nhóm lập thành trạm, tối đa tám trạm. Đứng trong một trạm thì đi sang trạm khác, đặt chỗ hồi sinh và mở kho riêng chín ngăn của mình.",
+ "cach_choi": "Dọn công trình (hạ đủ quái, xong việc trong đó hoặc gỡ lời nguyền), đứng trên đất bên trong rồi mở trang Trạm biên để nhận. Cột đi nghỉ hai phút và không dùng được lúc đang giao chiến."
+}

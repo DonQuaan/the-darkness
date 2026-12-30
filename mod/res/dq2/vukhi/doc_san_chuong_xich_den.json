@@ -1,0 +1,18 @@
+{
+ "ma": "doc_san_chuong_xich_den",
+ "ten": "Xích Cai Ngục",
+ "loai": "doc",
+ "vai": "thiet_ve",
+ "bac": 7,
+ "nhanh": "",
+ "he": "huyet",
+ "nen": "mace",
+ "hinh": "",
+ "danh": 25,
+ "toc": 0.9,
+ "tam": 1.5,
+ "giap": 3,
+ "dong": [{"ma": "moc_keo", "so": {"tam": 10, "he": 0.3, "hoi": 100}}, {"ma": "dong_cung", "so": {"moi": 5, "lau": 30}}],
+ "mo_ta": ["Chuột phải quăng xích lôi kẻ địch về chân mình.", "Giữ nó trong tầm đánh, đủ năm nhát thì nó bị trói cứng tại chỗ."],
+ "nguon": {"boss": "san_chuong_xieng_sat"}
+}

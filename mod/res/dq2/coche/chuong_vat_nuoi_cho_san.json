@@ -1,0 +1,18 @@
+{
+ "ma": "chuong_vat_nuoi_cho_san",
+ "cc": "CC-192",
+ "ten": "Chuồng vật nuôi cho sản vật",
+ "nhom": "Nghỉ ngơi và đời sống",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcChuongVatNuoiChoSan",
+ "so": {
+  "ban_kinh": 8,
+  "du": 3,
+  "nghi_phut": 5,
+  "chat": 12,
+  "san_gio": 12,
+  "tro": 2
+ },
+ "mo_ta": "Cừu, gà, mèo nhà và dê được chăm đủ trong chuồng sẽ cho len, lông vũ, tơ, sừng cùng Tro Canh mà không cần giết.",
+ "cach_choi": "Rào chuồng cho thú, bỏ thức ăn vào túi, đứng gần rồi bấm Chăm cả chuồng ở Sổ Thắp Đêm. Ba lần chăm, cách nhau vài phút, là con ấy cho sản vật."
+}

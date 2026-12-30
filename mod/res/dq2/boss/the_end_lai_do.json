@@ -1,0 +1,97 @@
+{
+ "ma": "the_end_lai_do",
+ "ten": "Lái Đò Hư Vô",
+ "danh_hieu": "Kẻ Thu Phí Qua Vực",
+ "hang": "A",
+ "vung": "the_end",
+ "he": "tich",
+ "than": "stray",
+ "kieu": "BO",
+ "chi_so": {"mau": 2380, "giap": 10, "chem": 10, "chem_phep": false, "toc_do": 0.29, "co": 2.1, "so_gd": 2, "nghi": 72},
+ "nhip": "cham_nang",
+ "rgb": "5E35B1",
+ "thanh": "PURPLE",
+ "mac": {
+  "HEAD": {"mon": "copper_helmet"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "5E35B1"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "311B92"},
+  "MAINHAND": {"mon": "wooden_spear"}
+ },
+ "trang_suc": [
+  {"khoi": "soul_lantern", "lech": 1.1, "cao": -0.7, "co": 0.75},
+  {"khoi": "gold_block", "lech": 1.0, "cao": -2.2, "co": 0.32},
+  {"khoi": "barrel", "lech": 1.0, "cao": -2.6, "co": 0.55}
+ ],
+ "chieu": [
+  {
+   "ten": "Sào Quật Ngang",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 11.0,
+   "so": {"so": 1, "toc": 0.45, "tam": 22},
+   "bao": 36,
+   "dau_hieu": "một vòng sáng khép thật lâu vào chân nó rồi sóng sát đất lan ra"
+  },
+  {
+   "ten": "Đòi Phí",
+   "modun": "hau_quan",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"so": 2, "han": 200},
+   "dau_hieu": "sao sáng rơi quanh nó, một bệ thu phí hiện ra ở gần đó"
+  },
+  {
+   "ten": "Đâm Sào",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 14.0,
+   "so": {"nhat": 1, "cua": 8},
+   "bao": 36,
+   "dau_hieu": "nó giơ tay, vạch sáng chĩa thẳng về một người, chuông reo là lúc đỡ"
+  },
+  {"ten": "Đèn Đò Gọi Hồn", "modun": "quay_mat", "gd": 2, "di": false, "st": 11.0, "so": {"goc": 60, "lau": 30}, "dau_hieu": "một con mắt lớn hé dần trên đầu nó"},
+  {
+   "ten": "Vong Khách Lên Bè",
+   "modun": "goi_linh",
+   "gd": 2,
+   "di": true,
+   "st": 0.0,
+   "so": {"so": 2, "song": 600},
+   "dau_hieu": "vòng trận tím hiện quanh nó, rồi khách đò chui lên"
+  },
+  {
+   "ten": "Sóng Vực",
+   "modun": "cao_thap",
+   "gd": 2,
+   "di": false,
+   "st": 11.0,
+   "so": {"dot": 3, "cao": 1.2},
+   "dau_hieu": "vòng đỏ sát sàn hoặc vòng tím ngang ngực toả ra quanh nó"
+  },
+  {
+   "ten": "Chuyến Đò Cuối",
+   "ghep": ["vong_no", "hien_sau_lung"],
+   "cach_tick": 36,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 12.0,
+   "dau_hieu": "vòng khép dưới chân từng người, rồi nó tan vào khói"
+  }
+ ],
+ "cach_pha": [{"ma": "can_du", "so": {"so": 2, "giu": 40, "choang": 90}, "loi": "Đè đủ mọi ô sáng cùng lúc, thiếu người thì đẩy khối đe vào. Đủ nặng là nó bị ghì cứng!"}],
+ "luat_san": [{"ma": "lang_troi", "so": {"so": 5, "toc": 0.03}}],
+ "loi": {
+  "ra_mat": ["Đò chỉ có một lượt, khách chỉ được trả một lần.", "Xu, tên, hay một mẩu ký ức? Ta nhận hết, không thối lại.", "Nhìn xuống đi. Những kẻ quỵt phí vẫn còn đang rơi."],
+  "doi_pha": ["Ngươi trả thiếu rồi. Phần còn lại ta lấy bằng sào."],
+  "thua": ["Đèn đò tắt... ai sẽ đưa họ qua bây giờ?", "Giữ lấy đồng xu. Chuyến này ta đi người không."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Đồng Xu Qua Vực",
+ "y_tuong": "Người lái đò thu phí qua vực: đánh chậm mà nặng giữa những phiến bè trôi, bắt người chơi vừa nộp phí, vừa canh nhịp sào, vừa đè đủ các ô để ghì hắn lại.",
+ "noi_gap": "Sân boss vùng Hư Vô: đốt đủ bốn bệ lửa, tới lượt thì người lái đò hiện ra",
+ "meo": "Nhặt vật sáng nộp vào bệ trước khi hết giờ, quay đi khi mắt đèn mở, và đè đủ mọi ô sáng cùng lúc để ghì nó."
+}

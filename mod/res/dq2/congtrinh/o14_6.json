@@ -1,0 +1,45 @@
+{
+ "ma": "o14_6",
+ "ten": "Bộ Sườn Thuyền Giữa Bãi Mộ",
+ "mat_bang": "o14",
+ "bien_the": 6,
+ "vung": "nghia_dia",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "suon",
+  "dai": 40,
+  "rong": 8,
+  "sau": 12,
+  "nghieng": 0.0,
+  "doc": 0.0,
+  "cot": 1,
+  "gay": 0,
+  "so_be": 3,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_nghia_dia_linh_chet_tro_day",
+  "q_nghia_dia_diem_binh",
+  "q_nghia_dia_cung_thu_mua_ten",
+  "q_nghia_dia_no_thu_ghim_chan"
+ ],
+ "viec": "Đứng giữa bộ sườn thuyền chống ba lượt quái của vùng, lượt cuối có tinh anh; lùi vào đài đuôi khi bị vây.",
+ "su": "Ván thuyền đã bị gỡ đi đóng quan tài, chỉ chừa lại bộ sườn. Trong đài đuôi còn một chiếc búa và mấy cây đinh chưa dùng tới.",
+ "moc": {
+  "be": [
+   [19, 1, 28],
+   [21, 1, 16],
+   [30, 1, 15]
+  ],
+  "ruong": [
+   [9, 1, 36],
+   [27, 2, 13]
+  ],
+  "cua": [
+   [21, 1, 41],
+   [40, 1, 21]
+  ]
+ },
+ "kich_thuoc": [43, 30, 43]
+}

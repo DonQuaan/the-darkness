@@ -1,0 +1,17 @@
+{
+ "ma": "q_bai_trieu_x_thoi_loi",
+ "ten": "Thòi Lòi Khoét Bùn",
+ "loai": "thu_dich",
+ "vung": "bai_trieu",
+ "he": "loi",
+ "than": "axolotl",
+ "chi_so": {"mau": 22, "danh": 5, "danh_phep": false, "toc": 1.15, "co": 1.3},
+ "net": [{"ma": "don_tho", "so": {"nhip": 160, "tam": 7}}, {"ma": "nhay_cao", "so": {"luc": 0.9, "nhip": 90, "ban_kinh": 2.5}}],
+ "do_hiem": "thuong",
+ "gio": "ngay",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vây Thòi Lòi", "Cục Bùn Nổ Lách Tách"],
+ "y_tuong": "Nó chui bùn trồi ngay cạnh rồi bật lên giậm xuống, người chơi không được đứng yên một chỗ: cứ thấy nó bật cao là chạy khỏi điểm rơi rồi quay lại chém.",
+ "diem_yeu": "Vừa giậm xuống xong thì nó còn lâu mới bật lại được.",
+ "noi_gap": "Bãi sình phơi nắng lúc nước ròng."
+}

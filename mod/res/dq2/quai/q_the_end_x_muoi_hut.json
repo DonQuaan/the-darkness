@@ -1,0 +1,18 @@
+{
+ "ma": "q_the_end_x_muoi_hut",
+ "ten": "Muỗi Hút Đêm",
+ "loai": "thu_dich",
+ "vung": "the_end",
+ "he": "tich",
+ "than": "vex",
+ "chi_so": {"mau": 22, "danh": 5, "danh_phep": false, "toc": 1.1, "co": 1.1},
+ "net": [{"ma": "hut_mau", "so": {"phan": 0.7}}, {"ma": "tang_hinh", "so": {"lau": 50, "nhip": 180}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vòi Đỏ Sẫm", "Cánh Lụa Mỏng"],
+ "y_tuong": "Mỗi nhát trúng người là nó hồi lại máu, đổi đòn qua lại sẽ thua, phải né hoặc giơ khiên rồi mới phản công.",
+ "diem_yeu": "Máu ít; không chạm được vào người thì nó không hồi, và chỉ mờ đi được một lúc ngắn.",
+ "noi_gap": "Khoảng trời trống giữa các đảo ngoài."
+}

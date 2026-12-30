@@ -1,0 +1,17 @@
+{
+ "ma": "q_sa_mac_x_nhen_mai_da",
+ "ten": "Nhện Mai Đá Đỏ",
+ "loai": "thu_dich",
+ "vung": "sa_mac",
+ "he": "huyet",
+ "than": "spider",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 1.05, "co": 1.1},
+ "net": [{"ma": "yeu_lung", "so": {"chiu": 0.2, "lung": 1.8}}, {"ma": "lao_toi", "so": {"tam": 9, "luc": 1.1, "nhip": 100}}],
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mảnh Mai Đỏ", "Tơ Dính Cát"],
+ "y_tuong": "Mai trước của nó cứng như đá nên chém thẳng mặt gần như vô ích, người chơi phải chờ nó khựng lấy đà, né ngang rồi quay lại đánh vào lưng.",
+ "diem_yeu": "Lao thẳng xong thì hở lưng, đòn đánh từ sau rất đau.",
+ "noi_gap": "Bãi đá đỏ và chân vách sa thạch."
+}

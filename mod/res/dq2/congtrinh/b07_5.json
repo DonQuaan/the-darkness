@@ -1,0 +1,38 @@
+{
+ "ma": "b07_5",
+ "ten": "Bánh Xe Đèn Gió",
+ "mat_bang": "b07",
+ "bien_the": 5,
+ "vung": "bau_troi",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "banh_xe",
+  "so_khoi": 6,
+  "so_xich": 2,
+  "cao": 34,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_bau_troi_vong_dieu_dut_day",
+  "q_bau_troi_ke_giat_gio",
+  "q_bau_troi_den_troi_oan"
+ ],
+ "viec": "Dọn sạch ba lượt quái kéo lên các đảo dưới bánh xe, lượt cuối có một con tinh anh; bia chắn trên mỗi đảo là chỗ nấp.",
+ "su": "Người thợ lợp cột buồm đã tính cho bánh xe quay một vòng mỗi đêm. Trục đã kẹt từ lâu, và sáu chiếc đèn gió đứng yên đúng chỗ của buổi tối cuối cùng.",
+ "moc": {
+  "be": [
+   [33, 12, 17],
+   [12, 12, 28],
+   [11, 12, 6]
+  ],
+  "ruong": [
+   [28, 12, 2],
+   [2, 12, 17]
+  ],
+  "cua": [
+   [19, 1, 38]
+  ]
+ },
+ "kich_thuoc": [39, 43, 39]
+}

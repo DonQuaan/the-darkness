@@ -1,0 +1,80 @@
+{
+ "ma": "bien_sau_muc_den",
+ "ten": "Mực Đen Ngàn Sải",
+ "danh_hieu": "Kẻ Nhuộm Đêm",
+ "hang": "B",
+ "vung": "bien_sau",
+ "he": "tich",
+ "than": "squid",
+ "kieu": "BOI",
+ "chi_so": {"mau": 920, "giap": 8, "chem": 6, "chem_phep": true, "toc_do": 0.24, "co": 2.2, "so_gd": 2, "nghi": 46},
+ "nhip": "du_kich",
+ "rgb": "5E35B1",
+ "thanh": "PURPLE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "black_concrete", "lech": 0.0, "cao": 0.8, "co": 0.55},
+  {"khoi": "sculk", "lech": 0.85, "cao": -0.3, "co": 0.38},
+  {"khoi": "ochre_froglight", "lech": 0.95, "cao": 0.25, "co": 0.2}
+ ],
+ "chieu": [
+  {
+   "ten": "Màn Mực",
+   "modun": "vung",
+   "gd": 1,
+   "di": true,
+   "st": 3,
+   "so": {"ban_kinh": 3, "lau": 140, "so": 3},
+   "dau_hieu": "túi mực phồng to, nước sẫm lại thành từng đám đen"
+  },
+  {
+   "ten": "Vòi Quật",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 8, "cach": 2, "ban_kinh": 1.5, "cach_tick": 3, "hang": 2},
+   "dau_hieu": "hai bóng vòi dài trườn từ thân nó về phía người",
+   "hieu_ung": "blindness:40:0"
+  },
+  {
+   "ten": "Siết Vòng",
+   "modun": "day_troi",
+   "gd": 1,
+   "di": false,
+   "st": 5,
+   "so": {"so": 1, "mau": 3, "lau": 80},
+   "dau_hieu": "các vòi dựng thành vòng dưới chân một người"
+  },
+  {
+   "ten": "Phụt Lui",
+   "modun": "tia_xoay",
+   "gd": 2,
+   "di": true,
+   "st": 6,
+   "so": {"so": 3, "dai": 14, "lau": 100, "do": 2},
+   "dau_hieu": "thân nó co lại, bọt mực dồn thành ba luồng quay quanh"
+  },
+  {
+   "ten": "Mắt Trôi Trong Tối",
+   "modun": "tra_dan",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 2, "toc": 0.4, "mau_boss": 0.02},
+   "dau_hieu": "hai đốm mắt loé lên rồi tách ra, trôi chậm về phía người"
+  }
+ ],
+ "cach_pha": [{"ma": "nen_tat", "so": {"so": 4, "han": 340, "choang": 90}, "loi": "Mực dập tắt đèn đáy rồi. Đánh vào từng ngọn, thắp lại đủ bốn!"}],
+ "luat_san": [{"ma": "troi_dem", "so": {"nhip": 700, "lau": 240}}],
+ "loi": {
+  "ra_mat": ["Tắt đèn đi. Ở đây ta mới là màn đêm.", "Một, hai, ba... tám cái vòi, mà ngươi chỉ thấy có một.", "Cứ mở to mắt ra. Ta nhuộm nốt cả chỗ đó."],
+  "doi_pha": ["Hết mực loãng rồi. Đây mới là thứ đặc nhất trong bụng ta."],
+  "thua": ["Sáng quá... khép lại giùm ta.", "Mực ta cạn rồi, đêm của ngươi đấy."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Túi Mực Đêm",
+ "y_tuong": "Nó nhuộm cả hang thành đêm và dập tắt đèn đáy. Người chơi phải bơi đi thắp lại đủ bốn ngọn kịp giờ để làm nó choáng.",
+ "noi_gap": "Boss ẩn Biển Sâu: gom manh mối, tới lượt nó thì Sổ Thắp Đêm chỉ chỗ hẹn và lễ vật",
+ "meo": "Đèn đáy tắt thì đánh vào từng ngọn để thắp lại đủ bốn; đốm mắt trôi tới thì đánh trả về nó."
+}

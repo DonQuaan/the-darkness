@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thuong_ky_08_a",
+ "ten": "Trường Thương Lửa Cổ",
+ "loai": "cay",
+ "vai": "thuong_ky",
+ "bac": 8,
+ "nhanh": "a",
+ "he": "loi",
+ "nen": "netherite_spear",
+ "hinh": "runeforged:lapis_lazuli_spear",
+ "danh": 21.4,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "lao_chem", "so": {"xa": 6.841, "he": 1.282, "hoi": 149}}, {"ma": "moc_keo", "so": {"tam": 12.545, "he": 0.541, "hoi": 149}}],
+ "mo_ta": ["Mũi thương khắc chữ cổ, chữ sáng dần về phía đầu nhọn.", "Đứng chuột phải thì lao chém, ngồi chuột phải thì quăng móc kéo đối thủ về."],
+ "nguon": {"lo_ren": "cay_thuong_ky_07_a"}
+}

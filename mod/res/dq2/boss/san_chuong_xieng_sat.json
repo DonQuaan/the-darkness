@@ -1,0 +1,105 @@
+{
+ "ma": "san_chuong_xieng_sat",
+ "ten": "Cai Ngục Xích Đen",
+ "danh_hieu": "Kẻ Trói Người Vào Trận",
+ "hang": "A",
+ "vung": "san_chuong",
+ "he": "huyet",
+ "than": "piglin_brute",
+ "kieu": "BO",
+ "chi_so": {"mau": 2350, "giap": 10, "chem": 10, "chem_phep": false, "toc_do": 0.27, "co": 2.1, "so_gd": 2, "nghi": 64},
+ "nhip": "phong_thu",
+ "rgb": "D32F2F",
+ "thanh": "RED",
+ "mac": {
+  "HEAD": {"mon": "netherite_helmet"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "1C1C1C"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "1C1C1C"},
+  "MAINHAND": {"mon": "iron_chain"}
+ },
+ "trang_suc": [
+  {"khoi": "iron_chain", "lech": 1.15, "cao": -1.2, "co": 0.85},
+  {"khoi": "iron_chain", "lech": 1.15, "cao": -2.0, "co": 0.85},
+  {"khoi": "iron_chain", "lech": 1.15, "cao": -1.2, "co": 0.85},
+  {"khoi": "iron_bars", "lech": 1.15, "cao": -2.0, "co": 0.7}
+ ],
+ "chieu": [
+  {
+   "ten": "Quật Xích Thẳng",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 13.0,
+   "so": {"nhat": 2, "cua": 10},
+   "dau_hieu": "xích quay trên đầu, tiếng leng keng nhanh dần rồi quật thẳng xuống"
+  },
+  {
+   "ten": "Vòng Xích Quét",
+   "modun": "vanh_khuyen",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"trong": 4, "ngoai": 12},
+   "dau_hieu": "hắn hạ xích xuống đất và xoay người lấy đà"
+  },
+  {
+   "ten": "Điểm Danh Ngục Tốt",
+   "modun": "he_khien",
+   "gd": 1,
+   "di": true,
+   "st": 0.0,
+   "so": {"so": 3, "lau": 300},
+   "dau_hieu": "hắn gõ chùm khoá ba tiếng, ngục tốt cầm khiên bước ra đứng vây quanh"
+  },
+  {
+   "ten": "Giật Xích",
+   "modun": "tia_xoay",
+   "gd": 2,
+   "di": true,
+   "st": 8.0,
+   "so": {"so": 2, "dai": 14, "lau": 110, "do": 1.2},
+   "dau_hieu": "hai sợi xích căng thẳng khỏi tay hắn, ngân lên rồi quét quanh"
+  },
+  {
+   "ten": "Nện Gông",
+   "modun": "vong_no",
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "so": {"ban_kinh": 3.5, "them": 2, "xa": 8},
+   "dau_hieu": "hắn giơ chiếc gông qua đầu, vòng tròn dưới chân từng người khép dần"
+  },
+  {
+   "ten": "Lưới Xích Giăng",
+   "modun": "song_khep",
+   "gd": 2,
+   "di": false,
+   "st": 11.0,
+   "so": {"tam": 18, "toc": 0.45},
+   "dau_hieu": "xích nối nhau thành vành sát mặt sân rồi siết dần vào giữa"
+  },
+  {
+   "ten": "Gông Cùm Kết Án",
+   "ghep": ["xich_keo", "vong_no"],
+   "cach_tick": 40,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11.0,
+   "so": {},
+   "dau_hieu": "hắn đọc án, một sợi xích móc vào người rồi vòng đỏ khép dưới chân"
+  }
+ ],
+ "cach_pha": [{"ma": "dut_xich", "so": {"so": 3, "mau": 4, "choang": 90}, "loi": "Giữa trận hắn nối xích vào cột để hút sức. Chém đứt mắt xích sáng, đứt hết thì hắn ngã."}],
+ "luat_san": [{"ma": "san_thu_hep", "so": {"con": 0.7}}],
+ "loi": {
+  "ra_mat": ["Thêm một tên tù. Phòng giam còn rộng lắm.", "Chìa khoá cái sân này treo bên hông ta, không chiếc nào của ngươi.", "Án của ngươi ta viết sẵn rồi: ở lại đây."],
+  "doi_pha": ["Song sắt khép vào! Dựng cột xích lên!", "Giãy nữa đi. Xích của ta lớn lên nhờ kẻ hay giãy."],
+  "thua": ["Ổ khoá... gãy rồi. Cửa mở đấy.", "Gác ngục bao năm, lần đầu ta để sổng một người."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Khuyên Xích Đen",
+ "y_tuong": "Cai ngục biến sân đấu thành nhà giam: xích quật, ngục tốt gác, song sắt khép dần. Giữa trận hắn nối xích vào cột để hút sức, chém đứt mắt xích là hắn đổ.",
+ "noi_gap": "Sân boss vùng Sân Chuông trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Từ giữa trận, chém đứt mắt xích sáng giữa mỗi dây quanh sân thì hắn ngã; bị xích móc người thì chém ngay sợi ấy."
+}

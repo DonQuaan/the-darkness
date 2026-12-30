@@ -1,0 +1,9 @@
+{
+ "ma": "nr_bien_nguoi",
+ "ten": "Biển Người",
+ "kieu": "nga_re",
+ "mo_ta": "Mở toang cổng cho cả đám tràn vào. Tụ lại chỗ hẹp và để dành chiêu đánh lan.",
+ "loi": "Dọn xong đợt, mỗi người nhận 16 Tro Canh và 2 Đồng Ấn Cũ.",
+ "hai": "Đợt kế đông thêm 12 quái.",
+ "so": {"them": 12, "tro_canh": 16, "dong_an": 2}
+}

@@ -1,0 +1,90 @@
+{
+ "ma": "phong_suu_tap",
+ "cc": "CC-196",
+ "ten": "Phòng sưu tập",
+ "nhom": "Nghỉ ngơi và đời sống",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcPhongSuuTap",
+ "so": {
+  "ban_kinh": 4,
+  "thuong": 30,
+  "hoi_xet": 60,
+  "bo": {
+   "gom_co": {
+    "ten": "Gốm Xưa",
+    "can": 5,
+    "diem": 5,
+    "goi_y": "Bày 5 loại mảnh gốm cổ khác nhau.",
+    "chuyen": "Mỗi mảnh từng là một phần của cái bình trong bếp một nhà. Ghép lại, người ta nhận ra cả xóm đã ăn chung một mâm.",
+    "mon": [
+     "angler_pottery_sherd",
+     "archer_pottery_sherd",
+     "arms_up_pottery_sherd",
+     "blade_pottery_sherd",
+     "brewer_pottery_sherd",
+     "burn_pottery_sherd",
+     "danger_pottery_sherd",
+     "explorer_pottery_sherd",
+     "flow_pottery_sherd",
+     "friend_pottery_sherd",
+     "guster_pottery_sherd",
+     "heart_pottery_sherd",
+     "heartbreak_pottery_sherd",
+     "howl_pottery_sherd",
+     "miner_pottery_sherd",
+     "mourner_pottery_sherd",
+     "plenty_pottery_sherd",
+     "prize_pottery_sherd",
+     "scrape_pottery_sherd",
+     "sheaf_pottery_sherd",
+     "shelter_pottery_sherd",
+     "skull_pottery_sherd",
+     "snort_pottery_sherd"
+    ]
+   },
+   "bien_khoi": {
+    "ten": "Biển Khơi",
+    "can": 3,
+    "diem": 5,
+    "goi_y": "Bày 3 món của biển: vỏ ốc anh vũ, Trái Tim Biển, đinh ba, vảy rùa.",
+    "chuyen": "Người giữ đền biển đi rồi, nhưng bốn thứ này vẫn biết đường về bến cũ khi nước lớn.",
+    "mon": [
+     "nautilus_shell",
+     "heart_of_the_sea",
+     "trident",
+     "turtle_scute"
+    ]
+   },
+   "vong_sau": {
+    "ten": "Vọng Sâu",
+    "can": 3,
+    "diem": 8,
+    "goi_y": "Bày 3 món từ lòng đất sâu: mảnh vọng, mảnh đĩa nhạc số 5, khối xúc tác sculk, la bàn tìm xác.",
+    "chuyen": "Dưới thành cổ từng có người ngân nga để quên bóng tối. Những món này còn giữ lại hơi thở của bài hát ấy.",
+    "mon": [
+     "echo_shard",
+     "disc_fragment_5",
+     "sculk_catalyst",
+     "recovery_compass"
+    ]
+   },
+   "chien_loi": {
+    "ten": "Chiến Lợi Phẩm",
+    "can": 3,
+    "diem": 10,
+    "boss": true,
+    "goi_y": "Bày 3 phần boss khác nhau: đồ huyền thoại của boss, sao Nether, đầu rồng, hơi thở rồng, lõi nặng, đầu lâu Wither.",
+    "chuyen": "Kẻ từng làm cả làng mất ngủ giờ nằm yên trên kệ. Trẻ con đi ngang chỉ còn thấy tò mò.",
+    "mon": [
+     "nether_star",
+     "dragon_head",
+     "dragon_breath",
+     "heavy_core",
+     "wither_skeleton_skull"
+    ]
+   }
+  }
+ },
+ "mo_ta": "Đặt cổ vật và phần boss lên kệ gỗ rồi xét quanh đó: bộ nào đủ số món khác nhau thì kể một chuyện, cộng điểm phòng sưu tập và cho Tro Canh một lần.",
+ "cach_choi": "Ghép kệ gỗ, đặt cổ vật hoặc đồ của boss lên, đứng cách kệ không quá 4 khối, mở trang Phòng sưu tập trong Sổ Thắp Đêm và bấm Xét kệ quanh đây."
+}

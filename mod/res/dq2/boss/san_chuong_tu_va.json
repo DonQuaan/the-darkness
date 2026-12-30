@@ -1,0 +1,72 @@
+{
+ "ma": "san_chuong_tu_va",
+ "ten": "Kẻ Thổi Tù Và",
+ "danh_hieu": "Tiếng Gọi Từ Rừng Xa",
+ "hang": "B",
+ "vung": "san_chuong",
+ "he": "loi",
+ "than": "pillager",
+ "kieu": "BO",
+ "chi_so": {"mau": 1190, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.23, "co": 1.7, "so_gd": 2, "nghi": 60},
+ "nhip": "trieu_hoi",
+ "rgb": "C5E1A5",
+ "thanh": "YELLOW",
+ "mac": {"HEAD": {"mon": "oak_leaves"}, "MAINHAND": {"mon": "goat_horn"}},
+ "trang_suc": [
+  {"khoi": "bone_block", "lech": 0.9, "cao": 0.45, "co": 0.3},
+  {"khoi": "note_block", "lech": 0.95, "cao": -0.15, "co": 0.4},
+  {"khoi": "oak_leaves", "lech": 0.85, "cao": 0.15, "co": 0.45}
+ ],
+ "chieu": [
+  {
+   "ten": "Hồi Tù Và Dài",
+   "modun": "xich_keo",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"mau": 3, "luc": 0.3, "lau": 90},
+   "dau_hieu": "hắn ngửa cổ lấy hơi, một sợi tiếng ngân móc vào người đứng xa nhất"
+  },
+  {
+   "ten": "Gió Đẩy Lùi",
+   "modun": "cuong_phong",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"lau": 60, "luc": 0.55},
+   "dau_hieu": "miệng tù và chĩa thẳng, lá khô xoáy bay ngang sân"
+  },
+  {"ten": "Hồi Tù Và Gọi Đàn", "modun": "goi_linh", "gd": 1, "di": true, "st": 0, "so": {"so": 3, "song": 450}, "dau_hieu": "một hồi trầm kéo dài, vài vòng sáng hiện quanh hắn rồi cả đàn chui ra từ đó"},
+  {
+   "ten": "Hồi Tù Và Gấp",
+   "modun": "chiu_chung",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"ban_kinh": 3, "nguoi": 3},
+   "dau_hieu": "ba tiếng ngắn gấp, một vòng tròn hiện ra chờ cả đội đứng chung",
+   "bao": 54
+  },
+  {
+   "ten": "Nỏ Ba Mũi",
+   "modun": "ban_loat",
+   "gd": 2,
+   "di": false,
+   "st": 7,
+   "so": {"so": 3, "dot": 3, "xoe": 40, "toc": 1.0},
+   "dau_hieu": "hắn lên dây nỏ, ba vệt sáng xoè hình quạt"
+  }
+ ],
+ "cach_pha": [{"ma": "can_du", "so": {"so": 2, "giu": 40, "choang": 90}, "loi": "Đứng kín hai vòng sáng cùng lúc để chặn tiếng gọi. Đi một mình thì đẩy đe vào vòng!"}],
+ "luat_san": [{"ma": "cay_hoi", "so": {"so": 3}}],
+ "loi": {
+  "ra_mat": ["Suỵt. Nghe đã. Rừng đang trả lời ta.", "Một hồi là chào, hai hồi là gọi. Ngươi sắp nghe hồi thứ ba.", "Ta không cần đánh giỏi. Ta chỉ cần thổi to."],
+  "doi_pha": ["Đứt hơi à? Chưa. Nghe đây, ba tiếng gấp!"],
+  "thua": ["Ta thổi nữa... sao chỉ còn tiếng gió.", "Cất tù và đi. Rừng ngủ rồi."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Tù Và Sừng Đen",
+ "y_tuong": "Mỗi hồi tù và một kiểu, nghe là biết sắp bị gì: ngân dài thì chém sợi níu, hồi trầm thì dọn viện quân, ba tiếng gấp thì đứng chung. Chặn kín hai vòng sáng là tiếng gọi tắc lại.",
+ "noi_gap": "Sân boss vùng Sân Chuông trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Gió thổi thì ngồi thấp xuống; còn muốn hắn choáng thì chia nhau giữ hai vòng sáng."
+}

@@ -1,0 +1,41 @@
+{
+ "ma": "t03_3",
+ "ten": "Ải Ngầm Dưới Gò Đá",
+ "mat_bang": "t03",
+ "bien_the": 3,
+ "vung": "long_dat",
+ "kieu": "o_quai",
+ "tham_so": {
+  "so_do": "ham_nui",
+  "thap": 2,
+  "lop": 2,
+  "rong": 35,
+  "cao": 19,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_long_dat_chong_lo",
+  "q_long_dat_tho_xay_cam",
+  "q_long_dat_phu_da_phien",
+  "q_long_dat_me_nhen_vuc"
+ ],
+ "viec": "Vào hầm gọi bầy giữ ải, trụ qua ba lượt; hai phòng bên có chỗ lùi, lượt cuối có tinh anh.",
+ "su": "Người ta đắp cả quả đồi lên lối đi rồi vẫn chừa một cửa sau. Trong phòng gác, bát cơm úp ngược còn đủ sáu cái, chỉ một cái lật lên.",
+ "moc": {
+  "be": [
+   [17, 1, 27],
+   [17, 1, 15],
+   [17, 1, 6]
+  ],
+  "ruong": [
+   [9, 1, 24],
+   [25, 1, 12],
+   [30, 8, 34]
+  ],
+  "cua": [
+   [17, 1, 42]
+  ]
+ },
+ "kich_thuoc": [35, 21, 43]
+}

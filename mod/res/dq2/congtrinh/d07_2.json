@@ -1,0 +1,48 @@
+{
+ "ma": "d07_2",
+ "ten": "Tháp Kính Trên Gò Rêu",
+ "mat_bang": "d07",
+ "bien_the": 2,
+ "vung": "phe_tich",
+ "kieu": "di_tich",
+ "tham_so": {
+  "doi": "non",
+  "cao_doi": 12,
+  "bk_doi": 20,
+  "bk_vom": 6,
+  "cao_tuong": 15,
+  "tang": 12,
+  "vom": "nguyen_khe",
+  "goc_vo": 270,
+  "phu": "khong",
+  "ham": 0,
+  "tat": "east",
+  "so_be": 4,
+  "so_bia": 0,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_phe_tich_den_ma_troi",
+  "q_phe_tich_linh_khien_muc",
+  "q_phe_tich_rut_gach"
+ ],
+ "viec": "Thắp bốn ngọn đèn dưới chân trục đúng thứ tự, lần theo lời chỉ của từng ngọn; sai một ngọn thì phải thắp lại từ đầu.",
+ "su": "Trên bệ kính còn một cây mồi lửa đã cạn và bốn chụp đèn xếp úp, mỗi chụp khắc một hướng. Người trông tháp chỉ thắp ngọn sau khi ngọn trước đã cho biết nó nằm đâu.",
+ "moc": {
+  "be": [
+   [22, 13, 22],
+   [18, 13, 22],
+   [18, 13, 18],
+   [22, 13, 18]
+  ],
+  "ruong": [
+   [20, 1, 17],
+   [20, 25, 16]
+  ],
+  "cua": [
+   [20, 1, 40]
+  ]
+ },
+ "kich_thuoc": [41, 37, 41]
+}

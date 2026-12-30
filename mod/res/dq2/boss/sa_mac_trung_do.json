@@ -1,0 +1,106 @@
+{
+ "ma": "sa_mac_trung_do",
+ "ten": "Trùng Đỏ Ngủ Sâu",
+ "danh_hieu": "Con Đường Biết Nuốt",
+ "hang": "A",
+ "vung": "sa_mac",
+ "he": "gai",
+ "than": "silverfish",
+ "kieu": "BO",
+ "chi_so": {"mau": 2490, "giap": 12, "chem": 12, "chem_phep": false, "toc_do": 0.22, "co": 4.0, "so_gd": 2, "nghi": 76},
+ "nhip": "cham_nang",
+ "rgb": "B23A2A",
+ "thanh": "RED",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "red_terracotta", "lech": 1.3, "cao": -0.9, "co": 0.9},
+  {"khoi": "red_sandstone", "lech": 1.3, "cao": -0.6, "co": 0.7},
+  {"khoi": "nether_wart_block", "lech": 1.3, "cao": -0.9, "co": 0.55},
+  {"khoi": "red_terracotta", "lech": 1.3, "cao": -0.9, "co": 0.9},
+  {"khoi": "red_sandstone", "lech": 1.3, "cao": -0.6, "co": 0.7},
+  {"khoi": "nether_wart_block", "lech": 1.3, "cao": -0.9, "co": 0.55}
+ ],
+ "chieu": [
+  {
+   "ten": "Há Miệng Cồn",
+   "modun": "vanh_khuyen",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"trong": 3.8, "ngoai": 12},
+   "bao": 40,
+   "dau_hieu": "cát lõm thành phễu rộng, gió hút xuống, chỉ sát mình nó là còn đứng được"
+  },
+  {
+   "ten": "Quật Đuôi",
+   "modun": "song_khep",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"tam": 16, "toc": 0.42},
+   "bao": 36,
+   "dau_hieu": "một gờ cát dài dựng lên từ rìa sân rồi chụm vào giữa"
+  },
+  {
+   "ten": "Ép Khoang",
+   "modun": "xich_keo",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"so": 1, "mau": 4, "luc": 0.22, "lau": 90},
+   "dau_hieu": "một vệt đỏ nối từ nó tới người đứng xa nhất rồi kéo từng nhịp về miệng"
+  },
+  {
+   "ten": "Phun Sỏi Đỏ",
+   "modun": "an_toan",
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "so": {"so": 2, "ban_kinh": 2.6},
+   "bao": 64,
+   "dau_hieu": "lưng trùng phồng lên thành bướu, chỉ vài vòng sáng là tránh được sỏi rơi"
+  },
+  {
+   "ten": "Rung Trũng",
+   "modun": "cao_thap",
+   "gd": 2,
+   "di": true,
+   "st": 11,
+   "so": {"dot": 3, "cao": 1.2},
+   "bao": 42,
+   "dau_hieu": "cả trũng rung, hạt đỏ là đà mặt cát hoặc hạt tím lơ lửng ngang ngực"
+  },
+  {
+   "ten": "Cày Ngầm",
+   "modun": "lan_troi",
+   "gd": 2,
+   "di": false,
+   "st": 14,
+   "so": {"lan": 3, "ban_kinh": 3.4, "dan": 40},
+   "dau_hieu": "nó chúi đầu mất hút, một luống cát đỏ cày đuổi theo dưới chân"
+  },
+  {
+   "ten": "Tuyệt Chiêu Sụt Trũng",
+   "ghep": ["lao", "doi_o"],
+   "cach_tick": 36,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "so": {},
+   "dau_hieu": "nó rướn mình nhắm thẳng một người, rồi cả trũng nứt thành từng ô"
+  }
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 4, "mau": 16, "choang": 100}, "loi": "Mấy tế đàn quanh sân là chốt đỡ cho vỏ nó. Đập vỡ hết thì nó mềm ra và choáng."}],
+ "luat_san": [{"ma": "lang_troi", "so": {"so": 6, "toc": 0.04}}],
+ "loi": {
+  "ra_mat": ["(Cồn cát nhấc mình lên, rồi thở.)", "(Phiến đá dưới chân nghiêng đi. Có thứ gì vừa trở mình rất sâu.)", "(Cát đỏ chảy ngược lên dốc, quây thành một cái miệng.)"],
+  "doi_pha": ["(Vỏ đỏ trồi khỏi cát, từng đốt cọ vào nhau kèn kẹt. Nó tỉnh hẳn rồi.)"],
+  "thua": ["(Cồn cát hạ xuống. Lần này không nhấc lên nữa.)", "(Một đốt vỏ đỏ lăn ra, còn ấm. Nó ngủ lại, sâu hơn trước.)"]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Đốt Vỏ Đỏ",
+ "y_tuong": "Con sâu cát đỏ ngủ dưới trũng, ra đòn chậm mà nặng: phễu hút, gờ cát chụm, sỏi mưa, sàn nghiêng, cày ngầm. Khi các tế đàn chốt đỡ quanh sân còn đứng thì đòn nào cũng bị đỡ bớt, phải đập cho hết rồi mới dồn đánh.",
+ "noi_gap": "Đốt đủ bốn bệ lửa ở sân boss vùng Sa Mạc, hơi nóng dễ đánh thức thứ nằm dưới trũng",
+ "meo": "Đập hết tế đàn quanh sân rồi mới dồn đòn; thấy phễu cát thì áp sát, thấy luống cát đuổi thì chạy vòng."
+}

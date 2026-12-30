@@ -1,0 +1,18 @@
+{
+ "ma": "q_the_end_lac_da_bui_tim",
+ "ten": "Lạc Đà Bụi Tím",
+ "loai": "trung_lap",
+ "vung": "the_end",
+ "he": "gai",
+ "than": "camel",
+ "chi_so": {"mau": 36, "danh": 7, "danh_phep": true, "toc": 1.11, "co": 0.9},
+ "net": [{"ma": "day_lui", "so": {"luc": 1.1, "nhip": 100}}, {"ma": "lao_toi", "so": {"tam": 10, "luc": 1.1, "nhip": 100}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lông Bụi Tím"],
+ "y_tuong": "Đánh nó thì nó húc hất người ra xa, rồi khựng lại lấy đà và lao thẳng lần nữa. Muốn đánh được thì đứng lệch hai bên, đừng đứng thẳng trước mặt nó.",
+ "diem_yeu": "Lúc khựng lại lấy đà nó đứng yên một nhịp, đánh được vào đúng lúc đó.",
+ "noi_gap": "Đồng bằng rộng ở đảo ngoài, gần rừng tử quả."
+}

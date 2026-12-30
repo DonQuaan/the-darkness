@@ -1,0 +1,18 @@
+{
+ "ma": "doc_phe_tich_hinh_nhan",
+ "ten": "Liềm Rơm Canh Mùa",
+ "loai": "doc",
+ "vai": "anh_sat",
+ "bac": 7,
+ "nhanh": "",
+ "he": "gai",
+ "nen": "netherite_hoe",
+ "hinh": "",
+ "danh": 11.4,
+ "toc": 2.0,
+ "tam": 0.0,
+ "giap": 0,
+ "dong": [{"ma": "dam_lung", "so": {"he": 0.7}}, {"ma": "gai_chong", "so": {"chong": 8, "he": 0.06, "lau": 80}}],
+ "mo_ta": ["Đợi nó quay đi rồi ra tay: đánh từ sau lưng đau hơn hẳn.", "Mỗi nhát cắm thêm cọng rơm sắc rút máu dần. Đừng ngừng tay quá lâu."],
+ "nguon": {"boss": "phe_tich_hinh_nhan"}
+}

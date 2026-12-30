@@ -1,0 +1,18 @@
+{
+ "ma": "q_co_may_mr_pit_tong",
+ "ten": "Pít Tông Biết Đi",
+ "loai": "thu_dich",
+ "vung": "co_may",
+ "he": "gai",
+ "than": "husk",
+ "chi_so": {"mau": 34, "danh": 7, "danh_phep": false, "toc": 0.9, "co": 1.2},
+ "net": [{"ma": "nhay_cao", "so": {"luc": 0.9, "nhip": 120, "ban_kinh": 3}}, {"ma": "giap_truoc", "so": {"chiu": 0.3, "goc": 60}}],
+ "mac": {"HEAD": {"mon": "iron_helmet"}, "CHEST": {"mon": "iron_chestplate"}, "LEGS": {"mon": "leather_leggings", "nhuom": "D4AC0D"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Trục Đẩy Cong", "Vòng Đệm Chai"],
+ "y_tuong": "Nó dậm như búa máy, mặt trước bọc thép. Vòng đỏ hiện dưới chân bạn thì bước hẳn ra ngoài, đợi nó nện xuống rồi áp vào hông mà chém. Đứng đối mặt đổi đòn là thiệt.",
+ "diem_yeu": "Chỗ dậm được vẽ sẵn trước khi nó nhảy. Đánh vào hông hay lưng thì tấm chắn phía trước không đỡ được.",
+ "noi_gap": "Dây chuyền dập khuôn còn chạy."
+}

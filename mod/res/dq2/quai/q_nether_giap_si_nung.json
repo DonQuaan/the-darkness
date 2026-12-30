@@ -1,0 +1,18 @@
+{
+ "ma": "q_nether_giap_si_nung",
+ "ten": "Giáp Sĩ Nung Đỏ",
+ "loai": "thu_dich",
+ "vung": "nether",
+ "he": "tro",
+ "than": "piglin_brute",
+ "chi_so": {"mau": 32, "danh": 5, "danh_phep": false, "toc": 1.11, "co": 1.14},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.35, "goc": 70}}, {"ma": "lao_toi", "so": {"tam": 10, "luc": 1.1, "nhip": 100}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "B5651D"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "8B3A1A"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mảnh Giáp Đá", "Lõi Nung"],
+ "y_tuong": "Chính diện nó có giáp đá chặn phần lớn đòn, nên hãy đánh từ hai bên hoặc sau lưng; nó lao thẳng rồi khựng lại lấy đà, đứng thẳng hàng trước mặt là bị húc.",
+ "diem_yeu": "Hai bên hông và sau lưng giáp không che, đòn từ đó gây đủ sát thương.",
+ "noi_gap": "Đồng bazan, trên các gờ đá cao giữa hai dòng dung nham."
+}

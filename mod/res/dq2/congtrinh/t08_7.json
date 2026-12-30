@@ -1,0 +1,81 @@
+{
+ "ma": "t08_7",
+ "ten": "Ba Vòng Đất Rêu Phủ",
+ "mat_bang": "t08",
+ "bien_the": 7,
+ "vung": "rung_dam",
+ "kieu": "di_tich",
+ "tham_so": {
+  "canh": 7,
+  "xoay": 270,
+  "ban_kinh": 23,
+  "lom": 0.82,
+  "vong": [
+   [
+    0.8,
+    "luy",
+    3
+   ],
+   [
+    0.7,
+    "san",
+    0
+   ],
+   [
+    0.5,
+    "luy",
+    7,
+    2
+   ],
+   [
+    0.4,
+    "san",
+    0
+   ],
+   [
+    0.18,
+    "luy",
+    13,
+    4
+   ],
+   [
+    0.0,
+    "san",
+    0
+   ]
+  ],
+  "loi": "san",
+  "cao_loi": 0,
+  "rong_loi": 0,
+  "thap_mui": 0,
+  "cat": [0, 0],
+  "sap": [20, 160],
+  "so_be": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_rung_dam_nguoi_giu_rung",
+  "q_rung_dam_re_nga_chan",
+  "q_rung_dam_nam_noi_chum",
+  "q_rung_dam_dan_coc_voi"
+ ],
+ "viec": "Đọc tên ngọn đèn đầu tiên rồi thắp bốn ngọn trong các vòng sân đúng thứ tự; thắp sai thì tắt cả và có thứ thức dậy.",
+ "su": "Người giữ luỹ khắc lên thân cọc: bắt đầu đúng ngọn được gọi tên, ngọn đã sáng sẽ chỉ chỗ ngọn kế. Đi sai một bước thì rừng nuốt hết lửa.",
+ "moc": {
+  "be": [
+   [32, 1, 35],
+   [16, 1, 30],
+   [15, 1, 16],
+   [22, 1, 21]
+  ],
+  "ruong": [
+   [20, 1, 15],
+   [27, 1, 23]
+  ],
+  "cua": [
+   [22, 1, 43]
+  ]
+ },
+ "kich_thuoc": [45, 32, 44]
+}

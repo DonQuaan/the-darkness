@@ -1,0 +1,18 @@
+{
+ "ma": "q_sa_mac_anh_ao",
+ "ten": "Ảnh Nắng Lừa",
+ "loai": "thu_dich",
+ "vung": "sa_mac",
+ "he": "quang",
+ "than": "stray",
+ "chi_so": {"mau": 34, "danh": 6, "danh_phep": false, "toc": 1.04, "co": 1.06},
+ "net": [{"ma": "phan_than", "so": {"so": 2, "mau": 0.35}}, {"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "E8D9A8"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Thuỷ Tinh Nắng", "Lông Tên Bạc Màu"],
+ "y_tuong": "Khi máu xuống nửa, nó tách ra thành các bản con nhỏ hơn và cả bầy giữ khoảng cách, lùi khi có người áp sát; muốn hạ thì phải dồn nó vào góc hẹp.",
+ "diem_yeu": "Đánh dồn một mạch từ lúc máu còn trên nửa, nó chưa kịp tách thì đã hạ được.",
+ "noi_gap": "Đồng cát phẳng vào giữa trưa."
+}

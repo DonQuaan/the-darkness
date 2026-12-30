@@ -1,0 +1,17 @@
+{
+ "ma": "q_sa_mac_x_lang_cat",
+ "ten": "Bà Lang Cồn Cát",
+ "loai": "thu_dich",
+ "vung": "sa_mac",
+ "he": "trieu",
+ "than": "witch",
+ "chi_so": {"mau": 28, "danh": 4, "danh_phep": false, "toc": 1.0, "co": 0.95},
+ "net": [{"ma": "chua_ban", "so": {"ban_kinh": 10, "hoi": 0.06, "nhip": 80}}, {"ma": "giu_khoang_cach", "so": {"tu": 7, "den": 13}}],
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1, "dong_an": 1},
+ "chien_loi_pham": ["Túi Lá Khô", "Lọ Thuốc Đục"],
+ "y_tuong": "Bà đứng phía sau và chữa vết thương cho quái đang đánh người, người chơi phải bỏ con đứng gần mà luồn qua hạ bà trước.",
+ "diem_yeu": "Chỉ chữa được con ở gần; kéo cả trận ra xa bà thì hết được chữa.",
+ "noi_gap": "Đi kèm bầy quái ở lều rách và chỗ đá che gió."
+}

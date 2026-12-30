@@ -41,8 +41,16 @@ import net.minecraft.world.level.ItemLike;
 import org.jspecify.annotations.Nullable;
 
 /** Mười hai boss: chỉ số, dáng vẻ, chiêu, nơi gặp, lễ vật, lời thoại. Xếp từ dễ tới khó. */
-enum LoaiBoss {
-	MOC_TINH("moc_tinh", "Mộc Tinh Cổ Thụ", 300, 6, 9, 0.27, 2, Kieu.BO, 0x7CB342, BossBarColor.GREEN, EntityTypes.BOGGED, b -> {
+/**
+ * Một loài boss. Trước 2.0 là enum 12 hằng; nay là lớp thường để boss từ dữ liệu (dq2/boss) đăng ký thêm bằng {@link #them}.
+ * values() và ordinal() vẫn chỉ nói về 12 con gốc: raid, sách và Bảng Dự Án dựa vào con số ấy. Cần cả hai thì gọi {@link #duLieu()}.
+ */
+final class LoaiBoss {
+	// phải đứng trước 12 hằng: hằng tĩnh chạy theo thứ tự viết
+	private static final List<LoaiBoss> GOC = new java.util.ArrayList<>();
+	private static final Map<String, LoaiBoss> THEM = new java.util.LinkedHashMap<>();
+
+	static final LoaiBoss MOC_TINH = goc("moc_tinh", "Mộc Tinh Cổ Thụ", 300, 6, 9, 0.27, 2, Kieu.BO, 0x7CB342, BossBarColor.GREEN, EntityTypes.BOGGED, b -> {
 		b.soGd = 2;
 		b.mac = (m, r) -> {
 			mac(m, EquipmentSlot.HEAD, mon(Items.FLOWERING_AZALEA));
@@ -86,8 +94,8 @@ enum LoaiBoss {
 		b.camTay = Items.GOLDEN_APPLE;
 		b.leVat = List.of(new LeVat(Items.BONE_MEAL, 32), new LeVat(Items.GLOW_BERRIES, 8));
 		b.meo = "Vòng xanh dưới chân là rễ sắp trồi. Thấy mầm cây nối tia xanh với boss thì chặt mầm trước, không thì nó hồi máu hoài.";
-	}),
-	THO_MO("tho_mo", "Thợ Mỏ Quên Lãng", 350, 8, 9, 0.29, 1.35, Kieu.BO, 0xFFB300, BossBarColor.YELLOW, EntityTypes.ZOMBIE, b -> {
+	});
+	static final LoaiBoss THO_MO = goc("tho_mo", "Thợ Mỏ Quên Lãng", 350, 8, 9, 0.29, 1.35, Kieu.BO, 0xFFB300, BossBarColor.YELLOW, EntityTypes.ZOMBIE, b -> {
 		b.soGd = 2;
 		b.mac = (m, r) -> {
 			mac(m, EquipmentSlot.HEAD, trim(Items.COPPER_HELMET, r, TrimMaterials.GOLD, TrimPatterns.SENTRY));
@@ -130,8 +138,8 @@ enum LoaiBoss {
 		b.camTay = Items.COMPASS;
 		b.leVat = List.of(new LeVat(Items.TNT, 8), new LeVat(Items.COAL, 16));
 		b.meo = "Khi nó lặn xuống đất, cứ chạy vòng vòng: vệt đất dừng ở đâu là nó trồi lên ở đó.";
-	}),
-	PHARAOH("pharaoh", "Pharaoh Cát Lún", 450, 10, 10, 0.27, 1.6, Kieu.BO, 0xFFC107, BossBarColor.YELLOW, EntityTypes.HUSK, b -> {
+	});
+	static final LoaiBoss PHARAOH = goc("pharaoh", "Pharaoh Cát Lún", 450, 10, 10, 0.27, 1.6, Kieu.BO, 0xFFC107, BossBarColor.YELLOW, EntityTypes.HUSK, b -> {
 		b.soGd = 2;
 		b.mac = (m, r) -> {
 			mac(m, EquipmentSlot.HEAD, trim(Items.GOLDEN_HELMET, r, TrimMaterials.LAPIS, TrimPatterns.DUNE));
@@ -179,8 +187,8 @@ enum LoaiBoss {
 		b.camTay = Items.GOLDEN_CARROT;
 		b.leVat = List.of(new LeVat(Items.GOLD_INGOT, 8), new LeVat(Items.ROTTEN_FLESH, 16));
 		b.meo = "Dính lời nguyền thì chạy ra xa đồng đội, đợi vòng tím khoá lại rồi hãy né. Cát lún thì chạy ngược ra ngoài.";
-	}),
-	TUONG_QUAN("tuong_quan", "Tướng Quân Không Đầu", 500, 12, 11, 0.31, 1.6, Kieu.BO, 0x40C4FF, BossBarColor.BLUE, EntityTypes.WITHER_SKELETON, b -> {
+	});
+	static final LoaiBoss TUONG_QUAN = goc("tuong_quan", "Tướng Quân Không Đầu", 500, 12, 11, 0.31, 1.6, Kieu.BO, 0x40C4FF, BossBarColor.BLUE, EntityTypes.WITHER_SKELETON, b -> {
 		b.soGd = 3;
 		b.mac = (m, r) -> {
 			mac(m, EquipmentSlot.HEAD, mon(Items.JACK_O_LANTERN));
@@ -228,8 +236,8 @@ enum LoaiBoss {
 		b.camTay = Items.PUMPKIN_PIE;
 		b.leVat = List.of(new LeVat(Items.JACK_O_LANTERN, 1), new LeVat(Items.IRON_INGOT, 8));
 		b.meo = "Cái đầu bay đuổi theo bạn, dụ nó đâm vào thân cây hay vách đá là nổ mất. Chỉ xuất hiện khi trời tối.";
-	}),
-	HEO_VUONG("heo_vuong", "Heo Vương Cuồng Nộ", 650, 12, 13, 0.3, 2, Kieu.BO, 0xFF7043, BossBarColor.RED, EntityTypes.HOGLIN, b -> {
+	});
+	static final LoaiBoss HEO_VUONG = goc("heo_vuong", "Heo Vương Cuồng Nộ", 650, 12, 13, 0.3, 2, Kieu.BO, 0xFF7043, BossBarColor.RED, EntityTypes.HOGLIN, b -> {
 		b.soGd = 2;
 		b.phatSo4 = true;
 		b.trangSuc = nhieu(5, new TrangSuc("gold_block", 0.55, 0.1, 0.25));
@@ -274,8 +282,8 @@ enum LoaiBoss {
 		b.camTay = Items.COOKED_PORKCHOP;
 		b.leVat = List.of(new LeVat(Items.CRIMSON_FUNGUS, 16), new LeVat(Items.GOLD_INGOT, 8));
 		b.meo = "Đứng trước vách đá rồi né sang bên khi nó húc: đâm vào tường là nó choáng, lúc đó đánh đau thêm một nửa. Sóng đất thì nhảy qua.";
-	}),
-	BANG_VUONG("bang_vuong", "Băng Vương Tuyết Vực", 700, 12, 12, 0.28, 1.9, Kieu.BO, 0x4FC3F7, BossBarColor.BLUE, EntityTypes.FROSTBITE, b -> {
+	});
+	static final LoaiBoss BANG_VUONG = goc("bang_vuong", "Băng Vương Tuyết Vực", 700, 12, 12, 0.28, 1.9, Kieu.BO, 0x4FC3F7, BossBarColor.BLUE, EntityTypes.FROSTBITE, b -> {
 		b.soGd = 3;
 		b.mac = (m, r) -> {
 			mac(m, EquipmentSlot.CHEST, trim(Items.DIAMOND_CHESTPLATE, r, TrimMaterials.QUARTZ, TrimPatterns.SPIRE));
@@ -320,8 +328,8 @@ enum LoaiBoss {
 		b.camTay = Items.SNOWBALL;
 		b.leVat = List.of(new LeVat(Items.BLUE_ICE, 8), new LeVat(Items.DIAMOND, 4));
 		b.meo = "Nghe chuông báo bão tuyết là phải chạy ngay vào vòng lửa cam, đứng trong đó còn hết cả lạnh cóng.";
-	}),
-	LOI_DIEU("loi_dieu", "Lôi Vũ Thiên Điểu", 750, 8, 11, 0.3, 4, Kieu.BAY, 0xFFEE58, BossBarColor.YELLOW, EntityTypes.PHANTOM, b -> {
+	});
+	static final LoaiBoss LOI_DIEU = goc("loi_dieu", "Lôi Vũ Thiên Điểu", 750, 8, 11, 0.3, 4, Kieu.BAY, 0xFFEE58, BossBarColor.YELLOW, EntityTypes.PHANTOM, b -> {
 		b.soGd = 3;
 		b.chieu = List.of(Chieu.di("Thiên Lôi", 1, LoiDieu::thienLoi), Chieu.dung("Bổ Nhào", 1, LoiDieu::boNhao), Chieu.dung("Cuồng Phong", 1, LoiDieu::cuongPhong), Chieu.di("Lưới Điện", 2, LoiDieu::luoiDien), Chieu.di("Mắt Bão", 3, LoiDieu::matBao));
 		b.nen = t -> {
@@ -357,8 +365,8 @@ enum LoaiBoss {
 		b.camTay = Items.FEATHER;
 		b.leVat = List.of(new LeVat(Items.LIGHTNING_ROD.weathering().unaffected(), 4), new LeVat(Items.PHANTOM_MEMBRANE, 4));
 		b.meo = "Né cú bổ nhào xong là nó cắm đầu xuống đất, xông vào chém ngay. Cuồng Phong tới thì ngồi thụp xuống (Shift).";
-	}),
-	HAI_VUONG("hai_vuong", "Hải Vương Đáy Vực", 850, 12, 13, 0.3, 2, Kieu.BOI, 0x26C6DA, BossBarColor.BLUE, EntityTypes.DROWNED, b -> {
+	});
+	static final LoaiBoss HAI_VUONG = goc("hai_vuong", "Hải Vương Đáy Vực", 850, 12, 13, 0.3, 2, Kieu.BOI, 0x26C6DA, BossBarColor.BLUE, EntityTypes.DROWNED, b -> {
 		b.soGd = 3;
 		b.mac = (m, r) -> {
 			mac(m, EquipmentSlot.HEAD, trim(Items.GOLDEN_HELMET, r, TrimMaterials.DIAMOND, TrimPatterns.TIDE));
@@ -406,8 +414,8 @@ enum LoaiBoss {
 		b.camTay = Items.NAUTILUS_SHELL;
 		b.leVat = List.of(new LeVat(Items.PRISMARINE_CRYSTALS, 16), new LeVat(Items.DIAMOND, 4));
 		b.meo = "Đánh trúng boss là bạn được thêm hơi thở. Thuỷ Áp tới thì chui vào bong bóng khí, vào đó thở đầy phổi luôn.";
-	}),
-	THACH_VE("thach_ve", "Thạch Vệ Tháp Cổ", 1000, 16, 17, 0.27, 1.6, Kieu.BO, 0xCE93D8, BossBarColor.PINK, EntityTypes.IRON_GOLEM, b -> {
+	});
+	static final LoaiBoss THACH_VE = goc("thach_ve", "Thạch Vệ Tháp Cổ", 1000, 16, 17, 0.27, 1.6, Kieu.BO, 0xCE93D8, BossBarColor.PINK, EntityTypes.IRON_GOLEM, b -> {
 		b.soGd = 3;
 		b.phatSo4 = true;
 		b.nhipChem = 30;
@@ -446,8 +454,8 @@ enum LoaiBoss {
 		b.camTay = Items.POPPED_CHORUS_FRUIT;
 		b.leVat = List.of(new LeVat(Items.PURPUR_BLOCK, 32), new LeVat(Items.ENDER_PEARL, 4));
 		b.meo = "Thấy vòng sáng trắng quanh thân thì dừng tay ngay, đánh lúc đó là đau mình. Sóng đất nhảy qua, ba lần liền.";
-	}),
-	NUOT_SANG("nuot_sang", "Kẻ Nuốt Ánh Sáng", 1200, 14, 19, 0.29, 1.25, Kieu.BO, 0x1DE9B6, BossBarColor.GREEN, EntityTypes.WARDEN, b -> {
+	});
+	static final LoaiBoss NUOT_SANG = goc("nuot_sang", "Kẻ Nuốt Ánh Sáng", 1200, 14, 19, 0.29, 1.25, Kieu.BO, 0x1DE9B6, BossBarColor.GREEN, EntityTypes.WARDEN, b -> {
 		b.soGd = 3;
 		b.toi = true;
 		b.phatSo4 = true;
@@ -487,8 +495,8 @@ enum LoaiBoss {
 		b.camTay = Items.ECHO_SHARD;
 		b.leVat = List.of(new LeVat(Items.SCULK, 8), new LeVat(Items.DIAMOND, 4));
 		b.meo = "Nghe tim đập nhanh dần là phải đứng im re, nhúc nhích là ăn đòn. Nó biến mất thì nó sắp hiện sau lưng bạn.";
-	}),
-	DIEM_VUONG("diem_vuong", "Diêm Vương Hoả Ngục", 1300, 16, 20, 0.29, 2.2, Kieu.BO, 0xFF3D00, BossBarColor.RED, EntityTypes.WITHER_SKELETON, b -> {
+	});
+	static final LoaiBoss DIEM_VUONG = goc("diem_vuong", "Diêm Vương Hoả Ngục", 1300, 16, 20, 0.29, 2.2, Kieu.BO, 0xFF3D00, BossBarColor.RED, EntityTypes.WITHER_SKELETON, b -> {
 		b.soGd = 3;
 		b.toi = true;
 		b.nhipChem = 28;
@@ -536,8 +544,8 @@ enum LoaiBoss {
 		b.camTay = Items.BLAZE_ROD;
 		b.leVat = List.of(new LeVat(Items.WITHER_SKELETON_SKULL, 1), new LeVat(Items.MAGMA_CREAM, 16));
 		b.meo = "Cột lửa nhắm vào chỗ bạn đang đứng nên cứ chạy đều một hướng. Bị xích kéo lại thì bật ra ngay, nó chém quanh mình sau một giây. Hạ hai phán quan trước rồi mới đánh được boss.";
-	}),
-	HU_KHONG("hu_khong", "Chúa Tể Hư Không", 1500, 14, 21, 0.32, 1.7, Kieu.BO, 0x7C4DFF, BossBarColor.PURPLE, EntityTypes.ENDERMAN, b -> {
+	});
+	static final LoaiBoss HU_KHONG = goc("hu_khong", "Chúa Tể Hư Không", 1500, 14, 21, 0.32, 1.7, Kieu.BO, 0x7C4DFF, BossBarColor.PURPLE, EntityTypes.ENDERMAN, b -> {
 		b.soGd = 3;
 		b.toi = true;
 		b.nhipChem = 28;
@@ -612,6 +620,10 @@ enum LoaiBoss {
 		InteractionResult cham(Tran t, ServerPlayer p, InteractionHand tay, BlockHitResult hit);
 	}
 
+	/** Boss dữ liệu hạng S: tính như bốn con cuối. */
+	boolean cuoiRieng;
+	/** Boss dữ liệu: món rơi riêng (PhanThuong.huyenThoai); null là không có. */
+	@Nullable Function<RegistryAccess, ItemStack> monRieng;
 	final String ma;
 	final String ten;
 	final double mau;
@@ -714,15 +726,47 @@ enum LoaiBoss {
 		if (chieu.stream().noneMatch(x -> x.ten().equals(tenChieu))) throw new IllegalStateException(ma + ": khong co chieu " + tenChieu);
 	}
 
-	private void loi(int mauLoi, int mauNhan, List<List<LoiBoss.Cau>> kho) {
+	void loi(int mauLoi, int mauNhan, List<List<LoiBoss.Cau>> kho) {
 		this.mauLoi = mauLoi;
 		this.mauNhan = mauNhan;
 		this.loi = kho;
 	}
 
-	/** Bốn con cuối cho sách bậc 3. */
+	private int thuTu = -1;
+
+	private static LoaiBoss goc(String ma, String ten, double mau, double giap, double chem, double tocDo, double co, Kieu kieu, int rgb, BossBarColor mauThanh, EntityType<? extends Mob> than, Consumer<LoaiBoss> them) {
+		LoaiBoss l = new LoaiBoss(ma, ten, mau, giap, chem, tocDo, co, kieu, rgb, mauThanh, than, them);
+		l.thuTu = GOC.size();
+		GOC.add(l);
+		return l;
+	}
+
+	static LoaiBoss[] values() {
+		return GOC.toArray(new LoaiBoss[0]);
+	}
+
+	int ordinal() {
+		return thuTu;
+	}
+
+	static void them(LoaiBoss l) {
+		if (theoMa(l.ma) != null) throw new IllegalStateException("trung ma boss " + l.ma);
+		THEM.put(l.ma, l);
+	}
+
+	/** Boss từ dữ liệu, theo thứ tự đăng ký. */
+	static java.util.Collection<LoaiBoss> duLieu() {
+		return java.util.Collections.unmodifiableCollection(THEM.values());
+	}
+
+	/** Boss từ dữ liệu (dq2/boss), không phải một trong 12 con gốc. */
+	boolean laDuLieu() {
+		return thuTu < 0;
+	}
+
+	/** Bốn con cuối cho sách bậc 3; boss dữ liệu theo cuoiRieng. */
 	boolean cuoi() {
-		return ordinal() >= THACH_VE.ordinal();
+		return cuoiRieng || ordinal() >= THACH_VE.ordinal();
 	}
 
 	/** Tỷ lệ máu kết thúc giai đoạn gd. */
@@ -737,36 +781,36 @@ enum LoaiBoss {
 
 	static @Nullable LoaiBoss theoMa(String ma) {
 		for (LoaiBoss l : values()) if (l.ma.equals(ma)) return l;
-		return null;
+		return THEM.get(ma);
 	}
 
 	// ---------- Trang bị cho đẹp (chỉ số lấy từ bảng trên, không lấy từ đồ) ----------
-	private static ItemStack mon(ItemLike i) {
+	static ItemStack mon(ItemLike i) {
 		ItemStack s = new ItemStack(i);
 		s.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
 		s.remove(DataComponents.ATTRIBUTE_MODIFIERS);
 		return s;
 	}
 
-	private static ItemStack bong(ItemLike i) {
+	static ItemStack bong(ItemLike i) {
 		ItemStack s = mon(i);
 		s.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
 		return s;
 	}
 
-	private static ItemStack trim(ItemLike i, RegistryAccess r, ResourceKey<TrimMaterial> chat, ResourceKey<TrimPattern> mau) {
+	static ItemStack trim(ItemLike i, RegistryAccess r, ResourceKey<TrimMaterial> chat, ResourceKey<TrimPattern> mau) {
 		ItemStack s = mon(i);
 		s.set(DataComponents.TRIM, new ArmorTrim(r.lookupOrThrow(Registries.TRIM_MATERIAL).getOrThrow(chat), r.lookupOrThrow(Registries.TRIM_PATTERN).getOrThrow(mau)));
 		return s;
 	}
 
-	private static ItemStack nhuom(ItemLike i, int rgb, RegistryAccess r, ResourceKey<TrimMaterial> chat, ResourceKey<TrimPattern> mau) {
+	static ItemStack nhuom(ItemLike i, int rgb, RegistryAccess r, ResourceKey<TrimMaterial> chat, ResourceKey<TrimPattern> mau) {
 		ItemStack s = trim(i, r, chat, mau);
 		s.set(DataComponents.DYED_COLOR, new DyedItemColor(rgb));
 		return s;
 	}
 
-	private static void mac(Mob m, EquipmentSlot o, ItemStack s) {
+	static void mac(Mob m, EquipmentSlot o, ItemStack s) {
 		m.setItemSlot(o, s);
 	}
 

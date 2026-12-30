@@ -1,0 +1,22 @@
+{
+ "ma": "q_san_chuong_x_cai_doi",
+ "ten": "Cai Đội Giậm Đất",
+ "loai": "tinh_anh",
+ "vung": "san_chuong",
+ "he": "gai",
+ "than": "wither_skeleton",
+ "chi_so": {"mau": 90, "danh": 10, "danh_phep": false, "toc": 0.95, "co": 1.2},
+ "net": [
+  {"ma": "nhay_cao", "so": {"luc": 1.0, "nhip": 120, "ban_kinh": 3.5}},
+  {"ma": "giap_truoc", "so": {"chiu": 0.25, "goc": 70}},
+  {"ma": "day_lui", "so": {"luc": 1.2, "nhip": 80}}
+ ],
+ "mac": {"HEAD": {"mon": "iron_helmet"}, "CHEST": {"mon": "chainmail_chestplate"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Thẻ Cai Đội", "Đế Giày Sắt"],
+ "y_tuong": "Nó bật lên giậm xuống rồi hất người văng xa, hãy chạy khỏi vòng giậm khi thấy nó nhún, rồi vòng ra sau đánh lúc nó vừa chạm đất và đừng đứng sát mép hố.",
+ "diem_yeu": "Lưng không có giáp; tựa lưng vào tường thì cú hất không đẩy đi xa được.",
+ "noi_gap": "Giữa Sân Chuông trong những đợt công thành lớn."
+}

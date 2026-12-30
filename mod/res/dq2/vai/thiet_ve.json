@@ -1,0 +1,32 @@
+{
+ "ma": "thiet_ve",
+ "ten": "Thiết Vệ",
+ "nhom": "thủ",
+ "lop": "dq2vai.VaiThietVe",
+ "y": "Người đỡ đòn. Đứng chắn phía trước để thứ dữ nhất quay mặt về phía bạn, cả đội đánh vào lưng nó.",
+ "gay": 0.74,
+ "chiu": 0.68,
+ "ban_cong": 0.03,
+ "ban_song": 0.11,
+ "tay_phu": "khiên bậc cao",
+ "nhanh": { "a": "Trấn Ải", "b": "Gai Sắt" },
+ "noi_tai": { "ten": "Thù Hận", "mo_ta": "Đòn của bạn sinh thù gấp ba, quái trong 16 khối luôn nhắm người nhiều thù nhất. Không có đồng đội trong 48 khối thì bạn đánh mạnh thêm 20 % và chịu đòn nhẹ đi 2 %." },
+ "chieu": [
+  { "ma": "tran_dia", "ten": "Trấn Địa", "nhanh": "a", "hoi": 360, "mo_ta": "Dậm chân: quái trong 6 khối chậm 40 % trong 4 giây và quay sang đánh bạn. Boss chỉ chịu trong 1 giây." },
+  { "ma": "da_gai", "ten": "Da Gai", "nhanh": "b", "hoi": 400, "mo_ta": "Trong 6 giây, trả lại 40 % đòn bạn phải chịu, tính trước khi giáp giảm. Boss mất nhiều nhất 3 % máu mỗi giây vì gai." }
+ ],
+ "tuyet_ky": { "ten": "Cổng Đóng", "mo_ta": "Dựng vách rộng 9 khối trước mặt trong 8 giây, chặn đạn của địch và giữ quái thường ở bên kia. Dưới bậc VIII vách chỉ rộng 5 khối trong 5 giây." },
+ "vach": { "danh": 1, "bi_danh": 1 },
+ "loi_dung": [
+  { "ten": "Tường Thành", "nhanh": "a", "do": "Ưu tiên máu, Bảo Vệ IV, phép Vững Chãi", "khi": "Raid từ 4 tới 8 người" },
+  { "ten": "Nhím Thép", "nhanh": "b", "do": "Giáp cứng, đá rune vật lý cộng thẳng, phép Khiên Hồn", "khi": "Đợt quái cận chiến kéo tới đông" },
+  { "ten": "Phá Thành", "nhanh": "a", "do": "Bớt máu lấy công, phép Toạ Thiền; cầm chuỳ thì thêm phép Thiên Thạch", "khi": "Đi một mình, dọn công trình" }
+ ],
+ "meo": [
+  "Mỗi 1 % máu bạn mất cho một điểm vạch, Trấn Địa gom được quái thì thêm 8 điểm ở lần chạm trận kế tiếp.",
+  "Đứng chọn chỗ sao cho quái quay lưng về phía đồng đội rồi giữ nguyên đó. Đội tản ra quá 16 khối thì bạn không che được ai.",
+  "Bấm Trấn Địa khi quái vừa lao vào người đang yếu máu, lúc ấy kéo chúng về mới đáng.",
+  "Bật Da Gai ngay trước một đòn nặng: đòn càng to thì gai trả lại càng đau.",
+  "Dành Cổng Đóng cho lúc cả đội bị bắn tới tấp hoặc khi cần cắt đàn quái làm hai. Người vẫn đi xuyên qua vách được."
+ ]
+}

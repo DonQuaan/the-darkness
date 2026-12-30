@@ -1,0 +1,15 @@
+{
+ "ma": "quan_ruou_co_khach_ke_tin",
+ "cc": "CC-188",
+ "ten": "Quán rượu có khách kể tin",
+ "nhom": "Nghỉ ngơi và đời sống",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcQuanRuouCoKhachKeTin",
+ "so": {
+  "cach_tick": 6000,
+  "tran_gio": 6,
+  "ghe": 2
+ },
+ "mo_ta": "Quầy là thùng gỗ có đèn lồng trên nóc và 2 bậc thang làm ghế. Cứ 5 phút một khách ghé, kể một tin đang có thật: chỗ chúa vùng đang đi tuần, khe nứt còn mở, công trình bạn chưa tìm ra ở Miền Thắp Đêm. Tối đa 6 tin mỗi giờ chơi.",
+ "cach_choi": "Đặt đèn lồng lên nóc một thùng gỗ, kê 2 bậc thang quanh thùng, rồi bấm chuột phải vào đèn bằng tay không để nghe khách kể. Tin đã nghe được chép lại trong Sổ Thắp Đêm."
+}

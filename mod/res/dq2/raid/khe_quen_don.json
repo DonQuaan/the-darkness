@@ -1,0 +1,15 @@
+{
+ "ma": "khe_quen_don",
+ "ten": "Quen Đòn",
+ "kieu": "khe",
+ "mo_ta": "Đánh mãi một con lính thì đòn yếu dần. Đổi mục tiêu qua lại, đừng dồn cho xong từng con. Trùm không quen đòn. Lợi: đầu mỗi đợt được Đào Nhanh 40 giây.",
+ "so": {
+  "buoc": 0.12,
+  "it_nhat": 0.4
+ },
+ "loi": {
+  "phuoc": "haste",
+  "giay": 40,
+  "cap": 0
+ }
+}

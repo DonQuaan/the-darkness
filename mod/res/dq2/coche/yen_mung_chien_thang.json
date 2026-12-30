@@ -1,0 +1,99 @@
+{
+ "ma": "yen_mung_chien_thang",
+ "cc": "CC-197",
+ "ten": "Yến mừng chiến thắng",
+ "nhom": "Nghỉ ngơi và đời sống",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcYenMungChienThang",
+ "so": {
+  "ban_kinh": 16,
+  "tran_gio": 2,
+  "hoi_mau_giay": 30,
+  "may_man_giay": 600,
+  "nho": 20,
+  "mon": {
+   "bai_trieu": {
+    "cod": 6,
+    "dried_kelp": 6
+   },
+   "bien_sau": {
+    "salmon": 6,
+    "sea_pickle": 2
+   },
+   "long_dat": {
+    "glow_berries": 8,
+    "brown_mushroom": 4
+   },
+   "nether": {
+    "cooked_porkchop": 4,
+    "warped_fungus": 4
+   },
+   "nui_bang": {
+    "cooked_mutton": 4,
+    "sweet_berries": 8
+   },
+   "phe_tich": {
+    "bread": 6,
+    "apple": 4
+   },
+   "rung_dam": {
+    "melon_slice": 8,
+    "cocoa_beans": 4
+   },
+   "sa_mac": {
+    "cooked_rabbit": 3,
+    "cactus": 4
+   },
+   "san_chuong": {
+    "cooked_beef": 4,
+    "pumpkin_pie": 4
+   },
+   "the_end": {
+    "chorus_fruit": 8,
+    "popped_chorus_fruit": 4
+   },
+   "bau_troi": {
+    "cooked_chicken": 6,
+    "honey_bottle": 2
+   },
+   "co_may": {
+    "baked_potato": 8,
+    "cookie": 8
+   },
+   "nghia_dia": {
+    "golden_carrot": 4,
+    "beetroot": 8
+   }
+  },
+  "ten_mon": {
+   "cod": "Cá Tuyết Sống",
+   "dried_kelp": "Tảo Bẹ Khô",
+   "salmon": "Cá Hồi Sống",
+   "sea_pickle": "Dưa Chuột Biển",
+   "glow_berries": "Quả Mọng Phát Sáng",
+   "brown_mushroom": "Nấm Nâu",
+   "cooked_porkchop": "Thịt Heo Nướng",
+   "warped_fungus": "Nấm Xanh Nether",
+   "cooked_mutton": "Thịt Cừu Nướng",
+   "sweet_berries": "Quả Mọng Ngọt",
+   "bread": "Bánh Mì",
+   "apple": "Táo",
+   "melon_slice": "Lát Dưa Hấu",
+   "cocoa_beans": "Hạt Ca Cao",
+   "cooked_rabbit": "Thịt Thỏ Nướng",
+   "cactus": "Xương Rồng",
+   "cooked_beef": "Thịt Bò Nướng",
+   "pumpkin_pie": "Bánh Bí Ngô",
+   "chorus_fruit": "Quả Chorus",
+   "popped_chorus_fruit": "Quả Chorus Nung",
+   "cooked_chicken": "Thịt Gà Nướng",
+   "honey_bottle": "Chai Mật Ong",
+   "baked_potato": "Khoai Tây Nướng",
+   "cookie": "Bánh Quy",
+   "golden_carrot": "Cà Rốt Vàng",
+   "beetroot": "Củ Dền"
+  }
+ },
+ "mo_ta": "Sau khi hạ boss hay thắng raid, bày tiệc bằng đặc sản vùng ấy cạnh lửa trại: người ở gần được no bụng, hồi máu, may mắn và cả nhóm có một dòng kỷ niệm.",
+ "cach_choi": "Thắng boss hay raid xong, mở trang Yến mừng chiến thắng để xem cần món gì, gom đủ trong túi, đứng cạnh lửa trại đang cháy cùng cả nhóm rồi bấm Bày yến. Mỗi giờ chơi mỗi người nhận phước tối đa hai lần."
+}

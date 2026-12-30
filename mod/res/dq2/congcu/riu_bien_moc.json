@@ -1,0 +1,14 @@
+{
+ "ma": "riu_bien_moc",
+ "ten": "Rìu Móc Biển Sâu",
+ "loai": "congcu",
+ "bac": 6,
+ "he": "suong",
+ "nen": "iron_axe",
+ "hinh": "",
+ "toc_dao": 8,
+ "ben": 1600,
+ "dong": [{"ma": "moc_minh", "so": {"tam": 20, "hoi": 80}}, {"ma": "hut_do", "so": {"ban_kinh": 6}}],
+ "mo_ta": ["Chuột phải vào vách đá ở xa để móc gai vào rồi kéo mình tới; ngồi xuống thì buông.", "Rèn từ gai Biển Sâu. Cầm rìu này đào gì thì đồ rơi bay về túi."],
+ "nguon": {"boss": "bien_sau_cau_gai"}
+}

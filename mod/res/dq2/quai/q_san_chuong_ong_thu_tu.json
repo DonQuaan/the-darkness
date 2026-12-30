@@ -1,0 +1,18 @@
+{
+ "ma": "q_san_chuong_ong_thu_tu",
+ "ten": "Người Sắt Giữ Chuông",
+ "loai": "trung_lap",
+ "vung": "san_chuong",
+ "he": "quang",
+ "than": "iron_golem",
+ "chi_so": {"mau": 42, "danh": 6, "danh_phep": false, "toc": 0.97, "co": 0.9},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 7, "hoi": 0.04}}, {"ma": "day_lui", "so": {"luc": 1.4, "nhip": 140}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Đồng Chuông Cổ"],
+ "y_tuong": "Người sắt già canh bên chuông cổ và không đuổi ra khỏi vòng canh. Ai vào vòng để đánh nó sẽ bị hất văng ra, nên người chơi nên đứng ngoài vòng mà đánh tầm xa.",
+ "diem_yeu": "Khớp gối nứt nên bước chậm, dễ bị bỏ xa.",
+ "noi_gap": "Bên gác chuông chính của Sân Chuông, giữa các kỳ raid"
+}

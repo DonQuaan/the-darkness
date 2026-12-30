@@ -1,0 +1,110 @@
+{
+ "ma": "bien_sau_san_ho",
+ "ten": "Rạn Mẫu San Hô",
+ "danh_hieu": "Bà Chúa Rạn Ngầm",
+ "hang": "A",
+ "vung": "bien_sau",
+ "he": "trieu",
+ "than": "drowned",
+ "kieu": "BO",
+ "chi_so": {"mau": 2470, "giap": 10, "chem": 10, "chem_phep": false, "toc_do": 0.24, "co": 1.8, "so_gd": 2, "nghi": 60},
+ "nhip": "trieu_hoi",
+ "rgb": "FF7FAE",
+ "thanh": "PINK",
+ "mac": {
+  "HEAD": {"mon": "leather_helmet", "nhuom": "FF6F91", "vien": ["resin", "wild"]},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "D81B60", "vien": ["quartz", "tide"]},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "FF8A80", "vien": ["quartz", "tide"]},
+  "FEET": {"mon": "leather_boots", "nhuom": "F8BBD0"},
+  "MAINHAND": {"mon": "fire_coral_fan"},
+  "OFFHAND": {"mon": "nautilus_shell"}
+ },
+ "trang_suc": [
+  {"khoi": "fire_coral_block", "lech": 1.0, "cao": -0.7, "co": 0.4},
+  {"khoi": "brain_coral", "lech": 1.0, "cao": -2.0, "co": 0.7},
+  {"khoi": "tube_coral_block", "lech": 1.0, "cao": -0.7, "co": 0.4},
+  {"khoi": "horn_coral", "lech": 1.0, "cao": -2.0, "co": 0.7}
+ ],
+ "chieu": [
+  {
+   "ten": "Vách Rạn Trồi",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"so": 8, "cach": 2.5, "ban_kinh": 2, "cach_tick": 4, "hang": 3},
+   "dau_hieu": "Cát quanh bà nổi hạt màu hồng thành mấy hàng chạy thẳng về phía người"
+  },
+  {
+   "ten": "Gai San Hô Bám",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": false,
+   "st": 8,
+   "so": {"so": 4, "toc": 0.25, "song": 100},
+   "dau_hieu": "Mấy mảnh gai san hô bứt khỏi áo bà rồi lượn theo người"
+  },
+  {
+   "ten": "Trứng Rạn",
+   "modun": "mam_hoi_mau",
+   "gd": 1,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "mau": 8, "hoi": 0.005, "lau": 220},
+   "dau_hieu": "Các u tròn phồng lên quanh bà rồi nở thành mầm đội hoa, tia sáng nối mầm vào ngực bà"
+  },
+  {
+   "ten": "Phấn San Hô",
+   "modun": "bom_gan",
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "so": {"ban_kinh": 4, "so": 2},
+   "dau_hieu": "Đám phấn hồng tụ trên đầu vài người, vòng quanh họ đếm lùi"
+  },
+  {
+   "ten": "Rễ Ngầm Kéo Về",
+   "modun": "xich_keo",
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "so": {"so": 2, "mau": 4, "luc": 0.3, "lau": 90},
+   "dau_hieu": "Sợi rễ san hô phóng ra móc vào người đứng xa nhất"
+  },
+  {
+   "ten": "Tẩy Trắng Rạn",
+   "modun": "lua_nuoc",
+   "gd": 2,
+   "di": false,
+   "st": 9,
+   "so": {"dot": 3, "so": 3},
+   "dau_hieu": "Bệ đỏ và bệ xanh trồi quanh bà, nền rực đỏ hoặc phủ băng trắng"
+  },
+  {
+   "ten": "Xoáy Rạn Nở Gai",
+   "ghep": ["hut", "vong_no"],
+   "cach_tick": 30,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 9,
+   "dau_hieu": "Nước xoáy kéo mọi người về phía bà, rồi gai rạn bung thành vòng dưới chân từng người"
+  }
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 3, "mau": 12, "choang": 80}, "loi": "Đập vỡ hết ba tế đàn quanh sân. Còn tế đàn thì bà được đỡ bớt đòn, vỡ hết là bà choáng."}],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 7}}],
+ "loi": {
+  "ra_mat": [
+   "Rạn này mọc ngàn năm, ngươi giẫm một bước là thành nợ.",
+   "Mỗi nhánh san hô là một đứa con ta nuôi. Nhìn chân mà bước.",
+   "Ngồi xuống đây nghe sóng. Khách nào tới, ta cũng giữ lại thật lâu."
+  ],
+  "doi_pha": ["Nở ra đi, các con! Đến lúc đòi lại từng cành người ta giẫm gãy."],
+  "thua": ["Rạn sẽ mọc lại. Còn ta thì thôi.", "Đừng bẻ thêm cành nào nữa... chừa cho lũ cá một chỗ ngủ."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Cành Huyết San Hô",
+ "y_tuong": "Bà chúa rạn dựng vách ngầm chia cắt sân, nuôi mầm hồi máu và tế đàn đỡ đòn; người chơi chọn phá thứ nào trước và lấy vách làm chỗ núp.",
+ "noi_gap": "Sân boss vùng Biển Sâu trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đập tế đàn và đánh gãy mầm hồi máu trước, gai bám theo thì lách ra sau vách cho chúng tan."
+}

@@ -26,6 +26,9 @@ mod/lib/
 mod/clib/
 logs/
 mods.lock.moi.json
+
+# 2.0 nuoc rut: ban trich cho tung goi viec, sinh lai bang tools/v2/sinh_goi_viec.py
+tai-lieu/v2.0/nuoc-rut/doc/
 .secrets/
 thuong-hieu/logo-400.png
 thuong-hieu/logo-1024.png

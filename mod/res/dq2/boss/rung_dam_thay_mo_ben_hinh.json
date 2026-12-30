@@ -1,0 +1,69 @@
+{
+ "ma": "rung_dam_thay_mo_ben_hinh",
+ "ten": "Thầy Mo Bện Hình",
+ "danh_hieu": "Người Buộc Vía Vào Rơm",
+ "hang": "B",
+ "vung": "rung_dam",
+ "he": "tich",
+ "than": "evoker",
+ "kieu": "BO",
+ "chi_so": {"mau": 930, "giap": 8, "chem": 5, "chem_phep": true, "toc_do": 0.25, "co": 1.4, "so_gd": 2, "nghi": 56},
+ "nhip": "trieu_hoi",
+ "rgb": "80DEEA",
+ "thanh": "PURPLE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "hay_block", "lech": 1.2, "cao": 0.0, "co": 0.38},
+  {"khoi": "soul_lantern", "lech": 0.6, "cao": 0.6, "co": 0.4},
+  {"khoi": "hay_block", "lech": 1.2, "cao": 0.0, "co": 0.38},
+  {"khoi": "carved_pumpkin", "lech": 1.2, "cao": 0.35, "co": 0.3},
+  {"khoi": "hay_block", "lech": 1.2, "cao": 0.0, "co": 0.38}
+ ],
+ "chieu": [
+  {
+   "ten": "Kim Găm Bóng",
+   "modun": "moc_no",
+   "gd": 1,
+   "di": true,
+   "st": 6,
+   "so": {"so": 2, "ban_kinh": 3.5, "han": 90},
+   "dau_hieu": "hắn giơ cây kim về phía một hình rơm đang sáng"
+  },
+  {"ten": "Khói Ngải", "modun": "vung", "gd": 1, "di": true, "st": 2.5, "so": {"ban_kinh": 2.5, "lau": 140, "so": 3}, "dau_hieu": "khói xanh bò sát đất thành vòng"},
+  {
+   "ten": "Đổi Vía",
+   "modun": "bom_gan",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"ban_kinh": 5, "so": 2},
+   "dau_hieu": "hai hình rơm bị buộc chung một sợi chỉ, chỉ rung trên người bị chọn"
+  },
+  {
+   "ten": "Khấn Gọi Đầm",
+   "modun": "xich_keo",
+   "gd": 2,
+   "di": false,
+   "st": 5.5,
+   "so": {"so": 2, "mau": 3, "luc": 0.3, "lau": 90},
+   "dau_hieu": "hắn quỳ, giọng khấn trầm dần, chỉ rơm bò trên bùn tìm chân người"
+  },
+  {"ten": "Gậy Trúc Quật", "modun": "do_khien", "gd": 2, "di": false, "st": 6.5, "so": {"nhat": 2, "cua": 10}, "dau_hieu": "gậy kéo ngang ra sau vai"}
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 3, "mau": 9, "choang": 80}, "loi": "Ba giá rơm quanh sân đang chịu đòn thay hắn. Đập nát cả ba, vía hắn hở ra!"}],
+ "luat_san": [{"ma": "den_giu_sang", "so": {"so": 3, "ban_kinh": 3}}],
+ "loi": {
+  "ra_mat": [
+   "Tên ngươi ta chưa biết. Nhưng bóng ngươi thì ta vừa bện xong.",
+   "Ngồi xuống đi. Thiếu một nút thắt nữa là giống ngươi y hệt.",
+   "Người trong bản gọi ta chữa bệnh. Họ quên trả, ta giữ vía làm tin."
+  ],
+  "doi_pha": ["Đèn miếu chớp rồi đấy. Vía nào yếu thì ra đây ta buộc."],
+  "thua": ["Rơm bung rồi... vía ai nấy giữ.", "Treo cho ta một nắm rơm trong miếu. Ta cũng cần chỗ để về."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Nút Rơm Giữ Vía",
+ "y_tuong": "Hắn bện hình rơm mang vía người khác và để chúng chịu đòn thay mình. Người chơi đập các giá rơm quanh sân cho vía hắn hở ra, đập sớm hình đang sáng và đứng gần đèn miếu cho vững vía.",
+ "noi_gap": "Sân boss vùng Rừng Đầm trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Còn giá rơm thì đánh hắn chẳng ăn thua mấy: đập cả ba trước. Hình rơm nào sáng lên thì đánh ngay, đừng đợi."
+}

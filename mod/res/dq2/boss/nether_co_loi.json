@@ -1,0 +1,114 @@
+{
+ "ma": "nether_co_loi",
+ "ten": "Cổ Lôi",
+ "danh_hieu": "Kẻ Giữ Nhịp Quân Đoàn",
+ "hang": "B",
+ "vung": "nether",
+ "he": "loi",
+ "than": "zombified_piglin",
+ "kieu": "BO",
+ "chi_so": {"mau": 1290, "giap": 9, "chem": 9, "chem_phep": false, "toc_do": 0.24, "co": 3.2, "so_gd": 3, "nghi": 40},
+ "nhip": "trieu_hoi",
+ "rgb": "A09010",
+ "thanh": "YELLOW",
+ "mac": {
+  "HEAD": {"mon": "golden_helmet", "vien": ["copper", "sentry"]},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "A09010", "vien": ["gold", "rib"]},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "4A3A12"},
+  "FEET": {"mon": "golden_boots"},
+  "MAINHAND": {"mon": "mace"}
+ },
+ "trang_suc": [
+  {"khoi": "note_block", "lech": 2.1, "cao": -2.3, "co": 1.4},
+  {"khoi": "orange_banner", "lech": 1.5, "cao": -0.9, "co": 1.3},
+  {"khoi": "note_block", "lech": 2.1, "cao": -2.3, "co": 1.4},
+  {"khoi": "orange_banner", "lech": 1.5, "cao": -0.9, "co": 1.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Giáng Dùi",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 9.5,
+   "so": {"tam": 16, "toc": 0.55, "so": 1},
+   "dau_hieu": "hắn giơ dùi quá đầu, tiếng trống dồn cao dần rồi mặt đất dợn thành một vành sóng"
+  },
+  {
+   "ten": "Nghiền Trống",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"ban_kinh": 4.5, "them": 0, "xa": 6},
+   "bao": 40,
+   "dau_hieu": "một mặt trống tròn in dưới chân từng người, vòng khép dần suốt hai giây rồi nổ"
+  },
+  {
+   "ten": "Quân Lệnh Ba Hồi",
+   "modun": "goi_linh",
+   "gd": 1,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "song": 400, "khien": 0},
+   "bao": 40,
+   "dau_hieu": "trống dồn hối hả, mấy vòng vàng hiện quanh hắn rồi lính bước ra"
+  },
+  {
+   "ten": "Xoay Chuỳ",
+   "modun": "loc_duoi",
+   "gd": 2,
+   "di": false,
+   "st": 5.5,
+   "so": {"so": 1, "toc": 0.21, "lau": 140, "ban_kinh": 2.5},
+   "dau_hieu": "hắn xoay chuỳ lấy đà, một cột gió xoáy tách ra rồi đuổi theo người gần nhất"
+  },
+  {
+   "ten": "Dội Âm",
+   "modun": "cuong_phong",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"lau": 40, "luc": 0.7},
+   "bao": 40,
+   "dau_hieu": "hai mặt trống vai ù ù, mũi tên dưới chân chỉ chiều luồng khí sắp dội ngang sân"
+  },
+  {
+   "ten": "Điệp Khúc",
+   "modun": "theo_nhip",
+   "gd": 3,
+   "di": false,
+   "st": 5.5,
+   "so": {"nhip": 14, "so": 7},
+   "bao": 36,
+   "dau_hieu": "vòng dưới chân bạn đổi màu theo tiếng gõ: vàng kèm chuông cao thì bước, lam kèm trống trầm thì đứng im"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "nen_tat",
+   "so": {"so": 3, "han": 240, "choang": 80},
+   "loi": "Ba cây nến quanh sân giữ nhịp cho quân hắn. Hắn thổi tắt thì chạy đi thắp lại đủ ba, mỗi cây một nhát, hắn lạc nhịp là choáng!"
+  }
+ ],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 4}}],
+ "loi": {
+  "ra_mat": [
+   "Nghiêm. Từ giờ, tim các ngươi đập theo trống của ta.",
+   "Nghe cho kỹ, tân binh. Chuông thì bước, trống thì đứng. Ta không gõ lại lần hai.",
+   "Ta đã luyện vạn kẻ hèn thành lính. Các ngươi thì để xem đã."
+  ],
+  "doi_pha": [
+   "Sai một phách mà đã reo? Dồn trống!",
+   "Tay ta run, nhưng nhịp thì chưa. Gõ nhanh hơn.",
+   "Điệp khúc. Dưới chân mỗi đứa bây giờ là một mặt trống của ta.",
+   "Quân ngã hết cũng được. Các ngươi sẽ bước thay chúng."
+  ],
+  "thua": ["Giữ... nhịp... Không có ta, quân đoàn này chỉ là tiếng ồn.", "Các ngươi thắng đúng phách. Ta không còn gì để sửa.", "Một. Hai. Ai sẽ đếm tiếng thứ ba cho các ngươi?"]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Dùi Trống Xuất Quân",
+ "y_tuong": "Viên tướng già đánh trống cho cả đạo quân bước theo, và cả trận là một bài học nghe. Dùi giơ thì nhảy sóng, trống dồn thì có quân ra, gió nổi thì nấp sau tường. Tới điệp khúc thì chính người chơi phải bước và đứng theo tiếng gõ; thắp lại đủ ba cây nến là cướp được nhịp của hắn.",
+ "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì tiếng trống trận dồn từ xa tới",
+ "meo": "Nến quanh sân tắt thì bỏ hắn đó, chạy đi thắp lại đủ ba cây. Cột gió và luồng khí đều chịu thua một bức tường che trước mặt."
+}

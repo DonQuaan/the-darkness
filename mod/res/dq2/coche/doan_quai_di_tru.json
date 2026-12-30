@@ -1,0 +1,23 @@
+{
+ "ma": "doan_quai_di_tru",
+ "cc": "CC-063",
+ "ten": "Đoàn quái di trú",
+ "nhom": "Quái và sinh thái",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcDoanQuaiDiTru",
+ "so": {
+  "cach_phut": 30,
+  "bao_truoc_giay": 90,
+  "ben": 24,
+  "nua": 48,
+  "buoc": 0.07,
+  "so_con": 10,
+  "mau_con_dau": 60,
+  "tro_moi_con": 3,
+  "tran_tro": 60,
+  "an_con_dau": 4,
+  "tran_an": 8
+ },
+ "mo_ta": "Cứ khoảng nửa giờ chơi, một đàn nhện kèm hai phù thuỷ đi theo đường thẳng được báo trước, lọt ngang gần một người đang ở ngoài trời rồi đi mất.",
+ "cach_choi": "Đọc tin báo và xem đường đi trong Sổ Thắp Đêm. Muốn lấy nguyên liệu thì đón đầu mà đánh, hạ con dẫn đoàn để cả nhóm đứng gần có Đồng Ấn Cũ; không muốn thì tránh xa đường ấy."
+}

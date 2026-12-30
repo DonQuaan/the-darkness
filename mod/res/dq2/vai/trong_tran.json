@@ -1,0 +1,32 @@
+{
+ "ma": "trong_tran",
+ "ten": "Trống Trận",
+ "nhom": "phụ trợ, tăng lực",
+ "lop": "dq2vai.VaiTrongTran",
+ "y": "Nhịp tim của đội. Chơi đúng nhịp thì cả đội mạnh lên, lệch nhịp thì chỉ còn tiếng ồn.",
+ "gay": 0.74,
+ "chiu": 0.92,
+ "ban_cong": 0.11,
+ "ban_song": 0.085,
+ "tay_phu": "vũ khí một tay, bậc không quá bậc nhạc khí",
+ "nhanh": { "a": "Khải Hoàn", "b": "Trấn Hồn" },
+ "noi_tai": { "ten": "Giữ Nhịp", "mo_ta": "Bấm chiêu lại đúng sau 4 giây, lệch dưới 0,35 giây, thì khúc nhạc giữ đủ sức và được 7 điểm vạch. Lệch nhịp còn 60 %. Không có ai trong 48 khối thì khúc nhạc dồn vào bạn: gây thêm 32 %, chịu bớt 18 %." },
+ "chieu": [
+  { "ma": "khai_hoan", "ten": "Khải Hoàn", "nhanh": "a", "hoi": 40, "mo_ta": "Bạn trong 14 khối gây thêm 11 % và chạy nhanh hơn 5 % chừng nào khúc nhạc còn ngân." },
+  { "ma": "uy_hiep", "ten": "Trấn Hồn", "nhanh": "b", "hoi": 40, "mo_ta": "Quái trong 14 khối đánh yếu đi 11 %, boss yếu đi 6 %, chừng nào khúc nhạc còn ngân." }
+ ],
+ "tuyet_ky": { "ten": "Khúc Tổng Tấn Công", "mo_ta": "Mọi bạn trong 20 khối được rút 40 % hồi chiêu đang chạy. Trước bậc VIII chỉ rộng 14 khối và rút 20 %. Quanh đó không bạn nào đang cầm vũ khí của vai thì khúc nhạc tự ngân 10 giây (trước bậc VIII là 6 giây)." },
+ "vach": { "danh": 1, "bi_danh": 1 },
+ "loi_dung": [
+  { "ten": "Cờ Đầu", "nhanh": "a", "do": "Giáp trung, phép Bước Hoa", "khi": "Đội nhiều người chuyên đánh" },
+  { "ten": "Tiếng Gầm", "nhanh": "b", "do": "Giáp dày, phép Vững Chãi", "khi": "Raid sâu, đội mỏng người đỡ đòn" },
+  { "ten": "Kẻ Hát Rong", "nhanh": "a", "do": "Kiếm một tay bậc cao, phép Đạp Vân và Lôi Ấn", "khi": "Đi một mình, thám hiểm xa" }
+ ],
+ "meo": [
+  "Đừng nhìn đồng hồ, nghe trống: sau mỗi nhịp có hai tiếng gõ nhỏ rồi tới tiếng trống. Bấm đúng lúc tiếng trống vang.",
+  "Vạch tuyệt kỹ đầy nhanh nhờ đúng nhịp. Bấm liên tay chỉ làm khúc nhạc yếu đi mà vạch không nhích.",
+  "Giữ Khúc Tổng Tấn Công tới ngay sau khi cả đội vừa tung chiêu lớn, lúc đó rút hồi mới đáng.",
+  "Đứng giữa đội, đừng đứng xa phía sau: bạn ngoài 14 khối không nghe được gì.",
+  "Mỗi đội chỉ cần một người đánh trống; người thứ hai cùng vai chỉ góp được chưa tới một nửa."
+ ]
+}

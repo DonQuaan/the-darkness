@@ -1,0 +1,127 @@
+{
+ "ma": "rung_dam_ke_giu_dau_chan",
+ "ten": "Kẻ Giữ Dấu Chân",
+ "danh_hieu": "Ký Ức Của Rừng Tối",
+ "hang": "S",
+ "vung": "rung_dam",
+ "he": "tich",
+ "than": "bogged",
+ "kieu": "BO",
+ "chi_so": {"mau": 2250, "giap": 12, "chem": 12, "chem_phep": false, "toc_do": 0.27, "co": 2.5, "so_gd": 3, "nghi": 56},
+ "nhip": "doi_pha",
+ "rgb": "5E35B1",
+ "thanh": "PURPLE",
+ "mac": {
+  "HEAD": {"mon": "leather_helmet", "nhuom": "2E1F47", "vien": ["amethyst", "wayfinder"]},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "5E35B1", "vien": ["amethyst", "wayfinder"]},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "37474F"},
+  "FEET": {"mon": "leather_boots", "nhuom": "E0E0E0"},
+  "MAINHAND": {"mon": "recovery_compass"}
+ },
+ "trang_suc": [
+  {"khoi": "open_eyeblossom", "lech": 1.1, "cao": -1.1, "co": 0.45},
+  {"khoi": "pale_hanging_moss", "lech": 1.1, "cao": -0.6, "co": 0.6},
+  {"khoi": "open_eyeblossom", "lech": 1.1, "cao": -2.2, "co": 0.45},
+  {"khoi": "pale_hanging_moss", "lech": 1.1, "cao": -0.6, "co": 0.6},
+  {"khoi": "open_eyeblossom", "lech": 1.1, "cao": -1.6, "co": 0.45},
+  {"khoi": "pale_hanging_moss", "lech": 1.1, "cao": -0.6, "co": 0.6}
+ ],
+ "chieu": [
+  {
+   "ten": "Bóng Lặp Bước",
+   "modun": "guong_nguoi",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"lau": 110, "ban_kinh": 3},
+   "dau_hieu": "một bóng đen đội màu mọc phía đối diện, chép từng bước của bạn, cạnh nó là vòng nổ hút bạn lại",
+   "rgb": "9E9E9E"
+  },
+  {
+   "ten": "Cành Gõ Cửa",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 8,
+   "so": {"nhat": 3, "cua": 7},
+   "dau_hieu": "ba nhát nối nhau, mỗi nhát một vạch sáng trước mặt nó và một tiếng chuông"
+  },
+  {
+   "ten": "Mắt Trong Vỏ Cây",
+   "modun": "quay_mat",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "bao": 38,
+   "so": {"goc": 60, "lau": 22},
+   "dau_hieu": "một con mắt lớn mở dần trên đầu nó giữa vòng sáng cam",
+   "rgb": "FF8A3D"
+  },
+  {
+   "ten": "Tim Gỗ Rỗng",
+   "modun": "moc_no",
+   "gd": 2,
+   "di": true,
+   "st": 12,
+   "so": {"so": 2, "ban_kinh": 4, "han": 90},
+   "dau_hieu": "khối nổ hiện ra gần bạn, gõ nhịp nhanh dần như tim đập, vòng quanh nó khép lại"
+  },
+  {
+   "ten": "Đêm Khép Vòng",
+   "modun": "vong_no",
+   "gd": 2,
+   "di": true,
+   "st": 11,
+   "so": {"ban_kinh": 2.5, "them": 3, "xa": 9},
+   "dau_hieu": "vòng lá mục hiện ngay chỗ bạn đang đứng rồi khép dần lại"
+  },
+  {
+   "ten": "Tán Lá Sập",
+   "modun": "dan_duoi",
+   "gd": 3,
+   "di": false,
+   "st": 9,
+   "so": {"so": 4, "toc": 0.3, "song": 140},
+   "dau_hieu": "mấy khối mục đen hiện quanh người nó, vòng khép dần dưới chân người bị nhắm"
+  },
+  {
+   "ten": "Lối Về Bị Chặn",
+   "ghep": ["hien_sau_lung", "vung"],
+   "cach_tick": 70,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "dau_hieu": "nó tan vào khói xám, tiếng thở vang lên ngay sau gáy bạn"
+  },
+  {
+   "ten": "Rừng Mở Sổ Cũ",
+   "modun": "ky_rung_dam_ke_giu_dau_chan",
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 12.5,
+   "so": {"tre": 46, "vong": 11},
+   "dau_hieu": "bước chân mỗi người sáng thành vệt màu riêng, vòng lá mục khép quanh sân"
+  }
+ ],
+ "cach_pha": [
+  {"ma": "im_lang", "so": {"lau": 100}, "loi": "Nó khum tay nghe bước chân: cả đội ngừng đánh cho tới khi nó hẫng chân."},
+  {"ma": "nen_tat", "so": {"so": 4, "han": 300}, "loi": "Nó thổi tắt nến quanh sân: bấm hoặc đánh từng cây, thắp lại đủ thì nó chói mắt."}
+ ],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 5}}, {"ma": "troi_dem", "so": {"nhip": 800, "lau": 240}}],
+ "loi": {
+  "ra_mat": [
+   "Ta nhớ từng bước ngươi đi. Kể cả những bước ngươi muốn quên.",
+   "Lối ngươi vào đây còn ấm dưới rễ. Ta vừa đặt tay lên.",
+   "Cứ đi đi. Mỗi bước là thêm một dòng trong cuốn sổ của rừng."
+  ],
+  "doi_pha": ["Ngươi bắt đầu đi vòng lại rồi. Kẻ lạc nào cũng làm thế.", "Trang cuối. Cả con đường của ngươi, ta mở ra một lượt."],
+  "thua": ["Vậy là... ngươi đã đi một lối chưa ai đi.", "Rừng quên được rồi. Về đi, đừng ngoảnh lại đếm bước."]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Lõi Gỗ Ký Ức",
+ "y_tuong": "Rừng ghi lại đường người chơi đã đi rồi thả bóng đi lại đúng đường ấy. Phải tự vạch lối sao cho quá khứ của mình không đâm vào mình, và dắt nó xuyên qua kẻ đang giữ sổ.",
+ "noi_gap": "Sân boss vùng Rừng Đầm trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đừng đứng lì hay vòng về chỗ cũ; dắt bóng xuyên qua nó, và khi vệt màu sáng lên thì đứng vào chỗ mình chưa giẫm."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_rung_dam_vo_cay_muc",
+ "ten": "Mộc Giáp Mục",
+ "loai": "thu_dich",
+ "vung": "rung_dam",
+ "he": "gai",
+ "than": "zombie",
+ "chi_so": {"mau": 36, "danh": 7, "danh_phep": false, "toc": 1.18, "co": 0.98},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.35, "goc": 70}}, {"ma": "chua_ban", "so": {"ban_kinh": 8, "hoi": 0.05, "nhip": 80}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "5A4A2E"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "6B5333"}},
+ "do_hiem": "thuong",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vỏ Cổ Mộc", "Nhựa Mục"],
+ "y_tuong": "Đánh từ phía trước thì vỏ cây đỡ gần hết; nó còn hồi máu cho con bạn bị thương gần nhất, nên hạ con bạn trước rồi mới tới nó.",
+ "diem_yeu": "Đánh từ hai bên hông hoặc sau lưng là vỏ không đỡ được, và không có bạn bị thương gần thì nó không hồi được cho ai.",
+ "noi_gap": "Quanh gốc cây lớn ở rừng tối, ban đêm."
+}

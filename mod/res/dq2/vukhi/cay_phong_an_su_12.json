@@ -1,0 +1,22 @@
+{
+ "ma": "cay_phong_an_su_12",
+ "ten": "Xích Khoá Hư Không",
+ "loai": "cay",
+ "vai": "phong_an_su",
+ "bac": 12,
+ "nhanh": "hop",
+ "he": "tich",
+ "nen": "netherite_spear",
+ "hinh": "arcananovum:nul_guardian_glaive",
+ "danh": 36.8,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [
+  {"ma": "dong_cung", "so": {"moi": 6, "lau": 43}},
+  {"ma": "ghi_no", "so": {"phan": 0.412, "lau": 135, "hoi": 260}},
+  {"ma": "vung_he", "so": {"ban_kinh": 3.5, "he": 0.325, "lau": 115, "hoi": 150}}
+ ],
+ "mo_ta": ["Giáo xích hư không, tiếng xích khép lại là hồi kết.", "Chuột phải rồi đánh để ghi nợ; ngồi rồi chuột phải để đặt vùng hại dưới chân."],
+ "nguon": {"lo_ren": "cay_phong_an_su_11_a"}
+}

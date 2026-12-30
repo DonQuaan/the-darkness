@@ -1,0 +1,15 @@
+{
+ "ma": "khe_vo_bay",
+ "ten": "Vỏ Bầy",
+ "kieu": "khe",
+ "mo_ta": "Con nào đứng sát ba con khác thì chỉ ăn nửa đòn, trên đầu có tia sáng. Nhử từng con ra chỗ vắng. Lợi: thắng trận được thêm 8 Tro Canh.",
+ "so": {
+  "ban_kinh": 4,
+  "so_con": 3,
+  "he": 0.5
+ },
+ "loi": {
+  "qua": "tro_canh",
+  "so": 8
+ }
+}

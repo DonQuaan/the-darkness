@@ -1,0 +1,18 @@
+{
+ "ma": "cay_te_tu_09_b",
+ "ten": "Bùa Tẩy Tinh Hoả",
+ "loai": "cay",
+ "vai": "te_tu",
+ "bac": 9,
+ "nhanh": "b",
+ "he": "suong",
+ "nen": "nether_star",
+ "hinh": "mcendgame:totem_of_resilience",
+ "danh": 24.3,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "soi_sang", "so": {"he": 0.284, "lau": 146}}, {"ma": "hut_mau", "so": {"phan": 0.081, "tran": 2.841}}],
+ "mo_ta": ["Bùa kim loại bền và sáng. Mỗi đòn trúng vừa soi địch vừa trả lại cho bạn chút máu."],
+ "nguon": {"lo_ren": "cay_te_tu_08_b"}
+}

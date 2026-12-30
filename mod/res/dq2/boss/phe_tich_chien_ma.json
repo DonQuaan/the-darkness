@@ -1,0 +1,84 @@
+{
+ "ma": "phe_tich_chien_ma",
+ "ten": "Chiến Mã Vô Chủ",
+ "danh_hieu": "Kẻ Còn Đợi Chủ Tướng",
+ "hang": "B",
+ "vung": "phe_tich",
+ "he": "suong",
+ "than": "skeleton_horse",
+ "kieu": "BO",
+ "chi_so": {"mau": 930, "giap": 8, "chem": 6, "chem_phep": true, "toc_do": 0.33, "co": 1.7, "so_gd": 2, "nghi": 44},
+ "nhip": "du_kich",
+ "rgb": "B3E5FC",
+ "thanh": "WHITE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "red_wool", "lech": 0.6, "cao": 0.55, "co": 0.45},
+  {"khoi": "blue_ice", "lech": 0.95, "cao": -0.35, "co": 0.3},
+  {"khoi": "iron_chain", "lech": 0.9, "cao": 0.15, "co": 0.4}
+ ],
+ "chieu": [
+  {
+   "ten": "Phi Nước Đại",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"nhat": 2, "cua": 10},
+   "dau_hieu": "vó đổi sang nhịp gấp, đầu ngựa chúc xuống: hai cú húc liền, giơ khiên từng cú hoặc lùi xa"
+  },
+  {
+   "ten": "Vệt Vó Băng",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"lan": 2, "dai": 17, "toc": 1.3},
+   "dau_hieu": "dấu móng trắng kẻ sẵn một đường dài, rồi nó phi dọc theo, hai lượt"
+  },
+  {
+   "ten": "Đá Hậu",
+   "modun": "ban_loat",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"so": 5, "toc": 0.85, "xoe": 70},
+   "dau_hieu": "ngựa quay lưng, co chân sau: đá vụn văng thành quạt, lách vào khe giữa",
+   "bao": 28
+  },
+  {
+   "ten": "Hí Lạnh",
+   "modun": "cuong_phong",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"lau": 60, "luc": 0.45},
+   "dau_hieu": "ngựa chồm lên, hơi trắng tụ trước mõm: nấp sau cọc buộc ngựa hoặc ngồi thấp"
+  },
+  {
+   "ten": "Sương Khép Vòng",
+   "modun": "song_khep",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"tam": 16, "toc": 0.45},
+   "dau_hieu": "sương đóng thành vành thấp quanh bãi rồi siết dần vào giữa, nhảy qua"
+  }
+ ],
+ "cach_pha": [{"ma": "do_khien_dung", "so": {"so": 2, "choang": 90}, "loi": "Đứng xa, chuông reo lúc nó húc thì giơ khiên: đỡ đủ hai cú, không ai dính đòn, là ghìm được cương. Không khiên thì đánh lúc nó vừa lấy đà!"}],
+ "luat_san": [{"ma": "cot_sup", "so": {"so": 4, "ben": 2}}],
+ "loi": {
+  "ra_mat": [
+   "(Tiếng vó vọng lại từ một trận đã tan. Trên yên không có ai.)",
+   "(Nó dừng trước mặt ngươi, ngửi tay áo, rồi lắc đầu: không phải chủ.)",
+   "(Móng gõ xuống đất ba cái, đúng hiệu lệnh xung trận ngày trước.)"
+  ],
+  "doi_pha": ["(Nó hí một tiếng dài. Sương trắng cả bãi, nó không chịu đợi nữa.)"],
+  "thua": ["(Nó cúi đầu, đứng chờ như thể có người sắp lên yên.)", "(Dây cương tuột xuống cỏ. Tiếng vó xa dần vào sương.)"]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Bờm Sương Giá",
+ "y_tuong": "Chiến mã vẫn xung trận một mình trong sương. Nó húc, phi theo đường kẻ sẵn và đá hậu; đỡ khiên chuẩn liên tiếp mới ghìm được cương. Cọc buộc ngựa cũ che được gió lạnh nhưng gãy dần.",
+ "noi_gap": "Sân boss vùng Phế Tích trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đòn thường của nó khiên không đỡ được, đừng bám sát. Đứng chờ, giơ khiên đúng lúc nó húc tới."
+}

@@ -1,0 +1,17 @@
+{
+ "ma": "q_nghia_dia_x_doi_ben_mo",
+ "ten": "Kẻ Đứng Đợi Bên Mộ",
+ "loai": "trung_lap",
+ "vung": "nghia_dia",
+ "he": "quang",
+ "than": "enderman",
+ "chi_so": {"mau": 40, "danh": 6, "danh_phep": false, "toc": 0.9, "co": 1.0},
+ "net": [{"ma": "manh_dem", "so": {"gay": 0.55, "toc": 0.25}}, {"ma": "day_lui", "so": {"luc": 1.3, "nhip": 80}}],
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Nhành Hoa Héo", "Khăn Tang Cũ"],
+ "y_tuong": "Nó đứng yên bên mộ và chỉ đánh trả khi bị gây sự, người chơi nên đi vòng, còn muốn đánh thì chờ trời sáng và đừng quay lưng ra mép hố.",
+ "diem_yeu": "Ban ngày đánh nhẹ và chậm hơn hẳn; không gây với nó thì nó để yên.",
+ "noi_gap": "Bên nấm mộ lẻ có bó hoa héo, mọi giờ"
+}

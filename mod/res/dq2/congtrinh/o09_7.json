@@ -1,0 +1,39 @@
+{
+ "ma": "o09_7",
+ "ten": "Cổ Thụ Đeo Ống Đồng",
+ "mat_bang": "o09",
+ "bien_the": 7,
+ "vung": "co_may",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "chan",
+  "cao": 38,
+  "so_canh": 4,
+  "gay": 8
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_co_may_khoi_loi_hai_the",
+  "q_co_may_tho_han",
+  "q_co_may_moc_xich",
+  "q_co_may_lo_hoi_nut"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa dưới bụng cây để gọi kẻ canh sân; chân rễ là chỗ nấp, ống rễ phía bắc dẫn lên rương trong lòng thân.",
+ "su": "Người ta đã quấn ống đồng quanh thân để hút nhựa đun nồi hơi. Đồng hồ áp suất dừng ở vạch đỏ, còn cái ghế của thợ canh thì đổ nghiêng.",
+ "moc": {
+  "be": [
+   [24, 1, 24],
+   [14, 1, 24],
+   [14, 1, 14],
+   [24, 1, 14]
+  ],
+  "ruong": [
+   [16, 17, 21],
+   [19, 24, 16]
+  ],
+  "cua": [
+   [19, 1, 42]
+  ]
+ },
+ "kich_thuoc": [39, 38, 43]
+}

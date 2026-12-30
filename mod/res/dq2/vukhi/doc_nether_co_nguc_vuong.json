@@ -1,0 +1,18 @@
+{
+ "ma": "doc_nether_co_nguc_vuong",
+ "ten": "Kiếm Chìa Ngục Cổ",
+ "loai": "doc",
+ "vai": "hiep_si",
+ "bac": 10,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "netherite_sword",
+ "hinh": "",
+ "danh": 23.8,
+ "toc": 1.4,
+ "tam": 0,
+ "giap": 1,
+ "dong": [{"ma": "the_thu", "so": {"cua": 10, "he": 2.0, "hoi": 90}}, {"ma": "dau_an", "so": {"chong": 7, "he": 1.8}}, {"ma": "ket_lieu", "so": {"nguong": 0.2, "he": 0.4}}],
+ "mo_ta": ["Đỡ đúng lúc bằng chuột phải để trả đòn nặng.", "Khắc đủ bảy dấu như bảy ổ khoá thì dấu vỡ bung."],
+ "nguon": {"boss": "nether_co_nguc_vuong"}
+}

@@ -1,0 +1,117 @@
+{
+ "ma": "sa_mac_truong_xa",
+ "ten": "Sa Thành Trường Xà",
+ "danh_hieu": "Con Đường Cuối Của Cổ Quốc",
+ "hang": "A",
+ "vung": "sa_mac",
+ "he": "tro",
+ "than": "sniffer",
+ "kieu": "BO",
+ "chi_so": {"mau": 2390, "giap": 13, "chem": 11.5, "chem_phep": true, "toc_do": 0.26, "co": 2.4, "so_gd": 3, "nghi": 66},
+ "nhip": "cham_nang",
+ "rgb": "D8A24A",
+ "thanh": "YELLOW",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "chiseled_sandstone", "lech": 0.9, "cao": -0.8, "co": 1.5},
+  {"khoi": "smooth_sandstone", "lech": 2.9, "cao": -3.0, "co": 1.2},
+  {"khoi": "lantern", "lech": 1.3, "cao": 0.5, "co": 1.2},
+  {"khoi": "sandstone_wall", "lech": 2.9, "cao": -2.0, "co": 1.2},
+  {"khoi": "cut_sandstone", "lech": 0.9, "cao": -0.8, "co": 1.5},
+  {"khoi": "smooth_sandstone", "lech": 2.9, "cao": -3.0, "co": 1.2},
+  {"khoi": "lantern", "lech": 1.3, "cao": 0.5, "co": 1.2},
+  {"khoi": "sandstone_wall", "lech": 2.9, "cao": -2.0, "co": 1.2}
+ ],
+ "chieu": [
+  {
+   "ten": "Bổ Đầu",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"ban_kinh": 4.5, "them": 0, "xa": 5},
+   "bao": 32,
+   "dau_hieu": "đầu rắn ngẩng cao che nắng, bóng tròn lớn in trên cát đúng chỗ từng người vừa đứng rồi khép lại"
+  },
+  {
+   "ten": "Trườn Phố",
+   "ghep": ["lan_troi", "lao"],
+   "cach_tick": 104,
+   "chu_ky": true,
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "dau_hieu": "một ụ đất bám theo chân người, khựng lại là rắn trồi lên, hai lần như thế; rồi một vệt kẻ thẳng và cả dãy phố lao qua"
+  },
+  {
+   "ten": "Triều Cát",
+   "modun": "cao_thap",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"dot": 3, "cao": 1.2},
+   "bao": 50,
+   "dau_hieu": "trống trầm và viền đỏ sát đất là cát dâng: nhảy lên hoặc ở trên mái; chuông ngân và viền tím ngang ngực là cát tạt trên cao: ngồi thấp"
+  },
+  {
+   "ten": "Bão Kim Sa",
+   "modun": "cuong_phong",
+   "gd": 2,
+   "di": false,
+   "st": 8,
+   "so": {"lau": 80, "luc": 0.5},
+   "bao": 44,
+   "dau_hieu": "ba dải vàng kẻ ngang sân, hạt gió và mũi tên dưới chân cùng trôi về một phía; nép sau vách tường hoặc ngồi thấp cho gió qua",
+   "rgb": "E8B84A"
+  },
+  {
+   "ten": "Cuộn Thành",
+   "modun": "song_khep",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"tam": 22, "toc": 0.38},
+   "bao": 44,
+   "dau_hieu": "gạch nung đỏ nổi lên thành một vòng lớn quanh giữa sân như thân rắn cuộn đuôi, đứng yên một nhịp rồi siết vào giữa; vành tới chân thì nhảy"
+  },
+  {
+   "ten": "Hơi Thở Ngàn Năm",
+   "modun": "tia_xoay",
+   "gd": 3,
+   "di": false,
+   "st": 9,
+   "so": {"so": 1, "dai": 24, "lau": 110, "do": 1.8},
+   "bao": 40,
+   "hieu_ung": "slowness:80:1",
+   "dau_hieu": "họng rắn sáng lên, chấm trắng chạy quanh thân chỉ bên sắp quét, rồi luồng hơi nóng rực đảo theo đúng bên ấy"
+  },
+  {
+   "ten": "Lật Phố",
+   "modun": "trong_luc",
+   "gd": 3,
+   "di": false,
+   "st": 11,
+   "so": {"ban_kinh": 4.5, "lau": 60, "nang": 1},
+   "bao": 36,
+   "dau_hieu": "ba ô tròn có mũi tên chỉ lên hiện trên nền, một ô ngay dưới chân người; ai còn bước trong ô là bị hất bay"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "can_du",
+   "so": {"so": 3, "giu": 80, "choang": 100},
+   "loi": "Ba ấn mặt trời sáng quanh rắn. Đè đủ cả ba, giữ liền bốn giây là nó cứng đờ; thiếu người thì đi vào khối đe để đẩy nó vào ấn."
+  }
+ ],
+ "luat_san": [{"ma": "hai_tang", "so": {"cao": 3, "be": 6}}],
+ "loi": {
+  "ra_mat": ["Cổng thành mở. Không có cổng ra.", "Đường đói chân người. Chạy đi.", "Cát hôm nay rất lặng. Cứ tin nó.", "Ngươi đến muộn một nghìn năm."],
+  "doi_pha": ["Ngươi vào thành rồi. Thành khép.", "Bão tan. Con đường dựng dậy."],
+  "thua": ["Cổng ra... ở phía đầu gió. Đi đi.", "Thành ngủ. Đèn để phần ngươi."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Cung Mười Bốn Đốt",
+ "y_tuong": "Con rắn sa thạch cõng một thành phố đổ còn sáng đèn, lấy cả con phố ra đánh. Người chơi phải nghĩ theo độ cao: nghe trống thì lên mái, nghe chuông thì cúi, vành thành siết vào thì nhảy. Muốn nó đứng yên cho mà đánh thì chia nhau giữ đủ ba ấn mặt trời.",
+ "noi_gap": "Sân boss vùng Sa Mạc: đốt đủ bốn bệ lửa, tới lượt thì cả một dãy phố cát trườn vào sân",
+ "meo": "Trống trầm thì nhảy hoặc lên mái phố, chuông ngân thì ngồi thấp; ba ấn mặt trời sáng thì đè cả ba, giữ liền bốn giây."
+}

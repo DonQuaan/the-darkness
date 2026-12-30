@@ -1,0 +1,17 @@
+{
+ "ma": "q_nghia_dia_x_ngam_khi_mo",
+ "ten": "Xác Ngậm Khí Mồ",
+ "loai": "thu_dich",
+ "vung": "nghia_dia",
+ "he": "gai",
+ "than": "slime",
+ "chi_so": {"mau": 24, "danh": 4, "danh_phep": false, "toc": 0.9, "co": 1.1},
+ "net": [{"ma": "de_vung", "so": {"ban_kinh": 1.8, "st": 2, "lau": 80}}, {"ma": "no_khi_chet", "so": {"ban_kinh": 3, "st": 7, "cho": 26}}],
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Bọt Khí Đục", "Rêu Mộ"],
+ "y_tuong": "Nó bò đi để lại vũng độc và hạ xong còn nhấp nháy rồi nổ, người chơi phải đánh ở nền sạch và bước ra xa ngay sau nhát cuối.",
+ "diem_yeu": "Chậm, bắn từ xa là an toàn; có một nhịp nhấp nháy trước khi nổ.",
+ "noi_gap": "Vũng đất lún cạnh chân mộ cũ, mọi giờ"
+}

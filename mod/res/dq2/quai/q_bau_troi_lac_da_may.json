@@ -1,0 +1,18 @@
+{
+ "ma": "q_bau_troi_lac_da_may",
+ "ten": "Lạc Đà Chở Mây",
+ "loai": "hien",
+ "vung": "bau_troi",
+ "he": "trieu",
+ "than": "camel",
+ "chi_so": {"mau": 14, "danh": 0, "danh_phep": false, "toc": 1.04, "co": 1.06},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 12, "hoi": 0.02}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Lông Mây", "Nước Trời"],
+ "y_tuong": "Nó đứng giữ một chỗ trên cao nguyên sau mưa và không đi xa khỏi đó. Hãy dựng trại trong tầm nó để nó đứng quanh đó, đừng dắt nó đi xa khỏi chỗ nghỉ.",
+ "diem_yeu": "Chậm chạp, cần người hộ tống.",
+ "noi_gap": "Cao nguyên sau mưa"
+}

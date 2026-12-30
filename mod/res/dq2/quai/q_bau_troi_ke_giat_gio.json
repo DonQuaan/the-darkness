@@ -1,0 +1,18 @@
+{
+ "ma": "q_bau_troi_ke_giat_gio",
+ "ten": "Kẻ Giật Gió",
+ "loai": "thu_dich",
+ "vung": "bau_troi",
+ "he": "loi",
+ "than": "breeze",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": true, "toc": 1.11, "co": 1.06},
+ "net": [{"ma": "keo_gan", "so": {"tam": 9, "luc": 0.8, "nhip": 120}}, {"ma": "nhay_cao", "so": {"luc": 0.8, "nhip": 100, "ban_kinh": 2.5}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Hạt Gió Nén", "Bụi Mây"],
+ "y_tuong": "Nó kéo bạn về phía nó rồi bật thẳng lên cao, cú giậm xuống nổ vòng nhỏ quanh chỗ rơi. Khi thấy nó cúi người, hãy lùi ra khỏi chỗ sắp giậm.",
+ "diem_yeu": "Sau cú giậm còn lâu nó mới bật lại, tranh thủ đánh lúc đó.",
+ "noi_gap": "Đỉnh núi và đảo đá lơ lửng lúc gió lớn"
+}

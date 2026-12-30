@@ -1,0 +1,13 @@
+{
+ "ma": "ten",
+ "_cam_nang_hoa": "Dòng đầu trang mục lục, phải vừa một dòng sách: dài hơn là xuống dòng và mục cuối rơi khỏi trang. Tên đầy đủ nằm ở tên quyển.",
+ "muc": {
+  "cam_nang": {"cu": "Cẩm nang DQ", "moi": "Di Thư Người Thắp Đèn"},
+  "cam_nang_hoa": {"cu": "CẨM NANG DQ", "moi": "DI THƯ"},
+  "hanh_trinh": {"cu": "Hành trình DQ", "moi": "Đường Xuyên Đêm"},
+  "phep": {"cu": "Phép của DQ", "moi": "Cổ Chú Thất Truyền"},
+  "may_chu": {"cu": "Máy chủ DQ", "moi": "Hội Canh Đêm"},
+  "goi_huong_dan": {"cu": "Huong dan choi DQ", "moi": "Huong dan The Darkness"},
+  "goi_may_farm": {"cu": "May farm DQ", "moi": "May farm The Darkness"}
+ }
+}

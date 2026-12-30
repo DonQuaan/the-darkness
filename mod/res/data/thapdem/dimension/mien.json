@@ -1,0 +1,402 @@
+{
+ "type": "thapdem:mien",
+ "generator": {
+  "type": "minecraft:noise",
+  "settings": "thapdem:mien",
+  "biome_source": {
+   "type": "minecraft:multi_noise",
+   "biomes": [
+    {
+     "biome": "thapdem:bai_trieu",
+     "parameters": {
+      "temperature": [
+       -1.0,
+       1.0
+      ],
+      "humidity": [
+       -1.0,
+       1.0
+      ],
+      "continentalness": [
+       -0.26,
+       -0.12
+      ],
+      "erosion": [
+       -1.0,
+       1.0
+      ],
+      "weirdness": [
+       -1.0,
+       1.0
+      ],
+      "depth": [
+       -1.0,
+       1.0
+      ],
+      "offset": 0.0
+     }
+    },
+    {
+     "biome": "thapdem:bien_sau",
+     "parameters": {
+      "temperature": [
+       -1.0,
+       1.0
+      ],
+      "humidity": [
+       -1.0,
+       1.0
+      ],
+      "continentalness": [
+       -1.0,
+       -0.26
+      ],
+      "erosion": [
+       -1.0,
+       1.0
+      ],
+      "weirdness": [
+       -1.0,
+       1.0
+      ],
+      "depth": [
+       -1.0,
+       1.0
+      ],
+      "offset": 0.0
+     }
+    },
+    {
+     "biome": "thapdem:long_dat",
+     "parameters": {
+      "temperature": [
+       -0.02,
+       0.24
+      ],
+      "humidity": [
+       0.1,
+       1.0
+      ],
+      "continentalness": [
+       -0.12,
+       1.0
+      ],
+      "erosion": [
+       -0.375,
+       1.0
+      ],
+      "weirdness": [
+       -1.0,
+       1.0
+      ],
+      "depth": [
+       -1.0,
+       1.0
+      ],
+      "offset": 0.0
+     }
+    },
+    {
+     "biome": "thapdem:nether",
+     "parameters": {
+      "temperature": [
+       0.24,
+       1.0
+      ],
+      "humidity": [
+       -0.1,
+       0.1
+      ],
+      "continentalness": [
+       -0.12,
+       1.0
+      ],
+      "erosion": [
+       -0.375,
+       1.0
+      ],
+      "weirdness": [
+       -1.0,
+       1.0
+      ],
+      "depth": [
+       -1.0,
+       1.0
+      ],
+      "offset": 0.0
+     }
+    },
+    {
+     "biome": "thapdem:nui_bang",
+     "parameters": {
+      "temperature": [
+       -1.0,
+       -0.24
+      ],
+      "humidity": [
+       0.0,
+       1.0
+      ],
+      "continentalness": [
+       -0.12,
+       1.0
+      ],
+      "erosion": [
+       -0.375,
+       1.0
+      ],
+      "weirdness": [
+       -1.0,
+       1.0
+      ],
+      "depth": [
+       -1.0,
+       1.0
+      ],
+      "offset": 0.0
+     }
+    },
+    {
+     "biome": "thapdem:phe_tich",
+     "parameters": {
+      "temperature": [
+       -0.24,
+       -0.02
+      ],
+      "humidity": [
+       -1.0,
+       0.0
+      ],
+      "continentalness": [
+       -0.12,
+       1.0
+      ],
+      "erosion": [
+       -0.375,
+       1.0
+      ],
+      "weirdness": [
+       -1.0,
+       1.0
+      ],
+      "depth": [
+       -1.0,
+       1.0
+      ],
+      "offset": 0.0
+     }
+    },
+    {
+     "biome": "thapdem:rung_dam",
+     "parameters": {
+      "temperature": [
+       0.24,
+       1.0
+      ],
+      "humidity": [
+       0.1,
+       1.0
+      ],
+      "continentalness": [
+       -0.12,
+       1.0
+      ],
+      "erosion": [
+       -0.375,
+       1.0
+      ],
+      "weirdness": [
+       -1.0,
+       1.0
+      ],
+      "depth": [
+       -1.0,
+       1.0
+      ],
+      "offset": 0.0
+     }
+    },
+    {
+     "biome": "thapdem:sa_mac",
+     "parameters": {
+      "temperature": [
+       0.24,
+       1.0
+      ],
+      "humidity": [
+       -1.0,
+       -0.1
+      ],
+      "continentalness": [
+       -0.12,
+       1.0
+      ],
+      "erosion": [
+       -0.375,
+       1.0
+      ],
+      "weirdness": [
+       -1.0,
+       1.0
+      ],
+      "depth": [
+       -1.0,
+       1.0
+      ],
+      "offset": 0.0
+     }
+    },
+    {
+     "biome": "thapdem:san_chuong",
+     "parameters": {
+      "temperature": [
+       -0.02,
+       0.24
+      ],
+      "humidity": [
+       -0.1,
+       0.1
+      ],
+      "continentalness": [
+       -0.12,
+       1.0
+      ],
+      "erosion": [
+       -0.375,
+       1.0
+      ],
+      "weirdness": [
+       -1.0,
+       1.0
+      ],
+      "depth": [
+       -1.0,
+       1.0
+      ],
+      "offset": 0.0
+     }
+    },
+    {
+     "biome": "thapdem:the_end",
+     "parameters": {
+      "temperature": [
+       -1.0,
+       -0.24
+      ],
+      "humidity": [
+       -1.0,
+       0.0
+      ],
+      "continentalness": [
+       -0.12,
+       1.0
+      ],
+      "erosion": [
+       -0.375,
+       1.0
+      ],
+      "weirdness": [
+       -1.0,
+       1.0
+      ],
+      "depth": [
+       -1.0,
+       1.0
+      ],
+      "offset": 0.0
+     }
+    },
+    {
+     "biome": "thapdem:bau_troi",
+     "parameters": {
+      "temperature": [
+       -1.0,
+       1.0
+      ],
+      "humidity": [
+       -1.0,
+       1.0
+      ],
+      "continentalness": [
+       -0.12,
+       1.0
+      ],
+      "erosion": [
+       -1.0,
+       -0.375
+      ],
+      "weirdness": [
+       -1.0,
+       1.0
+      ],
+      "depth": [
+       -1.0,
+       1.0
+      ],
+      "offset": 0.0
+     }
+    },
+    {
+     "biome": "thapdem:co_may",
+     "parameters": {
+      "temperature": [
+       -0.02,
+       0.24
+      ],
+      "humidity": [
+       -1.0,
+       -0.1
+      ],
+      "continentalness": [
+       -0.12,
+       1.0
+      ],
+      "erosion": [
+       -0.375,
+       1.0
+      ],
+      "weirdness": [
+       -1.0,
+       1.0
+      ],
+      "depth": [
+       -1.0,
+       1.0
+      ],
+      "offset": 0.0
+     }
+    },
+    {
+     "biome": "thapdem:nghia_dia",
+     "parameters": {
+      "temperature": [
+       -0.24,
+       -0.02
+      ],
+      "humidity": [
+       0.0,
+       1.0
+      ],
+      "continentalness": [
+       -0.12,
+       1.0
+      ],
+      "erosion": [
+       -0.375,
+       1.0
+      ],
+      "weirdness": [
+       -1.0,
+       1.0
+      ],
+      "depth": [
+       -1.0,
+       1.0
+      ],
+      "offset": 0.0
+     }
+    }
+   ]
+  }
+ }
+}

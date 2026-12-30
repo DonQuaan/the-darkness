@@ -1,0 +1,18 @@
+{
+ "ma": "q_nether_x_dao_giam",
+ "ten": "Đao Phủ Giậm Nền",
+ "loai": "thu_dich",
+ "vung": "nether",
+ "he": "loi",
+ "than": "vindicator",
+ "chi_so": {"mau": 32, "danh": 6, "danh_phep": false, "toc": 1.0, "co": 1.14},
+ "net": [{"ma": "nhay_cao", "so": {"luc": 0.9, "nhip": 90, "ban_kinh": 2.5}}, {"ma": "yeu_lung", "so": {"chiu": 0.2, "lung": 1.8}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "2A1B1B"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lưỡi Đao Sứt", "Đai Sắt Nung"],
+ "y_tuong": "Nó bật cao rồi giậm xuống, giáp trước gần như chém không thủng, người chơi phải chạy khỏi chỗ nó sắp rơi rồi vòng ra sau lưng mà đánh.",
+ "diem_yeu": "Lưng trần; vừa giậm xong là lúc dễ vòng ra sau nhất.",
+ "noi_gap": "Sân và ngã ba trong tàn tích pháo đài."
+}

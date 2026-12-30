@@ -1,0 +1,52 @@
+{
+ "ma": "d02_2",
+ "ten": "Kho Kinh Lầu Chuông",
+ "mat_bang": "d02",
+ "bien_the": 2,
+ "vung": "san_chuong",
+ "kieu": "di_tich",
+ "tham_so": {
+  "hinh": "chu_u",
+  "so_gian": 7,
+  "phia_sap": "east",
+  "o_x": 9,
+  "o_z": 9,
+  "cao": [10, 6, 6, 13, 5, 5, 5],
+  "mai": [2, 2, 2, 2, 1, 0, 0],
+  "nen": 0,
+  "ham": 0,
+  "thap": 3,
+  "be": [0, 2, 4, 5, 6],
+  "bia": [],
+  "ruong": [
+   [3, 3],
+   [6, 2]
+  ]
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_san_chuong_thong_linh_giap_den",
+  "q_san_chuong_niem_dao",
+  "q_san_chuong_den_hon_tu_tran",
+  "q_san_chuong_huong_me"
+ ],
+ "viec": "Đi vòng ba dãy kho quanh sân, thắp đèn từng gian đúng thứ tự; ngọn đã sáng cho biết hướng ngọn tiếp, sai một ngọn thì làm lại từ đầu.",
+ "su": "Sổ mượn kinh còn mở ở trang cuối, chữ cuối là tên một ngọn đèn. Sư giữ kho dặn chỉ thắp theo đường ánh sáng chỉ, đi tắt qua sân cho nhanh cũng được, đừng đoán.",
+ "moc": {
+  "be": [
+   [13, 1, 22],
+   [4, 1, 13],
+   [22, 1, 22],
+   [22, 1, 13],
+   [22, 1, 4]
+  ],
+  "ruong": [
+   [7, 7, 2],
+   [25, 1, 1]
+  ],
+  "cua": [
+   [13, 1, 27]
+  ]
+ },
+ "kich_thuoc": [32, 27, 29]
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_sa_mac_x_phu_quay_cat",
+ "ten": "Kẻ Quây Cát",
+ "loai": "thu_dich",
+ "vung": "sa_mac",
+ "he": "tro",
+ "than": "husk",
+ "chi_so": {"mau": 30, "danh": 5, "danh_phep": false, "toc": 0.95, "co": 1.05},
+ "net": [{"ma": "keo_gan", "so": {"tam": 10, "luc": 0.8, "nhip": 140}}, {"ma": "dung_tuong", "so": {"dai": 3, "lau": 80, "nhip": 200}}],
+ "mac": {"CHEST": {"mon": "leather_chestplate", "nhuom": "B89058"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Xẻng Mòn", "Nắm Cát Nén"],
+ "y_tuong": "Nó kéo người ở xa về gần rồi dựng tường chắn đường chạy, người chơi nên chủ động áp sát đánh, đừng thả diều từ xa rồi tính chuyện bỏ chạy.",
+ "diem_yeu": "Ở sát nó thì không bị kéo; tường chỉ đứng được vài giây rồi tự tan.",
+ "noi_gap": "Quanh hố đào dở và nền nhà vùi trong cát."
+}

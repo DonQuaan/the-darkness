@@ -1,0 +1,40 @@
+{
+ "ma": "t03_4",
+ "ten": "Ải Phễu Cát",
+ "mat_bang": "t03",
+ "bien_the": 4,
+ "vung": "sa_mac",
+ "kieu": "o_quai",
+ "tham_so": {
+  "so_do": "pheu",
+  "thap": 4,
+  "lop": 2,
+  "rong": 43,
+  "cao": 24,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_sa_mac_nguoi_nam_cat",
+  "q_sa_mac_noi_chop",
+  "q_sa_mac_keo_linh_xa",
+  "q_sa_mac_gai_bay"
+ ],
+ "viec": "Giữ cửa hẹp giữa hai tháp nghiêng qua ba lượt quái; lỗ thủng ở cánh tường đông là đường lùi.",
+ "su": "Hai cánh tường xoè ra đón khách rồi thu lại chỉ còn vừa một cỗ xe. Cát quanh cổng lẫn đầy thẻ thông hành chưa đóng dấu.",
+ "moc": {
+  "be": [
+   [22, 1, 26],
+   [16, 1, 20],
+   [22, 1, 9]
+  ],
+  "ruong": [
+   [12, 1, 13],
+   [32, 1, 13]
+  ],
+  "cua": [
+   [22, 1, 36]
+  ]
+ },
+ "kich_thuoc": [45, 24, 37]
+}

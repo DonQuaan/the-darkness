@@ -1,0 +1,83 @@
+{
+ "ma": "the_end_lao_vuon",
+ "ten": "Lão Vườn Tử Quả",
+ "danh_hieu": "Người Ươm Cành Lạc",
+ "hang": "B",
+ "vung": "the_end",
+ "he": "gai",
+ "than": "witch",
+ "kieu": "BO",
+ "chi_so": {"mau": 1070, "giap": 6, "chem": 5.5, "chem_phep": true, "toc_do": 0.25, "co": 1.6, "so_gd": 2, "nghi": 58},
+ "nhip": "trieu_hoi",
+ "rgb": "9CCC65",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "chorus_flower", "lech": 0.0, "cao": 1.0, "co": 0.45},
+  {"khoi": "chorus_plant", "lech": 0.9, "cao": -0.1, "co": 0.5},
+  {"khoi": "flower_pot", "lech": 0.9, "cao": -0.4, "co": 0.45},
+  {"khoi": "moss_block", "lech": 0.9, "cao": 0.3, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Phấn Lạc Lối",
+   "modun": "vung",
+   "gd": 1,
+   "di": true,
+   "st": 3,
+   "so": {"so": 3, "ban_kinh": 2.5, "lau": 140},
+   "dau_hieu": "đám phấn tím đặc lại thành quầng dưới chân"
+  },
+  {
+   "ten": "Ươm Cành",
+   "modun": "mam_hoi_mau",
+   "gd": 1,
+   "di": true,
+   "st": 0,
+   "so": {"so": 2, "mau": 10, "hoi": 0.0105, "lau": 300},
+   "dau_hieu": "lão cắm gậy xuống, mầm nhú lên và vươn tia về phía lão"
+  },
+  {
+   "ten": "Bình Nhựa Thối",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"so": 2, "toc": 0.28, "song": 120},
+   "hieu_ung": "poison:60:0",
+   "dau_hieu": "lão lắc chiếc bình, bọt xanh tràn ra thành giọt bay theo người"
+  },
+  {
+   "ten": "Rễ Quấn Chân",
+   "modun": "song_khep",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"tam": 14, "toc": 0.4},
+   "bao": 36,
+   "hieu_ung": "slowness:40:1",
+   "dau_hieu": "rễ trắng nổi vòng ngoài sân rồi bò khép vào giữa"
+  },
+  {
+   "ten": "Hái Ngươi",
+   "modun": "day_troi",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"so": 2, "mau": 3, "lau": 90},
+   "dau_hieu": "lão vẫy tay áo phình, có tiếng cuống gãy và vòng xích dưới chân"
+  }
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 3, "mau": 12, "choang": 90}, "loi": "Còn bệ ươm thì lão dai như rễ già. Đập vỡ hết bệ ươm quanh sân để lão choáng."}],
+ "luat_san": [{"ma": "cay_hoi", "so": {"so": 3, "hoi": 0.5}}],
+ "loi": {
+  "ra_mat": ["Khéo giẫm. Cành này ta nuôi lâu hơn đời ngươi.", "Đói thì cứ đứng dưới tán. Quả ta chẳng kén ai, ta cũng được ăn.", "Lại đây, để ta xem ngươi ươm thành thứ gì."],
+  "doi_pha": ["Cành gãy thì rễ phải làm thay. Rễ ơi, dậy!"],
+  "thua": ["Vườn của ta... ai tưới đây.", "Giữ lấy hạt này. Đừng trồng nơi tối quá."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Hạt Tử Quả Cổ",
+ "y_tuong": "Lão làm vườn đánh giữa những cây của mình: cây hồi máu cho người đứng gần nhưng cũng hồi cho lão. Người chơi chọn chặt cây hay dụ lão ra xa, và đập bệ ươm để lão mất lớp da rễ.",
+ "noi_gap": "Sân boss vùng Hư Vô trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đập bệ ươm trước; cây nào lão hay đứng cạnh thì chém bốn nhát cho héo."
+}

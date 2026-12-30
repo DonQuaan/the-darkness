@@ -1,0 +1,14 @@
+{
+ "ma": "cuoc_vet_ham",
+ "ten": "Cuốc Vét Hầm",
+ "loai": "congcu",
+ "bac": 12,
+ "he": "loi",
+ "nen": "netherite_pickaxe",
+ "hinh": "",
+ "toc_dao": 13,
+ "ben": 5000,
+ "dong": [{"ma": "dao_rong", "so": {"canh": 5}}, {"ma": "hut_do", "so": {}}],
+ "mo_ta": ["Đào một ô là vỡ cả mặt vuông cạnh năm ô, đồ bay về túi; ngồi thì đào một ô.", "Hạ Bà Ươm Đằng Đỏ mới nhận được cuốc này, dùng để vét sạch một hầm."],
+ "nguon": {"boss": "nether_ba_det_dang"}
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "lan_mo_goi_boss",
+ "cc": "CC-069",
+ "ten": "Lần mò gọi boss",
+ "nhom": "Boss",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcLanMoGoiBoss",
+ "so": {
+  "can": 6,
+  "ti_le": 0.2,
+  "chac": 10,
+  "tran_gio": 8,
+  "moi_cong_trinh": 2,
+  "gan": 16
+ },
+ "mo_ta": "Hạ quái và tìm công trình trong một vùng cho manh mối về boss ẩn của vùng đó. Đủ sáu manh mối thì biết chỗ hẹn và lễ vật.",
+ "cach_choi": "Đi săn trong vùng cho đủ manh mối, mang lễ vật tới chỗ hẹn ghi trong Sổ Thắp Đêm rồi bấm gọi. Lễ vật đặt xuống lúc gọi: boss ngã thì mất, boss bỏ đi thì được trả lại và manh mối vẫn còn."
+}

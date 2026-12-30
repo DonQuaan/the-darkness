@@ -1,0 +1,47 @@
+{
+ "ma": "o04_2",
+ "ten": "Hồ Cạn Dưới Vòm Rễ",
+ "mat_bang": "o04",
+ "bien_the": 2,
+ "vung": "rung_dam",
+ "kieu": "san_boss",
+ "tham_so": {
+  "ban_kinh": 14,
+  "ngang": 22,
+  "dinh": 0,
+  "day": -10,
+  "so_vong": 1.25,
+  "so_cau": 2,
+  "dao": 7,
+  "cao_dao": -8,
+  "mieng": "vom_re",
+  "so_be": 4,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_rung_dam_nguoi_giu_rung",
+  "q_rung_dam_cay_thuc_giac",
+  "q_rung_dam_cua_gong",
+  "q_rung_dam_re_nga_chan"
+ ],
+ "viec": "Qua cầu ra đảo, đốt bốn bệ lửa để gọi boss đầm lầy; lỡ rơi xuống đáy thì leo thang phía nam của đảo mà lên.",
+ "su": "Rễ cây đã bắc ba nhịp qua miệng hồ từ lâu, chùm đèn ai đó treo vẫn còn trên nhịp giữa. Thang dưới chân đảo mòn nhẵn một phía, người leo nó hẳn đã leo rất nhiều lần.",
+ "moc": {
+  "be": [
+   [27, 3, 20],
+   [21, 3, 20],
+   [21, 3, 14],
+   [27, 3, 14]
+  ],
+  "ruong": [
+   [24, 1, 4],
+   [9, 8, 7]
+  ],
+  "cua": [
+   [24, 11, 34]
+  ]
+ },
+ "kich_thuoc": [49, 25, 35],
+ "chim": 10
+}

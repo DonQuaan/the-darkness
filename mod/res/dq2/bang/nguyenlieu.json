@@ -1,0 +1,37 @@
+{
+ "ma": "nguyenlieu",
+ "muc": {
+  "tro_canh": {
+   "ten": "Tro Canh",
+   "nguon": "Rơi từ mọi loài quái có tên riêng. Dùng nhiều nhất ở Lò Rèn."
+  },
+  "dong_an": {
+   "ten": "Đồng Ấn Cũ",
+   "nguon": "Quái tinh anh, rương công trình."
+  },
+  "than_hon": {
+   "ten": "Than Hồn",
+   "nguon": "Boss hạng B, vòng cuối của ổ quái."
+  },
+  "trang_su": {
+   "ten": "Trang Sử Rách",
+   "nguon": "Bia, thư khố, câu đố. Đủ trang thì mở đoạn sử."
+  },
+  "manh_thien_dang": {
+   "ten": "Mảnh Thiên Đăng",
+   "nguon": "Boss hạng A, raid."
+  },
+  "sap_rang_dong": {
+   "ten": "Sáp Rạng Đông",
+   "nguon": "Boss hạng S, raid tầng sâu."
+  },
+  "vat_chung": {
+   "ten": "Vật Chứng",
+   "nguon": "Dấu hạ một boss lần đầu; điều kiện lên bậc cao, không tiêu mất."
+  },
+  "dau_dia_chi": {
+   "ten": "Dấu Địa Chí",
+   "nguon": "Tìm ra một công trình mới."
+  }
+ }
+}

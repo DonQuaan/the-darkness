@@ -5,6 +5,7 @@ Mọi bản của The Darkness, mới nhất ở trên. Mỗi bản mở đầu 
 
 | Bản | Ngày | Loại | Điểm chính | Mod của người khác |
 |---|---|---|---|---|
+| [v2.0.0](#v200--2026-12-30) | 2026-12-30 | Siêu big update | Phần gốc của 2.0: 214 boss, 520 quái, 264 vũ khí, 60 công cụ, 280 công trình, 151 cơ chế, 12 bậc, 12 vai, Miền Thắp Đêm, raid mới và Uy Hiếp. Tất cả tắt sẵn bằng công tắc. | server 172 (+0, −0) · client 218 (+0, −0) |
 | [v1.6.0](#v160--2026-12-29) | 2026-12-29 | Tính năng | Trần xây thế giới thường lên y 1023. Thêm Đất Biết Hát, Cửu Đạo, đấu trường raid, máy farm mới và nút nạp thêm công trình, tất cả tắt sẵn bằng công tắc. Kèm các phần chống rớt mạng và sửa lỗi lối chơi. | server 172 (+0, −0) · client 218 (+0, −0) |
 | [v1.5.1](#v151--2026-12-28) | 2026-12-28 | Vá | Vào server là biết sẵn mọi công thức chế tạo. Lệnh xây của người có op có trần mỗi giây, chủ server có lệnh sinh trước đất, raid bớt lặp. Kèm chín lỗi tìm ra khi soát mã. | server 172 (+0, −0) · client 218 (+0, −0) |
 | [v1.5.0](#v150--2026-12-28) | 2026-12-28 | Lớn | Bản này gom bốn hệ mới là Màn Đêm, Khí Linh, Mái Ấm, Cổ Sử cùng khung boss 1.5. Các hệ mới đều tắt sẵn và được mở dần bằng công tắc; bạn không phải cài lại gói và thế giới giữ nguyên. | server 172 (+0, −0) · client 218 (+0, −1) |
@@ -44,6 +45,195 @@ Mọi bản của The Darkness, mới nhất ở trên. Mỗi bản mở đầu 
 | [v0.4.0](#v040--2026-12-22) | 2026-12-22 | Nhỏ | Tạo sẵn 20 chunk quanh người chơi; sửa lỗi danh sách trắng làm container thoát. | không đếm được (danh sách mod không nằm trong kho ở bản này) |
 | [v0.3.0](#v030--2026-12-22) | 2026-12-22 | Lớn | Chuyển từ Paper sang Fabric 26.4.1 với bộ mod server, giữ thế giới cũ. | server 11 (theo lời ghi của bản; tệp mod không nằm trong kho) · client không ghi |
 | [v0.2.0](#v020--2026-12-22) | 2026-12-22 | Lớn | Server Paper 26.4.1 chạy trên Cloudflare Containers, nhập thế giới đang chơi, có trang quản trị bật, tắt, lưu. | server 1 (plugin Chunky) · client 0 |
+
+## v2.0.0 · 2026-12-30
+
+| Tổng quan | |
+|---|---|
+| Loại bản | Siêu big update: tăng số đầu; thêm bộ hệ mới sau công tắc tắt và hai chiều mới |
+| Điểm chính | Phần gốc của 2.0: 214 boss, 520 quái, 264 vũ khí, 60 công cụ, 280 công trình, 151 cơ chế, 12 bậc, 12 vai, Miền Thắp Đêm, raid mới và Uy Hiếp. Tất cả tắt sẵn bằng công tắc. |
+| Minecraft · Loader | 26.4.1 · Fabric 0.20.1 |
+| Mod của người khác | server 172 (+0, −0) · client 218 (+0, −0) |
+| Mod tự viết | the-darkness 1.6.0 → 2.0.0 |
+| Mã nguồn | 1.190 tệp Java, 255.633 dòng trong `mod/` (+138.928 so với 1.6.0; không kể thư viện `mod-lib/`) |
+| Người chơi phải cài lại gói | Bản này không thêm, không bớt mod của người khác. Gói 1.6.0 vẫn vào được server 2.0.0. Muốn chơi đơn các hệ 2.0 thì phải cài gói có jar 2.0.0 |
+| Thế giới | Giữ nguyên, không đặt lại. Thêm hai chiều mới `thapdem:mien` và `thapdem:san`; địa hình ba chiều gốc không đổi |
+
+**English summary:** Version 2.0.0 is a major update on top of 1.6.0. It adds the base content of 2.0: 214 bosses, 520 mob types, 264 weapons, 60 tools, 280 structures, 151 mechanics, 12 weapon ranks, 12 roles, the Lamplit Realm dimension, a new arena raid and a per-player difficulty system. Every new system sits behind a switch that is off by default, and the world is not reset. The mod is meant for single-player and for any server, but single-player has only been checked in code. The new systems have been tested on test machines with simulated players. Two real game clients (a 2.0.0 pack and a 1.6.0 pack) have joined a live 2.0.0 server, chatted and opened the Night Lamp Book; fighting bosses with a real client has not been tested yet.
+
+### Thêm
+Mọi hệ dưới đây đều tắt sẵn. Người quản trị bật bằng `/congtac <khoá> bat` và tắt bằng `/congtac <khoá> tat`. Bật khoá cha không tự bật khoá con; tắt khoá cha thì khoá con tắt theo. Có 152 khoá mới. Trang Lò Rèn, Khắc vô tận, Uy Hiếp, «Bước đầu» và rương raid mở từ Sổ, nên bật các phần ấy thì bật kèm `so2`.
+
+- **Sổ Thắp Đêm** (công tắc `so2`): một cửa vào mọi trang của 2.0. Gõ `/so`; trên server riêng còn mở được bằng phím G rồi bấm nút «Sổ Thắp Đêm».
+  - Công tắc `hd`: trang «Bước đầu» và Di Thư Người Thắp Đèn, mỗi vai một trang hướng dẫn.
+  - Công tắc `ten2`: chữ trong quyển cẩm nang đã phát đổi sang tên mới khi mở ra, ví dụ «Cẩm nang DQ» thành «Di Thư Người Thắp Đèn».
+- **214 boss** (công tắc `nd`, `nd.boss`): 29 boss hạng S, 81 hạng A, 104 hạng B, chia cho 10 vùng.
+  - Mỗi boss có 5 tới 11 chiêu, lời thoại riêng, một hoặc hai cách phá (trong 10 kiểu) và một hoặc hai luật sân (trong 14 kiểu).
+  - Gặp ở sân boss trong Miền Thắp Đêm (đốt đủ bốn bệ lửa; cần thêm `nd.congtrinh` và `mien`), ở đợt cuối của raid mới và ở một số cơ chế gọi boss.
+  - Tư Tế Lò Thiêng (Hoả Ngục): hắn thổi tắt nến lò, thắp lại đủ nến trước khi hết giờ để giành lửa.
+  - Tứ Thủ Di Sơn (Hư Vô): đếm bốn nhịp để tránh hàng vòng, nhảy qua đôi tay chắp, rời chỗ trước khi đảo rơi.
+  - Đô Đốc Thuyền Ma (Biển Sâu): bẻ bánh lái cho đại pháo của hắn bắn trúng hắn, đè ô cân để ghì hắn lại.
+  - Chúa Rễ Ngập Mặn (Rừng Đầm): chém mầm, chặt gốc rễ rồi cắm cây đước để giữ góc đất của mình.
+  - Địa Tâm Cổ Mẫu (Lòng Đất): chém đứt dây mạch đang hút máu về nó, đánh vào tim khi tim hở sau lưng.
+- **520 loài quái** (công tắc `nd`, `nd.quai`): 511 loài mới và 9 biến thể, mỗi vùng trong 13 vùng có 40 loài.
+  - 348 thù địch, 78 tinh anh, 58 hiền, 36 trung lập. Trang «Sổ săn loài» ghi các loài theo vùng.
+  - Phu Cắm Cọc (Bãi Triều): cắm cọc bịt đường lui; phá cọc mở lối hoặc hạ nó trước khi bị vây.
+  - Cáo Cót Trộm Ốc (Cỗ Máy): đớp trúng là giật nguyên liệu rồi chạy; hạ được thì lấy lại gấp đôi.
+  - Trâu Ủi Đất Ngầm (Lòng Đất): chui xuống đất, trồi lên sát bên và hất người đi xa.
+  - Nhạc Công Rối (Cỗ Máy): kéo người đứng xa về gần, máu thấp thì gọi thêm đồng loại.
+  - Kỳ Nhông Đèn Biển (Biển Sâu): loài hiền, buộc dây dắt theo thì nó hồi máu cho người bị thương.
+- **264 vũ khí** (công tắc `nd`, `nd.vukhi`): 108 món mới và 156 biến thể. Mỗi vai 22 món, gồm 17 món trên cây nâng bậc và 5 món độc bản.
+  - Món bậc I nhận ở Lò Rèn (bật thêm `bac` và `so2`), mỗi vai một món không tốn gì, rồi rèn tiếp chính món ấy.
+  - Độc bản rơi từ boss tương ứng: 25 % mỗi lần hạ, chắc chắn ở lần hạ thứ 6 nếu năm lần trước đều trượt (trận raid, trận do cơ chế gọi và thử lửa không tính).
+  - Trường Kiếm Tro Nguội (Hiệp Sĩ, bậc I): đỡ đúng khoảnh khắc bị đánh rồi đáp trả.
+  - Thần Khí bậc XII: Ngọn Đèn Đầu Tiên (Tế Tư), Lưỡi Không Bóng (Ảnh Sát), Sao Mai (Tiễn Thủ).
+  - Độc bản: Mỏ Neo Triều Lặng móc con ở xa lại gần; Bánh Lái Vong Hạm quăng đi một vòng rồi tự quay về tay.
+- **60 công cụ** (công tắc `nd`, `nd.congcu`): 12 cuốc chim, 12 cuốc đất, 12 rìu, 12 xẻng và 12 linh cụ.
+  - 20 món rèn ở Lò Rèn (bật thêm `bac` và `so2`), 20 món từ công trình, 20 món từ boss.
+  - Cuốc Hút Gặt: chuột phải vào cây chín để gặt cả đám rồi trồng lại.
+  - Cuốc Nung Quặng: đào quặng sắt hay đồng thì một phần rơi ra đã nung sẵn.
+  - Cuốc Bắc Cầu: trải cầu sáng ngang chân để qua vực.
+  - Rìu Đá Bổ Rỗng: chặt khúc gốc cây còn tán lá là cả cây đổ.
+  - Ống Nhòm Thông Linh: thấy quái quanh mình qua tường.
+- **280 công trình** (công tắc `nd`, `nd.congtrinh`): 40 mặt bằng mới, mỗi mặt bằng 7 dáng (240 biến thể dáng), sinh trong Miền Thắp Đêm.
+  - Công trình mọc khi đất Miền được sinh, không phụ thuộc công tắc; việc làm, phần thưởng và Sổ Địa Chí bên trong cần `nd.congtrinh`.
+  - Sáu kiểu: ổ quái 81, sân boss 61, di tích 52, công trình hiếm 50, bia 23, làng 13.
+  - Sân boss: Luỹ Vành Ngập Triều (Bãi Triều), Tổ Kén Vành Hư Không (Hư Vô).
+  - Di tích: Vòng Cát Đếm Giờ (Sa Mạc), Thư Khố Ngói Cháy (Hoả Ngục).
+  - Làng và công trình hiếm: Quán Đầu Đèo (Núi Băng), Két Cân Hai Tháp (Cỗ Máy).
+- **151 cơ chế** (công tắc `cc` cùng khoá riêng `cc.<mã>`): 135 luật mới và 16 biến thể dữ liệu, xếp trong 13 nhóm.
+  - 120 cơ chế có khoá riêng. 31 cơ chế còn lại đi theo khoá của hệ chứa nó (`raid2`, `bac`, `vai`, `uyhiep`, `nd.quai`, `nd.boss`).
+  - Đỡ chuẩn (`cc.do_chuan`): giơ khiên trong 0,3 giây trước khi đòn tới thì không mất máu và phản đòn.
+  - Phản ứng nguyên tố (`cc.phan_ung_nguyen_to`): quái đang ướt, buốt hay cháy mà trúng nguyên tố thứ hai thì nổ lan.
+  - Khe nứt bóng tối (`cc.khe_nut_bong_toi`): theo hướng báo trong chat, diệt hết đợt quái trước khi khe lan.
+  - Tổ quái lan rộng (`cc.to_quai_lan_rong`): vùng lâu không ai ghé mọc tổ quái; phá tổ lấy vật liệu.
+  - Trạm sửa đồ (`cc.tram_sua_do`): gửi món đã mòn ở đá mài, trạm sửa dần trong lúc bạn chơi.
+  - Lập đội hành quân (`cc.lap_doi_hanh_quan`): `/doi moi <tên>` và `/doi nhan`, xem máu và hướng của nhau, chia công khi đi cùng.
+- **12 bậc vũ khí** (công tắc `bac`, `bac.khac`): Lò Rèn trong Sổ, từ Tro Nguội (I) tới Thần Khí (XII). Không may rủi: đủ nguyên liệu và điều kiện thì lên.
+  - Bậc V mở tuyệt kỹ bản yếu, bậc VII chọn một trong hai nhánh, bậc VIII tuyệt kỹ đủ sức, bậc XII hợp hai nhánh.
+  - Từ bậc IV đòi Vật Chứng (hạ mỗi boss lần đầu được một, không bị trừ) và nguyên liệu lấy từ boss.
+  - `bac.khac` thêm Thử lửa (bật khoá này thì phải qua thử lửa mới lên được bậc XII) và Khắc vô tận sau bậc XII, mỗi vết thêm 0,4 % sát thương.
+- **12 vai** (công tắc `vai` và `vai.<mã vai>`): Ảnh Sát, Chú Sư, Cuồng Chiến, Hiệp Sĩ, Hoả Khí Sư, Ngự Linh Sư, Phong Ấn Sư, Tế Tư, Thiết Vệ, Thương Kỵ, Tiễn Thủ, Trống Trận.
+  - Nhận vai bằng `/vai <tên vai>`, bỏ bằng `/vai thoi`. Vai chỉ có hiệu lực khi tay chính cầm vũ khí của vai ấy.
+  - Phím đổi tay (F) ra chiêu nhánh một, ngồi rồi bấm ra chiêu nhánh hai, từ bậc V đầy vạch và ngẩng nhìn lên thì ra tuyệt kỹ. Hoặc gõ `/vai chieu 1`, `2`, `cuoi`.
+  - Thiết Vệ: Trấn Địa, Da Gai. Tế Tư: Chuyền Lửa, Gội Sương. Ảnh Sát: Tan Vào Đêm, Kết Liễu, tuyệt kỹ Bảy Bước.
+- **Miền Thắp Đêm**, chiều `thapdem:mien` (công tắc `mien`): 13 vùng là Bãi Triều, Biển Sâu, Bầu Trời, Cỗ Máy, Hoả Ngục, Hư Vô, Lòng Đất, Nghĩa Địa, Núi Băng, Phế Tích, Rừng Đầm, Sa Mạc, Sân Chuông.
+  - Hạ một boss bất kỳ thì lối mở. Gõ `/mien`, đứng yên 5 giây; gõ `/mien` lần nữa để về chỗ cũ.
+  - Ba vùng Bầu Trời, Cỗ Máy, Nghĩa Địa chưa có boss riêng, sân boss ở đó mượn boss vùng khác.
+  - Chiều này hiện trên bản đồ web của server.
+- **Raid mới** trong sân riêng, chiều `thapdem:san` (công tắc `raid2`, `raid2.sau`, `raid2.ruong`; cần bật cả `mien`, `nd`, `nd.quai`, `nd.boss`).
+  - `/raid` mở trang Raid, `/raid <tầng>` gọi trận. Người khác nhận lời mời, trả lời bằng `/goiraid di` hoặc `/goiraid sau`, xong trận được đưa về chỗ cũ.
+  - Trận có 5 tới 7 đợt, đợt cuối là boss. Chết thì đứng dậy ở bệ được ba lần, sau đó ngồi xem, không mất món nào.
+  - Mỗi trận bốc một trong tám chiến dịch, ví dụ Giữ Thành, Đưa Xe Qua Sân, Đêm Dài Một Ngọn Đuốc, Săn Tướng Ẩn.
+  - 12 loại tướng mang cờ, 6 công sự (Tháp Nỏ, Bẫy Gai, Tường Thấp), 24 phước giữa đợt, 12 ngã rẽ, 16 khế ở tầng sâu, 12 món quân nhu đổi bằng huân công.
+  - Lúc nghỉ từ sau đợt 3, quá nửa đội bấm Rút thì trận dừng và cả đội giữ một phần.
+  - `raid2.sau`: thắng thì mở tầng sau, tầng càng cao càng khó.
+  - `raid2.ruong`: phần thưởng nằm trong bốn rương Công, Thủ, Trợ, Cả đội, mở trong Sổ. Tắt khoá này hoặc `so2` thì quà trao thẳng sau trận.
+- **Uy Hiếp** (công tắc `uyhiep`, `uyhiep.the`): quái dai và đau theo sức đánh và độ bền thật của từng người, thay cho bậc khó theo ngày (không cộng chồng).
+  - Mở dần theo ngày trong game kể từ lúc bật, qua bốn mốc ngày 0, 30, 60, 90.
+  - Trang `/so uyhiep` cho biết điểm của bạn và vì sao.
+  - `uyhiep.the`: tự chọn khế khó từ 0 tới 5; nấc càng cao quái càng đau và dai với riêng bạn, nguyên liệu rơi cho bạn nhiều hơn.
+  - Xuống dưới y 0, càng sâu quái càng đau và nguyên liệu càng nhiều.
+
+### Thay đổi
+Các phần này có hiệu lực ngay, không theo công tắc.
+
+- Lệnh quản trị đặt chuông cho raid giữ nhà đổi từ `/raid chuong` thành `/dqraid chuong`. Tên `/raid` nay là lệnh người chơi của raid mới.
+- Người đang gục không bấm được các nút trên màn hình của mod.
+- Trang quản trị nhận công tắc có dấu gạch dưới. Cần lên Worker của bản này.
+- Chơi đơn: mọi boss có phần bảo vệ như trên server riêng, xem mục «Chơi đơn và server khác».
+
+### Sửa lỗi
+
+- Quái đang ngã đúng lúc vùng đất được cất đi không còn sống lại khi nạp lại để bị hạ và rơi đồ lần nữa.
+- 12 boss cũ: vòng và vệt báo đòn trên sàn không còn nằm lại khi chiêu bị cắt giữa chừng.
+- Lính do boss gọi ra không còn rơi đá của Runeforged (trước đây lọt khoảng 1,6 tới 4,7 viên mỗi 100 con). Thân boss, quái của lồng sinh và quái của máy farm giữ như cũ.
+- 12 boss cũ: vệt báo đòn lao của boss đi bộ nay phủ hết chỗ lao trúng, nên dài và rộng hơn trước. Chỗ trúng và sát thương không đổi.
+
+Lỗi của chính các hệ 2.0 tìm được trên máy thử đã sửa trước khi phát hành nên không kê ở đây.
+
+### Chơi đơn và server khác
+
+The Darkness chạy cho người chơi một mình và cho bất kỳ server nào; server riêng của nhóm chỉ là một nơi chạy nó. Phần chơi đơn dưới đây rút ra từ mã và phép thử ngoài game, chưa ai mở bằng game thật.
+
+**Đã nối cho chơi đơn, không cần server riêng:**
+
+- Các hệ 2.0 khởi động cùng thế giới. Tạo thế giới có bật lệnh (Allow Commands) rồi dùng `/congtac`; công tắc lưu riêng theo từng thế giới.
+- Cài đủ gói mod: jar cần MCEndgame và Fabric API.
+- Boss mới cần `nd` và `nd.boss`. Cơ chế cần `cc` và khoá riêng `cc.<mã>`.
+- 12 boss cũ nay có ở chơi đơn (nghi thức gọi, tự xuất hiện, Sổ Tay Săn Boss, lệnh `/boss`) khi bật khoá mới `boss_don`. Khoá này chỉ có tác dụng ở chơi đơn; boss mới không cần nó.
+- Quái mới ra tự nhiên, các cơ chế chạy theo ngày, phần bảo vệ boss, Lì Đòn và bước kiểm cửa công trình đã được nối cho chơi đơn.
+- Quái từ lồng được tính như trên server riêng, nên cho ít điểm hơn ở Khí Linh, Cửu Đạo và Mái Ấm khi các hệ ấy bật.
+
+**Giới hạn đã biết khi chơi đơn:**
+
+- Mở sổ bằng `/so`; phím G chỉ có tác dụng trên server riêng.
+- Đóng thế giới giữa trận raid là thua trận đó.
+- Không có: máy farm, raid giữ nhà, bảng việc, Bảng Dự Án, lệnh `/nha`, bậc khó theo ngày, hạng quái của 1.5, cường hoá của 1.5, vùng bảo vệ, phần giảm đòn của đá rune, hệ số cân bằng vũ khí mod, phần chặn sập khi mod khác ném lỗi.
+- Nam châm của ba lô và cổ vật vẫn kéo cả món vừa ném xuống (bản sửa của 1.6.0 chỉ chạy ở server riêng).
+- Gói phía người chơi nay kèm cấu hình Hardcore Revival có `disableInSingleplayer = true`: chơi một mình hết máu thì chết luôn như trên server, không nằm gục chờ người cứu. Ai cài đè lên gói cũ thì bộ cài giữ tệp cấu hình đang có, phải tự sửa dòng ấy trong `config/hardcorerevival-common.toml`.
+
+**Server của người khác:** chạy cùng jar và cùng công tắc như trên; lệnh của người chơi không cần quyền quản trị, `/congtac` và `/dq20` thì cần. Trang quản trị web chỉ có khi dựng kèm bộ Worker.
+
+### Thông số kỹ thuật
+
+| Thông số | Trước (1.6.0) | Sau (2.0.0) |
+|---|---|---|
+| the-darkness | 1.6.0 | 2.0.0 |
+| Boss dạng dữ liệu (không kể 12 boss cũ) | 0 | 214 |
+| Loài quái của bộ dữ liệu 2.0 | 0 | 520 |
+| Vũ khí · công cụ của bộ dữ liệu 2.0 | 0 · 0 | 264 · 60 |
+| Công trình của bộ dữ liệu 2.0 | 0 | 280 |
+| Cơ chế của bộ dữ liệu 2.0 | 0 | 151 |
+| Bậc vũ khí · vai | 0 · 0 | 12 · 12 |
+| Chiều mới | không có | `thapdem:mien`, `thapdem:san` |
+| Công tắc mới, tắt sẵn | không có | 152 khoá |
+| Trần xây thế giới thường | y 1023 | y 1023 |
+| Minecraft · Fabric loader | 26.4.1 · 0.20.1 | 26.4.1 · 0.20.1 |
+
+Số đếm tách mới thật và biến thể:
+
+| Loại | Tổng | Mới thật | Biến thể |
+|---|---|---|---|
+| Boss | 214 | 214 | 0 |
+| Quái | 520 | 511 | 9 |
+| Vũ khí | 264 | 108 | 156 |
+| Công cụ | 60 | 60 | 0 |
+| Công trình | 280 | 40 | 240 |
+| Cơ chế | 151 | 135 | 16 |
+
+### Giới hạn đã biết
+
+- Ravager sinh tự nhiên trong Miền Thắp Đêm vẫn kéo theo golem của gói dữ liệu golem đá đỏ.
+- Lôi Điểu và Hải Vương bổ xuống gần thẳng đứng vẫn bị coi là đâm tường. Lỗi có từ 1.5.
+- Một phần nhỏ công trình có thể bị dốc chặn cửa.
+- Cơ chế «Tuyến goòng chở hàng» (`cc.tuyen_goong_cho_hang_giua`) nên để tắt: nếu server sập trong khoảng 30 giây sau khi chất hay dỡ hàng thì tới 27 chồng đồ có thể mất hoặc nhân đôi. Sửa ở bản sau.
+- Cơ chế «Khôi phục nhà sau tổn hại»: nếu server sập trong 30 giây sau một lần dựng lại thì tối đa 64 khối thường có thể lệch giữa kho và công trình.
+- Trang quản trị chưa có lời mô tả riêng cho các công tắc 2.0; tra tên khoá trong nhật ký này.
+- Giới hạn khi chơi đơn: xem mục «Chơi đơn và server khác».
+
+### Chưa kiểm chứng
+
+- Bằng game thật mới thử vào server, chat và mở trang đầu của Sổ Thắp Đêm. Hình dáng boss, các trang còn lại và chơi đơn chưa được nhìn thấy.
+- Đã chạy trên server thật nhưng chưa có trận boss hay buổi chơi đông người nào.
+- Trên máy thử, bản thử cuối (cùng mã với bản này) đạt 4.854 phép và hỏng 10 phép trong 67 lượt bài. Năm phép hỏng là một khối của mod khác còn sót trong sân thử boss. Năm phép còn lại lúc đạt lúc hỏng, chưa sửa: raid ở sân `cd_giu_thanh` (quái vẫn đi tới người đứng xa) và sân `vuon_da` (hơn một phần mười số quái phải đưa về cửa), mỗi câu hỏng ở 1 trong 3 lượt; gặt khoai và củ dền bằng linh cụ kéo có Hút Đồ (vài món không về túi, củ dền ra thừa một quả), hỏng ở 1 trong 3 lượt. Raid mới vẫn để tắt lúc lên bản.
+- Người thử trên máy là người giả. Những gì cần người thật (cảm giác chiêu, đọc hình báo, chơi khi mạng trễ, leo thang) chưa được thử.
+- Cân bằng (máu, sát thương, tỉ lệ rơi, giá lên bậc, mốc ngày của Uy Hiếp) mới tính bằng công cụ và người giả.
+- Chưa đo khung hình phía người chơi, chưa đo tải và bộ nhớ khi nhiều người chơi cùng lúc.
+- Quay từ 2.0.0 về 1.6.0 mới tập trên một thế giới thử: bản 1.6.0 mở được, đồ ở ba chiều gốc còn nguyên, hai chiều mới không vào được và quái 2.0 đã gọi thì biến mất. Chưa thử trên bản sao thế giới thật.
+- 13 cơ chế giữ đồ của người chơi (ký gửi, hộp thư, trạm sửa đồ, kho hội và tương tự) nay lưu tệp người chơi cùng lúc với sổ của cơ chế để server sập không làm mất hay nhân đôi đồ. Bài thử giết tiến trình thật (hai lần giết, một lần tắt thường) đã đạt trên máy thử, chưa chạy trên server thật. Đo với 10 người giả: khi chợ ký gửi hoặc hộp thư có giao dịch, lượt lưu ấy làm server khựng khoảng 0,2 giây mỗi 30 giây; chưa đo với người thật và đĩa của server thật.
+
+### Ghi chú kỹ thuật
+
+- Trước khi lên bản: báo người chơi, mời ra, đợi ít nhất 20 giây, lưu rồi sao lưu thế giới.
+- Thứ tự: dựng và tải gói client lên kho trước; lên jar server cùng Worker trong một lần, lúc không ai online; xong thì đổi trang tải.
+- Sau khi server lên, gõ `/dq20 tinhtrang`: phải thấy «Mọi hệ mở được.».
+- Bật công tắc từng nhóm, không bật cả loạt một lúc. Raid mới cần `mien`, `nd`, `nd.quai` và `nd.boss`; cơ chế cần `cc` trước khoá riêng.
+- Không gỡ datapack `trancao`: trần xây y 1023 của 1.6.0 vẫn giữ.
+- Công tắc nằm trong thế giới: thứ đang bật giữ nguyên qua lần lên bản.
+- Nhật ký 1.6.0 ghi 117.457 dòng Java vì đếm trước lần gộp cuối của bản ấy; số 117.529 ở bảng trên là của bản 1.6.0 đã chốt.
+
+---
 
 ## v1.6.0 · 2026-12-29
 

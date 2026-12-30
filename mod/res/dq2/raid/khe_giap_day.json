@@ -1,0 +1,14 @@
+{
+ "ma": "khe_giap_day",
+ "ten": "Giáp Dày",
+ "kieu": "khe",
+ "mo_ta": "Đòn cận chiến lúc đứng đất bị cản gần một nửa. Nhảy lên rồi bổ xuống mới ăn đủ, hoặc dùng tên và chiêu. Lợi: đầu mỗi đợt được Nhảy Cao 90 giây.",
+ "so": {
+  "he": 0.55
+ },
+ "loi": {
+  "phuoc": "jump_boost",
+  "giay": 90,
+  "cap": 0
+ }
+}

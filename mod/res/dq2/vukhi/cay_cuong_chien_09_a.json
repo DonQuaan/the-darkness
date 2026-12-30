@@ -1,0 +1,18 @@
+{
+ "ma": "cay_cuong_chien_09_a",
+ "ten": "Rìu Chiến Tinh Hoả",
+ "loai": "cay",
+ "vai": "cuong_chien",
+ "bac": 9,
+ "nhanh": "a",
+ "he": "huyet",
+ "nen": "netherite_axe",
+ "hinh": "runeforged:ruby_axe",
+ "danh": 29.2,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "cuong_mau", "so": {"he": 0.649}}, {"ma": "hut_mau", "so": {"phan": 0.081, "tran": 2.841}}],
+ "mo_ta": ["Rìu ruby lấp lánh như giọt máu đọng, chém đâu máu chảy theo đó.", "Mỗi nhát hút lại một ít máu, bù đắp cho những lúc bị thương."],
+ "nguon": {"lo_ren": "cay_cuong_chien_08_a"}
+}

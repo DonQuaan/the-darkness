@@ -1,0 +1,40 @@
+{
+ "ma": "o12_3",
+ "ten": "Đồi Đá Rỗng Ruột",
+ "mat_bang": "o12",
+ "bien_the": 3,
+ "vung": "phe_tich",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "doi_sup",
+  "nhanh": 4,
+  "tang": 2,
+  "gian": "gay",
+  "cao": 15
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_phe_tich_rut_gach",
+  "q_phe_tich_linh_khien_muc",
+  "q_phe_tich_chon_cua",
+  "q_phe_tich_hu_nhot"
+ ],
+ "viec": "Trụ qua ba lượt quái ùa ra từ các ngách hầm, lượt cuối có con đầu đàn; dọn sạch thì ba ngày game sau chúng mới tụ lại.",
+ "su": "Bánh ròng rọc lăn từ đỉnh đồi xuống đáy hố sụt và nằm yên ở đó. Trong núi, mấy ngọn đèn treo vẫn cháy dọc đường ray, như còn đợi ca sau đi vào.",
+ "moc": {
+  "be": [
+   [20, 1, 17],
+   [6, 1, 16],
+   [32, 2, 18]
+  ],
+  "ruong": [
+   [5, 1, 17],
+   [18, 1, 4],
+   [32, 2, 16]
+  ],
+  "cua": [
+   [20, 1, 36]
+  ]
+ },
+ "kich_thuoc": [43, 31, 37]
+}

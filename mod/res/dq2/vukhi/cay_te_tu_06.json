@@ -1,0 +1,18 @@
+{
+ "ma": "cay_te_tu_06",
+ "ten": "Đèn Thề Hoả Ấn",
+ "loai": "cay",
+ "vai": "te_tu",
+ "bac": 6,
+ "nhanh": "",
+ "he": "quang",
+ "nen": "echo_shard",
+ "hinh": "arcananovum:feasting_charm",
+ "danh": 16.8,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "soi_sang", "so": {"he": 0.243, "lau": 127}}],
+ "mo_ta": ["Bùa hình ấn lửa, ánh sáng mềm như bữa cơm chung. Soi trúng con nào, cả đội đánh nó đau hơn."],
+ "nguon": {"lo_ren": "cay_te_tu_05"}
+}

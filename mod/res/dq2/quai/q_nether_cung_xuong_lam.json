@@ -1,0 +1,18 @@
+{
+ "ma": "q_nether_cung_xuong_lam",
+ "ten": "Cung Xương Lửa Lam",
+ "loai": "thu_dich",
+ "vung": "nether",
+ "he": "tro",
+ "than": "skeleton",
+ "chi_so": {"mau": 34, "danh": 6, "danh_phep": false, "toc": 1.04, "co": 1.06},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 5, "den": 12}}, {"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.02}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "3F6FBF"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "2F55A0"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Xương Lam", "Lông Tên Cháy"],
+ "y_tuong": "Nó đứng bắn trên sườn xương khổng lồ, phải men theo các đoạn xương che thân mà áp sát giữa hai loạt tên.",
+ "diem_yeu": "Nó chỉ canh quanh một chỗ, nên vòng ra sau các đoạn xương là người chơi thoát khỏi tầm tên.",
+ "noi_gap": "Thung lũng linh hồn, trên các bộ xương hoá thạch."
+}

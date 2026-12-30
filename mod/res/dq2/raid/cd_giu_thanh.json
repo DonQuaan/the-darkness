@@ -1,0 +1,8 @@
+{
+ "ma": "cd_giu_thanh",
+ "ten": "Giữ Thành",
+ "kieu": "chien_dich",
+ "mo_ta": "Lõi đặt giữa sân, quái kéo tới gặm nó trước rồi mới tính tới bạn. Đừng đuổi theo từng con ra tận cửa: đứng gần lõi, chặn đường, và đứng sát lõi lúc vắng quái để vá lại.",
+ "luat": "Giữ lõi còn nguyên tới hết giờ là bầy rút, không cần hạ hết quái.",
+ "so": {"mau": 120, "mau_them": 40, "giay": 100, "gam": 1.2, "gam_tran": 5, "gam_tran_them": 2, "tam_gam": 3.5, "va": 1.5, "tam_va": 3, "hoi": 0.35, "hong": 3, "phat": 1.12}
+}

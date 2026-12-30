@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hiep_si_09_b",
+ "ten": "Đại Đao Tinh Hoả",
+ "loai": "cay",
+ "vai": "hiep_si",
+ "bac": 9,
+ "nhanh": "b",
+ "he": "loi",
+ "nen": "netherite_sword",
+ "hinh": "runeforged:lapis_lazuli_sword",
+ "danh": 26.5,
+ "toc": 1.1,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "the_thu", "so": {"cua": 14, "he": 1.843, "hoi": 93}}, {"ma": "dau_an", "so": {"chong": 5, "he": 1.582}}],
+ "mo_ta": ["Đại đao lapis xanh thẫm, nhìn lên thấy cả bầu trời rơi xuống.", "Dấu nào cũng phải được gom đủ rồi mới chém, không vội được."],
+ "nguon": {"lo_ren": "cay_hiep_si_08_b"}
+}

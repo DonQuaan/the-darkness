@@ -1,0 +1,40 @@
+{
+ "ma": "d09_4",
+ "ten": "Nhà Nguyện Cát Lấp",
+ "mat_bang": "d09",
+ "bien_the": 4,
+ "vung": "sa_mac",
+ "kieu": "bia",
+ "tham_so": {
+  "so_do": "chu_l",
+  "do_chim": 6,
+  "so_gian": 6,
+  "thap": 1,
+  "cao_thap": 15,
+  "rong": 4,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_sa_mac_doc_bia",
+  "q_sa_mac_vong_khat",
+  "q_sa_mac_xac_cong_muoi"
+ ],
+ "viec": "Xuống tầng chìm, tìm và đọc đủ hai tấm bia, một ở góc chữ L và một ở cuối gian đông, để biết chuyện người giữ chuông.",
+ "su": "Bình nước của người giữ chuông đặt cạnh bậc thang, cạn đến đáy. Trên dây chuông còn buộc một mảnh khăn, như thể ai đó định kéo thêm một lần cuối.",
+ "moc": {
+  "ruong": [
+   [4, 1, 10],
+   [34, 18, 9]
+  ],
+  "cua": [
+   [7, 7, 34]
+  ],
+  "bia": [
+   [5, 1, 5],
+   [27, 1, 8]
+  ]
+ },
+ "kich_thuoc": [37, 24, 35],
+ "chim": 6
+}

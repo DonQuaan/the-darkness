@@ -1,0 +1,18 @@
+{
+ "ma": "q_long_dat_phu_da_phien",
+ "ten": "Phu Đá Phiến",
+ "loai": "thu_dich",
+ "vung": "long_dat",
+ "he": "gai",
+ "than": "husk",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": false, "toc": 1.11, "co": 0.98},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.3, "goc": 70}}, {"ma": "lao_toi", "so": {"tam": 10, "luc": 1.1, "nhip": 100}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "9A7B4F"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "8C7A52"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Phiến Giáp Đá"],
+ "y_tuong": "Nó đứng chắn trước với lớp giáp phiến đá, đánh từ phía trước chỉ còn một phần sát thương; khi nó khựng lại để lao tới, bước sang hai bên là nó trượt.",
+ "diem_yeu": "Đánh từ hai bên hoặc phía sau thì giáp không chắn.",
+ "noi_gap": "Hành lang hầm mỏ bỏ hoang dưới tầng đá phiến."
+}

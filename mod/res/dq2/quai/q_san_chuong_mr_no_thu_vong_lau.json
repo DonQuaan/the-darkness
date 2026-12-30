@@ -1,0 +1,18 @@
+{
+ "ma": "q_san_chuong_mr_no_thu_vong_lau",
+ "ten": "Nỏ Thủ Vọng Lâu",
+ "loai": "thu_dich",
+ "vung": "san_chuong",
+ "he": "loi",
+ "than": "pillager",
+ "chi_so": {"mau": 28, "danh": 5, "danh_phep": false, "toc": 1.0, "co": 1.0},
+ "net": [{"ma": "nem_vat", "so": {"tam": 18, "st": 6, "nhip": 90}}, {"ma": "giu_khoang_cach", "so": {"tu": 8, "den": 16}}],
+ "mac": {"HEAD": {"mon": "blue_banner"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Đạn Đất Nung", "Ống Ngắm Đồng"],
+ "y_tuong": "Hắn vừa bắn nỏ vừa quăng đạn toé điện vòng xuống đúng chỗ bạn đứng. Nấp cột tiến dần, thấy vòng hạt dưới chân thì bước ra. Lại gần hắn sẽ nhảy lùi, nên ép hắn vào góc tường rồi mới chém.",
+ "diem_yeu": "Đạn đụng vật chắn là vỡ giữa đường. Vào sát trong ba bước thì hắn hết ném được.",
+ "noi_gap": "Rìa sân, gần chân các vọng lâu."
+}

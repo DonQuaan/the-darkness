@@ -1,0 +1,22 @@
+{
+ "ma": "q_nui_bang_hiep_si_ngu_bang",
+ "ten": "Kỵ Sĩ Ngủ Đông",
+ "loai": "tinh_anh",
+ "vung": "nui_bang",
+ "he": "suong",
+ "than": "wither_skeleton",
+ "chi_so": {"mau": 84, "danh": 11, "danh_phep": false, "toc": 1.18, "co": 1.25},
+ "net": [
+  {"ma": "canh_giu", "so": {"ban_kinh": 10, "hoi": 0.03}},
+  {"ma": "keo_gan", "so": {"tam": 12, "luc": 1.0, "nhip": 160}},
+  {"ma": "yeu_lung", "so": {"chiu": 0.1, "lung": 2.0}}
+ ],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "9FB8C8"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "8FA6B8"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Ấn Kỵ Sĩ Cổ", "Thép Đông Giá"],
+ "y_tuong": "Nó đứng canh một chỗ và kéo người đứng xa về bằng xích. Đánh từ phía trước gần như không xước, nên người chơi phải vòng ra sau lưng để gây đau.",
+ "diem_yeu": "Đứng đối mặt mà đánh là mất thời gian, hãy vòng ra sau lưng ngay sau cú kéo của xích.",
+ "noi_gap": "Điện thờ chôn trong lòng hang băng sâu, chỉ có một con canh mỗi điện."
+}

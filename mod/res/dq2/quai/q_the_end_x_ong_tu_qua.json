@@ -1,0 +1,18 @@
+{
+ "ma": "q_the_end_x_ong_tu_qua",
+ "ten": "Ong Nhụy Tử Quả",
+ "loai": "trung_lap",
+ "vung": "the_end",
+ "he": "gai",
+ "than": "bee",
+ "chi_so": {"mau": 20, "danh": 4, "danh_phep": false, "toc": 1.0, "co": 1.1},
+ "net": [{"ma": "goi_bay", "so": {"so": 3, "nhip": 400, "mau": 0.6}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Phấn Tử Quả"],
+ "y_tuong": "Để yên thì nó chỉ lo hút nhụy, đã lỡ gây sự thì phải dứt điểm thật nhanh kẻo máu vừa vơi là nó gọi cả đàn.",
+ "diem_yeu": "Máu rất ít, một hai đòn mạnh là gục trước khi kịp gọi thêm nhiều.",
+ "noi_gap": "Tán cây tử quả ở đảo ngoài."
+}

@@ -1,0 +1,14 @@
+{
+ "ma": "cuoc_dao_rong",
+ "ten": "Cuốc Đào Rộng",
+ "loai": "congcu",
+ "bac": 1,
+ "he": "tro",
+ "nen": "wooden_pickaxe",
+ "hinh": "",
+ "toc_dao": 5,
+ "ben": 400,
+ "dong": [{"ma": "dao_rong", "so": {}}],
+ "mo_ta": ["Đào một ô thì vỡ cả mặt vuông quanh ô đó; ngồi thì chỉ đào đúng một ô.", "Cuốc gỗ đào chậm, hợp dọn nền nhà và đào hầm nhỏ buổi đầu."],
+ "nguon": {"lo_ren": ""}
+}

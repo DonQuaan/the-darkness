@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thiet_ve_06",
+ "ten": "Búa Tay Hoả Ấn",
+ "loai": "cay",
+ "vai": "thiet_ve",
+ "bac": 6,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "mace",
+ "hinh": "weaponsexpanded:diamond_hammer",
+ "danh": 28.8,
+ "toc": 0.7,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "hat_tung", "so": {"luc": 0.83, "moi": 6}}],
+ "mo_ta": ["Búa kim cương khắc ấn lửa, đập xuống là mặt đất rung.", "Hất tung kẻ địch rồi lùi một bước để đồng đội vào thay."],
+ "nguon": {"lo_ren": "cay_thiet_ve_05"}
+}

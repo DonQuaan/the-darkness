@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thuong_ky_08_b",
+ "ten": "Kích Lửa Cổ",
+ "loai": "cay",
+ "vai": "thuong_ky",
+ "bac": 8,
+ "nhanh": "b",
+ "he": "trieu",
+ "nen": "netherite_spear",
+ "hinh": "weaponsexpanded:diamond_halberd",
+ "danh": 21.4,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "lao_chem", "so": {"xa": 6.841, "he": 1.282, "hoi": 149}}, {"ma": "pha_giap", "so": {"he": 0.327}}],
+ "mo_ta": ["Kích lửa cổ có lưỡi rộng, bổ xuống là đất nứt, kẻ thù phải co người lại."],
+ "nguon": {"lo_ren": "cay_thuong_ky_07_b"}
+}

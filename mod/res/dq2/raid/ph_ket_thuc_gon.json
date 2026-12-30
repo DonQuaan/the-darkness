@@ -1,0 +1,13 @@
+{
+ "ma": "ph_ket_thuc_gon",
+ "ten": "Kết Thúc Gọn",
+ "kieu": "phuoc",
+ "loai": "muc_tieu",
+ "luat": "dut_diem",
+ "mo_ta": "Quái còn dưới 30 % máu đau thêm 35 %, quái đầy máu thì đòn yếu 10 %. Dọn con sắp chết trước.",
+ "so": {
+  "nguong": 0.3,
+  "gay": 1.35,
+  "day": 0.9
+ }
+}

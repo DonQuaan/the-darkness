@@ -1,0 +1,140 @@
+{
+ "ma": "nether_dung_linh_thien_bien",
+ "ten": "Dung Linh Thiên Biến",
+ "danh_hieu": "Khối Lửa Chưa Chọn Được Hình",
+ "hang": "A",
+ "vung": "nether",
+ "he": "tro",
+ "than": "zoglin",
+ "kieu": "BO",
+ "chi_so": {"mau": 2490, "giap": 11, "chem": 10, "chem_phep": false, "toc_do": 0.26, "co": 3.6, "so_gd": 3, "nghi": 46},
+ "nhip": "doi_pha",
+ "rgb": "FF9326",
+ "thanh": "RED",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "magma_block", "lech": 2.6, "cao": 0.4, "co": 1.3},
+  {"khoi": "blackstone", "lech": 2.6, "cao": -1.2, "co": 1.5},
+  {"khoi": "shroomlight", "lech": 2.6, "cao": -2.8, "co": 1.0},
+  {"khoi": "magma_block", "lech": 2.6, "cao": 0.4, "co": 1.3},
+  {"khoi": "blackstone", "lech": 2.6, "cao": -1.2, "co": 1.5},
+  {"khoi": "gilded_blackstone", "lech": 2.6, "cao": -2.8, "co": 1.2}
+ ],
+ "chieu": [
+  {
+   "ten": "Nảy Ba",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"tam": 13, "toc": 0.55, "so": 3, "cach": 22},
+   "dau_hieu": "đống khối bẹp xuống sát đất, ruột sáng loé, ba vành sóng nảy ra nối nhau"
+  },
+  {
+   "ten": "Ba Nhịp Húc",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"lan": 3, "dai": 22, "rong": 2.5, "toc": 1.2},
+   "dau_hieu": "cả khối chúi thấp như con heo nanh dài, dải đỏ kẻ trước mũi, lao ba lượt liền"
+  },
+  {
+   "ten": "Vỗ Đất",
+   "modun": "doi_o",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"o": 3, "dot": 2, "sang": 0.35},
+   "bao": 40,
+   "dau_hieu": "sàn quanh chân người kẻ thành lưới ô: ô xanh là kẽ ngón, ô viền đỏ sắp bị vỗ xuống"
+  },
+  {
+   "ten": "Văng Mảnh, Thu Mảnh",
+   "ghep": ["ban_loat", "song_khep"],
+   "cach_tick": 54,
+   "chu_ky": true,
+   "gd": 1,
+   "di": false,
+   "st": 8,
+   "dau_hieu": "mảnh nham văng xoè quạt ra trước, rồi một vành mảnh dựng ở rìa sân và lăn ngược về giữa"
+  },
+  {
+   "ten": "Chọn Hình",
+   "modun": "khien_phan",
+   "gd": 1,
+   "di": false,
+   "st": 8,
+   "so": {"lau": 60, "phan": 0.5},
+   "bao": 40,
+   "dau_hieu": "các khối tách ra dựng vỏ kính đỏ quanh thân, ruột ngân cao dần như đang đếm đòn: đánh vào là ăn lại"
+  },
+  {
+   "ten": "Lặn Nham",
+   "modun": "lan_troi",
+   "gd": 2,
+   "di": false,
+   "st": 13,
+   "so": {"lan": 3, "ban_kinh": 3.5, "dan": 40},
+   "dau_hieu": "con rắn khối chúi đầu xuống nền, vệt nứt đỏ chạy đuổi theo chân người rồi khoá thành vòng"
+  },
+  {
+   "ten": "Cuộn Sân",
+   "modun": "song_khep",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"tam": 22, "toc": 0.45},
+   "bao": 40,
+   "dau_hieu": "thân rắn khép thành vòng quanh rìa sân, vảy sáng chạy dọc rồi siết dần vào giữa"
+  },
+  {
+   "ten": "Nắm Lấy",
+   "modun": "day_troi",
+   "gd": 2,
+   "di": false,
+   "st": 7,
+   "so": {"so": 1, "mau": 5, "lau": 110},
+   "bao": 40,
+   "dau_hieu": "năm ngón nham khép thành vòng xích dưới chân một người, chém đứt mới đi tiếp được"
+  },
+  {
+   "ten": "Quá Nhiều Hình",
+   "ghep": ["lan_troi", "doi_o"],
+   "cach_tick": 40,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 14,
+   "dau_hieu": "thân vừa lặn xuống đuổi theo chân người thì sàn đã kẻ ô, chỉ ô xanh là yên"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "khac_he",
+   "so": {"st": 0.035, "han": 280, "choang": 100},
+   "loi": "Khi nó khoác áo sáng, đánh bằng món hệ Triều, không có thì nhảy chém bằng món không hệ cho áo vỡ."
+  }
+ ],
+ "luat_san": [{"ma": "o_co", "so": {"o": 4, "nhip": 300}}],
+ "loi": {
+  "ra_mat": [
+   "Chúng ta chưa có hình. Hình của ngươi dùng tạm cũng được.",
+   "Sáu mươi tư khối đang nhìn các ngươi. Chưa khối nào thấy đáng giữ.",
+   "Cứ đánh đi. Có lúc chúng ta trả lại cho ngươi.",
+   "Đập được khối nào thì đập. Chúng ta đếm. Không vội."
+  ],
+  "doi_pha": [
+   "Heo chán rồi. Giờ chúng ta có thân dài, chui được xuống nền.",
+   "Đứng đâu cũng được. Đất dưới chân ngươi là của chúng ta.",
+   "Heo, rắn, bàn tay. Chúng ta không cần chọn nữa.",
+   "Không hình nào đủ. Vậy mặc tất cả một lúc."
+  ],
+  "thua": ["Hình cuối này ta tự chọn. Không mượn của ai.", "Tắt thì tắt. Ngươi vẫn chỉ có một hình."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Hòn Nham Vô Hình",
+ "y_tuong": "Sáu mươi tư khối nham chưa chọn được hình nên mượn lần lượt khối nảy, heo húc, rắn lặn và bàn tay vỗ, mỗi hình một lối né. Lúc nó đếm đòn phải dừng tay, lúc nó khoác áo sáng phải đổi sang đòn hệ Triều hoặc nhảy chém cho áo vỡ.",
+ "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì một đống nham bên bờ biển lửa tự xếp lại thành hình",
+ "meo": "Nó dựng vỏ kính thì dừng tay, nó khoác áo sáng thì đổi sang món hệ Triều, không có thì cầm món không hệ mà nhảy chém."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_de_gam_reu",
+ "ten": "Dê Gặm Rêu",
+ "loai": "trung_lap",
+ "vung": "phe_tich",
+ "he": "gai",
+ "than": "goat",
+ "chi_so": {"mau": 33, "danh": 6, "danh_phep": true, "toc": 1.04, "co": 1.14},
+ "net": [{"ma": "day_lui", "so": {"luc": 1.2, "nhip": 100}}, {"ma": "lao_toi", "so": {"tam": 10, "luc": 1.2, "nhip": 120}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Sữa Rêu", "Sừng Mẻ"],
+ "y_tuong": "Để yên thì nó gặm rêu trên tường đổ. Chọc vào thì nó khựng lại lấy đà rồi lao tới húc, đẩy bạn lùi xa và có thể đẩy khỏi chỗ cao.",
+ "diem_yeu": "Sau cú lao nó đứng trơ một nhịp, đánh vào lúc đó.",
+ "noi_gap": "Tường đổ phủ rêu trong phế tích"
+}

@@ -1,0 +1,23 @@
+{
+ "ma": "de_vung",
+ "ten": "để lại vũng",
+ "lop": "dq2quai.NetDeVung",
+ "so": {
+  "ban_kinh": {
+   "mac": 2.0,
+   "tu": 1.5,
+   "den": 3.0
+  },
+  "st": {
+   "mac": 2.0,
+   "tu": 1.0,
+   "den": 4.0
+  },
+  "lau": {
+   "mac": 80.0,
+   "tu": 40.0,
+   "den": 120.0
+  }
+ },
+ "mo_ta": "Đi qua để lại vũng hại theo hệ."
+}

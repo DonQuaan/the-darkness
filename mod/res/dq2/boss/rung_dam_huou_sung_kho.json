@@ -1,0 +1,76 @@
+{
+ "ma": "rung_dam_huou_sung_kho",
+ "ten": "Hươu Sừng Khô",
+ "danh_hieu": "Vó Không Dừng",
+ "hang": "B",
+ "vung": "rung_dam",
+ "he": "gai",
+ "than": "skeleton_horse",
+ "kieu": "BO",
+ "chi_so": {"mau": 970, "giap": 8, "chem": 6.5, "chem_phep": true, "toc_do": 0.31, "co": 1.8, "so_gd": 2, "nghi": 40},
+ "nhip": "du_kich",
+ "rgb": "A1887F",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "dead_bush", "lech": 0.75, "cao": 0.55, "co": 0.9},
+  {"khoi": "stripped_oak_wood", "lech": 0.55, "cao": 0.4, "co": 0.24},
+  {"khoi": "dead_bush", "lech": 0.75, "cao": 0.55, "co": 0.9},
+  {"khoi": "bell", "lech": 0.9, "cao": 0.2, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Lao Rẽ Trảng",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"nhat": 1, "cua": 9},
+   "dau_hieu": "nó cào móng hai lần, đầu nghiêng về bên sừng nặng"
+  },
+  {
+   "ten": "Gai Mọc Theo Vó",
+   "modun": "song_khep",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"tam": 15, "toc": 0.6},
+   "dau_hieu": "vòng cỏ quanh trảng ngả nâu, giòn tan rồi dồn vào giữa"
+  },
+  {"ten": "Rũ Sừng", "modun": "day_troi", "gd": 1, "di": false, "st": 5, "so": {"so": 1, "mau": 3, "lau": 50}, "dau_hieu": "nó dừng, lắc đầu từ chậm tới nhanh"},
+  {
+   "ten": "Cành Khô Rơi",
+   "modun": "ban_loat",
+   "gd": 2,
+   "di": true,
+   "st": 6.5,
+   "so": {"so": 5, "toc": 1.15, "dot": 3, "xoe": 70},
+   "dau_hieu": "cành nhỏ trên sừng gãy lách tách"
+  },
+  {
+   "ten": "Gọi Bóng Cây",
+   "modun": "dan_duoi",
+   "gd": 2,
+   "di": true,
+   "st": 6.5,
+   "so": {"so": 3, "toc": 0.42, "song": 90},
+   "dau_hieu": "mọi thân cây quanh trảng ngả về một phía"
+  }
+ ],
+ "cach_pha": [{"ma": "can_du", "so": {"so": 2, "giu": 30, "choang": 70}, "loi": "Hai vòng sáng là hai đầu sừng: đè cả hai cùng lúc (một mình thì đẩy đe đá vào), nó sẽ gục đầu!"}],
+ "luat_san": [{"ma": "cay_hoi", "so": {"so": 3, "hoi": 0.5}}],
+ "loi": {
+  "ra_mat": [
+   "(Tiếng cành khô va nhau, và cả trảng cỏ nín thở.)",
+   "(Sương sớm tách đôi. Một bộ xương hươu bước qua vòng nấm mà không làm gãy cây nào.)",
+   "(Nó cúi đầu, đặt hai nhánh sừng ngang tầm ngực ngươi như đặt một chiếc cân.)"
+  ],
+  "doi_pha": ["(Sừng rụng một nhánh, hai nhánh khác đâm ra ngay chỗ ấy. Vó bắt đầu không chạm đất.)"],
+  "thua": ["(Từ gốc sừng gãy, một mầm lá non bật ra.)", "(Nó quỳ xuống giữa vòng nấm, lần đầu tiên chịu đứng yên.)"]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Gạc Khô Ngàn Tuổi",
+ "y_tuong": "Cặp sừng như hai cây khô nặng trĩu, lệch bên nào thì đầu nghiêng bên ấy. Người chơi đè cùng lúc hai vòng sáng ứng với hai đầu sừng, nặng đều cả hai thì nó không ngẩng đầu lên nổi.",
+ "noi_gap": "Sân boss vùng Rừng Đầm trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Chia người ra đứng hai vòng sáng cùng lúc; đi một mình thì đẩy đe đá vào một vòng rồi đứng vòng còn lại."
+}

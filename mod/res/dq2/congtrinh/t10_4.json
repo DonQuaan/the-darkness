@@ -1,0 +1,37 @@
+{
+ "ma": "t10_4",
+ "ten": "Bến Cọc Gãy Khúc",
+ "mat_bang": "t10",
+ "bien_the": 4,
+ "vung": "bai_trieu",
+ "kieu": "o_quai",
+ "tham_so": {
+  "so_do": "zic",
+  "so_san": 5,
+  "chenh_cao": 6
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_bai_trieu_cam_coc",
+  "q_bai_trieu_giap_ha",
+  "q_bai_trieu_ganh_trieu",
+  "q_bai_trieu_thu_pha_cong"
+ ],
+ "viec": "Dẹp ba lượt quái trên các bệ cọc, lượt cuối có tinh anh; cầu ván hẹp phía nam là đường tắt khi cần lùi.",
+ "su": "Lưới còn phơi trên lan can, mắt lưới vá bằng tóc dây xanh. Trong chòi có đôi ủng khô, mũi quay về phía biển.",
+ "moc": {
+  "be": [
+   [3, 9, 19],
+   [19, 6, 19],
+   [19, 11, 3]
+  ],
+  "ruong": [
+   [37, 8, 1],
+   [17, 11, 1]
+  ],
+  "cua": [
+   [3, 1, 42]
+  ]
+ },
+ "kich_thuoc": [39, 28, 44]
+}

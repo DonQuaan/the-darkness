@@ -1,0 +1,10 @@
+{
+ "ma": "qn_tro_canh",
+ "ten": "Bao Tro Canh",
+ "kieu": "quan_nhu",
+ "nhom": "nguyen_lieu",
+ "bieu_tuong": "minecraft:gunpowder",
+ "mo_ta": "20 Tro Canh cho lò rèn. Còn thiếu một ít là đủ một lần rèn thì đổi ở đây, khỏi đi săn lẻ cả buổi.",
+ "so": {"gia": 30, "tran_ngay": 3},
+ "nhan": {"nl:tro_canh": 20}
+}

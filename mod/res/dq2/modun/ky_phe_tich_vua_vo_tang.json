@@ -1,0 +1,47 @@
+{
+ "ma": "ky_phe_tich_vua_vo_tang",
+ "ten": "Huyệt Đúng Tên",
+ "lop": "dqboss.MdKyPheTichVuaVoTang",
+ "rieng": "phe_tich_vua_vo_tang",
+ "ne": "dụ boss xuống huyệt",
+ "vai": "st",
+ "kieu": [
+  "BO"
+ ],
+ "bao": 36,
+ "st": 13.0,
+ "phep": false,
+ "so": {
+  "so": {
+   "mac": 4.0,
+   "tu": 3.0,
+   "den": 4.0
+  },
+  "nhip": {
+   "mac": 52.0,
+   "tu": 52.0,
+   "den": 53.0
+  },
+  "tam_no": {
+   "mac": 3.4,
+   "tu": 3.0,
+   "den": 4.0
+  },
+  "toc": {
+   "mac": 0.18,
+   "tu": 0.17,
+   "den": 0.2
+  },
+  "nhat": {
+   "mac": 2.0,
+   "tu": 2.0,
+   "den": 3.0
+  },
+  "mau_boss": {
+   "mac": 0.025,
+   "tu": 0.015,
+   "den": 0.035
+  }
+ },
+ "mo_ta": "Bốn huyệt mọc quanh boss, chỉ một huyệt là của nó. Hai mảnh bia tả màu lửa và màu đá của huyệt đúng. Đào mở huyệt ấy rồi dụ boss bước vào thì nó bị chôn; đào nhầm thì huyệt nổ. Hết giờ chưa chôn được, mọi huyệt cùng vỡ."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_cuong_chien_04",
+ "ten": "Rìu Chặt Đuốc Canh",
+ "loai": "cay",
+ "vai": "cuong_chien",
+ "bac": 4,
+ "nhanh": "",
+ "he": "huyet",
+ "nen": "diamond_axe",
+ "hinh": "vikingarmorweapons:viking_battle_axe",
+ "danh": 16.0,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "cuong_mau", "so": {"he": 0.501}}],
+ "mo_ta": ["Rìu chiến của người Bắc, nặng và lạnh như băng.", "Càng gần chết càng đau tay địch, hãy biết lúc nào thì rút."],
+ "nguon": {"lo_ren": "cay_cuong_chien_03"}
+}

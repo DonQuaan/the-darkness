@@ -425,7 +425,7 @@ final class TuKiem {
 	private static void khoaTrong(byte[] lop, Set<String> ra) {
 		var cm = ClassFile.of().parse(lop);
 		String ten = cm.thisClass().asInternalName();
-		if (ten.equals("dqchung/CongTac") || ten.substring(ten.lastIndexOf('/') + 1).startsWith("TuKiem")) return; // bài thử dùng khoá giả
+		if (ten.equals("dqchung/CongTac") || ten.equals("dq2nen/Bat") || ten.substring(ten.lastIndexOf('/') + 1).startsWith("TuKiem")) return; // bài thử dùng khoá giả
 		for (var pt : cm.methods()) pt.code().ifPresent(ma -> {
 			String chuoi = null;
 			for (var x : ma) {

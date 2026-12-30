@@ -1,0 +1,18 @@
+{
+ "ma": "cay_trong_tran_10_a",
+ "ten": "Khúc Khải Hoàn Nhật Thực",
+ "loai": "cay",
+ "vai": "trong_tran",
+ "bac": 10,
+ "nhanh": "a",
+ "he": "quang",
+ "nen": "goat_horn",
+ "hinh": "xercamusic:violin",
+ "danh": 27.7,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dung_nhip", "so": {"nhip": 17, "cua": 5, "cong": 0.152, "toi_da": 6}}, {"ma": "nap_song", "so": {"can": 8, "he": 1.855, "dai": 11.273, "hoi": 41}}],
+ "mo_ta": ["Vĩ cầm kéo khúc giữa lúc bóng tối che ngày. Tiếng đàn chỉ dứt khi nhịp đứt."],
+ "nguon": {"lo_ren": "cay_trong_tran_09_a"}
+}

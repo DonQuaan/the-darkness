@@ -1,0 +1,41 @@
+{
+ "ma": "d05_1",
+ "ten": "Đầu Tướng Canh Đèo",
+ "mat_bang": "d05",
+ "bien_the": 1,
+ "vung": "nui_bang",
+ "kieu": "di_tich",
+ "tham_so": {
+  "huong": "dung",
+  "con": "nguyen",
+  "mu": "khien",
+  "chim": 3,
+  "a": 10,
+  "b": 13,
+  "c": 10
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nui_bang_cong_thap",
+  "q_nui_bang_hiep_si_ngu_bang",
+  "q_nui_bang_soi_dong_tuyet"
+ ],
+ "viec": "Thắp bốn ngọn đèn trong lòng tượng theo đúng thứ tự, mở đầu bằng ngọn được gọi tên. Ngọn nào cháy đúng sẽ chỉ đường tới ngọn kế, thắp sai thì đèn tắt hết.",
+ "su": "Bốn cái đèn đá còn nằm trong sọ tượng, bấc đã cứng vì tuyết. Cạnh một cái có găng tay ai đó bỏ lại, ngón trỏ còn chỉ sang chiếc đèn bên cạnh.",
+ "moc": {
+  "be": [
+   [10, 1, 9],
+   [14, 1, 14],
+   [10, 1, 13],
+   [14, 1, 9]
+  ],
+  "ruong": [
+   [12, 1, 10],
+   [10, 1, 11]
+  ],
+  "cua": [
+   [12, 1, 26]
+  ]
+ },
+ "kich_thuoc": [25, 36, 27]
+}

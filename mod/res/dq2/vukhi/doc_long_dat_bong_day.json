@@ -1,0 +1,18 @@
+{
+ "ma": "doc_long_dat_bong_day",
+ "ten": "Mảnh Gương Đáy Vực",
+ "loai": "doc",
+ "vai": "anh_sat",
+ "bac": 8,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "diamond_sword",
+ "hinh": "",
+ "danh": 13.5,
+ "toc": 1.9,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "goi_bong", "so": {"lau": 160, "he": 0.4, "hoi": 560}}, {"ma": "dam_lung", "so": {"he": 0.5}}],
+ "mo_ta": ["Chuột phải gọi bóng ra đánh cùng bạn trong một lúc.", "Lựa lúc nó quay đi mà đâm sau lưng, nhát ấy đau hơn hẳn."],
+ "nguon": {"boss": "long_dat_bong_day"}
+}

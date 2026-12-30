@@ -1,0 +1,22 @@
+{
+ "ma": "q_rung_dam_chua_dam_lay",
+ "ten": "Chúa Đầm Ngậm Sấm",
+ "loai": "tinh_anh",
+ "vung": "rung_dam",
+ "he": "loi",
+ "than": "hoglin",
+ "chi_so": {"mau": 91, "danh": 9, "danh_phep": false, "toc": 1.18, "co": 1.33},
+ "net": [
+  {"ma": "manh_mua", "so": {"gay": 0.4, "hoi": 0.01}},
+  {"ma": "de_vung", "so": {"ban_kinh": 2, "st": 2, "lau": 80}},
+  {"ma": "nhay_cao", "so": {"luc": 0.8, "nhip": 100, "ban_kinh": 2.5}}
+ ],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Nanh Sấm", "Da Bùn Dày"],
+ "y_tuong": "Trời mưa nó hồi máu và đánh mạnh, đi tới đâu để lại vũng hại hệ lôi tới đó. Tránh vũng, bước khỏi vòng đỏ khi nó giậm, và đợi trời tạnh mà đánh.",
+ "diem_yeu": "Trời tạnh thì nó không còn hồi máu, nên đánh lúc ấy.",
+ "noi_gap": "Giữa đầm lầy lớn, chỉ khi có mưa dông."
+}

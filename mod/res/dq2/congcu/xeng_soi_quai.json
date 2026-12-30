@@ -1,0 +1,14 @@
+{
+ "ma": "xeng_soi_quai",
+ "ten": "Xẻng Soi Quái",
+ "loai": "congcu",
+ "bac": 5,
+ "he": "gai",
+ "nen": "iron_shovel",
+ "hinh": "",
+ "toc_dao": 9,
+ "ben": 1300,
+ "dong": [{"ma": "soi_quai", "so": {}}],
+ "mo_ta": ["Chuột phải vào khoảng trống để quái quanh mình sáng viền, thấy được cả sau tường."],
+ "nguon": {"congtrinh": "o05"}
+}

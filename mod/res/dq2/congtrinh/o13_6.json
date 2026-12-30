@@ -1,0 +1,41 @@
+{
+ "ma": "o13_6",
+ "ten": "Đền Đôi Tro Đỏ",
+ "mat_bang": "o13",
+ "bien_the": 6,
+ "vung": "nether",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "doi_dinh",
+  "so_bac": 6,
+  "cao_bac": 3,
+  "dinh": "nhon",
+  "ban_kinh": 12,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_nether_giap_si_nung",
+  "q_nether_linh_canh_tro",
+  "q_nether_cung_xuong_lam",
+  "q_nether_lon_an_nam"
+ ],
+ "viec": "Đánh lui ba lượt quái quanh hai ngọn đền; lên cầu để giữ thế cao, lượt cuối có con tinh anh.",
+ "su": "Cây cầu nối hai đền chỉ sang được một chiều: điện trên của đền cao không có cửa nào khác. Người ở đó đã giữ chìa khoá bên mình và không quay xuống đền thấp nữa.",
+ "moc": {
+  "be": [
+   [38, 10, 8],
+   [35, 1, 33],
+   [12, 1, 30]
+  ],
+  "ruong": [
+   [8, 1, 34],
+   [9, 10, 33],
+   [38, 1, 8]
+  ],
+  "cua": [
+   [35, 1, 41]
+  ]
+ },
+ "kich_thuoc": [47, 22, 43]
+}

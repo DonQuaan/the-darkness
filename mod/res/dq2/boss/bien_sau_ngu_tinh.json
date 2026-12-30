@@ -1,0 +1,117 @@
+{
+ "ma": "bien_sau_ngu_tinh",
+ "ten": "Ngư Tinh",
+ "danh_hieu": "Kẻ Nuốt Đường Chân Trời",
+ "hang": "A",
+ "vung": "bien_sau",
+ "he": "huyet",
+ "than": "dolphin",
+ "kieu": "BOI",
+ "chi_so": {"mau": 2420, "giap": 14, "chem": 12, "chem_phep": false, "toc_do": 0.32, "co": 4.0, "so_gd": 3, "nghi": 42},
+ "nhip": "du_kich",
+ "rgb": "F23FC0",
+ "thanh": "PINK",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "pearlescent_froglight", "lech": 2.2, "cao": -0.8, "co": 0.8},
+  {"khoi": "sea_lantern", "lech": 2.2, "cao": -1.4, "co": 0.7},
+  {"khoi": "pearlescent_froglight", "lech": 2.2, "cao": -0.8, "co": 0.8},
+  {"khoi": "sea_lantern", "lech": 2.2, "cao": -1.4, "co": 0.7},
+  {"khoi": "magenta_stained_glass", "lech": 1.8, "cao": 0.8, "co": 1.4}
+ ],
+ "chieu": [
+  {
+   "ten": "Đại Nuốt",
+   "modun": "hut",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"ban_kinh": 16, "lau": 60, "luc": 0.09, "tam_no": 4.5},
+   "bao": 60,
+   "dau_hieu": "Miệng nó mở ra ba giây, vòng đỏ lớn hiện quanh mõm rồi mọi người bị hút về giữa vòng"
+  },
+  {
+   "ten": "Đuổi Sóng",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 13,
+   "so": {"lan": 2, "dai": 22, "rong": 2.5, "toc": 1.4},
+   "bao": 36,
+   "dau_hieu": "Một vệt đỏ vạch thẳng từ mõm nó tới chỗ người, lao xong một lượt lại vạch lượt nữa"
+  },
+  {
+   "ten": "Đàn Tên Cá",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": true,
+   "st": 8,
+   "so": {"so": 5, "toc": 0.3, "song": 100},
+   "dau_hieu": "Năm khối đỏ tụ quanh mình nó, xoay một vòng rồi cùng lao theo người"
+  },
+  {
+   "ten": "Quẫy Đuôi",
+   "modun": "vanh_khuyen",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"trong": 6, "ngoai": 16},
+   "bao": 30,
+   "dau_hieu": "Đuôi cong ngược lên, nước quanh nó giãn ra thành vành lớn, chỉ sát thân là lặng"
+  },
+  {
+   "ten": "Trầm Áp",
+   "ghep": ["lua_nuoc", "trong_luc"],
+   "cach_tick": 80,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "dau_hieu": "Bệ đỏ và bệ xanh trồi lên, nền nước rực nóng hay phủ lạnh, rồi ba quầng nặng tím hiện ra ghì xuống"
+  },
+  {
+   "ten": "Vọng Âm",
+   "modun": "an_toan",
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "so": {"so": 3, "ban_kinh": 2.5},
+   "dau_hieu": "Ba tiếng ngân dội tới, gợn trong suốt phủ kín vùng nước, chỉ chừa mấy vòng sáng"
+  },
+  {
+   "ten": "Đèn Mồi",
+   "modun": "moc_no",
+   "gd": 2,
+   "di": true,
+   "st": 11,
+   "so": {"so": 4, "ban_kinh": 3, "han": 90},
+   "dau_hieu": "Bốn quả mồi sáng nằm lại quanh người, vòng nổ khép dần và tiếng tích gấp dần"
+  },
+  {
+   "ten": "Đầu Mình Đuôi",
+   "ghep": ["xich_keo", "vanh_khuyen"],
+   "cach_tick": 60,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 12,
+   "dau_hieu": "Đuôi quăng sợi xích nước kéo người lại, rồi Mình cuộn thành vành lớn chỉ chừa sát Đầu"
+  }
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 3, "mau": 14, "choang": 100}, "loi": "Ba tế đàn tím quanh sân giữ Ngọc Dạ của nó và đỡ bớt đòn cho nó. Đập vỡ cả ba là nó choáng!"}],
+ "luat_san": [{"ma": "den_giu_sang", "so": {"so": 5, "ban_kinh": 3.5}}],
+ "loi": {
+  "ra_mat": [
+   "Đầu thấy. Mình vây. Đuôi khép. Không còn đường chân trời.",
+   "Có mùi thuyền. Có mùi người. Chúng ta há miệng.",
+   "Đầu muốn nhìn. Mình muốn giữ. Đuôi muốn xong cho sớm."
+  ],
+  "doi_pha": ["Nắng còn xa. Đáy còn gần. Chúng ta kéo ngươi xuống.", "Đầu còn. Mình còn. Đuôi... đừng tách chúng ta ra."],
+  "thua": ["Ba khúc, ba nơi. Biển vẫn nối chúng ta lại. Cứ chờ.", "Đèn tắt. Nước lặng. Trả ngươi đường chân trời."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Cung Vọng Ngư",
+ "y_tuong": "Con cá hồng khổng lồ nuốt cả đường chân trời: hút, lao, quẫy, thả mồi, về cuối còn quăng dây nước trước khi cuộn mình. Người chơi bơi đổi chỗ liên tục, đập ba tế đàn giữ Ngọc Dạ để đòn đánh trọn sức, và giữ mấy quầng đèn còn sáng.",
+ "noi_gap": "Boss ẩn Biển Sâu: gom manh mối, tới lượt nó thì Sổ Thắp Đêm chỉ chỗ hẹn và lễ vật; chỗ gọi phải đủ nước cho nó bơi",
+ "meo": "Mang theo thuốc thở dưới nước, đập vỡ ba tế đàn tím rồi hãy dồn chém, hụt máu thì lui về quầng đèn cho đòn nhẹ bớt."
+}

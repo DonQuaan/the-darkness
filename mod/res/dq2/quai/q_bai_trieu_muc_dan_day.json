@@ -1,0 +1,18 @@
+{
+ "ma": "q_bai_trieu_muc_dan_day",
+ "ten": "Mực Đèn Đáy",
+ "loai": "hien",
+ "vung": "bai_trieu",
+ "he": "quang",
+ "than": "glow_squid",
+ "chi_so": {"mau": 12, "danh": 0, "danh_phep": false, "toc": 0.9, "co": 0.9},
+ "net": [{"ma": "theo_dan", "so": {"ban_kinh": 10, "gay": 0.06}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {},
+ "chien_loi_pham": ["Mực Sáng"],
+ "y_tuong": "Đàn mực phát sáng lập loè dưới hầm thành ngập nước, lặn xuống chỗ tối là thấy chúng từ xa mà ngắm.",
+ "diem_yeu": "Không đánh trả và máu ít, vài đòn là mất một đốm sáng đẹp.",
+ "noi_gap": "Trong các hầm thành ngập sâu, rõ nhất ban đêm."
+}

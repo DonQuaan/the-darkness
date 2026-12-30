@@ -1,0 +1,42 @@
+{
+ "ma": "o12_1",
+ "ten": "Giếng Chuông Đồng",
+ "mat_bang": "o12",
+ "bien_the": 1,
+ "vung": "san_chuong",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "giat_cap",
+  "nhanh": 3,
+  "tang": 3,
+  "gian": "chu_a",
+  "cao": 24
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_san_chuong_vac_chuong",
+  "q_san_chuong_trong_quan_giuc_tran",
+  "q_san_chuong_khieng_cong",
+  "q_san_chuong_den_hon_tu_tran"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa dưới đáy hố thì chủ tướng sân chuông bước ra; hạ xong, ba ngày game sau đáy hố mới nguội để đốt lại.",
+ "su": "Cái chuông báo ca nằm nghiêng dưới chân giàn, lưỡi chuông đã bị tháo mang đi. Ròng rọc trên đỉnh giàn đứng yên, sợi cáp buông thẳng xuống đáy mà không còn buộc gì.",
+ "moc": {
+  "be": [
+   [20, 3, 20],
+   [32, 3, 20],
+   [32, 3, 32],
+   [20, 3, 32]
+  ],
+  "ruong": [
+   [48, 8, 23],
+   [1, 2, 26],
+   [26, 2, 1]
+  ],
+  "cua": [
+   [26, 8, 46]
+  ]
+ },
+ "kich_thuoc": [53, 34, 47],
+ "chim": 7
+}

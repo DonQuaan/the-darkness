@@ -1,0 +1,14 @@
+{
+ "ma": "riu_da_go",
+ "ten": "Rìu Đá Đốn Gỗ",
+ "loai": "congcu",
+ "bac": 1,
+ "he": "tro",
+ "nen": "stone_axe",
+ "hinh": "",
+ "toc_dao": 5,
+ "ben": 400,
+ "dong": [{"ma": "chat_cay", "so": {"toi_da": 24}}],
+ "mo_ta": ["Chém vào gốc một cây là hạ luôn cả cây đứng, từ gốc lên ngọn.", "Rìu đá nhẹ tay, đủ dùng cho những cây đầu tiên."],
+ "nguon": {"lo_ren": ""}
+}

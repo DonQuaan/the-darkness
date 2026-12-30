@@ -1,0 +1,14 @@
+{
+ "ma": "riu_tran_ma",
+ "ten": "Rìu Trấn Đích Ma",
+ "loai": "congcu",
+ "bac": 12,
+ "he": "huyet",
+ "nen": "netherite_axe",
+ "hinh": "",
+ "toc_dao": 13,
+ "ben": 5000,
+ "dong": [{"ma": "chat_cay"}, {"ma": "goi_ban", "so": {"hoi": 1200}}],
+ "mo_ta": ["Chặt gốc cây hay nấm khổng lồ ở Địa Ngục là đổ cả thân; ngồi thì chặt một khúc.", "Chuột phải vào khoảng trống để đánh dấu chỗ đứng cho cả đội thấy, khỏi lạc nhau."],
+ "nguon": {"boss": "nether_cot_ma_dich_tram"}
+}

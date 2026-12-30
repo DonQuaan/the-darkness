@@ -1,0 +1,39 @@
+{
+ "ma": "l02_5",
+ "ten": "Giếng Sách Ngược",
+ "mat_bang": "l02",
+ "bien_the": 5,
+ "vung": "long_dat",
+ "kieu": "bia",
+ "tham_so": {
+  "so_do": "gieng",
+  "nha_phu": 2,
+  "xoay": 540,
+  "cao": 20,
+  "ban_kinh": 3,
+  "vat": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_long_dat_chong_lo",
+  "q_long_dat_hoi_tho_ham",
+  "q_long_dat_bong_khi_mo"
+ ],
+ "viec": "Đi theo bậc xoắn xuống đáy giếng, tìm tấm bia rồi đọc để nhận trang sử của tháp.",
+ "su": "Thầy đồ cho đục giếng xuống thay vì xây tháp lên, vì dưới sâu không có gió lật trang. Tấm bia dưới đáy ghi tên từng người đã đi hết bậc thang.",
+ "moc": {
+  "ruong": [
+   [19, 1, 18],
+   [31, 1, 29]
+  ],
+  "cua": [
+   [19, 15, 38]
+  ],
+  "bia": [
+   [19, 1, 25]
+  ]
+ },
+ "kich_thuoc": [39, 38, 40],
+ "chim": 14
+}

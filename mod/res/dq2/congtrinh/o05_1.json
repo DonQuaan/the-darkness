@@ -1,0 +1,40 @@
+{
+ "ma": "o05_1",
+ "ten": "Lò Gió Bốn Ống",
+ "mat_bang": "o05",
+ "bien_the": 1,
+ "vung": "bau_troi",
+ "kieu": "san_boss",
+ "tham_so": {
+  "bo_tri": "bon_goc",
+  "so_ong": 4,
+  "cao_ong": 30,
+  "ban_kinh": 17,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_bau_troi_linh_cot_thu_loi",
+  "q_bau_troi_giap_mua",
+  "q_bau_troi_loi_tuong_tan_quan",
+  "q_bau_troi_ke_giat_gio"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa trong sân nung thì kẻ canh sân xuất hiện; hạ được nó, lò nghỉ ba ngày game rồi mới đốt lại được.",
+ "su": "Bốn ống khói đặt ở bốn phía để gió hướng nào cũng kéo được lửa. Trên giá phơi còn một mẻ gạch in dấu tay, chưa viên nào kịp vào lò.",
+ "moc": {
+  "be": [
+   [17, 2, 7],
+   [7, 2, 20],
+   [27, 2, 14],
+   [17, 2, 27]
+  ],
+  "ruong": [
+   [6, 1, 17],
+   [28, 1, 17]
+  ],
+  "cua": [
+   [17, 1, 36]
+  ]
+ },
+ "kich_thuoc": [35, 31, 38]
+}

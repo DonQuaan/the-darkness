@@ -1,0 +1,12 @@
+{
+ "ma": "khac_vo_tan_sau_dinh",
+ "cc": "CC-184",
+ "ten": "Khắc vô tận sau đỉnh",
+ "nhom": "Tiến trình và danh hiệu",
+ "loai": "luat_moi",
+ "trong_he": "bac",
+ "tep": "mod/src/dq2vukhi/KhacVoTan.java",
+ "so": {},
+ "mo_ta": "Sau bậc XII, khắc thêm từng vết nhỏ để mạnh dần, giá mỗi vết cao hơn vết trước và không có điểm cuối.",
+ "cach_choi": "Cầm vũ khí bậc XII, mở Sổ, vào Lò Rèn rồi chọn Khắc vô tận. Mỗi vết tốn Tro Canh, cứ vết thứ mười thì thêm một Sáp Rạng Đông, và cho thêm 0,4 % sát thương."
+}

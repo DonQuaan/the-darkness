@@ -1,6 +1,7 @@
 package dqboss;
 
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import java.util.List;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -140,10 +141,19 @@ final class Ve {
 		return tao(w, EntityTypes.TEXT_DISPLAY, s, c, yaw);
 	}
 
-	/** Trận pháp tròn báo trước: hai ô vuông lệch nhau 45 độ. */
+	/** Trận pháp tròn báo trước: hai ô vuông lệch nhau 45 độ. Chiêu của boss dữ liệu vẽ thì trận nhớ hộ, chiêu bị cắt là vòng mất theo. */
 	static void tranPhap(Tran t, Vec3 c, double r, int rgb, int song) {
+		t.nhoVongBao(phapGiu(t, c, r, rgb, song));
+	}
+
+	/** Như tranPhap, trả hai ô vuông để người gọi gỡ sớm bằng t.boVat khi chiêu bị cắt. */
+	static List<Entity> phapGiu(Tran t, Vec3 c, double r, int rgb, int song) {
+		return List.of(oPhap(t, c, r, rgb, song, 0), oPhap(t, c, r, rgb, song, 1));
+	}
+
+	private static Entity oPhap(Tran t, Vec3 c, double r, int rgb, int song, int i) {
 		double canh = r * 1.55;
-		for (int i = 0; i < 2; i++) t.vatBao(tam(t.w, c.add(0, 0.08 + 0.015 * i, 0), 45 * i, canh, canh, canh / 2, 0x58000000 | rgb), song);
+		return t.vatBao(tam(t.w, c.add(0, 0.08 + 0.015 * i, 0), 45 * i, canh, canh, canh / 2, 0x58000000 | rgb), song);
 	}
 
 	/** Dải thẳng từ c theo hướng yaw (độ) để báo đường lao, tia. */

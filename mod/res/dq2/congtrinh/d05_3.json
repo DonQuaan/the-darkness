@@ -1,0 +1,41 @@
+{
+ "ma": "d05_3",
+ "ten": "Mặt Nghiêng Dưới Nước",
+ "mat_bang": "d05",
+ "bien_the": 3,
+ "vung": "bien_sau",
+ "kieu": "di_tich",
+ "tham_so": {
+  "huong": "nghieng",
+  "con": "nguyen",
+  "mu": "tru",
+  "chim": 4,
+  "a": 10,
+  "b": 11,
+  "c": 10
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_bien_sau_phu_neo",
+  "q_bien_sau_ngam_hoi",
+  "q_bien_sau_rac_rong"
+ ],
+ "viec": "Thắp bốn ngọn đèn trong đầu tượng theo đúng thứ tự. Cứ đi theo lời chỉ của ngọn vừa sáng, lỡ chạm nhầm ngọn khác thì phải làm lại.",
+ "su": "Một đoạn dây lặn buộc từ đèn này qua đèn kia, ở mỗi nút thắt có khắc một vạch. Người buộc dây đã đếm từng vạch trước khi lên bờ.",
+ "moc": {
+  "be": [
+   [8, 1, 6],
+   [27, 1, 5],
+   [18, 1, 13],
+   [29, 1, 14]
+  ],
+  "ruong": [
+   [8, 1, 14],
+   [15, 1, 7]
+  ],
+  "cua": [
+   [26, 1, 23]
+  ]
+ },
+ "kich_thuoc": [43, 20, 24]
+}

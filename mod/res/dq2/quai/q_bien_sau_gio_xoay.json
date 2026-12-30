@@ -1,0 +1,18 @@
+{
+ "ma": "q_bien_sau_gio_xoay",
+ "ten": "Vòi Rồng Hoang",
+ "loai": "thu_dich",
+ "vung": "bien_sau",
+ "he": "trieu",
+ "than": "breeze",
+ "chi_so": {"mau": 32, "danh": 5, "danh_phep": true, "toc": 1.18, "co": 1.14},
+ "net": [{"ma": "keo_gan", "so": {"luc": 0.8}}, {"ma": "day_lui", "so": {}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lõi Gió Muối"],
+ "y_tuong": "Nó xoáy gió kéo người ở xa về phía mình, rồi hất lùi khi đến gần. Đứng ngoài tầm kéo là an toàn, còn đứng sát là bị hất đi.",
+ "diem_yeu": "Lúc căng dây kéo nó đứng yên một chỗ, đó là lúc đòn đánh dễ trúng.",
+ "noi_gap": "Mỏm đá cao ven biển trong ngày gió bão."
+}

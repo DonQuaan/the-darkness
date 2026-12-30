@@ -1,0 +1,18 @@
+{
+ "ma": "q_co_may_tuong_rinh_luong",
+ "ten": "Tượng Rình Lưng",
+ "loai": "thu_dich",
+ "vung": "co_may",
+ "he": "gai",
+ "than": "husk",
+ "chi_so": {"mau": 36, "danh": 7, "danh_phep": false, "toc": 0.97, "co": 1.14},
+ "net": [{"ma": "rinh_sau", "so": {"gay": 0.8, "tam": 12}}, {"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "6E5A3A"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "8C7548"}},
+ "do_hiem": "it",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mảnh Tượng Lạnh"],
+ "y_tuong": "Nó chỉ tiến lại khi bạn quay lưng, và đòn sau lưng rất đau. Nó không rời sân tượng quá xa, nên phải ngoảnh lại thường xuyên hoặc nhờ đồng đội canh lưng.",
+ "diem_yeu": "Bạn nhìn về phía nó thì nó đứng im, cứ giữ mắt mà tiến lại.",
+ "noi_gap": "Sân tượng trong phế tích, ban đêm"
+}

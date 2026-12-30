@@ -1,0 +1,18 @@
+{
+ "ma": "cay_trong_tran_04",
+ "ten": "Nhạc Khí Đuốc Canh",
+ "loai": "cay",
+ "vai": "trong_tran",
+ "bac": 4,
+ "nhanh": "",
+ "he": "loi",
+ "nen": "goat_horn",
+ "hinh": "xercamusic:french_horn",
+ "danh": 13.2,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dung_nhip", "so": {"nhip": 17, "cua": 4, "cong": 0.114, "toi_da": 5}}],
+ "mo_ta": ["Kèn đồng sáng như đuốc giữa đêm canh gác. Ai còn nghe được tiếng kèn thì chưa bị lạc đội."],
+ "nguon": {"lo_ren": "cay_trong_tran_03"}
+}

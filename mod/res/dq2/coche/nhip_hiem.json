@@ -1,0 +1,19 @@
+{
+ "ma": "nhip_hiem",
+ "cc": "CC-014",
+ "ten": "Nhịp hiểm",
+ "nhom": "Chiến đấu và trạng thái",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcNhipHiem",
+ "so": {
+  "nguong": 0.25,
+  "day": 4,
+  "thuong": 0.3,
+  "cua_do": 12,
+  "tam_ne": 1.5,
+  "hoi_ne": 60,
+  "tran_gio": 120
+ },
+ "mo_ta": "Đỡ chuẩn hay né kịp thì được nấc Thế hiểm, máu còn dưới một phần tư thì được gấp đôi. Đủ bốn nấc, đòn kế tiếp mạnh thêm.",
+ "cach_choi": "Giơ khiên ngay trước khi đòn tới, hoặc lùi nhanh khỏi tầm con đang đánh mình mà không bị chạm. Máu thấp mà vẫn bình tĩnh thì thanh Thế hiểm đầy nhanh gấp đôi."
+}

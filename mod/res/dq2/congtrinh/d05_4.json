@@ -1,0 +1,41 @@
+{
+ "ma": "d05_4",
+ "ten": "Đầu Người Gác Rừng Bổ Đôi",
+ "mat_bang": "d05",
+ "bien_the": 4,
+ "vung": "rung_dam",
+ "kieu": "bia",
+ "tham_so": {
+  "huong": "dung",
+  "con": "tach",
+  "mu": "khong",
+  "chim": 2,
+  "a": 11,
+  "b": 12,
+  "c": 11
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_rung_dam_chang_chuong",
+  "q_rung_dam_nguoi_giu_rung",
+  "q_rung_dam_nam_noi_chum"
+ ],
+ "viec": "Lách vào khe giữa hai nửa đầu và đọc bia đặt trong ruột tượng để nhận trang sử.",
+ "su": "Rìu vẫn cắm ở chỗ đá tách làm đôi, cán đã mọc nấm. Trong một nửa đầu còn tấm bia lau sạch, như vẫn có người ghé đọc.",
+ "moc": {
+  "be": [
+   [10, 1, 6]
+  ],
+  "ruong": [
+   [9, 1, 12],
+   [25, 1, 18]
+  ],
+  "cua": [
+   [18, 1, 30]
+  ],
+  "bia": [
+   [27, 1, 13]
+  ]
+ },
+ "kich_thuoc": [37, 29, 31]
+}

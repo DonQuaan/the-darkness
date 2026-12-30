@@ -1,0 +1,18 @@
+{
+ "ma": "cay_tien_thu_05",
+ "ten": "Cung Lửa Rèn",
+ "loai": "cay",
+ "vai": "tien_thu",
+ "bac": 5,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "bow",
+ "hinh": "weaponsexpanded:longbow",
+ "danh": 17.9,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "phan_doi", "so": {"he": 0.516, "tam": 4.727}}],
+ "mo_ta": ["Cung vàng lò rèn ánh sáng ấm, tên bay qua trời nhìn như vệt nắng đuổi theo."],
+ "nguon": {"lo_ren": "cay_tien_thu_04"}
+}

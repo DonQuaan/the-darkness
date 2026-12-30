@@ -1,0 +1,18 @@
+{
+ "ma": "doc_phe_tich_nang_det",
+ "ten": "Kim Tơ Liệm Bạc",
+ "loai": "doc",
+ "vai": "ngu_linh_su",
+ "bac": 8,
+ "nhanh": "",
+ "he": "gai",
+ "nen": "netherite_sword",
+ "hinh": "",
+ "danh": 17.1,
+ "toc": 1.5,
+ "tam": 0.5,
+ "giap": 1,
+ "dong": [{"ma": "moc_keo", "so": {"tam": 16, "he": 0.3, "hoi": 100}}, {"ma": "phan_doi", "so": {"he": 0.6, "tam": 6}}],
+ "mo_ta": ["Phóng sợi tơ lôi một con ra khỏi đàn, con quá nặng thì tơ kéo bạn tới chỗ nó.", "Đường kim khâu dính luôn con thứ hai đứng gần."],
+ "nguon": {"boss": "phe_tich_nang_det"}
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "doc_long_dat_chua_mu",
+ "ten": "Trống Màng Hang Vọng",
+ "loai": "doc",
+ "vai": "trong_tran",
+ "bac": 7,
+ "nhanh": "",
+ "he": "loi",
+ "nen": "mace",
+ "hinh": "",
+ "danh": 22.7,
+ "toc": 1.0,
+ "tam": 0.5,
+ "giap": 0,
+ "dong": [{"ma": "dong_cung", "so": {"moi": 7, "lau": 30}}, {"ma": "day_set", "so": {"so": 3, "he": 0.3, "tam": 6, "nhip": 40}}],
+ "mo_ta": ["Tiếng trống lan theo tia sét sang các con đứng gần.", "Đủ bảy nhát vào một con thì nó ù tai đứng sững, boss chỉ chậm đi."],
+ "nguon": {"boss": "long_dat_chua_mu"}
+}

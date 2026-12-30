@@ -1,0 +1,22 @@
+{
+ "ma": "q_nghia_dia_x_pho_tuong_ho_lung",
+ "ten": "Phó Tướng Hở Lưng",
+ "loai": "tinh_anh",
+ "vung": "nghia_dia",
+ "he": "gai",
+ "than": "zombie",
+ "chi_so": {"mau": 80, "danh": 10, "danh_phep": false, "toc": 1.0, "co": 1.35},
+ "net": [
+  {"ma": "yeu_lung", "so": {"chiu": 0.15, "lung": 1.8}},
+  {"ma": "lao_toi", "so": {"tam": 12, "luc": 1.2, "nhip": 110}},
+  {"ma": "nhay_cao", "so": {"luc": 0.7, "nhip": 160, "ban_kinh": 2.5}}
+ ],
+ "mac": {"HEAD": {"mon": "iron_helmet"}, "CHEST": {"mon": "iron_chestplate"}, "MAINHAND": {"mon": "iron_sword"}},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Ấn Phó Tướng", "Giáp Ngực Nứt"],
+ "y_tuong": "Giáp trước dày tới mức chém gần như không xước, người chơi phải né cú lao cho nó vọt qua rồi đuổi theo đánh vào lưng.",
+ "diem_yeu": "Sau lưng không có giáp; vừa lao hụt là lúc lưng hở nhất.",
+ "noi_gap": "Đài tế cờ giữa nghĩa địa lính, ban đêm"
+}

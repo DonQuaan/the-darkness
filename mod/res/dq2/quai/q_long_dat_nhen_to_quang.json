@@ -1,0 +1,18 @@
+{
+ "ma": "q_long_dat_nhen_to_quang",
+ "ten": "Nhện Tơ Quặng",
+ "loai": "thu_dich",
+ "vung": "long_dat",
+ "he": "gai",
+ "than": "cave_spider",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": false, "toc": 1.11, "co": 1.14},
+ "net": [{"ma": "rinh_sau", "so": {"gay": 0.8, "tam": 12}}, {"ma": "de_vung", "so": {"ban_kinh": 2, "st": 2, "lau": 60}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Tơ Ánh Kim", "Túi Độc Đục"],
+ "y_tuong": "Nó rình sau lưng khi bạn quay đi, và chỗ nó bò qua để lại vũng tơ hại theo hệ; đừng đứng yên trong vũng, bước nhanh qua khe.",
+ "diem_yeu": "Vũng tơ tan sau một lúc, nên bước nhanh qua thì không dính.",
+ "noi_gap": "Khe nứt cạnh mạch quặng, chỗ không có đuốc."
+}

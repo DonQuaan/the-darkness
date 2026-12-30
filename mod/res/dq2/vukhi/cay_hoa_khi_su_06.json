@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hoa_khi_su_06",
+ "ten": "Hoả Mai Hoả Ấn",
+ "loai": "cay",
+ "vai": "hoa_khi_su",
+ "bac": 6,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "crossbow",
+ "hinh": "weaponmod:musketbayonet.iron",
+ "danh": 20.1,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "no_lan", "so": {"moi": 7, "he": 0.925, "ban_kinh": 3.193}}],
+ "mo_ta": ["Lưỡi lê thép in dấu lửa rèn. Tiến từng bước, mỗi phát nổ là một lời tuyên bố."],
+ "nguon": {"lo_ren": "cay_hoa_khi_su_05"}
+}

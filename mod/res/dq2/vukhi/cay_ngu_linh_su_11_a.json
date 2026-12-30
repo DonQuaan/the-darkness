@@ -1,0 +1,18 @@
+{
+ "ma": "cay_ngu_linh_su_11_a",
+ "ten": "Bùa Bầy Rạng Đông",
+ "loai": "cay",
+ "vai": "ngu_linh_su",
+ "bac": 11,
+ "nhanh": "a",
+ "he": "gai",
+ "nen": "nether_star",
+ "hinh": "arcananovum:leadership_charm",
+ "danh": 31.8,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "goi_bong", "so": {"lau": 261, "he": 0.397, "hoi": 477}}, {"ma": "dau_an", "so": {"chong": 4, "he": 1.727}}],
+ "mo_ta": ["Bùa lãnh đạo bừng sáng lúc bình minh, bầy thú xếp hàng đứng sau chủ. Ai cũng biết mình thuộc về đâu."],
+ "nguon": {"lo_ren": "cay_ngu_linh_su_10_a"}
+}

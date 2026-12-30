@@ -1,0 +1,18 @@
+{
+ "ma": "q_long_dat_lua_cho_quang",
+ "ten": "La Chở Quặng",
+ "loai": "hien",
+ "vung": "long_dat",
+ "he": "gai",
+ "than": "llama",
+ "chi_so": {"mau": 15, "danh": 0, "danh_phep": false, "toc": 1.18, "co": 1.14},
+ "net": [{"ma": "theo_dan", "so": {"ban_kinh": 10, "gay": 0.06}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Lông Xám", "Da Dày"],
+ "y_tuong": "Con la xám hay đứng gần đồng loại trong hầm. Muốn mang nó theo thì phải buộc dây mà dắt.",
+ "diem_yeu": "Chậm và hiền, cần che cho nó khỏi quái trong hầm.",
+ "noi_gap": "Trại mỏ bỏ hoang gần cửa hang, còn thắp đèn."
+}

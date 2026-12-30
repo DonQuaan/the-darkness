@@ -1,0 +1,18 @@
+{
+ "ma": "q_bai_trieu_chien_khuyen",
+ "ten": "Chiến Khuyển Bùn",
+ "loai": "thu_dich",
+ "vung": "bai_trieu",
+ "he": "gai",
+ "than": "wolf",
+ "chi_so": {"mau": 36, "danh": 7, "danh_phep": false, "toc": 1.18, "co": 0.98},
+ "net": [{"ma": "theo_dan", "so": {"ban_kinh": 10, "gay": 0.06}}, {"ma": "lao_toi", "so": {"tam": 10, "luc": 1.1, "nhip": 100}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Nanh Chiến Khuyển", "Vòng Cổ Sắt"],
+ "y_tuong": "Cả bầy chia hai cánh vây người chơi, con nào đứng gần đồng loại cũng đánh nặng hơn, nên phải tách đàn bằng chỗ hẹp rồi hạ từng con.",
+ "diem_yeu": "Mỗi đợt lao nó khựng lại một nhịp, lúc ấy là lúc đánh được.",
+ "noi_gap": "Chạy tuần quanh doanh trại đổ, chiều tối."
+}

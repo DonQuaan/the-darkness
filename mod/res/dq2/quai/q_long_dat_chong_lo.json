@@ -1,0 +1,18 @@
+{
+ "ma": "q_long_dat_chong_lo",
+ "ten": "Phu Chống Lò",
+ "loai": "thu_dich",
+ "vung": "long_dat",
+ "he": "gai",
+ "than": "drowned",
+ "chi_so": {"mau": 36, "danh": 7, "danh_phep": false, "toc": 1.04, "co": 1.14},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.01}}, {"ma": "day_lui", "so": {"luc": 0.9, "nhip": 80}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "4E7A6B"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "3C5E52"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Nêm Gỗ Lò", "Sắt Vụn"],
+ "y_tuong": "Nó đứng canh một mảng hầm và đẩy người lùi khi bị áp sát, không rời chỗ canh quá xa. Hãy đứng ngoài tầm đẩy mà đánh, nhất là khi còn đường lui sau lưng.",
+ "diem_yeu": "Lúc khựng lấy đà trước cú quật nó đứng yên, lùi ra hoặc giơ khiên là thoát.",
+ "noi_gap": "Bờ hồ ngầm và giếng mỏ sập."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_mr_tho_dap_tuong_thanh_cu",
+ "ten": "Thợ Đắp Tường Thành Cũ",
+ "loai": "thu_dich",
+ "vung": "phe_tich",
+ "he": "trieu",
+ "than": "skeleton",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 0.95, "co": 1.04},
+ "net": [{"ma": "dung_tuong", "so": {"dai": 5, "lau": 140, "nhip": 200}}, {"ma": "nem_vat", "so": {"tam": 16, "st": 6, "nhip": 70}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "B5533C"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "B5533C"}, "MAINHAND": {"mon": "stone_shovel"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Bay Thợ Nề Cổ", "Gạch In Chữ Triện"],
+ "y_tuong": "Bạn còn ở xa thì nó dựng một dãy tường đá cũ cao hai khối sau lưng bạn rồi quăng đá theo đường vòng, xáp gần thì bổ xẻng. Thấy vệt hạt phía sau thì chạy qua trước khi tường mọc; lỡ bị chắn thì né khỏi vòng rơi hoặc xông tới sát người nó, vì đứng sát thì nó không ném được.",
+ "diem_yeu": "Cầm cuốc chim thì phá một lỗ rất nhanh, và hạ được nó thì cả dãy tường đổ theo.",
+ "noi_gap": "Đoạn thành đất còn sót giữa đồng cỏ cao."
+}

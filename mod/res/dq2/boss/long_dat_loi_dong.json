@@ -1,0 +1,79 @@
+{
+ "ma": "long_dat_loi_dong",
+ "ten": "Cốt Đồng Dẫn Sét",
+ "danh_hieu": "Lõi Điện Trong Lòng Núi",
+ "hang": "B",
+ "vung": "long_dat",
+ "he": "loi",
+ "than": "breeze",
+ "kieu": "BO",
+ "chi_so": {"mau": 1010, "giap": 7, "chem": 6, "chem_phep": true, "toc_do": 0.3, "co": 1.4, "so_gd": 2, "nghi": 38},
+ "nhip": "don_dap",
+ "rgb": "FFEB3B",
+ "thanh": "YELLOW",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "lightning_rod", "lech": 0.85, "cao": 0.45, "co": 0.6},
+  {"khoi": "waxed_copper_block", "lech": 1.0, "cao": -0.1, "co": 0.3},
+  {"khoi": "lightning_rod", "lech": 0.85, "cao": -0.4, "co": 0.45}
+ ],
+ "chieu": [
+  {
+   "ten": "Chạy Mạch",
+   "modun": "cao_thap",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"dot": 2, "cao": 1},
+   "dau_hieu": "Mạch đồng loé đỏ sát sàn thì nhảy, loé tím ngang ngực thì ngồi xuống"
+  },
+  {
+   "ten": "Cầu Sét Lăn",
+   "modun": "loc_duoi",
+   "gd": 1,
+   "di": true,
+   "st": 6,
+   "so": {"so": 2, "toc": 0.16, "lau": 100, "ban_kinh": 1.5},
+   "dau_hieu": "Quả cầu sáng tách khỏi lõi thành cột điện đuổi theo người"
+  },
+  {
+   "ten": "Nhảy Cực",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"ban_kinh": 2.5, "them": 2, "xa": 7},
+   "dau_hieu": "Nhiều điểm sàn cùng toé tia, mùi khét bốc lên"
+  },
+  {
+   "ten": "Phóng Tia Đôi",
+   "modun": "bom_gan",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"ban_kinh": 5, "so": 2},
+   "dau_hieu": "Điện bám lên người và sáng dần: tách xa đồng đội"
+  },
+  {
+   "ten": "Cọc Hút Điện",
+   "modun": "hau_quan",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"so": 2, "han": 180},
+   "dau_hieu": "Bệ đen trồi lên, tiếng ù tăng cao: nhặt lõi sáng mang về bệ"
+  }
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 3, "mau": 12, "choang": 80}, "loi": "Ba cọc đồng đang tiếp điện cho nó. Đập gãy hết cọc, mạch đứt, lõi tắt!"}],
+ "luat_san": [{"ma": "o_co", "so": {"o": 4, "nhip": 240}}],
+ "loi": {
+  "ra_mat": ["Chạm vào mạch là chạm vào ta.", "Tách. Tách. Nghe thấy không? Núi đang đếm bước ngươi.", "Đồng dẫn tất cả, kể cả nỗi sợ của ngươi."],
+  "doi_pha": ["Quá tải rồi. Tốt. Ta thích quá tải!"],
+  "thua": ["Hết điện... núi lại tối.", "Tách... tách... rồi im. Lần đầu ta nghe được sự im lặng."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Cuộn Đồng Tích Sét",
+ "y_tuong": "Nó đánh theo tầng và theo điểm trên mạch đồng, dồn dập không cho đứng lâu. Ba cọc đồng quanh sân tiếp điện làm nó chịu đòn lì hơn, người chơi đập cọc để cắt mạch, tranh thủ đứng vào ô sáng cho đỡ đau.",
+ "noi_gap": "Sân boss vùng Lòng Đất trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đừng chỉ đuổi theo nó: đập gãy ba cọc đồng trước, nó mới thấm đòn và choáng. Đừng bắn tên vào nó, tên sẽ dội ngược lại."
+}

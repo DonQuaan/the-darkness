@@ -1,0 +1,42 @@
+{
+ "ma": "o13_4",
+ "ten": "Đền Góc Lở",
+ "mat_bang": "o13",
+ "bien_the": 4,
+ "vung": "rung_dam",
+ "kieu": "di_tich",
+ "tham_so": {
+  "dang": "goc_sup",
+  "so_bac": 4,
+  "cao_bac": 3,
+  "dinh": "cut",
+  "ban_kinh": 21,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_rung_dam_nguoi_giu_rung",
+  "q_rung_dam_re_nga_chan",
+  "q_rung_dam_nau_nam"
+ ],
+ "viec": "Thắp bốn ngọn đèn giữa góc đền đã sập theo đúng thứ tự; thắp sai thì đèn tắt hết và thú rừng kéo tới.",
+ "su": "Cạnh mẩu bấc cháy dở, người giữ đền khắc lên bậc đá: thắp đúng ngọn được gọi tên trước, ánh lửa sẽ chỉ hướng và số bước tới ngọn kế. Vội thắp ngọn khác thì đèn tắt cả, mà rừng thì thính tai.",
+ "moc": {
+  "be": [
+   [28, 1, 29],
+   [39, 1, 29],
+   [39, 1, 38],
+   [29, 1, 39]
+  ],
+  "ruong": [
+   [13, 1, 30],
+   [15, 5, 23],
+   [16, 13, 16]
+  ],
+  "cua": [
+   [32, 1, 44],
+   [19, 1, 0]
+  ]
+ },
+ "kich_thuoc": [45, 39, 45]
+}

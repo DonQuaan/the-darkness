@@ -1,0 +1,18 @@
+{
+ "ma": "q_long_dat_mr_bo_xuong_gui_da",
+ "ten": "Bộ Xương Gùi Đá",
+ "loai": "thu_dich",
+ "vung": "long_dat",
+ "he": "tich",
+ "than": "skeleton",
+ "chi_so": {"mau": 30, "danh": 5, "danh_phep": false, "toc": 0.9, "co": 1.05},
+ "net": [{"ma": "nem_vat", "so": {"tam": 14, "st": 6, "nhip": 90}}, {"ma": "phan_than", "so": {"so": 2, "mau": 0.45}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "C8A25A"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "8A5A2B"}, "MAINHAND": {"mon": "stone_pickaxe"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Đá Gùi Đẽo Dở"],
+ "y_tuong": "Xa thì nó móc đá trong gùi mà quăng, gần thì nó bổ cuốc. Xuống còn nửa máu nó khựng lại, rũ thêm hai bộ xương nhỏ cũng biết ném đá, nên giữ sẵn một đợt đòn dồn cho đúng lúc ấy.",
+ "diem_yeu": "Đứng sát trong ba khối thì nó không ném được; dứt điểm lúc nó đang khựng là khỏi có con nhỏ.",
+ "noi_gap": "Bãi đá thải rộng dưới các hang lớn."
+}

@@ -1,0 +1,14 @@
+{
+ "ma": "cuocdat_moc_vach",
+ "ten": "Cuốc Móc Vách",
+ "loai": "congcu",
+ "bac": 6,
+ "he": "suong",
+ "nen": "iron_hoe",
+ "hinh": "",
+ "toc_dao": 9,
+ "ben": 1600,
+ "dong": [{"ma": "moc_minh", "so": {}}],
+ "mo_ta": ["Chuột phải vào vách đá ở xa: cuốc móc vào rồi kéo mình tới đó.", "Dùng để leo vách cao hoặc vượt hố khi chưa có cầu."],
+ "nguon": {"lo_ren": ""}
+}

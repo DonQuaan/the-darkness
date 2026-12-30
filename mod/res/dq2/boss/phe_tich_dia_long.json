@@ -1,0 +1,124 @@
+{
+ "ma": "phe_tich_dia_long",
+ "ten": "Địa Long Thiết Kỵ",
+ "danh_hieu": "Nguyên Soái Phá Thành",
+ "hang": "B",
+ "vung": "phe_tich",
+ "he": "huyet",
+ "than": "ravager",
+ "kieu": "BO",
+ "chi_so": {"mau": 1180, "giap": 12, "chem": 11, "chem_phep": false, "toc_do": 0.29, "co": 3.0, "so_gd": 3, "nghi": 64},
+ "nhip": "doi_pha",
+ "rgb": "A9A59C",
+ "thanh": "WHITE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "anvil", "lech": 3.2, "cao": -1.6, "co": 1.2},
+  {"khoi": "iron_chain", "lech": 3.2, "cao": -0.8, "co": 1.2},
+  {"khoi": "cracked_stone_bricks", "lech": 3.2, "cao": -2.2, "co": 1.0},
+  {"khoi": "iron_chain", "lech": 3.2, "cao": -0.8, "co": 1.2},
+  {"khoi": "iron_block", "lech": 0.0, "cao": 0.2, "co": 1.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Húc Phá Thành",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"lan": 2, "dai": 22, "rong": 2.2, "toc": 1.2},
+   "bao": 32,
+   "dau_hieu": "rồng hạ đầu, dải đỏ thẫm rộng kẻ thẳng tới người bị nhắm; húc xong lại kẻ ngay dải thứ hai"
+  },
+  {
+   "ten": "Độn Thổ",
+   "modun": "lan_troi",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"lan": 1, "ban_kinh": 4, "dan": 45},
+   "bao": 30,
+   "dau_hieu": "rồng chúi đầu chui xuống, vệt đất vụn đuổi theo chân người rồi khoá thành vòng"
+  },
+  {
+   "ten": "Búa Lưu Tinh",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 6, "cach": 3, "ban_kinh": 2.5, "cach_tick": 5, "hang": 1},
+   "bao": 30,
+   "dau_hieu": "sáu vòng đỏ hiện nối đuôi nhau thẳng tới người, như búa xích nện dọc đường"
+  },
+  {
+   "ten": "Quét Đuôi",
+   "modun": "tia_xoay",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"so": 1, "dai": 11, "lau": 80, "do": 2.4},
+   "dau_hieu": "một vệt đỏ dài hơn mười khối vươn ra từ thân rồng rồi quay quanh như kim đồng hồ"
+  },
+  {
+   "ten": "Hoả Đài",
+   "modun": "hau_quan",
+   "gd": 2,
+   "di": true,
+   "st": 6.5,
+   "so": {"so": 2, "han": 240},
+   "dau_hieu": "mồi lửa rơi xuống sáng rực, một lò hiện vòng sáng phía bên kia: mang mồi về lò"
+  },
+  {
+   "ten": "Gọi Quân Vây Thành",
+   "modun": "goi_linh",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "song": 500},
+   "dau_hieu": "vòng triệu hồi hiện quanh rồng, lính Phế Tích sắp bước ra vây bốn phía"
+  },
+  {
+   "ten": "Cương Tuột Búa Rơi",
+   "ghep": ["lan_troi", "vong_no"],
+   "cach_tick": 50,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 7.5,
+   "so": {},
+   "dau_hieu": "rồng lồng lên chui xuống đất đuổi theo người, sau đó vòng nổ khép dưới chân vì búa văng"
+  },
+  {
+   "ten": "Song Địa Chấn",
+   "modun": "song",
+   "gd": 3,
+   "di": false,
+   "st": 10,
+   "so": {"so": 2, "cach": 12, "toc": 0.55, "tam": 20},
+   "bao": 30,
+   "dau_hieu": "vòng đỏ thu dần quanh chân rồng, rồi hai vành sóng chạy ra nối nhau: nhảy hai nhịp"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "dut_xich",
+   "so": {"so": 2, "mau": 5, "choang": 100},
+   "loi": "Sang giai đoạn hai, xích nối nó vào hai cọc kính và nuôi máu nó. Chém đứt cả hai sợi, nó ngã khuỵu!"
+  }
+ ],
+ "luat_san": [{"ma": "den_giu_sang", "so": {"so": 4, "ban_kinh": 3.5}}],
+ "loi": {
+  "ra_mat": [
+   "Thành nào cũng đổ từ một chỗ. Ta đã thấy viên gạch yếu nhất.",
+   "Tường này ta phá năm xưa. Hôm nay quay lại xem còn gì đứng.",
+   "Cổng đâu? À, các ngươi chính là cổng. Đứng cho vững."
+  ],
+  "doi_pha": ["Vữa bong rồi đó. Thổi kèn, vây kín bốn mặt tường!", "Giữ cương cho chắc! Con rồng này chỉ cúi đầu trước ta."],
+  "thua": ["Thành còn đứng. Được. Ta chưa từng quên đường tới cổng nào.", "Rồng ơi, về hang đi. Bức tường này để ta nhớ một mình."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Cương Địa Long",
+ "y_tuong": "Lão nguyên soái cưỡi rồng đào đất, hai kẻ một nhịp: rồng húc rồi độn thổ, búa xích nện theo dãy. Từ giai đoạn hai dây xích nối vào cọc nuôi máu, phải chém đứt cả hai sợi mới quật ngã được.",
+ "noi_gap": "Sân boss vùng Phế Tích trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đứng trong quầng đèn cho đỡ đau; thấy xích nối nó vào cọc kính thì bỏ mọi việc mà chém đứt cả hai."
+}

@@ -1,0 +1,14 @@
+{
+ "ma": "riu_dong_lo",
+ "ten": "Rìu Đồng Phạt Lối",
+ "loai": "congcu",
+ "bac": 4,
+ "he": "tro",
+ "nen": "copper_axe",
+ "hinh": "",
+ "toc_dao": 7,
+ "ben": 1000,
+ "dong": [{"ma": "dao_rong", "so": {"canh": 3}}],
+ "mo_ta": ["Phá một khối gỗ là vỡ cả mặt vuông gỗ cạnh ba ô quanh nó.", "Ngồi thì chỉ phá một ô. Đá và đất thì rìu không đào lan."],
+ "nguon": {"lo_ren": ""}
+}

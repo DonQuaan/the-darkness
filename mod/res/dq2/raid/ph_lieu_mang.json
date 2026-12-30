@@ -1,0 +1,13 @@
+{
+ "ma": "ph_lieu_mang",
+ "ten": "Liều Mạng",
+ "kieu": "phuoc",
+ "loai": "thu",
+ "luat": "mau_thap",
+ "mo_ta": "Máu còn dưới 40 % thì đòn mạnh thêm 15 %, chiêu vai hồi nhanh hơn 40 %. Khoan ăn hồi máu.",
+ "so": {
+  "nguong": 0.4,
+  "gay": 1.15,
+  "hoi": 0.6
+ }
+}

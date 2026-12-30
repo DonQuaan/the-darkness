@@ -1,0 +1,18 @@
+{
+ "ma": "lang_troi",
+ "ten": "Phiến Trôi",
+ "lop": "dqboss.LsLangTroi",
+ "so": {
+  "so": {
+   "mac": 5.0,
+   "tu": 3.0,
+   "den": 8.0
+  },
+  "toc": {
+   "mac": 0.04,
+   "tu": 0.02,
+   "den": 0.08
+  }
+ },
+ "mo_ta": "Phiến nổi trôi chậm quanh tâm."
+}

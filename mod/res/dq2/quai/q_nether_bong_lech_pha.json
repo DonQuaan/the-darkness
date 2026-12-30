@@ -1,0 +1,18 @@
+{
+ "ma": "q_nether_bong_lech_pha",
+ "ten": "Bóng Lệch",
+ "loai": "thu_dich",
+ "vung": "nether",
+ "he": "tich",
+ "than": "enderman",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 1.18, "co": 0.9},
+ "net": [{"ma": "lao_toi", "so": {"tam": 10, "luc": 1.1, "nhip": 100}}, {"ma": "tang_hinh", "so": {"lau": 60, "nhip": 200}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Bụi Lệch", "Mắt Mờ"],
+ "y_tuong": "Nó khựng lại lấy đà rồi lao thẳng, thỉnh thoảng mờ đi một lúc nên khó đoán đường. Né ngang cú lao rồi đánh lúc nó đứng trơ.",
+ "diem_yeu": "Đánh trúng là nó hiện hình ngay, kể cả lúc đang mờ.",
+ "noi_gap": "Rừng xanh lệch, nơi dây leo xoắn mọc cao."
+}

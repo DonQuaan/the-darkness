@@ -1,0 +1,18 @@
+{
+ "ma": "q_bau_troi_x_ong_khat_suong",
+ "ten": "Ong Khát Sương",
+ "loai": "thu_dich",
+ "vung": "bau_troi",
+ "he": "huyet",
+ "than": "bee",
+ "chi_so": {"mau": 22, "danh": 5, "danh_phep": false, "toc": 1.2, "co": 0.9},
+ "net": [{"ma": "hut_mau", "so": {"phan": 0.7}}, {"ma": "theo_dan", "so": {"ban_kinh": 8, "gay": 0.08}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "ngay",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Ngòi Ong Đỏ", "Sáp Ong Trời"],
+ "y_tuong": "Mỗi nhát đốt trúng là nó hồi máu, đông con thì đốt đau hơn, nên đừng đứng đổi đòn: giơ khiên đỡ, tách từng con ra rồi mới chém.",
+ "diem_yeu": "Máu mỏng, đỡ được cú đốt thì nó không hồi được giọt nào.",
+ "noi_gap": "Bụi hoa trên mỏm đá cao, ban ngày"
+}

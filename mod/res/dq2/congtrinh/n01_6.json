@@ -1,0 +1,41 @@
+{
+ "ma": "n01_6",
+ "ten": "Bãi Sừng Lưỡi Liềm",
+ "mat_bang": "n01",
+ "bien_the": 6,
+ "vung": "bai_trieu",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "liem",
+  "so_gai": 7,
+  "xa": 22,
+  "cao": 25,
+  "loi": 0,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_bai_trieu_co_thu",
+  "q_bai_trieu_rong_quan",
+  "q_bai_trieu_do_thong",
+  "q_bai_trieu_thu_pha_cong"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa trên bãi để gọi chủ tướng bãi triều; núp sau mảng đá khi né đòn thẳng, thắng thì sân nghỉ ba ngày.",
+ "su": "Dưới mỗi chiếc sừng đá có một cọc neo thuyền bị giật bung. Hốc trong lưng liềm còn tấm lưới vá nhiều lần, mắt cuối để hở.",
+ "moc": {
+  "be": [
+   [12, 2, 17],
+   [30, 2, 17],
+   [30, 2, 31],
+   [12, 2, 31]
+  ],
+  "ruong": [
+   [21, 1, 4],
+   [6, 1, 26]
+  ],
+  "cua": [
+   [21, 1, 42]
+  ]
+ },
+ "kich_thuoc": [43, 24, 43]
+}

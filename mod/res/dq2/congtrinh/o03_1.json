@@ -1,0 +1,39 @@
+{
+ "ma": "o03_1",
+ "ten": "Thánh Đường Ngai Gãy",
+ "mat_bang": "o03",
+ "bien_the": 1,
+ "vung": "phe_tich",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "thanh_duong",
+  "dai": 41,
+  "gian": 7,
+  "canh": 1
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_phe_tich_linh_khien_muc",
+  "q_phe_tich_cam_co",
+  "q_phe_tich_rut_gach",
+  "q_phe_tich_mot_tuong"
+ ],
+ "viec": "Thắp đủ bốn bệ lửa giữa hai hàng cột để gọi boss của phế tích ra đấu; cột và ghế dài là chỗ nấp khi nó ra đòn nặng.",
+ "su": "Ghế dài vẫn quay cả về phía bắc, trên vài chiếc còn đặt sẵn sách kinh mở dở. Lưng ngai nứt một bên, mảnh vỡ nằm đúng chỗ nó rơi và chưa ai dám nhặt.",
+ "moc": {
+  "be": [
+   [9, 1, 15],
+   [9, 1, 27],
+   [15, 1, 15],
+   [15, 1, 27]
+  ],
+  "ruong": [
+   [12, 1, 1],
+   [22, 1, 2]
+  ],
+  "cua": [
+   [12, 1, 40]
+  ]
+ },
+ "kich_thuoc": [25, 23, 41]
+}

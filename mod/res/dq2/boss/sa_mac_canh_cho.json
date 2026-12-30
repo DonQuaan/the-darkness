@@ -1,0 +1,71 @@
+{
+ "ma": "sa_mac_canh_cho",
+ "ten": "Cánh Chờ Chiều",
+ "danh_hieu": "Kẻ Lượn Trên Người Kiệt Sức",
+ "hang": "B",
+ "vung": "sa_mac",
+ "he": "tich",
+ "than": "phantom",
+ "kieu": "BAY",
+ "chi_so": {"mau": 1000, "giap": 8, "chem": 9, "chem_phep": false, "toc_do": 0.32, "co": 2.2, "so_gd": 2, "nghi": 46},
+ "nhip": "du_kich",
+ "rgb": "FF7043",
+ "thanh": "RED",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "orange_stained_glass", "lech": 1.3, "cao": 0.1, "co": 0.45},
+  {"khoi": "red_stained_glass", "lech": 1.3, "cao": -0.1, "co": 0.4},
+  {"khoi": "crying_obsidian", "lech": 0.8, "cao": 0.3, "co": 0.25}
+ ],
+ "chieu": [
+  {
+   "ten": "Quét Cánh",
+   "modun": "cuong_phong",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"lau": 60, "luc": 0.45},
+   "dau_hieu": "hai cánh xoè thẳng, cát bắt đầu bay ngang về một phía"
+  },
+  {
+   "ten": "Bổ Xuống",
+   "modun": "bo_nhao",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"lan": 1, "ban_kinh": 3, "dau_dat": 70},
+   "dau_hieu": "bóng cánh trên cát thu nhỏ và sẫm lại dưới chân"
+  },
+  {
+   "ten": "Lông Đêm",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": true,
+   "st": 6,
+   "so": {"so": 3, "toc": 0.38, "song": 100},
+   "dau_hieu": "lông đen rũ khỏi cánh rồi quay đầu nhọn về phía người"
+  },
+  {
+   "ten": "Trói Bóng Chiều",
+   "modun": "day_troi",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"so": 1, "mau": 3, "lau": 70},
+   "dau_hieu": "nó ngửa cổ kêu dài, một vòng xích bóng hiện dưới chân người"
+  },
+  {"ten": "Vòng Chờ", "modun": "hien_sau_lung", "gd": 2, "di": false, "st": 10.5, "so": {"lan": 3, "tam": 3.5}, "dau_hieu": "nó tan thành vệt bóng lượn vòng ra sau lưng"}
+ ],
+ "cach_pha": [{"ma": "du_tuong", "so": {"choang": 100}, "loi": "Đứng sát cột đá cho nó bổ xuống rồi tránh ra. Nó đâm sầm vào cột và choáng."}],
+ "luat_san": [{"ma": "cot_sup", "so": {"so": 5, "ben": 3}}],
+ "loi": {
+  "ra_mat": ["Ngươi rồi cũng mỏi. Ta có cả buổi chiều.", "Cứ đi nữa đi. Ta lượn trên này, chẳng tốn chút sức nào.", "Nắng sắp tắt, chân ngươi nặng dần. Ta nghe được đấy."],
+  "doi_pha": ["Trời ngả tím rồi. Giờ thì ta hết kiên nhẫn."],
+  "thua": ["Chiều tắt rồi, ta chẳng còn gì để đợi.", "Hoá ra kẻ kiệt sức trước lại là đôi cánh này."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Lông Cánh Hoàng Hôn",
+ "y_tuong": "Nó lượn cao chờ người ta mỏi rồi bổ đúng chỗ đang đứng. Phải tự làm mồi cạnh cột đá, tránh ra phút cuối cho nó đâm vào cột, mà cột thì mòn dần sau mỗi lần làm lá chắn.",
+ "noi_gap": "Sân boss vùng Sa Mạc trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đứng tựa cột làm mồi, bóng khoá lại thì tránh sang bên để nó đâm vào cột."
+}

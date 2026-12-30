@@ -1,0 +1,18 @@
+{
+ "ma": "doc_nether_cot_cung",
+ "ten": "Cung Dây Hồn Cổ",
+ "loai": "doc",
+ "vai": "tien_thu",
+ "bac": 8,
+ "nhanh": "",
+ "he": "loi",
+ "nen": "bow",
+ "hinh": "",
+ "danh": 25.6,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "soi_sang", "so": {"he": 0.2, "lau": 140}}, {"ma": "ket_lieu", "so": {"nguong": 0.3, "he": 0.6}}],
+ "mo_ta": ["Bắn một mũi để đánh dấu mục tiêu cho cả đội.", "Nó còn ít máu thì đừng đổi đích, mũi sau kết thúc nó."],
+ "nguon": {"boss": "nether_cot_cung"}
+}

@@ -1,0 +1,34 @@
+{
+ "ma": "cuong_chien",
+ "ten": "Cuồng Chiến",
+ "nhom": "công",
+ "lop": "dq2vai.VaiCuongChien",
+ "y": "Đánh cược bằng máu của mình: càng gần chết càng nguy hiểm, và phải biết lúc nào nên dừng. Boss gọi lính hay cần dồn đòn gấp thì đội trông vào Cuồng Chiến.",
+ "gay": 1.42,
+ "chiu": 1.0,
+ "ban_cong": 0.01,
+ "ban_song": 0.0,
+ "mot_minh": { "gay": 1.0, "chiu": 0.98 },
+ "tay_phu": "không, vũ khí hai tay",
+ "nhanh": { "a": "Huyết Nộ", "b": "Bão Thép" },
+ "noi_tai": { "ten": "Khát", "mo_ta": "Cứ mất 10 % máu thì đánh mạnh thêm 3 %, nhiều nhất 18 %." },
+ "chieu": [
+  { "ma": "doi_mau", "ten": "Đổi Máu", "nhanh": "a", "hoi": 320, "mo_ta": "Mất 12 % máu đang có. Trong 5 giây, mỗi đòn trúng trả lại 2 % máu tối đa, nhiều nhất 10 % mỗi lần dùng." },
+  { "ma": "loc_thep", "ten": "Lốc Thép", "nhanh": "b", "hoi": 300, "mo_ta": "Quay 2,5 giây, cứ nửa giây chém mọi quái trong 3,5 khối bằng 45 % đòn. Đổi sang món khác thì lốc dừng." }
+ ],
+ "tuyet_ky": { "ten": "Bữa Tiệc Tro", "mo_ta": "8 giây không hồi được máu, đổi lại đánh mạnh thêm 35 %. Tiệc tàn hồi 6 % máu cho mỗi quái đã hạ. Dưới bậc VIII tiệc chỉ 6 giây, mạnh thêm 20 %, mỗi quái 4 %." },
+ "vach": { "danh": 2, "bi_danh": 1 },
+ "loi_dung": [
+  { "ten": "Bên Bờ Vực", "nhanh": "a", "do": "Đá rune tốc đánh, phép Huyết Khế và Xé Giáp", "khi": "Đánh boss đơn, trong đội có Tế Tư; giữ máu quanh 30 tới 50 %" },
+  { "ten": "Máy Xay", "nhanh": "b", "do": "Đá rune vật lý cộng thẳng, phép Vệt Trăng", "khi": "Đợt quái đông của raid" },
+  { "ten": "Thợ Rừng Già", "nhanh": "a", "do": "Đồ cộng nhiều máu, phép Niết Bàn", "khi": "Đi một mình" }
+ ],
+ "meo": [
+  "Mất 60 % máu là Khát đã đầy. Xuống sâu hơn không đánh đau thêm, chỉ dễ gục.",
+  "Bấm Đổi Máu khi đã đứng sát mục tiêu: trong 5 giây không đánh trúng thì phần máu trả ra mất luôn.",
+  "Lốc Thép đi theo bạn và vẫn chém thường được trong lúc quay. Lao vào giữa đám lính rồi bấm.",
+  "Bữa Tiệc Tro chặn cả thuốc lẫn Tế Tư. Nhắc Tế Tư để dành lửa, đợi tiệc tàn hẵng chuyền.",
+  "Mở tiệc lúc boss gọi lính: hạ được càng nhiều con thì lúc tàn tiệc hồi càng nhiều.",
+  "Vạch đầy nhờ đòn đánh thường (mỗi đòn 2 điểm) và máu mất vì quái hay vì Đổi Máu (mỗi 1 % một điểm). Lốc Thép chém không nạp vạch."
+ ]
+}

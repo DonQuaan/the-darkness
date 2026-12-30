@@ -1,0 +1,77 @@
+{
+ "ma": "long_dat_phu_gieng",
+ "ten": "Phu Giếng Trầm",
+ "danh_hieu": "Người Khuấy Nước Đục",
+ "hang": "B",
+ "vung": "long_dat",
+ "he": "trieu",
+ "than": "drowned",
+ "kieu": "BO",
+ "chi_so": {"mau": 1230, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.25, "co": 1.7, "so_gd": 2, "nghi": 44},
+ "nhip": "du_kich",
+ "rgb": "29B6F6",
+ "thanh": "BLUE",
+ "mac": {
+  "HEAD": {"mon": "copper_helmet"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "29B6F6"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "29B6F6"},
+  "MAINHAND": {"mon": "mace"}
+ },
+ "trang_suc": [
+  {"khoi": "iron_chain", "lech": 0.85, "cao": 0.1, "co": 0.6},
+  {"khoi": "mud", "lech": 0.95, "cao": -0.35, "co": 0.36},
+  {"khoi": "iron_chain", "lech": 0.85, "cao": 0.1, "co": 0.6},
+  {"khoi": "cauldron", "lech": 1.1, "cao": -0.2, "co": 0.45}
+ ],
+ "chieu": [
+  {
+   "ten": "Quăng Gàu Khuấy",
+   "modun": "tia_xoay",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 1, "dai": 14, "lau": 110, "do": 2.6},
+   "dau_hieu": "gàu xích quay tròn trên đầu, bùn dưới chân cuộn theo"
+  },
+  {
+   "ten": "Đạp Vách Lao Tới",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"nhat": 1, "cua": 11},
+   "dau_hieu": "một tiếng dội trầm từ vách giếng, hắn co chân"
+  },
+  {"ten": "Xả Bùn Trần", "modun": "cao_thap", "gd": 1, "di": false, "st": 6.5, "so": {"dot": 2, "cao": 1}, "dau_hieu": "nước ngang ngực sẫm lại, hoặc bùn sát đất sủi lên"},
+  {
+   "ten": "Tóm Trong Đục",
+   "modun": "chiu_chung",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"ban_kinh": 3, "nguoi": 2},
+   "dau_hieu": "bọt nhỏ nổi thành một vòng tròn, cột đá cạnh giếng rung"
+  },
+  {
+   "ten": "Vớt Phu Cũ",
+   "modun": "xich_keo",
+   "gd": 2,
+   "di": true,
+   "st": 10,
+   "so": {"so": 2, "mau": 3, "luc": 0.28, "lau": 90},
+   "dau_hieu": "sợi xích căng xuống đáy, rung, rồi móc vào chân một người"
+  }
+ ],
+ "cach_pha": [{"ma": "im_lang", "so": {"lau": 90, "choang": 100}, "loi": "Nước đang lắng. Đừng ai đánh, đợi nó trong hẳn là thấy hắn!"}],
+ "luat_san": [{"ma": "nuoc_dang", "so": {"cao": 1}}],
+ "loi": {
+  "ra_mat": ["Cứ vùng vẫy đi. Nước đục thì ta mới thấy đường.", "Bốn mươi năm múc nước, chưa gàu nào đầy bằng gàu này.", "Suỵt. Nghe tiếng giọt không? Đó là chỗ ngươi sắp đứng."],
+  "doi_pha": ["Đục nữa vào. Dưới này ai cũng quên mặt nhau cả."],
+  "thua": ["Nước trong quá... ta thấy cả mặt mình rồi.", "Kéo gàu lên giúp ta. Lần này đừng khuấy."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Móc Gàu Trầm Tích",
+ "y_tuong": "Trận diễn ra trong giếng ngập: đánh càng loạn, bơi càng gấp thì bùn dấy lên càng đục cho tới khi không thấy gì, và hắn chỉ ra tay trong nước đục. Phải ra đòn thưa mà chắc, đợi bùn lắng để thấy hắn.",
+ "noi_gap": "Sân boss vùng Lòng Đất trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đánh loạn không hạ được hắn. Lúc hắn khum tay nghe, cả nhóm ngừng tay; hắn sẽ tự trôi ngửa ra."
+}

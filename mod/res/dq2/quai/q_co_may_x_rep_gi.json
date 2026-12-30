@@ -1,0 +1,17 @@
+{
+ "ma": "q_co_may_x_rep_gi",
+ "ten": "Rệp Gỉ Ưa Tối",
+ "loai": "thu_dich",
+ "vung": "co_may",
+ "he": "huyet",
+ "than": "endermite",
+ "chi_so": {"mau": 20, "danh": 4, "danh_phep": false, "toc": 1.2, "co": 1.3},
+ "net": [{"ma": "theo_dan", "so": {"ban_kinh": 9, "gay": 0.08}}, {"ma": "so_sang", "so": {"muc": 9, "chiu": 1.7}}],
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vảy Gỉ"],
+ "y_tuong": "Mỗi con đứng gần làm cả đám cắn đau thêm, người chơi phải cắm đuốc trước rồi kéo từng con ra khỏi bầy vào chỗ sáng mà đập.",
+ "diem_yeu": "Đứng chỗ sáng thì nó yếu và lùi; tách bầy ra là hết hung.",
+ "noi_gap": "Khe ống gỉ và góc hầm không đèn"
+}

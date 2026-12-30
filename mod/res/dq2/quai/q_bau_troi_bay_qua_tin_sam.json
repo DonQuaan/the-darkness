@@ -1,0 +1,18 @@
+{
+ "ma": "q_bau_troi_bay_qua_tin_sam",
+ "ten": "Quạ Báo Sấm",
+ "loai": "thu_dich",
+ "vung": "bau_troi",
+ "he": "loi",
+ "than": "parrot",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": true, "toc": 1.04, "co": 0.9},
+ "net": [{"ma": "theo_dan", "so": {"ban_kinh": 10, "gay": 0.06}}, {"ma": "goi_bay", "so": {"so": 2, "nhip": 400, "mau": 0.5}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lông Quạ Tích Điện"],
+ "y_tuong": "Quạ bay thành đàn, con nào đứng gần đồng loại thì đánh mạnh thêm, máu xuống thấp nó còn gọi cả bầy tới. Hạ nhanh từng con trước khi nó kịp gọi.",
+ "diem_yeu": "Giết nó sớm là cách duy nhất ngăn bầy kéo tới, vì gọi xong thì khó dọn.",
+ "noi_gap": "Cành cây khô trên đồi trước cơn dông"
+}

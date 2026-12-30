@@ -1,0 +1,104 @@
+{
+ "ma": "the_end_nu_chu_hop",
+ "ten": "Nữ Chủ Hộp Kín",
+ "danh_hieu": "Mẹ Của Vỏ Câm",
+ "hang": "A",
+ "vung": "the_end",
+ "he": "tich",
+ "than": "skeleton",
+ "kieu": "BO",
+ "chi_so": {"mau": 2380, "giap": 10, "chem": 10, "chem_phep": true, "toc_do": 0.25, "co": 1.9, "so_gd": 2, "nghi": 64},
+ "nhip": "phong_thu",
+ "rgb": "EC407A",
+ "thanh": "PINK",
+ "mac": {
+  "HEAD": {"mon": "purple_shulker_box"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "8E24AA"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "6A1B9A"},
+  "FEET": {"mon": "leather_boots", "nhuom": "4A148C"}
+ },
+ "trang_suc": [
+  {"khoi": "purpur_block", "lech": 1.0, "cao": -1.2, "co": 0.55},
+  {"khoi": "magenta_stained_glass", "lech": 1.0, "cao": -2.0, "co": 0.45},
+  {"khoi": "purpur_pillar", "lech": 1.0, "cao": -2.8, "co": 0.5}
+ ],
+ "chieu": [
+  {
+   "ten": "Đạn Nâng Vỏ",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": false,
+   "st": 8.0,
+   "so": {"so": 3, "toc": 0.22, "song": 150},
+   "dau_hieu": "mấy khối đen nhấc lên xoay quanh bà rồi đuổi theo người"
+  },
+  {
+   "ten": "Tráo Hộp",
+   "modun": "phan_than",
+   "gd": 1,
+   "di": false,
+   "st": 9.0,
+   "so": {"so": 3, "lau": 160},
+   "dau_hieu": "mấy bóng đội hộp giống hệt bà chạy vòng quanh rồi đứng im"
+  },
+  {
+   "ten": "Đè Nắp",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 10.0,
+   "so": {"ban_kinh": 3.5, "them": 1, "xa": 5},
+   "bao": 32,
+   "dau_hieu": "vòng tím hiện dưới chân rồi khép nhỏ dần"
+  },
+  {
+   "ten": "Vòng Gai Vỏ",
+   "modun": "song",
+   "gd": 2,
+   "di": false,
+   "st": 11.0,
+   "so": {"so": 3, "toc": 0.5, "cach": 18},
+   "dau_hieu": "một vòng sáng khép vào chân bà rồi sóng tím sát đất lan ra mấy đợt"
+  },
+  {
+   "ten": "Gọi Vỏ Con",
+   "modun": "he_khien",
+   "gd": 2,
+   "di": true,
+   "st": 0.0,
+   "so": {"so": 2, "lau": 400},
+   "dau_hieu": "những vòng trận nhỏ sáng quanh bà, rồi hộ vệ cầm khiên hiện ra"
+  },
+  {
+   "ten": "Lực Bay Lạc",
+   "modun": "trong_luc",
+   "gd": 2,
+   "di": false,
+   "st": 9.0,
+   "so": {"ban_kinh": 4, "lau": 60, "nang": 1},
+   "dau_hieu": "ba quầng xanh nhạt mở ra trên sân, bên trong có mũi tên chỉ lên"
+  },
+  {
+   "ten": "Đóng Nắp Cả Phòng",
+   "ghep": ["hut", "doi_o"],
+   "cach_tick": 84,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 10.0,
+   "dau_hieu": "mọi thứ bị hút về phía bà, rồi sàn chia ô: đứng vào ô xanh"
+  }
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 3, "mau": 10, "choang": 80}, "loi": "Mấy tế đàn quanh sân đang đỡ đòn cho bà. Đập vỡ hết thì vỏ bà hở toang!"}],
+ "luat_san": [{"ma": "hai_tang", "so": {"cao": 3, "be": 4}}],
+ "loi": {
+  "ra_mat": ["Khẽ thôi, các con ta đang ngủ trong hộp.", "Cái nào là ta? Chọn cho kỹ, chọn sai thì vỏ rỗng cắn lại đấy.", "Ngươi to quá. Ta phải gấp ngươi lại cho vừa một ngăn."],
+  "doi_pha": ["Ngươi làm chúng thức rồi! Đậy nắp, đậy hết nắp lại."],
+  "thua": ["Đừng mở cái hộp cuối... trong ấy lạnh lắm.", "Đậy nắp cho ta. Chậm thôi, kẻo lũ nhỏ giật mình."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Vỏ Mẫu Nguyên Khối",
+ "y_tuong": "Bà chủ kho đội hộp vỏ trên đầu, lẫn mình giữa những bóng giống hệt và mượn tế đàn đỡ đòn: người chơi phải nhìn cho kỹ rồi mới ra tay.",
+ "noi_gap": "Sân boss vùng Hư Vô: đốt đủ bốn bệ lửa, tới lượt thì bà chủ kho bước ra",
+ "meo": "Khi bà tráo hộp chỉ đánh người có khối quay quanh mình, và đập vỡ hết tế đàn để bà hết được đỡ đòn."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "dau_dan",
+ "cc": "CC-053",
+ "ten": "Đầu đàn",
+ "nhom": "Quái và sinh thái",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcDauDan",
+ "so": {
+  "bay": 4,
+  "tam": 12,
+  "roi": 8,
+  "nghi": 120,
+  "thuong": 3,
+  "tran": 12
+ },
+ "mo_ta": "Từ 4 con quái cùng nhắm một người thì có một đầu đàn phát sáng, gọi cả bầy vào và làm chúng chạy nhanh hơn. Hạ đầu đàn thì bầy yếu đi, bỏ chạy và để lại Tro Canh cho người chơi.",
+ "cach_choi": "Gặp bầy đông, tìm con đang phát sáng và hạ nó trước: cả bầy sẽ tháo chạy, bạn có thời gian thở hoặc đuổi theo. Được Tro Canh, có trần mỗi giờ chơi."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_nether_cao_hoi_nam",
+ "ten": "Cáo Ngửi Nấm",
+ "loai": "hien",
+ "vung": "nether",
+ "he": "gai",
+ "than": "fox",
+ "chi_so": {"mau": 12, "danh": 0, "danh_phep": false, "toc": 0.97, "co": 0.9},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 5, "den": 12}}, {"ma": "nhay_cao", "so": {"luc": 0.5, "nhip": 160, "ban_kinh": 2}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {},
+ "chien_loi_pham": ["Rễ Thuốc", "Nấm Khô"],
+ "y_tuong": "Nó giữ một khoảng cách với người: bị áp sát thì lùi, còn đứng xa quá thì tự tiến lại gần, nên cứ đứng yên là nó theo, bước tới là nó chạy.",
+ "diem_yeu": "Rất mỏng máu, một cú đánh là nó bỏ chạy mất hút.",
+ "noi_gap": "Rừng đỏ thẫm và rừng xanh lệch, ở ranh giới hai khu rừng."
+}

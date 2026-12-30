@@ -1,0 +1,12 @@
+{
+ "ma": "khang_va_thich_nghi",
+ "cc": "CC-003",
+ "ten": "Kháng và thích nghi",
+ "nhom": "Chiến đấu và trạng thái",
+ "loai": "luat_moi",
+ "trong_he": "nd.quai",
+ "tep": "mod/src/dq2quai/Khang.java",
+ "so": { "phut": 10, "cach": 10, "mien": 8, "buoc": 0.01, "toi_da": 0.15 },
+ "mo_ta": "Món có hệ khắc loài quái thì đau hơn một phần tư, món bị loài ấy khắc thì yếu đi. Dùng mãi một hệ lên một loài thì nó quen dần, mất tới 15 % sát thương.",
+ "cach_choi": "Nhìn dòng báo trên thanh đồ. Khi loài đã quen đòn, đổi sang món hệ khác để đánh đủ sức lại, tốt nhất là hệ khắc nó. Nghỉ đánh loài đó mười phút cũng hết."
+}

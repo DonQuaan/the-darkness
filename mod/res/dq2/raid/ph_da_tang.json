@@ -1,0 +1,12 @@
+{
+ "ma": "ph_da_tang",
+ "ten": "Đá Tảng",
+ "kieu": "phuoc",
+ "loai": "doi_chac",
+ "luat": "chi_so",
+ "mo_ta": "Khó bị hất lùi hơn hẳn, chạy chậm đi 8 %. Đứng chắn cửa cho cả đội.",
+ "so": {
+  "lui": 0.6,
+  "toc": 0.92
+ }
+}

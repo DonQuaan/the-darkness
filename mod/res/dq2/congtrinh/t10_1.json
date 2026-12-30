@@ -1,0 +1,37 @@
+{
+ "ma": "t10_1",
+ "ten": "Giàn Cẩu Treo Buồm Đen",
+ "mat_bang": "t10",
+ "bien_the": 1,
+ "vung": "co_may",
+ "kieu": "o_quai",
+ "tham_so": {
+  "so_do": "gian_cau",
+  "so_san": 3,
+  "chenh_cao": 5
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_co_may_moc_xich",
+  "q_co_may_tho_han",
+  "q_co_may_tuong_rinh_luong",
+  "q_co_may_nhen_thoi"
+ ],
+ "viec": "Đánh lùi ba lượt máy canh trên ba bệ dưới xà cẩu, lượt cuối có con đầu đàn; xong thì sau ba ngày game giàn mới chạy lại.",
+ "su": "Hộp đồ nghề còn mở, cờ lê nằm đúng chỗ người thợ đặt xuống. Sợi xích thứ tư mới hàn được một nửa mối nối.",
+ "moc": {
+  "be": [
+   [10, 6, 3],
+   [23, 11, 3],
+   [36, 8, 3]
+  ],
+  "ruong": [
+   [38, 8, 1],
+   [21, 11, 1]
+  ],
+  "cua": [
+   [10, 1, 23]
+  ]
+ },
+ "kich_thuoc": [47, 39, 25]
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_bien_sau_tha_den",
+ "ten": "Kẻ Thả Đèn Vong",
+ "loai": "thu_dich",
+ "vung": "bien_sau",
+ "he": "tich",
+ "than": "witch",
+ "chi_so": {"mau": 30, "danh": 7, "danh_phep": true, "toc": 1.11, "co": 0.9},
+ "net": [{"ma": "chua_ban", "so": {"ban_kinh": 8, "hoi": 0.05, "nhip": 80}}, {"ma": "nem_vat", "so": {"tam": 12, "st": 5, "nhip": 70}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "4B2E6B"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vỏ Đèn Sò", "Chuỗi Vỏ Sò Khấn"],
+ "y_tuong": "Nó ném vật theo đường cong xuống chỗ bạn đứng và hồi máu cho đồng loại bị thương gần nó. Bước khỏi vòng đánh dấu rồi áp sát đánh ngay.",
+ "diem_yeu": "Đánh trúng lúc nó đang khựng lại chữa cho đồng loại là ngắt được phép.",
+ "noi_gap": "Phế tích ngầm và quanh miếu chìm, đi cùng bầy quái chết đuối."
+}

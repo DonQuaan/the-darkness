@@ -1,0 +1,14 @@
+{
+ "ma": "khe_dong_ho_cat",
+ "ten": "Đồng Hồ Cát",
+ "kieu": "khe",
+ "mo_ta": "Đợt nào kéo quá 75 giây thì quái nổi điên, càng lâu càng nhanh và đau. Dồn chiêu dọn sớm, đừng thả diều. Lợi: thắng trận được thêm 1 Sáp Rạng Đông.",
+ "so": {
+  "han": 75,
+  "buoc": 20
+ },
+ "loi": {
+  "qua": "sap_rang_dong",
+  "so": 1
+ }
+}

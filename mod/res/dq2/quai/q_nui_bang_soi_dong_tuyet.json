@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_soi_dong_tuyet",
+ "ten": "Sói Bờm Sương",
+ "loai": "thu_dich",
+ "vung": "nui_bang",
+ "he": "suong",
+ "than": "wolf",
+ "chi_so": {"mau": 30, "danh": 7, "danh_phep": false, "toc": 1.04, "co": 0.9},
+ "net": [{"ma": "theo_dan", "so": {"ban_kinh": 12, "gay": 0.1}}, {"ma": "lao_toi", "so": {"tam": 12, "luc": 1.4, "nhip": 90}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lông Sương", "Nanh Lạnh"],
+ "y_tuong": "Chúng hay tụ thành đàn rồi lao vào người. Càng nhiều con đứng gần nhau thì chúng càng đánh mạnh, nên hãy tách một con ra hạ trước khi cả đàn dồn lại.",
+ "diem_yeu": "Đàn càng đông càng mạnh; con cuối cùng lẻ loi thì yếu hẳn, hạ dần từng con là được.",
+ "noi_gap": "Băng nguyên trống và sườn tuyết, đi thành đàn ba tới năm con lúc chạng vạng và ban đêm."
+}

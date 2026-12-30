@@ -1,0 +1,18 @@
+{
+ "ma": "q_san_chuong_cam_co_tu",
+ "ten": "Kẻ Cắm Cờ Tụ",
+ "loai": "thu_dich",
+ "vung": "san_chuong",
+ "he": "huyet",
+ "than": "pillager",
+ "chi_so": {"mau": 36, "danh": 7, "danh_phep": false, "toc": 0.9, "co": 1.14},
+ "net": [{"ma": "goi_bay", "so": {"so": 2, "nhip": 400, "mau": 0.5}}, {"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "8B1E1E"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "7A1F1F"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vải Cờ Sờn"],
+ "y_tuong": "Khi máu xuống nó gọi thêm đồng bọn, rồi giữ khoảng cách mà bắn từ xa. Người chơi phải áp sát để cắt đường gọi bầy trước khi đám lính kéo tới.",
+ "diem_yeu": "Nó lùi khi bị áp sát nên đuổi mãi không tới; đứng yên cho nó tự lại gần, hoặc chặn đường lùi của nó.",
+ "noi_gap": "Sân Chuông, đi giữa đội hình từ đợt raid thứ hai"
+}

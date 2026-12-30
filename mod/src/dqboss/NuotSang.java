@@ -237,6 +237,7 @@ final class NuotSang {
 		int bao = Mau.bao(t, nn ? 26 : 20);
 		int lanMat = d == 1 ? 46 : 34;
 		return new Chieu.Dien() {
+			private final List<Entity> vetBao = new ArrayList<>();
 			private Vec3 h;
 			private @Nullable ServerPlayer theo;
 			private float gocCu;
@@ -280,7 +281,7 @@ final class NuotSang {
 					t.an(false);
 					h = Mau.huong(t.boss.position(), t.muc.position());
 					Ve.am(t.w, t.boss.position(), SoundEvents.WARDEN_EMERGE, 2, 1.8);
-					t.vatBao(Ve.dai(t.w, t.boss.position(), Ve.yaw(h), 6, 5, 0x1DE9B6), bao);
+					vetBao.add(t.vatBao(Ve.dai(t.w, t.boss.position(), Ve.yaw(h), 6, 5, 0x1DE9B6), bao));
 				}
 				Vec3 a = t.boss.position();
 				t.nhinVe(a.add(h));
@@ -306,6 +307,7 @@ final class NuotSang {
 			@Override
 			public void dut() {
 				t.an(false);
+				vetBao.forEach(t::boVat);
 			}
 		};
 	}
@@ -414,19 +416,14 @@ final class NuotSang {
 			huong.add(h);
 			boolean sau = dang == 2 && k % 2 == 1;
 			Chieu.Dien hang = hangTua(t, goc, h, dang == 1, sau ? TUA_MO : TUA, da);
-			ds.add(sau ? new Chieu.Dien() {
-				@Override
-				public boolean tick(int i) {
-					return i < 16 || hang.tick(i - 16);
-				}
-			} : hang);
+			ds.add(sau ? Mau.coDut(i -> i < 16 || hang.tick(i - 16), hang::dut) : hang);
 		}
 		Chieu.Dien tat = Mau.noi(ds, 0);
-		return i -> {
+		return Mau.coDut(i -> {
 			if (dang == 2 && i < 24 && i % 5 == 0) for (int k = 0; k < 6; k++)
 				Ve.duong(t.w, Ve.bui(k % 2 == 0 ? TUA : TUA_MO, k % 2 == 0 ? 1.6 : 0.7), goc.add(huong.get(k).scale(2)).add(0, 0.2, 0), goc.add(huong.get(k).scale(13)).add(0, 0.2, 0), 1);
 			return tat.tick(i);
-		};
+		}, tat::dut);
 	}
 
 	// ---------- Vực Thẳm ----------
@@ -438,12 +435,16 @@ final class NuotSang {
 	static Chieu.Dien baHoi(Tran t, Consumer<Vec3> no, Consumer<ServerPlayer> trung) {
 		int bao = Math.max(t.baoItNhat(), 26);
 		Chieu.Dien d = hut(t, () -> t.boss.position(), no, trung);
-		return i -> {
+		List<Entity> cuoi = new ArrayList<>(); // vòng của hơi cuối, vẽ lại vì vòng đầu đã hết giờ
+		return Mau.coDut(i -> {
 			if (i == bao - 8 || i == bao + 20 || i == bao + 48) Ve.am(t.w, t.boss.position(), SoundEvents.WARDEN_SNIFF, 3, 0.6);
 			if (i >= bao + 18 && i < bao + 28 || i >= bao + 46 && i < bao + 56) return true;
-			if (i == bao + 56) Ve.tranPhap(t, t.boss.position(), 4.6, 0x004D40, 20);
+			if (i == bao + 56) cuoi.addAll(Ve.phapGiu(t, t.boss.position(), 4.6, 0x004D40, 20));
 			return d.tick(i < bao + 28 ? i : i < bao + 56 ? i - 10 : i - 20);
-		};
+		}, () -> {
+			d.dut();
+			cuoi.forEach(t::boVat);
+		});
 	}
 
 	/** Lệch Tâm: tâm hút cách thân 5 khối. */

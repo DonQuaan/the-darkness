@@ -1,0 +1,8 @@
+{
+ "ma": "cd_thu_tro",
+ "ten": "Gom Tro Về Bệ",
+ "kieu": "chien_dich",
+ "mo_ta": "Quái ngã để lại nắm tro còn đỏ, để lâu sẽ nguội mất. Hạ quái xong phải chạy ra nhặt rồi mang về bệ giữa sân; ai ngã khi đang mang thì tro rơi lại tại chỗ.",
+ "luat": "Nhặt tro quái đánh rơi đem về bệ giữa sân, đủ tro là bầy tan.",
+ "so": {"can": 8, "can_them": 3, "mang": 4, "chay": 30, "doi": 40, "tam_nhat": 1.8, "tam_be": 3, "hong": 3, "phat": 1.12}
+}

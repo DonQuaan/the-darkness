@@ -1,0 +1,124 @@
+{
+ "ma": "nether_co_nguc_vuong",
+ "ten": "Cổ Ngục Vương",
+ "danh_hieu": "Kẻ Giữ Bảy Khoá",
+ "hang": "S",
+ "vung": "nether",
+ "he": "tich",
+ "than": "wither_skeleton",
+ "kieu": "BO",
+ "chi_so": {"mau": 2210, "giap": 12, "chem": 12, "chem_phep": false, "toc_do": 0.25, "co": 2.2, "so_gd": 3, "nghi": 56},
+ "nhip": "doi_pha",
+ "rgb": "5E35B1",
+ "thanh": "PURPLE",
+ "mac": {
+  "HEAD": {"mon": "netherite_helmet", "vien": ["amethyst", "silence"]},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "311B92", "vien": ["iron", "rib"]},
+  "LEGS": {"mon": "netherite_leggings"},
+  "FEET": {"mon": "netherite_boots"},
+  "MAINHAND": {"mon": "iron_chain"},
+  "OFFHAND": {"mon": "soul_lantern"}
+ },
+ "trang_suc": [
+  {"khoi": "iron_chain", "lech": 1.2, "cao": -1.4, "co": 0.8},
+  {"khoi": "crying_obsidian", "lech": 1.2, "cao": -0.4, "co": 0.45},
+  {"khoi": "iron_chain", "lech": 1.2, "cao": -2.2, "co": 0.8},
+  {"khoi": "soul_lantern", "lech": 1.2, "cao": -0.4, "co": 0.55}
+ ],
+ "chieu": [
+  {
+   "ten": "Xích Giáng Ngục",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"so": 8, "cach": 2.5, "ban_kinh": 1.8, "cach_tick": 5},
+   "dau_hieu": "một dãy vòng tím nổ nối nhau từ chỗ hắn chạy thẳng về phía một người"
+  },
+  {
+   "ten": "Hắc Cầu Truy Án",
+   "modun": "tra_dan",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"so": 1, "toc": 0.38, "mau_boss": 0.02},
+   "dau_hieu": "một quả cầu tím đen tụ trước ngực hắn rồi lững lờ trôi tới người bị gọi"
+  },
+  {
+   "ten": "Lệnh Đóng Cửa",
+   "modun": "cao_thap",
+   "gd": 1,
+   "di": true,
+   "st": 11,
+   "so": {"dot": 2, "cao": 1.2},
+   "dau_hieu": "chuông ngục điểm: vạch đỏ sát sàn thì nhảy, vạch tím ngang ngực thì cúi"
+  },
+  {
+   "ten": "Gọi Cai Tù",
+   "modun": "he_khien",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 2, "lau": 320},
+   "dau_hieu": "lính gác ngục phát sáng hiện quanh vua, đòn đánh vào vua bật ra"
+  },
+  {
+   "ten": "Hơi Ngục Lạnh",
+   "modun": "cuong_phong",
+   "gd": 2,
+   "di": false,
+   "st": 9,
+   "so": {"lau": 70, "luc": 0.55},
+   "dau_hieu": "hơi lạnh từ dưới ngục thổi ngang cả sân, tàn tro bay xiết về một phía"
+  },
+  {
+   "ten": "Vòng Gông",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 12.5,
+   "so": {"trong": 4, "ngoai": 18},
+   "bao": 34,
+   "dau_hieu": "vành gông sắt hiện rộng quanh hắn, chỉ còn khoảng sát chân vua là chừa trống"
+  },
+  {
+   "ten": "Bản Án Chung Thân",
+   "ghep": ["ban_loat", "vong_no"],
+   "cach_tick": 26,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "dau_hieu": "hắn giơ cao chùm chìa: đạn toả hình quạt trước, vòng dưới chân khép sau"
+  },
+  {
+   "ten": "Ấn Bảy Khoá",
+   "modun": "ky_nether_co_nguc_vuong",
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 11,
+   "so": {"nhat": 8, "nhip": 28, "rong": 1.0},
+   "dau_hieu": "chuông ngục đổ dài, bảy ổ khoá cháy lửa hồn mọc quanh sân, sợi lửa nối chúng với hắn"
+  }
+ ],
+ "cach_pha": [
+  {"ma": "dut_xich", "so": {"so": 3, "mau": 4, "choang": 90}, "loi": "Cột mờ nối xích tiếp sức cho hắn: chém đứt mắt xích sáng giữa mỗi dây, đứt hết là hắn khuỵu."},
+  {"ma": "pha_vat", "so": {"so": 3, "mau": 12, "choang": 80}, "loi": "Đập vỡ hết tế đàn quanh sân: còn cái nào là đòn của bạn còn bị đỡ bớt, vỡ sạch thì hắn choáng."}
+ ],
+ "luat_san": [{"ma": "xac_linh", "so": {"st": 0.012}}, {"ma": "san_thu_hep", "so": {"con": 0.7}}],
+ "loi": {
+  "ra_mat": [
+   "Lại một tên tự tìm tới cửa ngục. Tên gì, tội gì? Thôi, ta cứ ghi là tội đến.",
+   "Bảy khoá, một chùm chìa, và chưa tù nhân nào của ta được về nhà.",
+   "Đứng yên cho ta đo. Xà lim của ngươi cần rộng chừng ấy."
+  ],
+  "doi_pha": ["Đóng cổng ngoài! Phiên thẩm vấn này còn dài lắm.", "Hỏi cung xong rồi. Giờ tới lượt bảy ổ khoá lên tiếng."],
+  "thua": ["Khoá bật cả rồi... Khoan đã. Thứ ta nhốt ở dưới, giờ ai coi?", "Bản án cuối cùng ta đọc, hoá ra là dành cho chính mình."]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Chìa Khoá Ngục Cổ",
+ "y_tuong": "Vua cai ngục quất xích, gọi cai tù che đòn và ép sân hẹp dần. Muốn hắn khuỵu phải chém đứt xích nuôi hắn hoặc đập tế đàn đỡ đòn; tới cuối hắn dựng bảy ổ khoá, người chơi dụ xích quất vỡ từng ổ.",
+ "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì tiếng xích sẽ vọng lên",
+ "meo": "Chém mắt xích và đập tế đàn để hắn choáng; lúc bảy khoá mọc lên thì đứng trước ổ còn sáng, xích đổi màu là bước ngang."
+}

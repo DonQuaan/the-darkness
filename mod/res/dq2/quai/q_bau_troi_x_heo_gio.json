@@ -1,0 +1,18 @@
+{
+ "ma": "q_bau_troi_x_heo_gio",
+ "ten": "Heo Gió Húc Vách",
+ "loai": "thu_dich",
+ "vung": "bau_troi",
+ "he": "gai",
+ "than": "hoglin",
+ "chi_so": {"mau": 36, "danh": 7, "danh_phep": false, "toc": 0.9, "co": 1.0},
+ "net": [{"ma": "lao_toi", "so": {"tam": 12, "luc": 1.3, "nhip": 90}}, {"ma": "yeu_lung", "so": {"chiu": 0.2, "lung": 1.8}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Nanh Cong Lộng Gió", "Lông Gáy Cứng"],
+ "y_tuong": "Da trước trán dày tới mức kiếm khó xước, người chơi đợi nó khựng lấy đà, bước ngang cho nó lao hụt rồi quay lại đánh vào mông.",
+ "diem_yeu": "Đã lao thì không đổi hướng, phía sau mềm và hở.",
+ "noi_gap": "Dải cỏ dài sát mép vực"
+}

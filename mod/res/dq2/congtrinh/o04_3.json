@@ -1,0 +1,46 @@
+{
+ "ma": "o04_3",
+ "ten": "Giếng Cần Trục Ngủ Quên",
+ "mat_bang": "o04",
+ "bien_the": 3,
+ "vung": "co_may",
+ "kieu": "o_quai",
+ "tham_so": {
+  "ban_kinh": 15,
+  "ngang": 15,
+  "dinh": 0,
+  "day": -18,
+  "so_vong": 2.5,
+  "so_cau": 3,
+  "dao": 4,
+  "cao_dao": -9,
+  "mieng": "can_truc",
+  "so_be": 3,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_co_may_moc_xich",
+  "q_co_may_tho_han",
+  "q_co_may_day_khoi",
+  "q_co_may_nhen_thoi"
+ ],
+ "viec": "Xuống đáy và trụ qua ba lượt máy canh quanh ba bệ, lượt cuối có con đầu đàn; rương trên đảo trụ đi theo cầu mà lấy.",
+ "su": "Ròng rọc dừng giữa chừng, móc xích thả xuống lòng giếng chưa kịp kéo lên. Ba chiếc cầu đều dẫn về một trụ, trên đó chỉ còn đúng một cái hòm khoá.",
+ "moc": {
+  "be": [
+   [18, 1, 27],
+   [10, 1, 13],
+   [26, 1, 13]
+  ],
+  "ruong": [
+   [18, 10, 18],
+   [32, 7, 13]
+  ],
+  "cua": [
+   [18, 19, 36]
+  ]
+ },
+ "kich_thuoc": [37, 41, 37],
+ "chim": 18
+}

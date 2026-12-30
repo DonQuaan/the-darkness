@@ -1,0 +1,39 @@
+{
+ "ma": "n05_1",
+ "ten": "Gốc Đổ Ôm Vòm Rễ",
+ "mat_bang": "n05",
+ "bien_the": 1,
+ "vung": "rung_dam",
+ "kieu": "hiem",
+ "tham_so": {
+  "dang": "tan_vom",
+  "so_re": 6,
+  "noi_vom": true,
+  "ban_kinh": 22,
+  "cao": 15,
+  "so_be": 1,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_rung_dam_re_nga_chan",
+  "q_rung_dam_bong_treo_canh",
+  "q_rung_dam_tay_chim_bun",
+  "q_rung_dam_nau_nam"
+ ],
+ "viec": "Đứng giữ vòng sáng trong lòng gốc đủ chín mươi giây. Nếu gốc giấu một chiếc ấn thì cầm lấy rồi chạy ra cửa trước khi hết giờ.",
+ "su": "Giữa gốc còn một bếp đá, ba cái bát úp và một cái ngửa. Ai đó đã cột dây thừng quanh rễ để tìm đường về, rồi dây đứt ngay ở khúc rễ thứ hai.",
+ "moc": {
+  "be": [
+   [22, 1, 22]
+  ],
+  "ruong": [
+   [22, 1, 16],
+   [7, 1, 13]
+  ],
+  "cua": [
+   [22, 1, 44]
+  ]
+ },
+ "kich_thuoc": [45, 22, 46]
+}

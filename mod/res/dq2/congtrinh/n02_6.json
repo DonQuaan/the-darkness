@@ -1,0 +1,46 @@
+{
+ "ma": "n02_6",
+ "ten": "Mắt Không Chịu Nhắm",
+ "mat_bang": "n02",
+ "bien_the": 6,
+ "vung": "the_end",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "tron",
+  "mi": "vom",
+  "ban_kinh": 17,
+  "rong": 0,
+  "lech": 0,
+  "sau": 8,
+  "vong": 0.83,
+  "cao_mi": 14,
+  "khep": 0.7,
+  "so_be": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_the_end_linh_gac_cong",
+  "q_the_end_khien_guong",
+  "q_the_end_bong_sau_lung"
+ ],
+ "viec": "Thắp đủ bốn bệ lửa dưới vòm mi để gọi chủ tướng; đá đổ dưới sân là chỗ nấp khi nó ra đòn nặng.",
+ "su": "Vòm mi ngừng khép khi chỉ còn một khe hẹp. Trên đá có vết nêm đóng từ bên trong, cái này chồng lên cái kia, đến chiếc cuối thì đứt ngang.",
+ "moc": {
+  "be": [
+   [28, 1, 28],
+   [14, 1, 28],
+   [14, 1, 14],
+   [28, 1, 14]
+  ],
+  "ruong": [
+   [5, 1, 9],
+   [3, 1, 30]
+  ],
+  "cua": [
+   [21, 9, 42]
+  ]
+ },
+ "kich_thuoc": [43, 23, 43],
+ "chim": 8
+}

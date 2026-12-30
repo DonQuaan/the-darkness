@@ -1,0 +1,19 @@
+{
+ "ma": "dau_an",
+ "ten": "Dấu Ấn",
+ "loai": "vukhi",
+ "lop": "dq2vukhi.DongDauAn",
+ "so": {
+  "chong": {
+   "mac": 4.0,
+   "tu": 3.0,
+   "den": 8.0
+  },
+  "he": {
+   "mac": 1.2,
+   "tu": 0.6,
+   "den": 2.2
+  }
+ },
+ "mo_ta": "Đánh dấu chồng, đủ dấu thì bùng."
+}

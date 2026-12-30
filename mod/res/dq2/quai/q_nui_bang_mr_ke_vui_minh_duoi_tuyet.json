@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_mr_ke_vui_minh_duoi_tuyet",
+ "ten": "Kẻ Vùi Mình Dưới Tuyết",
+ "loai": "thu_dich",
+ "vung": "nui_bang",
+ "he": "suong",
+ "than": "stray",
+ "chi_so": {"mau": 28, "danh": 5, "danh_phep": false, "toc": 1.05, "co": 1.0},
+ "net": [{"ma": "don_tho", "so": {"nhip": 180, "tam": 11}}, {"ma": "rinh_sau", "so": {"gay": 0.9, "tam": 16}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "2F6FA8"}, "MAINHAND": {"mon": "iron_shovel"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mảnh Vải Liệm Đóng Băng"],
+ "y_tuong": "Bạn còn nhìn từ xa thì nó đứng im, quay đi là nó lẻn tới vồ. Thấy bụi tuyết bốc lên gần mình thì bước khỏi đó rồi xoay mặt tìm nó, gặp mắt bạn trước khi vồ là nó hụt đà và đứng ngây ra.",
+ "diem_yeu": "Vồ hụt thì nó khựng khá lâu. Lúc vừa trồi khỏi tuyết nó cũng đứng yên, đánh ngay.",
+ "noi_gap": "Triền tuyết dày không có lấy một gốc cây."
+}

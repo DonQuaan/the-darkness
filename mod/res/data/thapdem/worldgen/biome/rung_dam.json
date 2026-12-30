@@ -1,0 +1,366 @@
+{
+ "attributes": {
+  "minecraft:audio/background_music": {
+   "default": {
+    "sound": "minecraft:music.overworld.swamp",
+    "min_delay": 12000,
+    "max_delay": 24000
+   }
+  },
+  "minecraft:gameplay/natural_mob_spawns": {
+   "argument": {
+    "spawn_costs": {
+     "minecraft:evoker": {
+      "charge": 1.0,
+      "energy_budget": 0.12
+     },
+     "minecraft:hoglin": {
+      "charge": 1.0,
+      "energy_budget": 0.12
+     },
+     "minecraft:silverfish": {
+      "charge": 1.0,
+      "energy_budget": 0.12
+     },
+     "minecraft:vex": {
+      "charge": 1.0,
+      "energy_budget": 0.12
+     },
+     "minecraft:zoglin": {
+      "charge": 1.0,
+      "energy_budget": 0.12
+     }
+    },
+    "spawns_by_category": {
+     "monster": [
+      {
+       "type": "minecraft:zombie_villager",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 2
+       },
+       "weight": 25
+      },
+      {
+       "type": "minecraft:bogged",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 4
+       },
+       "weight": 40
+      },
+      {
+       "type": "minecraft:stray",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 4
+       },
+       "weight": 20
+      },
+      {
+       "type": "minecraft:zoglin",
+       "count": 1,
+       "weight": 1
+      },
+      {
+       "type": "minecraft:zombie",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 4
+       },
+       "weight": 95
+      },
+      {
+       "type": "minecraft:spider",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 4
+       },
+       "weight": 90
+      },
+      {
+       "type": "minecraft:cave_spider",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 3
+       },
+       "weight": 35
+      },
+      {
+       "type": "minecraft:creeper",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 3
+       },
+       "weight": 60
+      },
+      {
+       "type": "minecraft:witch",
+       "count": 1,
+       "weight": 20
+      },
+      {
+       "type": "minecraft:slime",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 3
+       },
+       "weight": 100
+      },
+      {
+       "type": "minecraft:drowned",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 3
+       },
+       "weight": 60
+      },
+      {
+       "type": "minecraft:creaking",
+       "count": 1,
+       "weight": 8
+      },
+      {
+       "type": "minecraft:silverfish",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 3
+       },
+       "weight": 25
+      },
+      {
+       "type": "minecraft:hoglin",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 2
+       },
+       "weight": 8
+      },
+      {
+       "type": "minecraft:evoker",
+       "count": 1,
+       "weight": 1
+      },
+      {
+       "type": "minecraft:vex",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 2
+       },
+       "weight": 4
+      }
+     ],
+     "creature": [
+      {
+       "type": "minecraft:fox",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 4
+       },
+       "weight": 4
+      },
+      {
+       "type": "minecraft:mooshroom",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 4
+       },
+       "weight": 5
+      },
+      {
+       "type": "minecraft:sniffer",
+       "count": 1,
+       "weight": 1
+      },
+      {
+       "type": "minecraft:bee",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 3
+       },
+       "weight": 2
+      },
+      {
+       "type": "minecraft:parrot",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 2
+       },
+       "weight": 20
+      },
+      {
+       "type": "minecraft:turtle",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 5
+       },
+       "weight": 5
+      },
+      {
+       "type": "minecraft:frog",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 5
+       },
+       "weight": 16
+      },
+      {
+       "type": "minecraft:panda",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 2
+       },
+       "weight": 4
+      },
+      {
+       "type": "minecraft:allay",
+       "count": 1,
+       "weight": 1
+      },
+      {
+       "type": "minecraft:camel",
+       "count": 1,
+       "weight": 3
+      },
+      {
+       "type": "minecraft:wolf",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 4
+       },
+       "weight": 8
+      }
+     ],
+     "ambient": [
+      {
+       "type": "minecraft:bat",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 4,
+        "max_inclusive": 8
+       },
+       "weight": 10
+      }
+     ],
+     "axolotls": [
+      {
+       "type": "minecraft:axolotl",
+       "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 4
+       },
+       "weight": 10
+      }
+     ]
+    }
+   },
+   "modifier": "overlay"
+  },
+  "minecraft:gameplay/surface_slime_spawn_chance": 0.5,
+  "minecraft:visual/fog_color": "#8f9e74",
+  "minecraft:visual/sky_color": "#6a8f7a",
+  "minecraft:visual/water_fog_color": "#23301a"
+ },
+ "carvers": [
+  "minecraft:cave",
+  "minecraft:cave_extra_underground",
+  "minecraft:canyon"
+ ],
+ "downfall": 0.95,
+ "effects": {
+  "foliage_color": "#4a6b2a",
+  "grass_color": "#5c7a34",
+  "water_color": "#5a6b3a"
+ },
+ "features": [
+  [],
+  [
+   "minecraft:lake_lava_underground"
+  ],
+  [
+   "minecraft:amethyst_geode"
+  ],
+  [
+   "minecraft:fossil_upper",
+   "minecraft:fossil_lower",
+   "minecraft:monster_room",
+   "minecraft:monster_room_deep"
+  ],
+  [],
+  [],
+  [
+   "minecraft:ore_dirt",
+   "minecraft:ore_gravel",
+   "minecraft:ore_granite_upper",
+   "minecraft:ore_granite_lower",
+   "minecraft:ore_diorite_upper",
+   "minecraft:ore_diorite_lower",
+   "minecraft:ore_andesite_upper",
+   "minecraft:ore_andesite_lower",
+   "minecraft:ore_tuff",
+   "minecraft:ore_coal_upper",
+   "minecraft:ore_coal_lower",
+   "minecraft:ore_iron_upper",
+   "minecraft:ore_iron_middle",
+   "minecraft:ore_iron_small",
+   "minecraft:ore_gold",
+   "minecraft:ore_gold_lower",
+   "minecraft:ore_redstone",
+   "minecraft:ore_redstone_lower",
+   "minecraft:ore_diamond",
+   "minecraft:ore_diamond_medium",
+   "minecraft:ore_diamond_large",
+   "minecraft:ore_diamond_buried",
+   "minecraft:ore_lapis",
+   "minecraft:ore_lapis_buried",
+   "minecraft:ore_copper",
+   "minecraft:disk_clay"
+  ],
+  [],
+  [
+   "minecraft:spring_water",
+   "minecraft:spring_lava"
+  ],
+  [
+   "minecraft:glow_lichen",
+   "minecraft:bamboo_light",
+   "minecraft:trees_mangrove",
+   "minecraft:trees_swamp",
+   "minecraft:flower_swamp",
+   "minecraft:patch_grass_jungle",
+   "minecraft:patch_waterlily",
+   "minecraft:brown_mushroom_swamp",
+   "minecraft:red_mushroom_swamp",
+   "minecraft:patch_sugar_cane_swamp",
+   "minecraft:patch_firefly_bush_swamp",
+   "minecraft:patch_firefly_bush_near_water_swamp",
+   "minecraft:seagrass_swamp"
+  ],
+  [
+   "minecraft:freeze_top_layer"
+  ]
+ ],
+ "has_precipitation": true,
+ "temperature": 0.9
+}

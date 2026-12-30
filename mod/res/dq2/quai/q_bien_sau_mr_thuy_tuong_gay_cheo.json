@@ -1,0 +1,22 @@
+{
+ "ma": "q_bien_sau_mr_thuy_tuong_gay_cheo",
+ "ten": "Thuỷ Tướng Gãy Chèo",
+ "loai": "tinh_anh",
+ "vung": "bien_sau",
+ "he": "loi",
+ "than": "drowned",
+ "chi_so": {"mau": 100, "danh": 10, "danh_phep": false, "toc": 1.0, "co": 1.45},
+ "net": [
+  {"ma": "nem_vat", "so": {"tam": 14, "st": 8, "nhip": 100}},
+  {"ma": "lao_toi", "so": {"tam": 11, "luc": 1.2, "nhip": 120}},
+  {"ma": "yeu_lung", "so": {"chiu": 0.25, "lung": 1.6}}
+ ],
+ "mac": {"HEAD": {"mon": "iron_helmet"}, "CHEST": {"mon": "chainmail_chestplate"}, "LEGS": {"mon": "leather_leggings", "nhuom": "922B21"}, "MAINHAND": {"mon": "iron_axe"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Mái Chèo Gãy Bọc Đồng", "Hổ Phù Đóng Hà"],
+ "y_tuong": "Xa thì hắn quăng sét, vừa tầm thì lấy đà lao thẳng, còn chém chính diện gần như vô ích. Bước khỏi vòng tia điện, né ngang vạch lao, chờ hắn khựng lại rồi vòng ra lưng mà trút đòn.",
+ "diem_yeu": "Đòn vào lưng rất đau. Nhử hắn lao vào vách thì hắn đứng trơ hai giây.",
+ "noi_gap": "Boong tàu đắm dưới đáy miền Biển Sâu."
+}

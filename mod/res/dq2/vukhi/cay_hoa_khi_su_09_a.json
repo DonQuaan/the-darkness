@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hoa_khi_su_09_a",
+ "ten": "Súng Loe Tinh Hoả",
+ "loai": "cay",
+ "vai": "hoa_khi_su",
+ "bac": 9,
+ "nhanh": "a",
+ "he": "tro",
+ "nen": "crossbow",
+ "hinh": "weaponmod:blunderbuss",
+ "danh": 29.1,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "no_lan", "so": {"moi": 6, "he": 1.075, "ban_kinh": 3.534}}, {"ma": "vung_he", "so": {"ban_kinh": 3.227, "he": 0.284, "lau": 101, "hoi": 177}}],
+ "mo_ta": ["Miệng loe khảm những hạt sáng nhỏ. Mỗi phát đẩy ra một chùm tia như sao sa."],
+ "nguon": {"lo_ren": "cay_hoa_khi_su_08_a"}
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_cuong_chien_11_a",
+ "ten": "Rìu Chiến Rạng Đông",
+ "loai": "cay",
+ "vai": "cuong_chien",
+ "bac": 11,
+ "nhanh": "a",
+ "he": "huyet",
+ "nen": "netherite_axe",
+ "hinh": "advancednetherite:netherite_diamond_axe",
+ "danh": 38.2,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "cuong_mau", "so": {"he": 0.708}}, {"ma": "hut_mau", "so": {"phan": 0.09, "tran": 3.114}}],
+ "mo_ta": ["Rìu kim cương sắc sau khi qua biển, hút máu thẳng vào người cầm.", "Hút lại máu theo mỗi đòn, rất hợp khi bạn đang giữ nhịp ở máu giữa."],
+ "nguon": {"lo_ren": "cay_cuong_chien_10_a"}
+}

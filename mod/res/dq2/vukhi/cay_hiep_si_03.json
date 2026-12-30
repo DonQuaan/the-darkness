@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hiep_si_03",
+ "ten": "Trường Kiếm Đốm Lửa",
+ "loai": "cay",
+ "vai": "hiep_si",
+ "bac": 3,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "iron_sword",
+ "hinh": "weaponsexpanded:iron_longsword",
+ "danh": 8.2,
+ "toc": 1.6,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "the_thu", "so": {"cua": 11, "he": 1.38, "hoi": 123}}],
+ "mo_ta": ["Kiếm sắt có đốm lửa chạy dọc lưỡi, nhìn là biết không dễ gãy.", "Người đứng đầu lúc nào cũng phải canh nhịp, đỡ trượt là mất đà."],
+ "nguon": {"lo_ren": "cay_hiep_si_02"}
+}

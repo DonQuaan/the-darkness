@@ -1,0 +1,112 @@
+{
+ "ma": "rung_dam_ong_sinh_lay",
+ "ten": "Cự Thú Sình Lầy",
+ "danh_hieu": "Lưng Đầm Ngàn Năm",
+ "hang": "A",
+ "vung": "rung_dam",
+ "he": "gai",
+ "than": "ravager",
+ "kieu": "BO",
+ "chi_so": {"mau": 2380, "giap": 10, "chem": 10, "chem_phep": false, "toc_do": 0.28, "co": 2.0, "so_gd": 2, "nghi": 72},
+ "nhip": "cham_nang",
+ "rgb": "A1887F",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "moss_block", "lech": 2.3, "cao": -0.4, "co": 0.8},
+  {"khoi": "brown_mushroom", "lech": 2.3, "cao": -0.1, "co": 0.9},
+  {"khoi": "mossy_cobblestone", "lech": 2.3, "cao": -0.8, "co": 0.7},
+  {"khoi": "firefly_bush", "lech": 2.3, "cao": -0.1, "co": 0.9},
+  {"khoi": "mud", "lech": 2.3, "cao": -1.0, "co": 0.7},
+  {"khoi": "lily_pad", "lech": 2.3, "cao": 0.1, "co": 1.0}
+ ],
+ "chieu": [
+  {
+   "ten": "Đạp Bùn Dậy Sóng",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "bao": 34,
+   "so": {"tam": 18, "toc": 0.45, "so": 2, "cach": 22},
+   "dau_hieu": "một vành bùn nâu gợn quanh chân nó rồi lan ra sát đất",
+   "rgb": "8D6E63"
+  },
+  {
+   "ten": "Húc Rẽ Bùn",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 13,
+   "bao": 32,
+   "so": {"lan": 2, "dai": 18, "rong": 2, "toc": 0.9},
+   "dau_hieu": "nó khựng lại, một vệt nâu kẻ thẳng từ mũi nó tới chỗ sắp húc",
+   "rgb": "8D6E63"
+  },
+  {
+   "ten": "Thở Phì Sình",
+   "modun": "cuong_phong",
+   "gd": 1,
+   "di": false,
+   "st": 8,
+   "so": {"lau": 60, "luc": 0.45},
+   "hieu_ung": "slowness:40:0",
+   "dau_hieu": "vệt bùn kẻ ngang đầm, vách đá mọc lên, gió tanh mùi sình sắp tạt tới",
+   "rgb": "8D6E63"
+  },
+  {
+   "ten": "Lăn Mình",
+   "modun": "lan_troi",
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "so": {"lan": 2, "ban_kinh": 3.8, "dan": 36},
+   "dau_hieu": "nó chìm xuống bùn, ụ đất gồ lên bám theo người",
+   "rgb": "8D6E63"
+  },
+  {
+   "ten": "Đánh Thức Đầm Bùn",
+   "modun": "goi_linh",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "song": 500},
+   "dau_hieu": "mấy vòng trận nâu hiện quanh nó, quái đầm chui lên từ đó",
+   "rgb": "8D6E63"
+  },
+  {
+   "ten": "Há Miệng Đáy",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "bao": 36,
+   "so": {"trong": 5.5, "ngoai": 18},
+   "dau_hieu": "một vòng trắng sát chân nó là chỗ cứng, vành nâu ngoài khép dần vào",
+   "rgb": "8D6E63"
+  },
+  {
+   "ten": "Lưng Đầm Trở Mình",
+   "ghep": ["song", "lan_troi"],
+   "cach_tick": 50,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 12,
+   "dau_hieu": "vành bùn lan từ chân nó, ngay sau đó nó lặn mất tăm",
+   "rgb": "8D6E63"
+  }
+ ],
+ "cach_pha": [{"ma": "du_tuong", "so": {"choang": 100}, "loi": "Đứng trước gò đá hay cột đá, chờ nó cúi đầu lao tới rồi lách ra cho nó đâm sầm vào."}],
+ "luat_san": [{"ma": "nuoc_dang", "so": {"cao": 2}}],
+ "loi": {
+  "ra_mat": ["Ai đạp lên lưng ta mà ngủ quên, người đó ở lại.", "Hừm... cái gì lạo xạo trên mai thế? Ta đang ngủ dở.", "Bùn của ta giữ được cả xe gỗ. Đôi ủng của ngươi thì kể gì."],
+  "doi_pha": ["Giờ thì ta tỉnh hẳn. Cả cái đầm trở mình cùng ta."],
+  "thua": ["Bùn lại lắng... ta ngủ tiếp.", "Đi đi, bước khẽ thôi. Nghìn năm nữa hãy gọi."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Vảy Sình Ngàn Năm",
+ "y_tuong": "Con thú già mang cả mảng đầm trên lưng. Mỗi lần nó tỉnh thêm, bùn dâng cao làm chậm chân; phải leo gò đá cho khô, nấp khi nó phun sình và dụ nó đâm đầu vào đá.",
+ "noi_gap": "Sân boss vùng Rừng Đầm trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Leo gò đá tránh bùn lún, nấp sau đá khi nó phun sình, rồi dụ nó cúi đầu lao thẳng vào đá."
+}

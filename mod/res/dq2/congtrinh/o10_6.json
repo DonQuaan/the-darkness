@@ -1,0 +1,42 @@
+{
+ "ma": "o10_6",
+ "ten": "Hẻm Mỏ Ba Cầu",
+ "mat_bang": "o10",
+ "bien_the": 6,
+ "vung": "long_dat",
+ "kieu": "o_quai",
+ "tham_so": {
+  "so_do": "hem_da",
+  "so_nhip": 3,
+  "nhip_dut": [1],
+  "sau": 9,
+  "so_be": 3,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_long_dat_me_nhen_vuc",
+  "q_long_dat_tho_xay_cam",
+  "q_long_dat_cot_muoi",
+  "q_long_dat_mam_tinh_the"
+ ],
+ "viec": "Bước vào hẻm là trận nổ ra: đánh bại ba lượt quái của lòng đất; cầu giữa đứt, coi chừng bước hụt.",
+ "su": "Cuốc chim dựng vào vách cạnh giỏ quặng còn đầy. Trên thành cầu giữa có mười một vạch khắc, vạch thứ mười hai mới rạch được một nửa.",
+ "moc": {
+  "be": [
+   [17, 10, 31],
+   [17, 10, 11],
+   [17, 1, 21]
+  ],
+  "ruong": [
+   [3, 10, 16],
+   [31, 10, 27],
+   [17, 1, 13]
+  ],
+  "cua": [
+   [17, 10, 41]
+  ]
+ },
+ "kich_thuoc": [35, 33, 43],
+ "chim": 9
+}

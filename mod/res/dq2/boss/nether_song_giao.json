@@ -1,0 +1,122 @@
+{
+ "ma": "nether_song_giao",
+ "ten": "Xích Lam Song Giao",
+ "danh_hieu": "Đôi Kỳ Giông Lưỡng Nghi",
+ "hang": "B",
+ "vung": "nether",
+ "he": "huyet",
+ "than": "axolotl",
+ "kieu": "BO",
+ "chi_so": {"mau": 1320, "giap": 8, "chem": 9, "chem_phep": false, "toc_do": 0.4, "co": 4, "so_gd": 3, "nghi": 48},
+ "nhip": "don_dap",
+ "rgb": "D63A5E",
+ "thanh": "PINK",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "nether_wart_block", "lech": 2.4, "cao": -1.1, "co": 1.4},
+  {"khoi": "shroomlight", "lech": 1.6, "cao": 0.3, "co": 0.6},
+  {"khoi": "warped_wart_block", "lech": 2.4, "cao": -1.1, "co": 1.4},
+  {"khoi": "shroomlight", "lech": 1.6, "cao": 0.3, "co": 0.6}
+ ],
+ "chieu": [
+  {
+   "ten": "Hơi Đỏ",
+   "modun": "ban_loat",
+   "gd": 1,
+   "di": false,
+   "st": 7,
+   "so": {"so": 7, "toc": 0.85, "dot": 2, "xoe": 70},
+   "dau_hieu": "Xích há họng, những đường đỏ xoè ra như nan quạt trước miệng: hai loạt đạn sẽ bay dọc theo đó"
+  },
+  {
+   "ten": "Hơi Lam",
+   "modun": "vung",
+   "gd": 1,
+   "di": true,
+   "st": 3,
+   "so": {"ban_kinh": 3, "lau": 140, "nhip": 10, "so": 2},
+   "rgb": "35B5C9",
+   "dau_hieu": "Lam thở ra, hai vòng xanh loang dưới chân người rồi đọng lại thành vũng"
+  },
+  {
+   "ten": "Lưỡi Kéo",
+   "modun": "xich_keo",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"so": 1, "mau": 2, "luc": 0.38, "lau": 70},
+   "rgb": "FF8FA8",
+   "dau_hieu": "một vạch hồng vươn dần từ thân nó tới người đứng xa nhất rồi căng ra mà giật"
+  },
+  {
+   "ten": "Đuổi Đuôi",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"trong": 5, "ngoai": 13},
+   "bao": 30,
+   "dau_hieu": "đất rung thành vành khuyên, vành sáng khép dần vào, chỉ vòng trắng ngay sát thân nó là lặng"
+  },
+  {
+   "ten": "Quấn",
+   "modun": "lan_troi",
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "so": {"lan": 2, "ban_kinh": 3, "dan": 30},
+   "dau_hieu": "nó chui xuống đất, ụ đất đuổi theo một người, trồi lên xong lại lặn thêm lượt nữa"
+  },
+  {
+   "ten": "Hoán Vị",
+   "modun": "guong_nguoi",
+   "gd": 2,
+   "di": false,
+   "st": 5.5,
+   "so": {"lau": 90, "ban_kinh": 2.5, "keo": 0.3},
+   "dau_hieu": "một chiếc bóng hiện ở phía đối diện sân, sợi sáng nối nó với bạn, cạnh bóng là một vòng đang hút nó vào"
+  },
+  {
+   "ten": "Chia Khí",
+   "modun": "chiu_chung",
+   "gd": 3,
+   "di": false,
+   "st": 6.5,
+   "so": {"ban_kinh": 3.5, "nguoi": 2},
+   "bao": 54,
+   "dau_hieu": "một vòng trắng lớn mở ra gần nó, bảng số trên đầu vòng đếm đã có mấy người đứng vào"
+  },
+  {
+   "ten": "Lưỡng Nghi",
+   "modun": "doi_o",
+   "gd": 3,
+   "di": false,
+   "st": 6,
+   "so": {"o": 4, "dot": 3, "sang": 0.35},
+   "bao": 38,
+   "dau_hieu": "mặt sân chia thành bàn cờ, ô xanh là chỗ yên của nhịp ấy, nhịp sau ô xanh lại đổi chỗ"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "khac_he",
+   "so": {"st": 0.05, "han": 240, "choang": 80},
+   "loi": "Khi nó khoác áo sáng thì đổi món: đánh bằng món hệ Tịch, không có thì cầm món không hệ mà nhảy lên chém."
+  }
+ ],
+ "luat_san": [{"ma": "lang_troi", "so": {"so": 4, "toc": 0.06}}],
+ "loi": {
+  "ra_mat": [
+   "▲ Xích: Kẻ một màu chỉ sống nửa trận. Lam, chọn nửa nào?",
+   "● Lam: Đừng nghe Xích. Đứng cạnh Lam đi, bạn ngươi đứng đâu kệ họ.",
+   "▲ Xích: Nóng lên coi! ● Lam: Khẽ thôi, chúng đang nhìn nhau kìa."
+  ],
+  "doi_pha": ["● Lam: Chui xuống đi Xích, trồi hai lượt cho họ hết đường chạy.", "● Lam: Đứng chung một vòng mới chia được đòn đấy. ▲ Xích: Sao lại mách chúng nó!"],
+  "thua": ["▲● Xích ngã thì Lam ngã. Các ngươi có ai chịu ngã cùng không?", "● Lam: Hết màu rồi. ▲ Xích: Ừ, mà lần đầu tiên chẳng ai cãi ai."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Vảy Lưỡng Nghi",
+ "y_tuong": "Hai kỳ giông đỏ và lam chung một mạng, một con khích một con dỗ. Đỏ bắn thẳng, lam để vũng lại, sang giai đoạn sau chúng phối nhau: lặn hai lượt, nối bóng, ép cả đội tụm vào một vòng rồi lại phải tản ra ô xanh. Phiến đá trôi vòng quanh sân đưa người đứng trên nó đi, và muốn hạ nhanh thì phải đổi món đúng lúc áo sáng.",
+ "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì hai giọng cãi nhau vọng ra, một bên sáng đỏ một bên sáng lam",
+ "meo": "Vành sáng khép lại thì chạy vào sát thân nó, lưỡi giật thì chém giữa dây, áo sáng khoác lên thì đổi sang món hệ Tịch hoặc nhảy chém."
+}

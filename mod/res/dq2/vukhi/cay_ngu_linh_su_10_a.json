@@ -1,0 +1,18 @@
+{
+ "ma": "cay_ngu_linh_su_10_a",
+ "ten": "Bùa Bầy Nhật Thực",
+ "loai": "cay",
+ "vai": "ngu_linh_su",
+ "bac": 10,
+ "nhanh": "a",
+ "he": "gai",
+ "nen": "nether_star",
+ "hinh": "arcananovum:cetacea_charm",
+ "danh": 27.8,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "goi_bong", "so": {"lau": 252, "he": 0.381, "hoi": 505}}, {"ma": "dau_an", "so": {"chong": 5, "he": 1.655}}],
+ "mo_ta": ["Bùa cá voi gầm dưới bóng tối, cả bầy từ sâu thẳm kéo lên. Tiếng gầm ấy làm kẻ thù khiếp sợ."],
+ "nguon": {"lo_ren": "cay_ngu_linh_su_09_a"}
+}

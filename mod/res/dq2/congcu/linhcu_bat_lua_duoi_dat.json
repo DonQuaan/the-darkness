@@ -1,0 +1,14 @@
+{
+ "ma": "linhcu_bat_lua_duoi_dat",
+ "ten": "Bật Lửa Dưới Đất",
+ "loai": "congcu",
+ "bac": 8,
+ "he": "gai",
+ "nen": "flint_and_steel",
+ "hinh": "",
+ "toc_dao": 10,
+ "ben": 2500,
+ "dong": [{"ma": "den_tam", "so": {"lau": 1800, "hoi": 30}}, {"ma": "dem_roi"}],
+ "mo_ta": ["Chuột phải để đặt đốm sáng cháy được lâu. Đứng mà bấm TNT, lửa trại, nến là vẫn châm lửa.", "Cầm trên tay còn đỡ được một cú ngã đau, rồi chờ hồi."],
+ "nguon": {"boss": "long_dat_ngui_quang"}
+}

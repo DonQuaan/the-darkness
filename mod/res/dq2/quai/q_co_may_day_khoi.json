@@ -1,0 +1,18 @@
+{
+ "ma": "q_co_may_day_khoi",
+ "ten": "Phu Đẩy Khối Đá",
+ "loai": "thu_dich",
+ "vung": "co_may",
+ "he": "gai",
+ "than": "zombie",
+ "chi_so": {"mau": 32, "danh": 5, "danh_phep": false, "toc": 1.04, "co": 1.14},
+ "net": [{"ma": "day_lui", "so": {"luc": 1.2, "nhip": 100}}, {"ma": "giap_truoc", "so": {"chiu": 0.35, "goc": 70}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "7A8C5A"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Gạch Ấn Cổ"],
+ "y_tuong": "Nó cúi người húc vai, mỗi cú đánh trúng đều hất người lùi xa. Đánh từ phía trước thì giáp chỉ chịu được một phần, phải vòng ra sau lưng mà đánh.",
+ "diem_yeu": "Nó chậm khi xoay người để đuổi theo, đánh vòng ra sau lưng lúc nó đang quay thì dễ trúng.",
+ "noi_gap": "Công trường lăng mộ dở dang"
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_cao_trang_tim_vat",
+ "ten": "Cáo Đuôi Tuyết",
+ "loai": "trung_lap",
+ "vung": "nui_bang",
+ "he": "suong",
+ "than": "fox",
+ "chi_so": {"mau": 45, "danh": 7, "danh_phep": false, "toc": 0.97, "co": 0.98},
+ "net": [{"ma": "cap_do", "so": {"so": 2, "toc": 0.35}}, {"ma": "nhay_cao", "so": {"luc": 0.8, "nhip": 100, "ban_kinh": 2.5}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Đuôi Sương", "Quả Tuyết"],
+ "y_tuong": "Chọc vào thì nó rình túi bạn, để nó chạm trúng là mất ít nguyên liệu rồi nó chạy; hạ được thì lấy lại gấp đôi. Nó còn bật cao giậm xuống, thấy vòng đỏ thì bước ra.",
+ "diem_yeu": "Tha đồ xong nó chỉ lo chạy, đuổi kịp và chặn đường là lấy lại được.",
+ "noi_gap": "Rừng thông phủ tuyết dưới chân núi, lúc chạng vạng."
+}

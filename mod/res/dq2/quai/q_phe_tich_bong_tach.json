@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_bong_tach",
+ "ten": "Bóng Lìa Chủ",
+ "loai": "thu_dich",
+ "vung": "phe_tich",
+ "he": "tich",
+ "than": "enderman",
+ "chi_so": {"mau": 28, "danh": 6, "danh_phep": false, "toc": 1.18, "co": 1.14},
+ "net": [{"ma": "rinh_sau", "so": {"gay": 1.0, "tam": 12}}, {"ma": "manh_dem", "so": {"gay": 0.4, "toc": 0.15}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lụa Bóng", "Bấc Đèn Lạnh"],
+ "y_tuong": "Nó đi sau lưng người chơi và chỉ ra đòn khi người chơi quay lưng. Ban đêm nó đánh mạnh hơn, nên người chơi phải luôn quay mặt về phía nó.",
+ "diem_yeu": "Bị đánh từ phía trước thì nó không ra đòn sau lưng được, và dễ hạ hơn nhiều.",
+ "noi_gap": "Nhà hoang tối đèn, ban đêm"
+}

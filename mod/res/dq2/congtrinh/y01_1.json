@@ -1,0 +1,37 @@
+{
+ "ma": "y01_1",
+ "ten": "Quán Đầu Đèo",
+ "mat_bang": "y01",
+ "bien_the": 1,
+ "vung": "nui_bang",
+ "kieu": "lang",
+ "tham_so": {
+  "dang": "nha_dai",
+  "so_do": "I",
+  "tang": 2,
+  "dai": 23,
+  "rong": 11
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_nui_bang_soi_dong_tuyet",
+  "q_nui_bang_bong_hut_am",
+  "q_nui_bang_phu_thu_tuyet"
+ ],
+ "viec": "Ghé quầy đổi nguyên liệu, rung chuông nghe tin đồn, rồi ngồi lại cho vết thương lành trước khi đi tiếp.",
+ "su": "Ngoài hiên còn đôi giày đan cỏ phơi dở, đế đã đóng băng. Trên quầy, bảy chiếc bát úp sấp và một chiếc để ngửa, chờ người khách chưa xuống tới chân đèo.",
+ "moc": {
+  "be": [
+   [7, 1, 7],
+   [16, 1, 9]
+  ],
+  "ruong": [
+   [14, 1, 2],
+   [23, 5, 8]
+  ],
+  "cua": [
+   [13, 1, 17]
+  ]
+ },
+ "kich_thuoc": [27, 18, 18]
+}

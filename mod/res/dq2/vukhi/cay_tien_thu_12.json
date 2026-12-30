@@ -1,0 +1,22 @@
+{
+ "ma": "cay_tien_thu_12",
+ "ten": "Sao Mai",
+ "loai": "cay",
+ "vai": "tien_thu",
+ "bac": 12,
+ "nhanh": "hop",
+ "he": "quang",
+ "nen": "bow",
+ "hinh": "arcananovum:runic_bow",
+ "danh": 44.1,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [
+  {"ma": "phan_doi", "so": {"he": 0.675, "tam": 6.0}},
+  {"ma": "mua_ten", "so": {"so": 12, "he": 0.367, "hoi": 205}},
+  {"ma": "ket_lieu", "so": {"nguong": 0.3, "he": 0.725}}
+ ],
+ "mo_ta": ["Cây cung sao mai mang ánh sao cuối đêm, bắn một phát là cả bầu trời sáng hơn."],
+ "nguon": {"lo_ren": "cay_tien_thu_11_a"}
+}

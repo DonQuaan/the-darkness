@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_mr_de_chua_sung_pha_le",
+ "ten": "Dê Chúa Sừng Pha Lê",
+ "loai": "trung_lap",
+ "vung": "nui_bang",
+ "he": "quang",
+ "than": "goat",
+ "chi_so": {"mau": 30, "danh": 7, "danh_phep": false, "toc": 1.0, "co": 1.3},
+ "net": [{"ma": "lao_toi", "so": {"tam": 12, "luc": 1.3, "nhip": 90}}, {"ma": "phan_than", "so": {"so": 3, "mau": 0.4}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 2, "dong_an": 1},
+ "chien_loi_pham": ["Sừng Pha Lê Ngũ Sắc"],
+ "y_tuong": "Để yên thì con dê đầu đàn chẳng gây sự. Đã chọc vào, khi máu nó gần còn một nửa hãy dồn đòn nặng: để nó phồng xong sẽ có ba dê con tách ra, quạt kiếm trúng con nào là con ấy húc lại.",
+ "diem_yeu": "Né ngang cho cú húc đâm vào đá thì nó đứng trơ lâu. Lúc đang phồng mình nó đứng yên, dứt được là không có dê con.",
+ "noi_gap": "Mỏm đá cao nhất của sườn tuyết."
+}

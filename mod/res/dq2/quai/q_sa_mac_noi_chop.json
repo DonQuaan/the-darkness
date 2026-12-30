@@ -1,0 +1,18 @@
+{
+ "ma": "q_sa_mac_noi_chop",
+ "ten": "Tượng Nối Chớp",
+ "loai": "thu_dich",
+ "vung": "sa_mac",
+ "he": "loi",
+ "than": "creaking",
+ "chi_so": {"mau": 36, "danh": 7, "danh_phep": false, "toc": 0.97, "co": 0.98},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 6, "hoi": 0.02}}, {"ma": "giap_truoc", "so": {"chiu": 0.35, "goc": 70}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lõi Đá Sét"],
+ "y_tuong": "Nó đứng canh một chỗ và chỉ chịu nhẹ đòn từ phía trước, phải vòng ra bên hông hoặc sau lưng thì đòn mới ăn đủ. Nó không rời chỗ canh nên người chơi tự chọn góc đánh.",
+ "diem_yeu": "Đứng ngoài tầm là nó không đuổi, nên có thể đổi góc mà không sợ bị vây.",
+ "noi_gap": "Sân trong của đền cát còn nguyên mái."
+}

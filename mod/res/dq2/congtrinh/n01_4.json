@@ -1,0 +1,40 @@
+{
+ "ma": "n01_4",
+ "ten": "Vương Miện Than Hồng",
+ "mat_bang": "n01",
+ "bien_the": 4,
+ "vung": "nether",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "vanh",
+  "so_gai": 14,
+  "xa": 16,
+  "cao": 17,
+  "loi": 0,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_nether_giap_si_nung",
+  "q_nether_cung_xuong_lam",
+  "q_nether_linh_canh_tro",
+  "q_nether_hon_cat_xich"
+ ],
+ "viec": "Bước vào vành gai thì ba lượt quái kéo ra, lượt cuối có tinh anh; hạ sạch mới lấy được phần thưởng, cửa sau để thoát.",
+ "su": "Mỗi móng gai còn móc một sợi xích đứt, đầu xích bị kéo cong vào trong sân. Vòng lát quanh giếng lửa mòn thành lối chân chạy.",
+ "moc": {
+  "be": [
+   [19, 2, 12],
+   [25, 2, 22],
+   [13, 2, 22]
+  ],
+  "ruong": [
+   [6, 1, 13],
+   [32, 1, 13]
+  ],
+  "cua": [
+   [19, 1, 38]
+  ]
+ },
+ "kich_thuoc": [39, 17, 39]
+}

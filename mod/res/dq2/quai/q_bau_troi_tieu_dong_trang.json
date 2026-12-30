@@ -1,0 +1,18 @@
+{
+ "ma": "q_bau_troi_tieu_dong_trang",
+ "ten": "Đốm Sáng Ưa Trăng",
+ "loai": "hien",
+ "vung": "bau_troi",
+ "he": "quang",
+ "than": "allay",
+ "chi_so": {"mau": 14, "danh": 0, "danh_phep": false, "toc": 0.9, "co": 0.9},
+ "net": [{"ma": "so_sang", "so": {"muc": 12}}, {"ma": "manh_dem", "so": {"gay": 0.25}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {},
+ "chien_loi_pham": ["Bụi Nguyệt Quang"],
+ "y_tuong": "Đứng dưới ánh đuốc là nó thu mình và lùi ra xa. Trong đêm tối nó lượn nhanh hơn quanh người, nên hãy tắt đuốc rồi lặng lẽ bước tới gần.",
+ "diem_yeu": "Rất mỏng manh, một đòn lạc cũng làm nó tan.",
+ "noi_gap": "Rừng thưa trong đêm trăng, không đặt đuốc gần"
+}

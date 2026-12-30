@@ -1,0 +1,14 @@
+{
+ "ma": "linhcu_keo_rong",
+ "ten": "Kéo Rong Bãi Triều",
+ "loai": "congcu",
+ "bac": 3,
+ "he": "trieu",
+ "nen": "shears",
+ "hinh": "",
+ "toc_dao": 7,
+ "ben": 800,
+ "dong": [{"ma": "gat_trong", "so": {"ban_kinh": 2}}],
+ "mo_ta": ["Chuột phải vào cây đã chín: kéo gặt cả đám quanh đó rồi trồng lại.", "Lưỡi kéo rèn từ vỏ bãi triều, gặt ruộng gọn mà không mất gốc."],
+ "nguon": {"boss": "bai_trieu_quan_luong"}
+}

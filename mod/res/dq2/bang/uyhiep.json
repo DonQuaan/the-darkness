@@ -1,0 +1,28 @@
+{
+ "ma": "uyhiep",
+ "moc": {
+  "cong": 12.8,
+  "thu": 75.8,
+  "don_thu": 8
+ },
+ "lich": [
+  {"tu_ngay": 0, "mu": 0.28},
+  {"tu_ngay": 30, "mu": 0.42},
+  {"tu_ngay": 60, "mu": 0.56},
+  {"tu_ngay": 90, "mu": 0.70}
+ ],
+ "do": {
+  "cua_so_giay": 10,
+  "giu_phut": 20,
+  "tut_phut": 0.015,
+  "mau_bo_qua": 2,
+  "don_toi_da": 5000,
+  "san_do": 0.7,
+  "giam_toi_da": 0.995
+ },
+ "nen": {
+  "tu": 0.2,
+  "thuong": 0.6,
+  "bao_truoc": 0.85
+ }
+}

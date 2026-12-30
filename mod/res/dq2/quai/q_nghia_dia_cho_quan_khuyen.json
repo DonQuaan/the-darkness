@@ -1,0 +1,18 @@
+{
+ "ma": "q_nghia_dia_cho_quan_khuyen",
+ "ten": "Khuyển Binh Mất Đội",
+ "loai": "trung_lap",
+ "vung": "nghia_dia",
+ "he": "huyet",
+ "than": "wolf",
+ "chi_so": {"mau": 30, "danh": 5, "danh_phep": false, "toc": 1.04, "co": 1.06},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.02}}, {"ma": "lao_toi", "so": {"tam": 8, "luc": 1.0, "nhip": 100}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vòng Cổ Quân Khuyển"],
+ "y_tuong": "Nó canh hài cốt dưới chân và không đi xa. Để yên thì không sao, đã đánh thì nó khựng lấy đà rồi lao tới, nên kéo nó ra khỏi chỗ canh rồi mới đánh tiếp.",
+ "diem_yeu": "Chỉ hồi máu khi về đúng chỗ canh, nên kéo nó đi xa hài cốt là lợi thế.",
+ "noi_gap": "Nằm bên hài cốt lính ở bìa nghĩa trang, mọi giờ"
+}

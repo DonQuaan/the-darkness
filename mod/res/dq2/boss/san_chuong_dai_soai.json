@@ -1,0 +1,121 @@
+{
+ "ma": "san_chuong_dai_soai",
+ "ten": "Đại Soái Hắc Kỳ",
+ "danh_hieu": "Chủ Quân Đoàn Đêm",
+ "hang": "S",
+ "vung": "san_chuong",
+ "he": "tich",
+ "than": "vindicator",
+ "kieu": "BO",
+ "chi_so": {"mau": 2410, "giap": 12, "chem": 12, "chem_phep": false, "toc_do": 0.28, "co": 2.2, "so_gd": 3, "nghi": 48},
+ "nhip": "doi_pha",
+ "rgb": "5E35B1",
+ "thanh": "PURPLE",
+ "mac": {"HEAD": {"mon": "black_banner"}, "MAINHAND": {"mon": "netherite_sword"}},
+ "trang_suc": [
+  {"khoi": "black_wool", "lech": 1.25, "cao": -1.2, "co": 0.55},
+  {"khoi": "gold_block", "lech": 1.25, "cao": -2.1, "co": 0.3},
+  {"khoi": "black_wool", "lech": 1.25, "cao": -1.2, "co": 0.55},
+  {"khoi": "netherite_block", "lech": 1.25, "cao": -2.1, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Lệnh Truy Ấn",
+   "modun": "hien_sau_lung",
+   "gd": 1,
+   "di": false,
+   "st": 12.0,
+   "so": {"lan": 2, "tam": 3},
+   "dau_hieu": "hắn chỉ kiếm vào một người rồi biến mất, khói tụ sau lưng người ấy"
+  },
+  {
+   "ten": "Soái Kiếm Trảm",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 14.0,
+   "so": {"nhat": 2, "cua": 9},
+   "dau_hieu": "soái kiếm hạ thấp, hai vạch sáng lần lượt loé trước mặt hắn"
+  },
+  {
+   "ten": "Thân Vệ Chắn Cờ",
+   "modun": "he_khien",
+   "gd": 1,
+   "di": true,
+   "st": 0.0,
+   "so": {"so": 2, "lau": 240},
+   "dau_hieu": "hắn phất tay, thân vệ chạy tới đứng chắn thành vòng quanh soái"
+  },
+  {
+   "ten": "Hắc Kỳ Phủ Sân",
+   "modun": "chiu_chung",
+   "gd": 2,
+   "di": false,
+   "st": 12.5,
+   "so": {"ban_kinh": 3, "nguoi": 3},
+   "dau_hieu": "một vòng trắng hiện trước mặt hắn, bảng số trên vòng đếm người đã vào"
+  },
+  {
+   "ten": "Áp Trận",
+   "modun": "hang_no",
+   "gd": 2,
+   "di": false,
+   "st": 11.0,
+   "so": {"so": 8, "cach": 2.5, "ban_kinh": 1.6, "cach_tick": 3, "hang": 3},
+   "dau_hieu": "hắn chống kiếm xuống đất, ba hàng bụi đen dàn ra như ba mũi quân"
+  },
+  {
+   "ten": "Soái Ấn",
+   "modun": "ky_san_chuong_dai_soai",
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11.0,
+   "so": {"nhip": 32, "can": 5, "tuong": 3, "mau": 20},
+   "dau_hieu": "tù và rúc dài, một phó tướng bước ra, soái ấn phát sáng lơ lửng trên đầu"
+  },
+  {
+   "ten": "Loạn Tiễn Đêm",
+   "modun": "an_toan",
+   "gd": 3,
+   "di": false,
+   "st": 12.0,
+   "so": {"so": 2, "ban_kinh": 2.5},
+   "dau_hieu": "chuông báo dồn, vài vòng sáng hiện quanh người trong sân, ngoài vòng đều trúng"
+  },
+  {
+   "ten": "Phá Trận Hắc Kỳ",
+   "ghep": ["lao", "song"],
+   "cach_tick": 36,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 13.0,
+   "so": {},
+   "dau_hieu": "hắn hạ kiếm ngang hông, kẻ một vệt dài trước mặt rồi giậm gót"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "do_khien_dung",
+   "so": {"so": 3, "choang": 90},
+   "loi": "Đỡ khiên liền ba nhát chém thường của hắn để bẻ kiếm. Không có khiên thì đánh ngay lúc hắn vừa ra chiêu."
+  },
+  {"ma": "du_tuong", "so": {"choang": 100}, "loi": "Đứng trước cột hay tường, đợi hắn lao thẳng tới rồi né cho hắn đâm sầm vào."}
+ ],
+ "luat_san": [{"ma": "den_giu_sang", "so": {"so": 4, "ban_kinh": 3}}, {"ma": "o_co", "so": {"o": 4, "nhip": 300}}],
+ "loi": {
+  "ra_mat": [
+   "Toàn quân nghe lệnh: kẻ trước mặt dám xông vào trướng soái.",
+   "Ấn của ta trao cho phó tướng. Đủ gan thì đến mà cướp.",
+   "Cờ đen đã dựng. Trên sân này chỉ một người được ra lệnh."
+  ],
+  "doi_pha": ["Thân vệ giữ hàng! Để ta xem ai đứng lại được dưới cờ.", "Tắt đuốc, lên dây cung. Không chừa một kẽ hở."],
+  "thua": ["Ba mươi trận chưa một lần hạ cờ. Trận này ta hạ.", "Ngươi cầm ấn giỏi hơn cả đám tướng của ta. Truyền lệnh, lui binh."]
+ },
+ "thuong": {"sap_rang_dong": 3, "manh_thien_dang": 3, "tro_canh": 36},
+ "ky_vat": "Hổ Phù Quân Đêm",
+ "y_tuong": "Tướng cầm quân đánh bằng trận hình: thân vệ chắn, mũi quân dàn hàng, mưa tên trùm sân. Khi hắn trao soái ấn thì chỉ người giữ ấn làm hắn đau, và cả quân dồn vào đó.",
+ "noi_gap": "Sân boss vùng Sân Chuông trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đỡ khiên liền ba nhát chém thường để bẻ kiếm hắn; lúc soái ấn xuất hiện thì hạ phó tướng cướp ấn, chỉ người giữ ấn mới chém được."
+}

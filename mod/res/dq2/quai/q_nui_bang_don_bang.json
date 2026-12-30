@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_don_bang",
+ "ten": "Tiều Phu Đốn Băng",
+ "loai": "thu_dich",
+ "vung": "nui_bang",
+ "he": "huyet",
+ "than": "vindicator",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 1.04, "co": 0.9},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.02}}, {"ma": "nem_vat", "so": {"tam": 12, "st": 5, "nhip": 80}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "7A5C3E"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "6B4F32"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lưỡi Rìu Mẻ"],
+ "y_tuong": "Nó đứng canh một chỗ và ném rìu theo đường cong xuống chỗ bạn đứng. Thấy vòng đánh dấu thì bước ra, hoặc nấp hẳn sau đá.",
+ "diem_yeu": "Áp sát chân nó thì nó không ném được.",
+ "noi_gap": "Tiền đồn đổ nát trên băng nguyên, đi tuần cả ngày."
+}

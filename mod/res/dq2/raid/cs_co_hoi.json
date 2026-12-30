@@ -1,0 +1,17 @@
+{
+ "ma": "cs_co_hoi",
+ "ten": "Cờ Hồi",
+ "kieu": "cong_su",
+ "mo_ta": "Đứng trong 4 khối quanh cờ thì máu hồi dần. Đánh xong một lượt lùi về đây thay vì đứng giữa bầy.",
+ "mon": "minecraft:lime_banner",
+ "khoi": [
+  "stripped_birch_log",
+  "lime_wool"
+ ],
+ "so": {
+  "gia": 12,
+  "mau": 40,
+  "tam": 4,
+  "hoi": 1
+ }
+}

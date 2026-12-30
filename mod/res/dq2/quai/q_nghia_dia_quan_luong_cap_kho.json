@@ -1,0 +1,18 @@
+{
+ "ma": "q_nghia_dia_quan_luong_cap_kho",
+ "ten": "Phu Lương Đói Khát",
+ "loai": "thu_dich",
+ "vung": "nghia_dia",
+ "he": "tich",
+ "than": "zombie_villager",
+ "chi_so": {"mau": 32, "danh": 5, "danh_phep": false, "toc": 1.11, "co": 0.98},
+ "net": [{"ma": "theo_dan", "so": {"ban_kinh": 10, "gay": 0.06}}, {"ma": "lao_toi", "so": {"tam": 10, "luc": 1.1, "nhip": 100}}],
+ "mac": {"CHEST": {"mon": "leather_chestplate", "nhuom": "7A5C3A"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Túi Lương Cũ", "Đồng Xu Quân Lương"],
+ "y_tuong": "Nó lao thẳng vào người chơi, và đứng gần đồng loại thì đánh mạnh thêm. Cả toán lao theo cùng lúc, nên hãy tách nó ra khỏi đàn rồi mới đánh.",
+ "diem_yeu": "Đứng lẻ thì nó không có đồng loại tăng sức, dễ hạ hơn hẳn.",
+ "noi_gap": "Kho lương sụp bên nghĩa trang, nơi tối"
+}

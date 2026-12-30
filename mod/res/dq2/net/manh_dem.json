@@ -1,0 +1,18 @@
+{
+ "ma": "manh_dem",
+ "ten": "mạnh ban đêm",
+ "lop": "dq2quai.NetManhDem",
+ "so": {
+  "gay": {
+   "mac": 0.35,
+   "tu": 0.15,
+   "den": 0.6
+  },
+  "toc": {
+   "mac": 0.15,
+   "tu": 0.0,
+   "den": 0.3
+  }
+ },
+ "mo_ta": "Trời tối thì đánh mạnh và nhanh hơn."
+}

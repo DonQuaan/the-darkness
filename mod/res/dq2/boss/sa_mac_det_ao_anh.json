@@ -1,0 +1,79 @@
+{
+ "ma": "sa_mac_det_ao_anh",
+ "ten": "Kẻ Dệt Ảo Ảnh",
+ "danh_hieu": "Người Bán Giấc Mơ Mát",
+ "hang": "B",
+ "vung": "sa_mac",
+ "he": "loi",
+ "than": "illusioner",
+ "kieu": "BO",
+ "chi_so": {"mau": 930, "giap": 8, "chem": 5.5, "chem_phep": true, "toc_do": 0.24, "co": 1.5, "so_gd": 2, "nghi": 66},
+ "nhip": "trieu_hoi",
+ "rgb": "4DD0E1",
+ "thanh": "BLUE",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "loom", "lech": 1.2, "cao": 0.6, "co": 0.35},
+  {"khoi": "yellow_wool", "lech": 1.2, "cao": 0.25, "co": 0.28},
+  {"khoi": "light_blue_stained_glass", "lech": 1.2, "cao": 0.9, "co": 0.35}
+ ],
+ "chieu": [
+  {
+   "ten": "Tráo Ảo",
+   "modun": "phan_than",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"so": 3, "lau": 160},
+   "dau_hieu": "nhiều bóng giống hệt xếp vòng, chỉ một kẻ có khung thoi quay quanh"
+  },
+  {
+   "ten": "Gió Nóng",
+   "modun": "loc_duoi",
+   "gd": 1,
+   "di": true,
+   "st": 5.5,
+   "so": {"so": 2, "toc": 0.16, "lau": 140, "ban_kinh": 1.5},
+   "dau_hieu": "không khí méo đi rồi xoắn lại thành cột cát rung rinh"
+  },
+  {
+   "ten": "Màn Lụa Nắng",
+   "modun": "quay_mat",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"goc": 60, "lau": 24},
+   "dau_hieu": "tấm lụa vàng loá căng ra, một con mắt lớn mở dần phía trên"
+  },
+  {
+   "ten": "Suối Giả",
+   "modun": "vong_no",
+   "gd": 2,
+   "di": false,
+   "st": 5.5,
+   "so": {"ban_kinh": 3.5, "them": 3, "xa": 8},
+   "dau_hieu": "vũng nước long lanh hiện dưới chân mà không gợn sóng"
+  },
+  {
+   "ten": "Dệt Người",
+   "modun": "he_khien",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 2, "lau": 300},
+   "dau_hieu": "những sợi chỉ sáng đan thành hộ vệ cầm khiên đứng chắn quanh nó"
+  }
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 3, "mau": 10, "choang": 70}, "loi": "Đập vỡ hết các khung cửi quanh sân. Mất chỗ dệt, giấc mộng sụp và nó quỵ xuống."}],
+ "luat_san": [{"ma": "cay_hoi", "so": {"so": 3, "hoi": 0.5}}],
+ "loi": {
+  "ra_mat": ["Nghỉ chân đi. Ở đây mát, chỉ cần ngươi đừng nhìn kỹ.", "Nước trong, bóng cọ, gió nhẹ. Hôm nay ta bán rẻ cho ngươi.", "Ngươi muốn thấy gì nào? Ta dệt đúng thứ ấy."],
+  "doi_pha": ["Chê hàng à? Vậy ta dệt cho ngươi một giấc đông người hơn."],
+  "thua": ["Tỉnh rồi à. Tiếc, giấc ấy đẹp lắm.", "Chỉ đứt hết cả. Còn lại toàn cát, đúng như ngươi sợ."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Sợi Lụa Ảo Ảnh",
+ "y_tuong": "Kẻ bán giấc mơ mát dệt ra bản sao, suối giả và cả cây bóng mát hồi máu cho chính nó. Phải nhận ra kẻ có khung thoi quay quanh, đập khung cửi và chọn chặt hay giữ cây.",
+ "noi_gap": "Sân boss vùng Sa Mạc trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Chỉ con thật có khung thoi quay quanh; đập hết khung cửi thì nó quỵ, cây mát chặt được."
+}

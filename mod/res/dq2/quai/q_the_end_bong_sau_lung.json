@@ -1,0 +1,19 @@
+{
+ "ma": "q_the_end_bong_sau_lung",
+ "ten": "Bóng Dừng Chân",
+ "loai": "thu_dich",
+ "vung": "the_end",
+ "he": "tich",
+ "than": "enderman",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 1.04, "co": 1.06},
+ "net": [{"ma": "rinh_sau", "so": {"gay": 0.8, "tam": 12}}, {"ma": "tang_hinh", "so": {"lau": 60, "nhip": 200}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Ngọc Lặng Bước"],
+ "y_tuong": "Nó chỉ áp sát khi người chơi quay lưng, và mờ đi lúc đứng chờ; đòn sau lưng của nó rất đau, nên phải quay lại đánh ngay, vì một đòn trúng là nó lộ hình.",
+ "diem_yeu": "Đòn đầu đã làm nó lộ hình, nên đánh tiếp ngay trong lúc nó còn lộ.",
+ "noi_gap": "Đồng trống ở đảo ngoài khi người chơi đi một mình.",
+ "nhap": false
+}

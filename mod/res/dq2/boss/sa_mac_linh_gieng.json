@@ -1,0 +1,70 @@
+{
+ "ma": "sa_mac_linh_gieng",
+ "ten": "Lính Gác Giếng",
+ "danh_hieu": "Kẻ Canh Cái Giếng Cạn",
+ "hang": "B",
+ "vung": "sa_mac",
+ "he": "gai",
+ "than": "husk",
+ "kieu": "BO",
+ "chi_so": {"mau": 1150, "giap": 10, "chem": 9, "chem_phep": false, "toc_do": 0.23, "co": 1.6, "so_gd": 2, "nghi": 62},
+ "nhip": "phong_thu",
+ "rgb": "C9A227",
+ "thanh": "YELLOW",
+ "mac": {
+  "HEAD": {"mon": "golden_helmet"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "8D6E3F"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "5D4A2E"},
+  "MAINHAND": {"mon": "trident"},
+  "OFFHAND": {"mon": "shield"}
+ },
+ "trang_suc": [
+  {"khoi": "cauldron", "lech": 1.1, "cao": -0.1, "co": 0.45},
+  {"khoi": "chiseled_sandstone", "lech": 1.1, "cao": 0.35, "co": 0.3},
+  {"khoi": "cut_sandstone", "lech": 1.1, "cao": -0.45, "co": 0.3}
+ ],
+ "chieu": [
+  {"ten": "Đâm Giáo", "modun": "do_khien", "gd": 1, "di": false, "st": 11.0, "so": {"nhat": 1, "cua": 8}, "dau_hieu": "mũi giáo rút về sát hông, loé sáng"},
+  {"ten": "Quét Cán", "modun": "song", "gd": 1, "di": false, "st": 8.0, "so": {"tam": 12, "toc": 0.55}, "dau_hieu": "hắn hạ cán giáo ngang tầm chân và xoay hông"},
+  {
+   "ten": "Lấp Giếng",
+   "modun": "day_troi",
+   "gd": 1,
+   "di": false,
+   "st": 5.0,
+   "so": {"so": 2, "mau": 3, "lau": 70},
+   "dau_hieu": "hắn cắm giáo xuống, cát quanh chân người dồn lại thành vòng"
+  },
+  {
+   "ten": "Hàng Khiên",
+   "modun": "cao_thap",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"dot": 3, "cao": 1.1},
+   "dau_hieu": "khiên nâng lên, vệt đỏ sát đất hoặc tím ngang ngực hiện ra"
+  },
+  {"ten": "Cờ Gọi Quân", "modun": "he_khien", "gd": 2, "di": true, "st": 0.0, "so": {"so": 2, "lau": 300}, "dau_hieu": "một lá cờ rách cắm phập xuống cát, rồi hộ vệ cầm khiên phát sáng bước ra quanh hắn"},
+  {
+   "ten": "Mưa Giáo",
+   "modun": "an_toan",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 2, "ban_kinh": 2.2},
+   "dau_hieu": "tiếng hô ngắn, đầu giáo chĩa lên trời, vài vòng khiên sáng lên"
+  }
+ ],
+ "cach_pha": [{"ma": "can_du", "so": {"so": 2, "giu": 40, "choang": 80}, "loi": "Hai đĩa gàu sáng lên: cùng đứng cả hai đĩa. Đi một mình thì đẩy khối đe vào đĩa kia!"}],
+ "luat_san": [{"ma": "cay_hoi", "so": {"so": 1, "hoi": 0.5}}],
+ "loi": {
+  "ra_mat": ["Không ai được uống. Lệnh chưa bãi.", "Giếng này cạn từ đời ông ngươi. Ta vẫn gác.", "Lùi ra khỏi bờ giếng. Ta chỉ nhắc một lần, đúng như sách lính dạy."],
+  "doi_pha": ["Cả đội đâu? Dựng cờ! Một người gác cũng phải ra dáng một đạo quân."],
+  "thua": ["Lệnh... đã bãi rồi sao. Vậy ta nghỉ.", "Nhắn người trên đền: giếng không mất giọt nào. Vì làm gì còn giọt nào."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Mũ Lính Gác Giếng",
+ "y_tuong": "Người lính vẫn gác cái giếng đã cạn, tưởng lệnh canh chưa bãi. Gàu có hai đĩa cân: đè đủ cả hai cùng lúc thì hắn mất thế thủ. Bụi cọ cạnh giếng hồi sức cho cả hắn lẫn người, nên phải chọn giữ hay chặt.",
+ "noi_gap": "Sân boss vùng Sa Mạc trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Chặt bụi cây hồi máu nếu hắn đứng gần nó, rồi giữ đủ hai đĩa gàu cùng lúc (một mình thì đẩy khối đe vào đĩa kia)."
+}

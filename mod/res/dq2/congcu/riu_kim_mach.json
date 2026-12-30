@@ -1,0 +1,14 @@
+{
+ "ma": "riu_kim_mach",
+ "ten": "Rìu Kim Cương Ngắt Mạch",
+ "loai": "congcu",
+ "bac": 9,
+ "he": "suong",
+ "nen": "diamond_axe",
+ "hinh": "",
+ "toc_dao": 11,
+ "ben": 2900,
+ "dong": [{"ma": "soi_quai", "so": {"ban_kinh": 16}}],
+ "mo_ta": ["Chuột phải vào khoảng trống để quái quanh mình lộ viền sáng, thấy được cả sau tường.", "Dùng khi phải đi qua đất đá có quái ẩn, đừng vội chém."],
+ "nguon": {"boss": "long_dat_lanh_mach"}
+}

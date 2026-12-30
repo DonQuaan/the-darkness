@@ -1,0 +1,22 @@
+{
+ "ma": "q_the_end_x_xich_vuc",
+ "ten": "Thủ Lĩnh Xích Vực",
+ "loai": "tinh_anh",
+ "vung": "the_end",
+ "he": "tich",
+ "than": "wither_skeleton",
+ "chi_so": {"mau": 90, "danh": 10, "danh_phep": false, "toc": 1.0, "co": 1.4},
+ "net": [
+  {"ma": "keo_gan", "so": {"tam": 11, "luc": 0.8, "nhip": 130}},
+  {"ma": "dung_tuong", "so": {"dai": 4, "lau": 120, "nhip": 220}},
+  {"ma": "giap_truoc", "so": {"chiu": 0.35, "goc": 60}}
+ ],
+ "mac": {"CHEST": {"mon": "leather_chestplate", "nhuom": "3B2A55"}, "MAINHAND": {"mon": "iron_axe"}},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Khoen Xích Đen Tím", "Ấn Thủ Lĩnh"],
+ "y_tuong": "Hắn kéo người đứng xa về rồi quây tường sau lưng, thay vì chạy hãy chủ động áp vào và đi vòng quanh để đánh cạnh sườn.",
+ "diem_yeu": "Giáp chỉ che phía trước; đứng sát bên hông thì hắn không còn gì để kéo.",
+ "noi_gap": "Sân trong của các thành End lớn."
+}

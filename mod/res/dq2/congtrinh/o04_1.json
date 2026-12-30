@@ -1,0 +1,51 @@
+{
+ "ma": "o04_1",
+ "ten": "Giếng Bốn Càng Neo",
+ "mat_bang": "o04",
+ "bien_the": 1,
+ "vung": "bien_sau",
+ "kieu": "san_boss",
+ "tham_so": {
+  "ban_kinh": 21,
+  "ngang": 21,
+  "dinh": 0,
+  "day": -13,
+  "so_vong": 1.5,
+  "so_cau": 4,
+  "dao": 11,
+  "cao_dao": -9,
+  "mieng": "cang",
+  "so_be": 4,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_bien_sau_ho_ve_den",
+  "q_bien_sau_cua_rong",
+  "q_bien_sau_phu_neo",
+  "q_bien_sau_thuyen_truong"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa trên đảo giữa giếng thì boss của vùng ra. Gặp con biết bơi thì nó ở dưới hồ giữa đảo, đứng trên vành đá khô chờ nó áp sát mà đánh; hạ xong phải ba ngày game nữa bệ mới bén lửa lại.",
+ "su": "Bốn chiếc càng neo vẫn cắm quanh miệng giếng, xích đèn buông thõng vào chỗ trống. Dưới đảo còn một chiếc ghế kê quay mặt lên trời, như có người từng chờ tàu ở đó.",
+ "moc": {
+  "be": [
+   [29, 7, 29],
+   [15, 7, 29],
+   [15, 7, 15],
+   [29, 7, 15]
+  ],
+  "ruong": [
+   [22, 3, 2],
+   [36, 11, 8],
+   [9, 3, 37]
+  ],
+  "cua": [
+   [22, 16, 46]
+  ],
+  "boss": [
+   [22, 1, 22]
+  ]
+ },
+ "kich_thuoc": [45, 32, 47],
+ "chim": 15
+}

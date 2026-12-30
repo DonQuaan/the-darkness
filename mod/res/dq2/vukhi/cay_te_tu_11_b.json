@@ -1,0 +1,18 @@
+{
+ "ma": "cay_te_tu_11_b",
+ "ten": "Bùa Tẩy Rạng Đông",
+ "loai": "cay",
+ "vai": "te_tu",
+ "bac": 11,
+ "nhanh": "b",
+ "he": "suong",
+ "nen": "nether_star",
+ "hinh": "mcendgame:totem_of_bastion",
+ "danh": 31.8,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "soi_sang", "so": {"he": 0.311, "lau": 159}}, {"ma": "hut_mau", "so": {"phan": 0.09, "tran": 3.114}}],
+ "mo_ta": ["Bùa xanh ngọc khắc hình rạng đông. Đánh địch để soi nó cho đội và lấy lại máu cho mình."],
+ "nguon": {"lo_ren": "cay_te_tu_10_b"}
+}

@@ -1,0 +1,24 @@
+{
+ "ma": "goi_bong",
+ "ten": "Gọi Bóng",
+ "loai": "vukhi",
+ "lop": "dq2vukhi.DongGoiBong",
+ "so": {
+  "lau": {
+   "mac": 200.0,
+   "tu": 120.0,
+   "den": 320.0
+  },
+  "he": {
+   "mac": 0.3,
+   "tu": 0.15,
+   "den": 0.5
+  },
+  "hoi": {
+   "mac": 500.0,
+   "tu": 300.0,
+   "den": 900.0
+  }
+ },
+ "mo_ta": "Chuột phải gọi bóng. Bóng còn thì nó đánh theo những nhát bạn đánh bằng món này."
+}

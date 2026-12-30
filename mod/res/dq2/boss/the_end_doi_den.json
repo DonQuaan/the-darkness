@@ -1,0 +1,75 @@
+{
+ "ma": "the_end_doi_den",
+ "ten": "Đôi Đèn Lạc",
+ "danh_hieu": "Hai Ngọn Một Hồn",
+ "hang": "B",
+ "vung": "the_end",
+ "he": "quang",
+ "than": "blaze",
+ "kieu": "BAY",
+ "chi_so": {"mau": 1120, "giap": 6, "chem": 8, "chem_phep": false, "toc_do": 0.29, "co": 1.4, "so_gd": 2, "nghi": 38},
+ "nhip": "don_dap",
+ "rgb": "FFF59D",
+ "thanh": "YELLOW",
+ "mac": {},
+ "trang_suc": [{"khoi": "sea_lantern", "lech": 1.3, "cao": 0.0, "co": 0.55}, {"khoi": "shroomlight", "lech": 1.3, "cao": 0.0, "co": 0.55}],
+ "chieu": [
+  {
+   "ten": "Dây Sáng Quét",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 2, "xoe": 60, "rong": 1.3, "dai": 22},
+   "dau_hieu": "dải sáng từ hai đèn hạ sát sàn và đặc dần"
+  },
+  {
+   "ten": "Kẹp Sáng",
+   "modun": "bo_nhao",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"lan": 2, "ban_kinh": 3, "dau_dat": 40},
+   "dau_hieu": "hai ngọn bay chụm lại, một vòng tròn bám dưới chân người"
+  },
+  {
+   "ten": "Ngọn Lạc Sau Lưng",
+   "modun": "hien_sau_lung",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"lan": 2, "tam": 3},
+   "dau_hieu": "ánh đèn phụt tắt, làn khói hiện ra ngay sau lưng người"
+  },
+  {
+   "ten": "Chớp Loá",
+   "modun": "quay_mat",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"goc": 60, "lau": 14},
+   "dau_hieu": "cả hai đèn co nhỏ lại rồi một con mắt trắng mở bung trên đầu"
+  },
+  {
+   "ten": "Sợi Lửa Nối",
+   "modun": "day_troi",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"so": 2, "mau": 3, "lau": 80},
+   "dau_hieu": "ngọn này nghiêng sang ngọn kia, sợi lửa mảnh bò ra tìm chân người"
+  }
+ ],
+ "cach_pha": [{"ma": "can_du", "so": {"so": 2, "giu": 40, "choang": 100}, "loi": "Thắp cùng lúc hai đế đèn: đứng cả hai vòng sáng. Đi một mình thì đẩy khối đe vào một vòng."}],
+ "luat_san": [{"ma": "den_giu_sang", "so": {"so": 2, "ban_kinh": 3}}],
+ "loi": {
+  "ra_mat": ["Một ngọn tìm đường, một ngọn giữ đường.", "Chúng ta lạc nhau một lần rồi. Không có lần hai.", "Ngươi đứng giữa hai ta. Nóng đấy."],
+  "doi_pha": ["Ngọn kia chao rồi! Nối lại, nối cho chặt vào."],
+  "thua": ["Tắt cùng nhau... cũng được.", "Lần này không ngọn nào phải đi tìm ngọn nào."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Tim Đèn Song Sinh",
+ "y_tuong": "Hai ngọn đèn chung một hồn, chỉ lịm đi khi hai đế đèn trên sân được giữ cùng lúc. Đi đôi thì mỗi người một đế; đi một mình thì đẩy đe đè một đế rồi tự đứng đế còn lại.",
+ "noi_gap": "Sân boss vùng Hư Vô trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Tìm hai vòng sáng trên sân và giữ cả hai cùng lúc; một mình thì đẩy khối đe vào một vòng trước."
+}

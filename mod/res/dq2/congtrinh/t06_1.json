@@ -1,0 +1,37 @@
+{
+ "ma": "t06_1",
+ "ten": "Đài Lửa Cầu Mây",
+ "mat_bang": "t06",
+ "bien_the": 1,
+ "vung": "bau_troi",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "cau_vong",
+  "so_ban": 6,
+  "so_vong": 1
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_bau_troi_nguoi_dan_trang",
+  "q_bau_troi_tho_kep_may",
+  "q_bau_troi_vong_dieu_dut_day",
+  "q_bau_troi_loi_tuong_tan_quan"
+ ],
+ "viec": "Chạm vào trại để dựng ba lượt quái, lượt cuối có tướng tàn quân. Đứng trên vành cao mà nhìn khói để biết chúng ra ở đâu.",
+ "su": "Trên vành đá còn sáu cây nến cháy dở, cây nào cũng quay về phía cột. Dưới chân cầu thang có đôi giày xếp ngay ngắn, không ai quay lại lấy.",
+ "moc": {
+  "be": [
+   [20, 1, 25],
+   [16, 1, 17],
+   [24, 1, 17]
+  ],
+  "ruong": [
+   [20, 1, 18],
+   [20, 8, 4]
+  ],
+  "cua": [
+   [20, 1, 40]
+  ]
+ },
+ "kich_thuoc": [41, 30, 41]
+}

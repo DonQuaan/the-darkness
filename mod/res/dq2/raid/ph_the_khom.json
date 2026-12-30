@@ -1,0 +1,12 @@
+{
+ "ma": "ph_the_khom",
+ "ten": "Thế Khom",
+ "kieu": "phuoc",
+ "loai": "the",
+ "luat": "khom",
+ "mo_ta": "Đang cúi người thì bị đánh nhẹ đi 30 % nhưng đòn mình yếu 15 %. Cúi để trụ, đứng dậy để dứt.",
+ "so": {
+  "chiu": 0.7,
+  "gay": 0.85
+ }
+}

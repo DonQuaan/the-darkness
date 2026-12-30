@@ -1,0 +1,17 @@
+{
+ "ma": "q_rung_dam_x_ke_giang_dang",
+ "ten": "Kẻ Giăng Đăng Đầm",
+ "loai": "thu_dich",
+ "vung": "rung_dam",
+ "he": "trieu",
+ "than": "zombie_villager",
+ "chi_so": {"mau": 32, "danh": 6, "danh_phep": false, "toc": 0.95, "co": 1.05},
+ "net": [{"ma": "dung_tuong", "so": {"dai": 4, "lau": 100, "nhip": 180}}, {"ma": "nem_vat", "so": {"tam": 11, "st": 4, "nhip": 70}}],
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Nan Đăng Tre", "Lưới Rách"],
+ "y_tuong": "Nó dựng tường tạm chặn đường như giăng đăng bắt cá rồi đứng ném đồ, người chơi đừng chạy thẳng mà phải vòng qua đầu tường để áp sát.",
+ "diem_yeu": "Tường chỉ đứng vài giây rồi mất; vật ném bay vòng cung nên lách ngang là hụt.",
+ "noi_gap": "Lối nước hẹp giữa các bụi rễ."
+}

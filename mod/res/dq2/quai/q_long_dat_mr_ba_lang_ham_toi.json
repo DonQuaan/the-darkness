@@ -1,0 +1,22 @@
+{
+ "ma": "q_long_dat_mr_ba_lang_ham_toi",
+ "ten": "Bà Lang Hầm Tối",
+ "loai": "tinh_anh",
+ "vung": "long_dat",
+ "he": "suong",
+ "than": "witch",
+ "chi_so": {"mau": 74, "danh": 9, "danh_phep": false, "toc": 0.98, "co": 1.2},
+ "net": [
+  {"ma": "chua_ban", "so": {"ban_kinh": 10, "hoi": 0.08, "nhip": 70}},
+  {"ma": "dung_tuong", "so": {"dai": 4, "lau": 120, "nhip": 220}},
+  {"ma": "goi_bay", "so": {"so": 1, "nhip": 800, "mau": 0.4}}
+ ],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Gói Rễ Hầm Sao Khô", "Cối Giã Sứt"],
+ "y_tuong": "Bà dựng vách sau lưng cho bạn hết đường lui rồi ung dung kéo sợi đốm xanh vá cho bầy quái, sắp gục thì gọi thêm một bà lang nữa. Mang cúp mà phá vách, thấy sợi xanh thì bắn thẳng vào bà.",
+ "diem_yeu": "Trúng một đòn lúc đang chữa là bà hỏng phép; bà ngã thì vách cũng đổ theo.",
+ "noi_gap": "Hốc hang ẩm có nấm và hũ thuốc vỡ."
+}

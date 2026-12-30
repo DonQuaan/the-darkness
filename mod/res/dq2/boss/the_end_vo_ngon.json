@@ -1,0 +1,126 @@
+{
+ "ma": "the_end_vo_ngon",
+ "ten": "Vô Ngôn Đại Thủ Thư",
+ "danh_hieu": "Kẻ Chép Cả Điều Chưa Xảy Ra",
+ "hang": "A",
+ "vung": "the_end",
+ "he": "gai",
+ "than": "illusioner",
+ "kieu": "BO",
+ "chi_so": {"mau": 2470, "giap": 14, "chem": 11, "chem_phep": false, "toc_do": 0.24, "co": 4, "so_gd": 3, "nghi": 50},
+ "nhip": "doi_pha",
+ "rgb": "C9B48A",
+ "thanh": "YELLOW",
+ "mac": {"HEAD": {"mon": "chiseled_bookshelf"}, "MAINHAND": {"mon": "feather"}, "OFFHAND": {"mon": "writable_book"}},
+ "trang_suc": [
+  {"khoi": "chiseled_bookshelf", "lech": 1.9, "cao": -2.0, "co": 1.0},
+  {"khoi": "bookshelf", "lech": 1.9, "cao": -3.2, "co": 1.0},
+  {"khoi": "lectern", "lech": 1.5, "cao": -0.6, "co": 0.8},
+  {"khoi": "white_wool", "lech": 2.6, "cao": -0.8, "co": 0.6},
+  {"khoi": "chiseled_bookshelf", "lech": 1.9, "cao": -2.0, "co": 1.0},
+  {"khoi": "bookshelf", "lech": 1.9, "cao": -3.2, "co": 1.0},
+  {"khoi": "white_wool", "lech": 2.6, "cao": -0.8, "co": 0.6}
+ ],
+ "chieu": [
+  {
+   "ten": "Ban Luật",
+   "modun": "theo_nhip",
+   "gd": 1,
+   "di": false,
+   "st": 7,
+   "so": {"nhip": 20, "so": 6},
+   "bao": 60,
+   "rgb": "FFD54F",
+   "dau_hieu": "nó viết ra một điều luật, chữ BƯỚC và ĐỨNG thay nhau hiện: vòng vàng khép vào chân là phải đang bước, vòng lam là phải đứng im"
+  },
+  {
+   "ten": "Gai Mục Lục",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"hang": 3, "so": 8, "cach": 2.4, "ban_kinh": 1.6, "cach_tick": 3},
+   "bao": 28,
+   "dau_hieu": "ba dòng kẻ xoè trên sàn từ chân nó về phía người, gai nhọn sắp đâm lên dọc từng dòng"
+  },
+  {
+   "ten": "Chép Tay",
+   "modun": "guong_nguoi",
+   "gd": 1,
+   "di": false,
+   "st": 10,
+   "so": {"lau": 110, "ban_kinh": 2.5, "keo": 0.3},
+   "bao": 40,
+   "rgb": "4E342E",
+   "dau_hieu": "một cái bóng hiện ở bên kia sân, chép đúng từng bước của bạn; cạnh nó có vòng sáng cùng màu, đừng để bóng đứng trong đó"
+  },
+  {
+   "ten": "Lật Trang",
+   "modun": "doi_o",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"o": 6, "dot": 2, "sang": 0.5},
+   "bao": 36,
+   "dau_hieu": "sàn chia ô như trang giấy, nửa số ô sáng xanh là yên, phần còn lại sắp bị lật; lật hai lượt"
+  },
+  {
+   "ten": "Xoá Dòng",
+   "modun": "tia_thang",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"so": 2, "dai": 28, "rong": 1.5, "xoe": 60},
+   "bao": 40,
+   "rgb": "FF6B6B",
+   "dau_hieu": "hai nét gạch đỏ kéo dài trên sàn từ chân nó, một nét nhắm đúng người"
+  },
+  {
+   "ten": "Trích Dẫn",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"trong": 4.5, "ngoai": 20},
+   "bao": 40,
+   "dau_hieu": "vành sáng từ rìa sân khép dần vào, chỉ vòng trắng sát chân nó là còn để trống"
+  },
+  {
+   "ten": "Dấu Trang",
+   "ghep": ["xich_keo", "chiu_chung"],
+   "cach_tick": 108,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 13,
+   "rgb": "FF6B6B",
+   "dau_hieu": "dải lụa đỏ móc vào người đứng xa rồi kéo dần về, chém đứt nút giữa dây; xong thì một vòng trắng hiện ra đòi đủ người đứng vào"
+  },
+  {
+   "ten": "Đề Kết",
+   "modun": "moc_no",
+   "gd": 3,
+   "di": false,
+   "st": 11.5,
+   "so": {"so": 4, "ban_kinh": 5, "han": 160},
+   "bao": 60,
+   "dau_hieu": "mấy dấu chấm hết bằng thuốc nổ hiện gần người, vòng quanh mỗi dấu khép dần theo tiếng đếm: đánh cho nó văng về phía kẻ viết"
+  }
+ ],
+ "cach_pha": [{"ma": "im_lang", "so": {"lau": 100, "choang": 80}, "loi": "Nó dừng bút để nghe. Cả đội ngừng tay, giữ cả thú nuôi lại, im tới lúc nó hẫng mà choáng!"}],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 8}}],
+ "loi": {
+  "ra_mat": [
+   "Người chép vừa chấm mực. Tên họ viết bằng nét mờ.",
+   "Họ bước đúng theo nét bút đã kẻ. Người chép không cần sửa chữ nào.",
+   "Luật chưa ráo mực mà kẻ ấy đã phạm. Người chép ghi lại."
+  ],
+  "doi_pha": ["Gạch hết. Những gì họ vừa làm, người chép coi như chưa từng có.", "Trang cuối rồi. Người chép chỉ còn thiếu một dấu chấm."],
+  "thua": ["Mực cạn. Người chép gác bút, để trống tên kẻ thắng.", "Nét cuối bị lệch. Lần đầu người chép không biết viết gì tiếp."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Bút Không Mực",
+ "y_tuong": "Kẻ chép sách bắt cả sân sống theo chữ nó viết: lúc phải bước, lúc phải đứng, lúc phải canh cả cái bóng của mình. Nó tin chẳng ai chịu im, nên khi nó dừng bút lắng nghe mà cả đội cùng ngừng tay thì chính nó hụt chữ.",
+ "noi_gap": "Sân boss vùng Hư Vô trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì kẻ chép sách bước ra",
+ "meo": "Nhìn vòng dưới chân: vàng thì bước, lam thì đứng. Khi nó dừng lại lắng nghe thì ngừng đánh hẳn; dấu chấm đếm ngược thì chạy tới đánh văng đi."
+}

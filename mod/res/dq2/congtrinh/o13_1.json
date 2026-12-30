@@ -1,0 +1,43 @@
+{
+ "ma": "o13_1",
+ "ten": "Đền Bậc Tuyết Phủ",
+ "mat_bang": "o13",
+ "bien_the": 1,
+ "vung": "nui_bang",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "cut",
+  "so_bac": 5,
+  "cao_bac": 3,
+  "dinh": "cut",
+  "ban_kinh": 22,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nui_bang_hiep_si_ngu_bang",
+  "q_nui_bang_phu_thu_tuyet",
+  "q_nui_bang_soi_dong_tuyet",
+  "q_nui_bang_canh_ret_dinh"
+ ],
+ "viec": "Thắp đủ bốn bệ lửa trên sân thượng để gọi chủ nhân đỉnh tuyết ra đấu; thắng rồi ba ngày game sau bệ mới bắt lửa lại.",
+ "su": "Bậc thang lớn còn một đôi giày da đóng băng, mũi giày quay xuống núi. Trong kho tầng trên, củi đã bó sẵn mà chưa ai kịp mang lên đốt.",
+ "moc": {
+  "be": [
+   [18, 16, 18],
+   [28, 16, 18],
+   [18, 16, 28],
+   [28, 16, 28]
+  ],
+  "ruong": [
+   [28, 1, 18],
+   [27, 5, 19],
+   [23, 16, 16]
+  ],
+  "cua": [
+   [23, 1, 46],
+   [45, 1, 23]
+  ]
+ },
+ "kich_thuoc": [47, 38, 47]
+}

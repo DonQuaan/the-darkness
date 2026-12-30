@@ -1,0 +1,41 @@
+{
+ "ma": "o14_5",
+ "ten": "Mũi Thuyền Trồi Khỏi Cồn Cát",
+ "mat_bang": "o14",
+ "bien_the": 5,
+ "vung": "sa_mac",
+ "kieu": "hiem",
+ "tham_so": {
+  "dang": "chui",
+  "dai": 30,
+  "rong": 7,
+  "sau": 6,
+  "nghieng": 0.1,
+  "doc": 0.95,
+  "cot": 0,
+  "gay": 0,
+  "so_be": 1,
+  "hang": 4
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_sa_mac_gai_bay",
+  "q_sa_mac_nhen_bay_cat",
+  "q_sa_mac_nguoi_nam_cat"
+ ],
+ "viec": "Xuống hầm khoang dưới cồn: hoặc đứng giữ vòng sáng đủ 90 giây, hoặc cầm ấn ở chỗ sâu nhất chạy ra cửa trong 60 giây.",
+ "su": "Mũi thuyền chĩa thẳng lên trời như đang cố ngoi khỏi cát. Trong hầm, chiếc đồng hồ cát đã vỡ nằm cạnh cuốn sổ ghi giờ dừng giữa chừng.",
+ "moc": {
+  "be": [
+   [19, 1, 35]
+  ],
+  "ruong": [
+   [19, 1, 27],
+   [11, 1, 35]
+  ],
+  "cua": [
+   [19, 1, 55]
+  ]
+ },
+ "kich_thuoc": [41, 31, 56]
+}

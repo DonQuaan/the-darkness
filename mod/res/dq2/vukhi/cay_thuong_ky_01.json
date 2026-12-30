@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thuong_ky_01",
+ "ten": "Giáo Tro Nguội",
+ "loai": "cay",
+ "vai": "thuong_ky",
+ "bac": 1,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "stone_spear",
+ "hinh": "weaponmod:spear.stone",
+ "danh": 6.6,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "lao_chem", "so": {"xa": 5.25, "he": 0.9, "hoi": 200}}],
+ "mo_ta": ["Mũi giáo đá sứt mẻ, cầm lên còn nghe tiếng sỏi lạo xạo trong tay."],
+ "nguon": {"lo_ren": ""}
+}

@@ -1,0 +1,26 @@
+{
+ "ma": "song_khep",
+ "ten": "Sóng khép",
+ "lop": "dqboss.MdSongKhep",
+ "ne": "nhảy",
+ "vai": "st",
+ "kieu": [
+  "BO"
+ ],
+ "bao": 28,
+ "st": 10.0,
+ "phep": false,
+ "so": {
+  "tam": {
+   "mac": 16.0,
+   "tu": 10.0,
+   "den": 22.0
+  },
+  "toc": {
+   "mac": 0.5,
+   "tu": 0.35,
+   "den": 0.8
+  }
+ },
+ "mo_ta": "Vành sóng chạy từ ngoài vào trong."
+}

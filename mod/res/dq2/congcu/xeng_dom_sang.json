@@ -1,0 +1,14 @@
+{
+ "ma": "xeng_dom_sang",
+ "ten": "Xẻng Đốm Sáng",
+ "loai": "congcu",
+ "bac": 2,
+ "he": "suong",
+ "nen": "stone_shovel",
+ "hinh": "",
+ "toc_dao": 6,
+ "ben": 600,
+ "dong": [{"ma": "den_tam", "so": {}}],
+ "mo_ta": ["Chuột phải vào vách đá để đặt một đốm sáng tự tan, không tốn đuốc.", "Bấm vào đất cỏ thì xẻng vẫn làm đường như thường."],
+ "nguon": {"lo_ren": ""}
+}

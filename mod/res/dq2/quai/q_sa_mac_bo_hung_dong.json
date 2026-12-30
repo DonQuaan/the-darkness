@@ -1,0 +1,18 @@
+{
+ "ma": "q_sa_mac_bo_hung_dong",
+ "ten": "Trùng Giáp Đồng",
+ "loai": "trung_lap",
+ "vung": "sa_mac",
+ "he": "huyet",
+ "than": "silverfish",
+ "chi_so": {"mau": 45, "danh": 7, "danh_phep": false, "toc": 1.18, "co": 1.14},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.35, "goc": 70}}, {"ma": "day_lui", "so": {"luc": 0.9, "nhip": 80}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Viên Đồng Lăn"],
+ "y_tuong": "Lớp vỏ đồng dày đỡ gần hết đòn từ phía trước, còn cú húc của nó hất người lùi ra xa, nên phải đánh từ hông hoặc sau lưng.",
+ "diem_yeu": "Đánh từ hông hoặc sau lưng là vỏ không đỡ được.",
+ "noi_gap": "Hang cát dưới lăng, chỗ vách đá hẹp."
+}

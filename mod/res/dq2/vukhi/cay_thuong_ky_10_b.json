@@ -1,0 +1,18 @@
+{
+ "ma": "cay_thuong_ky_10_b",
+ "ten": "Kích Nhật Thực",
+ "loai": "cay",
+ "vai": "thuong_ky",
+ "bac": 10,
+ "nhanh": "b",
+ "he": "trieu",
+ "nen": "netherite_spear",
+ "hinh": "weaponsexpanded:netherite_halberd",
+ "danh": 27.8,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "lao_chem", "so": {"xa": 7.295, "he": 1.391, "hoi": 135}}, {"ma": "pha_giap", "so": {"he": 0.364}}],
+ "mo_ta": ["Kích đen vàng có lưỡi trăng non mỏng, đập một cái là kẻ mang giáp phải lảo đảo."],
+ "nguon": {"lo_ren": "cay_thuong_ky_09_b"}
+}

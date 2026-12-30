@@ -1,0 +1,13 @@
+{
+ "ma": "xac_linh",
+ "ten": "Xác Lính",
+ "lop": "dqboss.LsXacLinh",
+ "so": {
+  "st": {
+   "mac": 0.01,
+   "tu": 0.005,
+   "den": 0.02
+  }
+ },
+ "mo_ta": "Lính chết để lại vật nhặt, dùng đánh boss."
+}

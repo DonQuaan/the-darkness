@@ -1,0 +1,83 @@
+{
+ "ma": "nui_bang_gau_ngu",
+ "ten": "Lão Hùng Ngủ Đông",
+ "danh_hieu": "Giấc Đông Dở Dang",
+ "hang": "B",
+ "vung": "nui_bang",
+ "he": "huyet",
+ "than": "polar_bear",
+ "kieu": "BO",
+ "chi_so": {"mau": 1090, "giap": 9, "chem": 10, "chem_phep": false, "toc_do": 0.23, "co": 2.0, "so_gd": 2, "nghi": 84},
+ "nhip": "cham_nang",
+ "rgb": "D32F2F",
+ "thanh": "RED",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "red_wool", "lech": 0.5, "cao": 0.55, "co": 0.45},
+  {"khoi": "spruce_log", "lech": 1.1, "cao": -0.35, "co": 0.4},
+  {"khoi": "snow_block", "lech": 0.9, "cao": 0.1, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Tát Ngang",
+   "modun": "do_khien",
+   "gd": 1,
+   "di": false,
+   "st": 12.0,
+   "bao": 38,
+   "so": {"nhat": 1, "cua": 12},
+   "dau_hieu": "vai phải hạ thấp, nó thở phì một luồng khói"
+  },
+  {
+   "ten": "Đè Sấp",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "bao": 34,
+   "so": {"so": 5, "cach": 2.5, "ban_kinh": 2.5, "cach_tick": 6},
+   "dau_hieu": "nó đứng thẳng bằng hai chân sau rồi đổ người về một phía"
+  },
+  {
+   "ten": "Lăn Ngủ",
+   "modun": "song",
+   "gd": 1,
+   "di": false,
+   "st": 9.0,
+   "bao": 32,
+   "so": {"tam": 15, "toc": 0.45, "so": 2, "cach": 30},
+   "dau_hieu": "nó co tròn người, tuyết dồn thành gờ quanh bụng"
+  },
+  {
+   "ten": "Cơn Cáu Ngủ",
+   "modun": "lan_troi",
+   "gd": 2,
+   "di": false,
+   "st": 12.0,
+   "so": {"lan": 3, "ban_kinh": 3, "dan": 30},
+   "dau_hieu": "mắt đỏ sẫm, nó rũ tuyết rồi chúi đầu xuống đống tuyết"
+  },
+  {
+   "ten": "Ngáp Lạnh",
+   "modun": "cuong_phong",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "bao": 50,
+   "so": {"lau": 70, "luc": 0.55},
+   "dau_hieu": "miệng há rộng dần, hơi trắng tụ lại trước mõm"
+  }
+ ],
+ "cach_pha": [{"ma": "im_lang", "so": {"lau": 120, "choang": 100}, "loi": "Nó gà gật vểnh tai. Cả đội ngừng tay, để nó ngủ say thì nó đổ kềnh ra."}],
+ "luat_san": [{"ma": "cay_hoi", "so": {"so": 3, "hoi": 0.5}}],
+ "loi": {
+  "ra_mat": ["(Tiếng ngáy ngừng bặt. Đống lá trong ổ từ từ nhô lên.)", "(Một con mắt hé ra, nhìn ngươi rất lâu, rất bực.)", "(Nó ngáp một cái, hơi lạnh phả đầy miệng hang.)"],
+  "doi_pha": ["(Nó gầm lên, ra chiều đã tỉnh hẳn. Ai phá giấc đông, người đó chịu.)"],
+  "thua": ["(Nó ôm đống lá, cuộn tròn lại, ngáy đều đều.)", "(Giấc đông dang dở cuối cùng cũng được ngủ cho trọn.)"]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Da Gấu Ngủ Đông",
+ "y_tuong": "Lão gấu gắt ngủ. Thỉnh thoảng nó gà gật vểnh tai, ai cả đội nhịn tay thì nó ngủ say rồi đổ kềnh, đánh bừa thì bị nó gầm đẩy ra. Mấy gốc cây mật quanh ổ hồi sức cho cả hai bên, nên phải chọn giữ hay chặt.",
+ "noi_gap": "Sân boss vùng Núi Băng trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Khi nó vểnh tai gà gật thì đừng ai đánh; cây mật hồi cả nó, chém bốn nhát cho héo nếu nó đứng gần."
+}

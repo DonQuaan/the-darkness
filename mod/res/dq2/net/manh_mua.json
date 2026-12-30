@@ -1,0 +1,18 @@
+{
+ "ma": "manh_mua",
+ "ten": "mạnh trong mưa",
+ "lop": "dq2quai.NetManhMua",
+ "so": {
+  "gay": {
+   "mac": 0.4,
+   "tu": 0.2,
+   "den": 0.7
+  },
+  "hoi": {
+   "mac": 0.01,
+   "tu": 0.0,
+   "den": 0.03
+  }
+ },
+ "mo_ta": "Trời mưa hoặc dưới nước thì hồi máu, đánh mạnh."
+}

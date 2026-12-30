@@ -1,0 +1,16 @@
+{
+ "ma": "cong_trinh_mang_loi_nguyen",
+ "cc": "CC-116",
+ "ten": "Công trình mang lời nguyền",
+ "nhom": "Khám phá và công trình",
+ "loai": "du_lieu",
+ "lop": "dq2coche.CcCongTrinhMangLoiNguyen",
+ "so": {
+  "can_ha": 12,
+  "tran_gio": 3,
+  "ngay_nghi": 3,
+  "hoi_mau": 1
+ },
+ "mo_ta": "Bước vào công trình lớn, cửa vào báo một trong ba lời nguyền: bóng tối, quái bên trong tự hồi máu, hoặc không dùng được bình thuốc. Hạ đủ quái bên trong, hoặc hạ chủ tướng của sân đấu, thì lời nguyền tan và người đang ở trong nhận Tro Canh tính theo hạng rương cộng một bậc.",
+ "cach_choi": "Vào công trình, đọc lời nguyền rồi đổi cách đánh: bóng tối thì đánh gần, đừng lao xa; quái tự hồi thì dồn từng con; cấm thuốc thì mang đồ ăn. Đủ 12 con thì gỡ xong, ở sân đấu hạ chủ tướng cũng gỡ. Sau ba ngày trong game lời nguyền khác quay lại."
+}

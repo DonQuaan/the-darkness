@@ -1,0 +1,18 @@
+{
+ "ma": "q_rung_dam_soi_tru_suong",
+ "ten": "Lang Sương Mù",
+ "loai": "thu_dich",
+ "vung": "rung_dam",
+ "he": "loi",
+ "than": "wolf",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 1.18, "co": 0.9},
+ "net": [{"ma": "theo_dan", "so": {"ban_kinh": 10, "gay": 0.06}}, {"ma": "tang_hinh", "so": {"lau": 60, "nhip": 200}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lông Mù Bạc", "Nanh Cũ"],
+ "y_tuong": "Sói mờ đi trong sương rồi lại hiện, đánh trúng thì hiện ra ngay. Càng nhiều con đứng gần nhau càng cắn mạnh, nên đánh con lẻ trước.",
+ "diem_yeu": "Đứng lẻ một con thì không có đồng loại cộng sức, con lẻ dễ hạ hơn cả đàn.",
+ "noi_gap": "Rừng già phủ sương, đêm và rạng sáng."
+}

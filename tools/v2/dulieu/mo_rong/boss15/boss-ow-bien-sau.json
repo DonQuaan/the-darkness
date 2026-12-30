@@ -1,0 +1,2307 @@
+{
+ "boss": [
+  {
+   "ma": "rung_dam_ngac_cong",
+   "nhap": true,
+   "ten": "Ngạc Công Cõng Đầm",
+   "danh_hieu": "Gò Đất Biết Mở Mắt",
+   "hang": "B",
+   "vung": "rung_dam",
+   "he": "gai",
+   "than": "sniffer",
+   "kieu": "BO",
+   "chi_so": {
+    "mau": 600,
+    "giap": 10,
+    "chem": 9,
+    "chem_phep": true,
+    "toc_do": 0.22,
+    "co": 3.2,
+    "so_gd": 3,
+    "nghi": 66
+   },
+   "nguong_gd": [
+    0.6,
+    0.25
+   ],
+   "nhip": "cham_nang",
+   "rgb": "9AA83C",
+   "thanh": "GREEN",
+   "mac": {},
+   "trang_suc": [
+    {
+     "khoi": "mangrove_roots",
+     "lech": 2.4,
+     "cao": 0.1,
+     "co": 1.1
+    },
+    {
+     "khoi": "lantern",
+     "lech": 1.6,
+     "cao": 0.6,
+     "co": 0.9
+    },
+    {
+     "khoi": "moss_block",
+     "lech": 1.2,
+     "cao": 0.2,
+     "co": 1.4
+    },
+    {
+     "khoi": "lantern",
+     "lech": 1.6,
+     "cao": 0.6,
+     "co": 0.9
+    },
+    {
+     "khoi": "flowering_azalea",
+     "lech": 1.4,
+     "cao": 0.4,
+     "co": 1.3
+    }
+   ],
+   "chieu": [
+    {
+     "ten": "Gò Trồi",
+     "modun": "lan_troi",
+     "gd": 1,
+     "di": false,
+     "st": 11,
+     "so": {
+      "lan": 1,
+      "ban_kinh": 4.5,
+      "dan": 45
+     },
+     "dau_hieu": "Cái gò lún mất vào bùn, bọt sủi thành vòng tròn trôi theo chân người rồi khựng lại một chỗ"
+    },
+    {
+     "ten": "Chống Hàm",
+     "modun": "do_khien",
+     "gd": 1,
+     "di": false,
+     "st": 14,
+     "so": {
+      "nhat": 1,
+      "cua": 14
+     },
+     "bao": 50,
+     "ghi_chu": "Thiết kế gốc: cầm Cọc Đước bước vào nón 9 khối mà chống, hàm kẹt 8 giây. Ở đây khiên giơ đúng lúc đóng vai cây cọc; chỗ kẹt hàm do cách phá do_khien_dung lo.",
+     "dau_hieu": "Hàm há ra thật chậm, trong họng loé một vạch sáng vàng ngay trước mõm"
+    },
+    {
+     "ten": "Quật Đuôi",
+     "modun": "vanh_khuyen",
+     "gd": 1,
+     "di": false,
+     "st": 11,
+     "so": {
+      "trong": 6,
+      "ngoai": 13
+     },
+     "ghi_chu": "Gốc là nửa vòng sau lưng 10 khối, đứng phía đầu thì yên. Khuôn quét cả vòng, chỗ yên là sát thân.",
+     "dau_hieu": "Đuôi cong lên khỏi bùn, vệt nước quét một vòng rộng còn sát đầu lão thì phẳng lặng"
+    },
+    {
+     "ten": "Bắn Bùn",
+     "modun": "vung",
+     "gd": 1,
+     "di": true,
+     "st": 3,
+     "so": {
+      "ban_kinh": 3,
+      "lau": 120,
+      "nhip": 20,
+      "so": 3
+     },
+     "hieu_ung": "slowness:40:0",
+     "dau_hieu": "Lão phồng má, ba bóng tròn sẫm in xuống mặt đầm rồi bùn rơi đúng vào đó"
+    },
+    {
+     "ten": "Lăn Đầm",
+     "modun": "lao",
+     "gd": 2,
+     "di": false,
+     "st": 12,
+     "so": {
+      "lan": 1,
+      "dai": 18,
+      "rong": 2.5,
+      "toc": 1.0
+     },
+     "bao": 32,
+     "dau_hieu": "Cả cái gò nghiêng hẳn sang một bên, một dải nước rộng rẽ ra trước mặt"
+    },
+    {
+     "ten": "Mắt Trong Sương",
+     "modun": "phan_than",
+     "gd": 2,
+     "di": false,
+     "st": 9,
+     "so": {
+      "so": 2,
+      "lau": 160
+     },
+     "ghi_chu": "Gốc là ba dải 4x16, chỉ dải của cặp mắt chớp chậm trúng. Khuôn đổi thành tìm con thật, vẫn giữ ý đọc cặp mắt thật giả.",
+     "dau_hieu": "Sương xanh tràn ra, nhiều cặp mắt vàng cùng sáng; chỉ một cặp chớp chậm và có đèn lồng quay quanh"
+    },
+    {
+     "ten": "Nút Rễ Trên Lưng",
+     "modun": "mam_hoi_mau",
+     "gd": 3,
+     "di": true,
+     "st": 0,
+     "so": {
+      "so": 3,
+      "mau": 10,
+      "hoi": 0.008,
+      "lau": 260
+     },
+     "ghi_chu": "Gốc là chiêu Bám Lưng: chuột phải leo lên lưng, chém ba Nút Rễ, lão rùng mình thì ngồi xuống để nhảy khỏi. Khung chưa có leo lên thân, nên nút rễ mọc quanh lão.",
+     "dau_hieu": "Dây leo hai bên sườn rực sáng, ba nút rễ trồi lên quanh gò và nhả tia xanh nuôi lão"
+    }
+   ],
+   "cach_pha": [
+    {
+     "ma": "do_khien_dung",
+     "so": {
+      "so": 2,
+      "choang": 100
+     },
+     "loi": "Giơ khiên đúng lúc hàm sập như chống một cây cọc đước, hai lần liền là hàm kẹt cứng. Không có khiên thì chém ngay lúc lão vừa há."
+    }
+   ],
+   "luat_san": [
+    {
+     "ma": "cay_hoi",
+     "so": {
+      "so": 3,
+      "hoi": 0.5
+     }
+    }
+   ],
+   "loi": {
+    "ra_mat": [
+     "Bậu đậu xuồng nhầm gò rồi. Gò này biết đói.",
+     "Nước đầm mát lắm, bậu lội vô thêm chút nữa cho qua coi mặt.",
+     "Đi đứng khẽ thôi bậu. Qua mới chợp mắt được có một mùa nước."
+    ],
+    "doi_pha": [
+     "Bậu làm gãy cây của qua rồi. Thôi, để qua trở mình một cái cho giãn lưng.",
+     "Mưa rồi đó bậu. Sen trên lưng qua nở, bậu lại gần mà ngửi."
+    ],
+    "thua": [
+     "Qua chìm xuống thôi. Cái đầm này, bậu còn phải lội về.",
+     "Đất trên lưng qua, bậu cứ lấy mà trồng. Nhớ đừng cắm cọc."
+    ],
+    "doan": [
+     "Qua nằm coi {ten} nhảy lùi {so} bận. Bận tới, qua há miệng sẵn."
+    ],
+    "guc": [
+     "Nằm xuống rồi thì nằm luôn. Bùn ở đây hiền lắm, bậu đừng sợ."
+    ],
+    "sap_thua": [
+     "Rút cây cọc đó ra, qua kể cho nghe ai trong bọn sẽ bỏ bậu."
+    ]
+   },
+   "ky_vat": "Xẻng Phù Sa",
+   "y_tuong": "Một gò đất đầy đom đóm giữa đầm bỗng mở mắt. Người chơi học chờ cái hàm há chậm rồi chống nó lại, thay vì lùi mãi; bùn và sương ép đổi chỗ, sen trên sân cho người lội lâu chút máu.",
+   "noi_gap": "Giữa đầm lầy hay rừng ngập mặn, lúc rạng sáng, treo đèn lồng lên cây cọc cạnh một cái gò có nhiều đom đóm.",
+   "meo": "Hàm há ra là lúc của bạn: giơ khiên thật sát lúc nó sập, đỡ hai lần liền thì hàm kẹt. Đuôi quét thì chui vào sát thân.",
+   "dang": {
+    "tom_tat": "Con cá sấu già nằm như một gò đất: thân dẹt và rất dài, lưng là cả một mảnh rừng đước nhỏ có đèn lồng. Nằm im thì không ai nhận ra, chỉ khi mí mắt mở mới thấy.",
+    "kich_thuoc": {
+     "dai": 16,
+     "rong": 8,
+     "cao": 11
+    },
+    "khoi": [
+     {
+      "ten": "thân gò",
+      "khoi": [
+       "mud",
+       "packed_mud",
+       "moss_block"
+      ],
+      "kich_thuoc": [
+       8,
+       4,
+       9
+      ],
+      "cho": "sát đất, tâm thân"
+     },
+     {
+      "ten": "sọ và hàm trên",
+      "khoi": [
+       "packed_mud",
+       "mud_bricks"
+      ],
+      "kich_thuoc": [
+       4,
+       1.5,
+       5
+      ],
+      "cho": "trước thân, cao 2 khối"
+     },
+     {
+      "ten": "hàm dưới có răng",
+      "khoi": [
+       "mud_bricks",
+       "bone_block"
+      ],
+      "kich_thuoc": [
+       4,
+       1,
+       5
+      ],
+      "cho": "dưới sọ, bản lề ở gáy"
+     },
+     {
+      "ten": "hai mắt vàng",
+      "khoi": [
+       "ochre_froglight"
+      ],
+      "kich_thuoc": [
+       0.8,
+       0.8,
+       0.8
+      ],
+      "cho": "hai u trên đỉnh sọ"
+     },
+     {
+      "ten": "đuôi ba khúc thon dần",
+      "khoi": [
+       "packed_mud",
+       "mangrove_roots"
+      ],
+      "kich_thuoc": [
+       2.5,
+       2,
+       6
+      ],
+      "cho": "sau thân"
+     },
+     {
+      "ten": "hai cây đước cao 5 khối",
+      "khoi": [
+       "mangrove_log",
+       "mangrove_leaves"
+      ],
+      "kich_thuoc": [
+       2,
+       5,
+       2
+      ],
+      "cho": "trên lưng, một trước một sau"
+     },
+     {
+      "ten": "đèn lồng và rễ rủ",
+      "khoi": [
+       "lantern",
+       "hanging_roots"
+      ],
+      "kich_thuoc": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "cho": "treo dưới tán, 4 chiếc"
+     },
+     {
+      "ten": "sen phát sáng",
+      "khoi": [
+       "pink_petals",
+       "verdant_froglight"
+      ],
+      "kich_thuoc": [
+       1,
+       0.4,
+       1
+      ],
+      "cho": "dọc sống lưng, chỉ hiện từ giai đoạn 3"
+     }
+    ],
+    "cu_dong": [
+     "hàm dưới mở chậm tới 50 độ rồi sập trong 3 tick",
+     "mí mắt là hai mảnh bùn kéo lên lộ mắt vàng",
+     "ba khúc đuôi uốn lệch pha nhau",
+     "thân nghiêng 25 độ trước Lăn Đầm",
+     "hai cây gãy đổ xuống khi sang giai đoạn 2"
+    ],
+    "so_manh": 26
+   },
+   "goc_15": {
+    "nguon": "boss-ow-bien-sau mục 1",
+    "mau_chu": {
+     "loi": "DFE5B0",
+     "nhan": "FFC400"
+    },
+    "xung_ho": "tự xưng qua, gọi người chơi là bậu",
+    "goi": "Treo đèn lồng lên cọc giữa đầm lúc rạng sáng; lễ vật 8 bóng nhờn, 4 kim cương.",
+    "mon": "Xẻng Phù Sa: việc ruột là đào sét, bùn, cát dưới nước; chiêu Bãi Bồi, vùng 4 khối trong 6 giây, đồng đội đứng trong không bị đẩy, quái lao vào thì khựng."
+   },
+   "thuong": {
+    "than_hon": 3,
+    "tro_canh": 24
+   }
+  },
+  {
+   "ma": "nui_bang_cuc_quang_mau",
+   "nhap": true,
+   "ten": "Cực Quang Mẫu",
+   "danh_hieu": "Ngọn Đèn Của Biển Băng",
+   "hang": "B",
+   "vung": "nui_bang",
+   "he": "quang",
+   "than": "ghast",
+   "kieu": "BAY",
+   "chi_so": {
+    "mau": 850,
+    "giap": 6,
+    "chem": 8,
+    "chem_phep": true,
+    "toc_do": 0.24,
+    "co": 2.0,
+    "so_gd": 3,
+    "nghi": 54
+   },
+   "nguong_gd": [
+    0.6,
+    0.25
+   ],
+   "nhip": "doi_pha",
+   "rgb": "C77DFF",
+   "thanh": "PURPLE",
+   "mac": {},
+   "trang_suc": [
+    {
+     "khoi": "sea_lantern",
+     "lech": 4.6,
+     "cao": -5.0,
+     "co": 0.9
+    },
+    {
+     "khoi": "purple_stained_glass",
+     "lech": 4.6,
+     "cao": -3.0,
+     "co": 1.2
+    },
+    {
+     "khoi": "lime_stained_glass",
+     "lech": 4.6,
+     "cao": -3.0,
+     "co": 1.2
+    },
+    {
+     "khoi": "sea_lantern",
+     "lech": 4.6,
+     "cao": -5.0,
+     "co": 0.9
+    },
+    {
+     "khoi": "pearlescent_froglight",
+     "lech": 2.0,
+     "cao": 0.6,
+     "co": 1.2
+    }
+   ],
+   "chieu": [
+    {
+     "ten": "Kim Băng",
+     "modun": "tia_thang",
+     "gd": 1,
+     "di": false,
+     "st": 9,
+     "so": {
+      "so": 5,
+      "dai": 18,
+      "rong": 0.8,
+      "xoe": 60
+     },
+     "hieu_ung": "slowness:40:0",
+     "dau_hieu": "Dưới vành chuông xoè ra năm vạch sáng như nan quạt, sương lạnh bám dọc từng vạch"
+    },
+    {
+     "ten": "Rủ Tua",
+     "modun": "bo_nhao",
+     "gd": 1,
+     "di": false,
+     "st": 10,
+     "so": {
+      "lan": 3,
+      "ban_kinh": 2.5,
+      "dau_dat": 60
+     },
+     "ghi_chu": "Ba lượt là ba cột sáng của bản gốc; lúc mắc lại dưới thấp là 5 giây tua ngâm nước cho người chơi áp vào chém.",
+     "dau_hieu": "Chuông trôi lên cao, một quầng sáng tròn in xuống mặt băng dưới chân người rồi đứng im"
+    },
+    {
+     "ten": "Co Chuông",
+     "modun": "vanh_khuyen",
+     "gd": 1,
+     "di": false,
+     "st": 11,
+     "so": {
+      "trong": 6,
+      "ngoai": 20
+     },
+     "bao": 32,
+     "ghi_chu": "Gốc: vòng sóng 20 khối, quay mũi bè đâm vào sóng thì không văng. Khung không có hướng mũi bè nên đổi thành chui vào lòng chuông.",
+     "dau_hieu": "Vành chuông thắt lại, vòng cực quang loang ra khắp mặt băng chỉ chừa một khoảng ngay dưới lòng chuông"
+    },
+    {
+     "ten": "Đổi Cực",
+     "ghep": [
+      "trong_luc",
+      "an_toan"
+     ],
+     "cach_tick": 70,
+     "chu_ky": true,
+     "gd": 1,
+     "di": false,
+     "st": 11,
+     "ghi_chu": "Gốc: gợn sóng xanh thì rời nước, ô vuông cam thì rời băng. Ghép hai cực nối nhau: rời ô nặng trước, chạy vào vòng sáng sau. Khuôn lua_nuoc đúng ý nhất nhưng không nhận boss bay.",
+     "dau_hieu": "Chuông chớp đủ ba nhịp, ba ô trĩu xuống dưới gợn sóng xanh, rồi cả mặt băng rực cam trừ vài vòng sáng"
+    },
+    {
+     "ten": "Rèm Cực Quang",
+     "modun": "an_toan",
+     "gd": 2,
+     "di": false,
+     "st": 12,
+     "so": {
+      "so": 2,
+      "ban_kinh": 3
+     },
+     "bao": 56,
+     "dau_hieu": "Bốn dải lục tím buông từ trời xuống giăng kín sân, chỉ còn vài khe hở có ánh trắng"
+    },
+    {
+     "ten": "Triều Thăng",
+     "modun": "trong_luc",
+     "gd": 2,
+     "di": false,
+     "st": 7,
+     "so": {
+      "ban_kinh": 5,
+      "lau": 80,
+      "nang": 1
+     },
+     "ghi_chu": "Gốc: bước vào cột thì được nâng tới chuông 6 giây để cận chiến. Ô nhẹ hất người lên và cho rơi chậm, nên cú hất dưới bụng chuông vẫn là dịp chém.",
+     "dau_hieu": "Ba cột sáng dựng lên từ mặt băng, bọt nước trong cột bay ngược về phía chuông"
+    },
+    {
+     "ten": "Đuối Lượn",
+     "modun": "dan_duoi",
+     "gd": 3,
+     "di": true,
+     "st": 8,
+     "so": {
+      "so": 4,
+      "toc": 0.35,
+      "song": 120
+     },
+     "dau_hieu": "Bốn cánh cá đuối bằng ánh sáng tách khỏi vành chuông, lượn một vòng rồi nhắm vào người"
+    }
+   ],
+   "cach_pha": [
+    {
+     "ma": "dut_xich",
+     "so": {
+      "so": 4,
+      "mau": 3,
+      "choang": 100
+     },
+     "loi": "Bốn chiếc tua đang níu chuông vào mặt băng. Chém đứt cả bốn thì chuông mất chỗ bám, hạ xuống sát tầm kiếm!"
+    }
+   ],
+   "luat_san": [
+    {
+     "ma": "lang_troi",
+     "so": {
+      "so": 7,
+      "toc": 0.04
+     }
+    }
+   ],
+   "loi": {
+    "ra_mat": [
+     "Các con lái mỏi tay rồi. Buông ra cho mẹ.",
+     "Đêm dài lắm con à. Nằm xuống mặt băng này, mẹ hát cho nghe.",
+     "Đừng nhìn về phía bờ nữa. Ở đây có đèn, có mẹ, con còn thiếu gì đâu."
+    ],
+    "doi_pha": [
+     "Con lại đòi thức thêm. Vậy mẹ kéo rèm xuống, tắt hết sao cho dễ ngủ.",
+     "Mẹ xuống sát bên con đây. Nhắm mắt lại đi, đừng tính đường về."
+    ],
+    "thua": [
+     "Mẹ tắt đèn đây. Trong tối, các con sẽ nhớ giọng mẹ.",
+     "Con lớn rồi, không chịu ngủ nữa. Lái về cho cẩn thận, băng còn mỏng lắm."
+    ],
+    "doan": [
+     "{ten} cứ rời bạn mình khi sợ. {so} lần, mẹ đếm cả."
+    ],
+    "guc": [
+     "Suỵt, để con ấy ngủ. Đứa nào lay dậy là không thương nhau."
+    ],
+    "sap_thua": [
+     "Đừng cắt nữa. Không còn tay nào, lấy gì mẹ ôm các con?"
+    ]
+   },
+   "ky_vat": "Cần Câu Cực Quang",
+   "y_tuong": "Con sứa khổng lồ treo trên biển băng như mặt trăng thứ hai. Người chơi đứng trên các tảng băng trôi, đọc màu của chuông để biết chỗ nào sắp hỏng, và cắt tua để kéo nó xuống tầm tay.",
+   "noi_gap": "Biển băng ven núi, đêm trời quang, thắp bốn ngọn đèn biển quanh một lỗ băng.",
+   "meo": "Đừng đuổi theo chuông. Đứng lên tảng băng trôi, đợi nó sà xuống rồi chém; từ giai đoạn hai cắt đủ bốn dây tua thì cả chuông rơi xuống trước mặt bạn.",
+   "dang": {
+    "tom_tat": "Con sứa bằng thuỷ tinh và ánh sáng, chuông như mái vòm, mười hai tua dài rủ tới mặt băng, bốn dải cực quang toả ngang trời.",
+    "kich_thuoc": {
+     "dai": 8,
+     "rong": 8,
+     "cao": 22,
+     "dai_cuc_quang": 40
+    },
+    "khoi": [
+     {
+      "ten": "vòm chuông ngoài trong mờ",
+      "khoi": [
+       "purple_stained_glass",
+       "magenta_stained_glass"
+      ],
+      "kich_thuoc": [
+       8,
+       4,
+       8
+      ],
+      "cho": "trên cùng, ghép ba tầng nhỏ dần lên đỉnh"
+     },
+     {
+      "ten": "tim sáng",
+      "khoi": [
+       "pearlescent_froglight"
+      ],
+      "kich_thuoc": [
+       2,
+       2,
+       2
+      ],
+      "cho": "giữa lòng chuông"
+     },
+     {
+      "ten": "vành chuông viền sáng",
+      "khoi": [
+       "sea_lantern",
+       "purple_stained_glass"
+      ],
+      "kich_thuoc": [
+       9,
+       0.6,
+       9
+      ],
+      "cho": "mép dưới vòm, tám mảnh"
+     },
+     {
+      "ten": "mười hai tua",
+      "khoi": [
+       "light_blue_stained_glass",
+       "sea_lantern"
+      ],
+      "kich_thuoc": [
+       0.4,
+       14,
+       0.4
+      ],
+      "cho": "rủ từ vành chuông, mỗi tua hai khúc"
+     },
+     {
+      "ten": "bốn dải cực quang",
+      "khoi": [
+       "lime_stained_glass",
+       "purple_stained_glass"
+      ],
+      "kich_thuoc": [
+       0.2,
+       5,
+       40
+      ],
+      "cho": "toả bốn hướng từ đỉnh chuông"
+     }
+    ],
+    "cu_dong": [
+     "vành chuông co vào nở ra theo nhịp thở 3 giây, thắt nhanh trước Co Chuông",
+     "tua lắc lệch pha như sóng, tua nào bị chém đứt thì rơi và tắt",
+     "dải cực quang gợn dọc thân, đổi lục sang tím khi Đổi Cực",
+     "tim sáng chớp ba nhịp báo Đổi Cực",
+     "giai đoạn 3 cả chuông hạ thấp 6 khối"
+    ],
+    "so_manh": 40
+   },
+   "goc_15": {
+    "nguon": "boss-ow-bien-sau mục 2",
+    "mau_chu": {
+     "loi": "EBD0FF",
+     "nhan": "6CFFB8"
+    },
+    "xung_ho": "tự xưng mẹ, gọi người chơi là con, các con",
+    "goi": "Đêm quang ở biển băng, thắp 4 đèn biển quanh một lỗ băng; lễ vật 8 băng xanh, 4 kim cương.",
+    "mon": "Cần Câu Cực Quang: việc ruột là câu đêm; chiêu Phao Dẫn, kéo một đồng đội trong 16 khối về cạnh mình, kể cả người đang gục."
+   },
+   "thuong": {
+    "than_hon": 3,
+    "tro_canh": 24
+   }
+  },
+  {
+   "ma": "bai_trieu_kim_quy",
+   "nhap": true,
+   "ten": "Kim Quy Lão Tổ",
+   "danh_hieu": "Hòn Đảo Biết Đi",
+   "hang": "A",
+   "vung": "bai_trieu",
+   "he": "quang",
+   "than": "turtle",
+   "kieu": "BO",
+   "chi_so": {
+    "mau": 1200,
+    "giap": 14,
+    "chem": 11,
+    "chem_phep": true,
+    "toc_do": 0.2,
+    "co": 4.0,
+    "so_gd": 3,
+    "nghi": 72
+   },
+   "nguong_gd": [
+    0.6,
+    0.3
+   ],
+   "nhip": "phong_thu",
+   "rgb": "D4B03A",
+   "thanh": "YELLOW",
+   "mac": {},
+   "trang_suc": [
+    {
+     "khoi": "gold_block",
+     "lech": 1.6,
+     "cao": 0.3,
+     "co": 1.1
+    },
+    {
+     "khoi": "oxidized_cut_copper",
+     "lech": 1.0,
+     "cao": 0.9,
+     "co": 1.2
+    },
+    {
+     "khoi": "bell",
+     "lech": 0.7,
+     "cao": 1.6,
+     "co": 1.0
+    },
+    {
+     "khoi": "oxidized_cut_copper",
+     "lech": 1.0,
+     "cao": 0.9,
+     "co": 1.2
+    },
+    {
+     "khoi": "moss_block",
+     "lech": 1.8,
+     "cao": 0.1,
+     "co": 1.2
+    }
+   ],
+   "chieu": [
+    {
+     "ten": "Đầu Đảo Giáng",
+     "modun": "hang_no",
+     "gd": 1,
+     "di": false,
+     "st": 13,
+     "so": {
+      "so": 8,
+      "cach": 2.5,
+      "ban_kinh": 2.5,
+      "cach_tick": 2,
+      "hang": 1
+     },
+     "bao": 30,
+     "dau_hieu": "Bóng cái cổ khổng lồ phủ dài về phía người, mặt mai nứt ra vệt sáng vàng dọc theo bóng"
+    },
+    {
+     "ten": "Vỗ Sóng",
+     "modun": "song",
+     "gd": 1,
+     "di": false,
+     "st": 10,
+     "so": {
+      "tam": 18,
+      "toc": 0.6,
+      "so": 1
+     },
+     "bao": 40,
+     "dau_hieu": "Một chân trước giơ cao rồi giữ yên hai nhịp, mép nước rút khỏi bãi"
+    },
+    {
+     "ten": "Mai Khai Trận",
+     "modun": "doi_o",
+     "gd": 1,
+     "di": false,
+     "st": 11,
+     "so": {
+      "o": 5,
+      "dot": 2,
+      "sang": 0.5
+     },
+     "dau_hieu": "Các ô mai trên nền lần lượt sáng viền xanh, những ô còn lại ửng đỏ"
+    },
+    {
+     "ten": "Quy Tướng",
+     "modun": "he_khien",
+     "gd": 1,
+     "di": true,
+     "st": 0,
+     "so": {
+      "so": 3,
+      "lau": 400
+     },
+     "dau_hieu": "Ba vòng xoáy nước mở ra quanh lão, mai rùa tướng nhô lên và ngân như chuông"
+    },
+    {
+     "ten": "Đảo Nghiêng",
+     "ghep": [
+      "cuong_phong",
+      "cao_thap"
+     ],
+     "cach_tick": 90,
+     "chu_ky": true,
+     "gd": 2,
+     "di": false,
+     "st": 11,
+     "khuon_moi": "ky_bai_trieu_kim_quy",
+     "ghi_chu": "Tạm ghép: gió đẩy cả đội về mép thấp, rồi tầng dưới hay tầng trên nổ. Khuôn riêng Đảo Nghiêng (xem khuon_moi) mới cho đội chạy ngược dốc giữ cân đảo.",
+     "dau_hieu": "Tù và rúc ba giây, đường chân trời lệch hẳn, bụi nước trôi về một phía rồi mép sân đổi màu"
+    },
+    {
+     "ten": "Đảo Lặn",
+     "modun": "mat_den",
+     "gd": 2,
+     "di": false,
+     "st": 6,
+     "so": {
+      "so": 4,
+      "ban_kinh": 3.5,
+      "lau": 160
+     },
+     "bao": 70,
+     "ghi_chu": "Gốc: nước dâng sáu lớp, đánh dưới nước 20 giây. Ở đây quầng đèn là túi khí; mực nước dâng do luật sân nuoc_dang vẽ.",
+     "dau_hieu": "Chuông đền đổ bốn giây, ánh ngày xanh sẫm lại như đang chìm, chỉ quanh mấy ngọn đèn đền còn sáng"
+    },
+    {
+     "ten": "Trăm Tên",
+     "modun": "ban_loat",
+     "gd": 2,
+     "di": false,
+     "st": 8,
+     "so": {
+      "so": 9,
+      "toc": 0.9,
+      "dot": 3,
+      "xoe": 90
+     },
+     "bao": 36,
+     "dau_hieu": "Cửa đền trên mai mở ra, cây nỏ lớn giương lên, dây nỏ căng loé vàng"
+    },
+    {
+     "ten": "Ngậm Gươm",
+     "modun": "vanh_khuyen",
+     "gd": 3,
+     "di": false,
+     "st": 14,
+     "so": {
+      "trong": 6,
+      "ngoai": 22
+     },
+     "bao": 40,
+     "dau_hieu": "Lão há miệng rút ra thanh gươm sáng, vệt gươm vạch ngang cả sân nhưng bỏ trống dưới cằm"
+    }
+   ],
+   "cach_pha": [
+    {
+     "ma": "can_du",
+     "so": {
+      "so": 2,
+      "giu": 40,
+      "choang": 100
+     },
+     "loi": "Đảo nghiêng rồi! Dồn người vào cả hai ô sáng cùng lúc cho đảo cân lại. Thiếu người thì đẩy khối đe vào ô còn trống."
+    }
+   ],
+   "luat_san": [
+    {
+     "ma": "nuoc_dang",
+     "so": {
+      "cao": 2
+     }
+    }
+   ],
+   "loi": {
+    "ra_mat": [
+     "Lão phu từng cho vua mượn gươm. Các trò chỉ đáng một cái lắc đầu.",
+     "Vào lớp mà không lau chân. Lão phu ghi lỗi thứ nhất.",
+     "Giáo án này lão phu dùng ba nghìn năm, chưa trò nào chép hết trang đầu."
+    ],
+    "doi_pha": [
+     "Bài dễ hết rồi. Mở cửa đền, sang phần khó: đứng cho vững khi đất không đứng yên.",
+     "Biết chạy ngược dốc rồi à. Muộn, nhưng lão phu có ghi nhận. Đây là câu cuối."
+    ],
+    "thua": [
+     "Nỏ đây, cầm lấy. Vua trước cũng cầm, rồi cũng đánh mất.",
+     "Đỗ, nhưng đỗ vớt. Về ôn lại, lão phu lặn đây."
+    ],
+    "doan": [
+     "{ten} lại giơ khiên, lần thứ {so}. Lão phu phê: không thuộc bài."
+    ],
+    "guc": [
+     "Một trò nộp bài sớm. Giấy trắng."
+    ],
+    "sap_thua": [
+     "Biết chạy ngược dốc rồi à. Muộn, nhưng lão phu có ghi nhận."
+    ]
+   },
+   "ky_vat": "Nỏ Thần Kim Quy",
+   "y_tuong": "Trận đánh ngay trên mai một hòn đảo sống. Đất dưới chân biết giáng, biết nghiêng, biết lặn; cả đội phải chia nhau giữ thăng bằng cho đảo thay vì chỉ dồn vào chém.",
+   "noi_gap": "Bãi triều có hòn đảo mang ngôi đền cổ không ghi trên bản đồ, ghé vào lúc hoàng hôn, thả một thanh kiếm vàng xuống nước.",
+   "meo": "Bóng cổ phủ xuống thì bước ngang, đầu lão mắc lại là lúc chém. Khi hai ô cân hiện ra, chia người đè cả hai cùng lúc; đi một mình thì đẩy khối đe vào một ô.",
+   "dang": {
+    "tom_tat": "Con rùa vàng lớn bằng một hòn đảo, trên mai có ngôi đền mái cong, cây đa và một con thác nhỏ đổ xuống mép mai.",
+    "kich_thuoc": {
+     "dai": 40,
+     "rong": 32,
+     "cao": 28
+    },
+    "khoi": [
+     {
+      "ten": "mai đảo sáu múi",
+      "khoi": [
+       "gold_block",
+       "raw_gold_block",
+       "moss_block"
+      ],
+      "kich_thuoc": [
+       32,
+       6,
+       40
+      ],
+      "cho": "nằm nền, chỉ dựng vành ngoài và sống mai để đủ trần mảnh"
+     },
+     {
+      "ten": "cổ ba khúc",
+      "khoi": [
+       "yellow_terracotta",
+       "gold_block"
+      ],
+      "kich_thuoc": [
+       4,
+       4,
+       5
+      ],
+      "cho": "mép trước mai, vươn cao 12 khối"
+     },
+     {
+      "ten": "đầu có râu",
+      "khoi": [
+       "gold_block",
+       "yellow_terracotta",
+       "white_wool"
+      ],
+      "kich_thuoc": [
+       6,
+       5,
+       7
+      ],
+      "cho": "đầu cổ"
+     },
+     {
+      "ten": "hai mắt ngọc",
+      "khoi": [
+       "verdant_froglight"
+      ],
+      "kich_thuoc": [
+       0.8,
+       0.8,
+       0.8
+      ],
+      "cho": "hai bên đầu"
+     },
+     {
+      "ten": "bốn chân vây",
+      "khoi": [
+       "yellow_terracotta",
+       "prismarine"
+      ],
+      "kich_thuoc": [
+       6,
+       2,
+       8
+      ],
+      "cho": "bốn góc mai"
+     },
+     {
+      "ten": "ngôi đền mái cong",
+      "khoi": [
+       "oxidized_cut_copper",
+       "stripped_mangrove_log",
+       "red_terracotta"
+      ],
+      "kich_thuoc": [
+       8,
+       9,
+       8
+      ],
+      "cho": "giữa mai"
+     },
+     {
+      "ten": "cây đa",
+      "khoi": [
+       "jungle_log",
+       "mangrove_leaves"
+      ],
+      "kich_thuoc": [
+       7,
+       9,
+       7
+      ],
+      "cho": "sau đền"
+     },
+     {
+      "ten": "thác nước",
+      "khoi": [
+       "light_blue_stained_glass"
+      ],
+      "kich_thuoc": [
+       2,
+       7,
+       0.4
+      ],
+      "cho": "đổ từ chân đền ra mép mai"
+     },
+     {
+      "ten": "thanh gươm ngậm",
+      "khoi": [
+       "gold_block",
+       "sea_lantern"
+      ],
+      "kich_thuoc": [
+       1,
+       1,
+       30
+      ],
+      "cho": "chỉ hiện ở Ngậm Gươm"
+     }
+    ],
+    "cu_dong": [
+     "cổ vươn lên rồi bổ xuống dọc bóng, kẹt lại 4 giây",
+     "chân trước giơ và vỗ",
+     "cả đảo nghiêng 8 độ (xoay mọi mảnh quanh một trục)",
+     "cửa đền mở, nỏ trên nóc xoay theo người",
+     "thác hoá vàng ở giai đoạn 2, mai chìm dần còn đỉnh ở giai đoạn 3"
+    ],
+    "so_manh": 44,
+    "luu_y": "Mẹo của bản gốc: đảo đứng yên, biển chạy; bọt sóng, mây và đá ngầm trôi ngược về sau thì người chơi thấy đảo đang đi mà không bị trượt chân."
+   },
+   "goc_15": {
+    "nguon": "boss-ow-bien-sau mục 3",
+    "mau_chu": {
+     "loi": "F1E4B0",
+     "nhan": "58D6A5"
+    },
+    "xung_ho": "tự xưng lão phu, gọi người chơi là trò, các trò",
+    "goi": "Ở bờ hồ hoặc biển, thả một kiếm vàng xuống nước lúc hoàng hôn; thêm 4 vảy rùa, 4 kim cương.",
+    "mon": "Nỏ Thần Kim Quy: việc ruột là bắn trúng quái từ 20 khối trở lên; chiêu Trăm Tên, cắm nỏ đứng yên 2 giây rồi bắn ba lượt quạt."
+   },
+   "thuong": {
+    "manh_thien_dang": 2,
+    "than_hon": 4,
+    "tro_canh": 40
+   }
+  },
+  {
+   "ma": "bai_trieu_lau_thuyen",
+   "nhap": true,
+   "ten": "Lâu Thuyền Ô Long",
+   "danh_hieu": "Soái Hạm Không Bến",
+   "hang": "A",
+   "vung": "bai_trieu",
+   "he": "tro",
+   "than": "ravager",
+   "kieu": "BO",
+   "chi_so": {
+    "mau": 1500,
+    "giap": 14,
+    "chem": 12,
+    "chem_phep": false,
+    "toc_do": 0.26,
+    "co": 3.6,
+    "so_gd": 3,
+    "nghi": 58
+   },
+   "nguong_gd": [
+    0.6,
+    0.25
+   ],
+   "nhip": "cham_nang",
+   "rgb": "E2574C",
+   "thanh": "RED",
+   "mac": {},
+   "trang_suc": [
+    {
+     "khoi": "soul_lantern",
+     "lech": 3.4,
+     "cao": -1.0,
+     "co": 1.0
+    },
+    {
+     "khoi": "red_wool",
+     "lech": 1.6,
+     "cao": 1.0,
+     "co": 1.4
+    },
+    {
+     "khoi": "dark_oak_planks",
+     "lech": 3.4,
+     "cao": -2.4,
+     "co": 1.2
+    },
+    {
+     "khoi": "red_wool",
+     "lech": 1.6,
+     "cao": 1.0,
+     "co": 1.4
+    },
+    {
+     "khoi": "iron_chain",
+     "lech": 3.4,
+     "cao": -3.6,
+     "co": 1.3
+    }
+   ],
+   "chieu": [
+    {
+     "ten": "Húc Mũi",
+     "modun": "lao",
+     "gd": 1,
+     "di": false,
+     "st": 13,
+     "so": {
+      "lan": 1,
+      "dai": 22,
+      "rong": 2.5,
+      "toc": 1.2
+     },
+     "bao": 40,
+     "dau_hieu": "Ba cánh buồm căng phồng cùng lúc, một dải đỏ rộng chạy dài trên mặt bãi trước mũi rồng"
+    },
+    {
+     "ten": "Mạn Pháo",
+     "modun": "tia_thang",
+     "gd": 1,
+     "di": false,
+     "st": 11,
+     "so": {
+      "so": 6,
+      "dai": 26,
+      "rong": 1.3,
+      "xoe": 20
+     },
+     "bao": 36,
+     "dau_hieu": "Sáu cửa pháo bên mạn bật mở, lần lượt sáng lên sáu vạch thẳng"
+    },
+    {
+     "ten": "Quét Chèo",
+     "modun": "song",
+     "gd": 1,
+     "di": false,
+     "st": 10,
+     "so": {
+      "tam": 12,
+      "toc": 0.6,
+      "so": 1
+     },
+     "dau_hieu": "Hai hàng chèo giơ ngang mạn rồi hạ sát mặt nước, chuẩn bị quạt một vòng"
+    },
+    {
+     "ten": "Thả Neo",
+     "modun": "xich_keo",
+     "gd": 1,
+     "di": false,
+     "st": 10,
+     "so": {
+      "so": 2,
+      "mau": 5,
+      "luc": 0.3,
+      "lau": 110
+     },
+     "bao": 32,
+     "khuon_moi": "ky_bai_trieu_lau_thuyen",
+     "ghi_chu": "Tạm dùng xích kéo: chém đứt là thoát. Khuôn riêng Quấn Neo mới cho giữ xích lại, chạy vòng quanh cọc để khoá tàu.",
+     "dau_hieu": "Bóng chiếc neo in tròn xuống bãi, xích sáng căng thẳng về phía mạn tàu"
+    },
+    {
+     "ten": "Con Nước",
+     "ghep": [
+      "cao_thap",
+      "song_khep"
+     ],
+     "cach_tick": 80,
+     "chu_ky": true,
+     "gd": 1,
+     "di": false,
+     "st": 10,
+     "ghi_chu": "Gốc: nước thật lên xuống năm lớp mỗi 90 giây, lộ bãi cọc. Chiêu này chỉ diễn nhịp lên rồi rút.",
+     "dau_hieu": "Trống bến gõ dồn, cờ triều đổi màu, bọt nước đỏ hay tím dâng lên rồi cả bãi nước rút ùa vào lòng luồng"
+    },
+    {
+     "ten": "Hoả Thuyền",
+     "modun": "moc_no",
+     "gd": 2,
+     "di": true,
+     "st": 13,
+     "so": {
+      "so": 3,
+      "ban_kinh": 5,
+      "han": 100
+     },
+     "dau_hieu": "Ba chiếc thuyền con bén lửa trôi tới, tiếng thuốc súng xì xèo nhanh dần"
+    },
+    {
+     "ten": "Trống Trận",
+     "modun": "theo_nhip",
+     "gd": 2,
+     "di": false,
+     "st": 7,
+     "so": {
+      "nhip": 20,
+      "so": 4
+     },
+     "dau_hieu": "Trống trên boong điểm thử hai phách, vòng sáng dưới chân đổi vàng rồi lam theo tiếng trống"
+    },
+    {
+     "ten": "Hơi Ô Long",
+     "modun": "vanh_khuyen",
+     "gd": 3,
+     "di": false,
+     "st": 13,
+     "so": {
+      "trong": 7,
+      "ngoai": 17
+     },
+     "bao": 32,
+     "ghi_chu": "Gốc: nón 14 khối, 60 độ, bám sát mạn thì yên. Khuôn đổi nón thành vành, vẫn né bằng cách áp sát.",
+     "dau_hieu": "Họng rồng gỗ sáng xanh, lửa trườn trên mặt bùn ra xa còn sát mạn thì tối"
+    }
+   ],
+   "cach_pha": [
+    {
+     "ma": "du_tuong",
+     "so": {
+      "choang": 110
+     },
+     "loi": "Đứng sau cọc lim, chờ dải đỏ hiện rồi bước ngang. Soái hạm tự húc vào bãi cọc là mắc cạn!"
+    }
+   ],
+   "luat_san": [
+    {
+     "ma": "cot_sup",
+     "so": {
+      "so": 6,
+      "ben": 3
+     }
+    }
+   ],
+   "loi": {
+    "ra_mat": [
+     "Sổ hải trình ghi: sáng sương, gặp vài kẻ trôi dạt. Không vớt ai.",
+     "Bản hạm rời bến đã chín trăm con nước. Chưa ghi lần nào cập bờ.",
+     "Ghi: có kẻ đứng giữa luồng. Ghi tiếp: bản hạm không đổi hướng."
+    ],
+    "doi_pha": [
+     "Ghi: mạn trái cháy, mạn phải còn. Thả hoả thuyền.",
+     "Neo của bản hạm mà các ngươi cũng dám buộc. Được, bản hạm đợi nước lên."
+    ],
+    "thua": [
+     "Dòng cuối: soái hạm neo tại đây. Kẻ đọc được sổ này, lên thuyền.",
+     "Mực hết rồi. Để trang sau trắng, cho người lái kế tiếp."
+    ],
+    "doan": [
+     "Ghi lần thứ {so}: {ten} lại bẻ lái sang phải. Pháo đã chờ."
+    ],
+    "guc": [
+     "Thêm một tên xoá khỏi sổ. Thuyền nhẹ đi, chạy càng nhanh."
+    ],
+    "sap_thua": [
+     "Neo của bản hạm mà các ngươi cũng dám buộc. Được, bản hạm đợi nước lên."
+    ]
+   },
+   "ky_vat": "Tù Và Hịch Sông",
+   "y_tuong": "Chiến thuyền sống đuổi người giữa bãi cọc cửa sông. Chém vỏ thuyền thì lâu, nhử nó tự mắc vào cọc lúc nước rút mới là đường thắng.",
+   "noi_gap": "Cửa sông đầy cọc gỗ nhọn lúc rạng sáng còn sương, treo đủ ba mảnh cờ nhặt trong xác tàu rồi thổi tù và.",
+   "meo": "Luôn đứng để có cây cọc nằm giữa bạn và mũi rồng. Buồm căng, dải đỏ hiện thì bước ngang; nó húc cọc là mắc cạn. Thuyền lửa thì đánh sớm cho trôi ngược về phía nó.",
+   "dang": {
+    "tom_tat": "Lâu thuyền ba tầng còn sống: mũi là đầu rồng đen, ba buồm nan đỏ xoè như vây lưng và sáng từ bên trong, hai hàng chèo bước như chân.",
+    "kich_thuoc": {
+     "dai": 44,
+     "rong": 12,
+     "cao": 32
+    },
+    "khoi": [
+     {
+      "ten": "thân thuyền",
+      "khoi": [
+       "dark_oak_planks",
+       "stripped_dark_oak_log"
+      ],
+      "kich_thuoc": [
+       12,
+       7,
+       30
+      ],
+      "cho": "nền, ghép sáu mảnh mạn và đáy"
+     },
+     {
+      "ten": "đầu rồng",
+      "khoi": [
+       "black_concrete",
+       "blackstone",
+       "gold_block"
+      ],
+      "kich_thuoc": [
+       6,
+       7,
+       9
+      ],
+      "cho": "mũi thuyền, cao tới 14 khối"
+     },
+     {
+      "ten": "hàm rồng",
+      "khoi": [
+       "blackstone",
+       "soul_lantern"
+      ],
+      "kich_thuoc": [
+       5,
+       1.5,
+       6
+      ],
+      "cho": "dưới đầu, họng sáng xanh"
+     },
+     {
+      "ten": "ba cánh buồm nan",
+      "khoi": [
+       "red_wool",
+       "dark_oak_fence",
+       "shroomlight"
+      ],
+      "kich_thuoc": [
+       0.4,
+       16,
+       11
+      ],
+      "cho": "giữa boong, đặt lệch thành vây"
+     },
+     {
+      "ten": "hai hàng chèo, mỗi bên sáu",
+      "khoi": [
+       "dark_oak_log"
+      ],
+      "kich_thuoc": [
+       7,
+       0.4,
+       0.6
+      ],
+      "cho": "hai mạn"
+     },
+     {
+      "ten": "lầu lái ba tầng",
+      "khoi": [
+       "dark_oak_planks",
+       "red_nether_bricks",
+       "lantern"
+      ],
+      "kich_thuoc": [
+       9,
+       9,
+       8
+      ],
+      "cho": "đuôi thuyền"
+     },
+     {
+      "ten": "sáu cửa pháo",
+      "khoi": [
+       "iron_block",
+       "coal_block"
+      ],
+      "kich_thuoc": [
+       1,
+       1,
+       1
+      ],
+      "cho": "dọc mỗi mạn"
+     },
+     {
+      "ten": "neo và xích",
+      "khoi": [
+       "anvil",
+       "iron_chain"
+      ],
+      "kich_thuoc": [
+       2,
+       2,
+       1
+      ],
+      "cho": "treo dưới mũi"
+     }
+    ],
+    "cu_dong": [
+     "chèo hai mạn bước so le như chân rết",
+     "buồm căng và sáng lên trước Húc Mũi",
+     "hàm rồng mở khi phun lửa",
+     "cửa pháo bật mở từng ô",
+     "giai đoạn 3 thân tàu gãy đôi, đầu rồng cùng bốn khúc thân tách ra thành rồng gỗ dài 24 khối"
+    ],
+    "so_manh": 46
+   },
+   "goc_15": {
+    "nguon": "boss-ow-bien-sau mục 4",
+    "mau_chu": {
+     "loi": "F6C6C1",
+     "nhan": "5FE0C8"
+    },
+    "xung_ho": "tự xưng bản hạm, gọi người chơi là kẻ trôi dạt, các ngươi",
+    "goi": "Nhặt ba mảnh cờ trong xác tàu, treo ở bờ biển lúc rạng sáng rồi thổi tù và.",
+    "mon": "Tù Và Hịch Sông: việc ruột là đi thuyền có bạn cùng ngồi; chiêu Truyền Hịch, đồng đội trong 24 khối sạch hiệu ứng xấu, đòn kế tiếp của mỗi người gọi một phát pháo vào mục tiêu."
+   },
+   "thuong": {
+    "manh_thien_dang": 2,
+    "than_hon": 4,
+    "tro_canh": 40
+   }
+  },
+  {
+   "ma": "bien_sau_ngu_tinh",
+   "nhap": true,
+   "ten": "Ngư Tinh",
+   "danh_hieu": "Kẻ Nuốt Đường Chân Trời",
+   "hang": "A",
+   "vung": "bien_sau",
+   "he": "huyet",
+   "than": "dolphin",
+   "kieu": "BOI",
+   "chi_so": {
+    "mau": 1700,
+    "giap": 10,
+    "chem": 12,
+    "chem_phep": false,
+    "toc_do": 0.32,
+    "co": 4.0,
+    "so_gd": 3,
+    "nghi": 42
+   },
+   "nguong_gd": [
+    0.65,
+    0.3
+   ],
+   "nhip": "du_kich",
+   "rgb": "F23FC0",
+   "thanh": "PINK",
+   "mac": {},
+   "trang_suc": [
+    {
+     "khoi": "pearlescent_froglight",
+     "lech": 2.2,
+     "cao": -0.8,
+     "co": 0.8
+    },
+    {
+     "khoi": "sea_lantern",
+     "lech": 2.2,
+     "cao": -1.4,
+     "co": 0.7
+    },
+    {
+     "khoi": "pearlescent_froglight",
+     "lech": 2.2,
+     "cao": -0.8,
+     "co": 0.8
+    },
+    {
+     "khoi": "sea_lantern",
+     "lech": 2.2,
+     "cao": -1.4,
+     "co": 0.7
+    }
+   ],
+   "chieu": [
+    {
+     "ten": "Đại Nuốt",
+     "modun": "hut",
+     "gd": 1,
+     "di": false,
+     "st": 13,
+     "so": {
+      "ban_kinh": 16,
+      "lau": 60,
+      "luc": 0.09,
+      "tam_no": 4.5
+     },
+     "bao": 60,
+     "khuon_moi": "ky_bien_sau_ngu_tinh",
+     "ghi_chu": "Tạm dùng lực hút: bơi ngang ra trước khi miệng khép. Khuôn riêng Đại Nuốt mới cho cố ý vào bụng đánh vỡ Ngọc Dạ.",
+     "dau_hieu": "Miệng nó mở ra ba giây, bọt và cá con xoáy hết về phía họng tối"
+    },
+    {
+     "ten": "Đuổi Sóng",
+     "modun": "lao",
+     "gd": 1,
+     "di": false,
+     "st": 13,
+     "so": {
+      "lan": 2,
+      "dai": 22,
+      "rong": 2.5,
+      "toc": 1.4
+     },
+     "bao": 36,
+     "ghi_chu": "Phần vệt để lại thành hải lưu cho người cưỡi theo thì khung chưa có.",
+     "dau_hieu": "Dãy đèn sườn chạy liền một mạch về phía người, một ống bọt bạc vạch sẵn đường nó sẽ lao"
+    },
+    {
+     "ten": "Đàn Tên Cá",
+     "modun": "dan_duoi",
+     "gd": 1,
+     "di": true,
+     "st": 8,
+     "so": {
+      "so": 5,
+      "toc": 0.45,
+      "song": 110
+     },
+     "dau_hieu": "Năm vệt ánh bạc tụ lại bên vây rồi cùng quay mũi về phía người"
+    },
+    {
+     "ten": "Quẫy Đuôi",
+     "modun": "vanh_khuyen",
+     "gd": 1,
+     "di": false,
+     "st": 12,
+     "so": {
+      "trong": 6,
+      "ngoai": 16
+     },
+     "bao": 30,
+     "dau_hieu": "Đuôi cong ngược lên, nước quanh nó giãn ra thành vành lớn chỉ còn sát đầu là lặng"
+    },
+    {
+     "ten": "Trầm Áp",
+     "ghep": [
+      "lua_nuoc",
+      "trong_luc"
+     ],
+     "cach_tick": 80,
+     "chu_ky": true,
+     "gd": 2,
+     "di": false,
+     "st": 11,
+     "ghi_chu": "Gốc: cả nửa trên hoặc nửa dưới của bể trúng, phải đổi độ sâu. Ghép hai khuôn cùng cách né đổi độ cao, boss bơi thì bệ nổi ngang người.",
+     "dau_hieu": "Nửa vùng nước đổi màu, bệ đỏ và bệ xanh trồi lên, rồi ba quầng nước nặng trĩu ghì xuống"
+    },
+    {
+     "ten": "Vọng Âm",
+     "modun": "an_toan",
+     "gd": 2,
+     "di": false,
+     "st": 13,
+     "so": {
+      "so": 3,
+      "ban_kinh": 2.5
+     },
+     "dau_hieu": "Ba tiếng ngân dội tới, gợn trong suốt phủ kín vùng nước chỉ chừa mấy khe sáng"
+    },
+    {
+     "ten": "Đèn Mồi",
+     "modun": "moc_no",
+     "gd": 2,
+     "di": true,
+     "st": 12,
+     "so": {
+      "so": 4,
+      "ban_kinh": 3,
+      "han": 90
+     },
+     "dau_hieu": "Những bọt sáng như ngọc đứng yên quanh người, càng lúc càng chớp gấp"
+    },
+    {
+     "ten": "Đầu Mình Đuôi",
+     "ghep": [
+      "xich_keo",
+      "vanh_khuyen"
+     ],
+     "cach_tick": 60,
+     "chu_ky": true,
+     "gd": 3,
+     "di": false,
+     "st": 12,
+     "ghi_chu": "Thêm để giữ ý giai đoạn 3 tách ba khúc. Khung chưa có ba thân chung đồng hồ: gốc là hạ ba khúc cách nhau không quá 25 giây, nếu không chúng liền lại và hồi 5 %.",
+     "dau_hieu": "Thân nó tách ba quầng sáng: Đuôi quăng dây nước kéo người lại, Mình cuộn thành vành lớn chỉ chừa sát Đầu"
+    }
+   ],
+   "cach_pha": [
+    {
+     "ma": "pha_vat",
+     "so": {
+      "so": 3,
+      "mau": 14,
+      "choang": 100
+     },
+     "loi": "Ba viên Ngọc Dạ nó nuốt đang sáng quanh sân và che chở cho nó. Đập vỡ cả ba thì ba hàng đèn sườn tắt phụt!"
+    }
+   ],
+   "luat_san": [
+    {
+     "ma": "den_giu_sang",
+     "so": {
+      "so": 5,
+      "ban_kinh": 3.5
+     }
+    }
+   ],
+   "loi": {
+    "ra_mat": [
+     "Đầu thấy. Mình vây. Đuôi khép. Không còn đường chân trời.",
+     "Có mùi thuyền. Có mùi người. Chúng ta há miệng.",
+     "Đầu muốn nhìn. Mình muốn giữ. Đuôi muốn xong cho sớm."
+    ],
+    "doi_pha": [
+     "Nắng còn xa. Đáy còn gần. Chúng ta kéo ngươi xuống.",
+     "Đầu còn. Mình còn. Đuôi... đừng tách chúng ta ra."
+    ],
+    "thua": [
+     "Ba khúc, ba nơi. Biển vẫn nối chúng ta lại. Cứ chờ.",
+     "Đèn tắt. Nước lặng. Trả ngươi đường chân trời."
+    ],
+    "doan": [
+     "{ten} bơi lên. Đầu đoán vậy, Mình cũng vậy. Đuôi đã chờ sẵn."
+    ],
+    "guc": [
+     "Chìm rồi. Nằm yên. Dòng nước này là hơi thở của chúng ta."
+    ],
+    "sap_thua": [
+     "Đầu còn. Mình còn. Đuôi... đừng tách chúng ta ra."
+    ]
+   },
+   "ky_vat": "Cung Vọng Ngư",
+   "y_tuong": "Con cá che hết ánh mặt nước. Dãy đèn sườn chạy về hướng nào thì đòn tới từ hướng đó; người chơi đọc đèn mà bơi, rồi chủ động lao vào thứ mà ai cũng muốn tránh để lấy lại Ngọc Dạ.",
+   "noi_gap": "Rạn san hô dưới biển sâu có bộ xương rồng biển nằm giữa. Sân phải ngập nước, sâu chừng mười khối trở lên.",
+   "meo": "Nhìn đèn sườn: đèn chạy liền một mạch là có đòn, đứt quãng là nhử. Đập ba viên ngọc sáng trước, và đứng gần đèn san hô khi biển tối dần.",
+   "dang": {
+    "tom_tat": "Con cá khổng lồ hồng sen dạ quang, vây như cánh buồm, sườn có ba hàng đèn, mắt như mặt trăng, miệng mở đủ nuốt một con thuyền.",
+    "kich_thuoc": {
+     "dai": 56,
+     "rong": 14,
+     "cao": 18,
+     "mieng_mo": 14
+    },
+    "khoi": [
+     {
+      "ten": "đầu",
+      "khoi": [
+       "purple_concrete",
+       "magenta_concrete"
+      ],
+      "kich_thuoc": [
+       12,
+       12,
+       14
+      ],
+      "cho": "trước"
+     },
+     {
+      "ten": "hàm trên và hàm dưới",
+      "khoi": [
+       "magenta_concrete",
+       "bone_block"
+      ],
+      "kich_thuoc": [
+       11,
+       2,
+       10
+      ],
+      "cho": "mở tới 14 khối"
+     },
+     {
+      "ten": "hai mắt trăng",
+      "khoi": [
+       "pearlescent_froglight"
+      ],
+      "kich_thuoc": [
+       2.5,
+       2.5,
+       1
+      ],
+      "cho": "hai bên đầu"
+     },
+     {
+      "ten": "mình hai đốt",
+      "khoi": [
+       "purple_concrete",
+       "magenta_stained_glass"
+      ],
+      "kich_thuoc": [
+       12,
+       13,
+       12
+      ],
+      "cho": "giữa"
+     },
+     {
+      "ten": "ba hàng đèn sườn, mỗi hàng năm",
+      "khoi": [
+       "sea_lantern",
+       "pearlescent_froglight"
+      ],
+      "kich_thuoc": [
+       0.6,
+       0.6,
+       0.6
+      ],
+      "cho": "hai bên sườn"
+     },
+     {
+      "ten": "vây lưng và hai vây ngực",
+      "khoi": [
+       "pink_stained_glass",
+       "magenta_stained_glass"
+      ],
+      "kich_thuoc": [
+       0.4,
+       9,
+       8
+      ],
+      "cho": "lưng, hai bên"
+     },
+     {
+      "ten": "cuống đuôi và vây đuôi",
+      "khoi": [
+       "purple_concrete",
+       "pink_stained_glass"
+      ],
+      "kich_thuoc": [
+       3,
+       11,
+       14
+      ],
+      "cho": "sau"
+     },
+     {
+      "ten": "Ngọc Dạ",
+      "khoi": [
+       "verdant_froglight"
+      ],
+      "kich_thuoc": [
+       1.2,
+       1.2,
+       1.2
+      ],
+      "cho": "ba viên, thấy lờ mờ qua thân"
+     }
+    ],
+    "cu_dong": [
+     "thân uốn sóng từ đầu tới đuôi, các đốt lệch pha 6 tick",
+     "đèn sườn sáng lần lượt về phía đòn sắp tới",
+     "hàm mở trong 3 giây rồi khép trong 4 tick",
+     "vây xoè lúc rẽ, rũ xuống sau Đuổi Sóng",
+     "giai đoạn 3 tách thành ba khúc Đầu, Mình, Đuôi bơi riêng"
+    ],
+    "so_manh": 46
+   },
+   "goc_15": {
+    "nguon": "boss-ow-bien-sau mục 5",
+    "mau_chu": {
+     "loi": "FBD0EF",
+     "nhan": "7CF5E0"
+    },
+    "xung_ho": "tự xưng chúng ta, câu chặt ba nhịp",
+    "goi": "Từng hạ Hải Vương mới gọi được. Mang 1 trái tim đại dương, 8 vỏ ốc anh vũ tới bộ xương rồng biển.",
+    "mon": "Cung Vọng Ngư: việc ruột là hạ quái dưới nước, tên bắn trong nước bay thẳng; chiêu Nuốt Tên, 3 giây nuốt đạn bay tới trước mặt rồi nhả lại một lượt."
+   },
+   "thuong": {
+    "manh_thien_dang": 2,
+    "than_hon": 4,
+    "tro_canh": 40
+   }
+  },
+  {
+   "ma": "bien_sau_thuy_tinh",
+   "nhap": true,
+   "ten": "Thuỷ Tinh",
+   "danh_hieu": "Chúa Nước Dâng",
+   "hang": "A",
+   "vung": "bien_sau",
+   "he": "trieu",
+   "than": "giant",
+   "kieu": "BO",
+   "chi_so": {
+    "mau": 2200,
+    "giap": 12,
+    "chem": 12,
+    "chem_phep": true,
+    "toc_do": 0.24,
+    "co": 1.0,
+    "so_gd": 4,
+    "nghi": 40
+   },
+   "nguong_gd": [
+    0.7,
+    0.45,
+    0.2
+   ],
+   "nhip": "don_dap",
+   "rgb": "2F9BFF",
+   "thanh": "BLUE",
+   "mac": {
+    "HEAD": {
+     "mon": "golden_helmet",
+     "vien": [
+      "diamond",
+      "tide"
+     ]
+    },
+    "CHEST": {
+     "mon": "leather_chestplate",
+     "nhuom": "2F9BFF",
+     "vien": [
+      "diamond",
+      "tide"
+     ]
+    },
+    "LEGS": {
+     "mon": "leather_leggings",
+     "nhuom": "14539A",
+     "vien": [
+      "diamond",
+      "tide"
+     ]
+    },
+    "FEET": {
+     "mon": "leather_boots",
+     "nhuom": "0B2E5C"
+    },
+    "MAINHAND": {
+     "mon": "trident"
+    }
+   },
+   "trang_suc": [
+    {
+     "khoi": "prismarine",
+     "lech": 2.8,
+     "cao": -4.0,
+     "co": 1.3
+    },
+    {
+     "khoi": "sea_lantern",
+     "lech": 2.4,
+     "cao": -0.4,
+     "co": 1.0
+    },
+    {
+     "khoi": "blue_ice",
+     "lech": 2.8,
+     "cao": -6.0,
+     "co": 1.3
+    },
+    {
+     "khoi": "sea_lantern",
+     "lech": 2.4,
+     "cao": -0.4,
+     "co": 1.0
+    },
+    {
+     "khoi": "light_blue_stained_glass",
+     "lech": 2.8,
+     "cao": -5.0,
+     "co": 1.3
+    }
+   ],
+   "chieu": [
+    {
+     "ten": "Vỗ Núi",
+     "modun": "vong_no",
+     "gd": 1,
+     "di": false,
+     "st": 13,
+     "so": {
+      "ban_kinh": 5,
+      "them": 1,
+      "xa": 8
+     },
+     "bao": 32,
+     "dau_hieu": "Bóng một bàn tay khổng lồ phủ xuống dưới chân, nước quanh bóng run lên"
+    },
+    {
+     "ten": "Tam Xoa Sấm",
+     "modun": "tia_thang",
+     "gd": 1,
+     "di": false,
+     "st": 12,
+     "so": {
+      "so": 3,
+      "dai": 28,
+      "rong": 1.1,
+      "xoe": 24
+     },
+     "bao": 28,
+     "dau_hieu": "Ông chĩa cây đinh ba, ba vạch sáng chạy dài trên mặt nước và lách tách tia điện"
+    },
+    {
+     "ten": "Kéo Triều",
+     "modun": "cuong_phong",
+     "gd": 1,
+     "di": false,
+     "st": 9,
+     "so": {
+      "lau": 80,
+      "luc": 0.6
+     },
+     "dau_hieu": "Cả mặt biển lùi lại hai giây, bọt chảy ngược về phía thân ông"
+    },
+    {
+     "ten": "Thuỷ Tộc",
+     "modun": "goi_linh",
+     "gd": 1,
+     "di": true,
+     "st": 0,
+     "so": {
+      "so": 4,
+      "song": 500,
+      "khien": 0
+     },
+     "dau_hieu": "Mấy vòng xoáy mở ra quanh chân ông, vỏ ốc và càng cua nhô lên theo sóng"
+    },
+    {
+     "ten": "Nước Dâng, Núi Cao",
+     "modun": "cao_thap",
+     "gd": 2,
+     "di": false,
+     "st": 11,
+     "so": {
+      "dot": 3,
+      "cao": 1.2
+     },
+     "bao": 44,
+     "khuon_moi": "ky_bien_sau_thuy_tinh",
+     "ghi_chu": "Tạm dùng cao thấp. Khuôn riêng mới cho đánh Ấn Sơn để đỉnh núi mọc cao đua với mực nước.",
+     "dau_hieu": "Vạch nước sáng bò lên sườn núi, bọt đỏ sát đất hay bọt tím ngang ngực báo tầng nào sắp ngập"
+    },
+    {
+     "ten": "Ba Sính Lễ",
+     "modun": "hau_quan",
+     "gd": 2,
+     "di": false,
+     "st": 12,
+     "so": {
+      "so": 3,
+      "han": 300
+     },
+     "dau_hieu": "Voi, gà, ngựa bằng vàng trôi vào vịnh toả sáng, một bàn thờ đá hiện lên ở phía đối diện"
+    },
+    {
+     "ten": "Vòi Rồng Đôi",
+     "modun": "loc_duoi",
+     "gd": 2,
+     "di": true,
+     "st": 6,
+     "so": {
+      "so": 2,
+      "toc": 0.2,
+      "lau": 160,
+      "ban_kinh": 2.5
+     },
+     "dau_hieu": "Hai cột nước xoáy dựng lên từ mặt vịnh, vạch hai đường cong về phía người"
+    },
+    {
+     "ten": "Sóng Đông Cứng",
+     "ghep": [
+      "moc_no",
+      "song"
+     ],
+     "cach_tick": 70,
+     "chu_ky": true,
+     "gd": 3,
+     "di": false,
+     "st": 12,
+     "ghi_chu": "Gốc: đánh vỡ ba phù thì sóng đóng băng thành dốc, chạy lên chém mặt ông. Ghép giữ phần đánh phù trước khi sóng tới; phù trúng đòn văng về ông, còn sóng thì nhảy qua. Dốc băng chưa có.",
+     "dau_hieu": "Bức sóng cao dựng lên phía xa, ba lá phù sáng treo trên mặt sóng, tiếng nước gầm lại gần"
+    },
+    {
+     "ten": "Lặng Trước Bão",
+     "modun": "vanh_khuyen",
+     "gd": 3,
+     "di": false,
+     "st": 14,
+     "so": {
+      "trong": 6,
+      "ngoai": 22
+     },
+     "bao": 60,
+     "ghi_chu": "Gốc: trúng cả nửa sân trước mặt ông, nấp ra sau lưng núi. Khuôn đổi thành chạy vào sát chân ông.",
+     "dau_hieu": "Mọi tiếng động tắt hẳn, biển phẳng như gương, chỉ quanh chân ông mặt nước còn gợn"
+    },
+    {
+     "ten": "Lưỡi Gươm Hoàng Tử",
+     "modun": "do_khien",
+     "gd": 4,
+     "di": false,
+     "st": 13,
+     "so": {
+      "nhat": 3,
+      "cua": 10
+     },
+     "ghi_chu": "Giai đoạn 4 của bản gốc là quyết đấu trên đỉnh cuối với hoàng tử nước cao 8 khối nhưng không ghi chiêu riêng; thêm chiêu này để có trận tay đôi.",
+     "dau_hieu": "Hoàng tử nước hạ thấp người, lưỡi gươm triều loé một vạch trắng trước mặt"
+    }
+   ],
+   "cach_pha": [
+    {
+     "ma": "can_du",
+     "so": {
+      "so": 3,
+      "giu": 20,
+      "choang": 100
+     },
+     "loi": "Ba bàn thờ sáng trên ba đỉnh! Đứng vào, hoặc đẩy tảng lễ vật vào cho đủ cả ba, Sơn Tinh sẽ giáng tay núi xuống."
+    }
+   ],
+   "luat_san": [
+    {
+     "ma": "nuoc_dang",
+     "so": {
+      "cao": 3
+     }
+    }
+   ],
+   "loi": {
+    "ra_mat": [
+     "Năm nào ta cũng tới. Năm nay ta mang theo cả biển.",
+     "Voi chín ngà, gà chín cựa, ngựa chín hồng mao. Ta cũng có đủ, chỉ tới trễ một buổi sáng!",
+     "Hắn sai các ngươi ra giữ núi sao? Hắn vẫn thế, toàn nhờ người khác."
+    ],
+    "doi_pha": [
+     "Núi cao thêm một thước, nước ta dâng thêm một trượng. Đắp đê đi!",
+     "Ta đã đứng ngoài cổng thành ấy bao nhiêu mùa lũ. Hôm nay biển đông cứng vì ta!",
+     "Voi, gà, ngựa! Các ngươi lại dùng trò cũ của hắn để thắng ta."
+    ],
+    "thua": [
+     "Cứ giữ lấy đỉnh núi của các ngươi. Năm sau ta lại tới.",
+     "Nước rút rồi. Nhắn với hắn, sính lễ năm nay ta gửi trước."
+    ],
+    "doan": [
+     "{ten} lại đứng xa mép nước. Sơn Tinh cũng chỉ giỏi có thế."
+    ],
+    "guc": [
+     "Vua Hùng chọn kẻ tới sớm. Ta chọn kẻ chìm trước."
+    ],
+    "sap_thua": [
+     "Voi, gà, ngựa! Các ngươi lại dùng trò cũ của hắn để thắng ta."
+    ]
+   },
+   "ky_vat": "Ấn Sơn Thuỷ",
+   "y_tuong": "Đánh lại chuyện Sơn Tinh, Thuỷ Tinh ở phe núi. Nước lên dần qua bốn giai đoạn, chỗ khô ít đi, đội vừa giữ đỉnh vừa mang sính lễ về bàn thờ để gọi Sơn Tinh giúp một tay.",
+   "noi_gap": "Vịnh biển có ba đỉnh núi nhô lên giữa nước, lúc trời giông, trên mỏm đá đặt ba món sính lễ. Trần sân phải trống từ mười bốn khối trở lên.",
+   "meo": "Sính lễ quan trọng hơn vài nhát chém: thấy vật vàng trôi vào thì nhặt mang về bàn thờ ngay. Biển lặng như gương là lúc phải chạy sát vào chân ông.",
+   "dang": {
+    "tom_tat": "Người khổng lồ bằng nước nhô khỏi biển từ thắt lưng. Lớp ngoài trong suốt, bên trong thấy xương sáng và đàn cá bơi; râu là thác, vương miện là vòng mây giông có chớp.",
+    "kich_thuoc": {
+     "cao": 34,
+     "sai_tay": 40,
+     "rong": 14,
+     "hoang_tu_giai_doan_4": 8
+    },
+    "khoi": [
+     {
+      "ten": "thân nước ngoài",
+      "khoi": [
+       "light_blue_stained_glass",
+       "blue_stained_glass"
+      ],
+      "kich_thuoc": [
+       12,
+       16,
+       8
+      ],
+      "cho": "từ thắt lưng tới vai, bốn mảnh lớn"
+     },
+     {
+      "ten": "xương sáng trong ngực",
+      "khoi": [
+       "sea_lantern",
+       "bone_block"
+      ],
+      "kich_thuoc": [
+       6,
+       12,
+       3
+      ],
+      "cho": "giữa thân, đập theo máu"
+     },
+     {
+      "ten": "tim sáng",
+      "khoi": [
+       "verdant_froglight"
+      ],
+      "kich_thuoc": [
+       2,
+       2,
+       2
+      ],
+      "cho": "giữa ngực, lộ ra sau Kéo Triều"
+     },
+     {
+      "ten": "đầu và râu thác",
+      "khoi": [
+       "blue_stained_glass",
+       "light_blue_stained_glass",
+       "white_stained_glass"
+      ],
+      "kich_thuoc": [
+       6,
+       7,
+       6
+      ],
+      "cho": "trên vai, râu dài 9 khối"
+     },
+     {
+      "ten": "vương miện mây giông",
+      "khoi": [
+       "light_gray_wool",
+       "gray_wool",
+       "gold_block"
+      ],
+      "kich_thuoc": [
+       9,
+       2,
+       9
+      ],
+      "cho": "vòng quanh trán"
+     },
+     {
+      "ten": "hai cánh tay hai khúc",
+      "khoi": [
+       "blue_stained_glass",
+       "prismarine"
+      ],
+      "kich_thuoc": [
+       4,
+       4,
+       12
+      ],
+      "cho": "hai bên vai"
+     },
+     {
+      "ten": "hai bàn tay",
+      "khoi": [
+       "prismarine",
+       "light_blue_stained_glass"
+      ],
+      "kich_thuoc": [
+       7,
+       2.5,
+       7
+      ],
+      "cho": "đầu tay, hai cụm rời"
+     },
+     {
+      "ten": "đinh ba",
+      "khoi": [
+       "prismarine_bricks",
+       "sea_lantern"
+      ],
+      "kich_thuoc": [
+       3,
+       1,
+       22
+      ],
+      "cho": "tay phải"
+     },
+     {
+      "ten": "đàn cá trong ngực",
+      "khoi": [
+       "orange_concrete",
+       "yellow_concrete"
+      ],
+      "kich_thuoc": [
+       0.6,
+       0.3,
+       0.9
+      ],
+      "cho": "sáu mảnh bơi vòng quanh tim"
+     }
+    ],
+    "cu_dong": [
+     "tay giơ lên rồi đập, nằm lại 5 giây cho người chơi chém",
+     "râu thác chảy bằng cách trượt mảnh kính xuống liên tục",
+     "vương miện quay chậm và chớp trước Tam Xoa Sấm",
+     "tim đập nhanh dần khi máu thấp",
+     "giai đoạn 3 kính nước đổi sang blue_ice rồi vỡ",
+     "giai đoạn 4 khổng lồ sụp xuống, còn hoàng tử cao 8 khối"
+    ],
+    "so_manh": 48,
+    "luu_y": "Kính trong suốt có thể hỏng dưới shader: cần bộ khối đục dự phòng (blue_concrete, prismarine). Khung có một cỡ thân cho cả trận nên cảnh thu nhỏ ở giai đoạn 4 phải do lớp hình khối lo."
+   },
+   "goc_15": {
+    "nguon": "boss-ow-bien-sau mục 6",
+    "mau_chu": {
+     "loi": "B7DAFF",
+     "nhan": "FF6B6B"
+    },
+    "xung_ho": "tự xưng ta, gọi người chơi là các ngươi, gọi Sơn Tinh là hắn",
+    "goi": "Từng hạ Kim Quy, Lâu Thuyền và Ngư Tinh, mỗi trận cho một sính lễ; đặt đủ ba lên mỏm đá ven biển lúc giông. Không vào raid.",
+    "mon": "Ấn Sơn Thuỷ, cầm tay trái: việc ruột là xây, đặt khối ở chỗ cao hoặc cạnh nước; chiêu Nâng Non, nâng bục đá 3x3 cao 4 khối trong 8 giây cho cả đội."
+   },
+   "thuong": {
+    "manh_thien_dang": 2,
+    "than_hon": 4,
+    "tro_canh": 40
+   }
+  }
+ ],
+ "khuon_moi": [
+  {
+   "cho_boss": "bai_trieu_kim_quy",
+   "ma": "ky_bai_trieu_kim_quy",
+   "thay_chieu": "Đảo Nghiêng",
+   "ten": "Đảo Nghiêng",
+   "ne": "đứng đúng phía",
+   "vai": "khong",
+   "kieu": [
+    "BO"
+   ],
+   "hanh_vi": "1) Chọn một hướng dốc ngẫu nhiên, một nửa sân là mép cao, nửa kia là mép thấp. 2) Trong 120 tick ai đứng trên sàn cũng bị đẩy nhẹ về mép thấp (Tran.day, lực 0,04 tăng dần tới 0,1 mỗi 4 tick; đang ngồi thì còn một nửa), không đẩy ra khỏi t.banKinh(). 3) Mỗi tick đếm người đứng ở nửa cao, cách trục giữa từ 3 khối; thanh đồ hiện \"2/3 người giữ cân\". 4) Từ nửa đội trở lên (làm tròn lên) đứng đủ 40 tick cộng dồn thì đảo đập xuống, boss choáng 100 tick qua t.pha. 5) Hết giờ mà chưa cân: sóng ập lên nửa thấp, ai còn ở đó ăn st và bị hất vào giữa. 6) Nếu cả đội từ ba người dồn hết vào một điểm rộng 3 khối ở mép cao thì đảo lật sang chiều kia một lần, đẩy lại từ đầu. Một mình: chỉ cần chạm mỏ neo trưng bày ở mép cao là cân.",
+   "bao_truoc": "60 tick: tiếng tù và dài, hạt nước trôi dần về mép thấp, viền sân bên cao sáng vàng, bên thấp sáng xanh sẫm, các mảnh hình đảo xoay nghiêng 8 độ.",
+   "cach_ne": "Chạy ngược dòng hạt, lên mép viền vàng và đứng giữ ở đó; không kịp thì ít nhất ra khỏi nửa viền xanh trước lúc sóng ập.",
+   "so": {
+    "lau": [
+     120,
+     80,
+     160
+    ],
+    "luc": [
+     0.07,
+     0.04,
+     0.1
+    ],
+    "giu": [
+     40,
+     20,
+     60
+    ]
+   }
+  },
+  {
+   "cho_boss": "bai_trieu_lau_thuyen",
+   "ma": "ky_bai_trieu_lau_thuyen",
+   "thay_chieu": "Thả Neo",
+   "ten": "Quấn Neo Khoá Cọc",
+   "ne": "ngắt bằng đòn đánh",
+   "vai": "st",
+   "kieu": [
+    "BO"
+   ],
+   "hanh_vi": "1) Neo móc vào một người (hai người khi trận có từ bốn người), xích hạt nối người với boss, khung nhận đòn ở giữa dây như xich_keo. 2) Mỗi 4 tick kéo nhẹ về boss (lực 0,2), kéo tới dưới 3 khối thì chém một lần st rồi buông. 3) Người bị móc có hai lối: chém đứt xích (5 nhát) để thoát, hoặc GIỮ xích và chạy vòng quanh một cây cọc bất kỳ trong 5 khối. 4) Cộng dồn góc quay của người quanh cọc gần nhất; cứ 180 độ vẽ thêm một vòng xích quanh cọc và kêu một tiếng cao hơn; đổi chiều thì trừ lại. 5) Đủ hai vòng (một vòng khi đi một mình hoặc ở giai đoạn cuối) trong 240 tick (320 khi một mình) thì xích khoá, boss bị giật về phía cọc, t.pha choáng 100 tick và nằm mắc cạn. 6) Hết giờ thì xích tự đứt, không ai mất máu. Sân không có cọc thì dựng 4 cọc bằng KhoiTam, chủ t.id, tự gỡ.",
+   "bao_truoc": "32 tick: bóng neo tròn 4 khối dưới chân người bị nhắm, tiếng xích rê, các cọc trong tầm phát sáng viền đỏ để biết quấn vào đâu.",
+   "cach_ne": "Bước ra khỏi bóng neo lúc báo; đã bị móc thì chém đứt xích, hoặc chạy vòng quanh cọc cho xích quấn đủ vòng.",
+   "so": {
+    "vong": [
+     2,
+     1,
+     3
+    ],
+    "han": [
+     240,
+     160,
+     320
+    ],
+    "mau": [
+     5,
+     3,
+     5
+    ],
+    "luc": [
+     0.2,
+     0.1,
+     0.4
+    ]
+   }
+  },
+  {
+   "cho_boss": "bien_sau_ngu_tinh",
+   "ma": "ky_bien_sau_ngu_tinh",
+   "thay_chieu": "Đại Nuốt",
+   "ten": "Đại Nuốt",
+   "ne": "bước ra khỏi vùng",
+   "vai": "giu",
+   "kieu": [
+    "BOI",
+    "BO"
+   ],
+   "hanh_vi": "1) Boss đứng lại, nón 60 độ dài 16 khối trước mõm hút người vào (lực 0,09), 60 tick. 2) Miệng khép: ai cách mõm dưới 4 khối thì bị NUỐT, tối đa hai người, luôn chừa ít nhất một người ở ngoài khi trận có từ hai người. 3) Bụng là một khoang nằm ngay trong sân, không dịch sang chiều khác: người bị nuốt được giữ trong quả cầu bán kính 4 bám theo tâm boss, vách vẽ bằng hạt và 8 mảnh sườn sáng, đi quá vách thì bị đẩy vào trong; họ miễn mọi đòn khác của boss. 4) Trong bụng có ba Ngọc Dạ (hai khi một mình), mỗi viên 4 nhát bằng VatCham. 5) Vỡ đủ trước 400 tick: boss nhả mọi người ra phía trước, choáng 100 tick. 6) Hết giờ: nhả ra, mỗi người ăn st, boss hồi 2 % máu. 7) Người ngoài đánh vào mõm đủ 6 nhát thì cộng thêm 100 tick cho người trong bụng. dut(), chết, thoát game: luôn thả người ra chỗ trống gần nhất.",
+   "bao_truoc": "60 tick: miệng mở dần, bọt và hạt xoáy vẽ rõ hình nón, tiếng hút trầm dần, ba đốm ngọc sáng lên trong họng để gợi ý có thể vào.",
+   "cach_ne": "Bơi ngang ra khỏi nón trước lúc miệng khép; hoặc cố ý bơi thẳng vào họng để đập ngọc từ bên trong.",
+   "so": {
+    "tam": [
+     16,
+     12,
+     20
+    ],
+    "lau_bung": [
+     400,
+     300,
+     700
+    ],
+    "ngoc": [
+     3,
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "cho_boss": "bien_sau_thuy_tinh",
+   "ma": "ky_bien_sau_thuy_tinh",
+   "thay_chieu": "Nước Dâng, Núi Cao",
+   "ten": "Nước Dâng, Núi Cao",
+   "ne": "đổi độ cao",
+   "vai": "giu",
+   "kieu": [
+    "BO"
+   ],
+   "hanh_vi": "1) Ba đỉnh núi nhỏ 3x3 cao 2 khối bằng KhoiTam (chủ t.id) xếp tam giác cách tâm 8 khối, trên mỗi đỉnh có một Ấn Sơn trưng bày kèm VatCham. 2) Mực nước ảo dâng ba nấc, mỗi nấc cao thêm 1 khối và cách nhau 120 tick (240 khi một mình), mặt nước vẽ bằng hạt như nuoc_dang. 3) Đánh Ấn Sơn đủ 4 nhát thì đỉnh ấy mọc thêm một khối, người đứng trên được nâng lên theo; mỗi đỉnh mọc tối đa ba lần. 4) Cuối mỗi nấc nước xiết một nhịp: ai có chân thấp hơn mực nước thì ăn st và bị cuốn 4 khối ra xa tâm. 5) Hết ba nấc, nếu còn ít nhất một đỉnh cao hơn mặt nước thì núi rền, boss khựng 60 tick; không còn đỉnh nào khô thì boss hồi 3 % máu. 6) Nước rút, đỉnh gỡ trong 60 tick, người đứng trên được hạ xuống êm (slow_falling).",
+   "bao_truoc": "Trước mỗi nấc 44 tick: vạch sáng xanh quanh cả ba đỉnh ở đúng độ cao nước sắp tới, tiếng nước gầm lớn dần; Ấn Sơn của đỉnh thấp nhất nhấp nháy.",
+   "cach_ne": "Chọn một đỉnh, đánh Ấn Sơn cho nó mọc quá vạch sáng rồi đứng lên trước lúc nước xiết. Đội đông chia mỗi nhóm giữ một đỉnh.",
+   "so": {
+    "nac": [
+     3,
+     2,
+     4
+    ],
+    "nhip": [
+     120,
+     100,
+     240
+    ],
+    "nhat": [
+     4,
+     2,
+     6
+    ]
+   }
+  }
+ ]
+}

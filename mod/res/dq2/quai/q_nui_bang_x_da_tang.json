@@ -1,0 +1,18 @@
+{
+ "ma": "q_nui_bang_x_da_tang",
+ "ten": "Đá Tảng Đội Tuyết",
+ "loai": "tinh_anh",
+ "vung": "nui_bang",
+ "he": "quang",
+ "than": "iron_golem",
+ "chi_so": {"mau": 96, "danh": 11, "danh_phep": false, "toc": 0.8, "co": 1.14},
+ "net": [{"ma": "nhay_cao", "so": {"luc": 0.9, "nhip": 130, "ban_kinh": 3.5}}, {"ma": "dung_tuong", "so": {"dai": 5, "lau": 120, "nhip": 260}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Lõi Đá Lạnh", "Rêu Dưới Tuyết"],
+ "y_tuong": "Nó dựng tường nhốt đường lui rồi bật lên giậm xuống, thấy nó khuỵu lấy đà thì chạy khỏi vùng giậm, đừng để lưng kẹt vào tường.",
+ "diem_yeu": "Đi rất chậm; giữa hai cú giậm có khoảng nghỉ dài để đánh.",
+ "noi_gap": "Bãi đá lở gần đỉnh núi."
+}

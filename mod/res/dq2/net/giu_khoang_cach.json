@@ -1,0 +1,18 @@
+{
+ "ma": "giu_khoang_cach",
+ "ten": "giữ khoảng cách",
+ "lop": "dq2quai.NetGiuKhoangCach",
+ "so": {
+  "tu": {
+   "mac": 6.0,
+   "tu": 4.0,
+   "den": 10.0
+  },
+  "den": {
+   "mac": 12.0,
+   "tu": 8.0,
+   "den": 16.0
+  }
+ },
+ "mo_ta": "Lùi khi bị áp sát, tiến khi quá xa."
+}

@@ -1,0 +1,14 @@
+{
+ "ma": "xeng_la_ban_dat",
+ "ten": "Xẻng La Bàn Đất",
+ "loai": "congcu",
+ "bac": 11,
+ "he": "trieu",
+ "nen": "netherite_shovel",
+ "hinh": "",
+ "toc_dao": 12.5,
+ "ben": 4100,
+ "dong": [{"ma": "la_ban", "so": {}}, {"ma": "goi_ban", "so": {}}],
+ "mo_ta": ["Chuột phải vào khoảng trống ở Miền Thắp Đêm để xẻng chỉ công trình chưa tìm ra.", "Ngồi rồi chuột phải vào khoảng trống để đánh dấu chỗ đứng cho cả đội thấy."],
+ "nguon": {"boss": "long_dat_lao_gi"}
+}

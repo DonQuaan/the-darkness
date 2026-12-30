@@ -1,0 +1,41 @@
+{
+ "ma": "n05_4",
+ "ten": "Rễ Xoắn Lầu Chuông",
+ "mat_bang": "n05",
+ "bien_the": 4,
+ "vung": "san_chuong",
+ "kieu": "o_quai",
+ "tham_so": {
+  "dang": "xoan_oc",
+  "so_re": 1,
+  "noi_vom": false,
+  "ban_kinh": 21,
+  "cao": 17,
+  "so_be": 3,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_san_chuong_vac_chuong",
+  "q_san_chuong_huong_me",
+  "q_san_chuong_cam_co_tu",
+  "q_san_chuong_vach_cua"
+ ],
+ "viec": "Dọn sạch ba lượt quái quanh ba bệ dọc đường xoắn, lượt cuối có con tinh anh. Khe xuyên rễ là đường tắt để rút ra cửa.",
+ "su": "Chuông treo trên đỉnh gốc đã mất từ lâu, chỉ còn sợi dây mòn nhẵn chỗ tay cầm. Dọc đường xoắn, ba chiếc dùi trống bị bỏ lại cách nhau đúng một hồi chạy.",
+ "moc": {
+  "be": [
+   [10, 1, 18],
+   [32, 1, 16],
+   [24, 1, 31]
+  ],
+  "ruong": [
+   [17, 1, 26],
+   [26, 1, 6]
+  ],
+  "cua": [
+   [22, 1, 44]
+  ]
+ },
+ "kich_thuoc": [45, 17, 46]
+}

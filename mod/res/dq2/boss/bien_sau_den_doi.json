@@ -1,0 +1,79 @@
+{
+ "ma": "bien_sau_den_doi",
+ "ten": "Đèn Dối Bờ Đá",
+ "danh_hieu": "Ngọn Lửa Lừa Thuyền",
+ "hang": "B",
+ "vung": "bien_sau",
+ "he": "tro",
+ "than": "blaze",
+ "kieu": "BAY",
+ "chi_so": {"mau": 1000, "giap": 8, "chem": 8, "chem_phep": false, "toc_do": 0.27, "co": 1.9, "so_gd": 2, "nghi": 44},
+ "nhip": "trieu_hoi",
+ "rgb": "FFB74D",
+ "thanh": "YELLOW",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "ochre_froglight", "lech": 0.9, "cao": 0.25, "co": 0.4},
+  {"khoi": "iron_bars", "lech": 0.9, "cao": -0.15, "co": 0.42},
+  {"khoi": "ochre_froglight", "lech": 1.1, "cao": -0.35, "co": 0.24}
+ ],
+ "chieu": [
+  {
+   "ten": "Đèn Giả Trên Đá",
+   "modun": "phan_than",
+   "gd": 1,
+   "di": false,
+   "st": 8,
+   "so": {"so": 3, "lau": 180},
+   "dau_hieu": "Đèn xoè thành nhiều ngọn giống hệt, chỉ một ngọn còn rắc tàn"
+  },
+  {
+   "ten": "Lửa Bén Vết Dầu",
+   "modun": "bo_nhao",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"lan": 2, "ban_kinh": 3.2, "dau_dat": 40},
+   "dau_hieu": "Một vệt dầu đen loang trên cát, bóng lửa bám theo chân"
+  },
+  {
+   "ten": "Tàn Hiệu Lạc Gió",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"so": 3, "toc": 0.28, "song": 110},
+   "dau_hieu": "Thân nó quay nhanh, đốm đỏ tụ thành hàng"
+  },
+  {
+   "ten": "Mồi Sáng",
+   "modun": "hut",
+   "gd": 2,
+   "di": false,
+   "st": 6,
+   "so": {"ban_kinh": 12, "lau": 56, "luc": 0.1, "tam_no": 4},
+   "dau_hieu": "Nó rực màu vàng ấm mời gọi, chân người tự trôi về phía đèn"
+  },
+  {
+   "ten": "Quầng Nóng",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "so": {"trong": 4, "ngoai": 15},
+   "dau_hieu": "Không khí méo thành vành rộng, chỉ sát dưới chân đèn còn mát"
+  }
+ ],
+ "cach_pha": [{"ma": "pha_vat", "so": {"so": 3, "mau": 12, "choang": 90}, "loi": "Ba bệ lửa hiệu đang nuôi nó. Đập tan hết, nó lụi xuống còn đốm than!"}],
+ "luat_san": [{"ma": "den_giu_sang", "so": {"so": 4, "ban_kinh": 3}}],
+ "loi": {
+  "ra_mat": ["Theo ánh lửa này, bến ngay trước mặt.", "Bao nhiêu mũi thuyền đã quay về phía ta, ngươi chậm chân đấy.", "Vàng ấm thế này, đá ngầm nào nỡ làm đau ai?"],
+  "doi_pha": ["Không tin ta à? Vậy nhìn thẳng vào đây cho rõ!"],
+  "thua": ["Tắt thật rồi. Đêm nay đá ngầm hết việc làm.", "Tối rồi đó. Tự mà tìm đường vào bến."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Than Lửa Hiệu",
+ "y_tuong": "Ngọn đèn lừa thuyền tự nhân mình thành nhiều ngọn giả và sống nhờ các bệ lửa hiệu; người chơi phải tìm ngọn thật, đập bệ lửa và ở gần đèn bến thật.",
+ "noi_gap": "Sân boss vùng Biển Sâu trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Ngọn nào rắc tàn mới là nó. Đập hết ba bệ lửa để nó choáng, thấy rực vàng thì chạy ra xa."
+}

@@ -1,0 +1,22 @@
+{
+ "ma": "q_bai_trieu_x_cai_go_man",
+ "ten": "Lão Cai Gõ Mạn",
+ "loai": "tinh_anh",
+ "vung": "bai_trieu",
+ "he": "loi",
+ "than": "vindicator",
+ "chi_so": {"mau": 96, "danh": 10, "danh_phep": false, "toc": 1.0, "co": 1.35},
+ "net": [
+  {"ma": "goi_bay", "so": {"so": 2, "nhip": 600, "mau": 0.6}},
+  {"ma": "dung_tuong", "so": {"dai": 4, "lau": 90, "nhip": 180}},
+  {"ma": "manh_mua", "so": {"gay": 0.3, "hoi": 0.015}}
+ ],
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Dùi Gõ Mạn Thuyền", "Còi Lệnh Móp"],
+ "y_tuong": "Lão cứ chốc lại dựng tường cắt đường rút, máu vơi gần nửa thì gõ mạn gọi thêm lính, hãy để dành đòn mạnh cho lúc đó mà dứt nhanh và đừng để tường chia đội ra hai phía.",
+ "diem_yeu": "Tường chỉ đứng ít lâu, chờ nó sập rồi mới lao vào cũng được.",
+ "noi_gap": "Xác thuyền chiến mắc cạn giữa bãi.",
+ "mac": {"HEAD": {"mon": "iron_helmet"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "3B5C73"}}
+}

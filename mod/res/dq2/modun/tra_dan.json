@@ -1,0 +1,33 @@
+{
+ "ma": "tra_dan",
+ "ten": "Trả đạn",
+ "lop": "dqboss.MdTraDan",
+ "ne": "đỡ khiên đúng lúc",
+ "vai": "st",
+ "kieu": [
+  "BO",
+  "BAY",
+  "BOI"
+ ],
+ "bao": 26,
+ "st": 10.0,
+ "phep": true,
+ "so": {
+  "so": {
+   "mac": 1.0,
+   "tu": 1.0,
+   "den": 3.0
+  },
+  "toc": {
+   "mac": 0.45,
+   "tu": 0.3,
+   "den": 0.7
+  },
+  "mau_boss": {
+   "mac": 0.02,
+   "tu": 0.01,
+   "den": 0.04
+  }
+ },
+ "mo_ta": "Quả cầu chậm: đánh trúng thì nó quay về boss."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "cay_hoa_khi_su_05",
+ "ten": "Hoả Mai Lửa Rèn",
+ "loai": "cay",
+ "vai": "hoa_khi_su",
+ "bac": 5,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "crossbow",
+ "hinh": "weaponmod:musketbayonet.copper",
+ "danh": 17.9,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "no_lan", "so": {"moi": 7, "he": 0.875, "ban_kinh": 3.08}}],
+ "mo_ta": ["Lưỡi lê đồng sáng loá dưới báng súng. Đâm trước rồi bắn, quái đứng sát mới là mục tiêu."],
+ "nguon": {"lo_ren": "cay_hoa_khi_su_04"}
+}

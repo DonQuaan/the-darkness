@@ -1,0 +1,17 @@
+{
+ "ma": "q_long_dat_x_coi_ca_dem",
+ "ten": "Cai Còi Ca Đêm",
+ "loai": "thu_dich",
+ "vung": "long_dat",
+ "he": "tich",
+ "than": "pillager",
+ "chi_so": {"mau": 34, "danh": 6, "danh_phep": false, "toc": 1.05, "co": 1.0},
+ "net": [{"ma": "goi_bay", "so": {"so": 2, "nhip": 400, "mau": 0.6}}, {"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}],
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Còi Đồng Móp", "Sổ Điểm Ca"],
+ "y_tuong": "Máu vơi quá nửa một chút là nó thổi còi gọi thêm người, nên đừng tỉa từng phát: dành sẵn đòn nặng để dứt điểm một mạch.",
+ "diem_yeu": "Mỗi đợt nó chỉ gọi được một lần; còn đầy máu thì nó đơn độc, hãy chuẩn bị xong rồi mới ra tay.",
+ "noi_gap": "Trạm gác ca và lối ray chính trong mỏ."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "doc_bai_trieu_thanh_chu",
+ "ten": "Chìa Khoá Cổng Chìm",
+ "loai": "doc",
+ "vai": "hiep_si",
+ "bac": 7,
+ "nhanh": "",
+ "he": "gai",
+ "nen": "netherite_sword",
+ "hinh": "",
+ "danh": 14.2,
+ "toc": 1.6,
+ "tam": 0.0,
+ "giap": 3,
+ "dong": [{"ma": "the_thu", "so": {"cua": 10, "he": 1.8, "hoi": 90}}, {"ma": "pha_giap", "so": {"he": 0.4}}],
+ "mo_ta": ["Chuột phải ngay lúc đòn sắp chạm để khoá cổng, chặn lại rồi trả đòn thật nặng.", "Kẻ mặc giáp càng dày thì chìa khoá này càng mở được sâu."],
+ "nguon": {"boss": "bai_trieu_thanh_chu"}
+}

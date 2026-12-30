@@ -1,0 +1,17 @@
+{
+ "ma": "q_bai_trieu_x_dao_theo_nuoc",
+ "ten": "Lính Đao Theo Nước",
+ "loai": "thu_dich",
+ "vung": "bai_trieu",
+ "he": "trieu",
+ "than": "vindicator",
+ "chi_so": {"mau": 34, "danh": 7, "danh_phep": false, "toc": 1.0, "co": 1.05},
+ "net": [{"ma": "manh_mua", "so": {"gay": 0.55, "hoi": 0.025}}, {"ma": "lao_toi", "so": {"tam": 12, "luc": 1.2, "nhip": 140}}],
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Sống Đao Ăn Muối", "Thẻ Đội Thuỷ Quân"],
+ "y_tuong": "Ngâm trong nước hay gặp mưa thì nó vừa đánh đau vừa tự lành, đừng lội xuống đấu mà phải né cú lao rồi dụ lên nền khô, chờ tạnh mưa nếu cần.",
+ "diem_yeu": "Lên chỗ khô và trời quang thì nó chỉ là một tên lính thường.",
+ "noi_gap": "Đoạn luỹ còn ngập nước và những ngày mưa trên bãi."
+}

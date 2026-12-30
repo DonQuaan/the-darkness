@@ -1,0 +1,16 @@
+{
+ "ma": "khe_no_mau",
+ "ten": "Nợ Máu",
+ "kieu": "khe",
+ "mo_ta": "Mỗi lần trúng đòn, đòn sau đau hơn, dồn tới năm nấc. Trúng rồi thì lùi ra, sáu giây yên ổn là hết nợ. Lợi: đầu mỗi đợt được Hồi Phục 10 giây.",
+ "so": {
+  "buoc": 0.12,
+  "toi_da": 5,
+  "nghi": 6
+ },
+ "loi": {
+  "phuoc": "regeneration",
+  "giay": 10,
+  "cap": 0
+ }
+}

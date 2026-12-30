@@ -1,0 +1,14 @@
+{
+ "ma": "xeng_doc_dich",
+ "ten": "Xẻng Đọc Địch",
+ "loai": "congcu",
+ "bac": 12,
+ "he": "loi",
+ "nen": "netherite_shovel",
+ "hinh": "",
+ "toc_dao": 13,
+ "ben": 5000,
+ "dong": [{"ma": "doc_ke", "so": {}}, {"ma": "dem_roi", "so": {}}],
+ "mo_ta": ["Nhìn vào quái để thấy tóm tắt về nó, chuột phải để đọc đủ hệ, nết, điểm yếu.", "Cầm xẻng còn đỡ được một cú ngã đau, rồi chờ hồi."],
+ "nguon": {"boss": "nether_ky_si_dung_nham"}
+}

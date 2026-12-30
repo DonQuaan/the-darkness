@@ -1,0 +1,18 @@
+{
+ "ma": "q_bai_trieu_giap_ha",
+ "ten": "Xác Giáp Hà",
+ "loai": "thu_dich",
+ "vung": "bai_trieu",
+ "he": "huyet",
+ "than": "zombie",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 1.04, "co": 0.9},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.2, "goc": 90}}, {"ma": "yeu_lung", "so": {"chiu": 0.05, "lung": 1.8}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "6E6A5C"}},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mảnh Giáp Bám Hà", "Vỏ Hà Cứng"],
+ "y_tuong": "Lớp hà bám kín giáp trước làm mọi đòn chính diện trượt đi, phải né cú bổ của nó rồi vòng ra lưng.",
+ "diem_yeu": "Đánh chính diện gần như vô ích, phải vòng ra lưng mới có đòn.",
+ "noi_gap": "Canh các cổng thành ngập nửa."
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_sa_mac_x_cung_nap_bong",
+ "ten": "Bóng Khô Nấp Tối",
+ "loai": "thu_dich",
+ "vung": "sa_mac",
+ "he": "tich",
+ "than": "parched",
+ "chi_so": {"mau": 22, "danh": 4, "danh_phep": false, "toc": 1.0, "co": 1.0},
+ "net": [{"ma": "so_sang", "so": {"muc": 10, "chiu": 1.5}}, {"ma": "nem_vat", "so": {"tam": 14, "st": 4, "nhip": 80}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "8A7A5C"}},
+ "do_hiem": "thuong",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mảnh Xương Nứt", "Vải Phơi Sương"],
+ "y_tuong": "Nó ném từ xa theo đường vòng và nấp trong bóng tối, người chơi phải cắm đuốc quanh chỗ đứng rồi mới tiến lại, đừng đứng bắn nhau giữa đêm.",
+ "diem_yeu": "Đứng chỗ sáng thì yếu hẳn và lùi ra; vật nó ném bay cong nên lách ngang là trượt.",
+ "noi_gap": "Hốc cát khuất và lòng khe tối, chỉ ra ngoài khi đêm xuống."
+}

@@ -1,0 +1,17 @@
+{
+ "ma": "q_nether_x_gac_cau",
+ "ten": "Tượng Gác Cầu Đen",
+ "loai": "trung_lap",
+ "vung": "nether",
+ "he": "tro",
+ "than": "iron_golem",
+ "chi_so": {"mau": 57, "danh": 7, "danh_phep": false, "toc": 0.85, "co": 1.06},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.02}}, {"ma": "day_lui", "so": {"luc": 1.2, "nhip": 80}}],
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Mảnh Đá Đen Chạm Khắc", "Đinh Cầu Cổ"],
+ "y_tuong": "Nó chỉ đứng canh đầu cầu và để yên người qua lại, đừng vung kiếm gần nó; lỡ đánh rồi thì chạy khỏi cầu vì cú đẩy của nó đủ hất người xuống dung nham.",
+ "diem_yeu": "Không đuổi xa chỗ canh; lùi đủ xa là nó quay về đứng gác.",
+ "noi_gap": "Đầu những cây cầu đá và cửa vào pháo đài."
+}

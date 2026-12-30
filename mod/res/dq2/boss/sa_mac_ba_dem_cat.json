@@ -1,0 +1,83 @@
+{
+ "ma": "sa_mac_ba_dem_cat",
+ "ten": "Bà Đếm Cát",
+ "danh_hieu": "Người Lật Đồng Hồ",
+ "hang": "B",
+ "vung": "sa_mac",
+ "he": "tich",
+ "than": "witch",
+ "kieu": "BO",
+ "chi_so": {"mau": 1000, "giap": 8, "chem": 6.5, "chem_phep": true, "toc_do": 0.22, "co": 1.6, "so_gd": 2, "nghi": 62},
+ "nhip": "trieu_hoi",
+ "rgb": "E0A84E",
+ "thanh": "YELLOW",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "chiseled_sandstone", "lech": 1.1, "cao": 0.9, "co": 0.35},
+  {"khoi": "glass", "lech": 1.1, "cao": 0.55, "co": 0.3},
+  {"khoi": "sand", "lech": 1.1, "cao": 0.2, "co": 0.35}
+ ],
+ "chieu": [
+  {
+   "ten": "Gắn Giờ",
+   "modun": "bom_gan",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"ban_kinh": 4.5, "so": 2},
+   "dau_hieu": "vòng cát hiện quanh người bị gắn giờ, số giây trên thanh đồ tụt dần"
+  },
+  {
+   "ten": "Ném Bình Cát",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"ban_kinh": 2.5, "them": 1, "xa": 5},
+   "dau_hieu": "bà tung bình lên cao, vòng cát khép lại dưới chân"
+  },
+  {
+   "ten": "Giờ Điểm",
+   "modun": "theo_nhip",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"nhip": 18, "so": 4},
+   "dau_hieu": "chuông cao và trống trầm thay nhau điểm giờ, vòng dưới chân khép lại"
+  },
+  {
+   "ten": "Kim Cát",
+   "modun": "dan_duoi",
+   "gd": 2,
+   "di": true,
+   "st": 6.5,
+   "so": {"so": 4, "toc": 0.3, "song": 110},
+   "dau_hieu": "những mũi cát nhọn rời tay bà rồi bám theo người"
+  },
+  {
+   "ten": "Đặt Đồng Hồ",
+   "modun": "moc_no",
+   "gd": 2,
+   "di": true,
+   "st": 6.5,
+   "so": {"so": 3, "ban_kinh": 3.5, "han": 90},
+   "dau_hieu": "bà đặt những bình cát xuống sân, tiếng tích tắc nhanh dần"
+  }
+ ],
+ "cach_pha": [{"ma": "tra_dan_du", "so": {"so": 3, "choang": 80}, "loi": "Bà thả hạt giờ trôi chậm. Đánh trả đủ ba hạt, bà mất nhịp đếm và đứng ngẩn ra."}],
+ "luat_san": [{"ma": "o_co", "so": {"o": 4, "nhip": 260}}],
+ "loi": {
+  "ra_mat": [
+   "Ngồi xuống đã. Để già đếm xem cháu còn bao nhiêu hạt.",
+   "Một, hai, ba... đứng yên nào, cháu làm già đếm lẫn mất.",
+   "Đồng hồ già lật rồi. Cát chảy thì không xin lại được đâu."
+  ],
+  "doi_pha": ["Đếm xuôi chậm quá. Già đếm ngược cho cháu nghe nhé."],
+  "thua": ["Già đếm sót một hạt. Chỉ một hạt thôi.", "Thôi, lật lại đi. Phần cát còn lại là của cháu."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Đồng Hồ Cát Sứt",
+ "y_tuong": "Bà gắn đồng hồ cát lên đầu người, đặt bình đếm ngược và gõ nhịp đếm giờ. Phải nghe nhịp mà đi, tách nhau khi bị gắn giờ, rồi đập trả những hạt giờ bà thả ra.",
+ "noi_gap": "Sân boss vùng Sa Mạc trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Chuông cao thì bước, trống trầm thì đứng im; hạt giờ trôi chậm thì đánh trả đủ ba lần."
+}

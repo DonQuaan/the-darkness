@@ -1,0 +1,18 @@
+{
+ "ma": "q_bau_troi_x_bo_gam_may",
+ "ten": "Bò Gặm Mây",
+ "loai": "trung_lap",
+ "vung": "bau_troi",
+ "he": "gai",
+ "than": "cow",
+ "chi_so": {"mau": 38, "danh": 5, "danh_phep": true, "toc": 0.9, "co": 1.25},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.35, "goc": 60}}, {"ma": "day_lui", "so": {"luc": 1.4, "nhip": 80}}],
+ "mac": {},
+ "do_hiem": "it",
+ "gio": "ngay",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Sừng Mòn Gió", "Chuông Da Cũ"],
+ "y_tuong": "Để yên thì nó chỉ gặm cỏ, lỡ chọc giận thì đừng đứng trước sừng hay gần mép vực: bước vòng sang hông rồi hãy đánh tiếp.",
+ "diem_yeu": "Xoay mình chậm, hông và mông không có gì che.",
+ "noi_gap": "Đồng cỏ cao nguyên lộng gió"
+}

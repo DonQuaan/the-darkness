@@ -1,0 +1,14 @@
+{
+ "ma": "linhcu_ong_nhom_thong_linh",
+ "ten": "Ống Nhòm Thông Linh",
+ "loai": "congcu",
+ "bac": 12,
+ "he": "huyet",
+ "nen": "spyglass",
+ "hinh": "",
+ "toc_dao": 13,
+ "ben": 5000,
+ "dong": [{"ma": "soi_quai", "so": {"ban_kinh": 16, "lau": 150, "hoi": 500}}],
+ "mo_ta": ["Đưa ống nhòm lên mắt để thấy quái quanh mình qua tường, kể cả khi chúng đang ẩn.", "Lấy từ thông linh cầu ở vùng lửa đỏ, nhìn qua đá là thấy linh hồn lang thang."],
+ "nguon": {"boss": "nether_thong_linh_cau"}
+}

@@ -1,0 +1,18 @@
+{
+ "ma": "q_phe_tich_bu_nhin_qua",
+ "ten": "Bù Nhìn Nuôi Quạ",
+ "loai": "thu_dich",
+ "vung": "phe_tich",
+ "he": "tich",
+ "than": "skeleton",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 0.9, "co": 0.9},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.02}}, {"ma": "goi_bay", "so": {"so": 2, "nhip": 400, "mau": 0.4}}],
+ "mac": {"HEAD": {"mon": "carved_pumpkin"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "8A6A3A"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Rơm Đen", "Cúc Áo Sừng"],
+ "y_tuong": "Nó đứng canh một chỗ và không đi xa. Máu xuống thấp nó gọi thêm bù nhìn tới, nên phải hạ thật nhanh trước khi cả đám đứng quanh.",
+ "diem_yeu": "Chỉ gọi khi máu đã thấp, dồn đòn liền tay thì nó không kịp gọi.",
+ "noi_gap": "Giữa đồng lúa khô và sân sau nhà hoang"
+}

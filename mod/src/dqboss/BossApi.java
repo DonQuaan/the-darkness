@@ -46,6 +46,7 @@ public final class BossApi {
 
 	/** Bốn nhóm sức theo thứ tự boss: 1-3, 4-5, 6-8, 9-12. */
 	private static int nhom(LoaiBoss l) {
+		if (l.laDuLieu()) return l.cuoi() ? 4 : l.mau >= 500 ? 3 : 2;
 		int i = l.ordinal();
 		return i < 3 ? 1 : i < 5 ? 2 : i < 8 ? 3 : 4;
 	}

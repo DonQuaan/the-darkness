@@ -1,0 +1,18 @@
+{
+ "ma": "cay_trong_tran_01",
+ "ten": "Nhạc Khí Tro Nguội",
+ "loai": "cay",
+ "vai": "trong_tran",
+ "bac": 1,
+ "nhanh": "",
+ "he": "loi",
+ "nen": "goat_horn",
+ "hinh": "",
+ "danh": 6.6,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dung_nhip", "so": {"nhip": 17, "cua": 4, "cong": 0.095, "toi_da": 4}}],
+ "mo_ta": ["Sừng dê đã nguội, thổi lên chỉ ra tiếng khàn. Đánh đúng nhịp thì nhát sau nặng hơn nhát trước."],
+ "nguon": {"lo_ren": ""}
+}

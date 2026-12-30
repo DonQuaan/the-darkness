@@ -1,0 +1,18 @@
+{
+ "ma": "doc_nui_bang_det_nu",
+ "ten": "Rìu Tơ Băng Cắt Kén",
+ "loai": "doc",
+ "vai": "cuong_chien",
+ "bac": 7,
+ "nhanh": "",
+ "he": "suong",
+ "nen": "netherite_axe",
+ "hinh": "",
+ "danh": 25.2,
+ "toc": 0.9,
+ "tam": 0.0,
+ "giap": 0,
+ "dong": [{"ma": "nem_ve", "so": {"he": 1.0, "tam": 16, "hoi": 90}}, {"ma": "cuong_mau", "so": {"he": 0.45}}],
+ "mo_ta": ["Quăng rìu buộc tơ đi cắt thứ ở xa rồi kéo về tay.", "Máu càng vơi, lưỡi rìu càng nặng. Liều thì lời, nhưng nhớ chừa đường lui."],
+ "nguon": {"boss": "nui_bang_det_nu"}
+}

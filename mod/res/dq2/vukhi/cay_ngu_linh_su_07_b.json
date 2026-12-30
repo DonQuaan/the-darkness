@@ -1,0 +1,18 @@
+{
+ "ma": "cay_ngu_linh_su_07_b",
+ "ten": "Bùa Ước Hồn Hoả",
+ "loai": "cay",
+ "vai": "ngu_linh_su",
+ "bac": 7,
+ "nhanh": "b",
+ "he": "trieu",
+ "nen": "nether_star",
+ "hinh": "arcananovum:negotiation_charm",
+ "danh": 19.0,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "goi_bong", "so": {"lau": 225, "he": 0.333, "hoi": 586}}, {"ma": "day_set", "so": {"so": 4, "he": 0.514, "tam": 6.614, "nhip": 49}}],
+ "mo_ta": ["Lời ước khắc trên bùa lửa, thú nhận lấy phần đau thay cho chủ. Có lời ước thì thú đứng vững hơn."],
+ "nguon": {"lo_ren": "cay_ngu_linh_su_06"}
+}

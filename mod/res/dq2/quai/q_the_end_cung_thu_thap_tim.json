@@ -1,0 +1,19 @@
+{
+ "ma": "q_the_end_cung_thu_thap_tim",
+ "ten": "Xạ Thủ Tháp Tím",
+ "loai": "thu_dich",
+ "vung": "the_end",
+ "he": "loi",
+ "than": "stray",
+ "chi_so": {"mau": 32, "danh": 5, "danh_phep": false, "toc": 1.11, "co": 0.98},
+ "net": [{"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}, {"ma": "day_lui", "so": {"luc": 0.9, "nhip": 80}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Lông Tên Tím", "Dây Cung Cổ"],
+ "y_tuong": "Hắn đứng xa mà bắn và lùi khi bị áp sát, lỡ đứng sát quá thì bị hắn quật văng ra. Tiến theo đường có tường che rồi dồn hắn vào góc.",
+ "diem_yeu": "Máu mỏng; khi bị áp sát hắn lùi ngay, nhưng vẫn bị dồn lại khi chạm tường.",
+ "noi_gap": "Ban công và mái tháp của thành End.",
+ "nhap": false
+}

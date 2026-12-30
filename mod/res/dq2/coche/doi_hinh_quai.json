@@ -1,0 +1,16 @@
+{
+ "ma": "doi_hinh_quai",
+ "cc": "CC-054",
+ "ten": "Đội hình quái",
+ "nhom": "Quái và sinh thái",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcDoiHinhQuai",
+ "so": {
+  "bay": 3,
+  "tam": 12,
+  "thuong": 1,
+  "tran": 8
+ },
+ "mo_ta": "Từ 3 con quái cùng nhắm một người thì chia vai: đứa khoẻ đứng chắn trước đứa bắn và đỡ đau hơn khi đứa bắn còn sống, số còn lại vòng ra sau lưng.",
+ "cach_choi": "Nhìn hạt trên đầu quái để biết vai: lấp lánh là chắn, lửa là bắn, khói là vòng sau. Hạ đứa bắn khi đứa chắn còn đứng để phá trận và được Tro Canh."
+}

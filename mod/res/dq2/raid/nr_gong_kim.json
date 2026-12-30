@@ -1,0 +1,9 @@
+{
+ "ma": "nr_gong_kim",
+ "ten": "Gọng Kìm",
+ "kieu": "nga_re",
+ "mo_ta": "Chia đội giữ hai phía, hoặc cùng dạt về một góc để khỏi bị kẹp giữa.",
+ "loi": "Quái đợt kế đánh nhẹ hơn 20%, dọn xong mỗi người nhận 10 Tro Canh và 1 Đồng Ấn Cũ.",
+ "hai": "Sau 10 giây, thêm 10 quái ập ra từ hai cửa đối diện.",
+ "so": {"them": 10, "cua": 2, "tre": 10, "dau": 0.8, "tro_canh": 10, "dong_an": 1}
+}

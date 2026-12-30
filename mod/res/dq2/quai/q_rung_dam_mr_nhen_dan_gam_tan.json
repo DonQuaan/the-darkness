@@ -1,0 +1,18 @@
+{
+ "ma": "q_rung_dam_mr_nhen_dan_gam_tan",
+ "ten": "Nhện Đàn Gầm Tán",
+ "loai": "thu_dich",
+ "vung": "rung_dam",
+ "he": "gai",
+ "than": "spider",
+ "chi_so": {"mau": 26, "danh": 5, "danh_phep": false, "toc": 1.1, "co": 0.82},
+ "net": [{"ma": "so_sang", "so": {"muc": 9, "chiu": 1.6}}, {"ma": "theo_dan", "so": {"ban_kinh": 9, "gay": 0.08}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Kén Tơ Xám", "Chân Nhện Lông Tơ"],
+ "y_tuong": "Nhện nhỏ nép dưới tán tối, hễ có đồng loại ở gần là xúm lại và cắn đau thêm. Cắm một vòng đuốc rồi ép chúng vào quầng sáng: chúng cuống tìm lối lùi về chỗ tối, mỗi nhát chém lúc ấy nặng hơn một nửa.",
+ "diem_yeu": "Tách chúng cách nhau quá chín khối là hết đau thêm; đứng chỗ sáng thì con nào cũng dễ chết hơn.",
+ "noi_gap": "Dưới tán lá dày che kín trời giữa rừng, về đêm."
+}

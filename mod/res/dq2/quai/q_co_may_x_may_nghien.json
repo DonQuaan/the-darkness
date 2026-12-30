@@ -1,0 +1,21 @@
+{
+ "ma": "q_co_may_x_may_nghien",
+ "ten": "Máy Nghiền Biết Đói",
+ "loai": "tinh_anh",
+ "vung": "co_may",
+ "he": "huyet",
+ "than": "zoglin",
+ "chi_so": {"mau": 110, "danh": 11, "danh_phep": false, "toc": 0.95, "co": 1.4},
+ "net": [
+  {"ma": "keo_gan", "so": {"tam": 12, "luc": 1.0, "nhip": 110}},
+  {"ma": "hut_mau", "so": {"phan": 0.6}},
+  {"ma": "no_khi_chet", "so": {"ban_kinh": 4, "st": 10, "cho": 35}}
+ ],
+ "do_hiem": "hiem",
+ "gio": "dem",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Hàm Nghiền Mẻ", "Trục Quay Đặc"],
+ "y_tuong": "Nó kéo người ở xa vào miệng, cắn để tự hồi rồi nổ khi đổ, người chơi phải giữ khiên lúc bị kéo, đừng đổi đòn và chạy xa sau nhát cuối.",
+ "diem_yeu": "Đỡ được cú cắn thì nó không hồi máu; xác nhấp nháy khá lâu trước khi nổ.",
+ "noi_gap": "Hố nghiền quặng trong đại phế tích, ban đêm"
+}

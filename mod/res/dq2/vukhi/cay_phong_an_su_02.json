@@ -1,0 +1,18 @@
+{
+ "ma": "cay_phong_an_su_02",
+ "ten": "Liềm Than Hồng",
+ "loai": "cay",
+ "vai": "phong_an_su",
+ "bac": 2,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "copper_sword",
+ "hinh": "weaponsexpanded:copper_sickle",
+ "danh": 6.5,
+ "toc": 1.6,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dong_cung", "so": {"moi": 8, "lau": 29}}],
+ "mo_ta": ["Liềm đồng vừa ấm tay, cắt chậm nhưng dứt khoát. Mỗi nhát đều để lại một vết khó rời."],
+ "nguon": {"lo_ren": "cay_phong_an_su_01"}
+}

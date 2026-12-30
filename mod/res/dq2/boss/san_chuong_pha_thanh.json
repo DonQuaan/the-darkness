@@ -1,0 +1,77 @@
+{
+ "ma": "san_chuong_pha_thanh",
+ "ten": "Thú Phá Thành",
+ "danh_hieu": "Sừng Húc Cổng",
+ "hang": "B",
+ "vung": "san_chuong",
+ "he": "gai",
+ "than": "zoglin",
+ "kieu": "BO",
+ "chi_so": {"mau": 1030, "giap": 8, "chem": 9, "chem_phep": false, "toc_do": 0.27, "co": 1.6, "so_gd": 2, "nghi": 72},
+ "nhip": "cham_nang",
+ "rgb": "7A8F3A",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "iron_bars", "lech": 1.0, "cao": 0.1, "co": 0.55},
+  {"khoi": "mossy_stone_bricks", "lech": 0.85, "cao": -0.25, "co": 0.45},
+  {"khoi": "pointed_dripstone", "lech": 1.15, "cao": -0.1, "co": 0.5}
+ ],
+ "chieu": [
+  {
+   "ten": "Húc Thẳng Cổng",
+   "modun": "lao",
+   "gd": 1,
+   "di": false,
+   "st": 12,
+   "so": {"lan": 2, "dai": 18, "rong": 1.8, "toc": 1.05},
+   "dau_hieu": "nó cúi sừng nhắm một người và cào đất, vệt húc hiện trên sàn",
+   "bao": 30
+  },
+  {"ten": "Hất Sừng", "modun": "do_khien", "gd": 1, "di": false, "st": 13, "so": {"nhat": 2, "cua": 11}, "dau_hieu": "đầu hạ sát đất, hai sừng nghiêng hẳn sang một bên"},
+  {
+   "ten": "Dây Leo Níu Cổng",
+   "modun": "day_troi",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"mau": 3, "lau": 60},
+   "dau_hieu": "rêu trên lưng rùng mình, dây leo bò sát đất về phía chân người"
+  },
+  {
+   "ten": "Lăn Đè",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"so": 6, "cach_tick": 5, "ban_kinh": 2.2},
+   "dau_hieu": "thân nó khuỵu xuống một bên rồi đất nứt chạy thành hàng"
+  },
+  {"ten": "Đất Dội", "modun": "song", "gd": 2, "di": false, "st": 10, "so": {"so": 2, "toc": 0.55, "cach": 20}, "dau_hieu": "nó nhấc cả hai chân trước thật cao"},
+  {
+   "ten": "Đá Tung",
+   "modun": "loc_duoi",
+   "gd": 2,
+   "di": true,
+   "st": 6,
+   "so": {"so": 2, "toc": 0.16, "lau": 140},
+   "dau_hieu": "chân sau cày đất, đá vụn bay lên xoáy thành cột"
+  }
+ ],
+ "cach_pha": [{"ma": "du_tuong", "so": {"choang": 100}, "loi": "Đứng trước tường, chờ nó húc rồi né sang: sừng đâm vào đá là nó choáng!"}],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 4}}],
+ "loi": {
+  "ra_mat": [
+   "(Sừng nó cạ vào đá, rít lên như then cổng bị bẩy.)",
+   "(Nó ngó quả chuông, ngó ngươi, rồi chọn cái nào đứng chắn đường.)",
+   "(Móng cào ba cái. Cổng làng nào nghe tiếng này cũng đã muộn.)"
+  ],
+  "doi_pha": ["(Nó lắc đầu cho vụn đá rơi khỏi sừng. Giờ cả nền sân là cánh cổng của nó.)"],
+  "thua": ["(Nó quỳ hai chân trước, đúng tư thế một cánh cổng đổ.)", "(Cặp sừng tựa vào tường, lần đầu tiên không húc nữa.)"]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Nanh Húc Cổng",
+ "y_tuong": "Con thú quen phá cổng, húc là húc thẳng tới cùng. Người chơi lấy những bức tường thấp trên sân làm bẫy: đứng trước tường, đợi nó lao rồi bước sang để nó cắm sừng vào đá.",
+ "noi_gap": "Sân boss vùng Sân Chuông trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Đừng chạy xa nó: đứng sát trước một bức tường, thấy vệt húc thì bước ngang."
+}

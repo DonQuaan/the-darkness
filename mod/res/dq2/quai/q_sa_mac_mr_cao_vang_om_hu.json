@@ -1,0 +1,18 @@
+{
+ "ma": "q_sa_mac_mr_cao_vang_om_hu",
+ "ten": "Cáo Vàng Ôm Hũ",
+ "loai": "thu_dich",
+ "vung": "sa_mac",
+ "he": "quang",
+ "than": "fox",
+ "chi_so": {"mau": 40, "danh": 6, "danh_phep": true, "toc": 1.35, "co": 1.2},
+ "net": [{"ma": "cap_do", "so": {"so": 4, "toc": 0.45}}, {"ma": "lao_toi", "so": {"tam": 9, "luc": 1.0, "nhip": 100}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "ngay",
+ "thuong": {"tro_canh": 2, "dong_an": 1},
+ "chien_loi_pham": ["Hũ Đất Leng Keng", "Lông Cáo Ánh Vàng"],
+ "y_tuong": "Tiếng hít và đốm vàng quanh mình nó nghĩa là túi bạn đang bị rình: vài giây ấy đừng để nó chạm, nó lao thì bước ngang. Lỡ bị cắp thì bỏ hết mà đuổi, hạ được trong nửa phút là được trả gấp đôi.",
+ "diem_yeu": "Đỡ bằng khiên thì túi không mất gì. Ôm đồ chạy là nó phát sáng, khó mà lạc dấu.",
+ "noi_gap": "Rìa ốc đảo giữa ban ngày, hiếm lắm mới thấy."
+}

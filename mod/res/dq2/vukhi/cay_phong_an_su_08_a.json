@@ -1,0 +1,18 @@
+{
+ "ma": "cay_phong_an_su_08_a",
+ "ten": "Xích Chuỳ Lửa Cổ",
+ "loai": "cay",
+ "vai": "phong_an_su",
+ "bac": 8,
+ "nhanh": "a",
+ "he": "tich",
+ "nen": "mace",
+ "hinh": "weaponmod:flail.gold",
+ "danh": 36.5,
+ "toc": 0.7,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dong_cung", "so": {"moi": 7, "lau": 37}}, {"ma": "ghi_no", "so": {"phan": 0.349, "lau": 117, "hoi": 318}}],
+ "mo_ta": ["Chuỳ vàng xích dài nặng như khối than cổ. Ghi nợ một kẻ rồi cứ đánh, hết giờ nó lãnh thêm một đòn."],
+ "nguon": {"lo_ren": "cay_phong_an_su_07_a"}
+}

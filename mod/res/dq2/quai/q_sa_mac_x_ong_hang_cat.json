@@ -1,0 +1,17 @@
+{
+ "ma": "q_sa_mac_x_ong_hang_cat",
+ "ten": "Ong Đào Hang Cát",
+ "loai": "trung_lap",
+ "vung": "sa_mac",
+ "he": "gai",
+ "than": "bee",
+ "chi_so": {"mau": 20, "danh": 4, "danh_phep": false, "toc": 1.1, "co": 1.15},
+ "net": [{"ma": "canh_giu", "so": {"ban_kinh": 8, "hoi": 0.02}}, {"ma": "theo_dan", "so": {"ban_kinh": 8, "gay": 0.08}}],
+ "do_hiem": "it",
+ "gio": "ngay",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Sáp Lẫn Cát", "Cánh Ong Vàng"],
+ "y_tuong": "Bầy ong hiền cho tới khi bị động vào, càng đông càng chích đau, người chơi lỡ tay thì phải chạy xa tổ để tách từng con ra mà đối phó.",
+ "diem_yeu": "Chúng không đuổi xa khỏi chỗ giữ; con lẻ đàn chích yếu hẳn.",
+ "noi_gap": "Bờ đất cứng có hoa dại sau mùa ẩm."
+}

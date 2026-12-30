@@ -1,0 +1,35 @@
+{
+ "ma": "o03_5",
+ "ten": "Đường Mộ Tới Ngai Cô Độc",
+ "mat_bang": "o03",
+ "bien_the": 5,
+ "vung": "nghia_dia",
+ "kieu": "hiem",
+ "tham_so": {
+  "dang": "duong_mo",
+  "dai": 45,
+  "gian": 6,
+  "canh": 1
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_nghia_dia_linh_xep_thuan",
+  "q_nghia_dia_ky_binh_xuyen_tran",
+  "q_nghia_dia_phat_the"
+ ],
+ "viec": "Gặp vòng sáng giữa đường mộ thì đứng giữ đủ chín mươi giây, bước ra thì đồng hồ dừng chờ bạn. Gặp ấn cũ thì cầm lấy rồi chạy ra cổng trong sáu mươi giây.",
+ "su": "Hàng bia hai bên khắc cùng một ngày mất và để trống phần tên. Tận cuối đường, chiếc ngai vẫn đứng trong tháp, trước bậc thềm có một đôi giày xếp ngay ngắn.",
+ "moc": {
+  "be": [
+   [14, 1, 26]
+  ],
+  "ruong": [
+   [14, 1, 2],
+   [1, 1, 24]
+  ],
+  "cua": [
+   [14, 1, 44]
+  ]
+ },
+ "kich_thuoc": [22, 33, 45]
+}

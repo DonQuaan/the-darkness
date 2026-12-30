@@ -1,0 +1,87 @@
+{
+ "ma": "the_end_tuong_doi",
+ "ten": "Tượng Đợi Nghìn Năm",
+ "danh_hieu": "Kẻ Chỉ Đi Sau Lưng",
+ "hang": "B",
+ "vung": "the_end",
+ "he": "tich",
+ "than": "bogged",
+ "kieu": "BO",
+ "chi_so": {"mau": 1090, "giap": 10, "chem": 8, "chem_phep": false, "toc_do": 0.25, "co": 2.1, "so_gd": 2, "nghi": 68},
+ "nhip": "phong_thu",
+ "rgb": "80DEEA",
+ "thanh": "PURPLE",
+ "mac": {
+  "HEAD": {"mon": "copper_helmet"},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "9E9E9E"},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "757575"},
+  "FEET": {"mon": "leather_boots", "nhuom": "616161"},
+  "MAINHAND": {"mon": "mace"}
+ },
+ "trang_suc": [
+  {"khoi": "mossy_cobblestone", "lech": 1.0, "cao": 0.05, "co": 0.42},
+  {"khoi": "cracked_stone_bricks", "lech": 1.0, "cao": 0.05, "co": 0.42},
+  {"khoi": "chiseled_stone_bricks", "lech": 1.0, "cao": 0.05, "co": 0.42},
+  {"khoi": "cracked_stone_bricks", "lech": 1.0, "cao": 0.05, "co": 0.42}
+ ],
+ "chieu": [
+  {
+   "ten": "Mắt Đá Mở",
+   "modun": "quay_mat",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"goc": 55, "lau": 30},
+   "dau_hieu": "Khe mắt tượng nứt ra, ánh xám rỉ xuống: quay mặt đi ngay",
+   "bao": 40
+  },
+  {
+   "ten": "Tay Dài Sau Lưng",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"so": 9, "cach": 2, "ban_kinh": 2, "cach_tick": 3},
+   "dau_hieu": "Tiếng đá cọ, một vệt nứt chạy từ chân tượng tới người chơi như cánh tay đá vươn dài"
+  },
+  {
+   "ten": "Đất Đòi Đứng Yên",
+   "modun": "dung_yen",
+   "gd": 1,
+   "di": false,
+   "st": 6.5,
+   "so": {"kiem": 46},
+   "dau_hieu": "Sàn quanh tượng hoá tro, mắt nó mở trừng: đứng im tại chỗ, đừng nhúc nhích"
+  },
+  {
+   "ten": "Thân Tượng Con",
+   "modun": "he_khien",
+   "gd": 2,
+   "di": false,
+   "st": 0.0,
+   "so": {"so": 3, "lau": 320},
+   "dau_hieu": "Tượng nhỏ nứt ra quanh nó, hộ vệ cầm khiên phát sáng bước ra: hạ hết mới chạm được tượng lớn"
+  },
+  {
+   "ten": "Đổ Người",
+   "modun": "hien_sau_lung",
+   "gd": 2,
+   "di": false,
+   "st": 10.5,
+   "so": {"lan": 3, "tam": 3},
+   "dau_hieu": "Tượng tan thành bụi đá, vệt bụi dựng lại ngay sau lưng kèm tiếng thở nặng"
+  }
+ ],
+ "cach_pha": [{"ma": "im_lang", "so": {"lau": 90, "choang": 100}, "loi": "Tượng khum tay lắng nghe: buông tay, đừng đánh cho tới khi nó thôi nghe!"}],
+ "luat_san": [{"ma": "troi_dem", "so": {"nhip": 800, "lau": 200}}],
+ "loi": {
+  "ra_mat": ["Ta đợi đã lâu. Ngươi cứ quay đi.", "Rêu đã kịp mọc kín vai ta trước khi có người tới.", "Nhìn ta, hoặc đừng nhìn. Cả hai đều có giá."],
+  "doi_pha": ["Đợi một mình chán lắm. Để mấy đứa nhỏ đợi cùng."],
+  "thua": ["Cuối cùng... được nghỉ chân.", "Người ta hẹn đã không tới. Ngươi tới, cũng được."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Lõi Đá Thức",
+ "y_tuong": "Pho tượng chơi trò trốn tìm của kẻ chờ lâu: lúc phải quay mặt đi, lúc phải đứng im, nó tan bụi hiện sau lưng, và khi nó khum tay lắng nghe thì cách thắng là không làm gì cả.",
+ "noi_gap": "Sân boss vùng Hư Vô trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Mắt nứt thì quay đi, đất hoá tro thì đứng im, và khi tượng khum tay nghe thì đừng đánh một nhát nào."
+}

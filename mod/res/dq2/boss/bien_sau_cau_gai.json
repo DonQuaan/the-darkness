@@ -1,0 +1,85 @@
+{
+ "ma": "bien_sau_cau_gai",
+ "ten": "Cầu Gai Nọc Biển",
+ "danh_hieu": "Cơn Giận Đầy Gai",
+ "hang": "B",
+ "vung": "bien_sau",
+ "he": "gai",
+ "than": "pufferfish",
+ "kieu": "BOI",
+ "chi_so": {"mau": 930, "giap": 8, "chem": 6.5, "chem_phep": true, "toc_do": 0.22, "co": 2.8, "so_gd": 2, "nghi": 76},
+ "nhip": "cham_nang",
+ "rgb": "9CCC65",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "horn_coral_block", "lech": 0.95, "cao": 0.4, "co": 0.3},
+  {"khoi": "horn_coral_block", "lech": 0.95, "cao": -0.35, "co": 0.3},
+  {"khoi": "lime_concrete", "lech": 0.9, "cao": 0.1, "co": 0.22},
+  {"khoi": "horn_coral_block", "lech": 0.95, "cao": 0.05, "co": 0.34}
+ ],
+ "chieu": [
+  {
+   "ten": "Phồng Gai",
+   "modun": "khien_phan",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "so": {"lau": 60, "phan": 0.5},
+   "dau_hieu": "Da nó căng tròn, vòng kính đỏ phủ dần quanh thân: đánh vào là ăn gai"
+  },
+  {
+   "ten": "Mưa Gai Độc",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"so": 4, "toc": 0.3, "song": 100},
+   "dau_hieu": "Thân rung bần bật và đỏ sậm, từng gai tách ra khỏi da",
+   "hieu_ung": "poison:60:0"
+  },
+  {
+   "ten": "Vũng Nọc",
+   "modun": "trong_luc",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"ban_kinh": 4, "lau": 60, "nang": 0},
+   "dau_hieu": "Nước xanh đục rỉ ra, chìm dần thành ô nặng dưới đáy"
+  },
+  {
+   "ten": "Lăn Húc",
+   "modun": "tia_xoay",
+   "gd": 2,
+   "di": true,
+   "st": 6,
+   "so": {"so": 2, "dai": 14, "lau": 110, "do": 2.0},
+   "dau_hieu": "Nó quay tại chỗ, kéo theo hai vệt bọt dài"
+  },
+  {
+   "ten": "Bọc Nọc Con",
+   "modun": "he_khien",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "lau": 320},
+   "dau_hieu": "Vài quả cầu gai rung lên trên lưng nó, rồi hộ vệ cầm khiên phát sáng hiện ra quanh nó"
+  }
+ ],
+ "cach_pha": [{"ma": "lo_loi", "so": {"mo": 90, "st": 0.035, "choang": 90}, "loi": "Nó hít vào, túi hơi sau lưng phập phồng. Vòng ra sau lưng mà đánh cho xẹp!"}],
+ "luat_san": [{"ma": "goc_khuat", "so": {"so": 5}}],
+ "loi": {
+  "ra_mat": [
+   "(Một quả cầu xanh từ từ phồng lên, gai chĩa về phía ngươi.)",
+   "(Nước quanh nó đục đi, đầu lưỡi ngươi tê rần.)",
+   "(Phập. Phồng. Phập. Nó đang đếm xem ngươi nóng vội tới đâu.)"
+  ],
+  "doi_pha": ["(Nó phồng gấp đôi, cả bọc gai con bung ra khỏi lưng.)"],
+  "thua": ["(Hơi xì ra thành một chuỗi bọt dài. Quả cầu gai xẹp lép.)", "(Nó trôi ngửa, gai rũ xuống, chẳng còn giận ai.)"]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Gai Nọc Biển",
+ "y_tuong": "Nó phồng và xẹp theo nhịp: lúc phồng gai đánh vào là bật ngược, người chơi phải chờ, rồi vòng ra sau đánh vào túi hơi để làm nó xẹp.",
+ "noi_gap": "Boss ẩn Biển Sâu: gom manh mối, tới lượt nó thì Sổ Thắp Đêm chỉ chỗ hẹn và lễ vật",
+ "meo": "Nó phồng gai thì buông tay. Chờ túi hơi sau lưng sáng rồi vòng ra sau mà đánh."
+}

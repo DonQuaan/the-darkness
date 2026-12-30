@@ -1,0 +1,18 @@
+{
+ "ma": "cay_cuong_chien_09_b",
+ "ten": "Đại Kiếm Tinh Hoả",
+ "loai": "cay",
+ "vai": "cuong_chien",
+ "bac": 9,
+ "nhanh": "b",
+ "he": "loi",
+ "nen": "netherite_sword",
+ "hinh": "runeforged:obsidian_greatsword",
+ "danh": 26.5,
+ "toc": 1.1,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "cuong_mau", "so": {"he": 0.649}}, {"ma": "no_lan", "so": {"moi": 6, "he": 1.075, "ban_kinh": 3.534}}],
+ "mo_ta": ["Đại kiếm obsidian đen nhánh, nặng đến mức đất nứt khi đặt xuống.", "Cứ đủ nhát là nổ quanh mục tiêu, đừng để chính mình nằm trong vùng đó."],
+ "nguon": {"lo_ren": "cay_cuong_chien_08_b"}
+}

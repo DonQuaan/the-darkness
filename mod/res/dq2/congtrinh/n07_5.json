@@ -1,0 +1,41 @@
+{
+ "ma": "n07_5",
+ "ten": "Đôi Gương Lệch Trời",
+ "mat_bang": "n07",
+ "bien_the": 5,
+ "vung": "the_end",
+ "kieu": "o_quai",
+ "tham_so": {
+  "so_do": "so_tam",
+  "so_dinh": 2,
+  "rong": 22,
+  "dai": 11,
+  "cao_dinh": 13,
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_the_end_khien_guong",
+  "q_the_end_bong_sau_lung",
+  "q_the_end_ke_go_cau",
+  "q_the_end_sau_tu_qua"
+ ],
+ "viec": "Ba lượt quái kéo tới quanh hai hồ, lượt cuối có con đầu đàn. Giữ lối đá nối hai hồ, đừng để bị dồn xuống nước.",
+ "su": "Hồ bên trái còn giữ bóng đình cao, hồ bên phải giữ mấy tảng đá chưa chịu rơi. Một cái gương cầm tay bỏ quên ở chỗ hai hồ giáp nhau, mặt úp xuống.",
+ "moc": {
+  "be": [
+   [5, 3, 12],
+   [34, 3, 5],
+   [41, 3, 12]
+  ],
+  "ruong": [
+   [12, 2, 10],
+   [34, 2, 12]
+  ],
+  "cua": [
+   [23, 2, 26]
+  ]
+ },
+ "kich_thuoc": [47, 22, 27],
+ "chim": 1
+}

@@ -1,0 +1,40 @@
+{
+ "ma": "o08_5",
+ "ten": "Cổ Rồng Ngoái Trời",
+ "mat_bang": "o08",
+ "bien_the": 5,
+ "vung": "phe_tich",
+ "kieu": "hiem",
+ "tham_so": {
+  "dang": "dung_co",
+  "do_cong": 345,
+  "so_suon": 8,
+  "huong_dau": "south",
+  "cao": 28,
+  "rong": 7,
+  "so_be": 1,
+  "hang": 4
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_phe_tich_cam_co",
+  "q_phe_tich_chon_cua",
+  "q_phe_tich_den_ma_troi",
+  "q_phe_tich_linh_khien_muc"
+ ],
+ "viec": "Làm theo lời báo tại chỗ: giữ vòng sáng đủ chín mươi giây, hoặc cầm ấn cũ chạy ra cửa trong một phút. Rương quý nhất nằm trên sống lưng.",
+ "su": "Ai đó đã đục bậc dọc sống lưng rồi leo lên tận gáy, mang theo một cái hòm. Chiếc đèn cuối cùng họ đặt vẫn quay xuống đất.",
+ "moc": {
+  "be": [
+   [20, 1, 20]
+  ],
+  "ruong": [
+   [40, 1, 20],
+   [23, 22, 30]
+  ],
+  "cua": [
+   [20, 1, 39]
+  ]
+ },
+ "kich_thuoc": [43, 37, 40]
+}

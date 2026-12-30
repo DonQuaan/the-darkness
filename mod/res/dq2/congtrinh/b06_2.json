@@ -1,0 +1,36 @@
+{
+ "ma": "b06_2",
+ "ten": "Lò Xương Vỡ Nửa Vách",
+ "mat_bang": "b06",
+ "bien_the": 2,
+ "vung": "nghia_dia",
+ "kieu": "hiem",
+ "tham_so": {
+  "dang": "vo",
+  "cau": 2,
+  "vanh": "ho",
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_nghia_dia_muon_xuong",
+  "q_nghia_dia_cong_binh_dao_ham",
+  "q_nghia_dia_trap_khoi"
+ ],
+ "viec": "Trong lòng lò vỡ, giữ vòng sáng đủ chín mươi giây, hoặc cầm ấn cũ chạy ra cửa trong sáu mươi giây; vách đông đổ trống nên hãy quay lưng về phía còn tường.",
+ "su": "Sổ đúc dừng ở dòng thứ bốn mươi, ghi một lô chuông chưa ai đến lấy. Gạch đổ còn đè lên chiếc búa gõ thử tiếng.",
+ "moc": {
+  "be": [
+   [17, 2, 19]
+  ],
+  "ruong": [
+   [9, 2, 15],
+   [31, 4, 8]
+  ],
+  "cua": [
+   [17, 2, 30]
+  ]
+ },
+ "kich_thuoc": [45, 31, 31],
+ "chim": 1
+}

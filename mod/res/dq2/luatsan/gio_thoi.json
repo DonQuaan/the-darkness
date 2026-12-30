@@ -1,0 +1,18 @@
+{
+ "ma": "gio_thoi",
+ "ten": "Gió Thổi",
+ "lop": "dqboss.LsGioThoi",
+ "so": {
+  "nhip": {
+   "mac": 400.0,
+   "tu": 300.0,
+   "den": 600.0
+  },
+  "luc": {
+   "mac": 0.03,
+   "tu": 0.015,
+   "den": 0.05
+  }
+ },
+ "mo_ta": "Gió đẩy người ở ngoài trời, đổi hướng theo nhịp và báo trước bằng hạt bay."
+}

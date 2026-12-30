@@ -1,0 +1,18 @@
+{
+ "ma": "q_bien_sau_rua_rong",
+ "ten": "Rùa Già Cõng Rêu",
+ "loai": "hien",
+ "vung": "bien_sau",
+ "he": "trieu",
+ "than": "turtle",
+ "chi_so": {"mau": 14, "danh": 0, "danh_phep": false, "toc": 1.11, "co": 1.06},
+ "net": [{"ma": "giap_truoc", "so": {"chiu": 0.3, "goc": 90}}],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "ngay",
+ "thuong": {},
+ "chien_loi_pham": ["Rêu Mai Rùa"],
+ "y_tuong": "Cầm cỏ biển thì nó đi theo bạn. Mai cứng đỡ phần lớn đòn người chơi đánh từ phía trước, nên lỡ tay vung trúng nó cũng đỡ đau.",
+ "diem_yeu": "Bơi rất chậm; đòn từ hông hoặc sau lưng vào nó đủ sức.",
+ "noi_gap": "Bãi cát yên và rạn nông vào ban ngày."
+}

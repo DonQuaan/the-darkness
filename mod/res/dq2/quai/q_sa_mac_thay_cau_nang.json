@@ -1,0 +1,18 @@
+{
+ "ma": "q_sa_mac_thay_cau_nang",
+ "ten": "Thầy Cầu Hạn",
+ "loai": "thu_dich",
+ "vung": "sa_mac",
+ "he": "tro",
+ "than": "witch",
+ "chi_so": {"mau": 34, "danh": 6, "danh_phep": true, "toc": 1.18, "co": 1.06},
+ "net": [{"ma": "nem_vat", "so": {"tam": 12, "st": 5, "nhip": 80}}, {"ma": "giu_khoang_cach", "so": {"tu": 6, "den": 12}}],
+ "mac": {"HEAD": {"mon": "leather_helmet", "nhuom": "2E2A3A"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "6B3E75"}},
+ "do_hiem": "it",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Bùa Cầu Hạn", "Nhựa Xương Rồng"],
+ "y_tuong": "Nó giữ khoảng cách và ném bình theo đường cong, người chơi phải chạy lách theo đường bay của bình. Đứng yên một chỗ là trúng đòn.",
+ "diem_yeu": "Lùi xa khi bị áp sát, nên phải dồn nó vào góc, nơi nó không còn chỗ lùi.",
+ "noi_gap": "Sân lộ thiên của đền cát, lúc nắng gắt, luôn đi cùng vài xác canh."
+}

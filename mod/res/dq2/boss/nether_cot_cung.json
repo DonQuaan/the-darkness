@@ -1,0 +1,109 @@
+{
+ "ma": "nether_cot_cung",
+ "ten": "Cốt Cung Lão Tướng",
+ "danh_hieu": "Mắt Canh Thung Hồn",
+ "hang": "A",
+ "vung": "nether",
+ "he": "loi",
+ "than": "skeleton",
+ "kieu": "BO",
+ "chi_so": {"mau": 2490, "giap": 11, "chem": 10, "chem_phep": false, "toc_do": 0.24, "co": 2.1, "so_gd": 2, "nghi": 72},
+ "nhip": "cham_nang",
+ "rgb": "C5E1A5",
+ "thanh": "YELLOW",
+ "mac": {
+  "HEAD": {"mon": "copper_helmet"},
+  "CHEST": {"mon": "chainmail_chestplate", "vien": ["copper", "sentry"]},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "8D6E63"},
+  "FEET": {"mon": "leather_boots", "nhuom": "5D4037"},
+  "MAINHAND": {"mon": "bow"}
+ },
+ "trang_suc": [
+  {"khoi": "bone_block", "lech": 0.9, "cao": -1.0, "co": 0.45},
+  {"khoi": "lightning_rod", "lech": 0.9, "cao": -0.2, "co": 0.6},
+  {"khoi": "bone_block", "lech": 0.9, "cao": -1.0, "co": 0.45}
+ ],
+ "chieu": [
+  {
+   "ten": "Tên Canh Thung",
+   "modun": "tia_thang",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"so": 1, "dai": 28, "rong": 0.6},
+   "bao": 30,
+   "dau_hieu": "một đường ngắm vàng mảnh đậu thẳng trên người rồi đứng yên, nấp sau cột đá thì tên bị chặn"
+  },
+  {
+   "ten": "Ba Mũi Liền Dây",
+   "modun": "tra_dan",
+   "gd": 1,
+   "di": false,
+   "st": 9,
+   "so": {"so": 3, "toc": 0.45, "mau_boss": 0.015},
+   "dau_hieu": "dây cung kéo ba nấc, kêu ba tiếng, ba đầu tên lân quang chậm rãi bay tới"
+  },
+  {
+   "ten": "Mưa Tên Treo",
+   "modun": "dan_duoi",
+   "gd": 1,
+   "di": true,
+   "st": 8,
+   "so": {"so": 4, "toc": 0.3, "song": 120},
+   "dau_hieu": "lão bắn thẳng lên trời, mấy mũi tên quay đầu đuổi theo người"
+  },
+  {
+   "ten": "Quét Cung Đẩy Lui",
+   "modun": "song",
+   "gd": 2,
+   "di": false,
+   "st": 10,
+   "so": {"tam": 16, "toc": 0.55, "so": 2, "cach": 18},
+   "dau_hieu": "cây cung hạ ngang tầm gối, bụi dưới chân lão cuộn thành vành"
+  },
+  {
+   "ten": "Gió Cát Hồn",
+   "modun": "vanh_khuyen",
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "so": {"trong": 4.5, "ngoai": 20},
+   "dau_hieu": "cát quanh sân dựng thành tường ở phía xa, chỉ sát chân lão là lặng"
+  },
+  {
+   "ten": "Cờ Hiệu Tử Sĩ",
+   "modun": "goi_linh",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 3, "song": 600, "khien": 0},
+   "dau_hieu": "lá cờ rách phất lên, anh em cũ từ dưới cát đứng dậy"
+  },
+  {
+   "ten": "Gió Mở Đường Tên",
+   "ghep": ["cuong_phong", "tia_thang"],
+   "cach_tick": 34,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "dau_hieu": "gió thung nổi ngang sân trước, lão nương theo đó mà chốt đường bắn thẳng"
+  }
+ ],
+ "cach_pha": [{"ma": "tra_dan_du", "so": {"so": 3, "choang": 80}, "loi": "Chém bật đủ ba đầu tên lân quang bay ngược về phía lão: tay cung loạng choạng, xông vào!"}],
+ "luat_san": [{"ma": "cot_sup", "so": {"so": 5, "ben": 2}}],
+ "loi": {
+  "ra_mat": [
+   "Đứng lại. Qua thung này phải hỏi lão một tiếng.",
+   "Tay lão run rồi, nhưng mũi tên thì chưa biết run là gì.",
+   "Canh gác trăm năm, lão còn nhớ hướng gió ở từng gốc cột."
+  ],
+  "doi_pha": ["Khá lắm, lính mới. Đến nước này lão đành gọi anh em cũ dậy."],
+  "thua": ["Đổi gác... cuối cùng cũng có người tới đổi gác cho lão.", "Cầm lấy dây cung. Đừng để nó chùng như cái lưng già này."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Dây Cung Hồn Cổ",
+ "y_tuong": "Cuộc đấu tầm xa với lão cung thủ canh thung: cột đá là chỗ nấp nhưng nứt dần, người chơi phải đổi cột để áp sát. Ba đầu tên chậm có thể chém bật về phía lão để làm lão choáng.",
+ "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì lão cung thủ ra đứng gác",
+ "meo": "Đường ngắm vàng thì nấp sau cột đá hay bước ngang; chém bật đủ ba đầu tên chậm cho lão choáng; cột nứt dần nên đổi chỗ trước khi sập."
+}

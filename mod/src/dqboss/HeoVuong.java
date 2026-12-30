@@ -397,6 +397,11 @@ final class HeoVuong {
 			private void veCung() {
 				for (Vec3 q : cung) Ve.hat(t.w, Ve.bui(0xD32F2F, 1.6), q.add(0, 0.4, 0), 3, 0.2, 0);
 			}
+
+			@Override
+			public void dut() {
+				cu.forEach(Chieu.Dien::dut);
+			}
 		};
 		return doan == null || m == null ? d : chamDoan(t, m, doan, d);
 	}
@@ -453,10 +458,11 @@ final class HeoVuong {
 		Set<UUID> da = new HashSet<>();
 		java.util.function.Consumer<ServerPlayer> trung = hat(t);
 		Vec3[] c = new Vec3[1];
-		return i -> {
+		List<Entity> vet = new ArrayList<>();
+		return Mau.coVet(t, vet, i -> {
 			if (i == 0) {
 				c[0] = t.boss.position();
-				Ve.tranPhap(t, c[0], 11, SONG, bao);
+				vet.addAll(Ve.phapGiu(t, c[0], 11, SONG, bao));
 			}
 			if (i < bao) {
 				if (i % 4 == 0) Ve.vong(t.w, Ve.bui(SONG, 1.8), c[0], 11);
@@ -477,7 +483,7 @@ final class HeoVuong {
 				if (xa > r - 0.5 && cao < 0.45 && da.add(p.getUUID())) trung.accept(p);
 			}
 			return r - 0.55 > 0;
-		};
+		});
 	}
 
 	/** Hai vòng cách nhau 24 tick, chung danh sách đã trúng. */
@@ -486,14 +492,18 @@ final class HeoVuong {
 		List<Chieu.Dien> ds = new ArrayList<>();
 		for (int i = 0; i < 2; i++) ds.add(Mau.song(t, () -> t.boss.position(), 11, 22, 0.55, SONG, vun(Blocks.NETHERRACK), hat(t), da));
 		Chieu.Dien noi = Mau.noi(ds, 24);
-		return i -> {
+		List<Entity> vet = new ArrayList<>();
+		return Mau.coDut(i -> {
 			if (i == 0) {
-				Ve.tranPhap(t, t.boss.position(), 3.4, SONG, 24);
+				vet.addAll(Ve.phapGiu(t, t.boss.position(), 3.4, SONG, 24));
 				Ve.vong(t.w, Ve.bui(SONG, 1.8), t.boss.position(), 3.4);
 			}
 			if (i == 0 || i == 8) Ve.am(t.w, t.boss.position(), SoundEvents.RAVAGER_STEP, 3, 0.5);
 			return noi.tick(i);
-		};
+		}, () -> {
+			noi.dut();
+			vet.forEach(t::boVat);
+		});
 	}
 
 	// ---------- Gầm Thét ----------
@@ -585,6 +595,7 @@ final class HeoVuong {
 		int bao = Mau.bao(t, 28);
 		int khoa = truot ? 20 : 8;
 		return new Chieu.Dien() {
+			private final List<Entity> vetBao = new ArrayList<>();
 			private Vec3 c = Vec3.ZERO;
 
 			@Override
@@ -597,8 +608,8 @@ final class HeoVuong {
 				if (i >= 8 && i <= khoa && (i == 8 || truot)) c = Mau.nen(t, t.muc == null ? t.boss.position() : t.muc.position());
 				if (i >= 8 && i < khoa && i % 2 == 0) Ve.vong(t.w, Ve.bui(VANG, 2), c, 4.6);
 				if (i == khoa) {
-					Ve.tranPhap(t, c, 4.6, DO, bao);
-					if (!truot) Ve.tranPhap(t, c, 2, TOI, bao);
+					vetBao.addAll(Ve.phapGiu(t, c, 4.6, DO, bao));
+					if (!truot) vetBao.addAll(Ve.phapGiu(t, c, 2, TOI, bao));
 					else Ve.am(t.w, c, SoundEvents.NOTE_BLOCK_BIT, 2, 0.5);
 				}
 				if (i >= khoa && i % 4 == 0) {
@@ -625,6 +636,7 @@ final class HeoVuong {
 			@Override
 			public void dut() {
 				t.an(false);
+				vetBao.forEach(t::boVat);
 			}
 		};
 	}

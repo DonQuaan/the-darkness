@@ -1,0 +1,18 @@
+{
+ "ma": "cay_trong_tran_09_b",
+ "ten": "Khúc Trấn Hồn Tinh Hoả",
+ "loai": "cay",
+ "vai": "trong_tran",
+ "bac": 9,
+ "nhanh": "b",
+ "he": "tich",
+ "nen": "goat_horn",
+ "hinh": "xercamusic:timpani",
+ "danh": 24.2,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "dung_nhip", "so": {"nhip": 17, "cua": 5, "cong": 0.146, "toi_da": 6}}, {"ma": "soi_sang", "so": {"he": 0.284, "lau": 146}}],
+ "mo_ta": ["Timpani dội xuống như sấm từ tinh tú, giữ nhịp càng lâu đòn càng nặng.", "Ai trúng khúc trấn hồn thì sáng viền, cả đội nhắm vào mà đánh."],
+ "nguon": {"lo_ren": "cay_trong_tran_08_b"}
+}

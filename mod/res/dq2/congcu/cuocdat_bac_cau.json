@@ -1,0 +1,14 @@
+{
+ "ma": "cuocdat_bac_cau",
+ "ten": "Cuốc Bắc Kè",
+ "loai": "congcu",
+ "bac": 10,
+ "he": "gai",
+ "nen": "netherite_hoe",
+ "hinh": "",
+ "toc_dao": 12,
+ "ben": 3600,
+ "dong": [{"ma": "cau_tam", "so": {}}, {"ma": "goi_ban", "so": {}}],
+ "mo_ta": ["Chuột phải vào khoảng trống để trải cầu sáng về phía trước, cầu tự tan sau một lúc.", "Ngồi rồi chuột phải vào khoảng trống để đánh dấu chỗ đứng cho cả đội thấy."],
+ "nguon": {"boss": "bien_sau_den_doi"}
+}

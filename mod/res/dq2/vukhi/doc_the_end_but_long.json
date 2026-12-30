@@ -1,0 +1,22 @@
+{
+ "ma": "doc_the_end_but_long",
+ "ten": "Bút Lông Vô Âm",
+ "loai": "doc",
+ "vai": "chu_su",
+ "bac": 9,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "feather",
+ "hinh": "",
+ "danh": 18.2,
+ "toc": 1.6,
+ "tam": 0.5,
+ "giap": 0,
+ "dong": [
+  {"ma": "ghi_no", "so": {"phan": 0.35, "lau": 120, "hoi": 300}},
+  {"ma": "goi_bong", "so": {"lau": 160, "he": 0.25, "hoi": 500}},
+  {"ma": "dau_an", "so": {"chong": 5, "he": 1.6}}
+ ],
+ "mo_ta": ["Đứng bấm chuột phải để mở sổ: đánh dồn lúc này, hết giờ sổ đòi thêm một phần.", "Ngồi bấm để chép ra bản sao của mình. Đủ năm nét bút thì dấu mực bùng nổ."],
+ "nguon": {"boss": "the_end_thu_thu"}
+}

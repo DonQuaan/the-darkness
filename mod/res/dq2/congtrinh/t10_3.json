@@ -1,0 +1,37 @@
+{
+ "ma": "t10_3",
+ "ten": "Lầu Chuông Ba Tầng Cờ",
+ "mat_bang": "t10",
+ "bien_the": 3,
+ "vung": "san_chuong",
+ "kieu": "o_quai",
+ "tham_so": {
+  "so_do": "thap",
+  "so_san": 3,
+  "chenh_cao": 14
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_san_chuong_cam_co_tu",
+  "q_san_chuong_vach_cua",
+  "q_san_chuong_trong_quan_giuc_tran",
+  "q_san_chuong_huong_me"
+ ],
+ "viec": "Đánh ba lượt quân giữ lầu từ tầng dưới lên tầng trên, lượt cuối có tinh anh; thang giữa cột đưa bạn đổi tầng thật nhanh.",
+ "su": "Dùi trống gãy nằm ở bậc thang đầu, mặt trống thì treo trên tầng ba. Người đánh trống đã leo lên mà không mang dùi.",
+ "moc": {
+  "be": [
+   [9, 8, 13],
+   [15, 15, 7],
+   [10, 22, 7]
+  ],
+  "ruong": [
+   [15, 22, 13],
+   [7, 8, 5]
+  ],
+  "cua": [
+   [2, 1, 30]
+  ]
+ },
+ "kich_thuoc": [23, 43, 32]
+}

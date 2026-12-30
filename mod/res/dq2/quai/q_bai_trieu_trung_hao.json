@@ -1,0 +1,18 @@
+{
+ "ma": "q_bai_trieu_trung_hao",
+ "ten": "Trùng Đục Luỹ",
+ "loai": "thu_dich",
+ "vung": "bai_trieu",
+ "he": "gai",
+ "than": "silverfish",
+ "chi_so": {"mau": 30, "danh": 7, "danh_phep": false, "toc": 1.04, "co": 1.06},
+ "net": [{"ma": "don_tho", "so": {"nhip": 200, "tam": 8}}, {"ma": "theo_dan", "so": {"ban_kinh": 10, "gay": 0.06}}],
+ "mac": {},
+ "do_hiem": "thuong",
+ "gio": "moi",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Vỏ Trùng Bùn", "Vôi Thành Cổ"],
+ "y_tuong": "Chúng chui xuống đất rồi trồi ngay cạnh bạn, con nào đứng gần đồng loại cũng đánh mạnh thêm. Thấy đất tung bụi thì bước khỏi chỗ đó.",
+ "diem_yeu": "Lúc vừa trồi lên nó còn đứng yên một nhịp, đánh ngay lúc đó.",
+ "noi_gap": "Trong hào nước cạn và chân tường thành."
+}

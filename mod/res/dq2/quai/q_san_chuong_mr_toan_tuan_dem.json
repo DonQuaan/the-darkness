@@ -1,0 +1,18 @@
+{
+ "ma": "q_san_chuong_mr_toan_tuan_dem",
+ "ten": "Toán Tuần Đêm",
+ "loai": "thu_dich",
+ "vung": "san_chuong",
+ "he": "tich",
+ "than": "zombie",
+ "chi_so": {"mau": 27, "danh": 5, "danh_phep": false, "toc": 1.0, "co": 1.0},
+ "net": [{"ma": "manh_dem", "so": {"gay": 0.45, "toc": 0.2}}, {"ma": "theo_dan", "so": {"ban_kinh": 7, "gay": 0.1}}],
+ "mac": {"HEAD": {"mon": "chainmail_helmet"}, "CHEST": {"mon": "leather_chestplate", "nhuom": "C8801E"}, "OFFHAND": {"mon": "lantern"}},
+ "do_hiem": "thuong",
+ "gio": "dem",
+ "thuong": {"tro_canh": 1},
+ "chien_loi_pham": ["Thẻ Tuần Canh", "Đèn Bão Vỡ"],
+ "y_tuong": "Trời tối cả toán đi nhanh, đánh đau, thêm một tên đứng gần là cả bọn lại nặng tay hơn. Đừng để bị vây: vừa lùi vừa kéo một tên rời đội, hoặc cầm cự tới sáng rồi phản công.",
+ "diem_yeu": "Một tên cách đồng bọn hơn bảy bước giữa ban ngày chỉ là lính quèn.",
+ "noi_gap": "Đường tuần dọc tường bao, sau khi mặt trời lặn."
+}

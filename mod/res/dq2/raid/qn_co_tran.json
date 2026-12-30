@@ -1,0 +1,10 @@
+{
+ "ma": "qn_co_tran",
+ "ten": "Cờ trận đỏ",
+ "kieu": "quan_nhu",
+ "nhom": "trang_tri",
+ "bieu_tuong": "minecraft:red_banner",
+ "mo_ta": "4 lá cờ đỏ. Cắm trên nóc căn cứ hay hai bên cổng để đồng đội đi xa về còn thấy đường mà rẽ vào.",
+ "so": {"gia": 40, "tran_ngay": 2},
+ "nhan": {"minecraft:red_banner": 4}
+}

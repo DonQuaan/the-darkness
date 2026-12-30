@@ -1,0 +1,37 @@
+{
+ "ma": "ky_nether_van_hon_chung",
+ "ten": "Chuông Nuốt Hồn",
+ "lop": "dqboss.MdKyNetherVanHonChung",
+ "rieng": "nether_van_hon_chung",
+ "ne": "dẫn hồn về mộ",
+ "vai": "giu",
+ "kieu": [
+  "BAY"
+ ],
+ "bao": 50,
+ "st": 13.0,
+ "phep": true,
+ "so": {
+  "nhip": {
+   "mac": 42.0,
+   "tu": 40.0,
+   "den": 48.0
+  },
+  "so_tia": {
+   "mac": 5.0,
+   "tu": 4.0,
+   "den": 6.0
+  },
+  "trong": {
+   "mac": 4.0,
+   "tu": 3.5,
+   "den": 4.5
+  },
+  "ngoai": {
+   "mac": 11.0,
+   "tu": 10.0,
+   "den": 12.0
+  }
+ },
+ "mo_ta": "Mỗi hồi chuông đánh ba khúc cùng lúc. Dẫn hồn vào mộ màu nào thì khúc ấy tắt; để chuông nuốt hồn thì nó học thêm khúc mới."
+}

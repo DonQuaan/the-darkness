@@ -1,0 +1,40 @@
+{
+ "ma": "b06_3",
+ "ten": "Chén Đúc Bốn Ống Khói Sương",
+ "mat_bang": "b06",
+ "bien_the": 3,
+ "vung": "nui_bang",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "chen",
+  "cau": 4,
+  "vanh": "kin",
+  "hang": 3
+ },
+ "hang_ruong": 3,
+ "quai": [
+  "q_nui_bang_don_bang",
+  "q_nui_bang_giu_lua_lanh",
+  "q_nui_bang_hiep_si_ngu_bang"
+ ],
+ "viec": "Đốt đủ bốn bệ lửa trong sân giữa để gọi chúa vùng núi băng; hành lang vòng và các khuôn bỏ lại là chỗ nấp.",
+ "su": "Bốn ống khói vẫn thở hơi ấm giữa sườn băng. Bát súp của thợ đúc nằm cạnh bệ, đông cứng cả thìa.",
+ "moc": {
+  "be": [
+   [18, 2, 18],
+   [26, 2, 18],
+   [18, 2, 26],
+   [26, 2, 26]
+  ],
+  "ruong": [
+   [13, 2, 17],
+   [31, 2, 27],
+   [27, 2, 13]
+  ],
+  "cua": [
+   [22, 2, 44]
+  ]
+ },
+ "kich_thuoc": [45, 32, 45],
+ "chim": 1
+}

@@ -1,0 +1,11 @@
+{
+ "ma": "lien_tram_ba_chua",
+ "cc": "CC-080",
+ "ten": "Liên trảm ba chúa",
+ "nhom": "Boss",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcLienTramBaChua",
+ "so": { "mau": 0.6, "st": 0.9, "nhan": 1.5, "tron": 2, "nghi": 45, "tam": 48, "tran_gio": 6, "hoi": 600, "tranh_nha": 48 },
+ "mo_ta": "Ba boss sức tăng dần kéo tới cùng một chỗ, nghỉ 45 giây giữa hai trận. Mỗi lần nghỉ ai cũng được chọn một trong ba phước, giữ tới hết chuỗi. Thưởng nhân 1,5 sau mỗi chúa và trao ngay; trọn chuỗi thêm 2 Sáp Rạng Đông. Mỗi giờ chơi nhận thưởng tối đa sáu chúa.",
+ "cach_choi": "Xem trước bộ ba trong trang, chuẩn bị đồ rồi vào chuỗi ở bãi trống xa nhà. Đừng để cả vòng 48 khối vắng người quá mười giây. Chết hẳn thì mất phước đã chọn, chạy lại kịp vẫn đánh tiếp."
+}

@@ -1,0 +1,38 @@
+{
+ "ma": "b07_7",
+ "ten": "Cán Cân Giữa Cát",
+ "mat_bang": "b07",
+ "bien_the": 7,
+ "vung": "sa_mac",
+ "kieu": "bia",
+ "tham_so": {
+  "dang": "can_can",
+  "so_khoi": 2,
+  "so_xich": 4,
+  "cao": 36,
+  "hang": 2
+ },
+ "hang_ruong": 2,
+ "quai": [
+  "q_sa_mac_doc_bia",
+  "q_sa_mac_xac_cong_muoi"
+ ],
+ "viec": "Tìm và đọc đủ bốn tấm bia: một ở chân trụ, một trên ban công quanh trụ, hai trên hai đĩa cân.",
+ "su": "Đĩa thấp ở phía đông nhận của cúng, hãy leo dốc lên đó trước. Qua ban công sau trụ sẽ gặp lời của người giữ cân. Đĩa cao phía tây không chở gì ngoài sổ nợ đã xoá. Tấm cuối nằm ngay dưới chân trụ, nơi người ta đứng chờ phần mình.",
+ "moc": {
+  "ruong": [
+   [4, 15, 5],
+   [42, 9, 9]
+  ],
+  "cua": [
+   [39, 1, 24]
+  ],
+  "bia": [
+   [39, 9, 3],
+   [23, 12, 3],
+   [7, 15, 7],
+   [20, 1, 12]
+  ]
+ },
+ "kich_thuoc": [47, 43, 26]
+}

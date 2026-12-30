@@ -1,0 +1,22 @@
+{
+ "ma": "q_bien_sau_mr_ba_tu_ca_ong",
+ "ten": "Bà Từ Miếu Cá Ông",
+ "loai": "tinh_anh",
+ "vung": "bien_sau",
+ "he": "quang",
+ "than": "witch",
+ "chi_so": {"mau": 86, "danh": 7, "danh_phep": true, "toc": 0.9, "co": 1.3},
+ "net": [
+  {"ma": "canh_giu", "so": {"ban_kinh": 11, "hoi": 0.02}},
+  {"ma": "chua_ban", "so": {"ban_kinh": 12, "hoi": 0.1, "nhip": 60}},
+  {"ma": "goi_bay", "so": {"so": 2, "nhip": 600, "mau": 0.5}}
+ ],
+ "mac": {},
+ "do_hiem": "hiem",
+ "gio": "moi",
+ "thuong": {"tro_canh": 3, "dong_an": 1},
+ "chien_loi_pham": ["Lư Hương Vỏ Sò", "Sắc Phong Ướt"],
+ "y_tuong": "Bà chữa cho quái bị thương quanh mình: thấy dây hạt xanh nối sang con khác thì chém hay bắn trúng bà để ngắt. Còn nửa máu bà gọi thêm hai bà từ, ba người chữa lẫn cho nhau, nên dồn đòn hạ từng người một.",
+ "diem_yeu": "Đang khựng niệm phép mà trúng một mũi tên là đứt phép. Hai bà được gọi tới máu chỉ bằng nửa và không gọi thêm ai.",
+ "noi_gap": "Miếu thờ cá voi trên đảo ngầm."
+}

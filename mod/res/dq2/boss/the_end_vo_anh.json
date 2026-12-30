@@ -1,0 +1,124 @@
+{
+ "ma": "the_end_vo_anh",
+ "ten": "Vô Ảnh Cự Nhân",
+ "danh_hieu": "Khoảng Trống Mang Hình Người",
+ "hang": "A",
+ "vung": "the_end",
+ "he": "tich",
+ "than": "giant",
+ "kieu": "BO",
+ "chi_so": {"mau": 2500, "giap": 13, "chem": 12, "chem_phep": false, "toc_do": 0.18, "co": 1.5, "so_gd": 3, "nghi": 82},
+ "nhip": "cham_nang",
+ "rgb": "A9A9B8",
+ "thanh": "WHITE",
+ "mac": {
+  "HEAD": {"mon": "leather_helmet", "nhuom": "05050A", "vien": ["quartz", "silence"]},
+  "CHEST": {"mon": "leather_chestplate", "nhuom": "05050A", "vien": ["quartz", "silence"]},
+  "LEGS": {"mon": "leather_leggings", "nhuom": "05050A", "vien": ["quartz", "silence"]},
+  "FEET": {"mon": "leather_boots", "nhuom": "05050A"}
+ },
+ "trang_suc": [
+  {"khoi": "sea_lantern", "lech": 2.6, "cao": -4.0, "co": 0.35},
+  {"khoi": "pearlescent_froglight", "lech": 3.2, "cao": -8.0, "co": 0.3},
+  {"khoi": "sea_lantern", "lech": 2.6, "cao": -11.0, "co": 0.35},
+  {"khoi": "black_stained_glass", "lech": 3.0, "cao": -5.5, "co": 1.2},
+  {"khoi": "sea_lantern", "lech": 3.2, "cao": -2.0, "co": 0.3},
+  {"khoi": "pearlescent_froglight", "lech": 2.6, "cao": -9.5, "co": 0.35},
+  {"khoi": "sea_lantern", "lech": 3.2, "cao": -6.5, "co": 0.3},
+  {"khoi": "black_stained_glass", "lech": 3.0, "cao": -10.0, "co": 1.2}
+ ],
+ "chieu": [
+  {
+   "ten": "Đặt Tay",
+   "ghep": ["trong_luc", "song"],
+   "cach_tick": 80,
+   "chu_ky": true,
+   "gd": 1,
+   "di": false,
+   "st": 14,
+   "dau_hieu": "bóng tay hiện thành những vòng tím sẫm ghì chân, tay ép xuống xong thì một vành sóng lan ra"
+  },
+  {
+   "ten": "Quét Tay",
+   "modun": "vanh_khuyen",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"trong": 7, "ngoai": 22},
+   "bao": 40,
+   "dau_hieu": "một vành tím rộng sắp nổ quanh nó, chỉ khoảng sát chân nó còn yên"
+  },
+  {
+   "ten": "Vết Đứng",
+   "modun": "guong_nguoi",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"lau": 160, "ban_kinh": 3, "keo": 0.3},
+   "bao": 40,
+   "dau_hieu": "một cái bóng khối màu dựng ở phía đối diện, bước theo từng bước chân bạn, cạnh nó có vòng hút bóng về"
+  },
+  {
+   "ten": "Búng Sao",
+   "modun": "ban_loat",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"so": 5, "toc": 0.9, "dot": 1, "xoe": 70},
+   "bao": 30,
+   "dau_hieu": "năm đường kẻ xoè thành quạt từ nó rồi đạn bay theo, lách vào khe giữa"
+  },
+  {
+   "ten": "Khoét Đất",
+   "modun": "vung",
+   "gd": 2,
+   "di": true,
+   "st": 4,
+   "so": {"ban_kinh": 5, "lau": 200, "nhip": 10, "so": 2},
+   "bao": 40,
+   "dau_hieu": "hai mảng sàn bị khoanh viền và phủ bụi sao, đứng trong đó là mất máu đều"
+  },
+  {
+   "ten": "Bóng Khép Vòng",
+   "ghep": ["guong_nguoi", "vong_no"],
+   "cach_tick": 100,
+   "chu_ky": true,
+   "gd": 2,
+   "di": false,
+   "st": 14,
+   "dau_hieu": "bóng chép bước chân lại đứng dậy, và đúng lúc bạn mải lái bóng thì một vòng sáng khép dưới chân mình"
+  },
+  {
+   "ten": "Vỗ Tay",
+   "modun": "an_toan",
+   "gd": 2,
+   "di": false,
+   "st": 11.5,
+   "so": {"so": 4, "ban_kinh": 2},
+   "bao": 54,
+   "dau_hieu": "trời rền lên, cả sân sắp bị vỗ, chỉ vài vòng sáng nhỏ là khe ngón tay còn hở"
+  },
+  {
+   "ten": "Thước Phim Cũ",
+   "modun": "loc_duoi",
+   "gd": 3,
+   "di": false,
+   "st": 11,
+   "so": {"so": 4, "toc": 0.22, "lau": 220, "ban_kinh": 1.5},
+   "bao": 60,
+   "dau_hieu": "bốn cột lốc đứng dậy từ xa rồi đuổi theo người, lượn vòng cho chúng lỡ đà"
+  }
+ ],
+ "cach_pha": [{"ma": "nen_tat", "so": {"so": 3, "han": 260, "choang": 100}, "loi": "Lát nữa nó sẽ thổi tắt ba ngọn nến sao quanh sân. Bấm hoặc đánh thắp lại đủ ba là nó đứng sững!"}],
+ "luat_san": [{"ma": "troi_dem", "so": {"nhip": 760, "lau": 320}}],
+ "loi": {
+  "ra_mat": ["Mỗi bước đều để lại vết.", "Nhỏ quá. Suýt không thấy.", "Cứ đi. Vết chân sẽ kể.", "Không cần cử động."],
+  "doi_pha": ["Cả hòn đảo vừa một bàn tay.", "Vết cũ đứng dậy."],
+  "thua": ["Trống thì không vỡ được.", "Vết chân các ngươi ở lại đây.", "Trời giữ vết. Trời bỏ tên."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Mảnh Hình Vắng",
+ "y_tuong": "Chỗ trời bị khoét theo hình người, đi đâu cũng mang theo vắng lặng. Nó đánh bằng chính bước chân người chơi: bóng đứng ở phía đối diện mà bước y hệt, nên mỗi bước phải có tính, và thắp lại ba ngọn nến sao là vẽ cho nó một cái bóng để đứng khựng.",
+ "noi_gap": "Sân boss vùng Hư Vô: đốt đủ bốn bệ lửa, tới lượt thì cự nhân đứng dậy",
+ "meo": "Bóng bước y như bạn, hãy đi hướng nào đưa được nó ra khỏi vòng; ba ngọn nến sao tắt thì bỏ đánh mà đi thắp."
+}

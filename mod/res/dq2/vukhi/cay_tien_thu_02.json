@@ -1,0 +1,18 @@
+{
+ "ma": "cay_tien_thu_02",
+ "ten": "Cung Than Hồng",
+ "loai": "cay",
+ "vai": "tien_thu",
+ "bac": 2,
+ "nhanh": "",
+ "he": "tro",
+ "nen": "bow",
+ "hinh": "",
+ "danh": 10.4,
+ "toc": 1.0,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "phan_doi", "so": {"he": 0.448, "tam": 4.182}}],
+ "mo_ta": ["Cung đồng đỏ nhẹ tay, dây rung ngân khe khẽ, tên lướt đi như có hơi nóng bám theo."],
+ "nguon": {"lo_ren": "cay_tien_thu_01"}
+}

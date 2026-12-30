@@ -1,0 +1,12 @@
+{
+ "ma": "ph_chuyen_moi",
+ "ten": "Chuyền Mồi",
+ "kieu": "phuoc",
+ "loai": "muc_tieu",
+ "luat": "doi_tay",
+ "mo_ta": "Đánh sang con khác con vừa rồi thì mạnh thêm 22 %, đánh lại con cũ thì yếu 10 %.",
+ "so": {
+  "gay": 1.22,
+  "cung": 0.9
+ }
+}

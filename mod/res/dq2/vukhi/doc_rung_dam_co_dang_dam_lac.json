@@ -1,0 +1,18 @@
+{
+ "ma": "doc_rung_dam_co_dang_dam_lac",
+ "ten": "Đuốc Tim Đèn Ma",
+ "loai": "doc",
+ "vai": "chu_su",
+ "bac": 8,
+ "nhanh": "",
+ "he": "tich",
+ "nen": "blaze_rod",
+ "hinh": "",
+ "danh": 21.3,
+ "toc": 1.2,
+ "tam": 0,
+ "giap": 0,
+ "dong": [{"ma": "soi_sang", "so": {"he": 0.18, "lau": 80}}, {"ma": "vung_he", "so": {"ban_kinh": 2.5, "he": 0.25, "lau": 60, "hoi": 140}}],
+ "mo_ta": ["Soi một con cho cả đội thấy, rồi đón đầu lối nó chạy mà đặt quầng lửa dưới chân.", "Quầng tàn nhanh, phải đặt lại liên tục và đặt cho đúng chỗ."],
+ "nguon": {"boss": "rung_dam_co_dang_dam_lac"}
+}

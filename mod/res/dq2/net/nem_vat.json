@@ -1,0 +1,23 @@
+{
+ "ma": "nem_vat",
+ "ten": "ném vật",
+ "lop": "dq2quai.NetNemVat",
+ "so": {
+  "tam": {
+   "mac": 12.0,
+   "tu": 8.0,
+   "den": 18.0
+  },
+  "st": {
+   "mac": 5.0,
+   "tu": 3.0,
+   "den": 9.0
+  },
+  "nhip": {
+   "mac": 80.0,
+   "tu": 50.0,
+   "den": 140.0
+  }
+ },
+ "mo_ta": "Ném vật theo đường cong có thể lách."
+}

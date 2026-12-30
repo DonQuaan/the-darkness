@@ -1,0 +1,22 @@
+{
+ "ma": "doc_sa_mac_chu_suoi",
+ "ten": "Đinh Ba Ngọc Mạch Ngầm",
+ "loai": "doc",
+ "vai": "ngu_linh_su",
+ "bac": 9,
+ "nhanh": "",
+ "he": "trieu",
+ "nen": "trident",
+ "hinh": "",
+ "danh": 26.5,
+ "toc": 1.1,
+ "tam": 0.5,
+ "giap": 0,
+ "dong": [
+  {"ma": "nap_song", "so": {"can": 7, "he": 1.6, "dai": 10, "hoi": 30}},
+  {"ma": "hut_mau", "so": {"phan": 0.07, "tran": 2}},
+  {"ma": "ket_lieu", "so": {"nguong": 0.3, "he": 0.35}}
+ ],
+ "mo_ta": ["Đánh cho mạch đầy, rồi chọn lúc phóng sóng kết con đang gục dần.", "Đâm gần mới vắt lại được một ngụm nước sống, ném đinh ba đi thì không chiêu nào ăn theo."],
+ "nguon": {"boss": "sa_mac_chu_suoi"}
+}

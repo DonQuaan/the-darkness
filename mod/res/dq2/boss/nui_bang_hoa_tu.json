@@ -1,0 +1,92 @@
+{
+ "ma": "nui_bang_hoa_tu",
+ "ten": "Hoả Tù Lòng Núi",
+ "danh_hieu": "Ngọn Lửa Đeo Bốn Xích",
+ "hang": "B",
+ "vung": "nui_bang",
+ "he": "tro",
+ "than": "blaze",
+ "kieu": "BAY",
+ "chi_so": {"mau": 1170, "giap": 7, "chem": 8, "chem_phep": false, "toc_do": 0.26, "co": 1.8, "so_gd": 2, "nghi": 52},
+ "nhip": "trieu_hoi",
+ "rgb": "FF7A2F",
+ "thanh": "RED",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "iron_chain", "lech": 1.0, "cao": 0.2, "co": 0.6},
+  {"khoi": "iron_chain", "lech": 1.0, "cao": -0.4, "co": 0.6},
+  {"khoi": "iron_chain", "lech": 1.3, "cao": -0.1, "co": 0.5},
+  {"khoi": "magma_block", "lech": 0.9, "cao": -0.55, "co": 0.3}
+ ],
+ "chieu": [
+  {
+   "ten": "Vòng Lửa Xích",
+   "modun": "vanh_khuyen",
+   "gd": 1,
+   "di": false,
+   "st": 6,
+   "bao": 34,
+   "so": {"trong": 4.5, "ngoai": 13},
+   "dau_hieu": "bốn sợi xích đỏ rực văng ra thành vòng rộng quanh thân"
+  },
+  {
+   "ten": "Sao Than Rơi",
+   "modun": "bo_nhao",
+   "gd": 1,
+   "di": false,
+   "st": 11.0,
+   "so": {"lan": 1, "ban_kinh": 3, "dau_dat": 60},
+   "dau_hieu": "nó bốc vút lên, bóng đỏ in xuống dưới chân một người"
+  },
+  {
+   "ten": "Ba Đốm Than",
+   "modun": "tra_dan",
+   "gd": 1,
+   "di": false,
+   "st": 5.5,
+   "so": {"so": 3, "toc": 0.4, "mau_boss": 0.02},
+   "dau_hieu": "ba đốm lửa xếp hàng trước mặt nó"
+  },
+  {
+   "ten": "Tan Sàn",
+   "modun": "vung",
+   "gd": 1,
+   "di": true,
+   "st": 3.0,
+   "so": {"ban_kinh": 3, "lau": 140, "so": 3},
+   "dau_hieu": "băng dưới chân chuyển đục và nhỏ nước thành vũng"
+  },
+  {
+   "ten": "Đốt Xích",
+   "modun": "day_troi",
+   "gd": 2,
+   "di": false,
+   "st": 7.0,
+   "so": {"so": 2, "mau": 3, "lau": 70},
+   "hieu_ung": "slowness:40:0",
+   "dau_hieu": "nó quấn mình vào một sợi xích, xích đỏ dần rồi vung về phía chân người"
+  },
+  {
+   "ten": "Bùng Nhiệt",
+   "modun": "an_toan",
+   "gd": 2,
+   "di": false,
+   "st": 6.5,
+   "bao": 56,
+   "so": {"so": 2, "ban_kinh": 2.5},
+   "dau_hieu": "lõi nó co lại thành một điểm trắng, vài vòng sáng hiện trên sàn"
+  }
+ ],
+ "cach_pha": [{"ma": "dut_xich", "so": {"so": 4, "mau": 4, "choang": 90}, "loi": "Xích còn thì lửa còn hồi. Chém đứt cả bốn sợi cho nó chao đảo ngã xuống!"}],
+ "luat_san": [{"ma": "cot_sup", "so": {"so": 4, "ben": 2}}],
+ "loi": {
+  "ra_mat": ["Ngàn năm lạnh rồi. Cho ta cháy.", "Ngươi nghe tiếng xích không? Đó là nhịp thở của ta.", "Tảng băng này giữ ta. Ta sẽ uống cạn nó."],
+  "doi_pha": ["Xích nóng rồi! Nóng nữa đi, cho tới khi nó chảy!"],
+  "thua": ["Đừng... nhốt ta lại lần nữa...", "Than tàn rồi. Lạ thật, ta thấy ấm."]
+ },
+ "thuong": {"than_hon": 3, "tro_canh": 22},
+ "ky_vat": "Than Lòng Núi",
+ "y_tuong": "Ngọn lửa bị bốn sợi xích giam trong núi băng, mỗi chiêu làm tan sàn và lay cột chống. Từ giai đoạn hai, xích hiện quanh sân và nó hồi máu theo số xích còn lại. Chém đứt cả bốn thì nó ngã.",
+ "noi_gap": "Sân boss vùng Núi Băng trong Miền Thắp Đêm: đốt đủ bốn bệ lửa, tới lượt thì nó ra",
+ "meo": "Sang giai đoạn hai, chém cho đứt cả bốn sợi xích ở quanh sân thì nó choáng; đừng đứng sát cột khi nó ra đòn."
+}

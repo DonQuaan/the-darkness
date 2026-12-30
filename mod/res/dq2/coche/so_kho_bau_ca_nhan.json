@@ -1,0 +1,15 @@
+{
+ "ma": "so_kho_bau_ca_nhan",
+ "cc": "CC-128",
+ "ten": "Sổ kho báu cá nhân",
+ "nhom": "Kinh tế và giao thương",
+ "loai": "luat_moi",
+ "lop": "dq2coche.CcSoKhoBauCaNhan",
+ "so": {
+  "toi_da": 6400,
+  "tran_gio": 20,
+  "giu_bien_nhan": 200
+ },
+ "mo_ta": "Gửi ngọc và thỏi rèn vào sổ để không chiếm túi, rút ra lúc cần. Chuyển cho người đang chơi thì cả hai có biên nhận đánh số.",
+ "cach_choi": "Mở trang Sổ kho báu cá nhân trong Sổ Thắp Đêm, bấm Gửi hết hoặc Rút 64. Muốn đưa cho bạn thì bấm Chuyển cho tên bạn ấy rồi chọn món."
+}

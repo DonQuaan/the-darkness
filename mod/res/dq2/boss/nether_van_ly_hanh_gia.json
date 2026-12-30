@@ -1,0 +1,131 @@
+{
+ "ma": "nether_van_ly_hanh_gia",
+ "ten": "Vạn Lý Hành Giả",
+ "danh_hieu": "Kẻ Cõng Rừng Qua Biển Lửa",
+ "hang": "A",
+ "vung": "nether",
+ "he": "gai",
+ "than": "ravager",
+ "kieu": "BO",
+ "chi_so": {"mau": 2370, "giap": 13, "chem": 11, "chem_phep": false, "toc_do": 0.2, "co": 3.4, "so_gd": 3, "nghi": 88},
+ "nhip": "cham_nang",
+ "rgb": "7DB84A",
+ "thanh": "GREEN",
+ "mac": {},
+ "trang_suc": [
+  {"khoi": "warped_nylium", "lech": 0, "cao": 1.6, "co": 3.0},
+  {"khoi": "warped_stem", "lech": 1.5, "cao": 3.2, "co": 1.4},
+  {"khoi": "warped_wart_block", "lech": 1.5, "cao": 4.8, "co": 2.0},
+  {"khoi": "shroomlight", "lech": 1.8, "cao": 4.2, "co": 0.9},
+  {"khoi": "warped_stem", "lech": 1.5, "cao": 3.2, "co": 1.4},
+  {"khoi": "warped_wart_block", "lech": 1.5, "cao": 4.8, "co": 2.0},
+  {"khoi": "bone_block", "lech": 3.8, "cao": -1.2, "co": 1.0}
+ ],
+ "chieu": [
+  {
+   "ten": "Bước Ngàn Dặm",
+   "modun": "vong_no",
+   "gd": 1,
+   "di": false,
+   "st": 11.5,
+   "so": {"ban_kinh": 4.5, "them": 1, "xa": 8},
+   "bao": 44,
+   "dau_hieu": "vòng bóng chân thật to phủ dưới chân từng người rồi khép dần, khép kín là chân giẫm xuống"
+  },
+  {
+   "ten": "Gạt Nanh",
+   "modun": "vanh_khuyen",
+   "gd": 1,
+   "di": false,
+   "st": 11,
+   "so": {"trong": 5, "ngoai": 15},
+   "bao": 34,
+   "dau_hieu": "nó cúi nghiêng đầu, vành sáng mở rộng ra rất xa, chỉ khoảng giữa bốn chân còn tối"
+  },
+  {
+   "ten": "Rũ Rừng",
+   "modun": "hang_no",
+   "gd": 1,
+   "di": true,
+   "st": 9,
+   "so": {"so": 5, "cach": 3, "ban_kinh": 2, "cach_tick": 6, "hang": 4},
+   "dau_hieu": "cây trên lưng rung bần bật, bào tử xanh nổ thành bốn hàng nối đuôi chạy từ chân nó ra"
+  },
+  {
+   "ten": "Râu Vớt",
+   "modun": "trong_luc",
+   "gd": 1,
+   "di": true,
+   "st": 6,
+   "so": {"ban_kinh": 3, "lau": 70, "nang": 1},
+   "bao": 40,
+   "dau_hieu": "râu dài thả xuống ba chỗ, mũi tên sáng đi ngược lên trời, bước vào là bị vớt bổng"
+  },
+  {
+   "ten": "Gió Nham",
+   "modun": "cuong_phong",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"lau": 70, "luc": 0.6},
+   "bao": 50,
+   "dau_hieu": "bốn chân nó ghìm chặt, gió nóng từ biển nham nổi lên một phía, mũi tên dưới chân chỉ hướng thổi"
+  },
+  {
+   "ten": "Đảo Lạnh",
+   "modun": "lua_nuoc",
+   "gd": 2,
+   "di": false,
+   "st": 11,
+   "so": {"dot": 3, "so": 4},
+   "bao": 40,
+   "dau_hieu": "bệ nham và bệ băng mọc quanh nó: nền rực đỏ thì lên bệ băng, nền phủ sương thì lên bệ nham"
+  },
+  {
+   "ten": "Gọi Đàn",
+   "modun": "goi_linh",
+   "gd": 2,
+   "di": true,
+   "st": 0,
+   "so": {"so": 4, "song": 400, "khien": 0},
+   "dau_hieu": "nó ngẩng đầu rúc một hơi trầm như tù và, quái Hoả Ngục hiện ra quanh chân"
+  },
+  {
+   "ten": "Lắc Lưng",
+   "ghep": ["cuong_phong", "loc_duoi"],
+   "cach_tick": 50,
+   "chu_ky": true,
+   "gd": 3,
+   "di": false,
+   "st": 10,
+   "dau_hieu": "khu rừng nghiêng hẳn một bên, gió quét lá ngang sân rồi cuộn thành cột lốc đuổi theo người"
+  }
+ ],
+ "cach_pha": [
+  {
+   "ma": "can_du",
+   "so": {"so": 2, "giu": 40, "choang": 100},
+   "loi": "Giữ hai ô cân cùng lúc để ghì chân nó. Thiếu người thì đi vào khối đe là đẩy được nó vào ô còn trống."
+  }
+ ],
+ "luat_san": [{"ma": "lang_troi", "so": {"so": 7, "toc": 0.03}}],
+ "loi": {
+  "ra_mat": [
+   "Hành giả không dừng vì ai. Kẻ ven đường, tránh ra.",
+   "Vạn dặm biển lửa đã ở sau lưng. Kẻ ven đường chỉ là viên sỏi trong giày.",
+   "Đứng mãi một chỗ mà không mỏi. Kẻ ven đường, lạ thật."
+  ],
+  "doi_pha": [
+   "Đường dài thì phải gọi bạn đường. Kẻ ven đường cứ đứng đó mà đón.",
+   "Lạnh ư, nóng ư? Hành giả đã giẫm qua cả hai, chưa từng chậm bước.",
+   "Hành giả rũ lưng một cái. Kẻ ven đường bám cho chắc.",
+   "Quãng cuối rồi. Rừng trên lưng cũng muốn đi nhanh hơn."
+  ],
+  "thua": ["Hành giả ngã giữa đường dài. Kẻ ven đường vẫn ở ven đường.", "Khu rừng này, để nó bén rễ ở đây vậy. Hành giả dừng chân một lần."]
+ },
+ "thuong": {"manh_thien_dang": 2, "than_hon": 4, "tro_canh": 31},
+ "ky_vat": "Cần Dẫn Vạn Lý",
+ "y_tuong": "Con thú cao như quả đồi cõng cả rừng nấm bước qua biển lửa, coi người chơi như sỏi trong giày. Chậm nhưng mỗi bước là một vùng chết: rời bóng chân, chui vào giữa bốn chân khi nó gạt nanh, rồi ghì đủ hai ô cân cho nó kẹt lại.",
+ "noi_gap": "Sân boss vùng Hoả Ngục: đốt đủ bốn bệ lửa, tới lượt thì một khu rừng xanh đi ngang chân trời rồi rẽ về phía bạn",
+ "meo": "Rời vòng bóng chân ngay, nó gạt nanh thì chui vào giữa bốn chân, và giữ đủ hai ô cân, thiếu người thì đẩy đe vào."
+}

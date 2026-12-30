@@ -1,0 +1,41 @@
+{
+ "ma": "o11_7",
+ "ten": "Nắp Vòm Tro Đỏ",
+ "mat_bang": "o11",
+ "bien_the": 7,
+ "vung": "nether",
+ "kieu": "san_boss",
+ "tham_so": {
+  "dang": "lat",
+  "ban_kinh": 15,
+  "cao": 16,
+  "so_cua": 2,
+  "manh_vo": 7,
+  "hang": 4
+ },
+ "hang_ruong": 4,
+ "quai": [
+  "q_nether_giap_si_nung",
+  "q_nether_quan_thu_ma_nan",
+  "q_nether_thay_tro_tan",
+  "q_nether_hon_cat_xich"
+ ],
+ "viec": "Thắp đủ bốn bệ lửa trong vành vòm cụt để gọi chủ tướng tro đỏ; chui xuống dưới nắp rơi khi cần hồi sức.",
+ "su": "Cái nắp nằm nghiêng ngay cạnh vành, to đến mức không ai nghĩ tới chuyện dựng lại. Dưới mép kênh có chiếc rương đẩy sâu vào tối, người giấu hẳn định quay lại.",
+ "moc": {
+  "be": [
+   [37, 1, 21],
+   [25, 1, 21],
+   [25, 1, 9],
+   [37, 1, 9]
+  ],
+  "ruong": [
+   [13, 1, 8],
+   [43, 1, 12]
+  ],
+  "cua": [
+   [31, 1, 31]
+  ]
+ },
+ "kich_thuoc": [48, 17, 32]
+}
